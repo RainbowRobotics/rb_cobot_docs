@@ -1,0 +1,40 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/read_bit_combination_signal
+
+# Lectura de una digital Bit-Combination signal
+
+Supongamos, por ejemplo, que se utilizan 4 puertos de entrada, de la entrada digital 0 a la 3.
+
+Con señales en modo 1:1 solo pueden crearse 4 bifurcaciones del programa en total.
+
+[Figura: Lectura de una digital Bit-Combination signal]
+
+Para crear más bifurcaciones con 4 puertos de entrada, puede utilizarse la combinación de bits.
+
+En este caso, la sentencia [if] puede escribirse de la siguiente manera.
+
+[Figura: Lectura de una digital Bit-Combination signal]
+
+Sin embargo, al escribir así la sentencia if, hay que introducir mucho contenido.
+
+Además, pueden producirse errores al introducirlo, y modificar después el programa puede resultar poco eficiente.
+
+Para reducir estos inconvenientes, se ofrecen variables del sistema con el formato **SD_BIT_#_#**.
+
+El primer número es la entrada digital en la que empieza la lectura de la combinación de bits, y el segundo, la última entrada digital que se lee.
+
+Por ejemplo, **SD_BIT_0_3** es una variable que lee las entradas digitales 0 a 3 y guarda el resultado de la combinación de bits.
+
+Los nombres de variable disponibles son los siguientes.
+
+| Variable | Range |
+| SD_BIT_0_3 | 0 ~ 15 |
+| SD_BIT_0_7 | 0 ~ 255 |
+| SD_BIT_0_11 | 0 ~ 4095 |
+| SD_BIT_0_15 | 0 ~ 65535 |
+| SD_BIT_4_7 | 0 ~ 15 |
+| SD_BIT_8_11 | 0 ~ 15 |
+| SD_BIT_12_15 | 0 ~ 15 |
+
+En el siguiente ejemplo se combinan los bits de los puertos de entrada digital 0 a 3 y, si el resultado es 6, se genera una alarma.
+
+[Figura: Lectura de una digital Bit-Combination signal]

@@ -1,0 +1,64 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/switch_function
+
+# 스위치(Switch) 기능
+
+[그림]
+
+스위치문입니다. 조건에 따라 로봇이 다른 명령을 수행할 수 있도록 분기를 설정할 수 있습니다. Switch/case 문을 이용할 수 있습니다.
+
+스위치문 기능을 프로그램 Tree에 추가 후, 추가된 Switch 기능을 클릭해보면 아래와 같은 팝업 창이 뜹니다. 여기서 Switch 문이 동작할 기준 인자를 입력합니다.
+
+[그림]
+
+최초로 스위치문 생성시 default는 자동으로 생성됩니다. Case 문이 추가로 필요한 경우(Case 추가) 버튼을 이용하여 Case 문을 추가할 수 있습니다.
+
+추가된 Case 문을 클릭해 보면 아래와 같은 창이 뜨게 되고, Switch 문에 넣은 기준 인자를 판별하여 들어갈 Case 문 인자를 이 창에 입력하면 됩니다.
+
+[그림]
+
+## 1. 세부 설명
+
+### 1.1 Switch 사용 순서
+
+[그림: Switch 아이콘]
+
+특정 변수의 값에 따라 분기하는 기능입니다.
+
+Switch 변수의 값이 Case의 번호와 일치하면 해당 Case가 실행됩니다.
+
+Switch 기능을 사용하는 과정은 다음과 같습니다.
+
+1. 변수를 선언합니다. (예: switch_var = 0)
+2. Switch 변수를 선택합니다. (예: switch_var)
+3. Case를 추가합니다.
+4. Case 번호를 설정합니다.
+
+[그림: 프로그램 트리에 추가된 Switch]
+
+[그림: Switch Variable 입력란과 Add case 버튼]
+
+[그림: Case Number 설정 창]
+
+Case를 추가하면 Case 폴더가 생성됩니다.
+
+Case 폴더를 더블 탭하여 Case 번호를 설정합니다.
+
+프로그램이 Switch 구문에 도달하면, Switch 변수의 값과 일치하는 Case가 실행됩니다.
+
+[그림: Case별로 알람을 실행하는 Switch 프로그램]
+
+Switch 변수의 값이 1이면 Case 1이 실행됩니다.
+
+변수의 값이 2이면 Case 2가 실행됩니다.
+
+그 외의 경우에는 Case Default가 실행됩니다.
+
+예제 1021
+
+## 2. 따라 하기: 변수 값에 맞는 Case 실행하기
+
+위의 순서대로 만든 프로그램을 실행해, 변수 값에 맞는 Case가 실행되는지 확인합니다.
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_switch)에서 볼 수 있습니다.

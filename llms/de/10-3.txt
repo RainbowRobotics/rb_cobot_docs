@@ -1,0 +1,681 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_2_items/boot_up_output_action
+10.7.2 Boot-up Output/Action (Ausgabe/Aktion beim Hochfahren)
+
+# Boot-up Output/Action (Ausgabe/Aktion beim Hochfahren)
+
+[Abbildung]
+
+1. Legt die Digitalausgänge fest, die nach dem ersten Hochfahren der Steuerbox ausgegeben werden.
+
+Die hier eingestellten Anschlüsse geben unmittelbar nach Programmende die angegebenen Werte aus.
+
+2. - Just after ControlBox Boot-Up: Wählen Sie das User Script, das unmittelbar nach dem Hochfahren der Steuerbox ausgeführt wird.
+
+- Just after Activation Done: Wählen Sie das User Script, das unmittelbar nach der Aktivierung des Roboters ausgeführt wird.
+
+- Just after Real-Mode: Wählen Sie das User Script, das unmittelbar nach dem Wechsel in den Real-Modus ausgeführt wird.
+
+3. Speichert die geänderten Einstellungen.
+
+Beispiel 2022
+
+## 1. Schritt für Schritt: Vom Hochfahren bis zum Programmstart alles automatisieren
+
+Wenn Sie jedem der drei obigen Zeitpunkte ein Skript zuordnen, startet ein Programm allein durch das Einschalten der Stromversorgung.
+
+**Verwendete Funktionen:** Set-up › I/O 2 › Boot-Up Output/Action
+
+Dieser Abschnitt erklärt, wie das gewünschte User Script unmittelbar nach dem Hochfahren der Steuerbox, nach der Aktivierung des Roboters und nach dem Wechsel in den Real-Modus automatisch ausgeführt wird.
+
+### 1.1 Skript für jeden Zeitpunkt wählen
+
+Wählen Sie auf dem Bildschirm Set-up › I/O 2 › Boot-Up Output/Action das User Script für jeden Zeitpunkt.
+
+[Abbildung: Bildschirm Conditional Script Execution]
+
+1. **Just after Control Box Boot-Up**
+Wählen Sie das User Script, das unmittelbar nach dem Hochfahren der Steuerbox ausgeführt wird.
+2. **Just after Activation Done**
+Wählen Sie das User Script, das unmittelbar nach der Aktivierung des Roboters ausgeführt wird.
+3. **Just after Real-Mode**
+Wählen Sie das User Script, das unmittelbar nach dem Wechsel vom Simulationsmodus in den Real-Modus ausgeführt wird.
+
+### 1.2 Skripte zuweisen
+
+Dies sind die in dieser Anleitung verwendeten Beispiele aus [UI_Script].
+
+[Abbildung: Beschreibungen der Funktionen pgmode real, mc jall init und program_load_and_run(s)]
+
+| UI_Script | Beschreibung |
+|---|---|
+| pgmode real | Schaltet den Betriebsmodus des Roboters auf 'Real-Robot'. |
+| mc jall init | Versorgt den Roboterarm mit DC-Strom und aktiviert ihn mit Servo on. |
+| program_load_and_run(s) | Lädt ein gespeichertes Programm und führt es aus. Geben Sie den Programmdateinamen mit @ statt mit " ein.
+Bsp.: program_load_and_run(@my_project@) |
+
+Weisen Sie die Funktionen im Menü Set-up › System › User Script Command zu.
+
+[Abbildung: Bildschirm Conditional Script Execution]
+
+Weisen Sie im obigen Menü die gewünschte Funktion einer Nummer von 0 bis 9 zu. In diesem Beispiel sind sie wie folgt zugewiesen.
+
+- 0 : mc jall init
+- 1 : pgmode real
+- 2 : program_load_and_run(@my_project_11@)
+
+### 1.3 Automatischen Ablauf prüfen
+
+Nach Abschluss der Einrichtung läuft alles vom Hochfahren bis zum Ausführen des Programms automatisch ab.
+
+[Abbildung: Bildschirm Conditional Script Execution]
+
+1. **Just after Control Box Boot-Up** (User Script 0 · mc jall init)
+Nach dem Hochfahren der Steuerbox wird der Roboterarm automatisch mit Strom versorgt.
+2. **Just after Activation Done** (User Script 1 · pgmode real)
+Sobald der Roboterarm mit Strom versorgt ist, wird automatisch in den Real-Modus gewechselt.
+3. **Just after Real-Mode** (User Script 2 · program_load_and_run)
+Nach dem Wechsel in den Real-Modus wird das Programm „my_project_11“ ausgeführt.
+
+### 1.4 Startsignal einem Digitaleingang zuweisen
+
+VORSICHT
+
+Um die eingestellten Just-after-Funktionen auszuführen, muss I/O 1 › Conditional Script Exe Key zugewiesen werden.
+
+Weisen Sie I/O 1 › Conditional Script Exe Key zu.
+
+[Abbildung: Bildschirm Conditional Script Execution]
+
+1. **I/O 1 › Control Box Digital In Function Definition**
+Wählen Sie als zu ändernde Funktion H=Conditional Script Exe Key.
+2. **Din wählen**
+Weisen Sie die Funktion dem verdrahteten Anschluss zu. Die Nummer des Anschlusses muss nicht mit der Nummer des User Script übereinstimmen.
+3. **Signal aktivieren**
+In dieser Anleitung ist die Funktion dem Anschluss Din 15 zugewiesen. Ist Din 15 aktiv, wird der gesamte Ablauf vom Hochfahren der Steuerbox bis zum Ausführen des Programms durchgeführt.
+
+### 1.5 Ausführen und prüfen
+
+Im Video sehen Sie, wie das Programm nach dem Einschalten der Steuerbox automatisch ausgeführt wird.
+
+[Abbildung: Video]
+
+1. **Steuerbox einschalten**
+Schalten Sie den AC-Hauptschalter und den Druckschalter ein und lassen Sie das Signal Din 15 eingeschaltet.
+2. **Roboterarm aktivieren**
+Der Roboterarm wird mit DC-Strom versorgt und mit Servo on aktiviert.
+3. **In den Real-Modus wechseln**
+Unmittelbar nach der Aktivierung des Roboterarms wird automatisch in den Real-Modus gewechselt.
+4. **Programm ausführen**
+Das Programm mit dem eingestellten Dateinamen wird automatisch ausgeführt.
+
+Nach dem Einschalten laufen Aktivierung → Wechsel in den Real-Modus → Ausführen des Programms automatisch ab.
+
+[WARNUNG]
+Beim Ausführen des Beispiels in dieser Anleitung bewegt sich der Roboterarm mit der **maximalen Geschwindigkeit** der Speed-Bar.
+Das Programm wird auch dann **sofort ausgeführt**, wenn sich der Roboter nicht in der Home-Position befindet. Dies **kann gefährlich sein**. Vergewissern Sie sich daher vor der Ausführung unbedingt, dass die Umgebung des Roboters sicher ist.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_boot_up).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_2_items/tool_i_o_specialfunction
+10.7.3 Tool I/O SpecialFunction (Sonderfunktionen der Tool-E/A)
+
+# Tool I/O SpecialFunction (Sonderfunktionen der Tool-E/A)
+
+[Abbildung]
+
+1. Weisen Sie Tool Out 0 und 1 die gewünschten Funktionen zu.
+2. Weisen Sie Tool Input 0 bis 5 die gewünschten Funktionen zu.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/inbox_frame
+10.8 Inbox/Frame
+
+# Set-up (Inbox/Frame)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/inbox_frame_items/inbox
+10.8.1 Inbox (Bereichsprüfung)
+
+# Inbox (Bereichsprüfung)
+
+In diesem Abschnitt stellen Sie Größe und Position der Inbox ein.
+
+[Abbildung]
+
+1. Zeigt die Positionsinformationen der Inbox an. Die Position der Inbox bezieht sich auf das Koordinatensystem der Roboterarmbasis als Ursprung.
+2. Stellen Sie Mittelpunkt und Breite von Inbox 0 und Inbox 1 ein. Die Orientierung der Inbox kann nicht eingestellt werden.
+
+Referenzkoordinatensystem für die Einstellungen ist das Basiskoordinatensystem des Herstellers.
+3. Speichert die geänderten Einstellungen.
+
+## 1. Einzelheiten
+
+**Verwendete Funktionen:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Position und Größe der Inbox
+
+Position und Größe der Inbox können an zwei Stellen eingestellt werden: auf dem Bildschirm Setup und über das Symbol Set. Beide bieten dieselbe Funktion.
+
+**Setup - Inbox**
+
+[Abbildung: Bildschirm Inbox von Setup]
+
+Eingabebereich für Mittelpunkt und Größe der Boxen von Inbox 0 und 1.
+
+Das Koordinatensystem entspricht dem des Herstellers (Basiskoordinatensystem des Roboters).
+
+Speichert die Änderungen.
+
+**Make - Set - Inbox Size**
+
+[Abbildung: Einstellungsfenster Inbox Size von Set]
+
+[Abbildung: Symbol Set]
+
+Stellt Position und Größe der Inbox vorübergehend ein.
+
+Diese Funktion entspricht der unter Setup → Inbox eingestellten Inbox-Funktion.
+
+Nach Programmende gelten wieder die gespeicherten Standardwerte.
+
+**Zusammenhang zwischen Setup und Set**
+
+[Abbildung: Inbox-Einstellung ① in Setup und Einstellung Inbox Size ② im Programm]
+
+① und ② haben dieselbe Bedeutung. ① stellt Position und Größe der Inbox in Setup ein, ② im Programm.
+
+### 1.2 Zu prüfender Teil (Mode)
+
+**Make - Set - Inbox**
+
+Sie können die **Funktion Inbox Checking aktivieren**.
+
+Die Funktion Inbox Checking prüft, ob sich ein bestimmter Teil des Roboters in einem **vorab definierten Bereich (auf dem Bildschirm Setup oder mit der Funktion Set eingestellt)** befindet.
+
+Folgende Teile des Roboters können geprüft werden.
+
+[Abbildung: Fenster von Set zur Auswahl des Modus von Inbox Checking]
+
+- Ob sich die Mitte des Werkzeugflansches im festgelegten Bereich befindet
+- Ob sich der TCP im festgelegten Bereich befindet
+- Ob sich ein Teil des Greifers (Tool Box) im festgelegten Bereich befindet
+- Alle oben genannten Punkte
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Abbildung: In der Variablenüberwachung angezeigter Wert von SD_INBOX_CHECK_MODE]
+
+Diese Variable zeigt den Inbox-Modus an, der bei Verwendung der Funktion Inbox eingestellt ist.
+
+- 0: Keine Prüfung
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Prüfergebnis verwenden
+
+**Als Variable verwenden**
+
+Größe und Position der Box können Sie auf dem Bildschirm Inbox des Setup-Modus (oder mit der Funktion Set) einstellen.
+
+Nach dem Aktivieren der Funktion Inbox Checking können Sie den Wert in Funktionen wie Script und If verwenden.
+
+Wählen Sie unter 'Type' „Shared Data“. Unter „List“ steht dann die Variable **SD_INBOX_TRAP_FLAG_0** (Inbox 0) bzw. **SD_INBOX_TRAP_FLAG_1** (Inbox 1) zur Verfügung.
+
+[Abbildung: Abbildung, in der SD_INBOX_TRAP_FLAG_1 TRUE wird, wenn sich das Roboterwerkzeug in Inbox 1 befindet, und Bildschirm zur Auswahl dieser Variablen unter List in der Eingabehilfe von Script]
+
+**Über einen Digitalausgang prüfen (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Abbildung: Einstellungen auf dem Bildschirm I/O, die den Inbox-Zustand einem Digitalausgang zuweisen]
+
+Der Zustand der Inbox kann über einen Digitalausgang geprüft werden.
+
+Beispiel 1016
+
+## 2. Schritt für Schritt: Digitalausgang innerhalb der Inbox einschalten
+
+Verwenden Sie alle obigen Einstellungen. In diesem Programm bewegt sich der Roboter zwischen zwei Punkten hin und her. Beim Eintritt in Inbox 0 wird der Digitalausgang 0 eingeschaltet, beim Eintritt in Inbox 1 der Digitalausgang 1.
+
+### 2.1 Programm erstellen
+
+1. Fügen Sie Set im Abschnitt vor dem Programmstart (PreProgram) ein und stellen Sie Mode von Inbox 0 und 1 auf Check Tool Flange Center.
+2. Stellen Sie Position und Größe von Inbox 0 und 1 mit Inbox Size von Set ein.
+3. Fügen Sie Move J in Repeat ein und erstellen Sie die 2 Punkte, zwischen denen sich der Roboter bewegt.
+4. Fügen Sie If in das Repeat eines General Thread ein. Bei SD_INBOX_TRAP_FLAG_0 == true geben Sie an D.Out 0 H aus, andernfalls L.
+5. Geben Sie auf dieselbe Weise bei SD_INBOX_TRAP_FLAG_1 == true an D.Out 1 H aus, andernfalls L.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/inbox_frame_items/user_coordinate
+10.8.2 User Coordinate (Benutzerkoordinatensystem)
+
+# User Coordinate (Benutzerkoordinatensystem)
+
+In diesem Abschnitt stellen Sie ein benutzerdefiniertes Koordinatensystem (User-Coordinate) ein.
+
+[Abbildung]
+
+1. Zeigt die Informationen des aktuellen benutzerdefinierten Koordinatensystems an. Die Angaben beziehen sich auf das Basiskoordinatensystem des Herstellers.
+2. Das Benutzerkoordinatensystem kann auf zwei Arten eingestellt werden.
+## 1. Einzelheiten
+
+### 1.1 Method 1
+
+Ändern Sie die Einstellungen des benutzerdefinierten Koordinatensystems. Insgesamt können 3 Benutzerkoordinatensysteme eingestellt werden.
+
+Ursprung der Koordinaten ist jeweils das Referenzkoordinatensystem der Roboterarmbasis.
+
+Stellen Sie das Koordinatensystem mit 3 Punkten ein.
+
+- Punkt 1 (P1) ist der Ursprung des Benutzerkoordinatensystems.
+
+- Punkt 2 (P2) ist ein beliebiger Punkt auf der X-Achse des Benutzerkoordinatensystems. P2 sollte möglichst weit von P1 entfernt sein.
+
+- Punkt 3 (P3) ist ein beliebiger Punkt auf der XY-Ebene des Benutzerkoordinatensystems. Punkt 3 bestimmt die Richtung der Z-Achse.
+
+### 1.2 Method 2
+
+Mit dieser Funktion geben Sie die Werte eines Benutzerkoordinatensystems direkt ein.
+
+Sie können also die gewünschten Werte direkt angeben, ohne das Benutzerkoordinatensystem zu teachen.
+
+### 1.3 Was ist ein Benutzerkoordinatensystem?
+
+[Abbildung: Bildschirm zum Bewegen des TCP bezogen auf das Benutzerkoordinatensystem in User jog]
+
+Die TCP-Position kann bezogen auf ein benutzerdefiniertes Koordinatensystem (User Coordinate) bewegt werden.
+
+Das Benutzerkoordinatensystem kann an die eigenen Einstellungen angepasst werden.
+
+Standardmäßig entspricht das Benutzerkoordinatensystem dem Basiskoordinatensystem des Roboters.
+
+[Abbildung: Bildschirm Coordinate in Setup]
+
+- Das Benutzerkoordinatensystem kann über das Menü Coordinate auf dem Bildschirm Setup oder mit der Funktion Setting auf dem Bildschirm Make eingestellt werden.
+- Es können bis zu drei Benutzerkoordinatensysteme eingestellt und verwendet werden.
+
+### 1.4 Im Setup einstellen
+
+**Set up - Coordinate**
+
+[Abbildung: Bildschirm Coordinate: ① aktuelle Einstellungen und ② Einstellungen ändern]
+
+- **①**: Zeigt die aktuell eingestellten Benutzerkoordinatensysteme.
+
+Diese Koordinaten beziehen sich auf das Basiskoordinatensystem des Herstellers.
+- **②**: Stellt ein Benutzerkoordinatensystem ein.
+
+Ein Benutzerkoordinatensystem kann mit dem Drei-Punkt-Verfahren (Method 1) oder über Position und Orientierung (Method 2) definiert werden.
+
+### 1.5 In einem Programm einstellen
+
+**Make – Setting – User Coordinate**
+
+[Abbildung: Fenster User Coordinate in Setting]
+
+Liegen die drei Punkte nah beieinander, summieren sich Fehler und das Benutzerkoordinatensystem wird nicht genau eingestellt.
+
+Für ein genaues Benutzerkoordinatensystem empfehlen wir, die drei Punkte möglichst weit voneinander entfernt zu wählen.
+
+Speichern Sie jeden Punkt mit der Schaltfläche 'Get'.
+
+[Abbildung: Vergleich von nah beieinander und weit auseinander liegenden Punkten]
+
+[Abbildung: Fenster Point mit dem Typ User Coordinate]
+
+Option User Coordinate von Point
+
+Drücken Sie die Schaltfläche Get, um die aktuelle Pose und Position des Roboters bezogen auf das gewählte Koordinatensystem zu übernehmen.
+
+Wählen Sie in diesem Auswahlfeld das als Referenz zu verwendende Benutzerkoordinatensystem.
+
+Die Option User Coordinate ähnelt Variable, ermöglicht aber das Festlegen von Zielpunkten bezogen auf ein vorab definiertes Benutzerkoordinatensystem. Auch Variablen können eingegeben werden.
+
+Beispiel 1015
+
+## 2. Schritt für Schritt: Bewegungen bezogen auf ein Benutzerkoordinatensystem
+
+Speichern Sie Punkte bezogen auf das oben eingestellte Benutzerkoordinatensystem, führen Sie das Programm aus und beobachten Sie, wie sich der Roboter bewegt.
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_coordinate).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface
+10.9 Interface
+
+# Set-up (Interface)
+
+Nehmen Sie die für den Betrieb von Roboter und UI erforderlichen Einstellungen vor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface_items/general_setting
+10.9.1 General Setting (Allgemeine Einstellungen)
+
+# General Setting (Allgemeine Einstellungen)
+
+[Abbildung]
+
+1. Geben Sie die Anzahl der Wiederholungen auf dem Bildschirm Play ein.
+2. Legt fest, ob die Funktion Sicherheitsschieberegler auf dem Bildschirm Make verwendet wird.
+
+Bei aktiviertem Sicherheitsschieberegler kehrt die Speed-Bar auf 0 zurück, sobald die Hand vom Bildschirm genommen wird.
+
+Bei deaktiviertem Sicherheitsschieberegler kann die Speed-Bar auf den gewünschten Wert eingestellt werden. Die Einstellung bleibt auch dann erhalten, wenn die Hand vom Bildschirm genommen wird.
+3. Stellt die Geschwindigkeit ein, die bei aktivierter Option Smooth der Funktion Jog auf dem Bildschirm Make verwendet wird.
+4. Legt fest, ob die Schaltfläche für die automatische Rotationsausrichtung unten in der Funktion Jog auf dem Bildschirm Make angezeigt wird.
+5. Stellt den Bewegungsbetrag bei aktivierter Option Tick der Funktion Jog auf dem Bildschirm Make ein.
+6. Begrenzt den oberen Wert der Speed-Bar der UI.
+7. Stellt die Empfindlichkeit der Handführung für jedes Gelenk ein. Je höher die Empfindlichkeit, desto weniger Kraft ist zum manuellen Bewegen des Roboters nötig.
+8. Legt die Funktion der Play-Taste an dem vom Hersteller gelieferten Jog-/Not-Halt-Gerät fest.
+9. Legt die Standardeinstellungen für Bewegungen auf dem Bildschirm Make fest.
+10. Legt fest, ob die Schaltfläche für die automatische Rotationsausrichtung unten in der Funktion Jog auf dem Bildschirm Make angezeigt wird.
+11. Aktiviert oder deaktiviert die Schaltfläche No Arc auf dem Bildschirm Make.
+12. Speichert die geänderten Einstellungen.
+
+Beispiel 2017
+
+## 1. Schritt für Schritt: Werkzeug mit der Schaltfläche Auto Orientation ausrichten
+
+Verwenden Sie diese Schaltfläche, wenn sich der Werkzeugwinkel mit dem Jog nur schwer genau einstellen lässt. Aktivieren Sie die Schaltfläche auf dem Bildschirm Interface und prüfen Sie, wie sich der Winkel ändert.
+
+**Verwendete Funktionen:** Set-up › Interface
+
+### 1.1 Schaltfläche aktivieren
+
+[Abbildung: Bildschirm der Schaltfläche für die automatische Ausrichtung]
+
+Diese Schaltfläche richtet den Roboterarm automatisch auf das nächstgelegene Vielfache von 45° (0°, 45°, 90°, 135° ..) im globalen Koordinatensystem aus.
+
+[Abbildung: Bildschirm der Schaltfläche für die automatische Ausrichtung]
+
+Wenn Sie die Schaltfläche für die automatische Ausrichtung unter Set-up › Interface aktivieren, steht sie auf der Seite Make zur Verfügung.
+
+### 1.2 Vor und nach dem Drücken der Schaltfläche vergleichen
+
+Die Orientierung wird automatisch auf das nächstgelegene Vielfache von 45° ausgerichtet, etwa 0°, 45°, 90° und 135°. Jedes Beispiel zeigt den Bildschirm vor (links) und nach (rechts) dem Drücken der Schaltfläche.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RX = 85.37° und RZ = 89.81° innerhalb des Toleranzbereichs von 10° um 90° und wurden daher auf 90° ausgerichtet. RY = 12.15° liegt außerhalb des Toleranzbereichs von 10° und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RY = -7.20° und RZ = 82.39° innerhalb des Toleranzbereichs von 10° um 0° bzw. 90° und wurden daher ausgerichtet. RX = 56.48° liegt außerhalb des Toleranzbereichs und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RX = 83.30° und RZ = 133.87° innerhalb des Toleranzbereichs von 10° um 90° bzw. 135° und wurden daher ausgerichtet. RY = 11.79° liegt außerhalb des Toleranzbereichs und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RX = 80.02° und RZ = 92.07° innerhalb des Toleranzbereichs von 10° um 90° und wurden daher ausgerichtet. RY = 15.52° liegt außerhalb des Toleranzbereichs und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RY = -5.41° und RZ = 86.91° innerhalb des Toleranzbereichs von 10° um 0° bzw. 90° und wurden daher ausgerichtet. RX = 114.37° liegt außerhalb des Toleranzbereichs und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegt RX = 50.69° innerhalb des Toleranzbereichs von 10° um 45° und wurde daher ausgerichtet. RY = -12.50° und RZ = 74.24° liegen außerhalb des Toleranzbereichs und wurden nicht ausgerichtet.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_auto_orientation_alignment_button).
+
+Beispiel 3008
+
+## 2. Schritt für Schritt: Orientierungs-Jog sperren (Orientation Jog Lock)
+
+Damit bleibt die Werkzeugorientierung unverändert, wenn nur die Position bewegt werden soll. Aktivieren Sie die Funktion auf dem Bildschirm Interface und sperren Sie die Orientierung dann auf dem Jog-Bildschirm.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Bei aktiviertem Orientation Jog Lock ist der Orientierungs-Jog gesperrt.
+
+So verwenden Sie Orientation Jog Lock:
+
+1. Öffnen Sie Setup › Interface.
+2. Aktivieren Sie die Schaltfläche Orientation Jog Lock.
+3. Klicken Sie auf die Schaltfläche Save.
+
+Diese Funktion schränkt Orientierungsänderungen in Global, Local und User Jog ein.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Bei aktivierter Funktion erscheint links vom Orientierungs-Jog ein Schlosssymbol.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Klicken Sie auf das Schlosssymbol, um den Rotations-Jog zu sperren.
+
+Rechts in der obigen Abbildung ist der Bildschirm im gesperrten Zustand zu sehen.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_jog_lock).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface_items/handcontroller_function
+10.9.2 HandController Function (Handbediengerät)
+
+# HandController Function (Handbediengerät)
+
+VORSICHT
+
+- Verwenden Sie das Handbediengerät aus Sicherheitsgründen möglichst im Zustand Mounted (verbunden).
+
+[Abbildung]
+
+1.  Prüfen Sie die Einstellwerte der zusätzlichen Funktionstasten unterhalb des Not-Halt-Tasters.
+
+    Beim Drücken einer zusätzlichen Funktionstaste leuchtet die entsprechende Tastennummer auf. So können Sie prüfen, ob die UI richtig funktioniert.
+2.  - **Change Button Functions**: Weist jeder Taste eine Funktion zu.
+
+     - **Hand Controller Attachment Status**: Legt fest, ob das Handbediengerät bei aktiviertem Roboterarm verwendet wird.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface_items/ethernet_ip_profinet_opc_ua
+10.9.3 EtherNet/IP, ProfiNet, OPC-UA
+
+# EtherNet/IP, ProfiNet, OPC-UA
+
+[Abbildung]
+
+1. Aktiviert oder deaktiviert die Funktion Ethernet/IP Adapter und zeigt den aktuellen Status an.
+2. Aktiviert oder deaktiviert die Funktion ProfiNet Device und zeigt den aktuellen Status an.
+3. Aktiviert oder deaktiviert die Funktion OPC-UA Server.
+4. Aktiviert oder deaktiviert die Funktion REST API Server.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface_items/onrobot_box
+10.9.4 OnRobot Box
+
+# OnRobot Box
+
+[Abbildung]
+
+1. Stellen Sie die IP-Adresse für die Einrichtung der OnRobot Box ein.
+
+Beispiel 3006
+
+## 1. Schritt für Schritt: Werkstücke und Landmarken mit OnRobot Eye finden
+
+**Verwendete Funktionen:** Interface (OnRobot Eye)
+
+In diesem Beispiel installieren Sie die Kamera OnRobot Eye, finden Werkstücke und Landmarken und bewegen den Roboter. Die Kamera muss nur einmal zu Beginn eingerichtet werden.
+
+### 1.1 OnRobot Eye einrichten
+
+1. Verbinden Sie die Eye Box mit dem PC.
+2. Öffnen Sie einen Browser und rufen Sie 192.168.1.1 auf.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+3. Geben Sie USERNAME und PASSWORD der Erstanmeldung ein. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+4. Wählen Sie Eyes.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+5. Prüfen Sie die Geräteinformationen.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+6. Prüfen Sie die Mounting Settings. Wählen Sie als Roboter-[Model] → HANWHA(NONE) (RB wird demnächst ergänzt.)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+7. Prüfen Sie die Mounting Settings.
+Wählen Sie die Montageposition der Kamera → ROBOT (wenn die Kamera mit der speziellen Halterung am Roboter montiert ist)
+Wählen Sie die Montageposition der Kamera → EXTERNAL (wenn die Kamera nicht am Roboter montiert ist)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+8. Prüfen Sie die Mounting Settings. Wählen Sie Drehung und Neigung entsprechend der Einbaurichtung der Kamera.
+9. Speichern Sie die Montageeinstellungen.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+### 1.2 Inspection einrichten
+
+**Kameraansicht einrichten**
+
+1. Öffnen Sie Inspection – Camera View – ADD NEW CAMERA VIEW oder ADD NEW CLOSE-UP CAMERA VIEW. Wählen Sie je nach Sichtfeld eine der beiden Optionen. Diese Anleitung verwendet Close-up Camera View.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+2. Bringen Sie den Roboter in Position.
+3. Stellen Sie Exposure (Belichtung) ein.
+4. Stellen Sie Color White Balance (Weißabgleich) ein.
+5. Platzieren Sie die Landmark, sobald die Bildqualität ausreicht. (Dadurch wird die Schaltfläche NEXT aktiviert.)
+6. Klicken Sie auf die Schaltfläche NEXT, um die Kalibrierung der Kameraansicht abzuschließen.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+7. Entfernen Sie die Landmark. (Dadurch wird die Schaltfläche NEXT aktiviert.)
+8. Klicken Sie auf die Schaltfläche NEXT, um die Einstellung des Hintergrunds abzuschließen.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+9. Senden Sie die aktuelle Pose des Roboters über die UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (Dadurch erkennt die Eye Box die Basiskoordinaten des RB und die Schaltfläche NEXT wird aktiviert.)
+10. Klicken Sie auf die Schaltfläche NEXT.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+11. Geben Sie der Kameraansicht einen Namen und speichern Sie sie.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+**Werkstück einrichten**
+
+1. Öffnen Sie Inspection → Workpiece.
+2. Wählen Sie die zu verwendende Kameraansicht.
+3. Passen Sie die Einstellungen an das Werkstück an.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+4. Geben Sie den Werkstücknamen ein und klicken Sie auf Save.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+**Task einrichten**
+
+1. Öffnen Sie Inspection → Task.
+2. Klicken Sie auf ADD NEW TASK.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+3. Wählen Sie die zu den Merkmalen des Werkstücks passende Method.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+4. Geben Sie den Namen des Task ein.
+5. Klicken Sie auf die Schaltfläche NEXT.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+6. Wählen Sie die zu verwendende Kameraansicht.
+7. Prüfen Sie bei Bedarf die Parameter.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+### 1.3 Inspection-Befehle
+
+**OnRobot Eye – Verbindungseinstellungen**
+
+Die Standard-IP-Adresse von OnRobot Eye ist 192.168.1.1.
+
+[Abbildung: Bildschirm Funktion - Inspection]
+
+**OnRobot Eye – Send Command**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Abbildung: Bildschirm Funktion - Inspection]
+
+**OnRobot Eye – Detect Object**
+
+Wählen Sie den Task anhand der Task number.
+
+[Abbildung: Bildschirm Funktion - Inspection]
+[Abbildung: Bildschirm Funktion - Inspection]
+
+### 1.4 Inspection-Beispiel ausführen
+
+[Abbildung: Video]
+
+1. Connect
+2. Roboterpose senden (nicht erforderlich)
+3. Detect-Signal in der inneren Schleife wiederholt senden, bis ein Werkstück erkannt wird
+4. Zur x-, y-Position des erkannten Werkstücks fahren
+5. In die Home-Pose fahren.
+
+### 1.5 Landmark-Befehle
+
+1. Wählen Sie die Funktion Detect Object und stellen Sie **Task number auf 255**.
+2. Diese Funktion gibt die Mittelpunktkoordinaten der OnRobot Landmark zurück.
+3. **Die aktuelle Pose des Roboters muss vorab** gesendet werden. (Dadurch kann die OnRobot Box die Mittelpunktkoordinaten der Landmark bezogen auf das Basiskoordinatensystem des Roboters berechnen.)
+
+VORSICHT
+
+Für die Landmark-Erkennung muss Inspection nicht eingerichtet werden. Die aktuelle Pose des Roboters muss jedoch vorab gesendet werden.
+
+[Abbildung: Bildschirm Funktion - Landmark]
+
+### 1.6 Landmark-Beispiel ausführen
+
+[Abbildung: Video]
+
+1. Connect
+2. Aktuelle Pose des Roboters vorab senden
+3. Wird Task number von Detect Object auf 255 eingestellt, erkennt das Eye die Landmark.
+4. Wird die Landmark erkannt, endet die innere Schleife.
+5. Ein Benutzerkoordinatensystem auf Basis der Landmark erstellen.
+6. 3 Punkte bezogen auf das Benutzerkoordinatensystem anfahren.
+7. In die Home-Pose fahren.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices
+10.10 Devices
+
+# Set-up (Devices)
+
+Hier richten Sie an den Roboter angeschlossene Zusatzgeräte (Devices) ein.

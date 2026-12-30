@@ -1,0 +1,635 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting
+Nach Symptom suchen
+
+# Nach Symptom suchen
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection
+Verbindung und Hochfahren
+
+# Verbindung und Hochfahren
+
+Wählen Sie unten das Thema, das Sie prüfen möchten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/no-power
+Steuerbox lässt sich nicht einschalten
+
+# Steuerbox lässt sich nicht einschalten
+
+Die Steuerbox lässt sich nicht einschalten. Prüfen Sie zuerst anhand des LCDs und des Lüftergeräuschs, ob die Steuerbox mit Strom versorgt wird.
+
+## Zuerst prüfen: LCD und Lüftergeräusch
+
+Schalten Sie die Stromversorgung ein, prüfen Sie, ob das LCD leuchtet, und achten Sie auf den Lüfter der Steuerbox.
+
+[Abbildung: LCD-Anzeige. Zeile 1 zeigt den Systemstatus, Zeile 2 Bewegung und Status des Roboters.]
+
+### Wenn das LCD leuchtet oder der Lüfter zu hören ist
+
+Siehe [Bleibt bei „Please Wait“ stehen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/please-wait).
+
+### Wenn beides nicht der Fall ist
+
+Die Steuerbox wird möglicherweise nicht mit Strom versorgt.
+
+1. Prüfen Sie, ob der Netzschalter an der Unterseite der Steuerbox auf ON steht.
+
+[Abbildung: Netzschalter an der Unterseite der Steuerbox]
+
+2. Richten Sie das Netzkabel richtig aus und stecken Sie es vollständig ein.
+
+[Abbildung: Richten Sie den Stecker des Netzkabels richtig aus und stecken Sie ihn vollständig ein.]
+
+3. Prüfen Sie, ob am Leitungsschutzschalter und an der Steckdose Spannung anliegt. Prüfen Sie bei DC-Modellen die Batterie und das Netzteil.
+
+Zugehörige Handbuchseiten: [Steuerbox ein- und ausschalten](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/start/control_box_on_off)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-boot-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/please-wait
+Bleibt bei „Please Wait“ stehen
+
+# Bleibt bei „Please Wait“ stehen
+
+Das LCD der Steuerbox zeigt dauerhaft „Please Wait“ an und es geht nicht weiter. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Leuchte des Hauptschalters
+
+Sehen Sie nach, ob der Hauptschalter an der Oberseite der Steuerbox leuchtet.
+
+### Wenn der Schalter nicht leuchtet
+
+Der interne PC ist möglicherweise nicht eingeschaltet.
+
+1. Drücken Sie den Hauptschalter an der Oberseite, um ihn einzuschalten. Bei manchen Modellen muss dieser Schalter nach dem Einschalten an der Unterseite gesondert gedrückt werden.
+
+[Abbildung: Hauptschalter an der Oberseite. Das Hochfahren ist abgeschlossen, wenn das LCD von „Please Wait“ zu „default“ wechselt.]
+
+2. Warten Sie, bis das LCD zu „default“ oder zum Namen der Arbeitsdatei wechselt.
+
+### Wenn der Schalter leuchtet
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Dauer des Hochfahrens
+
+Warten Sie etwa 10 Minuten und prüfen Sie, ob das LCD zu „default“ oder zum Namen der Arbeitsdatei wechselt.
+
+Nach dem Einschalten zeigt das LCD „Please Wait“ an, während der interne PC hochfährt, und wechselt zu „default“ oder zum Namen der Arbeitsdatei, sobald er bereit ist. Dies kann einige Minuten dauern.
+
+### Wenn die Anzeige nach einiger Zeit wechselt
+
+Die Steuerbox fährt hoch, braucht aber lange.
+
+1. Sie können sie weiter verwenden.
+2. Dauert es deutlich länger als früher, müssen möglicherweise die interne Batterie oder das Speichermedium überprüft werden.
+
+### Wenn „Please Wait“ stehen bleibt
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Hochfahren ohne USB- und LAN-Kabel
+
+Prüfen Sie, ob die Steuerbox hochfährt, wenn Sie alle USB- und LAN-Kabel abziehen und sie wieder einschalten.
+
+[Schalten Sie die Stromversorgung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down), ziehen Sie die Kabel ab, warten Sie einen Moment und schalten Sie wieder ein.
+
+### Wenn sie hochfährt
+
+Die Ursache ist möglicherweise ein angeschlossenes Peripheriegerät oder ein Kabel.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+2. Schließen Sie nur ein Kabel an und schalten Sie wieder ein.
+3. Schließen Sie die Kabel auf dieselbe Weise einzeln nacheinander an, bis Sie das verursachende Gerät oder Kabel gefunden haben, und entfernen Sie es.
+
+### Wenn sich nichts ändert
+
+Siehe [Startbildschirm an einem Monitor prüfen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/boot-monitor). Wenn Sie keinen Monitor haben, gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Was unmittelbar davor geschah
+
+Folgen Sie den Schritten, die zu dem passen, was unmittelbar vor dem Problem geschah.
+
+### Wenn die Steuerbox lange ausgeschaltet war oder der Strom ausgefallen ist
+
+Die Batterie, die die Einstellungen des internen PCs speichert, ist möglicherweise leer.
+
+VORSICHT
+
+Dies kann bei älteren Steuerboxen (CB02, CB03) vorkommen.
+
+1. Schließen Sie eine Tastatur an einen USB-Port der Steuerbox an.
+2. Drücken Sie F1 und prüfen Sie, ob sich die LCD-Anzeige ändert.
+3. Ändert sich die LCD-Anzeige nicht, drücken Sie F10, um zu speichern und zu beenden. Ändern Sie keine anderen Einstellungen.
+4. Prüfen Sie, ob das LCD zu „default“ oder zum Namen der Arbeitsdatei wechselt.
+5. Auch wenn die Steuerbox hochfährt, kann dasselbe Problem bei jedem Einschalten erneut auftreten. Muss die interne Batterie ausgetauscht werden, beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn Sie die Software aktualisiert haben
+
+Das Update wurde möglicherweise nicht normal abgeschlossen.
+
+Schalten Sie die Stromversorgung nicht wiederholt aus und ein. Teilen Sie uns mit, auf welche Version Sie aktualisiert haben. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn nichts Besonderes vorgefallen ist
+
+Das interne Speichermedium, die Platine und die Kommunikationskabel müssen überprüft werden.
+
+Senden Sie ein Foto des LCDs und teilen Sie uns mit, ob die Schalterlampe leuchtete und der Lüfter zu hören war. Geben Sie die Seriennummern von Roboterarm und Steuerbox an. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-boot-q2).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/boot-monitor
+Startbildschirm an einem Monitor prüfen
+
+# Startbildschirm an einem Monitor prüfen
+
+Bleibt die Steuerbox bei „Please Wait“ stehen, können Sie einen HDMI-Monitor anschließen und den Startbildschirm prüfen.
+
+## Zuerst prüfen: Anzeige auf dem Monitor
+
+[Schalten Sie die Stromversorgung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down) und schließen Sie einen HDMI-Monitor an. Schalten Sie zuerst den Monitor und dann die Steuerbox ein.
+
+### Wenn eine Aufforderung zum Drücken von F1 oder ein Einstellungsbildschirm (BIOS) angezeigt wird
+
+Die Batterie, die die Einstellungen des internen PCs speichert, ist möglicherweise leer.
+
+VORSICHT
+
+Dies kann bei älteren Steuerboxen (CB02, CB03) vorkommen.
+
+1. Schließen Sie eine Tastatur an einen USB-Port der Steuerbox an.
+
+2. Drücken Sie F1 und prüfen Sie, ob sich die LCD-Anzeige ändert.
+
+3. Ändert sich die LCD-Anzeige nicht, drücken Sie F10, um zu speichern und zu beenden. Ändern Sie keine anderen Einstellungen.
+
+4. Prüfen Sie, ob das LCD zu „default“ oder zum Namen der Arbeitsdatei wechselt.
+
+[Abbildung: Hauptschalter an der Oberseite. Das Hochfahren ist abgeschlossen, wenn das LCD von „Please Wait“ zu „default“ wechselt.]
+
+5. Auch wenn die Steuerbox hochfährt, kann dasselbe Problem bei jedem Einschalten erneut auftreten. Muss die interne Batterie ausgetauscht werden, beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn ein anderer Text oder ein Fehlerbildschirm angezeigt wird
+
+Wir müssen prüfen, was der Monitor anzeigt.
+
+Machen Sie ein Foto des Monitorbildschirms und geben Sie die Seriennummer der Steuerbox an. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn nichts angezeigt wird
+
+Der interne PC schaltet sich möglicherweise nicht ein.
+
+Senden Sie ein Foto des LCDs und teilen Sie uns mit, ob die Schalterlampe leuchtete und der Lüfter zu hören war. Geben Sie die Seriennummer der Steuerbox an. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn Sie keinen Monitor haben
+
+Gehen Sie zu Prüfung 4 unter [Bleibt bei „Please Wait“ stehen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/please-wait).
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-boot-hdmi).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/usb-connection
+USB-Verbindung des Tablets schlägt fehl
+
+# USB-Verbindung des Tablets schlägt fehl
+
+Das Tablet verbindet sich nicht über USB mit der Steuerbox. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. LCD der Steuerbox
+
+Prüfen Sie am LCD, ob die Steuerbox vollständig hochgefahren ist.
+
+[Abbildung: Hauptschalter an der Oberseite. Das Hochfahren ist abgeschlossen, wenn das LCD von „Please Wait“ zu „default“ wechselt.]
+
+### Wenn eine Meldung zu „USB Permission“ angezeigt wird
+
+Möglicherweise wurde das USB-Debugging auf dem Tablet nicht zugelassen.
+
+1. Ziehen Sie das USB-Kabel vom Tablet ab und drücken Sie in den Entwickleroptionen auf „USB-Debugging-Autorisierungen aufheben“.
+
+[Abbildung: „USB-Debugging-Autorisierungen aufheben“]
+
+2. Schalten Sie das USB-Debugging aus und wieder ein.
+
+[Abbildung: „USB-Debugging“ in den Entwickleroptionen]
+
+3. Stecken Sie das Kabel wieder ein. Aktivieren Sie im angezeigten Dialog „Immer von diesem Computer zulassen“ und tippen Sie auf „Zulassen“.
+
+[Abbildung: Aktivieren Sie „Immer von diesem Computer zulassen“ und tippen Sie auf „Zulassen“.]
+
+Zugehörige Handbuchseiten: [Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting)
+
+### Wenn „Please Wait“ angezeigt wird
+
+Siehe [Bleibt bei „Please Wait“ stehen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/please-wait).
+
+### Wenn „default“ oder der Name der Arbeitsdatei angezeigt wird
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Zeitpunkt des Verbindungsfehlers
+
+Prüfen Sie, ob überhaupt keine Verbindung zustande kommt oder ob sie während der Nutzung abbricht.
+
+### Wenn überhaupt keine Verbindung zustande kommt
+
+Gehen Sie zu Prüfung 3.
+
+### Wenn die Verbindung während der Nutzung abbricht
+
+Siehe [Verbindung bricht während der Nutzung ab](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/connection-drop).
+
+## Prüfung 3. Anschluss des USB-Kabels
+
+Prüfen Sie, ob das USB-Kabel an beiden Enden vollständig eingesteckt ist und auch beim Bewegen fest sitzt.
+
+### Wenn es locker ist oder Sie nicht sicher sind
+
+Das USB-Kabel sitzt möglicherweise locker.
+
+1. Ziehen Sie das USB-Kabel am Tablet und an der Steuerbox ab und stecken Sie es wieder vollständig ein.
+
+[Abbildung: Verbinden Sie das Tablet mit dem USB-Port in der Steuerbox.]
+
+2. Prüfen Sie, dass das Kabel nicht geknickt, gequetscht oder locker ist.
+
+3. Verwenden Sie ein Verlängerungskabel oder einen USB-Hub, entfernen Sie diese und schließen Sie das Tablet direkt an.
+
+4. Manche Kabel können nur laden. Versuchen Sie es mit einem anderen Kabel, das die Datenübertragung unterstützt.
+
+### Wenn es fest eingesteckt ist
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. USB-Einstellungen des Tablets
+
+In den Entwickleroptionen muss die „Standard-USB-Konfiguration“ auf MIDI stehen und „USB-Debugging“ eingeschaltet sein.
+
+### Wenn die Einstellungen abweichen oder Sie nicht sicher sind
+
+Prüfen Sie die USB-Einstellungen des Tablets.
+
+1. Prüfen Sie, ob der Verbindungsmodus in der RB UI auf „USB connection“ steht.
+
+[Abbildung: Wählen Sie „USB connection“ als Verbindungsmodus.]
+
+2. Werden in den Tablet-Einstellungen keine Entwickleroptionen angezeigt, tippen Sie unter Tablet-Info > Softwareinformationen mindestens 7-mal auf „Buildnummer“.
+
+[Abbildung: „Buildnummer“ in den Softwareinformationen]
+
+3. Öffnen Sie auf dem Tablet Einstellungen > Entwickleroptionen > „Standard-USB-Konfiguration“.
+
+[Abbildung: „Standard-USB-Konfiguration“ in den Entwickleroptionen]
+
+4. Wählen Sie MIDI. Ist MIDI bereits ausgewählt, wählen Sie zuerst einen anderen Eintrag und dann wieder MIDI.
+
+[Abbildung: Wählen Sie MIDI.]
+
+5. Schalten Sie das USB-Debugging aus und wieder ein.
+
+6. Ziehen Sie das USB-Kabel ab und stecken Sie es wieder ein. Wählen Sie im angezeigten Dialog „Immer zulassen“. Dieser Dialog erscheint nur einmal beim ersten Verbinden.
+
+7. Kommt die Verbindung nicht sofort zustande, wiederholen Sie diese Schritte 2- bis 3-mal.
+
+Zugehörige Handbuchseiten: [Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting), [UI-Verbindung (USB)](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_usb)
+
+### Wenn die Einstellungen übereinstimmen
+
+Gehen Sie zu Prüfung 5.
+
+## Prüfung 5. Anderes Kabel oder Tablet
+
+Prüfen Sie, ob die Verbindung mit einem anderen Kabel oder Tablet zustande kommt.
+
+### Wenn die Verbindung zustande kommt
+
+Das Problem liegt möglicherweise am bisherigen Kabel oder Tablet.
+
+1. Verwenden Sie das Kabel oder Tablet, mit dem die Verbindung funktioniert.
+
+### Wenn weiterhin keine Verbindung zustande kommt
+
+Das Problem liegt möglicherweise an den Tablet-Einstellungen oder am USB-Port der Steuerbox.
+
+1. Versuchen Sie es an einem anderen USB-Port der Steuerbox.
+
+2. [Schalten Sie die Stromversorgung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down) und wieder ein. Versuchen Sie die Verbindung, sobald das LCD zu „default“ wechselt.
+
+3. Prüfen Sie die Tablet-Einstellungen noch einmal von Anfang an.
+
+4. Liegen die Versionen von UI und Steuerbox weit auseinander, kann die Verbindung instabil sein. Haben Sie ein Tablet, das sich verbindet, vergleichen Sie die beiden Versionen.
+
+[Abbildung: Versionen auf dem Hauptbildschirm. System ist die Version der Steuerbox, UI die Version der App.]
+
+Zugehörige Handbuchseiten: [Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting), [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-connection-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/connection-drop
+Verbindung bricht während der Nutzung ab
+
+# Verbindung bricht während der Nutzung ab
+
+Das Tablet verbindet sich, aber die Verbindung bricht während der Nutzung ab.
+
+## Was Sie tun können
+
+Möglicherweise ist der Kabelkontakt instabil oder Sie haben zu einer anderen App gewechselt.
+
+1. Ziehen Sie das USB-Kabel am Tablet und an der Steuerbox ab und stecken Sie es wieder vollständig ein.
+
+[Abbildung: Verbinden Sie das Tablet mit dem USB-Port in der Steuerbox.]
+
+2. Prüfen Sie, dass das Kabel nicht geknickt, gequetscht oder locker ist.
+
+3. Verwenden Sie ein Verlängerungskabel oder einen USB-Hub, entfernen Sie diese und schließen Sie das Tablet direkt an.
+
+4. Manche Kabel können nur laden. Versuchen Sie es mit einem anderen Kabel, das die Datenübertragung unterstützt.
+
+5. Bei WLAN oder LAN prüfen Sie auf dieselbe Weise das LAN-Kabel und die Stromversorgung des Routers.
+
+6. Lassen Sie die RB UI während der Arbeit auf dem Bildschirm geöffnet.
+
+Zugehörige Handbuchseiten: [Verbindungsabbruch des Tablet-PCs](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/tablet_pc_disconnection)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-connection-q2).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power
+Stromversorgung und Steuerbox
+
+# Stromversorgung und Steuerbox
+
+Wählen Sie unten das Thema, das Sie prüfen möchten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-off
+Stromversorgung schaltet sich während der Nutzung aus
+
+# Stromversorgung schaltet sich während der Nutzung aus
+
+Die Stromversorgung schaltet sich während der Nutzung des Roboters plötzlich aus. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Was sich ausgeschaltet hat
+
+Sehen Sie nach, ob sich nur der Roboterarm oder auch das LCD der Steuerbox ausgeschaltet hat.
+
+[Abbildung: LCD-Anzeige. Zeile 1 zeigt den Systemstatus, Zeile 2 Bewegung und Status des Roboters.]
+
+### Wenn sich alles einschließlich des LCDs ausgeschaltet hat
+
+Die Stromzufuhr zur Steuerbox wurde möglicherweise unterbrochen.
+
+1. Prüfen Sie, ob das Netzkabel vollständig eingesteckt ist.
+
+[Abbildung: Richten Sie den Stecker des Netzkabels richtig aus und stecken Sie ihn vollständig ein.]
+
+2. Prüfen Sie, ob der Leitungsschutzschalter ausgelöst hat.
+
+3. Prüfen Sie, ob sich die Steuerbox ausschaltet, wenn eine andere Maschine am selben Stromkreis eingeschaltet wird.
+
+### Wenn sich nur der Roboterarm ausgeschaltet hat
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Fehlercode in der RB UI
+
+Prüfen Sie, welcher Fehlercode in der RB UI angezeigt wird.
+
+M0 meldet, dass sich die Stromversorgung des Roboterarms ausgeschaltet hat.
+
+### Wenn nur M0 oder kein Code angezeigt wurde
+
+Gehen Sie zu Prüfung 3.
+
+### Wenn A97 oder M58 angezeigt wurde
+
+Siehe [Netzteilfehler (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/smps-error).
+
+### Wenn ein JAM-, BIG- oder CUR-Fehler angezeigt wurde
+
+Siehe [Überstromfehler eines Gelenks (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/cur-error).
+
+### Wenn ein HCT-Fehler angezeigt wurde
+
+Siehe [Überhitzung der Steuerbox (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/hct-error).
+
+### Wenn ein anderer Code angezeigt wurde
+
+Siehe [Roboterarm lässt sich nicht aktivieren (A-Codes)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/no-activation).
+
+## Prüfung 3. Angeschlossener Not-Halt und Sicherheitseinrichtungen
+
+Prüfen Sie, ob an der Steuerbox ein Not-Halt-Schalter, eine Sicherheitseinrichtung oder ein externes Abschaltsignal angeschlossen ist.
+
+### Wenn ein Gerät angeschlossen ist
+
+Möglicherweise hat ein schlechter Kontakt an einem Schalter oder in der Verdrahtung die Stromversorgung unterbrochen.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist. Verwendet Ihre Anlage eine Sicherheitseinrichtung wie einen Türschalter, ersetzen Sie diese nicht durch eine Kurzschlussbrücke.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Prüfen Sie, ob die Schrauben der Sicherheitsklemmen fest angezogen sind, und prüfen Sie die Verdrahtung.
+
+[Abbildung: Beispiel für einen angeschlossenen Türschalter]
+
+3. Prüfen Sie, dass kein Schalterstecker locker und kein Kabel gebrochen ist.
+
+4. Ist einem Digitaleingang eine Abschaltfunktion zugewiesen, prüfen Sie, ob dieses Signal anliegt.
+
+Zugehörige Handbuchseiten: [Konfiguration der Sicherheitseingänge](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_safety_input)
+
+### Wenn kein Gerät angeschlossen ist
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Bewegung beim Ausschalten
+
+Prüfen Sie, ob das Ausschalten nur bei einer bestimmten Bewegung auftritt, zum Beispiel beim Schrauben, Andrücken oder beim Betrieb des Werkzeugs.
+
+### Wenn es nur bei einer bestimmten Bewegung auftritt
+
+Die Ursache ist möglicherweise der Stoß oder die Last dieser Bewegung.
+
+1. Verringern Sie Andruckkraft und Geschwindigkeit.
+2. Prüfen Sie, ob die Stromaufnahme des Werkzeugs innerhalb des Grenzwerts der Steuerbox liegt.
+3. Führen Sie dieselbe Bewegung zur Prüfung erneut aus.
+
+### Wenn es jederzeit auftreten kann
+
+Die Logs müssen überprüft werden.
+
+Logs werden mit der Zeit gelöscht. Senden Sie die Logs direkt nach dem Ausschalten und notieren Sie den Zeitpunkt. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#power-off-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/smps-error
+Netzteilfehler (A97, M58)
+
+# Netzteilfehler (A97, M58)
+
+In der RB UI erscheint der Fehler A97 oder M58.
+
+## A97, A127~A129: Fehlerverlauf des Netzteils (SMPS)
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A97** Im SMPS-Netzteil der Steuerbox ist ein Verlauf von Überstrom oder Unterspannung gespeichert. Die Steuerbox muss neu gestartet werden. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller.
+- **A127** Im SMPS SWE12 der Steuerbox ist ein Verlauf von Überstrom oder Unterspannung gespeichert. Möglicherweise liegt ein Problem mit der Erdung der Steuerbox vor. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller.
+- **A128** Im SMPS SWE1 der Steuerbox ist ein Verlauf von Überstrom oder Unterspannung gespeichert. Möglicherweise liegt ein Problem mit der Erdung der Steuerbox vor. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller.
+- **A129** Im SMPS SWE2 der Steuerbox ist ein Verlauf von Überstrom oder Unterspannung gespeichert. Möglicherweise liegt ein Problem mit der Erdung der Steuerbox vor. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller.
+- **M58** SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+
+Im Netzteil (SMPS) ist möglicherweise ein Überstrom oder eine Unterspannung aufgetreten.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Lassen Sie die Stromversorgung mindestens 30 Minuten ausgeschaltet.
+
+3. Prüfen Sie, dass in der an die Steuerbox angeschlossenen 24V-Verdrahtung kein Kurzschluss vorliegt.
+
+[Abbildung: Klemmenanordnung der Steuerbox]
+
+4. Schalten Sie die Stromversorgung ein und aktivieren Sie den Roboter erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a97).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/hct-error
+Überhitzung der Steuerbox (HCT)
+
+# Überhitzung der Steuerbox (HCT)
+
+Die Steuerbox ist heiß und in der RB UI erscheint ein HCT-Fehler.
+
+## HCT: Überhitzung der Steuerbox
+
+- **HCT** Bei diesem Fehler wird HCT in der RB UI oder in den Logs angezeigt.
+
+Die Steuerbox ist möglicherweise überhitzt.
+
+VORSICHT
+
+Dies kann bei hoher Umgebungstemperatur oder nach einer starken Kollision vorkommen.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down). Schalten Sie auch den Netzschalter an der Unterseite aus.
+
+[Abbildung: Schalten Sie den Netzschalter an der Unterseite der Steuerbox aus.]
+
+2. Lassen Sie die Stromversorgung 30 bis 40 Minuten ausgeschaltet.
+
+3. Prüfen Sie die Temperatur um die Steuerbox. Die maximal zulässige Betriebstemperatur beträgt 50°C.
+
+4. Schalten Sie wieder ein und aktivieren Sie den Roboter.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+Zugehörige Handbuchseiten: [Betriebsumgebung](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/operating_environment)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-hct).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/fuse-a132
+Prüfung der 24V-Sicherung (A132)
+
+# Prüfung der 24V-Sicherung (A132)
+
+So prüfen Sie die 24V-Sicherung in der Steuerbox, wenn der Fehler A132 erscheint.
+
+## A52~A55, A132: Interne Stromversorgung oder Sicherung der Steuerbox
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A52** 48-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **A53** 24-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **A54** 12-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **A55** 5-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **A132** Die Statusdaten der E/A-Platine konnten nicht abgerufen werden. Prüfen Sie den Kabelanschluss der E/A-Platine. Die 24V-E/A-Sicherung ist möglicherweise unterbrochen oder defekt. Das 24V-SMPS der Steuerbox ist möglicherweise beschädigt.
+- **M68** 48-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **M69** 24-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **M70** 12-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **M71** 5-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+
+Möglicherweise liegt in der 24V-Verdrahtung ein Kurzschluss vor oder die Sicherung ist durchgebrannt.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist. Verwenden Sie keine Sicherung mit anderem Nennwert.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Suchen und beheben Sie Kurzschlüsse in der an die 24V-Klemmen angeschlossenen Verdrahtung. Beginnen Sie mit der zuletzt hinzugefügten oder geänderten Verdrahtung.
+
+3. Prüfen Sie, dass sich die Kurzschlussbrücken an FUSE und an den Klemmen für die externe Stromversorgung nicht gelöst haben.
+
+[Abbildung: Fehlerbildschirm A53 und Position der Sicherung und der Klemmen für die externe Stromversorgung]
+
+4. Prüfen Sie bei ausgeschalteter Stromversorgung, ob die 3A-Sicherung im Halter FUSE durchgebrannt ist.
+
+[Abbildung: FUSE (24V, 3A) und Klemmen für die externe Stromversorgung]
+
+5. Ist sie durchgebrannt, beheben Sie zuerst den Kurzschluss in der Verdrahtung und ersetzen Sie sie dann durch die gleiche 3A-Sicherung. Bleibt der Kurzschluss bestehen, kann auch die neue Sicherung durchbrennen.
+
+6. Schalten Sie die Stromversorgung ein und prüfen Sie erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a132).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/inner-comm
+Interner Kommunikationsfehler der Steuerbox (A50, A51)
+
+# Interner Kommunikationsfehler der Steuerbox (A50, A51)
+
+In der RB UI erscheint der Fehler A50 oder A51.
+
+## A50, A51: Interne Kommunikation der Steuerbox
+
+- **A50** L2C-Fehler der Steuerbox. Prüfen Sie das LAN-Kabel zwischen Steuer-PC und Kommunikations-Schnittstellenplatine.
+- **A51** Verbindungsfehler der SafetyMCU der Steuerbox. Wenden Sie sich an den Hersteller.
+- **M72** L2C-Fehler der Steuerbox. Prüfen Sie das LAN-Kabel zwischen Steuer-PC und Kommunikations-Schnittstellenplatine.
+- **M73** Verbindungsfehler der SafetyMCU der Steuerbox. Wenden Sie sich an den Hersteller.
+
+Möglicherweise liegt ein Problem in der internen Kommunikation der Steuerbox vor.
+
+1. [Schalten Sie die Stromversorgung vollständig aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down) und wieder ein.
+
+2. Aktivieren Sie den Roboter erneut, nachdem das LCD zu „default“ gewechselt hat.
+
+[Abbildung: Hauptschalter an der Oberseite. Das Hochfahren ist abgeschlossen, wenn das LCD von „Please Wait“ zu „default“ wechselt.]
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a50).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

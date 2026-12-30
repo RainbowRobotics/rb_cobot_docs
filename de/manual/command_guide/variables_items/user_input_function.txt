@@ -1,0 +1,104 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/variables_items/user_input_function
+
+# Funktion User Input (Benutzereingabe)
+
+[Abbildung]
+
+Mit User Input wird der Wert einer deklarierten Variablen während des Programmlaufs geändert.
+
+Wie in der folgenden Abbildung gezeigt, wird oberhalb von User Input eine Variable deklariert. Bei Ausführung von User Input wird im Feld „Applied Value“ ein Wert eingegeben.
+
+Mit „Skip“ wird das Programm ohne Eingabe eines Werts fortgesetzt. Mit „Apply and Continue“ wird der im Feld „Applied Value“ eingegebene Wert in die Variable übernommen und das Programm fortgesetzt.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Symbol und Optionen
+
+[Abbildung: Position des Symbols User Input]
+[Abbildung: Fenster User Input]
+
+- Mit dieser Funktion können Sie innerhalb der Rainbow UI einfach eine Schaltfläche auswählen, ohne einen separaten externen Taster.
+- Das Symbol dieser Funktion ist oben im roten Rahmen dargestellt.
+
+[Abbildung: Fenster User Input]
+
+[Abbildung: Optionsliste]
+
+[Abbildung: Liste Variable Form]
+
+- Als Optionen stehen User Input und User Select zur Verfügung.
+- Es stehen verschiedene Variablenformen von Variable bis zur ROM-Form zur Verfügung.
+
+Beispiel 1027
+
+## 2. Schritt für Schritt: Auf den vom Bediener gewählten Wert reagieren
+
+Erstellen Sie mit den beiden obigen Optionen ein Programm zur Auswahl einer Obstsorte. Je nach eingegebener Zahl erscheint ein anderes Hinweisfenster.
+
+### 2.1 Zahl eingeben lassen: User Input
+
+[Abbildung: Einstellungsfenster Assign mit der Deklaration der Variablen fruit]
+
+1. Deklarieren Sie zunächst die in User Input zu verwendende Variable.
+
+[Abbildung: Symbol User Input]
+
+[Abbildung: Fenster User Input mit eingestelltem Variable Form und Variable Selection]
+
+2. Stellen Sie die Option auf User Input und wählen Sie Form und Name der oben deklarierten Variablen.
+
+[Abbildung: Fenster zum Einstellen der If-Bedingung]
+[Abbildung: Fenster Alarm]
+
+3. Erstellen Sie das Programm mit Bedingungen so, dass die zur eingegebenen Zahl gehörende Aktion ausgeführt wird.
+4. Bsp.: Das Programm ist so geschrieben, dass die Eingabe für die deklarierte Variable fruit bei 0 apple, bei 1 banana, bei 2 -> orange, bei 3 -> strawberry, bei 4 -> tomato und bei 5 -> watermelon ergibt.
+
+[Abbildung: Hinweisfenster zur Eingabe einer Zahl]
+
+5. Beim Ausführen des Programms erscheint ein Hinweisfenster, in dem der Benutzer eine Zahl eingeben kann.
+6. Nach Eingabe einer Zahl wird die passende Bedingung ausgeführt.
+
+[Abbildung: Hinweisfenster orange für den Eingabewert 2]
+
+7. Gibt der Benutzer 2 ein, erscheint das zugehörige Hinweisfenster orange.
+
+### 2.2 Aus einer Liste wählen lassen: User Select
+
+[Abbildung: Einstellungsfenster Assign mit der Deklaration der Variablen fruit]
+
+1. Deklarieren Sie zunächst die in User Select zu verwendende Variable.
+
+[Abbildung: Symbol User Input]
+
+[Abbildung: Einstellungsfenster von User Select für Titel, Variablennamen und Comment]
+
+2. Stellen Sie die Option auf User Select, geben Sie den Titel des Hinweisfensters ein und wählen Sie den Namen der oben deklarierten Variablen.
+
+Geben Sie dann für jede Select Number den gewünschten Comment ein.
+
+[Abbildung: Fenster zum Einstellen der If-Bedingung]
+[Abbildung: Fenster Alarm]
+
+3. Erstellen Sie das Programm mit Bedingungen so, dass die zur eingegebenen Zahl gehörende Aktion ausgeführt wird.
+4. Bsp.: Das Programm ist so geschrieben, dass die Eingabe für die deklarierte Variable fruit bei 0 apple, bei 1 banana, bei 2 -> orange, bei 3 -> strawberry, bei 4 -> tomato und bei 5 -> watermelon ergibt.
+
+[Abbildung: Hinweisfenster zur Auswahl eines Eintrags]
+
+5. Beim Ausführen des Programms erscheint ein Hinweisfenster, in dem der Benutzer wählen kann.
+6. Nach Eingabe einer Zahl wird die passende Bedingung ausgeführt.
+
+[Abbildung: Hinweisfenster orange für den gewählten Wert 2]
+
+7. Wird 2 eingegeben, erscheint das zu 2 gehörende Hinweisfenster orange.
+
+### 2.3 Ausführen und prüfen (User Input)
+
+[Abbildung: Beispielvideo]
+
+### 2.4 Ausführen und prüfen (User Select)
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_input).

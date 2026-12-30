@@ -1,0 +1,59 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-stop
+
+# Program stops while running
+
+A program stops partway or runs only one line at a time.
+
+## Check first: how it stops
+
+See how the program stops and follow the matching steps.
+
+### If it runs one line at a time and stops
+
+Advanced program run mode may be on.
+
+1. In Setup > System, set Advanced program run mode to Off and save.
+
+[Figure: Advanced program run mode in Setup > System]
+
+2. Run the program again.
+
+Related manuals: [System settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/system_items/general)
+
+### If it goes to the home position first every time it runs
+
+Begin may be set to move to the home position.
+
+CAUTION
+
+After this change, the robot moves straight from its current position to the first point. First check that there is nothing to hit.
+
+1. Open Begin at the top of the program.
+
+[Figure: Begin window at the top of the program]
+
+2. Set the home position move function to "Disable" and press Set.
+
+### If it pauses briefly between points
+
+The robot may be slowing down at each move command.
+
+1. Use move commands of the same type one after another.
+2. Set a blend on the points.
+3. The robot stops between move commands of different types.
+
+### If it stops at irregular times
+
+The logs are needed to check signal waits and the communication state.
+
+Send the logs right after it stops, and prepare the program file as well. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If it does not start at all
+
+The program and the logs need to be checked together.
+
+Record a video of the RB UI screen when you press the run button. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#program-not-running-q4).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

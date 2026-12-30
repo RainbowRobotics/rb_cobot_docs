@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/modbus_server_items/example_2005_modbus_server
+
+# 예제 2005. Modbus Server
+
+**사용 기능:** Kimons-M (Modbus Client simulation)
+
+MODBUS TCP/IP 는 단순하고 벤더 중립적인 산업용 프로토콜 계열인 MODBUS의 한 변형으로, 자동화 장비의 감시 및 제어를 목적으로 합니다.
+
+RB 시스템은 Modbus 서버 모드 (=slave mode)와 클라이언트 모드 (=master mode)를 모두 지원합니다.
+
+[그림: RB 시스템이 클라이언트인 경우(위)와 서버인 경우(아래, 점선 상자)]
+
+**이 문서는 RB시스템이 Modbus 서버로 동작하는 경우를 다룹니다.** 위 그림의 점선 상자에 해당합니다.
+
+## 1. 세부 설명
+
+### 1.1 서버의 기능 코드와 오류 코드
+
+RB의 Modbus 서버는 시스템이 동작하는 동안 항상 활성화되어 있으며, Modbus 표준 포트인 502를 사용합니다. RB의 Modbus 서버는 다중 클라이언트 연결을 허용하며, 다음과 같은 동작 명령을 실행합니다.
+
+|  | Function Code | Function Name |
+|---|---|---|
+| Bit
+Address | 2 | Read Discrete Inputs |
+|  | 1 | Read Coils |
+|  | 5 | Write Single Coil |
+|  | 15 | Write Multiple Coils |
+| 16-bit (Word)
+Address | 4 | Read Input Registers |
+|  | 3 | Read Multiple Holding Registers |
+|  | 6 | Write Single Holding Register |
+|  | 16 | Write Multiple Holding Registers |
+
+잘못된 주소에 접근하거나, 값의 범위가 올바르지 않거나, 유효하지 않은 명령을 전송한 경우 다음과 같은 오류 메시지가 반환됩니다.
+
+| Exception Code | Exception Name |
+|---|---|
+| 1 | Illegal Function |
+| 2 | Illegal Data Address |
+| 3 | Illegal Value |
+
+### 1.2 주소 맵
+
+RB Modbus 서버 모드의 주소-맵은 제품 매뉴얼의 [부록 I](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/modbus_server)에 있습니다.
+
+[그림: Modbus 주소 맵 미리보기]
+
+사용자는 적절한 Modbus 기능 코드를 사용하여 RB 시스템의 데이터를 읽거나 쓸 수 있습니다.
+
+[그림: 서버(=slave)인 RB 시스템과 클라이언트(=master)인 PLC / PC / MES가 데이터를 주고받는 그림]
+
+예제 2005
+
+## 2. 따라 하기: 시뮬레이터로 데이터 읽고 쓰기
+
+위에서 설명한 기능 코드와 주소를 실제로 사용해 봅니다. 이 예제에서는 Kimons-M 이라는 Modbus 클라이언트 시뮬레이터 프로그램을 사용합니다. PC에서 컨트롤 박스에 연결한 뒤, 비트 데이터와 워드 데이터를 차례로 읽고 씁니다.
+
+### 2.1 컨트롤 박스에 연결하기
+
+RB의 Modbus 서버에 연결하려면 로봇 컨트롤 박스의 IP 주소를 입력합니다.
+
+[그림: 통신 정보 창에 IP 주소를 입력하는 화면]
+
+### 2.2 쓰기와 읽기 기능 살펴보기
+
+예제 프로그램의 ‘write’ 기능을 사용하여 사용자는 비트 또는 워드 단위로 데이터를 쓸 수 있습니다.
+
+[그림: Write Bit Data(왼쪽)와 Write Word data(오른쪽) 창]
+
+예제 프로그램의 ‘Read definition’ 기능을 사용하여 사용자는 비트 또는 워드 단위로 데이터를 읽을 수 있습니다.
+
+[그림: Read Definition 창]
+
+### 2.3 디지털 출력 상태 읽기
+
+예를 들어, 사용자가 컨트롤 박스의 디지털 출력(비트 데이터)을 읽고자 한다면, 아래와 같이 적절한 주소 값을 설정합니다.
+
+Ex) ‘디지털 출력0’의 주소는 16입니다.
+
+[그림: 주소 맵에서 디지털 출력 0의 주소를 찾아 Read Definition 창에 16을 입력하는 화면]
+
+[그림: 동작 영상]
+
+위 영상에서 보는 것처럼, 컨트롤 박스의 디지털 출력 상태는 클라이언트 프로그램에서 읽을 수 있습니다.
+
+### 2.4 디지털 출력 바꾸기
+
+또 다른 예로, 사용자가 컨트롤 박스의 디지털 출력을 변경하고자 한다면, 아래와 같이 클라이언트의 wite 기능을 사용할 수 있습니다.
+
+Ex) ‘디지털 출력0’의 주소는 16입니다.
+
+[그림: 주소 16에 값을 쓰는 Write Single/Multiple Coil 창]
+
+[그림: 동작 영상]
+
+위 영상에서 보는 것처럼, 컨트롤 박스 디지털 출력 상태는 Modbus 클라이언트의 전송에 따라 변경됩니다.
+
+### 2.5 TCP 위치 값 읽기
+
+또 다른 예로, 사용자가 워드 단위 데이터인 TCP 위치 값을 읽고자 한다면, 아래와 같이 설정합니다.
+
+‘TCP X 값’의 주소는 330입니다.
+
+[그림: 주소 맵에서 TCP X 값의 주소를 찾아 Read Definition 창에 330을 입력하는 화면]
+
+[그림: 동작 영상]
+
+위 영상에서 보는 것처럼, TCP 자세 값(워드 데이터)은 클라이언트 프로그램에서 읽을 수 있습니다.
+
+### 2.6 사용자 변수 영역에 쓰기
+
+아래 예제에서는 Modbus 주소 맵의 사용자 변수 영역(128~255)에 워드 데이터를 기록합니다.
+
+[그림: 주소 128에 값을 쓰는 Write Single/Multiple Register 창]
+
+[그림: 동작 영상]
+
+사용자는 이 영역을 활용하여 원하는 워드 데이터를 로봇 시스템에 기록할 수 있으며, 해당 데이터는 로봇 프로그램에서 다양한 용도로 사용할 수 있습니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_modbus_server)에서 볼 수 있습니다.

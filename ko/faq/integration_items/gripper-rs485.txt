@@ -1,0 +1,37 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/gripper-rs485
+
+# RS485 그리퍼 동작 불가
+
+RS485로 연결한 그리퍼가 동작하지 않는 증상입니다.
+
+## 조치 방법
+
+커넥터 핀 배치나 통신 설정이 맞지 않을 수 있습니다.
+
+1. 로봇 팔 버전(Non-E, E, U)을 확인합니다. 버전에 따라 커넥터가 다릅니다.
+
+2. Non-E, E 버전은 12핀 커넥터입니다.
+
+[그림: Non-E, E 버전 툴 커넥터(12핀)]
+
+3. U 버전은 8핀 커넥터입니다.
+
+[그림: U 버전 툴 커넥터(8핀)]
+
+4. 세대를 모르겠다면 [로봇 세대 구분 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation)을 봐 주세요.
+
+5. 그리퍼 케이블이 로봇 버전에 맞는 제품인지 확인합니다.
+
+6. 통신 선이 양쪽 커넥터에 끝까지 꽂혀 있는지, 핀이 휘거나 선이 끊어진 곳이 없는지 확인합니다. 직접 배선했다면 두 신호선(A, B)이 바뀌지 않았는지도 확인합니다.
+
+7. Setup > Cobot에서 툴 플랜지 출력 전압이 그리퍼에 맞는지 확인합니다.
+
+[그림: Setup > Cobot의 툴 플랜지 설정(5번). 출력 전압과 진동 센서가 있습니다.]
+
+8. RS485 그리퍼는 I/O 화면에 신호가 표시되지 않아도 정상입니다.
+
+관련 매뉴얼: [로봇과 툴 연결하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#io-signal-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

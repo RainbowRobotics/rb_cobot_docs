@@ -1,0 +1,644 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/software_overview/ui_program_default_configuration
+6.1 UI 프로그램 기본구성
+
+# UI 프로그램 기본구성
+
+UI(User Interface) 프로그램은 크게 다음과 같이 3가지 화면으로 구분되며, 각 영역을 통해 사용자는 필요한 단계로 진입할 수 있습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/software_overview/make_screen
+6.1.1 작업 화면 (Make)
+
+# 작업 화면 (Make)
+
+로봇을 티칭(teaching)할 수 있는 화면입니다. 화면의 상단에 있는 아이콘들을 이용하여 로봇 팔을 티칭할 수 있습니다.
+
+화면 오른쪽에 나열된 아이콘들을 사용하여 로봇 팔을 움직일 수 있고, 왼쪽에 나열된 아이콘들을 사용하여 티칭한 내용을 편집할 수 있습니다.
+
+- 좌측: 프로그램 구조 속 내용을 복사/붙여넣기/저장/삭제/주석화 등 편집하는 기능이 있습니다.
+- 우측: 기본적인 로봇 조깅(Jog/Jogging) 및 기타 설정이 있습니다.
+- 중간: 프로그램을 구성할 수 있는 기능들이 배치되어 있습니다.
+- 하단: 프로그램 저장/불러오기, 재생, 속도 조절 바 등 인터페이스 요소가 있습니다.
+
+[그림]
+
+[TIP]
+
+- 각각의 아이콘들과 화면 구성에 관한 설명은 7장에 더욱 자세하게 설명되어 있으니 참고하시기 바랍니다.
+- Make 메뉴(Manual mode)에서는 로봇 동작에 관련되는 버튼을 누르고 있는 상태에서만 로봇이 동작하게 되며, 버튼을 누르지 않은 상태에서는 로봇이 동작하지 않습니다.
+
+이러한 기능은 Setup > Interface에서 설정 값을 변경할 수 있습니다.
+:::
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/software_overview/start_screen
+6.1.2 시작 화면
+
+# 시작 화면
+
+- 인트로
+
+시작 화면에서는 인트로 화면을 통해 로딩 과정이 이루어집니다.
+
+[그림]
+
+- 로그인(공장 출하 시 Password: 0000으로 설정되어 있음)
+
+시작 시 로그인 확인을 합니다. 비밀번호 설정과 자동 로그인 설정은 “**Setup > Security**”에서 진행합니다
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/software_overview/main_screen
+6.1.3 메인 화면
+
+# 메인 화면
+
+UI는 아래와 같이 3가지 메인 메뉴로 구성됩니다.
+
+- Make: 프로그램(작업 시퀀스)을 실제로 만드는 영역입니다.
+- Play: 만들어진 프로그램을 단순 실행하는 영역입니다.
+- Setup: 각종 파라미터를 설정하는 영역입니다.
+
+메인 화면에서는 3개의 메뉴를 통해 로봇의 움직임을 만들고(Make), 실제로 움직이거나(Play), 작업 환경을 설정(set-up)하는 단계로 진입할 수 있습니다.
+
+[그림]
+
+- 전원 종료
+
+우측하단의 전원 버튼을 터치하면 전원 종료창이 나타나며 UI Shutdown을 누를 경우에 프로그램이 종료됩니다.
+
+만약 로봇이 활성화되어 있고, 컨트롤 박스가 UI 태블릿 PC와 연결이 되어 있는 경우, 로봇의 전원도 함께 내려갑니다.
+
+[그림]
+
+화면 잠금을 누를 경우에는 태블릿 PC 화면 터치를 할 수 없게 되고, 오른쪽 하단에 Slide to unlock 버튼의 화살표를 오른쪽으로 밀게 되면 오른쪽으로 화면 잠금 상태가 해제되게 됩니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/software_overview/play_screen
+6.1.4 실행 화면 (Play)
+
+# 실행 화면 (Play)
+
+로봇 팔을 실제로 구동 시키는 화면입니다. 이 화면에서는 티칭한 파일(프로그램)을 불러들여 실행할 수 있습니다.
+
+Play 반복 횟수는 Setup-Interface에서 설정가능 합니다. 좌측 하단에는 초기 재생 이후 누적 시간이 표기됩니다.
+
+[그림]
+
+[TIP]
+
+- 더욱 자세한 내용 설명은 8장에 설명된 내용을 참고하시기 바랍니다.
+:::
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/software_overview/setup_screen
+6.1.5 설정 화면 (Setup)
+
+# 설정 화면 (Setup)
+
+로봇 팔을 사용하기 위해 다양한 설정을 할 수 있는 화면입니다.
+
+충돌 감도, 로봇 설치 각도, 작업 영역, 툴 세팅 파라미터, 시스템 로그 뷰, I/O 기능 설정, 좌표계 설정 등 다양한 설정을 setup 메뉴에서 수행합니다.
+
+[그림]
+
+[TIP]
+
+- 더욱 자세한 내용 설명은 9장에 설명된 내용을 참고하시기 바랍니다.
+:::
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities
+6.2 운용 유틸리티
+
+# 운용 유틸리티
+
+Make 화면 우측에는 조그(Jog) 기능 이외에 시스템 운용을 위한 기타 유틸리티 기능들이 있습니다.
+
+[그림]
+
+1. 설정 : Setup에서 설정하는 내용 중, 조그와 함께 사용하면 편리한 몇몇 설정 기능이 있습니다.
+2. 유틸리티 : 자주 사용하는 자세 저장 기능, 시스템 입/출력 정보 보기 기능, 시스템 출력 테스트 기능 등, 주요 편의 기능들이 모여 있습니다.
+3. 모니터링 : 실시간 변수 모니터링 창 및 시스템 변수 모니터링 기능을 제공합니다.
+4. UI 모드 : 사용자의 수준, 사용자의 목적에 따라 UI 모드를 선택할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions
+6.2.1 Setting 하위 기능
+
+# Setting 하위 기능
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/tool_list_select
+툴 List 선택
+
+# 툴 List 선택
+
+[그림]
+
+미리 저장한 TCP 목록에서 사용할 TCP를 설정하는 툴 List 선택 기능이 있습니다. 툴 리스트는 총 4개까지 설정 가능합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/joystick
+조이스틱 사용
+
+# 조이스틱 사용
+
+[그림]
+
+유/무선 조이스틱을 활용하여 로봇을 티칭 시, 조이스틱 연결 설정 기능이 있습니다.
+
+조이스틱은 아래 호환 가능 모델이 기입되어 있고, 초기설정을 해야 합니다.
+
+모든 설정이 완료되면, 우측 상단의 새로 고침 표시의 버튼을 누르면 연결이 됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/user_coordinate
+사용자 좌표계
+
+# 사용자 좌표계
+
+[그림]
+
+사용자 정의 좌표계를 세팅합니다. 활성화 버튼을 누르면 세 점을 선택하는 화면이 나옵니다.
+
+3점 설정 모드입니다(7.7 Setup-Coordinate 참고).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/user_coordinate_center
+사용자 좌표계 중심점
+
+# 사용자 좌표계 중심점
+
+[그림]
+
+기존에 설정한 사용자 좌표계의 XYZ축과 회전방향은 유지하고 원점만 이동시킵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/auto_tcp
+자동 TCP 설정
+
+# 자동 TCP 설정
+
+[그림]
+
+자동으로 로봇 말단(TCP)의 위치를 찾아주는 기능입니다.
+
+설정하고자 하는 TCP 포인트를 3차원 공간상에 같은 지점으로 유지하는 4개의 다른 자세를 입력하면 자동으로 TCP 위치 값을 계산합니다.
+
+그림과 같이 각 자세를 취하고, 해당 번호에 있는 ‘가져오기’ 를 누릅니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/high_precision_auto_tcp
+고정밀 자동 TCP 설정
+
+# 고정밀 자동 TCP 설정
+
+[그림]
+
+자동으로 로봇 말단(TCP)과 마찬가지로 말단의 위치를 찾아주는 기능입니다. 하지만 자세가 더 많아 더욱 정밀한 TCP를 찾습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/external_f_t
+외부 F/T 센서
+
+# 외부 F/T 센서
+
+[그림]
+
+외부 F/T 센서 (예: Robotiq F/T센서) 값을 확인하고 캘리브레이션 할 수 있는 창입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/auto_cog_mass
+자동 부하 / 무게 설정
+
+# 자동 부하 / 무게 설정
+
+[그림]
+
+내부 / 외부 F/T센서를 사용해서 툴에 부착된 무게와 무게 중심을 찾아주는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/motion_recording
+직접교시 동작 녹화
+
+# 직접교시 동작 녹화
+
+[그림]
+
+직접 교시 (중력 보상) 기능을 통해 동작을 녹화하는 기능입니다. 이 기능을 통해서 녹화된 동작은 Replay 기능을 통해서 프로그램에서 사용 가능합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/i_o_logging
+I/O 로깅
+
+# I/O 로깅
+
+[그림]
+
+[그림]
+
+하나의 디지털 입출력을 정해 그 입출력의 값의 변화를 기록하고 이를 그래프로 보여주는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/welder_wire_control
+용접기 와이어 조작
+
+# 용접기 와이어 조작
+
+[그림]
+
+용접기의 와이어를 제어할 수 있는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/tcp_orientation_change_frame
+TCP 회전 설정(프레임)
+
+# TCP 회전 설정(프레임)
+
+[그림]
+
+선택한 좌표계와 일치하도록 현재 로봇 자세를 기반으로 기본 TCP 좌표계의 회전 방향을 설정합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/user_coordinate_auto_alignment
+사용자 좌표계 자동 정렬
+
+# 사용자 좌표계 자동 정렬
+
+[그림]
+
+로봇의 현재 TCP 좌표계를 사용자 좌표계로 설정합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/external_axis_calibration
+부가축 캘리브레이션
+
+# 부가축 캘리브레이션
+
+[그림]
+
+로봇 팔에 부가축의 회전축 및 회전 반경을 알려주기 위한 과정입니다. 해당 캘리브레이션을 진행함으로써 로봇과 부가축의 동기 제어가 가능해집니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/safety_plane
+안전 Plane
+
+# 안전 Plane
+
+[그림]
+
+안전을 위해 로봇 팔이 넘어가지 못하는 평면을 설정합니다. 설정된 면을 넘어가는 경우 로봇 팔이 정지됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/safety_joint_range
+안전 관절 범위
+
+# 안전 관절 범위
+
+[그림]
+
+로봇 팔의 각 관절마다 동작하는 각도의 범위를 지정할 수 있습니다. 지정한 관절 각도 값 이상의 각도는 동작하지 않습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/global_pin_point
+글로벌 핀포인트
+
+# 글로벌 핀포인트
+
+[그림]
+
+글로벌 핀포인트를 설정하는 기능입니다. 위 그림과 같이 글로벌 핀포인트를 설정하여 복수의 프로그램에서 해당 변수를 공유할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/orientation_aligning
+회전 정렬
+
+# 회전 정렬
+
+[그림]
+
+로봇 팔의 선택된 TCP의 축이 특정 축과 정렬 되도록 회전 시킵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/check_lastest_system_log
+최신 시스템 로그 확인
+
+# 최신 시스템 로그 확인
+
+[그림]
+
+시스템 상에서 최신 로그 파일의 10줄에 대한 내용을 UI 상에 표시합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/joint_origin_field_calibration
+관절 0점 현장 캘리브레이션
+
+# 관절 0점 현장 캘리브레이션
+
+[그림]
+
+해당 기능은 관절 0점에 대한 캘리브레이션을 현장에서 진행하기 위한 기능입니다. 자세한 사항은 제조사에 문의 부탁드립니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/utility_sub_functions
+6.2.2 Utility 하위 기능
+
+# Utility 하위 기능
+
+## 1. 자세
+
+[그림]
+
+자주 사용하는 자세를 최대 20개까지 UI 태블릿에 저장해 놓고 사용 가능합니다.
+
+‘현재 자세 정보 가져오기’ 버튼을 눌러서 현재 자세 정보를 가져오고, Set 버튼을 눌러서 저장합니다.
+
+‘설정된 자세로 이동’ 버튼을 계속 누르고 있으면 저장된 자세로 이동합니다.
+
+## 2. 관절을 원점으로 이동
+
+[그림]
+
+각 관절을 로봇 팔에 표시된 기구적 원점으로 이동시킵니다.
+
+## 3. 회전구속 직접 교시
+
+[그림]
+
+해당 모드는 Real Robot모드에서만 사용 가능합니다.
+
+민감도가 낮게 설정된 축은 직접 교시 모드에서 구동되지 않으며, 민감도가 높게 설정된 축에 한하여 직접 교시 모드에서 구동됩니다.
+
+## 4. 입력 신호 뷰어
+
+[그림]
+
+컨트롤 박스와 툴 플랜지의 입력 신호 모니터링 창입니다.
+
+## 5. 출력 신호 뷰어
+
+[그림]
+
+컨트롤 박스와 툴 플랜지의 출력 신호 모니터링 창입니다.
+
+## 6. 관절 정보
+
+[그림]
+
+로봇 팔의 온도 전류 모니터링 및 유저 좌표계 시각화 설정 창입니다.
+
+## 7. 직접교시 스냅기능
+
+[그림]
+
+직접 교시 모드 사용시 적용될 스냅(snap) 모드 선택 창입니다.
+
+## 8. 컨트롤 박스 출력 테스트
+
+[그림]
+
+컨트롤 박스의 출력을 테스트할 수 있는 창입니다.
+
+## 9. 툴 플랜지 출력 테스트
+
+[그림]
+
+툴 플랜지의 출력을 테스트할 수 있는 창입니다.
+
+## 10. I/O 확장 보드
+
+[그림]
+
+I/O 확장 모듈의 입출력 신호 모니터링 창입니다.
+
+[그림]
+
+I/O 확장 모듈의 출력을 테스트할 수 있는 창입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/monitor_function
+6.2.3 모니터링 기능
+
+# 모니터링 기능
+
+[그림]
+
+6단원의 Monitor 명령어와 함께 사용하는 기능으로써, 시스템 기본 변수 및 사용자가 설정한 변수들의 값을 실시간으로 관찰할 수 있는 창입니다.
+
+우측 상단의 녹화 기능을 켜면, 3차원 뷰어에서 로봇 툴의 TCP 궤적이 3차원 뷰어에 녹화가 됩니다 (노란 실선).
+
+녹화 시간은 최대 30초입니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/operation_utilities_items/3d_view_function
+6.2.4 3D View 기능
+
+# 3D View 기능
+
+[그림]
+
+사용 빈도가 높은 3차원 시야 각도가 지정되어 있습니다. 3차원 뷰어의 시각을 빠르게 바꾸고 싶은 경우 사용 가능합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_customizing
+6.3 Ui 커스터마이징
+
+# 사용자 인터페이스 커스터마이징 v1.1
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_customizing_items/ui_app_program_user_customization
+6.3.1 UI 앱 프로그램 사용자 임의 꾸미기
+
+# UI 앱 프로그램 사용자 임의 꾸미기
+
+주의
+
+- 본 절차는 ㈜레인보우 로보틱스의 협동로봇 UI 앱 프로그램을 커스터마이즈 하여 꾸미기 위한 방법 입니다.
+
+- 해당 기능은 2020년 6월 이후 제공되는 공식 업데이트 버전부터 유효합니다.
+
+1. 앱을 설치 또는 업데이트 합니다.
+
+설치 / 업데이트 방법은 업데이트 절차서를 별도로 참조 바랍니다.
+
+2. 기본 설치 이후, 3D 화면 구성은 아래와 같습니다.
+
+[그림]
+
+[ 로딩 화면 – 기본 ]
+
+[그림]
+
+[ 홈 화면 – 기본 ]
+
+[그림]
+
+[ Make 화면 – 기본 ]
+
+3. 지금부터 해당 화면을 커스터마이즈 해보겠습니다.
+
+- 3가지 파일이 필요합니다.
+- 파일 이름은 아래에서 정의된 파일 명만 인식됩니다.
+- 그림 사이즈가 너무 클 경우 UI 로딩 속도가 느려집니다.
+- 로딩 속도를 위하여 권장 사이즈 이하의 사이즈를 권합니다.
+- 그림 배경은 투명한 png 타입을 권장합니다.
+
+| 파일 이름 | 목적 | 권장 사이즈/형식 |
+| Intro.png | 앱 로딩 시 로고 | png, (세로 120px 예: 450x120 pixel) |
+| Home.png | 화면 좌측 상단 로고 | png, (세로 70px 예: 70x70 pixel) |
+| HomeTitle.txt | 홈 화면 멘트 | txt |
+
+4. 태블릿을 업무용 PC에 연결하여 아래의 경로에 접근합니다.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. 현재 해당 경로 안에는 아무 파일도 존재하지 않습니다.
+
+- 아무 파일도 존재하지 않을 경우, 레인보우 로보틱스의 기본 값이 적용됩니다.
+
+[그림]
+
+6. 이 경로에 3단계에서 준비된 3 가지 파일을 넣어줍니다.
+
+[그림]
+
+7. 커스터마이즈가 끝났습니다. 앱을 다시 실행해보면 아래와 같은 화면을 볼 수 있습니다.
+
+[그림]
+
+[ Intro.png 적용됨 ]
+
+[그림]
+
+[ HomeTitle.txt 안의 내용이 적용됨 ]
+
+[그림]
+
+[ Home.png 적용됨 ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/user_base_modeling
+6.4 사용자 환경·툴 모델링 파일 넣기
+
+# 사용자 환경·툴 모델링 파일 넣기 v1.1
+
+## 1. 사용자 환경 3D 모델링 파일 넣기
+
+주의
+
+- 본 절차는 ㈜레인보우 로보틱스의 협동로봇 UI 앱 프로그램을 커스터마이즈 하여 꾸미기 위한 방법 입니다.
+
+- 해당 기능은 2021년 11월 이후 제공되는 공식 업데이트 버전부터 유효합니다.
+
+1. 앱을 설치 또는 업데이트 합니다.
+
+설치 / 업데이트 방법은 업데이트 절차서를 별도로 참조 바랍니다.
+
+2. 기본 설치 이후, 3D 화면 구성은 아래와 같습니다.
+
+[그림]
+
+3. 지금부터 툴 모델링 파일을 넣어보겠습니다.
+
+[위험]
+
+- **_파일 이름과 확장자는 RB_BASE.obj 만 가능합니다._**
+
+이름: RB_BASE / 확장자: obj
+- **파일 사이즈가 너무 클 경우 UI 로딩 속도가 느려집니다. (권장 500KB 미만)**
+- 로딩 속도를 위하여 권장 사이즈 이하의 사이즈를 권합니다.
+- 3D 파일이 너무 클 경우, 3D 파일의 polygon 수를 줄여서 저용량으로 변환 후 사용하세요.
+:::
+
+[경고]
+- 3D 파일 제작 시, 단위는 반드시 mm (milli-meter) 단위를 사용해야 합니다.
+- 미터 혹은 인치 등 다른 올바르지 않은 단위를 사용할 경우, 실제 설계 도면과 다르게 3D 화면상에 표기될 수 있습니다.
+- 3D 파일 제작 시 아래와 같이 3D 파일의 좌표계 및 중심점을 잡아야 합니다.
+- 레인보우 로보틱스의 베이스 좌표계 (글로벌 좌표계) 방향에 맞춰서, 3D 파일을 제작해야 합니다.
+:::
+
+[그림]
+
+4. 태블릿을 업무용 PC에 연결하여 아래의 경로에 접근합니다.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. 현재 해당 경로 안에는 아무 파일도 존재하지 않습니다.
+
+[그림]
+
+6. 이 경로에 3단계에서 준비된 파일 (“RB_BASE.obj”)을 넣어줍니다.
+
+[그림]
+
+7. 커스터마이즈가 끝났습니다. 앱을 다시 실행해보면 아래와 같은 화면을 볼 수 있습니다.
+
+[그림]
+
+## 2. 사용자 툴 3D 모델링 파일 넣기
+
+주의
+
+- 본 절차는 ㈜레인보우 로보틱스의 협동로봇 UI 앱 프로그램을 커스터마이즈 하여 꾸미기 위한 방법 입니다.
+
+- 해당 기능은 2021년 9월 이후 제공되는 공식 업데이트 버전부터 유효합니다.
+
+1. 앱을 설치 또는 업데이트 합니다.
+
+설치 / 업데이트 방법은 업데이트 절차서를 별도로 참조 바랍니다.
+
+2. 기본 설치 이후, 3D 화면 구성은 아래와 같습니다.
+
+[그림]
+
+3. 지금부터 툴 모델링 파일을 넣어보겠습니다.
+
+[위험]
+
+- **_파일 이름과 확장자는 RB_TOOL.obj 만 가능합니다._**
+
+이름: RB_TOOL / 확장자: obj
+- **파일 사이즈가 너무 클 경우 UI 로딩 속도가 느려집니다. (권장 50KB 미만)**
+- 로딩 속도를 위하여 권장 사이즈 이하의 사이즈를 권합니다.
+- 3D 파일이 너무 클 경우, 3D 파일의 polygon 수를 줄여서 저용량으로 변환 후 사용하세요.
+:::
+
+[경고]
+- 3D 파일 제작 시, 단위는 반드시 mm (milli-meter) 단위를 사용해야 합니다.
+- 미터 혹은 인치 등 다른 올바르지 않은 단위를 사용할 경우, 실제 설계 도면과 다르게 3D 화면상에 표기될 수 있습니다.
+- 3D 파일 제작 시 아래와 같이 3D 파일의 좌표계 및 중심점을 잡아야 합니다.
+- 레인보우 로보틱스의 툴 기본 좌표계 방향에 맞춰서, 3D 파일을 제작해야 합니다.
+:::
+
+[그림]
+
+4. 태블릿을 업무용 PC에 연결하여 아래의 경로에 접근합니다.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. 현재 해당 경로 안에는 아무 파일도 존재하지 않습니다.
+
+[그림]
+
+6. 이 경로에 3단계에서 준비된 파일 (“RB_TOOL.obj”)을 넣어줍니다.
+
+[그림]
+
+7. 커스터마이즈가 끝났습니다. 앱을 다시 실행해보면 아래와 같은 화면을 볼 수 있습니다.
+
+[그림]

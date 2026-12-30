@@ -1,0 +1,125 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet
+
+# New tablet and program backup
+
+This is how to move and back up your programs when a tablet breaks or you change to a new one.
+
+## Check 1. What you want to do
+
+Go to the part that matches what you want to do.
+
+### To change to another tablet
+
+Go to Check 2.
+
+### To back up programs and logs
+
+Go to [Backing up programs and logs](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet#backup-logs) below.
+
+### To use a PC instead of a tablet
+
+Go to [Using the RB UI on a Windows PC](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet#use-pc) below.
+
+## Check 2. State of the old tablet
+
+Look at whether the tablet you have been using turns on.
+
+### If it turns on
+
+Go to [Copying programs from the old tablet](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet#copy-programs) below.
+
+### If it is broken and does not turn on
+
+Go to Check 3.
+
+## Check 3. Backed-up program files (.wsl)
+
+Check whether there are .wsl files or a backup folder copied to a PC.
+
+### If you have a backup
+
+Go to [Setting up the new tablet](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet#new-tablet) below.
+
+### If you do not have a backup
+
+Programs that were not backed up cannot be recovered.
+
+1. Program files (.wsl) are stored on the tablet. Without a backup, programs on a broken tablet cannot be moved to a new tablet.
+2. Set up the new tablet, then create the programs again.
+3. For next time, back up to a PC whenever you create or change a program.
+
+## Copying programs from the old tablet
+
+1. Connect the tablet to a PC, change the USB configuration to file transfer, and open Android > data.
+
+[Figure: On the PC, open Tablet > Internal storage > Android > data.]
+
+2. Open the com.rainbow.cobot > files > work folder.
+
+[Figure: Open the com.rainbow.cobot > files folder.]
+
+3. Copy all .wsl files to the PC.
+
+Related manuals: [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+## Setting up the new tablet
+
+1. Prepare an Android tablet, then download the RB UI installation file (.apk) from the Download menu and install it.
+
+2. In About tablet > Software information, tap "Build number" at least 7 times to turn on Developer options.
+
+[Figure: "Build number" in Software information]
+
+3. Turn on USB debugging in Developer options.
+
+[Figure: "USB debugging" in Developer options]
+
+4. Change "Default USB configuration" to MIDI.
+
+[Figure: Select MIDI.]
+
+5. If you have backed-up .wsl files, put them in the same folder on the new tablet (com.rainbow.cobot > files > work).
+
+6. Connect it to the control box and select "Always allow" when the dialog appears.
+
+[Figure: Check "Always allow from this computer" and tap Allow.]
+
+Related manuals: [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download), [Android Tablet Setting](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/android_tablet_setting)
+
+If it does not connect, see [Tablet USB connection fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/usb-connection).
+
+## Backing up programs and logs
+
+1. Connect the tablet to the control box over USB. You cannot back up over a wireless or LAN connection.
+
+[Figure: Connect the tablet to the USB port inside the control box.]
+
+2. In Setup > Log, press "Backup Control-Box files".
+
+[Figure: "Backup Control-Box files" in Setup > Log. When you press it, the save location is shown.]
+
+3. Connect the tablet to a PC, change the USB configuration to file transfer, and open Android > data.
+
+4. In com.rainbow.cobot > files, copy the folder with the backup date to the PC. It contains the logs and .wsl files.
+
+Related manuals: [Control-Box files Back-up](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_control_box_file), [Log Back-up](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_log)
+
+If the backup fails, see [Tablet USB connection fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/usb-connection).
+
+## Using the RB UI on a Windows PC
+
+1. Download the RB UI for Windows from the Download menu and install it.
+
+2. A PC cannot be connected over USB, so connect it over LAN through a router.
+
+[Figure: Connect the LAN port on the router directly to the LAN port on the control box.]
+
+3. Change the connection mode in the RB UI to "TCP/IP connection" and enter the control box IP.
+
+[Figure: Enter the control box IP and press Connect.]
+
+Related manuals: [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download), [Ui Connection (Wi-Fi)](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_connection_wifi)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#tablet-backup-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

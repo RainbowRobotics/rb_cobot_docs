@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/program_tcp_position_and_alarm
+
+# Programm, TCP-Position und Alarm
+
+## 10.16.2.27 H=Last Program Load Success
+
+Zeigt an, dass das letzte „Laden eines Programms“ erfolgreich war.
+
+Enthält das geschriebene Programm einen Syntaxfehler, schlägt das Laden fehl.
+
+(High-Zustand)
+
+## 10.16.2.28 H=TCP is in Inbox 0
+
+Zeigt an, dass sich der TCP im Bereich der Inbox 0 befindet.
+
+(High-Zustand)
+
+## 10.16.2.29 H=TCP is in Inbox 1
+
+Zeigt an, dass sich der TCP im Bereich der Inbox 1 befindet.
+
+(High-Zustand)
+
+## 10.16.2.30 H=Is Alarm
+
+Zeigt an, dass die Alarmfunktion im Programm ausgelöst wurde und das Programm pausiert ist.
+
+(High-Zustand)
+
+## 10.16.2.31 H=Robot posture is Begin posture
+
+Zeigt an, dass sich der Roboterarm aktuell in der Startposition (Home-Position) befindet.
+
+Die Startposition (Home-Position) richtet sich nach dem aktuell geladenen Programm.
+
+(High-Zustand)
+
+## 10.16.2.32 H=Emergency Teaching Enable
+
+Zeigt an, dass das Not-Direct-Teaching aktiviert ist.
+
+(High-Zustand)
+
+## 10.16.2.33 H=Prog. Run in Sub.P area
+
+Gibt High aus, wenn der gerade laufende Programmabschnitt ein Unterprogramm (Sub.P) ist.
+
+(High-Zustand)
+
+## 10.16.2.34 H=Normal Program Run / L=Others
+
+H=Programm läuft normal / L=andere Fälle
+
+(„Normal“ bedeutet, dass keine Pause durch Pausieren oder durch Erkennung einer externen Kollision vorliegt.)
+
+(High-Zustand)
+
+## 10.16.2.35 L=Normal Program Run / H=Others
+
+L=Programm läuft normal / H=andere Fälle
+
+(„Normal“ bedeutet, dass keine Pause durch Pausieren oder durch Erkennung einer externen Kollision vorliegt.)
+
+(Low-Zustand)

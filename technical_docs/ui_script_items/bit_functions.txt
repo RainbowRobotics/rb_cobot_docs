@@ -1,0 +1,85 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/bit_functions
+
+# Bit Functions
+
+## 1. v = get_bit(v, v)
+
+A function that obtains the bit of a specific bit position from a variable or constant.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Target variable or number for the bit acquisition.
+
+v: Target bit index (position). Bit index is starting from 0.
+
+- Return :
+
+v: Bit value (0 or 1)
+
+Example :
+
+```
+                                # 1234 = 0b10011010010
+var my_bit = get_bit(1234, 3)   # my_bit= 0
+```
+
+## 2. set_bit(v, v)
+
+This is a function that changes the bit at a specific bit position in variable to 1.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Target variable or number for the bit set
+
+v: Target bit index (position). Bit index is starting from 0.
+
+- Return :
+
+None.
+
+Example :
+
+```
+var my_var = 1234    # 1234 = 0b10011010010
+set_bit(my_var, 3)   # my_var= 1242
+```
+
+## 3. clear_bit(v, v)
+
+This is a function that changes the bit at a specific bit position in variable to 0.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Target variable or number for the bit clear
+
+v: Target bit index (position). Bit index is starting from 0.
+
+- Return :
+
+None.
+
+Example :
+
+```
+var my_var = 1234       # 1234 = 0b10011010010
+clear_bit(my_var, 1)    # my_var= 1232
+```
+
+## 4. <<, >>, &, |
+
+Bit shift operators, Bit and / or operators
+
+Can use when bit-shifting or bit and/or operation.
+
+Example :
+
+```
+Var my_num = 12             # my_num = 0b1100
+Var my_num2 = my_num << 2   # my_num2 = 48 (0b110000)
+```

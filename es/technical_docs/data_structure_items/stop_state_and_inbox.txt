@@ -1,0 +1,130 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/data_structure_items/stop_state_and_inbox
+
+# Estado de parada e Inbox
+
+## 11.2.33 int op_stat_collisioin_occur
+
+Indica si se ha detectado una colisión externa (0 o 1)
+
+※ Solo son válidos los 2 bits inferiores
+
+## 11.2.34 int op_stat_sos_flag
+
+Código de error de los dispositivos del brazo robótico durante el funcionamiento.
+
+> 0 = Ninguno
+
+> 1 = Error de encoder (PVL)
+
+> 2 = Error de CPU
+
+> 3 = Error Big
+
+> 4 = Error de entrada (Input)
+
+> 5 = Error JAM
+
+> 6 = Error de sobrecorriente
+
+> 7 = Error de límite de posición
+
+> 8 = Error de modo
+
+> 9 = Error de coincidencia (Match)
+
+> 10 = Error de sobrecorriente/baja tensión
+
+> 11 = Error de temperatura
+
+> 12 = Error de exceso de velocidad
+
+※ Solo son válidos los 6 bits inferiores
+
+## 11.2.35 int op_stat_self_collision
+
+Indica si se ha detectado una autocolisión (0 o 1)
+
+Se compone de una combinación de bits.
+
+```C++
+(op_stat_self_collsion & 0b11) = Whether self-collision is detected (0 or 1)
+(op_stat_self_collsion>>2 & 0b11) = Last Out-collision State
+                                    1 : Out-Collision caused by motor torque
+                                    2 : Out-Collision caused by Accelerometer
+                                    3 : Out-Collision caused by Gyro sensor
+```
+
+**otros 28 bits: información de la zona horaria de la caja de control
+
+## 11.2.36 int op_stat_soft_estop_occur
+
+Indicador del estado de pausa (0 o 1)
+
+## 11.2.37 int op_stat_ems_flag
+
+Situación de parada de emergencia por software (cinemática)
+
+> 0 = Ninguno
+
+> 1 = Brazo estirado (Arm Stretch)
+
+> 2 = Límite cartesiano
+
+> 3 = Límite de articulación
+
+> 4 = Sin solución
+
+※ Solo son válidos los 6 bits inferiores
+
+## 11.2.38 int information_chunk_2
+
+Bloque de información que transmite diversos datos de estado.
+
+Se compone de una combinación de bits.
+
+```C++
+(information_chunk_2 >> 0) & 0b11 = Config digital input 16 (0 or 1) (Not for user)
+(information_chunk_2 >> 2) & 0b1111111111111111 = Target welding voltage * 100
+(information_chunk_2 >> 18) & 0b11 = Is Under Robot Arm activating
+(information_chunk_2 >> 20) & 0b11 = PFL Mode
+(information_chunk_2 >> 22) & 0b11111111 = Robot Components Connection Ino
+```
+
+## 11.2.39 int information_chunk_3
+
+Bloque de información que transmite diversos datos de estado.
+
+Se compone de una combinación de bits.
+
+```C++
+(information_chunk_3 >> 0) & 0b11 = Config digital input 17 (0 or 1) (Not for user)
+(information_chunk_3 >> 2) & 0b1111111111111111 = TCP Speed(Velocity) * 10
+(information_chunk_3 >> 18) & 0b11 = Task Load Flag
+(information_chunk_3 >> 20) & 0b11 = LAN Cable Connection Info
+(information_chunk_3 >> 22) & 0b01 = is Safety EMS2 Pressed
+(information_chunk_3 >> 23) & 0b01 = is Safety PRS Pressed
+(information_chunk_3 >> 24) & 0b01 = is Safety HSS Pressed
+(information_chunk_3 >> 25) & 0b01 = is Safety SSS Pressed
+```
+
+## 11.2.40 int inbox_trap_flag[2]
+
+Indica si la función de comprobación del Inbox # ha detectado algo. (\# = número de Inbox: 0 o 1)
+
+※ Solo son válidos los 4 bits inferiores
+
+## 11.2.41 int inbox_check_mode[2]
+
+Modo de la función de comprobación del Inbox #. (\# = número de Inbox: 0 o 1)
+
+> 0 = Ninguno
+
+> 1 = Comprobar el centro de la brida de herramienta
+
+> 2 = Comprobar el TCP
+
+> 3 = Comprobar el Tool Box
+
+> 4 = Comprobar todo
+
+※ Solo son válidos los 4 bits inferiores

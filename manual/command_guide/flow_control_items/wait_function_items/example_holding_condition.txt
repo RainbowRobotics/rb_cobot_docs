@@ -1,0 +1,26 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/example_holding_condition
+
+# Wait (Holding Condition)
+
+Select the 'Wait (Holding Condition)' mode.
+
+[Figure: Condition input box in Holding Condition mode]
+
+In this mode, it keeps waiting while the condition is True and stops waiting when it becomes False.
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## Video
+
+[Figure: Wait (Holding Condition) video]
+
+While the variable SD_TIME is less than 5, the condition is “True”.
+
+The program waits for 5 seconds at [Wait].

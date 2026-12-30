@@ -1,0 +1,137 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/usb-connection
+
+# Tablet USB connection fails
+
+The tablet does not connect to the control box over USB. Go through the checks below in order.
+
+## Check 1. Control box LCD
+
+Check on the LCD whether the control box has finished booting.
+
+[Figure: Main power switch on the top. Booting is complete when the LCD changes from "Please Wait" to "default".]
+
+### If a message about "USB Permission" is shown
+
+The tablet may not have allowed USB debugging.
+
+1. Unplug the USB cable from the tablet and press "Revoke USB debugging authorizations" in Developer options.
+
+[Figure: "Revoke USB debugging authorizations"]
+
+2. Turn USB debugging off and on again.
+
+[Figure: "USB debugging" in Developer options]
+
+3. Plug the cable back in. When the dialog appears, check "Always allow from this computer" and tap Allow.
+
+[Figure: Check "Always allow from this computer" and tap Allow.]
+
+Related manuals: [Android Tablet Setting](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/android_tablet_setting)
+
+### If "Please Wait" is shown
+
+See [Stuck at "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/please-wait).
+
+### If "default" or the name of the work file is shown
+
+Go to Check 2.
+
+## Check 2. When the connection fails
+
+Check whether it does not connect at all or connects and then drops during use.
+
+### If it does not connect at all
+
+Go to Check 3.
+
+### If it connects but drops during use
+
+See [Connection drops during use](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/connection-drop).
+
+## Check 3. USB cable connection
+
+Check that the USB cable is plugged all the way in at both ends and stays firm when you move it.
+
+### If it is loose or you are not sure
+
+The USB cable connection may be loose.
+
+1. Unplug the USB cable at both the tablet and the control box, and plug it all the way back in.
+
+[Figure: Connect the tablet to the USB port inside the control box.]
+
+2. Check that the cable is not bent, crushed, or loose.
+
+3. If you use an extension cable or USB hub, remove it and connect directly.
+
+4. Some cables can only charge. Try another cable that supports data transfer.
+
+### If it is plugged in firmly
+
+Go to Check 4.
+
+## Check 4. USB settings on the tablet
+
+In Developer options, "Default USB configuration" must be MIDI and "USB debugging" must be on.
+
+### If the settings differ or you are not sure
+
+Check the USB settings on the tablet.
+
+1. Check that the connection mode in the RB UI is "USB connection".
+
+[Figure: Select "USB connection" as the connection mode.]
+
+2. If the tablet settings do not show Developer options, tap "Build number" at least 7 times in About tablet > Software information.
+
+[Figure: "Build number" in Software information]
+
+3. Open tablet Settings > Developer options > "Default USB configuration".
+
+[Figure: "Default USB configuration" in Developer options]
+
+4. Select MIDI. If it is already MIDI, select another item and then MIDI again.
+
+[Figure: Select MIDI.]
+
+5. Turn USB debugging off and on again.
+
+6. Unplug and replug the USB cable. When the dialog appears, select "Always allow". This dialog appears only once, on the first connection.
+
+7. If it does not connect right away, repeat these steps 2 to 3 times.
+
+Related manuals: [Android Tablet Setting](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/android_tablet_setting), [Ui Connection (USB)](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_connection_usb)
+
+### If the settings are the same
+
+Go to Check 5.
+
+## Check 5. Another cable or tablet
+
+Check whether it connects with another cable or another tablet.
+
+### If it connects
+
+The original cable or tablet may be the problem.
+
+1. Use the cable or tablet that connects.
+
+### If it still does not connect
+
+The problem may be in the tablet settings or the USB port on the control box.
+
+1. Try another USB port on the control box.
+
+2. [Turn off the power](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down) and turn it on again. When the LCD changes to "default", try connecting.
+
+3. Check the tablet settings again from the beginning.
+
+4. If the UI and control box versions are far apart, the connection can be unstable. If you have a tablet that connects, compare the two versions.
+
+[Figure: Versions on the main screen. System is the control box version, and UI is the app version.]
+
+Related manuals: [Android Tablet Setting](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/android_tablet_setting), [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-connection-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

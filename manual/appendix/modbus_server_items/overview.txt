@@ -1,0 +1,19 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/modbus_server_items/overview
+
+# Overview
+
+RB's Modbus TCP server (slave controller) is fixed at port number 502.
+
+The IP address changes depending on the network settings through the UI. (The initial IP address is 10.0.2.7.)
+
+RB's Modbus server allows the connection of multiple clients and executes the following operation commands.
+
+|  | Function Code | Function Name |
+| Bit Address | 2 | Read Discrete Inputs |
+| 1 | Read Coils |
+| 5 | Write Single Coil |
+| 15 | Write Multiple Coils |
+| 16-bit (Word) Address | 4 | Read Input Registers |
+| 3 | Read Multiple Holding Registers |
+| 6 | Write Single Holding Register |
+| 16 | Write Multiple Holding Registers |

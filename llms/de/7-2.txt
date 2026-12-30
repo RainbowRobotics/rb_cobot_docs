@@ -1,0 +1,649 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/point_function
+7.3.9 Funktion Point
+
+# Funktion Point
+
+[Abbildung]
+
+Wie bereits erklärt, ist Point eine Unterfunktion von Move.
+
+Move legt die Eigenschaften der Bewegung fest, Point die Zielposition.
+
+Der Zielwert der Funktion Point hängt von der Art des Move-Befehls ab.
+
+- Point bei Gelenkbewegungen (Move J, Move JB):
+
+Enthält die Zielwinkel (in Grad) aller sechs Gelenke
+
+- Point bei Linearbewegungen (Move L, Move PB (früher Move LB), Move JL, Move ITPL, Move Pro):
+
+Enthält den Zielpunkt des TCP (in kartesischen Koordinaten).
+
+Wenn Sie im Programmbaum auf einen Point tippen, erscheint das Popup-Fenster der Funktion Point. Es enthält die folgenden Felder:
+
+[Abbildung]
+
+Die einzelnen Bereiche sind in der folgenden Tabelle beschrieben.
+
+| Bereich | Beschreibung |
+| ① | Legt den Namen des Punkts fest (nicht erforderlich). / Wenn ein Name festgelegt ist, können die Positionsdaten des Punkts später als Variable verwendet werden. |
+| ② | Hier wählen Sie den Einstellungstyp der Funktion Point. / - Bei Gelenkbewegungen gibt es drei Optionen. / - Bei Linearbewegungen gibt es vier Optionen. / - Der Standardtyp eines neuen Point ist „Absolute“. |
+| ③ | Legt Geschwindigkeit und Beschleunigung der Armbewegung zur Position fest. |
+| ④ | Aktualisiert die Point-Daten mit der aktuellen Roboterposition. / - Bewegen Sie den Roboter in die gewünschte Position/Pose und drücken Sie dann Get, um die Daten zu übernehmen. / - Drücken Sie Set (Bereich 8), um den Point mit der aktuellen Position/Pose zu speichern. / Je nach Point-Typ (Bereich 2) steht Get eventuell nicht zur Verfügung. |
+| ⑤ | Bewegt den Arm zum angegebenen Point. / - Halten Sie die Schaltfläche gedrückt, um den Arm zur gespeicherten Position zu bewegen. / - Die Bewegung ist eine Gelenkbewegung. Nach Abschluss der Bewegung erscheint eine Popup-Meldung. / Je nach Point-Typ (Bereich 2) steht die Schaltfläche eventuell nicht zur Verfügung. |
+| ⑥ | Bewegt den Arm zum angegebenen Point. / - Halten Sie die Schaltfläche gedrückt, um den Arm zur gespeicherten Position zu bewegen. / - Die Bewegung ist eine Linearbewegung. Nach Abschluss der Bewegung erscheint eine Popup-Meldung. / Je nach Point-Typ (Bereich 2) steht die Schaltfläche eventuell nicht zur Verfügung. |
+| ⑦ | Legt eine Abbruchbedingung (Finish At) und eine Abbruchzeit (Stopping Time) für die Bewegung fest. Keine Pflichteingabe. / - Bleibt das Feld leer, endet die Bewegung normal nach Erreichen des Zielpunkts. / - Ist die Abbruchbedingung erfüllt, wird die Bewegung innerhalb der Abbruchzeit beendet und die nächste Aktion ausgeführt. / Die kürzeste Abbruchzeit ist 0 Sekunden. |
+| ⑧ | Speichert die geänderten Einstellungen. |
+| ⑨ | Schließt das Einstellungsfenster. Eingaben werden nur gespeichert, wenn Set (Bereich 8) gedrückt wurde. |
+
+※ Unten ist ein Beispiel mit der Funktion Get (Bereich 4) zu sehen.
+
+1. Mit Jog/Handführung in die gewünschte Pose/Position bewegen
+
+    [Abbildung]
+
+2. Mit Get die aktuellen Posen-/Positionsdaten übernehmen
+
+    [Abbildung]
+
+3. Nach Prüfung der übernommenen Werte speichern
+
+    [Abbildung]
+
+※ Unten ist ein Beispiel mit der Option Finish at/Stopping time (Bereich 6) zu sehen.
+
+1. Ohne die Funktion Finish at (Feld bleibt leer)
+
+Bewegung endet nach Erreichen des ursprünglichen Zielpunkts, dann wird der nächste Befehl ausgeführt
+
+    [Abbildung]
+
+2. Mit der Funktion Finish at (Eingabe eines bestimmten Bedingungsausdrucks)
+
+Tritt die Bedingung von Finish at ein, wird die Bewegung auch vor Erreichen des Zielpunkts beendet und der nächste Befehl ausgeführt.
+
+Tritt die Bedingung während der Bewegung nicht ein, wird der nächste Befehl nach dem normalen Erreichen des Zielpunkts ausgeführt.
+
+    [Abbildung]
+
+## 1. Einstellungsoptionen je nach Move-Art
+
+Je nach Art der Move-Funktion gibt es die folgenden Einstellungsoptionen.
+
+| Point bei Gelenkbewegungen |
+| Option | Absolute | Legt die Points für Move J mit festen, vom Benutzer definierten Gelenkwinkeln fest. / Die gewünschte Pose/Gelenkwinkelstellung muss mit der Funktion Get festgelegt werden. |
+| Variable | Legt die Points für Move J auf eine von mehreren Arten fest. / Die gewünschte Pose/Gelenkwinkelstellung kann mit der Funktion Get festgelegt werden. / Ein Gelenkwinkel kann auch als Variable oder mathematischer Ausdruck angegeben werden. |
+| Relative | Legt die Points für Move J durch Änderung der Gelenkwinkel gegenüber der vorherigen Winkelstellung fest. / Ist die Bewegung eines Gelenks auf null eingestellt, bewegt es sich nicht. / Sind alle Werte null, bewegt sich der Roboter nicht. / Ein Gelenkwinkel kann auch durch Eingabe einer Variablen oder eines mathematischen Ausdrucks geändert werden |
+
+| Point bei Linearbewegungen |
+| Option | Absolute | Legt die Points für Move L mit festen, vom Benutzer definierten kartesischen Koordinaten fest. / Nach dem Bewegen des TCP können die kartesischen Koordinaten mit der Funktion Get übernommen werden. / Das Standardkoordinatensystem für den Point-Typ Absolute ist das Basiskoordinatensystem des Roboterarms (Standardkoordinatensystem des Herstellers). |
+| Variable | Legt die kartesischen Zielkoordinaten der Points für Move L auf eine von mehreren Arten fest. / Die Points für Move L können mit festen, vom Benutzer definierten kartesischen Koordinaten festgelegt werden. / Der TCP-Punkt kann auch als Variable oder mathematischer Ausdruck angegeben werden. |
+| Relative | Legt die Points für Move L durch den relativen Abstand/Offset zum vorherigen Point fest. / Außerdem kann ein eigener Referenzpunkt (Reference Point) für die Bewegung gewählt werden. Der Standardwert ist PT_LAST_TCP, der letzte Zielpunkt. / Unter Reference Frame legen Sie fest, welches Koordinatensystem für die relative Bewegung verwendet wird. / Der Standardwert ist Frame_Base, das Basiskoordinatensystem des Roboterarms. / Sie können zum Benutzerkoordinatensystem oder zum lokalen Koordinatensystem des Werkzeugs wechseln. / Außerdem kann ein Punkt mit einer Variablen oder einem mathematischen Ausdruck festgelegt werden. |
+| User / Coordinate | Ähnlich wie Variable, legt den Zielpunkt jedoch in einem benutzerdefinierten Koordinatensystem fest. / Über Reference Frame wählen Sie das Benutzerkoordinatensystem, das als Referenz dient. / Wählen Sie das gewünschte Referenzkoordinatensystem und übernehmen Sie mit Get automatisch die Posen-/Positionsdaten des Roboters in diesem Koordinatensystem. / Ist zum Beispiel das Benutzerkoordinatensystem 0 ausgewählt und sind alle kartesischen Koordinaten 0, bewegt sich der TCP zum Ursprung des Benutzerkoordinatensystems. / Außerdem kann ein Punkt mit einer Variablen oder einem mathematischen Ausdruck festgelegt werden. |
+
+Die folgende Abbildung zeigt, wie die einzelnen Point-Typen in der Benutzeroberfläche dargestellt werden.
+
+## 2. Aufbau der Benutzeroberfläche bei Gelenkbewegungen
+
+- Gelenkbewegung - Point-Typ Absolute
+
+[Abbildung]
+
+① Point mit der Option Absolute.
+
+② Die Pose/Winkelwerte des Roboters werden mit Get gespeichert.
+
+- Gelenkbewegung - Point-Typ Variable
+
+[Abbildung]
+
+① Point mit der Option Variable.
+
+② Hier geben Sie die Gelenkwinkel der Zielpose oder parametrisierte Daten als Gleichung ein.
+
+- Gelenkbewegung - Point-Typ Relative
+
+[Abbildung]
+
+① Point mit der Option Relative.
+
+② Hier geben Sie ein, wie weit sich jedes Gelenk gegenüber dem vorherigen Gelenkwinkel bewegen soll.
+Alle Winkel werden in Grad angegeben. Auch parametrisierte Daten oder Formeln können eingegeben werden.
+
+## 3. Aufbau der Benutzeroberfläche bei Linearbewegungen
+
+- Linearbewegung - Point-Typ Absolute
+
+[Abbildung]
+
+① Point mit der Option Absolute.
+
+② Eine Pose/Position wird mit Get/Save gespeichert. Referenz für die kartesischen Koordinaten ist das Basiskoordinatensystem des Roboters.
+
+- Linearbewegung - Point-Typ Variable
+
+[Abbildung]
+
+① Point mit der Option Variable.
+
+② Hier geben Sie die kartesischen Zielkoordinaten ein. Auch parametrisierte Daten können als Formel eingegeben werden. Referenz für die eingestellten kartesischen Koordinaten ist das Basiskoordinatensystem des Roboterarms.
+
+- Linearbewegung - Point-Typ Relative
+
+[Abbildung]
+
+① Point mit der Option Relative.
+
+② Hier geben Sie den Abstands-/Winkeloffset zum Referenzpunkt ein. Auch Variablen können eingegeben werden.
+
+③ Hier wählen Sie einen eigenen Referenzpunkt für die Bewegung. Der Standardwert ist PT_LAST_TCP, der letzte Zielpunkt.
+
+④ Wählt das Koordinatensystem für die relative Bewegung. Der Standardwert ist Frame_Base, das Basiskoordinatensystem des Roboterarms.
+Sie können auch das Benutzerkoordinatensystem oder das lokale Koordinatensystem des Werkzeugs wählen.
+
+- Linearbewegung - Point-Typ User Coordinate
+
+[Abbildung]
+
+① Point mit der Option User Coordinate.
+
+② Die Option User Coordinate ähnelt Variable, legt den Zielpunkt jedoch in einem zuvor definierten Benutzerkoordinatensystem fest.
+Auch Variablen können eingegeben werden.
+
+③ Auswahlfeld für das Benutzerkoordinatensystem, das als Referenz dienen soll.
+
+④ Mit Get werden die aktuellen Posen-/Positionsdaten des Roboters im ausgewählten Koordinatensystem geladen.
+
+VORSICHT
+
+- Ein Benutzerkoordinatensystem legen Sie im Menü Coordinate auf dem Bildschirm Setup oder mit der Funktion Setting auf dem Bildschirm Make fest.
+
+- Bis zu 3 Benutzerkoordinatensysteme können eingerichtet und verwendet werden.
+
+- Werkseitig entspricht das Benutzerkoordinatensystem dem Basiskoordinatensystem des Roboters.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/changing_movement_properties
+7.3.10 Bewegungseigenschaften ändern
+
+# Bewegungseigenschaften ändern
+
+Beim Ändern der Eigenschaften (Art von Move) einer eingerichteten Bewegung gelten die folgenden Bedingungen.
+
+- Innerhalb derselben Reihe kann ohne Einschränkungen gewechselt werden.
+- Ein Wechsel zu einer anderen Art (Move Joint -> Move Linear / Move Linear -> Move Joint) ist nur möglich, wenn der Typ (Option) der Funktion Point auf Absolute eingestellt ist.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/example_of_basic_program_creation
+7.3.11 Beispiel für ein einfaches Programm
+
+# Beispiel für ein einfaches Programm
+
+Im folgenden Beispiel wird mit den oben beschriebenen Funktionen Move und Point ein einfaches Programm erstellt und ausgeführt.
+
+1. **[Schritt 1]** Erstellen Sie ein neues Projekt.
+
+    [Abbildung]
+
+2. **[Schritt 2]** Klicken Sie auf die Funktion Move, um dem Programmbaum einen Move-Befehl hinzuzufügen.
+
+Der Standardbefehl ist Move J. Außerdem wird wie unten gezeigt eine Point-Funktion in den Baum eingefügt.
+
+    [Abbildung]
+
+3. **[Schritt 3]** Bewegen Sie den Roboter mit den Jog-Schaltflächen in die gewünschte Position.
+
+In diesem Beispiel wurde der Roboter auf folgende Gelenkwinkel bewegt: [Base:0’, Shoulder:0’, Elbow:90’, Wrist1:-90’, Wrist2:90’, Wrist3:0’].
+
+Klicken Sie im Programmbaum auf einen Point, um das unten gezeigte Einstellungsfenster zu öffnen.
+
+    [Abbildung]
+
+4. **[Schritt 4]** Klicken Sie im Popup-Fenster Point auf Get, um die aktuelle Pose/die aktuellen Winkel des Roboters in die Felder zu übernehmen.
+
+Übernommen werden die Winkel der zuletzt angefahrenen Pose. Drücken Sie Set, um diesen Point zu speichern.
+
+    [Abbildung]
+
+5. **[Schritt 5]** Nach dem Speichern des Punkts sieht die Benutzeroberfläche wie folgt aus.
+
+    [Abbildung]
+
+6. **[Schritt 6]** Wiederholen Sie die Schritte 1~4 mehrmals, um dem Roboter die gewünschte Bewegung beizubringen.
+
+Das fertige Beispielprogramm sieht wie folgt aus.
+
+    [Abbildung]
+
+7. **[Schritt 7]** Führen Sie das fertige Programm auf dem Arbeitsbildschirm mit der Wiedergabe-Schaltfläche (▷) aus.
+
+Um die Bewegungen mit dem simulierten Arm auszuführen, verwenden Sie den Modus Simulation. Für den echten Roboterarm verwenden Sie den Modus Real Robot.
+
+Nach dem Klicken auf die Wiedergabe-Schaltfläche (▷) bewegt sich der Roboter wie unten gezeigt in die Anfangsposition.
+
+    [Abbildung]
+
+Halten Sie die Schaltfläche Approach gedrückt, bewegt sich der Roboterarm in die Anfangsposition des Programms.
+
+Sobald der Roboter die Startposition erreicht hat, wird dies in einer Popup-Meldung bestätigt.
+
+    [Abbildung]
+
+8. **[Schritt 8]** Nach dem Popup aus Schritt 7 ist das Programm startbereit.
+
+Klicken Sie unten erneut auf die Wiedergabe-Schaltfläche, um das Programm auszuführen.
+
+    [Abbildung]
+
+Die folgende Abbildung zeigt das laufende Programm.
+
+    [Abbildung]
+
+VORSICHT
+
+- Der Point, zu dem sich der Roboter gerade bewegt, wird im Programmbaum gelb dargestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/initial_movement_position
+7.3.12 Anfangsposition der Bewegung
+
+# Anfangsposition der Bewegung
+
+Die Anfangsposition kann im Abschnitt Begin des Programms geändert werden.
+
+Bevor ein Programm mit Bewegungen über die Tablet-UI ausgeführt wird, muss der Roboter in die Anfangsposition zurückkehren.
+
+Die Anfangsposition wird wie folgt geändert.
+
+1.  Bewegen Sie den Roboter mit den Jog-Schaltflächen oder der Teach-Taste in die gewünschte Startposition.
+2.  Klicken Sie im Programmbaum auf Begin, um das Menü Begin zu öffnen.
+3.  Klicken Sie auf Get, um die aktuelle Pose zu übernehmen, und dann auf Set, um die Position zu speichern.
+4.  Mit der Deaktivierungsfunktion unten rechts können Sie das Programm auch starten, ohne die Begin-Position anzufahren.
+
+[Abbildung]
+
+VORSICHT
+
+- Bei einem neu erstellten Programm sind alle Startwinkel auf null eingestellt.
+
+- Verwenden Sie Home Position Disable mit Vorsicht, da das Programm damit aus jeder beliebigen Position gestartet werden kann.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/collision_detection_during_operation
+7.3.13 Kollisionserkennung im Betrieb
+
+# Kollisionserkennung im Betrieb
+
+Die RB-Serie hat zwei integrierte Funktionen zur Kollisionserkennung:
+
+- Externe Kollisionserkennung (Out-Collision Detection)
+- Interne Kollisionserkennung (Self-Collision Detection)
+
+[Abbildung]
+
+[ (L) Externe Kollision / (R) Interne Kollision ]
+
+## 1. Einzelheiten
+
+### 1.1 Externe Kollisionserkennung (Out Collision Detection)
+
+- Erkennt nicht vorab definierte Stöße/Kollisionen von außen.
+- Erkennt unerwartete Kollisionen mit Personen oder der Umgebung.
+- Die Kollisionsempfindlichkeit kann im Setup geändert werden.
+- Während ein Programm läuft, kann die Kollisionsempfindlichkeit mit der Funktion Set in Echtzeit geändert werden.
+- Für eine genaue Kollisionserkennung müssen Traglast, Schwerpunkt und weitere Werte des Werkzeugs korrekt eingestellt sein.
+- Bei empfindlich eingestellter Kollisionserkennung können Bewegungen mit starker Beschleunigung/Verzögerung als Kollision erkannt werden.
+
+Wird im Modus Real während der Bewegung des Roboterarms eine externe Kollision erkannt, erscheint das folgende Popup.
+
+[Abbildung]
+
+- Resume: Prüfen Sie die Situation und setzen Sie die Bewegung fort.
+- Halt: Beendet das Programm.
+
+Drücken Sie im obigen Popup-Fenster Resume, um die Roboterbewegung fortzusetzen, oder Halt, um das Programm zu beenden.
+
+Sie können die Bewegung auch fortsetzen, indem Sie zweimal mit der Hand auf den Roboter klopfen. Das wirkt wie die Schaltfläche Resume.
+
+[Abbildung]
+
+### 1.2 Selbstkollisionserkennung (Self-Collision Detection)
+
+- Bei einem Bewegungsbefehl erkennt der Roboter vorab, dass er mit sich selbst kollidieren würde, und hält an.
+- Der Roboter hält nicht nur bei einer drohenden Selbstkollision an, sondern auch, wenn er den eingestellten Arbeitsbereich (Workspace) verlassen würde. Der Arbeitsbereich wird auf dem Bildschirm Setup eingestellt.
+- Sie können auch eine virtuelle Kollisionsbox am Werkzeug festlegen. Würde die Box mit dem Roboter selbst kollidieren oder den Bereich verlassen, hält der Roboter an.
+
+Die virtuelle Box am Werkzeug wird unter Setup-Tool eingestellt.
+
+In der folgenden Abbildung hat der Benutzer den Roboter mit dem Jog versehentlich auf sich selbst zubewegt. Kurz vor der Kollision erkennt der Roboter dies und hält an. In der Benutzeroberfläche erscheint eine rote Warnung.
+
+[Abbildung]
+
+In der folgenden Abbildung wollte der Benutzer beim Bedienen/Teachen den eingestellten Arbeitsbereich verlassen. Der Roboter hält kurz vor dem Verlassen des Bereichs an. In der Benutzeroberfläche erscheint eine rote Warnung.
+
+[Abbildung]
+
+In der folgenden Abbildung hat der Benutzer am Werkzeug eine virtuelle Kollisionsbox eingestellt, die im Betrieb gleich mit dem Roboter kollidieren würde.
+
+Der Roboter erkennt die Kollision vorab und hält an. In der Benutzeroberfläche erscheint eine rote Warnung.
+
+[Abbildung]
+
+Hält der Roboter im Modus Real Robot wegen einer erkannten Selbstkollision an, bringen Sie ihn per Handführung in eine sichere Pose und setzen Sie dann den Betrieb fort.
+
+### 1.3 Drei Arten, nach einer Kollision anzuhalten
+
+Wählen Sie, wie sich der Roboter nach Erkennung einer externen Kollision verhält. Es gibt drei Optionen.
+
+1. **General Stop**: Der Roboter pausiert, wenn eine Kollision erkannt wird.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: Nach Erkennung einer Kollision bewegt sich der Roboter in die Richtung, in der die äußere Kraft abnimmt.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: Nach Erkennung einer Kollision wechselt der Roboterarm für eine bestimmte Zeit in den Modus Free Drive, um den Stoß abzumildern.
+
+#### General Stop
+
+Der Roboter pausiert, wenn eine Kollision erkannt wird.
+
+[Abbildung: Halteposition und Einstellung von General Stop]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Nach Erkennung einer Kollision bewegt sich der Roboter in die Richtung, in der die äußere Kraft abnimmt.
+
+[Abbildung: Haltepunkt und Einstellungen von Evasion Stop]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Wird eine Kollision erkannt, wechselt der Roboterarm für eine bestimmte Zeit in den Modus Free Drive, um den Stoß abzumildern.
+
+[Abbildung: Bewegung bei Free Drive Stop]
+
+[Abbildung: Einstellungen von Free Drive Stop]
+
+Ist das Gewicht nicht eingestellt, sackt der Roboter wahrscheinlich in Richtung der Schwerkraft ab. Stellen Sie das Gewicht daher unbedingt ein.
+
+### 1.4 Schutzmodus bei Kollisionserkennung (Action after Collision)
+
+Diese Funktion legt fest, wie der Roboter anhält, wenn eine Kollision erkannt wird.
+
+Je nach Umgebung können Sie einstellen, dass der Roboter bei einer Kollision **sofort anhält**, sich ein Stück in die **entgegengesetzte Richtung** bewegt und dann anhält oder **in den Handführungsmodus wechselt**.
+
+- **Einstellungspfad**: Set-up → Cobot → Action after Collision
+- **Arten**: General Stop, Evasion Stop, Free Drive Stop
+
+### 1.5 Auswahlhilfe für den Schutzmodus
+
+| Modus | Funktion | Empfohlene Umgebung |
+|---|---|---|
+| General Stop | Hält sofort an | Allgemeine Automatisierungsaufgaben |
+| Evasion Stop | Bewegt sich in die Gegenrichtung und hält dann an | Wenn genug Platz vorhanden ist und die Störung nach einer Kollision aufgehoben werden muss |
+| Free Drive Stop | Wechselt zu Free Drive | Wenn eine Person die Position direkt anpassen muss |
+
+Beispiel 1017
+
+## 2. Schritt für Schritt: Anhalten nach einer Kollision ändern
+
+Eine der drei obigen Methoden können Sie an zwei Stellen wählen: im Setup und im Programm. Im Setup legen Sie den Standard fest, das Programm ändert ihn nur während seiner Laufzeit.
+
+### 2.1 Im Setup einstellen
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Abbildung: Einstellung Action after Collision im Setup]
+
+### 2.2 In einem Programm einstellen
+
+**Make –> Set –> Collision Stop Mode**
+
+[Abbildung: Einstellungsfenster Collision Stop Mode von Set]
+
+[TIPP]
+Nach dem Programmende wird die Standardeinstellung wiederhergestellt.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Beispiel 5016
+
+## 3. Schritt für Schritt: Reaktion des Roboters in jedem Schutzmodus prüfen
+
+**Verwendete Funktionen:** Set-up › Cobot
+
+Ändern Sie Action after Collision auf dem Bildschirm Cobot im Set-up und prüfen Sie, wie der Roboter bei einer Kollision anhält.
+
+### 3.1 General Stop
+
+Wird eine Kollision erkannt, hält der Roboter an der aktuellen Position an.
+
+- Die grundlegendste Schutzmethode
+
+[Abbildung: Video]
+
+### 3.2 Evasion Stop
+
+Wird eine Kollision erkannt, bewegt sich der Roboter ein Stück in die der Kollision **entgegengesetzte** Richtung und hält dann an.
+
+- Smallest: Weicht am wenigsten aus
+- Small: Weicht wenig aus
+- Normal: Standard
+- Big: Weicht weit aus
+- Biggest: Weicht am weitesten aus
+
+※ Je größer der Ausweichabstand, desto weiter entfernt sich der Roboter vom Kollisionspunkt, bevor er anhält.
+
+[Abbildung: Video]
+
+### 3.3 Free Drive Stop
+
+Wird eine Kollision erkannt, wechselt der Roboter nach einer bestimmten Zeit in den Handführungsmodus.
+
+Im Handführungsmodus kann eine Person den Roboter von Hand bewegen und seine Position ändern.
+
+- Free Drive Stop (0.8 sec)
+- Free Drive Stop (1.6 sec)
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+Beispiel 1009
+
+## 4. Schritt für Schritt: Roboter durch zweimaliges Klopfen fortsetzen (Hand TokTok)
+
+Mit der oben erklärten Klopffunktion können Sie nicht nur einen nach einer Kollision angehaltenen Roboter fortsetzen, sondern auch eine Bestätigung vom Bediener einholen.
+
+### 4.1 Vibrationssensor einschalten
+
+Stellen Sie „TFB Vibration Sensor“ wie unten gezeigt auf On.
+
+Ohne diese Einstellung funktioniert TokTok nicht. Sie können sie im Menü „Setup“ ändern.
+
+[Abbildung: Einstellung TFB Vibration Sensor im Menü Setup]
+
+### 4.2 Durch eine externe Kollision angehaltenes Programm fortsetzen
+
+Erkennt der RB-Roboter eine externe Kollision, werden Roboterbewegung und Programmablauf angehalten.
+
+Klopfen Sie zweimal auf das letzte Gelenk des Roboters, um Bewegung und Programm fortzusetzen.
+
+[Abbildung: Programm und Bewegung bei einem Alarm wegen externer Kollision durch zweimaliges Klopfen fortsetzen]
+
+### 4.3 Auf Bestätigung des Bedieners warten
+
+Die Systemvariable SD_HAND_TOKTOK speichert, ob der Benutzer zweimal auf den Roboter geklopft hat.
+
+Sie können sie verwenden, wenn eine Bestätigung des Benutzers oder eine Interaktion mit dem Roboter nötig ist.
+
+Klopft der Benutzer zweimal leicht auf das Ende des Roboters, ändert sich der Wert von SD_HAND_TOKTOK zu True.
+
+Im folgenden Beispiel hält der Befehl [Wait] den Programmablauf an und wartet. Geht das Signal Hand TokTok ein, wird der Programmablauf fortgesetzt.
+
+[Abbildung: Programm mit SD_HAND_TOKTOK als Bedingung von Wait]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_hand_toktok).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/editing_the_program
+7.4 Programm bearbeiten
+
+# Programm bearbeiten
+
+Die Leiste links auf dem Bildschirm enthält Symbole, mit denen Sie Reihenfolge und Struktur der Anweisungen im Programmbaum ändern.
+
+Eine Beschreibung der Bearbeitungssymbole finden Sie in Abschnitt 6.1. Das Beispiel zeigt, wie ein Programm bearbeitet wird.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/editing_the_program_items/cut_paste
+7.4.1 Ausschneiden / Einfügen (Cut / Paste)
+
+# Ausschneiden / Einfügen (Cut / Paste)
+
+[Abbildung]
+[Abbildung]
+
+1. Wählen Sie den auszuschneidenden Befehl aus. Der ausgewählte Befehl wird blau dargestellt. Im folgenden Beispiel ist die Zeile Move L ausgewählt.
+
+    [Abbildung]
+
+2. Drücken Sie die Schaltfläche Cut. Danach verschwindet die Zeile aus dem Programmbaum.
+
+    [Abbildung]
+
+3. Klicken Sie auf die Einfügestelle und dann auf Paste. Im Beispiel wird der Befehl Move L in den Folder eingefügt.
+
+    [Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/editing_the_program_items/copy_paste
+7.4.2 Kopieren / Einfügen (Copy / Paste)
+
+# Kopieren / Einfügen (Copy / Paste)
+
+[Abbildung]
+[Abbildung]
+
+1. Wählen Sie das zu kopierende Element aus. Der ausgewählte Befehl wird blau dargestellt. Im folgenden Beispiel ist die Zeile Move J ausgewählt.
+
+    [Abbildung]
+
+2. Drücken Sie die Schaltfläche Copy.
+3. Klicken Sie auf die gewünschte Stelle und dann auf Paste. Im Beispiel wird der Befehl Move J unter Folder eingefügt.
+
+    [Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/editing_the_program_items/delete
+7.4.3 Löschen (Delete)
+
+# Löschen (Delete)
+
+[Abbildung]
+
+1. Wählen Sie den zu löschenden Befehl aus. Der ausgewählte Befehl wird blau dargestellt. In diesem Beispiel ist der Befehl Wait ausgewählt.
+
+    [Abbildung]
+
+2. Klicken Sie auf Del. Der Befehl ist nun wie unten gezeigt entfernt.
+
+    [Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/editing_the_program_items/move
+7.4.4 Verschieben (Move)
+
+# Verschieben (Move)
+
+[Abbildung]
+
+1. Wählen Sie den zu verschiebenden Befehl aus. Der ausgewählte Befehl wird blau dargestellt. In diesem Beispiel ist das oberste Move J ausgewählt.
+
+    [Abbildung]
+
+2. Klicken Sie auf Down, um Move J wie unten gezeigt nach unten zu verschieben.
+
+    [Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/editing_the_program_items/pass
+7.4.5 Überspringen (Pass)
+
+# Überspringen (Pass)
+
+[Abbildung]
+
+1. Wählen Sie eine Funktion aus, deren Ausführung vorübergehend gesperrt werden soll. Der ausgewählte Befehl wird blau dargestellt. In diesem Beispiel ist der Befehl Move J ausgewählt.
+
+2. Klicken Sie auf das Symbol Pass. Der Befehl wird wie unten gezeigt dunkel dargestellt und nicht ausgeführt. Um dies rückgängig zu machen, wählen Sie den Befehl erneut aus und drücken noch einmal Pass.
+
+    [Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/program_management
+7.5 Programme verwalten
+
+# Programme verwalten
+
+Hier können Sie Projekte speichern, laden oder erstellen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/program_management_items/save_project
+7.5.1 Projekt speichern (Save Project)
+
+# Projekt speichern (Save Project)
+
+Klicken Sie zum Speichern des aktuellen Projekts unten links auf dem Arbeitsbildschirm auf das Symbol Save.
+
+Gibt es keine Änderungen gegenüber dem gespeicherten Stand, wird Folgendes angezeigt.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/program_management_items/load_file
+7.5.2 Datei laden (Load File)
+
+# Datei laden (Load File)
+
+Klicken Sie zum Laden eines gespeicherten Projekts unten in der Benutzeroberfläche auf das Symbol Load. Es erscheint die folgende Liste.
+
+Wenn Sie eine Datei aus der Liste auswählen, wird sie als aktuelles Programm geladen. Enthält das aktuelle Projekt nicht gespeicherte Änderungen, werden Sie zum Speichern aufgefordert.
+
+In der Liste erscheinen nur zuletzt verwendete Dateien.
+
+[Abbildung]
+
+Klicken Sie zum Öffnen einer Datei auf Load. Mit der Schaltfläche Other Program öffnen Sie den Datei-Explorer, in dem Sie gespeicherte Dateien durchsuchen können.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/program_management_items/save_as
+7.5.3 Speichern unter (Save As)
+
+# Speichern unter (Save As)
+
+Um ein Programm unter einem anderen Namen zu speichern, klicken Sie auf das Symbol Save As. Das folgende Popup-Fenster erscheint.
+
+In diesem Fenster speichern Sie die aktuelle Datei unter dem gewünschten Programmnamen.
+
+**Der Programmname „default“ kann nicht verwendet werden, da er bereits vom System belegt ist.**
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/coordinate_system
+7.6 Koordinatensystem
+
+# Koordinatensystem
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/coordinate_system_items/global_coordinate
+7.6.1 Globales Koordinatensystem (Global)
+
+# Globales Koordinatensystem (Global)
+
+Dieses Koordinatensystem ist fest mit der Basis des Roboters verbunden. Sobald der Roboter befestigt ist, liegt auch das globale Koordinatensystem fest.
+
+Der Ursprung ist die Mitte der Grundfläche. Vom Ursprung aus zeigt die Richtung des Roboters in +Z-Richtung und die Richtung des Steckverbinders in +Y-Richtung.

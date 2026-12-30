@@ -1,0 +1,349 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/introduction
+3.1 Introduction
+
+# Introduction
+
+This chapter contains important safety information, which must be read and understood by the integrator of the RB Series collaborative robots before the robot is powered on for the first time.
+
+RB Series can protect users and devices by providing various safety functions and safety device interfaces.
+
+Safety functions and interfaces meet Category 3, Performance Level d (PL d) as described in ISO 13849-1 and Hardware Fault Tolerance 1, Safety Integrity Level 2 (SIL 2) as described in IEC 62061.
+
+CAUTION
+
+- Depending on the case of the robot installation, the system integrator must perform a risk assessment, and accordingly, the workspace must be configured using safety monitoring functions and interfaces.
+
+- If a fault is found in the robot's safety function or interface, Stop Category 0 is initiated.
+
+- Examples of defects include broken cables in the emergency stop circuit, incorrect wiring of additional safety devices, and non-overlapping wiring of additional safety devices (refer to Section 5 of this chapter).
+
+- System integrators and operators must be aware that there is a safety monitoring function that the robot performs internally, and the safety detection function is not only the operation of the emergency stop switch, the operation of the protective stop device, but also the position of the robot arm during task execution. The robot can be stopped in the designated stop mode even for movements above the physical limit, such as speed, momentum, etc. (See Section 3 of this chapter for the safety monitoring function).
+
+- System integrators and operators should consider the time and stopping distance between the robot stopping due to the operation of the error and safety monitoring functions described above. The system integrator must conduct a risk assessment considering the stopping distance and time (see Section 4 of this chapter).
+
+- System integrators and operators are aware of the fact that there is a safety monitoring function to limit the movement of the robot's joints and the robot/TCP, and must select the range of motion of the robot. TCP refers to the position to which the offset is added from the center point of the end of the robot arm.
+
+WARNING
+
+- The system integrator must conduct a risk assessment before applying power to the robot, and if it is used differently from that determined by the risk assessment or if different parameters are used, a risk that is not sufficiently reduced may occur.
+
+- When connecting additional safety devices, the power of both the robot and the control panel must be cut off.
+
+- When installing an additional safety device, measures must be taken to ensure that there is no problem when using it mechanically.
+      For example, when using a light curtain, it must be firmly fixed to the floor/fixture, and movement and vibration must not occur during robot operation.
+
+- All safety function interfaces are set to 24V. Be careful when connecting devices with different voltages as it may cause equipment damage and fire.
+
+- The signal from the device mounted on the Tool Flange is not included in the safety function. Do not connect the safety device to the Tool Flange cable.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/stop_category
+3.2 Stop Category
+
+# Stop Category
+
+The safety function allows the robot to initiate three types of stop categories defined by IEC 60204-1.
+
+| Stop / Category | Description |
+| 0 / [STO] | Immediately, the robot is turned off and stopped. / * Joint brake wear & tear may occur, which may shorten the lifespan of the robot. / Do not use it unless it is unavoidable. / ** Because the power of the robot is shut off, it is necessary to restart it when using it again after removing the danger. |
+| 1 / [SS1] | All joints of the robot are decelerated to the maximum and stopped, and then the power is shut off to stop. / * Since the power of the robot is shut off, it is necessary to restart it when using it again after removing the danger. |
+| 2 / [SS2] | All the joints of the robot are decelerated to the maximum, stop, and then enter the SOS state. / * SOS: Maintains the current position while the robot is powered on and activated, / and starts Stop Category 0 when a position change is detected. / ** Since the power is not shut off, it can be used immediately after removing the danger. |
+
+CAUTION
+
+- According to ISO10218-1 5.5.2 and 5.5.3, a suitable stop category for emergency stop and protective stop should be selected.
+
+- For an emergency stop, you must select from stop category 0 or 1.
+
+- For an emergency stop, activation is required.
+
+- For a protection stop, at least one must be selected from stop categories 0 and 1.
+
+- For additional protection stops, stop category 2 can be used.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/functional_safety
+3.3 Functional Safety
+
+# Functional Safety
+
+The manufacturer recommends the following conditions are met for the installation location. The safety functions of the collaborative robot RB Series are used to reduce the risk of the robot system determined by risk assessment.
+
+The parameters of the safety function are set at the factory, and the system integrator can change some items according to the risk assessment. Position and speed items are defined based on the base of the robot.
+
+The following is the safety function specifications provided by RB Series.
+
+|  | Safety Function | PL & Category |
+| Safety stopping functions | SF.1 STO (Safe Torque Off) | PL d, Category 3 |
+| SF.2 SS1 (Safe Stop 1) | PL d, Category 3 |
+| SF.3 SS2 (Safe Stop 2) | PL d, Category 3 |
+| Safety monitoring functions | SF.4 SOS (Safe Operating Stop) | PL d, Category 3 |
+| SF.5 SLP (Safely-Limited Position) | PL d, Category 3 |
+| SF.6 SLS (Safely-Limited Speed) | PL d, Category 3 |
+| SF.7 SLA (Safely-Limited Acceleration) | PL d, Category 3 |
+| SF.8 SLI (Safely-Limited Increment) | PL d, Category 3 |
+| SF.9 SLT (Safely-Limited Torque) | PL d, Category 3 |
+| SF.10 RPL (Robot Position Limit) | PL d, Category 3 |
+| SF.11 TSL (TCP Speed Limit) | PL d, Category 3 |
+| SF.12 CBPL (Control Box Power Limit) | PL d, Category 3 |
+| Emergency stop | SF.13 EMS1 (Emergency Stop1) | PL d, Category 3 |
+| SF.14 EMS2 (Emergency Stop2) | PL d, Category 3 |
+| Protective stop | SF.15 PRS (Protective Stop) | PL d, Category 3 |
+| SF.16 HSS (Hard Safeguard Stop) | PL d, Category 3 |
+| SF.17 SSS (Soft Safeguard Stop) | PL d, Category 3 |
+
+- **STO(Safe Torque Off)**: This function prevents force-producing power from being provided to the motor. Power, that can cause rotation, is not applied to the motor. This safety sub-function corresponds to an uncontrolled stop in accordance with stop category 0 of IEC 60204-1.
+- **SS1(Safe Stop 1)**: This function is specified as either
+
+a) SS1-d (Safe-Stop 1 deceleration controlled) initiates and controls the motor deceleration rate within selected limits to stop the motor and performs the STO function when the motor speed is below a specified limit; or b) SS1-r (Safe-Stop 1 ramp monitored) initiates and monitors the motor deceleration rate within selected limits to stop the motor and performs the STO function when the motor speed is below a specified limit; or c) SS1-t (Safe Stop 1 time controlled) initiates the motor deceleration and performs the STO function after an application specific time delay. This safety sub-function corresponds to a controlled stop in accordance with stop category 1 of IEC 60204-1. Above three candidates, our system uses SS1-t.
+- **SS2(Safe Stop 2)**: This function is specified as either SS2-d (Safe Stop 2 deceleration controlled) initiates and controls the motor deceleration rate within selected limits to stop the motor and performs the safe operating stop function when the motor speed is below a specified limit; or b) SS2-r (Safe Stop 2 ramp monitored) initiates and monitors the motor deceleration rate within selected limits to stop the motor and performs the safe operating stop function when the motor speed is below a specified limit; or c) SS2-t (Safe Stop 2 time con-trolled) initiates the motor deceleration and performs the safe operating stop function after an application specific time delay. This safety sub-function SS2 corresponds to a controlled stop in accordance with stop category 2 of IEC 60204-1. Above three candidates, our system uses SS2-t.
+- **SOS(Safe Operating Stop)**: This function prevents the motor from deviating more than a defined amount from the stopped position. The PDS (SR) provides energy to the motor to enable it to resist external forces. This description of an operational stop function is based on implementation by means of a PDS (SR) without external (for example mechanical) brakes.
+- **SLP(Safely-Limited Position)**: This function prevents the motor shaft (or mover, when a linear motor is used) from exceeding the specified position limit(s).
+- **SLS(Safely-Limited Speed)**: This function prevents the motor from exceeding the specified speed limit.
+- **SLA(Safely-Limited Acceleration)**: This function prevents the motor from exceeding the specified acceleration and/or deceleration limit.
+- **SLI(Safely-Limited Increment)**: This function prevents the motor shaft from exceeding the specified limit of position increment within specified time.
+- **SLT(Safely-Limited Torque)**: This function prevents the motor from exceeding the specified torque (or force, when a linear motor is used) limit.
+- **RPL(Robot Position Limit)**: This function prevents the robot arm’s TCP (tool center point) or body frame exceeding the specified spatial region.
+- **TSL(TCP Speed Limit)**: This function prevents the robot arm’s TCP speed exceeding the specified speed.
+- **CBPL(Control Box Power Limit)**: This function prevents the Control Box’s power consumption exceeding the specified limit.
+- **EMS1(Emergency Stop1)**: This function activates the stop mode when the emergency stop switch of the Teaching Pendant Unit is activated. The stop mode is the SF.2.
+- **EMS2(Emergency Stop2)**: This function activates the stop mode when the special I/O ports of the Control Box are activated. Those ports are provided for users to connect their own switch devices. The stop mode is the SF.2.
+- **PRS(Protective Stop)**: This function activates the stop mode when the special I/O ports of the Control Box are activated. Those ports are provided for users to connect their own protective devices. The stop mode is the SF.2.
+- **HSS(Hard Safeguard Stop)**: This function activates the stop mode when the special I/O ports of the Control Box are activated. Those ports are provided for users to connect their own protective devices. The stop mode is the SF.1.
+- **SSS(Soft Safeguard Stop)**: This function activates the stop mode when the special I/O ports of the Control Box are activated. Those ports are provided for users to connect their own protective devices. The stop mode is SF.3.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/safety_device_mounting_location
+3.4 Mounting Location
+
+# Safety Device Mounting Location
+
+In addition to the basic emergency stop switch, the RB Series can be equipped with additional safety devices required by the system integrator through risk assessment.
+
+The safety-dedicated contact terminal consists of 16 ports. This terminal is a redundant dedicated contact input terminal.
+
+[Figure]
+
+The additional ports can be equipped with 4 equipment. The robot is delivered with a default configuration, which enables operation without any additional safety equipment.
+
+When using without connecting an external safety device, connect and use the basic contact input as shown below.
+
+[Figure]
+
+Safety device port specifications are as follows.
+
+- **EMO**
+
+This port is used when it is necessary to install an extra emergency stop switch through risk assessment.
+
+The emergency stop switch should be used as a product conforming to IEC 60947-5-5.
+
+Emergency stop generated through EMO is designated as stop category 1.
+
+- **PRS**
+
+This port is used to connect one or more protective stop devices through risk assessment.
+
+Protective stop devices must be used in accordance with 5.3.8.3 of ISO 10218-2.
+
+Protection stops occurring through PRS are designated as stop category 1.
+
+- **HSS**
+
+This port is used to connect one or more protective stop devices through risk assessment.
+
+Protective stop devices must be used in accordance with 5.3.8.3 of ISO 10218-2.
+
+Protection stops occurring through HSS are designated as stop category 0.
+
+- **SSS**
+
+This port is used to connect one or more protective stop devices through risk assessment.
+
+Protective stop devices must be used in accordance with 5.3.8.3 of ISO 10218-2.
+
+Protective stops that occur through SSS are designated as stop category 2.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/emc_stop_switch
+3.5 Emergency Stop Switch
+
+# Emergency Stop Switch
+
+The collaborative robot RB Series allows the operator to use the emergency stop switch to stop the robot in preparation for an emergency situation.
+
+In the event of an emergency, you must press the emergency stop switch button to immediately stop the robot.
+
+By pressing the emergency stop button, the user will stop commands sent from the robot control box and terminate any motion.
+
+[Figure]
+
+CAUTION
+
+- The emergency stop switch is designated as stop category 1.
+
+- You can cancel the emergency stop function by turning the emergency stop switch clockwise.
+
+- If you need an additional emergency stop switch, you can use it through the control panel.
+
+- Emergency stop should not be used as a risk reduction method, but should be used as a secondary protective device.
+
+## 1. Releasing the Emergency Stop
+
+Turn the emergency stop switch clockwise to release the emergency stop and re-activate the robot.
+
+[Figure]
+
+## 2. Hand Controller LED Status
+
+1.	**When  only L1 is illuminated in green  among L1, L2, and L3,**
+
+it indicates that the system is in Real Robot mode.
+
+2.	**When  only L2 is illuminated in green  among L1, L2, and L3,**
+
+it indicates that a program is running in Simulation mode.
+
+3.	**When  L1 and L2 are illuminated in green  among L1, L2, and L3,**
+
+it indicates that a program is running in Real Robot mode.
+
+4.	**When   only L3 is illuminated in red  among L1, L2, and L3,**
+
+it indicates that the control box has not completed booting.
+
+5.	**When  L1 and L2 are illuminated in green  and  L3 is illuminated in red  among L1, L2, and L3,** it indicates that a collision has been detected.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/operation_mode
+3.6 Operation Mode
+
+# Operation Mode
+
+The operation mode of the collaborative robot RB Series is composed as follows.
+
+When entering the automatic mode, you must access it through a password.
+
+[Figure]
+
+[Figure]
+
+CAUTION
+
+- The password for entering automatic mode is not set at the time of shipment. Set up and use a password so that no one else can access it.
+
+- Before entering Auto Mode, the user must remove the dangerous situation and check the status of the emergency stop switch and the protective stop device.
+
+- In any case, the user must correctly grasp the installation state of the robot and complete the setting before operating the robot.
+
+- **Initialize Mode (Set-up)**
+
+Peripheral device settings or robot status can be set before the robot moves.
+
+Overall settings for robot motion such as workspace, TCP offset, and payload can be made.
+
+At this time, power is not supplied to the motor. The motor can be powered through the activation action.
+
+- **Auto Mode (Play)**
+
+The robot is in a state where only predefined tasks are performed without user intervention. At this time, power is supplied to the motor.
+
+The motion of the robot programmed through the simulation function can be verified through simulation, and the robot can be driven by the verified program by converting it to a real state.
+
+At this time, the robot is performing pre-set safety functions, and the user can monitor the status of the robot and peripheral devices through the Play window.
+
+- **Manual Mode (Make)**
+
+It is a state in which the robot is operated through direct actions of the user. At this time, power is supplied to the motor.
+
+Direct teaching, program creation and modification, and manual operation of peripheral devices can be performed, and the robot can only be operated at the moment the user operates the tablet through the safe speed slide bar.
+
+When you release your hand from the safety slide, the robot will stop moving immediately.
+
+CAUTION
+
+- In case of manual operation, the safety slide function must be set.
+
+- At initial shipment, the safety slide function is deactivated.
+
+- In addition, when using a 3-position enabling device, it must be used in accordance with 5.8.3 of ISO 10218-1.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/operating_environment
+3.7 Operating Environment
+
+# Operating Environment
+
+In order to keep the robot in a safe state for a long time, it must be used in the following environment.
+
+| Maximum allowable operating temperature | 50˚C |
+| Maximum permissible storage temperature | 60˚C |
+| Minimum allowable operating temperature | 0˚C |
+| Minimum allowable storage temperature | -5˚C |
+| Maximum permissible humidity | 80% |
+| Lowest permissible humidity | 20% |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/maintenance
+3.8 Maintenance
+
+# Maintenance of Safety Functions
+
+In order to keep the robot in a safe state for a long time, it is necessary to continuously check the safety functions.
+
+Safety Inspection Managers need periodic inspections for the following items.
+
+If during the inspection you find a problem that cannot be solved by yourself, contact the manufacturer.
+
+| Inspection target | Check List | Period |
+| Pendant | Safety Function | Check whether the emergency stop switch mounted / on the pendant is working properly. | 1 Month |
+| Cable | Check the condition of the connection cable between / the pendant and the control box. | 1 Month |
+| Control Box | Interface | Check whether the EMO port to which the safety / device is connected is working properly. | 1 Month |
+| Check whether the PRS port to which the safety / device is connected is working properly. | 1 Month |
+| Check whether the HSS port to which the safety / device is connected is working properly. | 1 Month |
+| Check whether the SSS port to which the safety / device is connected is working properly. | 1 Month |
+| Power | Check the normal output of 24V voltage / connecting the safety device. | 1 Month |
+| Check if the 24V fuse is inserted normally. | 1 Month |
+| Cable | Check the condition of the connection cable between / the safety device and the control box. | 1 Month |
+
+- Safety Function Board Specification
+
+Inside the control box, there is a built-in safety function board to drive the RB Series.
+
+The information of the LED indicating the operation status of the board is as follows.
+
+[Figure]
+
+Connector information connected to the board is as follows.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/applied_standards
+3.9 Applied Standards
+
+# Applied Standards
+
+| Standard | Title |
+| IEC 61508-1:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 1: General requirements |
+| IEC 61508-2:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 2: Requirements for electrical/electronic/programmable electronic safetyrelated systems |
+| IEC 61508-3:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 3: Software requirements |
+| IEC 61508-4:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 4: Definitions and abbreviations |
+| IEC 61508-5:2010 | Functional safety of electrical/electronic/programmable electronic safety-related system – Part 5: Examples of methods for the determination of safety integrity levels |
+| IEC 61508-6:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 6: Guidelines on the application of IEC 61508-2 and IEC 61508-3 |
+| IEC 61508-7:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 7: Overview of techniques and measures |
+| IEC 60204-1:2016 | Safety of machinery – Electrical equipment of machines – Part 1: General requirements |
+| IEC 61000-6-1: 2016 | Electromagnetic compatibility (EMC) – Part 6-1: Generic standards – Immunity standard for residential, commercial and light-industrial environments |
+| IEC 61000-6-2: 2016 | Electromagnetic compatibility (EMC) – Part 6-2: Generic standards – Immunity standard for industrial environments |
+| IEC 61000-6-7: 2014 | Electromagnetic compatibility (EMC) – Part 6-7: Generic standards – Immunity requirements for equipment intended to perform functions in a safety-related system (functional safety) in industrial locations |
+| IEC 61326-3-1: 2017 | Electrical equipment for measurement, control and laboratory use – EMC requirements – Part 3-1: Immunity requirements for safety-related systems and for equipment intended to perform safety-related functions (functional safety) – General industrial applications |
+| IEC 61800-5-1: 2007 | Adjustable speed electrical power drive systems – Part 5-1: Safety requirements –Electrical, thermal and energy |
+| IEC 61800-5-2: 2016 | Adjustable speed electrical power drive systems – Part 5-2: Safety requirements – Functional |
+| IEC 62061:2005 | Safety of machinery – Functional safety of safety-related electrical, electronic and programmable electronic control systems |
+| ISO/TS 15066: 2016 | Robots and robotic devices — Collaborative robots |
+| ISO 10218-1: 2011 | Robots and robotic devices — Safety requirements for industrial robots — Part 1: Robots |
+| ISO 10218-2: 2011 | Robots and robotic devices — Safety requirements for industrial robots — Part 2: Robot systems and integration |
+| ISO 12100:2010 | Safety of machinery — General principles for design — Risk assessment and risk reduction |
+| ISO 13849-1: 2015 | Safety of machinery — Safety-related parts of control systems — Part 1: General principles for design |
+| ISO 13849-2: 2012 | Safety of machinery — Safety-related parts of control systems — Part 2: Validation |

@@ -1,0 +1,159 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/awelder_setting_basic_items/simple_example
+
+# Einfaches Beispiel
+
+Nachdem Sie wie in Kapitel 1 die Grundeinstellungen für das Schweißgerät vorgenommen haben, betrachten wir ein einfaches Beispiel für das Schweißen einer geraden Naht.
+
+Wie in der folgenden Abbildung wurde eine einfache Roboterbewegung erstellt.
+
+- Bewegung vom Startpunkt zum Punkt {500, 100, 0} mit [Move J]
+
+- Danach geradlinige Bewegung mit [Move L] bis {500, 400, 0}.
+
+- Zuletzt Rückkehr zur Startposition mit [Move J] oder [Home]
+
+[Abbildung]
+
+Wenn Sie das Programm wie oben schreiben, bewegt sich der TCP des Roboters auf der folgenden Bahn.
+
+[Abbildung]
+
+Fügen Sie im obigen Programm die Befehle zum Ein-/Ausschalten des Schweißens wie folgt vor und nach dem gewünschten Schweißabschnitt (gerader Abschnitt) ein.
+
+[Abbildung]
+
+Der Befehl zum Schweißstart (Arc On) wird dabei wie folgt eingestellt.
+
+[Abbildung]
+
+Das Ergebnis sieht dann wie folgt aus.
+
+[Abbildung]
+
+1. Da der Befehl Arc On direkt vor dem geraden Schweißabschnitt [Move L] steht, beginnt das Schweißen unmittelbar vor der geradlinigen Bewegung.
+2. Da der Befehl Arc Off direkt nach dem geraden Schweißabschnitt [Move L] steht, endet das Schweißen unmittelbar nach der geradlinigen Bewegung.
+3. In der obigen Abbildung wird daher im Abschnitt mit der roten gestrichelten Linie geschweißt.
+
+- Da der Schweißstrom auf 100A eingestellt ist, werden im Schweißabschnitt am Analogausgang 2.85V (10V * 100 / 350) ausgegeben.
+- Da die Robotergeschwindigkeit in der Einstellung [Arc On] auf 10mm/s eingestellt ist, bewegt sich der TCP des Roboters im Schweißabschnitt mit 10mm/s.
+
+Beispiel 3003
+
+## 1. Schritt für Schritt: Ein KOLARC-Schweißgerät anschließen und verwenden
+
+In diesem Beispiel wird ein echtes digitales Schweißgerät angeschlossen. Schließen Sie Anschluss und Grundeinstellungen ab und prüfen Sie dann, ob das Schweißgerät vom Roboter aus funktioniert.
+
+**Verwendete Funktionen:** D.Welder
+
+Dieses Dokument wurde mit Unterstützung von J-System und KOLARC Korea erstellt.
+
+### 1.1 Anschluss und Grundeinstellungen
+
+Der Roboter und das KOLARC-Schweißgerät tauschen Daten über Modbus-TCP-Kommunikation aus.
+
+Roboter und Schweißgerät werden mit einem LAN-Kabel (RJ45) verbunden.
+
+Die IP-Adresse von KOLARC ist fest auf 192.168.1.11 eingestellt. (Vom Schweißgerätehersteller KOLARC vorgegeben)
+
+Die IP-Adresse des Roboters muss daher im Bereich 192.168.1.xxx liegen.
+
+- KOLARC: arbeitet als Modbus-TCP-Server (Slave)
+- Roboter: arbeitet als Modbus-TCP-Client (Master)
+
+[Abbildung: Bildschirm Anschluss und Grundeinstellungen]
+
+Die IP-Adresse der Steuerbox können Sie unter [Setup] > [System] ändern.
+
+Stellen Sie die IP-Adresse wie folgt ein.
+
+| Punkt | Wert |
+|---|---|
+| IP | 192.168.1.100 (die letzte Zahl darf abweichen) |
+| Netzmaske | 255.255.255.0 |
+| Gateway | 192.168.1.1 |
+
+[Abbildung: Bildschirm Anschluss und Grundeinstellungen]
+
+**Wählen Sie KOLARC als Schweißgerät aus,** das mit der Steuerbox verbunden ist.
+
+[Setup] > [Devices] > [Digital Welder] > KOLARC auswählen
+
+Starten Sie nach der Einstellung **das gesamte System neu.**
+
+[Abbildung: Bildschirm Anschluss und Grundeinstellungen]
+
+Schalten Sie zuerst das Schweißgerät ein und **dann die Steuerbox, damit sich beide automatisch verbinden.**
+
+Wird die Steuerbox ausgeschaltet oder bleibt das Schweißgerät eine bestimmte Zeit ausgeschaltet, geht die Verbindung zwischen beiden Geräten verloren. **Schalten Sie in diesem Fall zuerst das Schweißgerät und dann die Steuerbox ein.**
+
+VORSICHT
+
+Da das KOLARC-Schweißgerät als Modbus-Server arbeitet, muss die Steuerbox bei eingeschaltetem Schweißgerät eingeschaltet werden.
+
+Dies ist die **Fehlermeldung, die bei einem Kommunikationsabbruch zwischen Schweißgerät und Roboter angezeigt wird**.
+
+[Abbildung: Bildschirm Anschluss und Grundeinstellungen]
+
+### 1.2 Test der Grundfunktionen
+
+Mit den folgenden Schritten prüfen Sie, ob die oben hergestellte Verbindung ordnungsgemäß ist.
+
+1. Stellen Sie [Ui Mode] auf [Welding mode Digital] um.
+2. Gehen Sie zur Registerkarte [Etc] unter [Monitor] und drücken Sie die Schaltfläche [Wire Inching] oder [GAS].
+
+Arbeitet die Funktion normal, kommunizieren Schweißgerät und Roboter ordnungsgemäß.
+
+[Abbildung: Bildschirm Test der Grundfunktionen]
+
+Im [Digital welding Ui mode] werden wie unten gezeigt nur die zum Schweißen benötigten Grundmenüs angezeigt, sodass die UI übersichtlich bleibt.
+
+[Abbildung: Bildschirm Test der Grundfunktionen]
+
+Mit den Befehlen [D. Welding ON] und [D. Welding OFF] können Sie Schweißstart und Schweißende einfügen.
+
+In den Detaileinstellungen der einzelnen Befehle können Sie die Schweißbedingungen oder die Speichernummer der Bedingungen einstellen.
+
+Wenn Sie die Schweißbedingungen nicht am Roboter, sondern manuell am Bedienfeld des Schweißgeräts einstellen möchten, geben Sie als Speicheradresse -1 ein.
+
+[Abbildung: Bildschirm Test der Grundfunktionen]
+
+Mit den folgenden Variablen können Sie die Daten des Schweißgeräts in einem Roboterprogramm verwenden. Diese Statuswerte werden über Modbus-Kommunikation vom Schweißgerät empfangen. Die Variablen sind im Robotersystem bereits deklariert und vielseitig einsetzbar.
+
+| Variable | Beschreibung |
+|---|---|
+| SD_DWELD_A | Schweißstrom (A) |
+| SD_DWELD_V | Schweißspannung (V) |
+| SD_DWELD_TOUCH | Touch Sensing (Berührungserkennung) |
+| SD_DWELD_F | Drahtvorschubgeschwindigkeit |
+| SD_DWELD_SET_A | Eingestellter Strom |
+| SD_DWELD_SET_T | Eingestellte Blechdicke |
+| SD_DWELD_ARC | Lichtbogen vorhanden oder nicht (0 oder 1) |
+
+### 1.3 Einstellungen des KOLARC-Schweißgeräts
+
+Legen Sie die JOB-Nummer im Speicher des Schweißgeräts fest.
+
+1. Wählen Sie mit den Auf-/Ab-Tasten die gewünschte Speichernummer.
+2. Halten Sie die Taste „P“ mindestens 3 Sekunden gedrückt, damit auf dem LCD über der Taste „P“ die gespeicherte JOB-Nummer angezeigt wird.
+3. Stellen Sie mit dem Drehknopf die gewünschte JOB-Nummer ein.
+4. Warten Sie einen Moment. Das LCD von Nr. 1 blinkt einmal, und die eingestellte JOB-Nummer ist gespeichert.
+
+[Abbildung: Bildschirm Einstellungen des KOLARC-Schweißgeräts]
+
+### 1.4 Job-Liste und Fehlercodes
+
+**Job-Liste von KOLARC**
+
+[Abbildung: Bildschirm Job-Liste und Fehlercodes von KOLARC]
+
+[Abbildung: Bildschirm Job-Liste und Fehlercodes von KOLARC]
+
+[Abbildung: Bildschirm Job-Liste und Fehlercodes von KOLARC]
+
+[Abbildung: Bildschirm Job-Liste und Fehlercodes von KOLARC]
+
+**Fehlercodes von KOLARC**
+
+[Abbildung: Bildschirm Job-Liste und Fehlercodes von KOLARC]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_kolarc_with_rb).

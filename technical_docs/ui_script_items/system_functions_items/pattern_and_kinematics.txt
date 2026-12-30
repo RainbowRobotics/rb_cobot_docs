@@ -1,0 +1,108 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions_items/pattern_and_kinematics
+
+# Pattern and Kinematics
+
+## 12.5.13 v = pattern_get_count(v)
+
+A function to obtain the current index of the grid that is being performed by the pattern function.
+
+- Input :
+
+Single variable type or constant number
+
+v: Pattern number (Confirmation of assigned number is required.)
+
+: The pattern unique number is set in the pattern action.
+
+- Return :
+
+v: Returns the current index of the grid.
+
+Example :
+
+```
+var current_count = pattern_get_count(6691)   # Get the current grid index of pattern number 6691.
+```
+
+## 12.5.14 pattern_set_count(v, v)
+
+A function that forcibly sets the index of the grid that does the work in the pattern function.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Pattern number (Confirmation of assigned number is required.)
+
+: The pattern unique number is set in the pattern action.
+
+v: Desired grid index
+
+: If the pattern is a 2D flat pattern, and there are grid points of 3x5 = 15, the configurable indices are 0 to 14.
+
+- Return :
+
+None.
+
+Example :
+
+```
+pattern_set_count(6691, 3)  # Set the grid index of pattern number 6691 to 3.
+```
+
+## 12.5.15 P = calc_fk_tcp(v, v, v, v, v, v), P = calc_fk_tcp(J)
+
+Calculate TCP posture w.r.t. global (base) coordinate from six joint angles.
+
+- Input type 1:
+
+Six variable types or constant numbers.
+
+v, v, v, v, v, v: six joint angles (Unit: Degree)
+
+- Input type 2:
+
+J: Single joint type variable which contains six joint-angles.
+
+- Return :
+
+P: Point type variable which contains TCP posture w.r.t. global (base) coordinate
+
+Example :
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tcp(my_joint)     # my_result= {0, -207.62, 1100.59, 0, 0, 0}
+                                            # Depending on the TCP setting or robot model, the result may be different.
+
+point my_result = calc_fk_tcp(0,0,0,0,0,0)  # Same result will be return to ‘my_result’
+```
+
+## 12.5.16 P = calc_fk_tfc(v, v, v, v, v, v), P = calc_fk_tfc(J)
+
+Calculate TFC (Tool Flange Center) posture w.r.t. global (base) coordinate from six joint angles.
+
+**※ The tool flange is where the gripper/tool is mounted on the robot.**
+
+- Input type 1:
+
+Six variable types or constant numbers.
+
+v, v, v, v, v, v: six joint angles (Unit: Degree)
+
+- Input type 2:
+
+J: Single joint type variable which contains six joint-angles.
+
+- Return :
+
+P: Point type variable which contains TFC posture w.r.t. global (base) coordinate
+
+Example :
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tfc(my_joint)     # my_result= {0, -207.62,1100.59,0,0,0}
+
+point my_result = calc_fk_tfc(0,0,0,0,0,0)  # Same result will be return to ‘my_result’
+```

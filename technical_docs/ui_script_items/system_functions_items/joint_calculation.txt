@@ -1,0 +1,124 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions_items/joint_calculation
+
+# Joint Calculation
+
+## 12.5.26 J = joint_add(J, J)
+
+Calculates the addition of the angles of two Joints.
+
+- Input :
+
+Two Joint type variables
+
+J: Target joint 1
+
+J: Target joint 2
+
+- Return :
+
+J: Returns the joint, which is the result of the addition operation of two joints.
+
+Example :
+
+```
+joint my_joint1 = {45, 15, 0, 0, 0, 90}
+joint my_joint2 = {0, 45, 45, 15, 0, 0}
+
+joint my_result = joint_add(my_joint1, my_joint2)   # my_result= {45,60,45,15,0,90}
+```
+
+## 12.5.27 J = joint_sub(J, J)
+
+This function calculates the subtraction of two joint angles.
+
+- Input :
+
+Two Joint type variables
+
+J: Target joint 1
+
+J: Target joint 2
+
+- Return :
+
+J: Returns the joint, which is the result of the subtraction operation of two joints.
+
+Example :
+
+```
+joint my_joint1 = {45, 15, 0, 0, 0, 90}
+joint my_joint2 = {0, 45, 45, 15, 0, 0}
+
+joint my_result = joint_sub(my_joint1, my_joint2)   # my_result= {45,-30,-45,-15,0,90}
+```
+
+## 12.5.28 J = joint_mid(J, J)
+
+Computes the intermediate joint between two joint angles.
+
+- Input :
+
+Two Joint type variables.
+
+J: Target joint 1
+
+J: Target joint 2
+
+- Return :
+
+J: Returns the joint that is the result of the intermediate joint operation of two joints.
+
+Example :
+
+```
+joint my_joint1 = {45, 15, 0, 15, 0, 90}
+joint my_joint2 = {45, 15, 0, 15, 0, 0}
+
+joint my_result = joint_mid(my_joint1, my_joint2)   # my_result= {45, 15, 0, 15, 0, 45}
+```
+
+## 12.5.29 J = joint_interpolate(J, J, v)
+
+Computes the interpolation joint between two joint angles.
+
+- Input :
+
+Two Joint type variables and single variable/number are required
+
+J: Target joint 1
+
+J: Target joint 2
+
+v: Weight factor for interpolation (0 ~ 1)
+
+- Return :
+
+J: Returns a joint that is the result of interpolation between two joints.
+
+Example :
+
+```
+joint my_joint1 = {45, 15, 0, 15, 0, 90}
+joint my_joint2 = {45, 15, 0, 15, 0, 0}
+
+joint my_result = joint_interpolate(my_joint1, my_joint2, 0.1)
+# my_result= {45, 15, 0, 15, 0, 81}
+```
+
+## 12.5.30 J = get_joint_info()
+
+Returns the current joint angle information.
+
+- Input :
+
+None.
+
+- Return :
+
+J: It returns the joint information of the current robot based on the joint coordinate system. **(Unit: degree)**
+
+Example :
+
+```
+joint my_result = get_joint_info()  # current robot’s joint angles will be return to ‘my_result’
+```

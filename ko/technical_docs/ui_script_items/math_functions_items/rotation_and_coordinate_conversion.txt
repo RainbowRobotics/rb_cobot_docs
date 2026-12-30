@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/math_functions_items/rotation_and_coordinate_conversion
+
+# 회전·좌표 변환
+
+## 12.2.30 a = zyzE_to_zyxE(a), a = xyzE_to_zyxE(a), a = xyxE_to_zyxE(a), a = xzxE_to_zyxE(a), a = yzyE_to_zyxE(a), a = yxyE_to_zyxE(a), a = zxzE_to_zyxE(a)
+
+3by1의 Euler 각도를 3by1의 ZY'X''의 Euler 각도로 변환합니다.
+
+- Input :
+
+a: Source Euler angle array (length should be 3)
+
+- Return :
+
+a: Converted Euler angle array (ZY’X’’) (length = 3)
+
+## 12.2.31 a = zyzE_to_R(a), a = xyzE_to_R(a), a = xyxE_to_R(a), a = xzxE_to_R(a), a = yzyE_to_R(a), a = yxyE_to_R(a), a = zxzE_to_R(a), a = zyxE_to_R(a)
+
+3by1의 Euler 각도를 Rotation Matrix로 변환합니다.
+
+- Input :
+
+a: Source Euler angle array (length should be 3)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.32 a = RxMat(v), a = RyMat(v), a = RzMat(v)
+
+입력된 각도를 기반으로 Rotation Matrix를 생성합니다. Rx, Ry, Rz는 각 회전 축을 의미합니다.
+
+- Input :
+
+v: angle in degree unit
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.33 a = R_TCP
+
+현재 TCP의 Rotation Matrix를 반환합니다.
+
+- Input :
+
+None.
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.34 a = point_to_R(P, v)
+
+입력된 포인트 변수에서 Rotation Matrix룰 추출합니다.
+
+- Input :
+
+P: target Point variable
+
+v: Option
+
+- 0 : X,Y,Z,Rx,Ry,Rz Point -> R
+- 1 : X,Y,Z,Rz,Ry,Rx Point -> R
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.35 a = Rinverse(a), a = Rtranspose(a)
+
+Rotation Matrix의 Inverse (Transpose)를 구합니다.
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.36 a = R_x_R(a, a)
+
+Rotation Matrix 곱셈 연산
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.37 a = R_x_V(a, a)
+
+Rotation Matrix 와Vector (3by1) 의 곱셈 연산
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+a: Source Vector (length should be 3)
+
+- Return :
+
+a: Multiplied Vector (length = 3)
+
+## 12.2.38 a = R_to_zyxE(a)
+
+Rotation Matrix를 ZY’X’’오일러 각도로 변환합니다.
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Euler angle array (length = 3)

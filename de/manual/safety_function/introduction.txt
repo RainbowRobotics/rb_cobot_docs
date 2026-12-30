@@ -1,0 +1,36 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/introduction
+
+# Einleitung
+
+Dieses Kapitel enthält wichtige Sicherheitsinformationen, die der Integrator der kollaborativen Roboter der RB-Serie lesen und verstehen muss, bevor der Roboter zum ersten Mal eingeschaltet wird.
+
+Die RB-Serie bietet verschiedene Sicherheitsfunktionen und Schnittstellen für Sicherheitsgeräte zum Schutz von Benutzern und Geräten.
+
+Die Sicherheitsfunktionen und Schnittstellen erfüllen Kategorie 3, Performance Level d (PL d) nach ISO 13849-1 sowie Hardware-Fehlertoleranz 1, Safety Integrity Level 2 (SIL 2) nach IEC 62061.
+
+VORSICHT
+
+- Je nach Installation des Roboters muss der Systemintegrator eine Risikobeurteilung durchführen und den Arbeitsraum entsprechend mit Sicherheitsüberwachungsfunktionen und Schnittstellen einrichten.
+
+- Wird ein Fehler in einer Sicherheitsfunktion oder Schnittstelle des Roboters erkannt, wird Stoppkategorie 0 ausgelöst.
+
+- Beispiele für Fehler sind gebrochene Kabel im Not-Halt-Kreis, falsche Verdrahtung zusätzlicher Sicherheitsgeräte und nicht redundante Verdrahtung zusätzlicher Sicherheitsgeräte (siehe Abschnitt 5 dieses Kapitels).
+
+- Systemintegratoren und Bediener müssen wissen, dass der Roboter intern eine Sicherheitsüberwachung ausführt. Diese überwacht nicht nur die Betätigung des Not-Halt-Schalters und der Schutzhalteinrichtungen, sondern auch die Position des Roboterarms während der Aufgabe. Auch bei Bewegungen, die physische Grenzwerte wie Geschwindigkeit oder Impuls überschreiten, kann der Roboter in der festgelegten Stoppart angehalten werden (zur Sicherheitsüberwachung siehe Abschnitt 3 dieses Kapitels).
+
+- Systemintegratoren und Bediener müssen die Zeit und den Anhalteweg berücksichtigen, die der Roboter benötigt, wenn er durch die oben beschriebenen Fehler- und Sicherheitsüberwachungsfunktionen angehalten wird. Der Systemintegrator muss Anhalteweg und Anhaltezeit in der Risikobeurteilung berücksichtigen (siehe Abschnitt 4 dieses Kapitels).
+
+- Systemintegratoren und Bediener müssen wissen, dass eine Sicherheitsüberwachung die Bewegung der Gelenke sowie des Roboters/TCP begrenzt, und den Bewegungsbereich des Roboters entsprechend wählen. Der TCP ist die Position, die sich ergibt, wenn zum Mittelpunkt des Roboterarmendes der Offset addiert wird.
+
+WARNUNG
+
+- Der Systemintegrator muss vor dem Einschalten des Roboters eine Risikobeurteilung durchführen. Wird der Roboter anders als in der Risikobeurteilung festgelegt oder mit anderen Parametern verwendet, können nicht ausreichend verringerte Risiken entstehen.
+
+- Beim Anschluss zusätzlicher Sicherheitsgeräte muss die Stromversorgung des Roboters und der Steuerbox abgeschaltet sein.
+
+- Bei der Installation eines zusätzlichen Sicherheitsgeräts muss durch geeignete Maßnahmen sichergestellt werden, dass bei der Verwendung keine mechanischen Probleme auftreten.
+      Ein Lichtvorhang muss zum Beispiel fest am Boden oder an einer Vorrichtung befestigt sein und darf sich während des Roboterbetriebs weder bewegen noch vibrieren.
+
+- Alle Schnittstellen der Sicherheitsfunktionen sind auf 24V ausgelegt. Seien Sie beim Anschluss von Geräten mit anderer Spannung vorsichtig, da dies zu Geräteschäden und Bränden führen kann.
+
+- Signale von Geräten am Werkzeugflansch gehören nicht zur Sicherheitsfunktion. Schließen Sie keine Sicherheitsgeräte an das Kabel des Werkzeugflansches an.

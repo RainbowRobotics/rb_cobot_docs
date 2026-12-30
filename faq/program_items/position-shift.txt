@@ -1,0 +1,109 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/position-shift
+
+# Taught positions shifted
+
+The robot no longer goes to the positions you taught. Go through the checks below in order.
+
+## Check 1. Position at program start
+
+Check whether it goes to the wrong position only when the program starts.
+
+### If it is wrong only at the start
+
+The Begin position may still have an old value.
+
+1. Move the robot to the start position you want.
+
+2. Open Begin, press "Get", and then press Set.
+
+[Figure: Begin window at the top of the program]
+
+3. Lower the speed and run it again to check.
+
+### If it is also off after the start
+
+Go to Check 2.
+
+## Check 2. Comparing Move J and Move L
+
+Check whether Move J is fine and only Move L is off.
+
+### If only Move L is off
+
+The TCP settings may differ from when you taught the points.
+
+1. In Setup > Tool/TCP, set the TCP position back to the values used when teaching.
+
+[Figure: TCP position in Setup > Tool/TCP]
+
+2. When the TCP changes, Move L arrives at a different position even for the same point.
+
+3. Lower the speed and run it again to check.
+
+Related manuals: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/tool_tcp)
+
+### If Move J is off too
+
+Go to Check 3.
+
+## Check 3. Recent repair, replacement, or reinstallation
+
+Check whether the robot was repaired, replaced, or reinstalled recently.
+
+### If it was repaired, replaced, or reinstalled
+
+The reference position or the mounting position of the robot may have changed.
+
+1. Teach the points in the program again.
+
+### If none of these was done
+
+Go to Check 4.
+
+## Check 4. Origin marks on the joints
+
+Move all joints to the origin and look at whether the marks on each joint line up.
+
+Make sure there is nothing to hit, then check with "Move Joint to Origin" in Utility.
+
+[Figure: Utility > Move Joint to Origin. The arrows in the picture show the origin marks.]
+
+### If some joints are off
+
+The joint reference point (origin) may have shifted.
+
+This can happen after a strong collision or when the battery runs out. Take a photo of the joints that are off. The reference point is set again together with the technical support team. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If all marks line up
+
+Go to Check 5.
+
+## Check 5. Looseness in the arm
+
+Turn off the robot arm power, hold the arm, and shake it gently to check whether it feels loose.
+
+Hold the robot arm, not the tool.
+
+### If it feels loose
+
+The reducer or another part inside the joint may be worn or damaged.
+
+Take a video that shows the looseness. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If it does not feel loose
+
+The way the robot, tool, or workpiece is fixed may have changed.
+
+1. Check that the robot base bolts are not loose.
+
+[Figure: Location of the robot base mounting bolts]
+
+2. Check the tool mounting bolts and the position of the workpiece.
+
+3. Teach only the points that need it again.
+
+Related manuals: [Mounting the Robot](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/mounting_the_robot)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#position-shift-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

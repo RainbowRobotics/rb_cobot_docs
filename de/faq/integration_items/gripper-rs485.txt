@@ -1,0 +1,37 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/gripper-rs485
+
+# RS485-Greifer funktioniert nicht
+
+Ein über RS485 angeschlossener Greifer funktioniert nicht.
+
+## Was Sie tun können
+
+Möglicherweise stimmen Steckerbelegung oder Kommunikationseinstellungen nicht überein.
+
+1. Prüfen Sie die Version des Roboterarms (Non-E, E, U). Der Stecker hängt von der Version ab.
+
+2. Die Versionen Non-E und E verwenden einen 12-poligen Stecker.
+
+[Abbildung: Werkzeugstecker der Versionen Non-E und E (12 Pins)]
+
+3. Die Version U verwendet einen 8-poligen Stecker.
+
+[Abbildung: Werkzeugstecker der Version U (8 Pins)]
+
+4. Kennen Sie die Generation nicht, siehe [Robotergeneration feststellen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation).
+
+5. Prüfen Sie, ob das Greiferkabel für Ihre Roboterversion bestimmt ist.
+
+6. Prüfen Sie, ob die Kommunikationsleitungen in beiden Steckern vollständig eingesteckt sind und kein Pin verbogen und keine Leitung gebrochen ist. Haben Sie selbst verdrahtet, prüfen Sie auch, dass die beiden Signalleitungen (A, B) nicht vertauscht sind.
+
+7. Prüfen Sie unter Setup > Cobot, ob die Ausgangsspannung des Werkzeugflansches („TFB Default Voltage“) zum Greifer passt.
+
+[Abbildung: Einstellungen des Werkzeugflansches unter Setup > Cobot (Nr. 5), einschließlich Ausgangsspannung und Vibrationssensor.]
+
+8. Bei einem RS485-Greifer ist es normal, dass auf dem Bildschirm I/O kein Signal angezeigt wird.
+
+Zugehörige Handbuchseiten: [Werkzeug anschließen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#io-signal-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

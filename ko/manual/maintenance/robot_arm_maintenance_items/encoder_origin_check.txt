@@ -1,0 +1,26 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/maintenance/robot_arm_maintenance_items/encoder_origin_check
+
+# 로봇 팔 엔코더 원점 점검
+
+## 1. 관리/점검 목적
+
+- 로봇 팔의 원점이 틀어진 경우, 다시 기존의 원점으로 되돌리기 위한 점검
+
+## 2. 관리/점검 방법
+
+- 로봇을 아래 사진과 같이 원점으로 보낸 후 원점이 맞지 않는 축이 있는지 확인한다.
+
+[그림: 모든 관절이 0도인 원점 자세의 UI 화면]
+[그림: 빨간 원으로 표시한 관절의 원점 표시 홈]
+
+## 3. 관리/점검 주기
+
+- 12개월 / 문제 발생 시
+
+## 4. 문제 해결/조치
+
+- “Set-up – Utility – 관절 유지 및 보수 활성화”하여 원점이 맞지 않는 축의 브레이크 해제 후 원점을 맞춘다. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/log_utility_items/utility))
+
+[그림: Setup의 Utility 메뉴에서 관절 유지 및 보수(Joint Maintenance/Recovery) 영역을 표시한 화면]
+
+- 원점을 맞춘 후 초기화를 통해 엔코더의 초기화를 진행한다. 초기화 작업은 2회씩 진행하며 진행한 후 컨트롤 박스를 재부팅한다.

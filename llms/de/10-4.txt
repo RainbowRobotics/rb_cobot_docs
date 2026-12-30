@@ -1,0 +1,846 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices_items/analog_weld_machine_setting
+10.10.1 Analog Weld Machine Setting (analoges Schweißgerät)
+
+# Analog Weld Machine Setting (analoges Schweißgerät)
+
+[Abbildung]
+
+1. Hier nehmen Sie die Einstellungen für das analoge Schweißgerät vor. Die Parameter für die Schweißausgabe werden als lineare Funktion eingestellt.
+2. Die geänderten Einstellungen können gespeichert werden.
+
+Beispiel 5009
+
+## 1. Schritt für Schritt: Analoges Schweißgerät einrichten und Schweißbefehle kennenlernen
+
+Gehen Sie in dieser Reihenfolge vor: Werkzeugspitze (TCP) einstellen, Schweißgerät einrichten, Schweißbahn teachen und Schweißbefehle einfügen.
+
+### 1.1 TCP einstellen
+
+**TCP-Offsetwerte einstellen**
+
+[Abbildung: Bildschirm der TCP-Einstellungen]
+
+1. Aktivieren Sie Setting › Auto TCP › Change TCP: Activate.
+2. Teachen Sie per Handführung die Posen 1 bis 4 so, dass das Drahtende genau an der TCP-Einstellvorrichtung liegt. (Bewegen Sie den Roboter möglichst kreisförmig, um unterschiedliche Posen zu erhalten.) Klicken Sie nach dem Teachen zum Speichern auf 'Change TCP Info'.
+
+[TIPP]
+- Stellen Sie den Draht so ein, dass er etwa 15~20mm aus dem Werkzeugende herausragt.
+- Wenn Sie keine spezielle TCP-Einstellvorrichtung haben, befestigen Sie ein Stück Draht an einer festen Vorrichtung (Magnet) und teachen Sie damit.
+
+**TCP Orientation Change (Frame)**
+
+[Abbildung: Bildschirm der TCP-Einstellungen]
+
+1. Aktivieren Sie Setting › TCP Orientation Change (Frame) › Activate.
+2. Teachen Sie per Handführung so, dass die Austrittsrichtung des Drahts mit dem Basiskoordinatensystem übereinstimmt, und klicken Sie zum Speichern auf 'Change TCP Orientation Info'.
+
+[TIPP]
+Wenn die Winkelwerte aus einer Zeichnung bekannt sind, können Sie sie direkt eingeben.
+
+VORSICHT
+
+Wenn Sie die obigen Arbeiten auslassen, kann die gewünschte Pendelsteuerung wegen der Abweichung zwischen den Standard-Werkzeugdaten und dem tatsächlichen Schweißwerkzeug je nach Werkzeugform schwer zu erreichen sein.
+
+### 1.2 Analoges Schweißgerät einrichten
+
+**Lichtbogensignale und Regelbereich einstellen**
+
+[Abbildung: Bildschirm der Einstellungen des analogen Schweißgeräts]
+
+1. Aktivieren Sie SETUP › Devices › A.Weld Machine Setting › Using Welding Machine Settings.
+2. Wählen Sie die zum Schweißen verwendeten Signale.
+3. Geben Sie das Analogsignal und den tatsächlichen Schweißstrombereich des Schweißgeräts des jeweiligen Herstellers ein.
+4. Legen Sie die Anfangswerte fest, die beim Erstellen eines Arc-weld-Befehls verwendet werden.
+5. Aktivieren Sie die Schaltfläche No Arc, um die Bahn ohne Lichtbogen zu prüfen.
+
+[TIPP]
+Prüfen Sie vor der Eingabe den Schweißstrombereich Ihres Schweißgerätemodells.
+
+**Schweißüberwachung: Drahtvorlauf und -rücklauf sowie Anpassung von Strom und Spannung**
+
+[Abbildung: Bildschirm der Einstellungen des analogen Schweißgeräts]
+
+1. Drahtvorlauf und -rücklauf
+2. Schweißstrom und -spannung können während des Schweißens in Echtzeit angepasst werden
+
+VORSICHT
+
+Für dieses Fenster muss vom UI-Modus in den Schweißmodus (analog) gewechselt werden.
+
+### 1.3 Schweißbahn teachen
+
+**MovePro**
+
+[Abbildung: Bildschirm zum Teachen der Schweißbahn]
+
+- Option Constant: Die Orientierung wird bei Positionsänderungen ignoriert
+- Option Intended: Bewegung mit festem Verhältnis 1:1 zwischen Positions- und Orientierungsänderung
+- Option Smooth: Passt Positions- und Orientierungsänderung so an, dass der Roboter nicht übermäßig belastet wird
+- Normal point: Für gerade Abschnitte und Wendepunkte
+- Corner point: Für Kurven und Drehabschnitte
+
+**Kurvenschweißen teachen** (rot: Normal point, blau: Corner point)
+
+[Abbildung: Bildschirm zum Teachen der Schweißbahn]
+
+Stellen Sie beim Zeichnen eines Kreises den Winkel zwischen den Punkten auf höchstens 180° ein.
+
+### 1.4 Lichtbogen ein- und ausschalten
+
+**Arc-On**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+Wählen Sie in Arc-weld Arc On: Die Elemente sind in der Reihenfolge angeordnet, in der Arc On ausgeführt wird.
+
+1. Early waiting: Legt fest, ob nach Erreichen der Startposition gewartet wird
+2. Condition Setting: Stellt Schweißbedingungen wie Geschwindigkeit, Beschleunigung und Strom des Schweißgeräts ein
+3. Arc Start Signal Generation: Schaltet beim Lichtbogenstart das in den Einstellungen des Schweißgeräts festgelegte Signal ein
+4. Time to Wait for Arcing to Occur: Entsteht nach Arc On kein Lichtbogen, wird nach der eingestellten Zeit ein Alarm ausgelöst
+5. Waiting for Follow-up: Legt die Wartezeit an Ort und Stelle nach Entstehen des Lichtbogens fest (der Roboter bewegt sich nach Ablauf der eingestellten Zeit)
+
+- Option 1) Pause status operation: Normal pause (Pause bei eingeschaltetem Lichtbogen) / Arc signal control (Lichtbogen ausschalten, dann Pause)
+- Option 2) Speed Bar control : Default / Auto 100%
+- Option 3) Arc-On Retry: Legt die Anzahl der Wiederholungen von Arc On und die Zeit dazwischen fest, wenn kein Lichtbogen entsteht
+
+**Arc-Off**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+Wählen Sie in Arc-weld Arc Off: Die Elemente sind in der Reihenfolge angeordnet, in der Arc Off ausgeführt wird.
+
+1. Early waiting: Legt fest, ob nach Erreichen der Endposition gewartet wird
+2. Condition Setting: Stellt Schweißbedingungen wie den Strom des Schweißgeräts ein
+3. Waiting in the Middle: Legt die Wartezeit an der Endposition der Schweißung vor dem Ende des Lichtbogens fest
+4. Arc Signal Off: Lichtbogensignal aus
+5. Waiting for Follow-up: Legt die Wartezeit an Ort und Stelle nach dem Ende des Lichtbogens fest (der Roboter bewegt sich nach Ablauf der eingestellten Zeit)
+
+**Arc Set & Arc Condition**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+- Wählen Sie in Arc-weld Arc Set: Damit werden die Schweißbedingungen während des Schweißens geändert.
+- Wählen Sie in Arc-weld Arc Condition: Dieser Befehl speichert Schweißarbeiten, damit sie bei Bedarf verwendet werden können. Bei vielen Schweißabschnitten können Sie über Bedingungen alle Abschnitte mit einer bestimmten Bedingung gleichzeitig ändern.
+
+### 1.5 Pendelbefehle
+
+**Weaving – gerade Schweißnaht (Pendeln bezogen auf die Schweißfläche) / Trapezoidal**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+- L1: Pendelweg nach oben
+- L2: Pendelweg nach unten
+- Vel1: Pendelgeschwindigkeit nach oben
+- Vel2: Pendelgeschwindigkeit nach unten
+- ΔT1~4: Steuert die Bewegungszeit der Abschnitte zwischen den Pendelbewegungen
+- Bending(%): Steuert in %, mit wie viel Spielraum die Bewegung erfolgt
+- Scale: Pendelbreite (%)
+
+Wenn Sie auf jeder der beiden zu verschweißenden Flächen einen Punkt speichern, wird der Pendelabschnitt automatisch berechnet und eingestellt.
+
+- Set-point1: Punkt auf Schweißfläche 1 per Handführung anfahren und speichern
+- Set-point2: Punkt auf Schweißfläche 2 per Handführung anfahren und speichern
+
+**Weaving – Weitere**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+Einstellungsbildschirme für die Pendelformen SineWave, Triangle, C-Wave und Circle.
+
+**Weaving2 – verschiedene Schweißflächen wie Kurven (Pendeln bezogen auf den TCP) / Trapezoidal**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+- L1, L2, Vel1, Vel2, ΔT1~4, Scale: Wie bei Weaving.
+- Torch Axis: Austrittsrichtung des Drahts
+- Weaving Axis: Richtung der Pendelbewegung
+- Tilt(deg): Korrekturwert für den Drahtwinkel
+- Rotation(deg): Wendet eine Drehung bezogen auf Torch Axis an
+- Distortion(deg): Wendet eine Drehung bezogen auf Weaving Axis an
+
+**Weaving2 – Weitere**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+### 1.6 Arc Sensing (Lichtbogensensorik)
+
+**Arc Sensing – korrigiert den TCP (1 Achse) anhand des vom Schweißgerät gesendeten Analogspannungswerts**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+Hinweise zur Verwendung
+
+[Arc-Sensing On] muss nach der Funktion [Arc-On] eingefügt werden.
+
+Wir empfehlen, [Arc-sensing Off] vor der Funktion [Arc-Off] einzufügen.
+
+- Sensing Input Channel: Wählt das Analogsignal, das das Signal des Lichtbogensensors empfängt
+- Tracking Target Value: Time based setting (zeitbasierte Regelung: Regelung auf die Durchschnittsspannung während ΔT2 nach ΔT1) / Constant Target (Verfolgen eines konstanten Werts (angegebene Spannung) nach ΔT1)
+- ΔT1: Einschwingzeit nach Entstehen des Lichtbogens / ΔT2: Abschnitt mit stabiler Spannung nach der Einschwingzeit
+- Frame: Referenzkoordinatensystem
+- Axis: Referenzachse (üblicherweise wird die senkrechte Richtung als Z-Achse eingestellt)
+- Tracking Gain (Speed / error): Nachführempfindlichkeit (Geschwindigkeit/Abweichung). Je höher der Wert, desto empfindlicher die Reaktion
+- Variation Limit (mm): Maximaler Korrekturwert
+- Low Pass Filter (Hz): Tiefpassfilter. Reagiert empfindlich auf Frequenzen oberhalb des eingestellten Werts
+- Variation Speed Limit(mm/s): Grenze der Korrekturgeschwindigkeit
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/analog_welding_machine).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices_items/advanced_analog_welder
+10.10.2 Advanced Analog Welder (erweitertes analoges Schweißgerät)
+
+# Advanced Analog Welder (erweitertes analoges Schweißgerät)
+
+[Abbildung]
+
+1. Die Parameter für die Schweißausgabe können nach Bedarf eingestellt werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices_items/digital_weld_machine_setting
+10.10.3 Digital Weld Machine Setting (digitales Schweißgerät)
+
+# Digital Weld Machine Setting (digitales Schweißgerät)
+
+[Abbildung]
+
+1. Wenn Sie im Fenster Make die Funktion für das digitale Schweißgerät verwenden, sehen Sie im entsprechenden Feld sofort die hier vorgenommenen Einstellungen.
+2. Die geänderten Einstellungen können gespeichert werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices_items/gripper_setting
+10.10.4 Gripper Setting (Greifer)
+
+# Gripper Setting (Greifer)
+
+[Abbildung]
+
+1. Wenn Sie im Fenster Make die Greiferfunktion verwenden, sehen Sie im entsprechenden Feld sofort die hier vorgenommenen Einstellungen.
+2. Die geänderten Einstellungen können gespeichert werden.
+
+Beispiel 5007
+
+## 1. Schritt für Schritt: Pick and Place mit einem OnRobot-Greifer
+
+Schließen Sie den Greifer an und richten Sie dann Initialisierung und Bewegung mit der oben erklärten Funktion Gripper ein. Ob das Produkt gegriffen ist, prüfen Sie mit einer Variablen.
+
+### 1.1 Konzept
+
+- Roboter und OnRobot-Greifer können auf zwei Arten verbunden werden.
+1) Anschluss am Werkzeugflansch
+2) Anschluss der OnRobot-Box an die RB-Steuerung über TCP/IP-Kommunikation
+- Empfohlen wird der Anschluss am Werkzeugflansch, da sich der OnRobot-Greifer so einfach steuern lässt.
+- Bei Verwendung des Werkzeugflansches müssen Sie ein Verbindungskabel anfertigen.
+- Bei Verwendung der Compute Box müssen Sie diese über TCP-Kommunikation mit dem Roboter verbinden und IP-Adresse und Port prüfen.
+
+[Abbildung: Bildschirm Konzept]
+
+(On-Robot 2FG7)
+
+### 1.2 Hardwareanschluss – Werkzeugflansch
+
+[Abbildung: Hardwareanschluss – Bildschirm Werkzeugflansch]
+
+Verbindung zwischen dem 8-poligen Stecker von On-Robot (links) und dem 12-poligen Stecker von RB (rechts).
+
+VORSICHT
+
+Achten Sie beim Anfertigen des Kabels darauf, keinen Kurzschluss zu verursachen.
+
+### 1.3 Hardwareanschluss – Computer Box
+
+[Abbildung: Hardwareanschluss – Bildschirm Computer Box]
+
+IP-Adresse des Roboters
+
+\- IP : 162.168.1.100 (Port 502)
+
+\- Subnetzmaske : 255.255.255.0
+
+\- Gateway : 192.168.1.1
+
+※ IP und Port von On-Robot sind fest vorgegeben.
+
+Bei Verwendung der Computer Box wird außerdem empfohlen, die RB-Software auf die neueste Version zu aktualisieren.
+
+### 1.4 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- Gripper (Initialization): Greifer initialisieren
+- Gripper (Movement): Greifer bewegen
+- If OR_2FG7_STATE != 2: Greifzustand prüfen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+Bildschirme Grip Initialization (links) und Grip Movement (rechts).
+
+**On-Robot Grip-Status**
+
+| Code | Beschreibung |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Befehl | Beschreibung |
+|---|---|
+| OR_2FG7_POS_EXT | (Außengriff) Aktuelle Position |
+| OR_2FG7_POS_INT | (Innengriff) Aktuelle Position |
+| OR_2FG7_MIN_EXT | (Außengriff) Minimale Position |
+| OR_2FG7_MAX_EXT | (Außengriff) Maximale Position |
+| OR_2FG7_MIN_INT | (Innengriff) Minimale Position |
+| OR_2FG7_MAX_INT | (Innengriff) Maximale Position |
+| OR_2FG7_FORCE | Aktuelle Kraft |
+
+※ Grip direction : Greifrichtung wählen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+### 1.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Beispiel 5008
+
+## 2. Schritt für Schritt: Pick and Place mit einem Robotiq-Greifer
+
+Schließen Sie den Greifer an und erstellen Sie dann mit der Funktion Gripper ein Programm in der Reihenfolge Initialisierung, Reset, Bewegung.
+
+### 2.1 Konzept
+
+- Roboter und Greifer können auf zwei Arten verbunden werden.
+1) Anschluss am Werkzeugflansch
+2) Anschluss an der RB-Steuerung
+- Empfohlen wird der Anschluss am Werkzeugflansch, da sich der Robotiq-Greifer so einfach steuern lässt.
+- Bei Verwendung des Werkzeugflansches müssen Sie ein Verbindungskabel anfertigen.
+- Beim Anschluss an der RB-Steuerung muss die Kommunikation mit dem Roboter über den USB-Anschluss erfolgen.
+
+[Abbildung: Bildschirm Konzept]
+
+(Robotiq Hand-E)
+
+### 2.2 Hardwareanschluss – Werkzeugflansch
+
+[Abbildung: Hardwareanschluss – Bildschirm Werkzeugflansch]
+
+Verbindung zwischen dem Werkzeugwechsler von Robotiq (links) und dem 12-poligen Stecker von RB (rechts). Das rechte Bild zeigt den Steckverbinder auf der Roboterseite.
+
+VORSICHT
+
+Achten Sie beim Anfertigen des Kabels darauf, keinen Kurzschluss zu verursachen.
+
+### 2.3 Hardwareanschluss – Steuerbox
+
+[Abbildung: Hardwareanschluss – Bildschirm Steuerbox]
+
+### 2.4 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- Gripper (Initialization): Greifer initialisieren
+- Gripper (Reset): Greifer zurücksetzen
+- Gripper (Movement): Greifer bewegen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+Von links: Bildschirme Grip initialization, Grip reset und Grip movement.
+
+[HINWEIS]
+Wenn Sie zwei Greifer verwenden, ändern Sie die ID des zweiten Greifers auf 10 und stellen Sie „Gripper Connection Point“ auf „Tool Flange (second, ID=10)“ ein.
+
+### 2.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices_items/communication_i_o_map
+10.10.5 Communication I/O Map (Kommunikations-E/A-Zuordnung)
+
+# Communication I/O Map (Kommunikations-E/A-Zuordnung)
+
+[Abbildung]
+
+1. Operanden der SPS können den E/A der Steuerbox zugeordnet werden. Dies funktioniert auch, wenn kein Programm läuft.
+2. Die geänderten Einstellungen können gespeichert werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices_items/external_axis_setting
+10.10.6 External Axis Setting (externe Achse)
+
+# External Axis Setting (externe Achse)
+
+[Abbildung]
+
+1. Nehmen Sie die Einstellungen der einzelnen Parameter der externen Achse vor.
+2. Die geänderten Einstellungen können gespeichert werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices_items/example_5015_ft_sensor
+10.10.7 Beispiel 5015. FT-Sensor
+
+# Beispiel 5015. FT-Sensor
+
+**Verwendete Funktionen:** Set-up, FT Sensor
+
+Beispiel 5015
+
+## 1. Schritt für Schritt: FT-Sensor anschließen und Werte prüfen
+
+**Verwendete Funktionen:** Set-up, FT Sensor
+
+Für die Kraftregelung benötigen Sie zunächst einen externen FT-Sensor. Schließen Sie den Sensor an und prüfen Sie, ob die Kraftwerte auf dem Roboterbildschirm erscheinen.
+
+### 1.1 Sensor anschließen und auswählen
+
+1. Prüfen und verdrahten Sie die Pinbelegung Ihres Sensors und schließen Sie ihn an den in der folgenden Abbildung gezeigten Anschluss an.
+
+[Abbildung: Anschluss für den FT-Sensor]
+
+2. Wählen Sie den verwendeten Sensor und klicken Sie unten auf die Schaltfläche [Save].
+
+[Abbildung: Liste der externen F/T-Sensoren und Schaltfläche Save auf dem Bildschirm System]
+
+3. Schalten Sie nach dem Speichern der Einstellungen zuerst die Stromversorgung des Roboterarms und dann die der Steuerbox aus. Starten Sie das System anschließend neu, damit die geänderten Einstellungen übernommen werden.
+
+### 1.2 Zusätzliche Einstellungen für Produkte von ROBOTOUS und AIDIN
+
+Bei einem FT-Sensor von **ROBOTOUS** oder **AIDIN** müssen Sie im folgenden Pfad einen Benutzerbefehl eingeben.
+
+Pfad: [Make] → [Utility] > [Function list: Status] → [User Manual Command]
+
+[Abbildung: Symbol Utility]
+
+[Abbildung: ① Funktionsliste, ② User Manual Command und ③ Schaltfläche Send im Fenster Utility]
+
+Geben Sie den folgenden Befehl für Ihr Produkt ein und senden Sie ihn.
+
+- Produkte von ROBOTOUS: **ROBOTOUS_ID_SETTING()**
+- Produkte von AIDIN: **AIDIN_ID_SETTING()**
+
+Starten Sie nach dem Senden des Befehls das gesamte System neu.
+
+### 1.3 Kraft- und Drehmomentwerte prüfen
+
+Nach Abschluss der Produkteinstellungen können Sie die unten angezeigten Werte Fx, Fy, Fz, Mx, My und Mz prüfen.
+
+[Abbildung: Werte Fx, Fy, Fz, Mx, My und Mz unten rechts auf dem Bildschirm]
+
+- **Fx, Fy, Fz**: Kraft in Richtung der jeweiligen Achse
+- **Mx, My, Mz**: Drehmoment (Moment) in Richtung der jeweiligen Achse
+
+Die Einheit der Kraft ist **N**, die Einheit des Drehmoments ist **Nm**.
+
+### 1.4 Sensor initialisieren
+
+Über [Setting] rechts auf dem Bildschirm können Sie den externen FT-Sensor initialisieren und erweiterte Einstellungen vornehmen.
+
+[Abbildung: Symbol Setting]
+
+[Abbildung: Einstellungsfenster mit dem aktuellen Signal des externen F/T-Sensors]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/devices_items/example_3006_onrobot_eye
+10.10.8 Beispiel 3006. OnRobot Eye
+
+# Beispiel 3006. OnRobot Eye
+
+**Verwendete Funktionen:** Interface (OnRobot Eye)
+
+Beispiel 3006
+
+## 1. Schritt für Schritt: Werkstücke und Landmarken mit OnRobot Eye finden
+
+In diesem Beispiel installieren Sie die Kamera OnRobot Eye, finden Werkstücke und Landmarken und bewegen den Roboter. Die Kamera muss nur einmal zu Beginn eingerichtet werden.
+
+### 1.1 OnRobot Eye einrichten
+
+1. Verbinden Sie die Eye Box mit dem PC.
+2. Öffnen Sie einen Browser und rufen Sie 192.168.1.1 auf.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+3. Geben Sie USERNAME und PASSWORD der Erstanmeldung ein. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+4. Wählen Sie Eyes.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+5. Prüfen Sie die Geräteinformationen.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+6. Prüfen Sie die Mounting Settings. Wählen Sie als Roboter-[Model] → HANWHA(NONE) (RB wird demnächst ergänzt.)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+7. Prüfen Sie die Mounting Settings.
+Wählen Sie die Montageposition der Kamera → ROBOT (wenn die Kamera mit der speziellen Halterung am Roboter montiert ist)
+Wählen Sie die Montageposition der Kamera → EXTERNAL (wenn die Kamera nicht am Roboter montiert ist)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+8. Prüfen Sie die Mounting Settings. Wählen Sie Drehung und Neigung entsprechend der Einbaurichtung der Kamera.
+9. Speichern Sie die Montageeinstellungen.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+### 1.2 Inspection einrichten
+
+**Kameraansicht einrichten**
+
+1. Öffnen Sie Inspection – Camera View – ADD NEW CAMERA VIEW oder ADD NEW CLOSE-UP CAMERA VIEW. Wählen Sie je nach Sichtfeld eine der beiden Optionen. Diese Anleitung verwendet Close-up Camera View.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+2. Bringen Sie den Roboter in Position.
+3. Stellen Sie Exposure (Belichtung) ein.
+4. Stellen Sie Color White Balance (Weißabgleich) ein.
+5. Platzieren Sie die Landmark, sobald die Bildqualität ausreicht. (Dadurch wird die Schaltfläche NEXT aktiviert.)
+6. Klicken Sie auf die Schaltfläche NEXT, um die Kalibrierung der Kameraansicht abzuschließen.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+7. Entfernen Sie die Landmark. (Dadurch wird die Schaltfläche NEXT aktiviert.)
+8. Klicken Sie auf die Schaltfläche NEXT, um die Einstellung des Hintergrunds abzuschließen.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+9. Senden Sie die aktuelle Pose des Roboters über die UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (Dadurch erkennt die Eye Box die Basiskoordinaten des RB und die Schaltfläche NEXT wird aktiviert.)
+10. Klicken Sie auf die Schaltfläche NEXT.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+11. Geben Sie der Kameraansicht einen Namen und speichern Sie sie.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+**Werkstück einrichten**
+
+1. Öffnen Sie Inspection → Workpiece.
+2. Wählen Sie die zu verwendende Kameraansicht.
+3. Passen Sie die Einstellungen an das Werkstück an.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+4. Geben Sie den Werkstücknamen ein und klicken Sie auf Save.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+**Task einrichten**
+
+1. Öffnen Sie Inspection → Task.
+2. Klicken Sie auf ADD NEW TASK.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+3. Wählen Sie die zu den Merkmalen des Werkstücks passende Method.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+4. Geben Sie den Namen des Task ein.
+5. Klicken Sie auf die Schaltfläche NEXT.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+6. Wählen Sie die zu verwendende Kameraansicht.
+7. Prüfen Sie bei Bedarf die Parameter.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+### 1.3 Inspection-Befehle
+
+**OnRobot Eye – Verbindungseinstellungen**
+
+Die Standard-IP-Adresse von OnRobot Eye ist 192.168.1.1.
+
+[Abbildung: Bildschirm Funktion - Inspection]
+
+**OnRobot Eye – Send Command**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Abbildung: Bildschirm Funktion - Inspection]
+
+**OnRobot Eye – Detect Object**
+
+Wählen Sie den Task anhand der Task number.
+
+[Abbildung: Bildschirm Funktion - Inspection]
+[Abbildung: Bildschirm Funktion - Inspection]
+
+### 1.4 Inspection-Beispiel ausführen
+
+[Abbildung: Video]
+
+1. Connect
+2. Roboterpose senden (nicht erforderlich)
+3. Detect-Signal in der inneren Schleife wiederholt senden, bis ein Werkstück erkannt wird
+4. Zur x-, y-Position des erkannten Werkstücks fahren
+5. In die Home-Pose fahren.
+
+### 1.5 Landmark-Befehle
+
+1. Wählen Sie die Funktion Detect Object und stellen Sie **Task number auf 255**.
+2. Diese Funktion gibt die Mittelpunktkoordinaten der OnRobot Landmark zurück.
+3. **Die aktuelle Pose des Roboters muss vorab** gesendet werden. (Dadurch kann die OnRobot Box die Mittelpunktkoordinaten der Landmark bezogen auf das Basiskoordinatensystem des Roboters berechnen.)
+
+VORSICHT
+
+Für die Landmark-Erkennung muss Inspection nicht eingerichtet werden. Die aktuelle Pose des Roboters muss jedoch vorab gesendet werden.
+
+[Abbildung: Bildschirm Funktion - Landmark]
+
+### 1.6 Landmark-Beispiel ausführen
+
+[Abbildung: Video]
+
+1. Connect
+2. Aktuelle Pose des Roboters vorab senden
+3. Wird Task number von Detect Object auf 255 eingestellt, erkennt das Eye die Landmark.
+4. Wird die Landmark erkannt, endet die innere Schleife.
+5. Ein Benutzerkoordinatensystem auf Basis der Landmark erstellen.
+6. 3 Punkte bezogen auf das Benutzerkoordinatensystem anfahren.
+7. In die Home-Pose fahren.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/program_table
+10.11 Program Table
+
+# Set-up (Program Table)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/program_table_items/function_descriptionfunction_description
+10.11.1 Funktionsbeschreibung
+
+# Funktionsbeschreibung
+
+Hier legen Sie die Programme fest, die durch die einzelnen Digitaleingänge ausgelöst werden.
+
+[Abbildung]
+
+1. Importiert die vorhandenen Einstellungen.
+2. Wählen Sie den zu verwendenden Digitaleingang.
+3. Wählen Sie die zu verwendende Funktion. Zur Wahl stehen Load, Load + Play (Once) und Load + Play (Repeat).
+4. Wählen Sie das über den Digitaleingang zu verwendende Projekt.
+5. Speichert die vorgenommenen Einstellungen.
+
+Die bisherige Funktion Start Program unter „Setup > I/O1“ in Control Box Digital Input Function Definition kann nur einen Digitaleingang verwenden und nur das aktuell in die Steuerbox geladene Hauptprogramm ausführen.
+
+Mit Setup > Program Table können dagegen über verschiedene Digitaleingänge verschiedene Programme geladen und ausgeführt werden.
+
+Den Unterschied zwischen den beiden Funktionen zeigt die folgende Abbildung.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/program_table_items/how_to_set_the_program_table
+10.11.2 Programmtabelle einstellen
+
+# Programmtabelle einstellen
+
+[Abbildung]
+
+1. Sie können eine der folgenden Optionen wählen: Programmdatei nur laden, Programm laden und einmal ausführen, Programm laden und fortlaufend wiederholt ausführen
+
+[Abbildung]
+
+[Abbildung]
+
+2. Wählen Sie nach der Option die auszuführende .wsl-Datei. Registrieren Sie die gewünschte Programmdatei auf dem Platz der gewünschten Programmnummer.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/program_table_items/how_to_set_digital_input
+10.11.3 Digitaleingang einstellen
+
+# Digitaleingang einstellen
+
+[Abbildung]
+
+1. Ist die Programmtabelle auf Platz 0 registriert, öffnen Sie Set-up > I/O1 und weisen Sie Din 0 wie oben gezeigt eine der verfügbaren Funktionen zu.
+
+[Abbildung]
+
+2. Der auf Platz 0 registrierte Eintrag „my_project“ der Programmtabelle wird bei fallender Flanke des zugewiesenen Digitaleingangs 0 ausgeführt.
+
+## 1. Einzelheiten
+
+### 1.1 Programmtabelle einstellen
+
+Die Funktion Start Program in 'Control Box Digital In Function Definition' von 'Setup > I/O1' kann nur einen Digitaleingang verwenden und nur das aktuell in die Steuerbox geladene Hauptprogramm ausführen.
+
+[Abbildung: Vergleich der Verfahren I/O1 und Program Table in Setup]
+
+Unter 'Setup > Program Table' können Sie verschiedenen Digitaleingängen verschiedene Programme zuweisen.
+
+So können Sie zusätzlich geladene Programme ausführen.
+
+Set up – I/O1 – zu ändernde Funktion – F : Load & Run Program Table
+
+Für die Funktion Program Table muss das Digitaleingangssignal wie folgt eingestellt sein.
+
+[Abbildung: Bildschirm zur Auswahl der Funktion Load & Run Program Table in I/O1]
+
+F steht für die fallende Flanke.
+
+Set up – Program Table
+
+[Abbildung: Elemente ①~⑤ auf dem Einstellungsbildschirm Program Table]
+
+Legen Sie das Programm fest, das über den jeweiligen Digitaleingang aufgerufen wird.
+
+- **①**: Lädt die zuvor erstellten Einstellungen.
+- **②**: Gibt den zu verwendenden Digitaleingang an.
+- **③**: Wählt die zu verwendende Funktion.
+
+Zur Wahl stehen Load, Load + Play(Once) und Load + Play(Repeat).
+- **④**: Wählt das über den Digitaleingang zu verwendende Projekt.
+- **⑤**: Speichert die Einstellungen.
+
+Beispiel 1014
+
+## 2. Schritt für Schritt: Programm mit einem Digitaleingang ausführen
+
+Stellen Sie die Programmtabelle in der obigen Reihenfolge ein und prüfen Sie, ob das Programm über den Digitaleingang ausgeführt wird.
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_program_table).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/security
+10.12 Security
+
+# Set-up (Security)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/security_items/security
+10.12.1 Security (Sicherheit)
+
+# Security (Sicherheit)
+
+## 1. Funktionsbeschreibung
+Hier können Sie Passwörter für verschiedene Menübildschirme festlegen und Anzeigeeinstellungen vornehmen.
+
+[Abbildung]
+
+1. Für jeden Bildschirm der UI kann ein Passwort vergeben werden.
+2. - **Always Keep Screen On**: Der Bildschirm bleibt in den Modi Make und Play eingeschaltet.
+
+     (Dies verhindert einen Verbindungsabbruch bei ausgeschaltetem Bildschirm, kann aber den Akku schnell entladen. Verwenden Sie die Option daher mit Bedacht.)
+
+- **Gesture Mode**: Bei aktivierter Funktion können Sie mit Auf-/Ab-Gesten zwischen den Bildschirmen wechseln.
+
+## 2. Passwort festlegen
+
+[Abbildung]
+
+1. Das Standardpasswort ist 0000. Geben Sie das Standardpasswort und das gewünschte neue Passwort ein und klicken Sie unten auf die Schaltfläche Save. Erscheint kein Popup, wurde das Passwort erfolgreich festgelegt.
+
+[Abbildung]
+
+2. Erscheint ein Popup wie oben gezeigt, ist das eingegebene aktuelle Passwort falsch.
+
+[Abbildung]
+
+3. Deaktivieren Sie die automatische Anmeldung, geben Sie das aktuelle Passwort und zweimal das neue Passwort ein und klicken Sie auf die Schaltfläche Save, um die Einstellung abzuschließen.
+
+## 3. Bildschirm immer eingeschaltet
+
+[Abbildung]
+
+Ist bei Screen Always-On die Option „Enable“ gewählt, bleibt der Bildschirm in den Modi Make und Play eingeschaltet.
+(Dies verhindert einen Verbindungsabbruch beim Ausschalten des Bildschirms, kann aber den Akku stark belasten. Berücksichtigen Sie dies bei der Verwendung.)
+
+## 4. Gestenmodus (Gesture Mode)
+
+[Abbildung]
+
+Bei aktiviertem Gesture Mode können Sie mit Auf-/Ab-Gesten zwischen den Bildschirmen Make, Play und Setup wechseln.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/security_items/ip_list
+10.12.2 IP List
+
+# IP List
+
+[Abbildung]
+
+Mit der praktischen Funktion IP List können Sie die IP-Adressen mehrerer Steuerboxen vorab registrieren.
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+Die IP List finden Sie auf der Verbindungsseite.
+Über die Pfeilschaltfläche neben dem Feld der IP-Adresse können Sie einfach zu einer in der IP List registrierten IP-Adresse wechseln.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/online_manual
+10.13 Online Manual
+
+# Set-up (Online Manual)
+
+Bei bestehender Internetverbindung können Sie das Rainbow-Webhandbuch direkt vom Tablet aus öffnen.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/set_hc_function
+10.14 Funktionen des Handcontrollers einstellen
+
+# Funktionen des Handcontrollers einstellen v6.5
+
+## 1. Zu Setup > Interface > Hand Controller Function gehen
+
+[Abbildung]
+
+## 2. Wählen Sie die Taste, deren Einstellung Sie ändern möchten
+
+[Abbildung]
+
+## 3. Richtung einstellen
+
+Die Richtung kann sowohl für das Drücken als auch für das Loslassen der Taste eingestellt werden
+
+[Abbildung]
+
+## 4. Funktion auswählen
+
+Wählen Sie die gewünschte Funktion
+
+[Abbildung]
+
+## 5. Set
+
+Klicken Sie auf die Schaltfläche Set, um die Einstellungen zu übernehmen
+
+[Abbildung]
+
+## 6. Änderungen prüfen
+
+[Abbildung]

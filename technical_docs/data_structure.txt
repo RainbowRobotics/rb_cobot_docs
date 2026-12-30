@@ -1,0 +1,98 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure
+
+# Data Structure (reqdata) v6.10
+
+CAUTION
+
+- This document is a structure description of status data that can be acquired through port 5001.
+
+- The contents may be updated depending on the software version, and this document is based on version 4.3.1.
+
+```C++
+// --------------------------------------------------------------------
+// Based on Software Version 4.3.1
+// --------------------------------------------------------------------
+#define MAX_SHARED_DATA 145
+// --------------------------------------------------------------------
+
+typedef union{
+  struct{
+    char header[4];
+    // Byte count ~: 4
+    float time;
+    float jnt_ref[6];
+    float jnt_ang[6];
+    float jnt_cur[6];
+    // Byte count ~: 80
+    float tcp_ref[6];
+    float tcp_pos[6];
+    // Byte count ~: 128
+    float analog_in[4];
+    float analog_out[4];
+    int digital_in[16];
+    int digital_out[16];
+    // Byte count ~: 288
+    float jnt_temperature[6];
+    // Byte count ~: 312
+    int task_pc;
+    int task_repeat;
+    int task_run_id;
+    int task_run_num;
+    int task_run_time;
+    int task_state;
+    // Byte count ~: 336
+    float default_speed;
+    int robot_state;
+    int information_chunk_1;  // information bit combination
+    // Byte count ~: 348
+    float reserved_1[6];
+    int jnt_info[6];
+    // Byte count ~: 396
+    int collision_detect_onoff;
+    int is_freedrive_mode;
+    int real_vs_simulation_mode;
+    // Byte count ~: 408
+    int init_state_info;
+    int init_error;
+    // Byte count ~: 416
+    float tfb_analog_in[2];
+    int tfb_digital_in[2];
+    int tfb_digital_out[2];
+    float tfb_voltage_out;
+    // Byte count ~: 444
+
+    int op_stat_collision_occur;
+    int op_stat_sos_flag;
+    int op_stat_self_collision;
+    int op_stat_soft_estop_occur;
+    int op_stat_ems_flag;
+    // Byte count ~: 464
+    int information_chunk_2;
+    int information_chunk_3;
+    // Byte count ~: 472
+    int inbox_trap_flag[2];
+    int inbox_check_mode[2];
+    // Byte count ~: 488
+    float eft_fx;
+    float eft_fy;
+    float eft_fz;
+    float eft_mx;
+    float eft_my;
+    float eft_mz;
+    // Byte count ~: 512
+    int information_chunk_4;
+    // Byte count ~: 516
+    float extend_io1_analog_in[4];
+    float extend_io1_analog_out[4];
+    unsigned int extend_io1_digital_info;
+    // Byte count ~: 552
+    float aa_joint_ref[6];
+    // Byte count ~: 576
+    unsigned int safety_board_stat_info;
+    // Byte count ~: 580
+
+  }sdata;
+  float fdata[MAX_SHARED_DATA];
+  int idata[MAX_SHARED_DATA];
+}systemSTAT;
+```

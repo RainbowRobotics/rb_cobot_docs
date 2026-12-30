@@ -1,0 +1,165 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/end_effector_items/gripper_function
+
+# Funktion Gripper (Greifer)
+
+[Abbildung]
+
+Diese Funktion ist speziell für Greifer kollaborativer Roboter bestimmt. Greifer verschiedener Hersteller wie Robotiq können damit bequem getestet und in das Programm eingefügt werden.
+
+Die Funktion vereinfacht die Nutzung von Greifern, die nicht über einfache E/A, sondern über serielle Kommunikation wie RS485 oder mit CRC angesteuert werden und daher aufwendig zu programmieren sind.
+
+Fügen Sie die Funktion Gripper in den Programmbaum ein und klicken Sie wie unten gezeigt darauf.
+
+[Abbildung]
+
+① Wählen Sie das Greiferprodukt.
+
+② Wählen Sie den Anschlussort des Greifers (Control Box, Tool Flange).
+
+③ Wählen Sie die gewünschte Greiferfunktion.
+
+VORSICHT
+
+- Die Produktliste der Greiferfunktion wird auf Benutzeranfragen hin erweitert.
+
+Beispiel 5007
+
+## 1. Schritt für Schritt: Pick and Place mit einem OnRobot-Greifer
+
+Schließen Sie den Greifer an und richten Sie dann Initialisierung und Bewegung mit der oben erklärten Funktion Gripper ein. Ob das Produkt gegriffen ist, prüfen Sie mit einer Variablen.
+
+### 1.1 Konzept
+
+- Roboter und OnRobot-Greifer können auf zwei Arten verbunden werden.
+1) Anschluss am Werkzeugflansch
+2) Anschluss der OnRobot-Box an die RB-Steuerung über TCP/IP-Kommunikation
+- Empfohlen wird der Anschluss am Werkzeugflansch, da sich der OnRobot-Greifer so einfach steuern lässt.
+- Bei Verwendung des Werkzeugflansches müssen Sie ein Verbindungskabel anfertigen.
+- Bei Verwendung der Compute Box müssen Sie diese über TCP-Kommunikation mit dem Roboter verbinden und IP-Adresse und Port prüfen.
+
+[Abbildung: Bildschirm Konzept]
+
+(On-Robot 2FG7)
+
+### 1.2 Hardwareanschluss – Werkzeugflansch
+
+[Abbildung: Hardwareanschluss – Bildschirm Werkzeugflansch]
+
+Verbindung zwischen dem 8-poligen Stecker von On-Robot (links) und dem 12-poligen Stecker von RB (rechts).
+
+VORSICHT
+
+Achten Sie beim Anfertigen des Kabels darauf, keinen Kurzschluss zu verursachen.
+
+### 1.3 Hardwareanschluss – Computer Box
+
+[Abbildung: Hardwareanschluss – Bildschirm Computer Box]
+
+IP-Adresse des Roboters
+
+\- IP : 162.168.1.100 (Port 502)
+
+\- Subnetzmaske : 255.255.255.0
+
+\- Gateway : 192.168.1.1
+
+※ IP und Port von On-Robot sind fest vorgegeben.
+
+Bei Verwendung der Computer Box wird außerdem empfohlen, die RB-Software auf die neueste Version zu aktualisieren.
+
+### 1.4 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- Gripper (Initialization): Greifer initialisieren
+- Gripper (Movement): Greifer bewegen
+- If OR_2FG7_STATE != 2: Greifzustand prüfen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+Bildschirme Grip Initialization (links) und Grip Movement (rechts).
+
+**On-Robot Grip-Status**
+
+| Code | Beschreibung |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Befehl | Beschreibung |
+|---|---|
+| OR_2FG7_POS_EXT | (Außengriff) Aktuelle Position |
+| OR_2FG7_POS_INT | (Innengriff) Aktuelle Position |
+| OR_2FG7_MIN_EXT | (Außengriff) Minimale Position |
+| OR_2FG7_MAX_EXT | (Außengriff) Maximale Position |
+| OR_2FG7_MIN_INT | (Innengriff) Minimale Position |
+| OR_2FG7_MAX_INT | (Innengriff) Maximale Position |
+| OR_2FG7_FORCE | Aktuelle Kraft |
+
+※ Grip direction : Greifrichtung wählen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+### 1.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Beispiel 5008
+
+## 2. Schritt für Schritt: Pick and Place mit einem Robotiq-Greifer
+
+Schließen Sie den Greifer an und erstellen Sie dann mit der Funktion Gripper ein Programm in der Reihenfolge Initialisierung, Reset, Bewegung.
+
+### 2.1 Konzept
+
+- Roboter und Greifer können auf zwei Arten verbunden werden.
+1) Anschluss am Werkzeugflansch
+2) Anschluss an der RB-Steuerung
+- Empfohlen wird der Anschluss am Werkzeugflansch, da sich der Robotiq-Greifer so einfach steuern lässt.
+- Bei Verwendung des Werkzeugflansches müssen Sie ein Verbindungskabel anfertigen.
+- Beim Anschluss an der RB-Steuerung muss die Kommunikation mit dem Roboter über den USB-Anschluss erfolgen.
+
+[Abbildung: Bildschirm Konzept]
+
+(Robotiq Hand-E)
+
+### 2.2 Hardwareanschluss – Werkzeugflansch
+
+[Abbildung: Hardwareanschluss – Bildschirm Werkzeugflansch]
+
+Verbindung zwischen dem Werkzeugwechsler von Robotiq (links) und dem 12-poligen Stecker von RB (rechts). Das rechte Bild zeigt den Steckverbinder auf der Roboterseite.
+
+VORSICHT
+
+Achten Sie beim Anfertigen des Kabels darauf, keinen Kurzschluss zu verursachen.
+
+### 2.3 Hardwareanschluss – Steuerbox
+
+[Abbildung: Hardwareanschluss – Bildschirm Steuerbox]
+
+### 2.4 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- Gripper (Initialization): Greifer initialisieren
+- Gripper (Reset): Greifer zurücksetzen
+- Gripper (Movement): Greifer bewegen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+Von links: Bildschirme Grip initialization, Grip reset und Grip movement.
+
+[HINWEIS]
+Wenn Sie zwei Greifer verwenden, ändern Sie die ID des zweiten Greifers auf 10 und stellen Sie „Gripper Connection Point“ auf „Tool Flange (second, ID=10)“ ein.
+
+### 2.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).

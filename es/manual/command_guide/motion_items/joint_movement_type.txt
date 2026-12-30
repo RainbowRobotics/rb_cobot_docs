@@ -1,0 +1,17 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/motion_items/joint_movement_type
+
+# Familia de movimiento articular (Joint Movement Type)
+
+La familia de movimiento articular mueve el ángulo de cada articulación hasta su valor de destino, con independencia del movimiento del extremo del robot (TCP). Incluye Move J y Move JB.
+
+- Move J (Move Joint):
+
+Cambia el ángulo de cada articulación al valor del punto de destino.
+
+La velocidad de las demás articulaciones se ajusta a la articulación que más tiempo necesita.
+
+- Move JB (Move Joint Blend):
+
+Parte del punto inicial y se mueve con suavidad entre los puntos, sin detenerse, al modo de Move J.
+
+Move JB dispone de 2 modos: mezcla basada en el tiempo y mezcla basada en la dirección.

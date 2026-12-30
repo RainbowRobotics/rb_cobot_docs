@@ -1,0 +1,1086 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/set_cb_time_zone
+10.15 Zeitzone der Steuerbox einstellen
+
+# Zeitzone der Steuerbox einstellen v7.8
+
+[TIPP]
+
+Ist die Zeitzone der Steuerbox nicht richtig eingestellt, stimmt der Zeitstempel der Log-Daten bei der späteren Auswertung möglicherweise nicht mit der tatsächlichen Zeit überein. Es wird daher empfohlen, die Zeitzone der Steuerbox so einzustellen, dass sie der oben rechts auf dem Bildschirm angezeigten aktuellen Zeit entspricht.
+
+## 1. Tablet mit der Steuerbox verbinden
+
+## 2. Zu Set-up > Log/Utility gehen
+
+## 3. Zeitzone der Steuerbox prüfen
+
+Prüfen Sie die Zeitzone der Steuerbox. (Sie beeinflusst die korrekte Benennung der Log-Dateien und die spätere Wartung des Roboters.)
+
+[Abbildung]
+
+## 4. Zu System > Configuration gehen
+
+## 5. Stellen Sie die Zeitzone der Steuerbox auf Ihre Zeitzone ein.
+
+[Abbildung]
+
+## 6. Klicken Sie auf die Schaltfläche Save.
+
+## 7. Starten Sie die Steuerbox neu.
+
+## 8. Unter Set-up > Log/Utility können Sie prüfen, ob die Zeitzone der Log-Daten mit der vom Benutzer an der Steuerbox eingestellten Zeitzone übereinstimmt.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function
+10.16 Digital-E/A-Funktionen der Steuerbox
+
+# Sonderfunktionen der Digital-E/A der Steuerbox v221004
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition
+10.16.1 Control Box Digital Input Function Definition (Funktionen der Digitaleingänge)
+
+# Control Box Digital Input Function Definition (Funktionen der Digitaleingänge)
+
+Den Eingängen (Din 0 bis Din 15) der Steuerbox können die folgenden Sonderfunktionen zugewiesen werden (R = steigende Flanke, F = fallende Flanke, H = High-Zustand).
+
+VORSICHT
+
+- Machen Sie sich vor der Verwendung der Digitaleingänge mit deren vom Hersteller angegebenen elektrischen Eigenschaften vertraut.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/basic_program_and_robot_control
+Grundlegende Programm- und Robotersteuerung
+
+# Grundlegende Programm- und Robotersteuerung
+
+## 10.16.1.1 R=Start Program (Once)
+
+Leerlauf: Führt das aktuell geladene Programm einmal aus.
+
+Pause: Setzt das Programm fort.
+
+(Steigende Flanke)
+
+## 10.16.1.2 R=Stop Program
+
+Stoppt Bewegungen und laufende Programme.
+
+(Steigende Flanke)
+
+## 10.16.1.3 R=Pause Program
+
+Pausiert das laufende Programm.
+
+(Steigende Flanke)
+
+## 10.16.1.4 R=FreeDriveOn / F=Off
+
+R=Direct Teaching verwenden.
+
+F=Direct Teaching nicht verwenden.
+
+## 10.16.1.5 R=Speed 100% / F=0%
+
+R=Speed-Bar auf 100% stellen.
+
+F=Speed-Bar auf 0% stellen.
+
+## 10.16.1.6 R=Real mode / F=simulation
+
+R=In den Realmodus wechseln.
+
+F=In den Simulationsmodus wechseln.
+
+## 10.16.1.7 R=Initialize Robot
+
+Aktiviert den Roboterarm (Servo ein) und wechselt in den Realmodus.
+
+(Steigende Flanke)
+
+## 10.16.1.8 H=Temporary Collision off
+
+Schaltet die externe Kollisionserkennung aus.
+
+(High-Zustand)
+
+## 10.16.1.9 H=Auto-Initialize Key
+
+Schlüsselport für die Einstellung „Automatische Aktivierung mit Schlüssel“.
+
+(High-Zustand)
+
+## 10.16.1.10 R=Resume from Out Coll. Stop
+
+Hebt den Stopp nach Erkennung einer externen Kollision auf.
+
+(Steigende Flanke)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/program_start_and_resume
+Programmstart und Fortsetzen
+
+# Programmstart und Fortsetzen
+
+## 10.16.1.11 R=Point Add
+
+Fügt die aktuelle Position des Roboterarms als Punkt unter der Move-Funktion hinzu.
+
+(Steigende Flanke)
+
+## 10.16.1.12 R=Start Program (Repeat)
+
+Leerlauf: Startet das aktuell geladene Programm wiederholt.
+
+Pause: Setzt das Programm fort.
+
+(Steigende Flanke)
+
+## 10.16.1.13 R=Approach to Begin
+
+Bewegt den Roboter zur Startposition (Home-Position), die im aktuell geladenen Programm definiert ist.
+
+(Steigende Flanke)
+
+## 10.16.1.14 R=Program Resume
+
+Setzt das pausierte Programm fort.
+
+(Steigende Flanke)
+
+## 10.16.1.15 H=Quick Freedrive Change
+
+Funktion, die beim Verlassen des Direct Teaching die Servosperre hält.
+
+(High-Zustand)
+
+## 10.16.1.16 R=Pause / F=Resume Program
+
+R=Pausiert das Programm.
+
+F=Setzt das Programm fort.
+
+## 10.16.1.17 F=Pause / R=Resume Program
+
+F=Pausiert das Programm.
+
+R=Setzt das Programm fort.
+
+## 10.16.1.18 H=Speed 100% / F=0%
+
+H=Speed-Bar auf 100% stellen.
+
+F=Speed-Bar auf 0% stellen.
+
+## 10.16.1.19 R=Load Default Program
+
+Lädt das als Standardprogramm festgelegte Programm.
+
+(Steigende Flanke)
+
+## 10.16.1.20 F=Robot Arm Power Down
+
+Schaltet die DC-Versorgung des Roboterarms aus.
+
+(Fallende Flanke)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/touch_sensing_arc_and_start_block
+Touch Sensing, Arc und Startsperre
+
+# Touch Sensing, Arc und Startsperre
+
+## 10.16.1.21 R=Touch Sensing
+
+Port zum Anschluss der Touch-Sensing-Signalausgangsleitung des Schweißgeräts bei Verwendung der Funktion Touch Sensing.
+
+(Steigende Flanke)
+
+## 10.16.1.22 F=Touch Sensing
+
+Port zum Anschluss der Touch-Sensing-Signalausgangsleitung des Schweißgeräts bei Verwendung der Funktion Touch Sensing.
+
+(Fallende Flanke)
+
+## 10.16.1.23 H=No Arc
+
+Aktiviert die Funktion No-Arc, solange das Signal anliegt (High-Zustand).
+
+(High-Zustand)
+
+## 10.16.1.24 H=Program Start Block
+
+Solange sich das Signal im High-Zustand befindet, kann das Programm nicht gestartet werden.
+
+(High-Zustand)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/external_joint_jog
+Jog der externen Achsen
+
+# Jog der externen Achsen
+
+## 10.16.1.25 R=Ext.Joint 0 Plus / F=stop
+
+R=Zusatzachse 0 bewegt sich in Richtung (+) / F=Stopp
+
+## 10.16.1.26 R=Ext.Joint 0 Minus / F=stop
+
+R=Zusatzachse 0 bewegt sich in Richtung (-) / F=Stopp
+
+## 10.16.1.27 R=Ext.Joint 1 Plus / F=stop
+
+R=Zusatzachse 1 bewegt sich in Richtung (+) / F=Stopp
+
+## 10.16.1.28 R=Ext.Joint 1 Minus / F=stop
+
+R=Zusatzachse 1 bewegt sich in Richtung (-) / F=Stopp
+
+## 10.16.1.29 R=Ext.Joint 2 Plus / F=stop
+
+R=Zusatzachse 2 bewegt sich in Richtung (+) / F=Stopp
+
+## 10.16.1.30 R=Ext.Joint 2 Minus / F=stop
+
+R=Zusatzachse 2 bewegt sich in Richtung (-) / F=Stopp
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/safety_speed_user_coordinate_and_program_start
+Sichere Geschwindigkeit, Benutzerkoordinaten und Programmstart
+
+# Sichere Geschwindigkeit, Benutzerkoordinaten und Programmstart
+
+## 10.16.1.31 H=Safety Speed
+
+Schaltet die Bewegungsgeschwindigkeit des Roboterarms in den sicheren Geschwindigkeitsbereich.
+
+(High-Zustand)
+
+## 10.16.1.32 F=User Coord 0 ← TCP frame
+
+Setzt den Einstellwert von Benutzerkoordinate 0 auf Position/Rotation des TCP-Koordinatensystems des aktuellen Roboterarms.
+
+(Fallende Flanke)
+
+## 10.16.1.33 F=User Coord 1 ← TCP frame
+
+Setzt den Einstellwert von Benutzerkoordinate 1 auf Position/Rotation des TCP-Koordinatensystems des aktuellen Roboterarms.
+
+(Fallende Flanke)
+
+## 10.16.1.34 F=User Coord 2 ← TCP frame
+
+Setzt den Einstellwert von Benutzerkoordinate 2 auf Position/Rotation des TCP-Koordinatensystems des aktuellen Roboterarms.
+
+(Fallende Flanke)
+
+## 10.16.1.35 F=Load & Run Program Table
+
+Lädt und startet das Programm, das in der Program Table unter der Nummer des jeweiligen Eingangs eingetragen ist.
+
+(Fallende Flanke)
+
+## 10.16.1.36 R=Start Prog. (Once) / F=Stop Prog.
+
+R=Geladenes Programm einmal ausführen / F=Programm stoppen
+
+## 10.16.1.37 R=Start Prog. (Repeat) / F=Stop Prog.
+
+R=Geladenes Programm wiederholt ausführen / F=Programm stoppen
+
+## 10.16.1.38 F=Change Global Pinpoint #’s Pos
+
+Speichert den aktuellen Punkt des Roboterarms als globalen Pin Point.
+
+(Fallende Flanke)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/external_joint_slow_jog
+Langsamer Jog der externen Achsen
+
+# Langsamer Jog der externen Achsen
+
+## 10.16.1.39 R=EXT.Joint 0 Slow Plus / F=stop
+
+R=Zusatzachse 0 bewegt sich langsam in Richtung (+) / F=Stopp
+
+## 10.16.1.40 R=EXT.Joint 0 Slow Minus / F=stop
+
+R=Zusatzachse 0 bewegt sich langsam in Richtung (-) / F=Stopp
+
+## 10.16.1.41 R=EXT.Joint 1 Slow Plus / F=stop
+
+R=Zusatzachse 1 bewegt sich langsam in Richtung (+) / F=Stopp
+
+## 10.16.1.42 R=EXT.Joint 1 Slow Minus / F=stop
+
+R=Zusatzachse 1 bewegt sich langsam in Richtung (-) / F=Stopp
+
+## 10.16.1.43 R=EXT.Joint 2 Slow Plus / F=stop
+
+R=Zusatzachse 2 bewegt sich langsam in Richtung (+) / F=Stopp
+
+## 10.16.1.44 R=EXT.Joint 2 Slow Minus / F=stop
+
+R=Zusatzachse 2 bewegt sich langsam in Richtung (-) / F=Stopp
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/sos_reset_point_and_speed
+SOS zurücksetzen, Punkt und Geschwindigkeit
+
+# SOS zurücksetzen, Punkt und Geschwindigkeit
+
+## 10.16.1.45 R=Reset SOS
+
+Setzt den SOS-Zustand zurück.
+
+(Steigende Flanke)
+
+## 10.16.1.46 F=Reset SOS
+
+Setzt den SOS-Zustand zurück.
+
+(Fallende Flanke)
+
+## 10.16.1.47 R=Delete Point
+
+Löscht den geteachten Punkt.
+
+(Steigende Flanke)
+
+## 10.16.1.48 R=Add ARC-On
+
+Fügt die Funktion Arc-On hinzu.
+
+## 10.16.1.49 R=Add ARC-Off
+
+Fügt die Funktion Arc-Off hinzu.
+
+## 10.16.1.50 H=Speed 75% / L=0%
+
+H = Geschwindigkeit 75% / L = Geschwindigkeit 0%
+
+## 10.16.1.51 H=Speed 50% / L=0%
+
+H = Geschwindigkeit 50% / L = Geschwindigkeit 0%
+
+## 10.16.1.52 H=Speed 25% / L=0%
+
+H = Geschwindigkeit 25% / L = Geschwindigkeit 0%
+
+## 10.16.1.53 H=Speed 10% / L=0%
+
+H = Geschwindigkeit 10% / L = Geschwindigkeit 0%
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/stop_freedrive_block_and_reset
+Stopp, Freedrive-Sperre und Zurücksetzen
+
+# Stopp, Freedrive-Sperre und Zurücksetzen
+
+## 10.16.1.54 F=Pause Program
+
+Pausiert das Programm.
+
+(Fallende Flanke)
+
+## 10.16.1.55 H=Block Freedrive Button
+
+Sperrt bei High das Direct Teaching.
+
+## 10.16.1.56 L=Block Freedrive Button
+
+Sperrt bei Low das Direct Teaching.
+
+## 10.16.1.57 Duplex for Safety
+
+Realisiert einen redundanten Eingang. Der Eingang wird nur erkannt, wenn beide Eingangssignale High sind.
+
+## 10.16.1.58 F=Stop Program
+
+Stoppt das Programm.
+
+(Fallende Flanke)
+
+## 10.16.1.59 F=Reset SOS / EMS State
+
+Setzt den SOS-Alarm zurück.
+Die Stromversorgung des Roboterarms wird wie bei Betätigung des Not-Halt-Schalters abgeschaltet.
+
+## 10.16.1.60 F=Reset Modbus Server
+
+Setzt den Modbus-Server zurück.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/run_user_script
+Benutzerskript ausführen
+
+# Benutzerskript ausführen
+
+## 10.16.1.61 R=Run User Script 0
+
+Führt User Script 0 aus.
+
+## 10.16.1.62 R=Run User Script 1
+
+Führt User Script 1 aus.
+
+## 10.16.1.63 R=Run User Script 2
+
+Führt User Script 2 aus.
+
+## 10.16.1.64 R=Run User Script 3
+
+Führt User Script 3 aus.
+
+## 10.16.1.65 R=Run User Script 4
+
+Führt User Script 4 aus.
+
+## 10.16.1.66 R=Run User Script 5
+
+Führt User Script 5 aus.
+
+## 10.16.1.67 R=Run User Script 6
+
+Führt User Script 6 aus.
+
+## 10.16.1.68 R=Run User Script 7
+
+Führt User Script 7 aus.
+
+## 10.16.1.69 R=Run User Script 8
+
+Führt User Script 8 aus.
+
+## 10.16.1.70 R=Run User Script 9
+
+Führt User Script 9 aus.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/self_collision_conditional_script_and_speed
+Selbstkollision, bedingtes Skript und Geschwindigkeit
+
+# Selbstkollision, bedingtes Skript und Geschwindigkeit
+
+## 10.16.1.71 H=Ignore Self Collision
+
+Ignoriert bei High die Selbstkollision.
+
+## 10.16.1.72 H=Conditional Script Exe Key
+
+Führt bei High die dem User Script zugewiesene Funktion aus.
+
+## 10.16.1.73 R=Speed 50% / F=100%
+
+R = Geschwindigkeit 50% / F = Geschwindigkeit 100%
+
+## 10.16.1.74 R=Speed 25% / F=100%
+
+R = Geschwindigkeit 25% / F = Geschwindigkeit 100%
+
+## 10.16.1.75 H=Speed 100% / L=75%
+
+H = Geschwindigkeit 100% / L = Geschwindigkeit 75%
+
+## 10.16.1.76 H=Speed 100% / L=50%
+
+H = Geschwindigkeit 100% / L = Geschwindigkeit 50%
+
+## 10.16.1.77 H=Speed 100% / L=25%
+
+H = Geschwindigkeit 100% / L = Geschwindigkeit 25%
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/connection_power_input_block_and_speed_bar
+Verbindung, Stromversorgung, Eingangssperre und Speed-Bar
+
+# Verbindung, Stromversorgung, Eingangssperre und Speed-Bar
+
+## 10.16.1.78 R=Reset UI Connection
+
+Trennt die RB-UI-Verbindung zwischen der Steuerbox und dem aktuell verbundenen Tablet.
+
+## 10.16.1.79 H=Block SSS Function
+
+Setzt SSS in den kurzgeschlossenen Zustand und verhindert so den Alarm, der beim Öffnen von SSS entsteht.
+
+## 10.16.1.80 H=Auto SSS Resume Key
+
+Setzt die Funktion fort, die beim Öffnen von SSS pausiert wurde.
+
+(In diesem Fall muss SSS wieder kurzgeschlossen sein.)
+
+## 10.16.1.81 R=Robot Arm PowerDown
+
+Schaltet die Stromversorgung des Roboters aus.
+
+## 10.16.1.82 H=Block D.In Special Functions
+
+Deaktiviert bei High die Digitaleingang-Sonderfunktionen an Digitalports mit niedrigerer Nummer als der zugewiesene Port.
+
+(Ist diese Funktion DI 8 zugewiesen, werden die DI 0 bis 7 zugewiesenen Funktionen deaktiviert.)
+
+## 10.16.1.83 L=Block D.In Special Functions
+
+Deaktiviert bei Low die Digitaleingang-Sonderfunktionen an Digitalports mit niedrigerer Nummer als der zugewiesene Port.
+
+(Ist diese Funktion DI 8 zugewiesen, werden die DI 0 bis 7 zugewiesenen Funktionen deaktiviert.)
+
+## 10.16.1.84 R=Global Speed Bar +
+
+Erhöht die Speed-Bar um 10%.
+
+## 10.16.1.85 R=Global Speed Bar -
+
+Verringert die Speed-Bar um 10%.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/joint_jog_0_2
+Gelenk-Jog (0-2)
+
+# Gelenk-Jog (0-2)
+
+## 10.16.1.86 R=Robot Jog Joint 0 +
+
+Bewegt Joint 0 in positiver Richtung.
+
+## 10.16.1.87 R=Robot Jog Joint 0 -
+
+Bewegt Joint 0 in negativer Richtung.
+
+## 10.16.1.88 R=Robot Jog Joint 1 +
+
+Bewegt Joint 1 in positiver Richtung.
+
+## 10.16.1.89 R=Robot Jog Joint 1 -
+
+Bewegt Joint 1 in negativer Richtung.
+
+## 10.16.1.90 R=Robot Jog Joint 2 +
+
+Bewegt Joint 2 in positiver Richtung.
+
+## 10.16.1.91 R=Robot Jog Joint 2 -
+
+Bewegt Joint 2 in negativer Richtung.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/joint_jog_3_5
+Gelenk-Jog (3-5)
+
+# Gelenk-Jog (3-5)
+
+## 10.16.1.92 R=Robot Jog Joint 3 +
+
+Bewegt Joint 3 in positiver Richtung.
+
+## 10.16.1.93 R=Robot Jog Joint 3 -
+
+Bewegt Joint 3 in negativer Richtung.
+
+## 10.16.1.94 R=Robot Jog Joint 4 +
+
+Bewegt Joint 4 in positiver Richtung.
+
+## 10.16.1.95 R=Robot Jog Joint 4 -
+
+Bewegt Joint 4 in negativer Richtung.
+
+## 10.16.1.96 R=Robot Jog Joint 5 +
+
+Bewegt Joint 5 in positiver Richtung.
+
+## 10.16.1.97 R=Robot Jog Joint 5 -
+
+Bewegt Joint 5 in negativer Richtung.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/global_jog_x_y_z
+Globaler Jog (X, Y, Z)
+
+# Globaler Jog (X, Y, Z)
+
+## 10.16.1.98 R=Robot Jog Global X +
+
+Bewegung in positiver X-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.99 R=Robot Jog Global X -
+
+Bewegung in negativer X-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.100 R=Robot Jog Global Y +
+
+Bewegung in positiver Y-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.101 R=Robot Jog Global Y -
+
+Bewegung in negativer Y-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.102 R=Robot Jog Global Z +
+
+Bewegung in positiver Z-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.103 R=Robot Jog Global Z -
+
+Bewegung in negativer Z-Richtung im globalen Koordinatensystem.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/global_jog_rx_ry_rz
+Globaler Jog (RX, RY, RZ)
+
+# Globaler Jog (RX, RY, RZ)
+
+## 10.16.1.104 R=Robot Jog Global RX +
+
+Bewegung in positiver RX-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.105 R=Robot Jog Global RX -
+
+Bewegung in negativer RX-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.106 R=Robot Jog Global RY +
+
+Bewegung in positiver RY-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.107 R=Robot Jog Global RY -
+
+Bewegung in negativer RY-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.108 R=Robot Jog Global RZ +
+
+Bewegung in positiver RZ-Richtung im globalen Koordinatensystem.
+
+## 10.16.1.109 R=Robot Jog Global RZ -
+
+Bewegung in negativer RZ-Richtung im globalen Koordinatensystem.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/local_jog_x_y_z
+Lokaler Jog (X, Y, Z)
+
+# Lokaler Jog (X, Y, Z)
+
+## 10.16.1.110 R=Robot Jog Local X +
+
+Bewegung in positiver X-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.111 R=Robot Jog Local X -
+
+Bewegung in negativer X-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.112 R=Robot Jog Local Y +
+
+Bewegung in positiver Y-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.113 R=Robot Jog Local Y -
+
+Bewegung in negativer Y-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.114 R=Robot Jog Local Z +
+
+Bewegung in positiver Z-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.115 R=Robot Jog Local Z -
+
+Bewegung in negativer Z-Richtung im lokalen Koordinatensystem.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/local_jog_rx_ry_rz_and_program_stop
+Lokaler Jog (RX, RY, RZ) und Programmstopp
+
+# Lokaler Jog (RX, RY, RZ) und Programmstopp
+
+## 10.16.1.116 R=Robot Jog Local RX +
+
+Bewegung in positiver RX-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.117 R=Robot Jog Local RX -
+
+Bewegung in negativer RX-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.118 R=Robot Jog Local RY +
+
+Bewegung in positiver RY-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.119 R=Robot Jog Local RY -
+
+Bewegung in negativer RY-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.120 R=Robot Jog Local RZ +
+
+Bewegung in positiver RZ-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.121 R=Robot Jog Local RZ -
+
+Bewegung in negativer RZ-Richtung im lokalen Koordinatensystem.
+
+## 10.16.1.122 R=Stop Program & Speed 0%
+
+Stoppt das Programm und stellt die Geschwindigkeit auf 0%.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition
+10.16.2 Control Box Digital Output Function Definition (Funktionen der Digitalausgänge)
+
+# Control Box Digital Output Function Definition (Funktionen der Digitalausgänge)
+
+Den Ausgängen (Dout 0 bis Dout 15) der Steuerbox können die folgenden Sonderfunktionen zugewiesen werden (R = steigende Flanke, F = fallende Flanke, H = High-Zustand).
+
+Ausgänge mit Sonderfunktion stehen in Teach-Programmen nicht für die allgemeine Verwendung zur Verfügung.
+
+VORSICHT
+
+- Machen Sie sich vor der Verwendung der Digitalausgänge mit deren vom Hersteller angegebenen elektrischen Eigenschaften vertraut.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/program_and_robot_state_input_bypass
+Programm- und Roboterstatus, Eingangs-Bypass
+
+# Programm- und Roboterstatus, Eingangs-Bypass
+
+## 10.16.2.1 H=Program Run / L=Idle
+
+H=Programm oder Bewegungsbefehl wird ausgeführt
+
+L=Leerlauf
+
+## 10.16.2.2 L=Program Run / H=Idle
+
+L=Programm oder Bewegungsbefehl wird ausgeführt
+
+H=Leerlauf
+
+## 10.16.2.3 H=Collision Detected
+
+Zeigt an, ob eine externe Kollision oder eine Selbstkollision erkannt wurde.
+
+(High-Zustand)
+
+## 10.16.2.4 H=Direct Teaching mode
+
+Zeigt an, dass das Direct Teaching aktiv ist.
+
+(High-Zustand)
+
+## 10.16.2.5 Bypass Din
+
+Leitet das Digitaleingangssignal mit derselben Nummer wie der gewählte Port weiter.
+
+## 10.16.2.6 Bypass Tool Din 0
+
+Leitet das Signal von Eingang 0 am Werkzeugflansch weiter.
+
+## 10.16.2.7 Bypass Tool Din 1
+
+Leitet das Signal von Eingang 1 am Werkzeugflansch weiter.
+
+## 10.16.2.8 H=Robot Ready / L=Not Init.
+
+H=Roboterarm aktiviert
+
+L=Roboterarm nicht aktiviert
+
+## 10.16.2.9 H=Real mode / L=Simulation
+
+H=Realmodus
+
+L=Simulationsmodus
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/motion_power_collision_detection_and_inbox
+Bewegung, Stromversorgung, Kollisionserkennung und Inbox
+
+# Bewegung, Stromversorgung, Kollisionserkennung und Inbox
+
+## 10.16.2.10 H=Robot Moving / L=Idle
+
+H=Roboterarm bewegt sich
+
+L=Roboterarm steht still
+
+## 10.16.2.11 L=Robot Moving / H=Idle
+
+L=Roboterarm bewegt sich
+
+H=Roboterarm steht still
+
+## 10.16.2.12 H=Robot Initialize Fail
+
+Wenn die Aktivierung des Roboters fehlschlägt
+
+(High-Zustand)
+
+## 10.16.2.13 H=Robot Power On / L=Off
+
+H=DC-Versorgung liegt am Roboterarm an
+
+L=Stromversorgung ausgeschaltet
+
+## 10.16.2.14 H=Coll. Detection On / L=Off
+
+H=Externe Kollisionserkennung ein
+
+L=Externe Kollisionserkennung aus
+
+## 10.16.2.15 H=Pause state
+
+Zeigt an, dass Programm und Bewegung pausiert sind.
+
+(High-Zustand)
+
+## 10.16.2.16 H=Inbox 0 Trap Flag On
+
+Zeigt den Erfassungsstatus (Trap) der Inbox 0 an.
+
+(High-Zustand)
+
+## 10.16.2.17 H=Inbox 1 Trap Flag On
+
+Zeigt den Erfassungsstatus (Trap) der Inbox 1 an.
+
+(High-Zustand)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/run_screen_mode_and_signal
+Ausführungsbildschirm, Modus und Signal
+
+# Ausführungsbildschirm, Modus und Signal
+
+## 10.16.2.18 PWM-Modul
+
+Verwendet den Port als PWM-Modul.
+
+## 10.16.2.19 H=TPU is connected
+
+Zeigt an, dass das Teach-Pendant (UI) verbunden ist.
+
+(High-Zustand)
+
+## 10.16.2.20 H=Run in MAKE page
+
+Zeigt an, dass das Programm aktuell im Fenster MAKE läuft.
+
+(High-Zustand)
+
+## 10.16.2.21 H=Run in PLAY page
+
+Zeigt an, dass das Programm aktuell im Fenster PLAY läuft.
+
+(High-Zustand)
+
+## 10.16.2.22 H=Is Conveyor mode
+
+Zeigt an, dass der Conveyor-Modus verwendet wird.
+
+(High-Zustand)
+
+## 10.16.2.23 H=Control Box Boot
+
+Zeigt an, dass die Steuerbox vollständig hochgefahren ist.
+
+(High-Zustand)
+
+## 10.16.2.24 H=Force Control mode
+
+Zeigt an, dass der Kraftregelungsmodus verwendet wird.
+
+(High-Zustand)
+
+## 10.16.2.25 PC Alive Pulse
+
+Pulssignal (Alive-Signal) mit 0.5 Hz zur Bestätigung, dass der Haupt-PC in der Steuerbox aktiv ist.
+
+## 10.16.2.26 H=Speed Bar 100%
+
+Zeigt an, dass die Speed-Bar auf 100% steht.
+
+(High-Zustand)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/program_tcp_position_and_alarm
+Programm, TCP-Position und Alarm
+
+# Programm, TCP-Position und Alarm
+
+## 10.16.2.27 H=Last Program Load Success
+
+Zeigt an, dass das letzte „Laden eines Programms“ erfolgreich war.
+
+Enthält das geschriebene Programm einen Syntaxfehler, schlägt das Laden fehl.
+
+(High-Zustand)
+
+## 10.16.2.28 H=TCP is in Inbox 0
+
+Zeigt an, dass sich der TCP im Bereich der Inbox 0 befindet.
+
+(High-Zustand)
+
+## 10.16.2.29 H=TCP is in Inbox 1
+
+Zeigt an, dass sich der TCP im Bereich der Inbox 1 befindet.
+
+(High-Zustand)
+
+## 10.16.2.30 H=Is Alarm
+
+Zeigt an, dass die Alarmfunktion im Programm ausgelöst wurde und das Programm pausiert ist.
+
+(High-Zustand)
+
+## 10.16.2.31 H=Robot posture is Begin posture
+
+Zeigt an, dass sich der Roboterarm aktuell in der Startposition (Home-Position) befindet.
+
+Die Startposition (Home-Position) richtet sich nach dem aktuell geladenen Programm.
+
+(High-Zustand)
+
+## 10.16.2.32 H=Emergency Teaching Enable
+
+Zeigt an, dass das Not-Direct-Teaching aktiviert ist.
+
+(High-Zustand)
+
+## 10.16.2.33 H=Prog. Run in Sub.P area
+
+Gibt High aus, wenn der gerade laufende Programmabschnitt ein Unterprogramm (Sub.P) ist.
+
+(High-Zustand)
+
+## 10.16.2.34 H=Normal Program Run / L=Others
+
+H=Programm läuft normal / L=andere Fälle
+
+(„Normal“ bedeutet, dass keine Pause durch Pausieren oder durch Erkennung einer externen Kollision vorliegt.)
+
+(High-Zustand)
+
+## 10.16.2.35 L=Normal Program Run / H=Others
+
+L=Programm läuft normal / H=andere Fälle
+
+(„Normal“ bedeutet, dass keine Pause durch Pausieren oder durch Erkennung einer externen Kollision vorliegt.)
+
+(Low-Zustand)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/hand_controller_inbox_and_output_sync
+Handcontroller, Inbox und Ausgangssynchronisation
+
+# Handcontroller, Inbox und Ausgangssynchronisation
+
+## 10.16.2.36 H=Hand Controller F1 pressed
+
+Zeigt an, dass die Taste F1 am Handcontroller gedrückt ist.
+
+## 10.16.2.37 H=Hand Controller F2 pressed
+
+Zeigt an, dass die Taste F2 am Handcontroller gedrückt ist.
+
+## 10.16.2.38 H=Hand Controller F3 pressed
+
+Zeigt an, dass die Taste F3 am Handcontroller gedrückt ist.
+
+## 10.16.2.39 H=Hand Controller F4 pressed
+
+Zeigt an, dass die Taste F4 am Handcontroller gedrückt ist.
+
+## 10.16.2.40 L=TCP is in Inbox 0
+
+Zeigt an, dass sich der TCP im Bereich der Inbox 0 befindet.
+
+(Low-Zustand)
+
+## 10.16.2.41 L=TCP is in Inbox 1
+
+Zeigt an, dass sich der TCP im Bereich der Inbox 1 befindet.
+
+(Low-Zustand)
+
+## 10.16.2.42 Sync with Dout 0~15
+
+Gibt das Signal synchron zum Signal 0 bis 15 aus.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/sos_emergency_stop_and_speed_limit
+SOS, Not-Halt und Geschwindigkeitsgrenze
+
+# SOS, Not-Halt und Geschwindigkeitsgrenze
+
+## 10.16.2.43 H=Is SOS State
+
+Zeigt den SOS-Status an.
+
+(High-Zustand)
+
+## 10.16.2.44 L=Is SOS State
+
+Zeigt den SOS-Status an.
+
+(Low-Zustand)
+
+## 10.16.2.45 H=EMG Button Released / L=Pressed
+
+Gibt High aus, wenn der Not-Halt-Schalter entriegelt ist.
+
+## 10.16.2.46 L=EMG Button Released / H=Pressed
+
+Gibt Low aus, wenn der Not-Halt-Schalter entriegelt ist.
+
+## 10.16.2.47 L=Robot Speed under 250mm/s
+
+Gibt Low aus, wenn die Geschwindigkeit des Roboterarms unter 250 mm/s liegt.
+
+## 10.16.2.48 H=Robot Speed under 250mm/s
+
+Gibt High aus, wenn die Geschwindigkeit des Roboterarms unter 250 mm/s liegt.
+
+## 10.16.2.49 H=Near Joint Limit
+
+Gibt High aus, wenn der Roboterarm eine Singularität erreicht.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/loading_teleoperation_and_safety_input
+Laden, Teleoperation und Sicherheitseingang
+
+# Laden, Teleoperation und Sicherheitseingang
+
+## 10.16.2.50 H=Robot Arm under Activating
+
+Gibt High aus, während die Stromversorgung des Roboterarms zugeschaltet wird.
+
+## 10.16.2.51 H=Under program Loading
+
+Zeigt an, dass ein Programm geladen wird.
+
+## 10.16.2.52 H=TeleOperation Master
+
+Zeigt den Zustand TeleOperation Master an.
+
+## 10.16.2.53 H=TeleOperation Slave
+
+Zeigt den Zustand TeleOperation Slave an.
+
+## 10.16.2.54 H=Servo Mode & Idle
+
+Zeigt den Servo Mode (Leerlaufzustand) an.
+
+## 10.16.2.55 H=Safety EMS2 Pressed
+
+Gibt High aus, wenn die EMS2-Verdrahtung nicht kurzgeschlossen ist.
+
+## 10.16.2.56 H=Safety PRS Pressed
+
+Gibt High aus, wenn die PRS-Verdrahtung nicht kurzgeschlossen ist.
+
+## 10.16.2.57 H=Safety HSS Pressed
+
+Gibt High aus, wenn die HSS-Verdrahtung nicht kurzgeschlossen ist.
+
+## 10.16.2.58 H=Safety SSS Pressed
+
+Gibt High aus, wenn die SSS-Verdrahtung nicht kurzgeschlossen ist.

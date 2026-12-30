@@ -1,0 +1,55 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_communication_items/method_2_robot_control_via_external_script
+
+# [Methode 2] Robotersteuerung über externe Skriptbefehle
+
+[Abbildung]
+
+- Das RB-System arbeitet als TCP/IP-Server. (Port 5000 und 5001)
+- Bei dieser Methode verwenden Benutzer nicht das UI-Programm von RB, sondern erstellen eigene Betriebsprogramme in ihrer bevorzugten Programmiersprache.
+- Der Benutzer muss lediglich eine Zeichenkette nach der von RB festgelegten Skriptsyntax senden.
+- Die verwendete Programmiersprache spielt keine Rolle. (JAVA, C#, C/C++, Python usw.)
+- Senden Sie unabhängig von der Programmiersprache einfach eine Skript-Zeichenkette, die der Syntax entspricht (an die festgelegten Ports).
+- Port 5000 dient zum Senden von Benutzerbefehlen an das RB-System. (Bewegungsbefehle usw.)
+- Port 5001 dient zur Übermittlung der Statusinformationen des RB-Systems an den Benutzer. (Gelenkinformationen, Bewegungsstatus usw.)
+
+[Abbildung]
+
+Das externe Steuerungsskript ist in [Anhang E API für externe Skriptsteuerung](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api) beschrieben.
+Es gibt zwei Arten von Skripten für Roboter-Bewegungsbefehle.
+
+- Beschreibendes Skript (beschrieben in [Anhang E API für externe Skriptsteuerung](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api))
+- Funktionsskript (beschrieben in [12. RB/Ui Script](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script))
+
+Sie können beide Arten verwenden. Senden Sie den Befehl einfach an Port 5000.
+
+## 1. Beispiel 1 - Move J
+
+Das folgende Beispiel zeigt in beschreibender und in Funktionsform, wie 6 Gelenke mit Move J auf 0,45,90,0,90,0 Grad bewegt werden.
+
+### 1.1 Beschreibendes Skript:
+
+```
+“jointall 0.3, 0.1, 0, 45, 90, 0, 90, 0”
+```
+
+### 1.2 Funktionsskript:
+
+```
+“move_j(jnt[0, 45, 90, 0, 90, 0], 60, 80)”
+```
+
+## 2. Beispiel 2 - Move L
+
+Das folgende Beispiel zeigt in beschreibender und in Funktionsform, wie der TCP mit Move L auf 100,200,300,0,90,0 bewegt wird.
+
+### 2.1 Beschreibendes Skript:
+
+```
+“movetcp 0.2, 0.1, 100, 200, 300, 0, 90, 0”
+```
+
+### 2.2 Funktionsskript:
+
+```
+“move_l(pnt[100, 200, 300, 0, 90, 0], 100, 300)”
+```

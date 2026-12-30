@@ -1,0 +1,104 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/variables_items/user_input_function
+
+# Función User Input (entrada del usuario)
+
+[Figura]
+
+User Input se utiliza para cambiar el valor de una variable declarada durante la ejecución del programa.
+
+Declare la variable encima de User Input, como en la siguiente figura; cuando se ejecute User Input, introduzca el valor que desea aplicar.
+
+Si se elige omitir, el programa continúa sin introducir ningún valor; si se elige aplicar y continuar, el valor introducido se aplica a la variable y el programa continúa.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Icono y opciones
+
+[Figura: Función User Input (entrada del usuario)]
+[Figura: Función User Input (entrada del usuario)]
+
+- Esta función permite elegir opciones cómodamente en la UI de Rainbow, sin necesidad de botones externos.
+- Su icono aparece dentro del rectángulo rojo de la parte superior.
+
+[Figura: Función User Input (entrada del usuario)]
+
+[Figura: Función User Input (entrada del usuario)]
+
+[Figura: Función User Input (entrada del usuario)]
+
+- Las opciones disponibles son User Input y User Select.
+- Pueden utilizarse diversos tipos de variables, desde Variable hasta el formato ROM.
+
+Ejemplo 1027
+
+## 2. Paso a paso: actuar según el valor elegido por el operario
+
+Con las dos opciones anteriores se crea un programa para elegir una fruta. Según el número introducido, aparece una ventana de aviso distinta.
+
+### 2.1 Introducir directamente un número: User Input
+
+[Figura: Función User Input (entrada del usuario)]
+
+1. Declare primero la variable que se utilizará en User Input.
+
+[Figura: Función User Input (entrada del usuario)]
+
+[Figura: Función User Input (entrada del usuario)]
+
+2. Configure la opción como User Input y seleccione el tipo y el nombre de la variable declarada anteriormente.
+
+[Figura: Función User Input (entrada del usuario)]
+[Figura: Función User Input (entrada del usuario)]
+
+3. Con sentencias condicionales, cree un programa que ejecute la acción correspondiente al número introducido por el usuario.
+4. Ejemplo) En este programa, según el número que el usuario introduce en la variable fruit, se ejecuta: 0 apple, 1 banana, 2 -> orange, 3 -> strawberry, 4 -> tomato, 5 -> watermelon.
+
+[Figura: Función User Input (entrada del usuario)]
+
+5. Al ejecutar el programa, aparece una ventana en la que el usuario puede introducir un número.
+6. Cuando el usuario introduce el número deseado, se ejecuta la sentencia condicional correspondiente.
+
+[Figura: Función User Input (entrada del usuario)]
+
+7. Si el usuario introduce el 2, aparece la ventana de aviso orange, correspondiente a ese valor.
+
+### 2.2 Elegir de una lista: User Select
+
+[Figura: Función User Input (entrada del usuario)]
+
+1. Declare primero la variable que se utilizará en User Select.
+
+[Figura: Función User Input (entrada del usuario)]
+
+[Figura: Función User Input (entrada del usuario)]
+
+2. Configure la opción como User Select, introduzca el título de la ventana de aviso y seleccione el nombre de la variable declarada anteriormente.
+
+A continuación, introduzca el Comment deseado para cada Select Number.
+
+[Figura: Función User Input (entrada del usuario)]
+[Figura: Función User Input (entrada del usuario)]
+
+3. Con sentencias condicionales, cree un programa que ejecute la acción correspondiente al número introducido por el usuario.
+4. Ejemplo) En este programa, según el número que el usuario introduce en la variable fruit, se ejecuta: 0 apple, 1 banana, 2 -> orange, 3 -> strawberry, 4 -> tomato, 5 -> watermelon.
+
+[Figura: Función User Input (entrada del usuario)]
+
+5. Al ejecutar el programa, aparece una ventana en la que el usuario puede elegir.
+6. Cuando el usuario introduce el número deseado, se ejecuta la sentencia condicional correspondiente.
+
+[Figura: Función User Input (entrada del usuario)]
+
+7. Al introducir el 2, aparece la ventana de aviso orange, correspondiente al 2.
+
+### 2.3 Ejecución y comprobación (User Input)
+
+[Figura: Vídeo Example]
+
+### 2.4 Ejecución y comprobación (User Select)
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_input).

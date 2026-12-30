@@ -1,0 +1,112 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/data_structure_items/joint_info_mode_and_initialization
+
+# Gelenkinformationen, Modus und Initialisierung
+
+## 11.2.22 float reserved_1[6]
+
+Reserviert / Nicht verwendet
+
+## 11.2.23 int jnt_info[6]
+
+Grundstatus der einzelnen Gelenke.
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+Jeder int-Wert (4 Byte) besteht aus einer Kombination von Bits.
+
+```C++
+(jnt_info[#] >> 0) & 0b01 = Joint #: FET-Status
+(jnt_info[#] >> 1) & 0b01 = Joint #: RUN-Status
+(jnt_info[#] >> 2) & 0b01 = Joint #: INIT-Status
+(jnt_info[#] >> 3) & 0b01 = Joint #: MODE-Status
+(jnt_info[#] >> 4) & 0b01 = Joint #: Encoder-Status (Nonius-Fehler)
+(jnt_info[#] >> 5) & 0b01 = Joint #: Encoder-Status (LowBatt-Fehler)
+(jnt_info[#] >> 6) & 0b01 = Joint #: Encoder-Status (Kalibriermodus)
+(jnt_info[#] >> 7) & 0b01 = Joint #: Encoder-Status (Multi-turn-Fehler)
+
+(jnt_info[#] >> 8) & 0b01 = Joint #: Fehlerstatus (JAM-Fehler)
+(jnt_info[#] >> 9) & 0b01 = Joint #: Fehlerstatus (CUR-Fehler)
+(jnt_info[#] >> 10) & 0b01 = Joint #: Fehlerstatus (BIG-Fehler)
+(jnt_info[#] >> 11) & 0b01 = Joint #: Fehlerstatus (INP-Fehler)
+(jnt_info[#] >> 12) & 0b01 = Joint #: Fehlerstatus (FLT-Fehler)
+(jnt_info[#] >> 13) & 0b01 = Joint #: Fehlerstatus (TMP-Fehler)
+(jnt_info[#] >> 14) & 0b01 = Joint #: Fehlerstatus (PS1-Fehler)
+(jnt_info[#] >> 15) & 0b01 = Joint #: Fehlerstatus (PS2-Fehler)
+```
+
+**Die Bits 16 ~ 31 sind reserviert.**
+
+Beispiel:
+
+```
+In position control mode: RUN = 1 / MODE = 0
+In direct teaching (current control mode): RUN = 0 / MODE = 1
+```
+
+## 11.2.24 int collision_detect_onoff
+
+Ein-/Aus-Status der externen Kollisionserkennung
+
+> 0 = Aus
+
+> 1 = Ein
+
+## 11.2.25 int is_free_drive_mode
+
+Ein-/Aus-Status von Free-drive (Schwerkraftkompensation)
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(is_free_drive_mode & 0b11) = Free Drive (Direct Teaching) On/Off 1 or 0
+```
+
+## 11.2.26 int real_vs_simulation_mode
+
+Betriebsmodus: Simulationsmodus=1 / Realmodus=0
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(real_vs_simulation_mode & 0b1111) = Real vs Simulation : Simulation = 1, Real Robot = 0
+```
+
+## 11.2.27 int init_state_info
+
+Er besteht aus einer Kombination von Bits.
+
+(Erste 6 Bits: init_state_info & 0b111111)
+
+Stufe der Aktivierung (Initialisierung) des Roboterarms (0 -> 6)
+
+> 0: Standardwert
+
+> 1: Prüfung der Stromversorgung
+
+> 2: Prüfung der Geräte
+
+> 3: Prüfung der Servo-Initialisierung
+
+> 4: Prüfung der Parameter
+
+> 5: Prüfung der Traglast
+
+> 6: Aktivierung abgeschlossen
+
+## 11.2.28 int init_error **(Nicht für Benutzer)**
+
+Fehlercode während der Aktivierung des Arms (Rückgabewert für die UI)
+
+Er besteht aus einer Kombination von Bits.
+
+(Erste 12 Bits: init_error & 0b111111111111)

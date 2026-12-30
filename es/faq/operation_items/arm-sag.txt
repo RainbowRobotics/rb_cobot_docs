@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/arm-sag
+
+# El brazo robótico desciende al cortar la alimentación
+
+Al cortar la alimentación, el brazo robótico (las articulaciones) desciende. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Forma de apagado
+
+Compruebe de qué forma se apagó el equipo.
+
+Cada articulación tiene un freno mecánico que sujeta el eje cuando se corta la alimentación.
+
+### Si se apagó directamente la caja de control o se pulsó la parada de emergencia
+
+El brazo puede moverse ligeramente hasta que se bloquean los frenos.
+
+1. Pulse el icono de conexión situado arriba a la derecha en la RB UI.
+
+[Figura: Pulse el icono de conexión situado arriba a la derecha.]
+
+2. Pulse Powerdown para apagar primero el brazo robótico. Se oirá cómo se bloquean los frenos uno tras otro.
+
+[Figura: Al pulsar Powerdown se bloquean los frenos de las articulaciones.]
+
+3. Mantenga pulsado el botón de alimentación superior de la caja de control durante 3 segundos o más.
+
+[Figura: Mantenga pulsado el botón de alimentación superior de la caja de control durante 3 segundos o más.]
+
+4. Apague el interruptor de alimentación inferior de la caja de control.
+
+[Figura: Apague el interruptor de alimentación inferior de la caja de control.]
+
+Manuales relacionados: [Manejo del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/start_user_guide_items/operating_the_robot), [Freno mecánico](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/brake_system)
+
+### Si se apagó con un comando de un programa externo
+
+La causa puede ser el orden de apagado.
+
+1. Pruebe a apagar con Powerdown en la RB UI.
+2. Si el brazo no desciende al apagar desde la UI, compruebe el orden en que el programa externo corta la alimentación.
+
+### Si se apagó primero el brazo robótico en la RB UI
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Movimiento tras el descenso del brazo
+
+Observe si el brazo se queda quieto en su sitio después de descender.
+
+### Si se mueve un poco y se detiene enseguida
+
+Puede ser el movimiento que se produce mientras se bloquean los frenos.
+
+1. Si la posición no se desvía, puede seguir utilizándolo.
+2. Si el descenso es cada vez mayor, solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si desciende mucho o sigue deslizándose
+
+Es posible que sea necesario revisar los frenos.
+
+Deje de utilizar el equipo y no permita que nadie se sitúe debajo del brazo. Grabe un vídeo a distancia del brazo en el que se vea el descenso y se oiga el sonido. Indique también si se han desviado las posiciones enseñadas. Anote además el número de serie. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#arm-drop-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

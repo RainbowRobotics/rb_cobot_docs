@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_variables_items/global_variables_modbus_and_timer
+
+# Globale Variablen, Modbus und Timer
+
+## 8.11.1 GLOB_PIN_0 ~ GLOB_PIN_39
+
+Variablen, die Position und Orientierung (Lage und Rotation) der im System gespeicherten globalen Points enthalten.
+
+(Typ: Point)
+
+## 8.11.2 GLOB_PIN_0_J ~ GLOB_PIN_39_J
+
+Variablen, die die Gelenkwinkelwerte der im System gespeicherten globalen Points enthalten (Einheit: Grad).
+
+(Typ: Joint)
+
+## 8.11.3 _ROM_0~9
+
+Im System gespeicherte nichtflüchtige Daten. Die Werte bleiben auch erhalten, wenn das Programm endet oder die Steuerung ausgeschaltet wird.
+
+## 8.11.4 _GDATA_0~19 (_GLOBAL_0~19)
+
+Im System standardmäßig vorhandene globale Variablen, die in allen Programmen verwendet werden können.
+
+_GDATA_0~19 und _GLOBAL_0~19 sind dieselben, im selben Bereich gespeicherten Variablen.
+
+## 8.11.5 SD_MOD_USER_0~127 (SD_MOD_ADDR_128~255)
+
+Arbeitet der Roboter als ModbusTCP-Server, steht dieser Bereich dem Benutzer zur Verfügung.
+
+Diese Variable liegt im Word-Bereich (16 Bit) und kann Werte bis 65,536 (2¹⁶) darstellen.
+
+SD_MOD_USER_0~127 und SD_MOD_ADDR_128~255 sind dieselben, im selben Bereich gespeicherten Variablen.
+
+Der Wert an Adresse 128 entspricht zum Beispiel SD_MOD_USER_0 oder SD_MOD_ADDR_128.
+
+## 8.11.6 SD_MODBUS_CLIENT_NUM
+
+Arbeitet der Roboter als ModbusTCP-Server, zeigt diese Variable die Anzahl der verbundenen Clients an.
+
+## 8.11.7 SD_TIMER_0~9
+
+Variablen für die Zeit, mit denen bis zu 9 separate Timer gesteuert werden können.
+
+Timer können über die Einstellung Set-Timer im Fenster Make ausgewählt und initialisiert werden.
+
+Während der Programmausführung läuft die Zeit automatisch hoch. Die Variablen werden hauptsächlich für Timer-Funktionen verwendet.

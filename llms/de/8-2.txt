@@ -1,0 +1,817 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/motion_macro_m_macro_function
+8.2.2 Funktion M.Macro (Motion Macro)
+
+# Funktion M.Macro (Motion Macro)
+
+[Abbildung]
+
+[Abbildung]
+
+Je nach Art des Makros werden Bewegungen automatisch erzeugt. (Flat plane, Rounded Plane(R), Rounded Plane(H), Triangle Plane, 3D Round Plane, Expanding Spiral(M), Expanding Spiral(P), Shrinking Spiral)
+
+Dazu müssen die für das jeweilige Makro nötigen Punkte geteacht werden. Sobald die Parameter für die gewünschte Form eingestellt sind, werden die Bewegungen automatisch erzeugt, ohne dass einzelne Punkte geteacht werden müssen.
+
+## 1. Einzelheiten
+
+### 1.1 Symbol und Funktionen
+
+[M.Macro] steht für Motion Macro.
+
+Um M.Macro zu verwenden, legen Sie zuerst die für die jeweilige Funktion nötigen Punkte in der Liste fest und nehmen die Detaileinstellungen vor. Der Roboter bewegt sich dann entsprechend den Einstellungen.
+
+Der Roboterarm kann verschiedene Formen wie Dreiecke, Rechtecke, Kreise und Schrägen abfahren.
+
+[Abbildung: Symbol M.Macro]
+
+[Abbildung: In den Programmbaum eingefügtes Motion Macro]
+
+### 1.2 Flat Plane
+
+[Abbildung: Fenster Flat Plane]
+
+[Abbildung: Punkte und Bahn von Flat Plane]
+
+Legen Sie die Eckpunkte P1, P2, P3, P4 auf der Ebene fest. Diese Punkte definieren ein Rechteck. „Rotation options“ hat drei Optionen: Constant, Intended und Smooth.
+
+Constant behält die Pose des ersten Punkts bei, Intended folgt der Pose jedes Punkts. Bei Smooth wird der Roboterarm in der Nähe von Start- und Endpunkt langsamer.
+
+Der Wert „Margin“ legt einen Abstand zum Rechteck fest.
+
+Orientieren Sie sich beim Einstellen der Optionen am obigen Bild.
+
+Die Anzahl der Linien legen Sie unter „Number of intervals“ fest, die Geschwindigkeit der Linien an den Ecken unter „Speed Mag“.
+
+[Abbildung: Video Flat Plane]
+
+### 1.3 Rounded Plane (R)
+
+[Abbildung: Fenster Rounded Plane (R)]
+
+[Abbildung: Punkte und Bahn von Rounded Plane (R)]
+
+[Rounded Plane (R)] verwendet 6 Punkte auf einer gekrümmten Fläche.
+
+Zwei Punkte auf unterschiedlicher Höhe kommen hinzu und bilden die Krümmung der Fläche. Margin, Number of Interval, Speed und Acceleration werden wie bei Flat Plane eingestellt.
+
+[Abbildung: Video Rounded Plane (R)]
+
+### 1.4 Rounded Plane (H)
+
+[Abbildung: Fenster Rounded Plane (H)]
+
+[Abbildung: Punkte und Bahn von Rounded Plane (H)]
+
+[Rounded Plane (H)] hat 6 Punkte.
+
+Die Fläche ist wie die vorherige gekrümmt, der größte Unterschied ist jedoch, dass sie konkav ist.
+
+[Abbildung: Video Rounded Plane (H)]
+
+[TIPP]
+Zur Anordnung der Punkte siehe „1.3 Rounded Plane (R)“.
+
+### 1.5 Triangle Plane
+
+[Abbildung: Fenster Triangle Plane]
+
+[Abbildung: Punkte und Bahn von Triangle Plane]
+
+[Triangle Plane] benötigt 3 Punkte.
+
+Der Startpunkt entspricht dem Begin-Punkt des Programms. „C.Margin“ legt wie im obigen Bild gezeigt eine Rundung an den Ecken fest.
+
+[Abbildung: Video Triangle Plane]
+
+### 1.6 3D Round Plane
+
+[Abbildung: Fenster 3D Round Plane]
+
+[Abbildung: Punkte und Bahn von 3D Round Plane]
+
+[3D Round Plane] benötigt 9 Punkte auf der Fläche.
+
+Die Punkte bilden eine Kugelfläche.
+
+Number of intervals, Margin und die übrigen Optionen haben dieselbe Bedeutung wie zuvor.
+
+Die Anfangsposition muss P1 entsprechen.
+
+[Abbildung: Video 3D Round Plane]
+
+### 1.7 Expanding Spiral (M)
+
+[Abbildung: Fenster Expanding Spiral (M)]
+
+[Abbildung: Punkte und Bahn von Expanding Spiral (M)]
+
+[Expanding Spiral (M)] benötigt keine Punkte.
+
+Es ist nur ein Startpunkt als Bezug für die Spiralbewegung nötig. „Number of pinning wheels (N)“ ist die Anzahl der Spiralwindungen.
+
+[Abbildung: Video Expanding Spiral (M)]
+
+### 1.8 Expanding Spiral (P)
+
+[Abbildung: Fenster Expanding Spiral (P)]
+
+[Abbildung: Punkte und Bahn von Expanding Spiral (P)]
+
+[Expanding Spiral (P)] benötigt einen Punkt, [TP].
+
+Dieser Punkt ist die letzte Position der Bewegung.
+
+Bei dieser Option gibt es keine Höheneinstellung und keine Änderung der Pose.
+
+„Number of pinning wheels(N)“ ist die Anzahl der Spiralwindungen.
+
+[Abbildung: Video Expanding Spiral (P)]
+
+### 1.9 Shrinking Spiral (P)
+
+[Abbildung: Fenster Shrinking Spiral (P)]
+
+[Abbildung: Punkte und Bahn von Shrinking Spiral (P)]
+
+[Shrinking Spiral (P)] benötigt einen Punkt, [TP].
+
+Dieser Punkt ist der letzte Punkt in der Mitte der Spirale.
+
+Bei dieser Option gibt es keine Höheneinstellung und keine Änderung der Pose.
+
+„Number of pinning wheels(N)“ ist die Anzahl der Spiralwindungen.
+
+[Abbildung: Video Shrinking Spiral (P)]
+
+Beispiel 1023
+
+## 2. Schritt für Schritt: Makrobewegung bei einer Bedingung beenden (Finish at)
+
+Alle obigen Makros fahren die eingestellte Bahn bis zum Ende ab. Mit Finish at können Sie die Bewegung beenden, sobald eine Bedingung erfüllt ist.
+
+[Abbildung: Fenster Motion Macro mit Eingaben für Finish at und Stopping Time]
+
+[M.Macro] unterstützt die Funktion Finish at.
+
+Unter Finish at können Sie verschiedene logische Bedingungen eingeben.
+
+Wird die Bedingung True, hält der Roboterarm innerhalb der eingestellten Stopping Time an.
+
+[Abbildung: Video Finish at mit M.Macro]
+
+[Abbildung: Im Video verwendete Werte für Finish at und Stopping Time]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_motion_macro).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/external_axis_ext_axis_function
+8.2.3 Funktion Ext.Axis (externe Achse)
+
+# Funktion Ext.Axis (externe Achse)
+
+[Abbildung]
+
+[Abbildung]
+
+Sie können bis zu 6 externe Achsen steuern. Die Achsen bewegen sich gemäß den Einstellungen im Bereich Device des Setup.
+
+Für jede Achse können Zielwerte eingestellt werden. Geschwindigkeit und Beschleunigung werden als Wert zwischen 0 und 1 eingegeben.
+
+- Mit der Option „Multi-Axis Operation“ legen Sie fest, ob bei mehreren Achsen alle Bewegungen gleichzeitig enden oder ob jede Achse einzeln abschließt.
+- Mit der Option „Command Completion Condition“ legen Sie fest, ob auf den Abschluss des Befehls gewartet oder ohne Warten fortgefahren wird.
+
+## 1. Einzelheiten
+
+Um eine externe Achse zu verwenden, schließen Sie zuerst die Hardware an und richten Sie dann nacheinander den Servoantrieb und den Roboter ein.
+
+**Verwendete Funktionen:** RS Automation, RSware, Ext.Axis, M.Point
+
+VORSICHT
+
+Diese Anleitung bezieht sich auf den Servoantrieb CSD7 und den Motor CSMT von RS Automation. Bei anderen Servoantrieben oder Motoren können die Einstellungen abweichen.
+
+[Abbildung: Servoantrieb CSD7 und Motor CSMT von RS Automation]
+
+### 1.1 Hardwareanschluss
+
+Diese Anleitung bezieht sich auf den Servoantrieb **CSD7** von RS-Automation.
+
+[Abbildung: Bildschirm Hardwareanschluss]
+
+- Hauptstromversorgung des Servoantriebs (220 VAC, ein- oder dreiphasig)
+- USB (Mini, 5-polig) : Konfiguration mit RSware (externer Computer)
+- Dreiphasiges Motorkabel, Encoderkabel, Masse
+- Kommunikationskabel RS–RB : Pulsfolgesteuerung (max. 90,000 Pulse/s)
+- Platine für externe Achsen von RB : 24V, CAN-Kommunikation
+
+[Abbildung: Bildschirm Hardwareanschluss]
+
+### 1.2 Einstellungen des Servoantriebs (RSware)
+
+1. Installieren und starten Sie „RSware“.
+2. Wählen Sie „Create new file“ und klicken Sie auf OK.
+
+[Abbildung: Softwareverbindung: Einstellungsbildschirm von RS-ware]
+
+3. Hauptstromversorgung prüfen : ein- oder dreiphasig
+4. Motormodell prüfen : CSMT-04BQ
+
+[Abbildung: Softwareverbindung: Einstellungsbildschirm von RS-ware]
+
+5. Drehrichtung wählen : Step/Direction Negative Logic
+6. Elektronisches Getriebe einstellen
+- Legt das Pulsverhältnis für eine Motorumdrehung (360 Grad) fest
+- Einstellung 4000 (RB UI) : 131,072 (Motorencoder) (Der Wert des Motorencoders ist fest, der Pulswert in RB UI kann angepasst werden.)
+
+[Abbildung: Softwareverbindung: Einstellungsbildschirm von RS-ware]
+
+VORSICHT
+
+Der Wert Encoder Pulse in RB UI und der Wert Pulse in RS-ware müssen immer gleich sein. Andernfalls kann ein Fehler auftreten oder die Achse fährt nicht die richtige Position an.
+
+Da **die Encoderauflösung je nach Motormodell unterschiedlich ist**, prüfen Sie immer das Motorhandbuch und **verwenden Sie beim Einstellen des Getriebes die passende Auflösung**.
+
+Bsp.) Motor CSMA ▶ 23 Bit ▶ 8,388,608 / Motor CSMT ▶ 17 Bit ▶ 131,072
+
+7. Elektronisches Getriebe einstellen (wie bei Nr. 6)
+8. Prüfen, ob eine Pufferbatterie installiert ist : Installed (entsprechend auf Installed oder Not Installed einstellen)
+9. Encoder Reset : Setzt die aktuelle Encoderposition auf null zurück
+
+[Abbildung: Softwareverbindung: Einstellungsbildschirm von RS-ware]
+
+### 1.3 Robotereinstellungen
+
+**Type : Rotation**
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+1. Verwendung der externen Achse einstellen
+2. Type wählen : Rotation
+3. Max. Geschwindigkeit und Beschleunigung (Grad/s)
+Bsp.) Getriebeübersetzung : 101, RB-Encoder : 4000 Pulse
+(1) 90,000 Pulse/s × 360 Grad / 4,000 Pulse = 8,100 Grad/s
+(2) 8,100 Pulse/s × 1 Umdrehung / 360 Grad = 22.5 Umdrehungen/s
+(3) 101 (Getriebeübersetzung) × 1 Umdrehung / 22.5 Umdrehungen/s = 4.49 s
+(4) 360 Grad / 4.49 s = 80.19 (max. Geschwindigkeit)
+**Vorsicht) Bei Eingabe eines höheren Werts als diesem Maximum tritt ein Fehler auf.**
+4. Maximalen Bewegungsbereich eingeben (Grad)
+5. Getriebeübersetzung des installierten Motors eingeben
+6. Geschwindigkeit und Beschleunigung des Jogs einstellen (0.0 bis 1.0)
+7. Encoderwert der RB-Steuerplatine für externe Achsen eingeben
+- Die Encoder-Pulszahl der RB-Steuerplatine für externe Achsen entspricht der Einstellung in RSware
+- RB-Standard : 4,000 (empfohlen)
+8. Jogging-Schaltfläche für die externe Achse im Menü „Make“ aktivieren
+9. Gespeicherte Daten laden
+
+**Type : Linear**
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+1. Verwendung der externen Achse einstellen
+2. Type wählen : Linear
+3. Max. Geschwindigkeit und Beschleunigung (mm/s)
+Bsp.) Weg pro Motorumdrehung : 35 mm
+① Untersetzung : 360 (Grad) / 35 (mm) = 10.285
+② 90,000 Pulse/s (RB-Steuerplatine für externe Achsen, fester Wert) × 35mm / 1,000 Pulse (RB-Encoder) = 3150 mm/s
+**Bei Überschreitung des Maximalwerts wird ein Fehleralarm ausgelöst.**
+4. Maximalen Bewegungsbereich eingeben (mm)
+5. Untersetzung eingeben (10.285 eingeben)
+6. Geschwindigkeit und Beschleunigung des Jogs einstellen (0.00 bis 1.00)
+7. Encoderwert der RB-Steuerplatine für externe Achsen eingeben
+- Die Encoder-Pulszahl der RB-Steuerplatine für externe Achsen muss mit der Einstellung in RSware übereinstimmen.
+- 1,000 (einen unter Berücksichtigung von Geschwindigkeit und Genauigkeit berechneten Wert eingeben)
+8. Jogging-Schaltfläche für die externe Achse im Menü „Make“ aktivieren
+9. Gespeicherte Daten laden
+
+### 1.4 Kalibrierung der externen Achse
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+1. Setting – Ext. Axis Calibration
+2. Nummer der externen Achse wählen
+3. Kalibrierung starten
+4. Kalibrierpunkte hinzufügen : mindestens 4 Punkte hinzufügen.
+5. Kalibrierung abschließen
+
+VORSICHT
+
+Für eine genaue Kalibrierung der externen Achse (Ext. Axis) muss der TCP eingestellt sein.
+
+**Kalibrierung der externen Achse - Rotation**
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+- Schritt 1) Tool Center Point einstellen
+- Schritt 2) Am rotierenden Objekt eine Markierung anbringen, damit jedes Mal derselbe Punkt geteacht werden kann.
+- Schritt 3) Auf „Calibration Start“ klicken
+- Schritt 4) Die externe Achse in regelmäßigen Abständen drehen. Den Roboter jedes Mal so teachen, dass der TCP genau auf der Markierung liegt, und dann „Calibration Add+“ drücken. (Mindestens 4 Punkte hinzufügen)
+- Schritt 5) Auf „Calibration Finish“ klicken
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+**Kalibrierung der externen Achse - Linear (Track)**
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+- Schritt 1) Tool Center Point einstellen
+- Schritt 2) Einen Referenzpunkt zum Teachen festlegen.
+- Schritt 3) Auf „Calibration Start“ klicken
+- Schritt 4) Die Schiene in regelmäßigen Abständen bewegen. Den Roboter jedes Mal so teachen, dass der TCP genau auf dem Referenzpunkt liegt, und dann „Calibration Add+“ drücken. (Mindestens 4 Punkte hinzufügen)
+- Schritt 5) Auf „Calibration Finish“ klicken
+
+### 1.5 Externe Achse bewegen
+
+**Jogging**
+
+[Abbildung: Bildschirm Externe Achse bewegen]
+
+1. „External Axis Jogging Button“ aktivieren
+2. „Ext. Axis“ aktivieren
+
+**Bewegungsbefehl : Ext.Axis**
+
+[Abbildung: Bildschirm Externe Achse bewegen]
+
+1. Modus : Absolute und Relative
+2. Zielwert (Grad / s)
+3. Geschwindigkeit (Grad (mm) / s)
+4. Beschleunigung (Grad (mm) / s²)
+5. Funktion : Get (aktuellen Punkt speichern) und Move
+6. Option : Bewegung
+- Time Sync : Bewegung zeitbezogen
+- Bewegung getrennt vom Roboterarm
+7. Option : Befehlsabschluss
+- Blocking
+- Sync with next move
+- Non-Block
+
+**Bewegungsbefehl : M.Point**
+
+[Abbildung: Bildschirm Externe Achse bewegen]
+
+- Move : Startpunkt : Pro Clear + Add / Zwischenpunkt : Pro Add / Letzter Punkt : Pro Add + Run
+- Type : Linearbewegung : Normal Pnt. / Kreisförmige Bewegung : Corner Pnt.
+- Geschwindigkeit : Vorrang der Robotergeschwindigkeit / Zeitbezogene Geschwindigkeit : Time sync
+- Get : Speichert die aktuelle Position der externen Achse
+- Move : Fährt die gespeicherte Position an
+
+Beispiel 3004
+
+## 2. Schritt für Schritt: Externe Achse zusammen mit dem Roboter bewegen
+
+Verwenden Sie die oben eingerichtete externe Achse in einem Programm. Bewegen Sie zuerst nur die externe Achse und dann synchron mit dem Roboter.
+
+### 2.1 Bildschirm während der Ausführung
+
+[Abbildung: Video]
+
+### 2.2 Roboterprogramm
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+- Bewegung Ext. Axis (getrennt vom Roboter)
+- Geschwindigkeit : Alle Linearbewegungen fest auf 8 mm/s
+- Bewegung Ext. Axis und Roboter (synchron mit dem Roboter)
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+- Ablauf : Pro Clear (Punkte löschen) → Pro Add (Positionen hinzufügen) → Pro Run (Bewegung starten)
+- Die Daten in Pro Clear und Pro Run sind nicht relevant.
+- Verwenden Sie unter Type je nach Bahn Normal Pnt. oder Corner Pnt.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_ext_axis).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/moving_point_m_point_function
+8.2.4 Funktion M.Point (Moving Point)
+
+# Funktion M.Point (Moving Point)
+
+[Abbildung]
+
+[Abbildung]
+
+Die Funktion M.Point dient der synchronen Steuerung von Roboterarm und externen Achsen. Aktivieren Sie dazu das Kontrollkästchen rechts neben dem Zielpunkt der externen Achse.
+
+Für die normale statt der synchronen Steuerung deaktivieren Sie das Kontrollkästchen. Dann bewegen Sie mit den Bedienelementen oben links nur den Roboterarm.
+
+Wird unten im Skriptfeld ein Skriptbefehl eingegeben, wird er ausgeführt, sobald der Roboter diese Position erreicht.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/g_code_function
+8.2.5 Funktion G Code
+
+# Funktion G Code
+
+[Abbildung]
+
+[Abbildung]
+
+Mit dieser Funktion fährt der Roboter die im G-Code gespeicherte Bahn ab.
+
+Die G-Code-Datei muss vorab im angegebenen Ordner (\Tablet\Android\data\com.rainbow.cobot\files\work) gespeichert sein.
+
+Geben Sie unter File Name den Namen der gespeicherten G-Code-Datei ein. Als Bewegungsebene des Roboters kann dann die xy-, yz- oder zx-Ebene des gewählten Benutzerkoordinatensystems festgelegt werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/conveyor_function
+8.2.6 Funktion Conveyor (Förderband)
+
+# Funktion Conveyor (Förderband)
+
+[Abbildung]
+
+Der Roboter bewegt sich mit konstanter Geschwindigkeit in eine festgelegte Richtung, also wie ein Förderband. Mit den Funktionen Move L, Move PB oder Circle kann der Benutzer eigene Bewegungen mit der Förderbandbewegung überlagern.
+
+Gelenkbewegungen (Move J, Move JB usw.) können nicht als Unterelement von Conveyor verwendet werden. Unterstützt werden Move L, Move PB (früher Move LB), Move JL, Move ITPL und Circle.
+
+Fügen Sie die Funktion Conveyor in den Programmbaum ein und klicken Sie darauf, um die Optionen anzuzeigen.
+
+[Abbildung]
+
+① Legen Sie Bewegungsart und Geschwindigkeit des Förderbands fest.
+
+② Legen Sie die Bewegungsrichtung des Förderbands fest (x-, y-, z-Werte im Basiskoordinatensystem des Roboterarms).
+
+Ein Programmbaum mit der Funktion Conveyor sieht zum Beispiel wie folgt aus:
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Symbol und Verdrahtung
+
+[Conveyor] ist eine in der Industrie häufig verwendete Funktion. Sie synchronisiert den Roboterarm mit der Bewegung eines Förderbands.
+
+Hier wird die grundlegende Methode zum Synchronisieren der Positionen mit der Funktion Conveyor erklärt.
+
+[Abbildung: Symbol Conveyor]
+
+[Abbildung: In den Programmbaum eingefügter Conveyor]
+
+[Abbildung: Anschlussstellen für Stromversorgung, Encoder und Pull-up-Widerstände]
+
+- Eingangsspannung : 24V
+- Encoderspannung : 5V
+- EA, EB(TTL) : Bei Encodern mit Open Collector Pull-up-Widerstände von etwa 4.7kΩ ergänzen (5V-EA, 5V-EB).
+
+### 1.2 Verfahrweg und Encoderwert prüfen
+
+[Abbildung: Förderband mit Markierungen an beiden Enden]
+
+Das obige Bild zeigt den Ausgangszustand für die Verwendung des Förderbands. Markieren Sie eine beliebige Position.
+
+[Abbildung: Mit einem Lineal gemessene Länge des Förderbands]
+
+Das hier verwendete Förderband ist wie im Bild gezeigt etwa 480 mm lang.
+
+[Abbildung: Werte von SD_CONV_POS_TICK vor und nach der Bewegung des Förderbands]
+
+Wenn Sie die Position des Förderbands (etwa 480 mm) wie links im obigen Bild ausrichten, können Sie den Encoder-Pulswert für die zurückgelegte Strecke in der Variablen „SD_CONV_POS_TICK“ ablesen.
+
+Bei einer Bewegung des Förderbands um 480 mm werden etwa 162284.0 Pulse gemessen.
+
+### 1.3 Fenster Conveyor
+
+[Abbildung: Type, Resolution und Direction im Fenster Conveyor]
+
+- Stellen Sie „Type“ auf Linear und „Tracking Type“ auf Encoder Pos ein.
+
+Für „Resolution“ ergibt 480 mm / 162284 ticks den Wert 0.00295777777 mm/tick.
+- Geben Sie diesen Wert ein. Legen Sie zuletzt „Direction“ im Basiskoordinatensystem des Roboters fest.
+- Wenn Sie wie im Bild bei X den Wert 1 eingeben, bewegt sich der Roboterarm bei laufendem Förderband entlang der X-Achse.
+- Wenn Sie bei X und Y jeweils 1 eingeben, bewegt sich der Roboter diagonal.
+- „Resolution“ ist die zurückgelegte Strecke pro Puls, der bei der Bewegung des Förderbands erzeugt wird.
+
+Beispiel 1022
+
+## 2. Schritt für Schritt: Mit dem Förderband mitbewegen
+
+Geben Sie die oben ermittelten Werte für Resolution und Direction ein und erstellen Sie ein Programm, in dem sich der Roboter mit dem Förderband mitbewegt.
+
+### 2.1 Programm erstellen
+
+[Abbildung: Programm mit Conveyor innerhalb von Repeat und hinzugefügter Überwachung]
+
+Fügen Sie Conveyor in ein endloses „Repeat“ ein und stellen Sie „Wait“ auf 10 Sekunden.
+
+Geben Sie „SD_CONV_POS_TICK“ in der Funktion Monitor ein, um den Encoderwert in Echtzeit zu prüfen.
+
+[HINWEIS]
+In Conveyor darf nur MoveL verwendet werden.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Verwendung von Conveyor, Video 1]
+
+[Abbildung: Verwendung von Conveyor, Video 2]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/conveyor).
+
+Beispiel 3001
+
+## 3. Schritt für Schritt: TCP beim Schweißen in Echtzeit korrigieren (Imaginary Conveyor)
+
+Auch ohne echtes Förderband können Sie der Roboterbewegung eine Verschiebung überlagern, als wäre eines vorhanden. Beginnen Sie mit einer einfachen Bewegung und fügen Sie dann nacheinander das Lichtbogenschweißen und die Echtzeitkorrektur hinzu.
+
+**Verwendete Funktionen:** Socket Communication / Script / Move L
+
+### 3.1 Beispiel 1: Einfache Bewegung
+
+Das folgende Beispielprogramm besteht aus drei Bewegungen.
+
+Von der Home-Position bewegt sich der Roboter mit MoveJ zu {500, 100, 0} und dann mit MoveL zu {500, 400, 0}.
+
+Zuletzt fährt er mit MoveJ in die Home-Position zurück.
+
+Beim Ausführen dieses Programms entsteht die Bahn im zweiten Bild unten.
+
+[Abbildung: Beispiel 1: Bildschirm der einfachen Bewegung]
+
+[Abbildung: Beispiel 1: Bildschirm der einfachen Bewegung]
+
+### 3.2 Beispiel 2: Bewegung + Lichtbogenschweißen
+
+Der gerade Abschnitt (MoveL) aus Beispiel 1 sei der Schweißabschnitt.
+
+Setzen Sie die Befehle [Arc Welding] wie folgt vor und nach den Befehl [MoveL].
+
+In diesem Abschnitt wird geschweißt. Der Roboter bewegt sich mit 10 mm/s von {500,100,0} nach {500,400,0}.
+
+[Abbildung: Beispiel 2: Bildschirm Bewegung + Lichtbogenschweißen]
+
+[Abbildung: Beispiel 2: Bildschirm Bewegung + Lichtbogenschweißen]
+
+### 3.3 Beispiel 3: Bewegung + Lichtbogenschweißen + Imaginary Conveyor
+
+Angenommen, die TCP-Position wird wie in der folgenden Abbildung mit einem externen Vision- oder Stromsensor in Echtzeit korrigiert.
+
+Die TCP-Position kann zum Beispiel mit einem Lasermesssystem oder mit Arc Sensing korrigiert werden.
+
+[Abbildung: Beispiel 3: Bildschirm Bewegung + Lichtbogenschweißen + Imaginary Conveyor]
+
+Für diese Funktion werden die folgenden drei Skriptbefehle benötigt.
+
+- **icv_on()** : Startet den Modus Imaginary Conveyor.
+- **icv_off()** : Stoppt und beendet den Modus Imaginary Conveyor.
+- **icv_set(#0, #1, #2, #3, #4)** : Legt die Verschiebung gegenüber der aktuellen TCP-Position fest.
+#0 = Zeit bis zum Erreichen der Zielverschiebung (Einheit: s, 0 bis 20)
+#1 = Frame (0 bis 4, 0=Global Frame, 1=Tool Frame, 2 bis 4: User Coordinate)
+#2 = X-Wert (mm)
+#3 = Y-Wert (mm)
+#4 = Z-Wert (mm)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7)** : #5 bis #7 : Eulerwinkel RxRyRz (Grad)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7, #8)** : #8 : Relative Mode oder Absolute Mode
+
+Der Modus Imaginary Conveyor ist vom Aufruf von icv_on() bis zum Aufruf von icv_off() aktiv.
+
+In diesem Abschnitt können Sie die TCP-Position mit der Funktion icv_set(~) in Echtzeit ändern.
+
+[Abbildung: Beispiel 3: Bildschirm Bewegung + Lichtbogenschweißen + Imaginary Conveyor]
+
+Werden die Imaginary-Conveyor-Funktionen in Beispiel 2 eingefügt, ergibt sich Folgendes.
+
+[Abbildung: Beispiel 3: Bildschirm Bewegung + Lichtbogenschweißen + Imaginary Conveyor]
+
+In der YZ-Ebene betrachtet sieht die Bewegung im Abschnitt [MoveL] wie folgt aus.
+
+[Abbildung: Beispiel 3: Bildschirm Bewegung + Lichtbogenschweißen + Imaginary Conveyor]
+
+Der Befehl icv_set (1.5, 0, 0, 0, 5) verschiebt die TCP-Bahn gegenüber der ursprünglichen Bahn um (0, 0, 5) mm in X, Y und Z bezogen auf den Global Frame. Die Änderung erfolgt innerhalb von 1.5 Sekunden.
+
+Wird icv_set(~) im Abschnitt Imaginary Conveyor nicht erneut aufgerufen, endet die Bewegung an der ursprünglichen Zielposition (Original Target Z = 0mm).
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_imaginary_conveyor).
+
+Beispiel 5005
+
+## 4. Schritt für Schritt: Teile von einem laufenden Förderband aufnehmen
+
+Wenden Sie das oben geprüfte Conveyor Tracking auf eine reale Aufgabe an. In diesem Programm erkennt ein Sensor das Produkt und der Roboter nimmt es auf, ohne dass das Förderband anhält.
+
+### 4.1 Systemaufbau
+
+- Dieses System nimmt Produkte mithilfe von Conveyor Tracking auf.
+- Um Produkte ohne Vision gleichmäßig aufzunehmen, ist eine mechanische Führung erforderlich.
+- Ein kontinuierlicher Betrieb ist ohne Anhalten des Förderbands und ohne mechanischen Anschlag möglich.
+
+[Abbildung: Anordnung von Roboter, Förderband, Sensor und Führung zum Ausrichten der Produkte]
+
+[Abbildung: Geschwindigkeit und Richtung des Förderbands im Fenster Conveyor eingeben]
+
+- **Tracking Type**: Wählen Sie Constant Vel, Encoder Pos oder Encoder Vel. In diesem Beispiel wird Encoder Pos verwendet.
+- **Resolution**: Einstellung der Förderbandgeschwindigkeit
+- **Direction**: Gleicht die Förderbandrichtung mit der Richtung des Roboterkoordinatensystems ab.
+
+### 4.2 Beispielprogramm
+
+[Abbildung: Programm zum Aufnehmen und Bewegen von Produkten mit Conveyor Tracking]
+
+- **Wait → Exit (And) 0=H**: Wartet, bis der Sensor ein Produkt erkennt.
+- **Wait → 2.0 sec**: Wartet, bis das Produkt den Arbeitsbereich erreicht.
+- **Conveyor → linear EncPos**: Schaltet das Conveyor Tracking ein.
+- **Move L**: Fährt nach unten, um das Produkt aufzunehmen.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/conveyor_tracking).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/replay_function
+8.2.7 Funktion Replay
+
+# Funktion Replay
+
+[Abbildung]
+
+[Abbildung]
+
+Diese Funktion spielt eine aufgezeichnete Teach-Bewegung ab. Die Aufzeichnung erfolgt unter Setting auf der Seite Make.
+
+Wählen Sie Name und Geschwindigkeit/Eigenschaft der aufgezeichneten Bewegung, um sie wieder abzuspielen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/manual_direct_teaching_manual_d_function
+8.2.8 Funktion Manual.D (manuelle Handführung)
+
+# Funktion Manual.D (manuelle Handführung)
+
+[Abbildung]
+
+[Abbildung]
+
+Diese Funktion ermöglicht die Handführung während der Programmausführung.
+
+Im Modus On pausiert das Programm, sobald der Befehl für die manuelle Handführung ausgeführt wird, und das folgende Popup-Fenster erscheint.
+
+[Abbildung]
+
+Im Popup-Fenster stehen vier Funktionen zur Auswahl.
+
+1. Verwendet die Handführung, während das Programm pausiert.
+2. Wenn unter ① die Handführung verwendet wurde: Handführung ausschalten und Programm fortsetzen.
+3. Manuelle Bedienung ignorieren und Programm fortsetzen.
+4. Programm beenden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control
+8.3 Funktionen zur Ablaufsteuerung
+
+# Funktionen zur Ablaufsteuerung
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/folder_function
+8.3.1 Funktion Folder (Ordner)
+
+# Funktion Folder (Ordner)
+
+[Abbildung]
+
+Mit der Funktion Folder gliedern Sie Befehle und verwalten sie als Module.
+
+Jeder Folder kann Befehle als Unterelemente enthalten und macht so den Programmablauf übersichtlicher. Zur besseren Beschreibung des Ablaufs kann jeder Ordner umbenannt werden.
+
+Klicken Sie auf das Symbol Folder, um einen Ordner in den Programmbaum einzufügen. Danach können wie unten gezeigt Befehle hinzugefügt werden.
+
+[Abbildung]
+
+Klicken Sie zum Umbenennen im Programmbaum auf den neuen Folder.
+
+[Abbildung]
+
+Im Programmbaum erscheint der Ordner nun mit dem neuen Namen.
+
+[Abbildung]
+
+Die Funktion Finish at kann verwendet werden, ist aber keine Pflichteingabe. Ohne Finish at beeinflusst der Ordner die Funktion des Programms nicht, ähnlich wie die Funktion Text.
+
+Der Ordner hilft beim Teachen, Funktionen zu gruppieren und als Module zu verwalten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/debug_function
+8.3.2 Funktion Debug
+
+# Funktion Debug
+
+[Abbildung]
+
+Funktion zum Prüfen interner Werte. Ähnlich wie bei Alarm können Sie den Wert einer Variablen oder eines internen Parameters in einem Popup anzeigen.
+
+Debug dient zum Beobachten interner Variablen. Die Funktion wird hauptsächlich beim Teachen/Entwickeln eines Programms verwendet, um die Werte der Programmvariablen zu prüfen.
+
+[Abbildung]
+
+Fügen Sie Debug in den Programmbaum ein und klicken Sie darauf, um das obige Popup-Fenster anzuzeigen.
+
+Geben Sie im Feld Name den Variablennamen ein, um Änderungen der Variablen zu sehen. Um mehrere Variablen im selben Popup zu beobachten, fügen Sie mit der Schaltfläche (Add) weitere Variablen hinzu.
+
+Das folgende Beispiel zeigt die Verwendung von Debug.
+
+Deklarieren Sie mit der Funktion Assign wie unten gezeigt eine Variable vom Typ variable (my_var = 3.14) und eine vom Typ array (my_arr = {100,200,300}).
+
+[Abbildung]
+
+Fügen Sie darunter eine Debug-Funktion ein.
+
+Stellen Sie im Fenster Debug wie unten gezeigt die beiden zuvor deklarierten Variablen zur Beobachtung ein.
+
+[Abbildung]
+
+Führen Sie danach das Programm aus (Tablet-PC und Steuerbox müssen vorher verbunden sein).
+
+Wird der Befehl Debug ausgeführt, erscheint das folgende Popup-Fenster, in dem Sie die Werte der angegebenen Variablen sehen.
+
+[Abbildung]
+
+- Resume: Fährt mit dem nächsten Befehl fort.
+- Halt: Beendet das Programm.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/if_function
+8.3.3 Funktion If
+
+# Funktion If
+
+[Abbildung]
+
+Mit der Funktion If fügen Sie eine bedingte Anweisung ein.
+
+Je nach Bedingung können Verzweigungen eingerichtet werden, damit der Roboter unterschiedliche Befehle ausführt. Möglich sind die Anweisungen If / else if / else.
+
+Fügen Sie die Funktion If in den Programmbaum ein und klicken Sie darauf. Das folgende Popup-Fenster erscheint.
+Geben Sie hier die Bedingung für die If-Anweisung ein.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/if_else_if_else
+8.3.4 If / else if / else
+
+# If / else if / else
+
+Geben Sie unter „Condition“ die Bedingung ein, die [If] prüft.
+
+Beispiele für Bedingungen:
+
+[Abbildung: Eingabefeld für die Bedingung und Schaltflächen zum Hinzufügen von else if und else im Einstellungsfenster von If]
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+Wenn Sie weitere Bedingungen und Verzweigungen benötigen, fügen Sie [else if] oder [else] hinzu.
+
+[Abbildung: Programmbaum mit If, Else If und Else]
+
+Beispiel 1003
+
+## 1. Schritt für Schritt: Je nach Variable unterschiedlich reagieren
+
+Dieses Programm führt je nach Wert der Variablen cnt einen Alarm, eine Debug-Meldung oder eine Digitalausgabe aus. Es verwendet die oben erklärten Anweisungen If, Else if und Else.
+
+[Abbildung: Video If / else if / else]
+
+Ist cnt 3, wird [Alarm] ausgeführt, ist cnt 8, wird [Debug] ausgeführt.
+
+Andernfalls wird ein digitales Ausgangssignal gesendet.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_if).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function
+8.3.5 Funktion Wait
+
+# Funktion Wait
+
+[Abbildung]
+
+Wartet auf eine festgelegte Bedingung oder eine bestimmte Zeit.
+
+Es gibt fünf Modi:
+
+1. Eine festgelegte Zeit warten
+2. Warten, solange eine Bedingung wahr ist
+3. Warten, bis die Bedingung wahr wird
+4. Warten, solange die Eingangsbedingungen wahr sind
+5. Warten beenden, wenn die Eingangsbedingungen wahr sind
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/icon_and_features
+Symbol und Funktionen
+
+# Symbol und Funktionen
+
+Die Funktion [Wait] hält den Programmablauf für eine bestimmte Zeit oder bis zum Eintreten einer Bedingung an.
+
+Das Symbol [Wait] ist unten abgebildet.
+
+Klicken Sie auf das Symbol, um die Funktion [Wait] wie unten gezeigt in den Programmbaum einzufügen.
+
+Die Funktion [Wait] hat die folgenden Unteroptionen.
+
+- Time Condition
+- Holding Condition
+- Exit Condition
+- Holding Condition(for Digital Input)
+- Exit Condition(for Digital Input)
+
+[Abbildung: Symbol Wait]
+
+[Abbildung: In den Programmbaum eingefügte Funktion Wait]

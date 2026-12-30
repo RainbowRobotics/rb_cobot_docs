@@ -1,0 +1,1153 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion
+8.1 동작 기능
+
+# 동작 기능
+
+[그림]
+
+동작 기능은 로봇 팔을 동작 속성, 동작 옵션을 정하는 기능입니다.
+
+동작 기능은 하위에 **조인트 움직임** 계열과 **리니어 움직임** 계열로 구성됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/home_function
+8.1.1 홈 기능
+
+# 홈 기능
+
+[그림]
+
+[그림]
+
+홈 기능은 프로젝트 시작 위치 또는 관절 영점 자세로 로봇을 동작시키는 기능입니다. 이때, J타입과 L타입 동작을 선택할 수 있습니다.
+
+프로젝트 시작 위치로 가는 경우 메인 프로그램의 시작 위치와 서브 프로그램의 시작 위치를 선택할 수 있습니다.
+
+아래 다이어그램을 통해 서브 프로그램 내에서 홈 기능을 사용할 때 메인 프로젝트의 시작 위치로 가는 경우와 서브 프로젝트의 시작 위치로 가는 경우의 차이를 알 수 있습니다.
+
+[그림]
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/joint_movement_type
+8.1.2 조인트 움직임 계열(Joint Movement Type)
+
+# 조인트 움직임 계열(Joint Movement Type)
+
+조인트 움직임 계열은, 로봇의 말단 (TCP) 움직임과는 별개로 각 관절의 각도를 목표 값으로 움직이는 동작 속성입니다. 하위 요소로 동작J와 동작JB가 있습니다.
+
+- 동작J (Move Joint):
+
+각 관절의 각도를 목표 포인트의 값으로 변경시킵니다.
+
+구동시간이 가장 많이 소요되는 관절에 맞추어 다른 관절의 구동속도가 조정됩니다.
+
+- 동작JB (Move Joint Blend):
+
+시작 포인트를 출발하여 각 포인트 사이를 정지없이 동작 J 방식으로 부드럽게 이동합니다.
+
+동작JB에는 시간 기반 블랜드와 방향 기반 블랜드, 총 2가지 모드가 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/linear_movement_type
+8.1.3 리니어 움직임 계열(Linear Movement Type)
+
+# 리니어 움직임 계열(Linear Movement Type)
+
+리니어 움직임 계열은, 로봇 팔의 말단 (TCP)을 직교 좌표계 기준으로 움직이는 동작 속성입니다.
+
+따라서 움직임의 목표 값으로 직교 좌표계 값을 사용합니다.
+
+하위 요소로 동작L, 동작PB(구 동작 LB), 동작JL, 동작ITPL 그리고 동작 Pro가 있습니다.
+
+- 동작L (Move Linear):
+
+TCP가 시작 포인트(현재위치)로부터 목표 포인트(설정위치)까지 직선으로 이동하는 방식입니다.
+
+툴의 orientation은 가장 적은 이동각도를 가지도록 회전합니다.
+
+TCP의 이동과 orientation의 변화 중 많은 시간이 소요되는 작업에 맞추어 다른 작업의 구동속도가 조정됩니다.
+
+- 동작PB (Move Point Blend, 구 동작 LB):
+
+시작 포인트(현재위치)를 출발하여 각 포인트 사이를 정지없이 동작 L 방식으로 부드럽게 이동합니다.
+
+각 포인트마다 블랜드 거리를 지정하여 전후경로를 해당 거리만큼 잘라내고 원호로 이은 경로를 따라 이동합니다.
+
+지정된 거리 값이 전후경로의 길이의 절반보다 클 경우 두 경로 중 짧은 경로길이의 절반길이로 자동으로 수정됩니다.
+
+각 중간 점 (via point)마다, 블랜드 정도를 거리 단위로 설정할 수도 있고, 백분율 단위(%)로도 설정할 수 있습니다. 더불어, 각 중간 점 마다 속도를 별도로 설정할 수 있습니다.
+
+동작 PB에는 세가지 모드가 있습니다.
+
+Constant 모드는 툴의 orientation을 시작 포인트(현재위치)의 값을 유지하며 이동하는 모드이고, Intended모드는 각 포인트에 저장된 orientation을 따라 변화하는 모드입니다.
+
+목표 지점 이동시 X, Y, Z값과 orientation의 위치 변화율이 일정한 Intended모드와 다르게 smooth 모드는 시작과 끝지점에 가까울수록 orientation의 위치 변화율이 낮습니다.
+
+- 동작JL (Move J with Linear Input):
+
+동작L과 같이 목표 지점의 직교 좌표계 값을 입력으로 사용합니다. 다만, 해당 지점까지 직선으로 가지 않고, 동작J의 방식을 활용하여 갑니다.
+
+직교 좌표계 입력이 들어오면, 이를 역기구학을 통하여 목표 관절 각도로 변환시키고, 이를 다시 동작J에 입력하는 방식을 사용합니다.
+
+- 동작ITPL (Move Interpolation):
+
+시작포인트(현재위치)를 출발하여 각 포인트 사이를 정지없이 동작 L 방식으로 부드럽게 이동합니다.
+
+동작PB는 각 경유지를 지나지 않고 블랜드되어 이동하지만, Move ITPL은 각 경유지를 정확히 지나는 궤적으로 움직입니다. 따라서 별도의 블랜드 세팅이 존재하지 않습니다.
+
+동작ITPL에는 6 가지 모드가 있습니다.
+
+Constant 모드는 툴의 orientation을 시작포인트(현재위치)의 값을 유지하며 이동하는 모드이고, Intended모드는 각 포인트에 저장된 orientation을 따라 변화하는 모드입니다.
+
+목표 지점 이동 시 X, Y, Z 값과 orientation의 위치 변화율이 일정한 Intended모드와 다르게 smooth모드는 시작과 끝지점에 가까울수록 orientation의 위치 변화율이 낮습니다.
+
+각 중간 경유점 마다 속도를 별도로 설정할 수 있습니다.
+
+- 동작Pro (Move Process):
+
+시작 포인트(현재위치)를 출발하여 각 포인트 사이를 정지없이 동작 L 방식으로 부드럽게 이동합니다.
+
+입력 값으로 직교 좌표계 값(X,Y,Z,etc)를 사용하며, 중간 경유지의 블랜드 반경 또는 블랜드율 설정이 가능합니다. 중간 경유점 마다 속도를 별도로 설정 가능합니다.
+
+일반 포인트와 코너 포인트를 사용하여 각 경유지를 정확히 지나는 궤적으로 부드럽게 움직입니다.
+
+동작 Pro 에도 동작 PB와 마찬가지로 Constant, Intended 그리고 Smooth 세 가지 모드가 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/pinpoint_function
+8.1.4 핀포인트 기능
+
+# 핀포인트 기능
+
+[그림]
+
+[그림]
+
+특정 자세/위치의 정보를 포인트 변수로 저장하기 위한 기능입니다.
+
+특정 자세를 티칭해둔 상태에서 핀포인트를 생성하고 핀포인트의 이름을 부여하면, 해당 자세 정보는 포인트 변수 형태로 변수화 됩니다.
+
+포인트 변수로 저장된 정보는 다른 동작 명령어/설정 등에서 사용 가능합니다.
+
+## 1. 세부 설명
+
+### 1.1 Pin Point를 쓰는 이유
+
+- 'Move' 기능을 사용할 때는 각 위치에 대한 'Point'가 'Move' 안에 포함되어야 합니다.
+- 작업이 복잡해질수록 필요한 'Point'의 수는 증가합니다.
+- 이로 인해 프로그램의 라인 수가 증가합니다.
+- 작업 위치를 Pin Point로 지정하면 해당 위치를 변수처럼 사용할 수 있어 프로그램 관리 측면에서 효율적입니다.
+- 'Pin Joint'와 달리 'Pin Point'는 'MoveL'에서만 사용할 수 있습니다. 또한 'Pin Point'는 'Global' 조그의 정보를 기억할 수 있습니다.
+
+### 1.2 Global Pin Point란
+
+- 글로벌 포인트(Point)는 비휘발성이므로, 프로그램이 중지되더라도 Point 데이터가 저장됩니다.
+- 별도의 선언 없이도 글로벌 핀 포인트(Global Pin-Points는 컨트롤러 내의 모든 프로그램에서 사용할 수 있습니다.
+- Point 데이터는 “Make” → “Setting” → “Global Pin Point” 메뉴에서 수정 및 저장할 수 있습니다.
+    - 비휘발성 데이터는 위 경로에서만 수정할 수 있습니다.
+    - 프로그램 실행 상태에서는 Script를 통해 Point 데이터를 일시적으로 변경할 수 있습니다.
+- Global Pin Point는 목록에 표시되지 않습니다. 따라서 직접 입력해야 합니다.
+- Global Pin Point는 두 가지 변수 이름 형태로 사용할 수 있습니다.
+    - 기본 이름: `Global_Pin_0~39`
+    - 사용자 지정 이름: `G_Pin_0~39` (변경 가능)
+
+예제 1019
+
+## 2. 따라 하기: Pin Point를 만들어 Move L에 쓰기
+
+작업 위치를 Pin Point로 저장한 다음, 변수처럼 Move L에 넣어 봅니다.
+
+### 2.1 선언하기
+
+[그림: Pin Point의 이름과 위치를 설정하는 창]
+
+[그림: 프로그램 트리에 선언된 Pin Point]
+
+1. 사용자는 'Pin Point'의 이름을 지정한 후 이를 변수처럼 사용할 수 있습니다.
+2. 'Get'을 사용하여 Point를 티칭할 수 있습니다. 로봇은 'MoveJ' 또는 'MoveL'을 사용하여 해당 Point로 이동할 수 있습니다.
+3. 'Point'는 변수처럼 사용할 수 있습니다.
+
+### 2.2 사용하기
+
+[그림: Variable 방식으로 Pin Point를 사용하는 창]
+
+[그림: Relative 방식으로 Pin Point를 사용하는 창]
+
+- **4, 5**: 'Point'는 'MoveL'에서 'Variable' 및 'Relative' 방식으로 사용할 수 있습니다.
+
+### 2.3 실행해서 확인하기
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/pin_point)에서 볼 수 있습니다.
+
+예제 1013
+
+## 3. 따라 하기: Global Pin Point 저장하고 쓰기
+
+여러 프로그램에서 같은 위치를 써야 한다면 Global Pin Point에 저장합니다. 저장한 위치를 Relative 타입의 기준 포인트로 사용해 봅니다.
+
+[그림: Setting 메뉴의 Global Pin Point 화면]
+
+- **1, 2**: Setting - Global Pin Point
+- **3**: 선언 상태를 확인하고 정보를 업데이트할 수 있습니다.
+- **4**:
+    - 이름 변경: 사용자 지정 이름 변경
+    - 자세 변경: 현재 로봇 위치를 저장합니다.
+    - [Move]: 저장된 위치로 이동합니다.
+    - [Info]: 저장된 위치 데이터를 확인합니다.
+
+[그림: Relative 타입에서 Global Pin Point를 직접 입력한 Point 설정 창]
+
+- **1**: Type : Relative
+- **2**: Reference Point : Not In List
+
+Global Pin Point는 목록에 표시되지 않습니다. 따라서 직접 입력해야 합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/global_pin_point)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/circle_function
+8.1.5 원 동작(Circle) 기능
+
+# 원 동작(Circle) 기능
+
+[그림]
+
+동작과는 별도로 원형 동작을 위한 기능을 제공합니다.
+
+시작점과 두 점을 찍어서 3점을 지나는 호(arc)를 그리는 타입이 존재하고, 중심점과 회전축을 설정하여 원을 그릴 수 있는 타입이 있습니다.
+
+[그림]
+
+1. 3-Point 기반 원 동작 : 3점의 정보를 가지고 호를 그리는 모드
+2. Axis 기반 원 동작: 회전 중심과 회전 축 정보를 가지고 호/원을 그리는 모드
+
+원을 그리는 타입과 별도로, 원 동작 기능에서는 아래와 같이 4가지 회전 옵션(Orientation Option)이 제공됩니다.
+
+[그림]
+
+- Constant: 회전 동작을 하면서 말단(TCP)의 회전 자세를 유지합니다.
+- Intended: 유저가 저장한 회전 자세를 그대로 따라갑니다.
+- Radial: 회전 중심점을 기준으로 TCP 방향을 회전합니다.
+- Smooth: 시작점에서 도착지점으로 회전이 바로 바뀝니다. 경유지점의 회전 정보는 무시됩니다.
+
+## 1. 세부 설명
+
+원을 만드는 방법과 툴의 자세를 정하는 방법을 차례로 설명합니다.
+
+### 1.1 원을 만드는 두 가지 방법
+
+[그림: Circle 아이콘]
+
+[그림: Circle 설정 창의 Property 목록]
+
+이 기능은 TCP의 원형 움직임을 제공합니다.
+
+동작을 정의하는 방법은 두 가지가 있습니다.
+
+1. 3개의 포인트를 사용하는 방법
+2. 회전 축과 회전 각도를 사용하는 방법
+
+### 1.2 3-Point 방식
+
+시작점과 중간 경유점 그리고 도착점, 세 점의 정보를 바탕으로 3점을 연결하는 호(arc)를 그리는 타입입니다.
+
+[그림]
+[그림]
+
+1. 원형 동작을 위한 타입(3점 설정 타입)
+2. 점의 속성 (Absolute / Variable / Relative / UserCoord.)
+3. 회전 옵션 (Constant / Radial / Intended / Smooth)
+4. 경유점(Via Point)에 대한 정보
+5. 목표점(Destination Point)에 대한 정보
+
+[그림: 3-Point 방식의 경로와 Absolute 타입 설정 창]
+
+3개의 포인트를 사용하면 TCP는 현재 위치에서 시작하여 원형 경로를 따라 이동합니다.
+
+원은 현재 자세(Current Pose), Via Pose, Destination Pose로 정의됩니다.
+
+사용자는 Get 버튼을 클릭하여 Via Pose와 Destination Pose를 설정할 수 있습니다.
+
+변경 사항은 Set 버튼을 클릭하여 저장합니다.
+
+[그림: 3-Point 방식의 Variable 타입 설정 창]
+
+Type을 Variable로 설정하면 Via Pose와 Destination Pose를 수동으로 설정할 수 있습니다.
+
+[그림: 3-Point 방식의 Relative 타입 설정 창]
+
+Type을 Relative로 설정하면 Delta 값을 사용하여 Via Pose와 Destination Pose를 설정할 수 있습니다.
+
+Delta 값은 기준 포인트의 기준 좌표계를 기준으로 적용됩니다.
+
+[그림: 3-Point 방식의 User Coor. 타입 설정 창]
+
+Type을 User Coor.로 설정하면 기준 좌표계를 기준으로 Via Pose와 Destination Pose를 설정할 수 있습니다.
+
+### 1.3 Axis 방식
+
+원형 동작을 위한 중심점과 회전 축, 그리고 회전할 각도를 설정하면 원형 동작을 하는 타입입니다.
+
+[그림]
+[그림]
+
+1. 원형 동작을 위한 타입(축/중심 설정 타입)
+2. 점의 속성 (Absolute / Variable / Relative / UserCoord)
+3. 회전 옵션 (Constant / Radial / Intended / Smooth)
+4. 중심점(Center Point)에 대한 정보
+5. 회전축(Axis)에 대한 정보
+6. 회전 각도(degree)에 대한 정보
+
+[그림: Axis 방식의 경로와 Absolute 타입 설정 창]
+
+회전 축과 회전 각도를 사용하는 경우에도 TCP는 현재 위치에서 시작하여 원형 경로를 따라 이동합니다.
+
+원은 현재 자세(Current Pose), 중심점(Center Point), 회전 축 방향(Axial Direction)으로 정의됩니다.
+
+사용자는 Get 버튼을 클릭하거나 포인트 값을 직접 입력하여 중심점을 설정할 수 있습니다.
+
+회전 축 방향은 방향 값을 입력하여 설정할 수 있습니다.
+
+회전 각도는 값을 입력하여 설정할 수 있습니다.
+
+변경 사항은 Set 버튼을 클릭하여 저장합니다.
+
+[그림: Axis 방식의 Variable 타입 설정 창]
+
+Type을 Variable로 설정하면 Center Point와 Axial Direction을 수동으로 설정할 수 있습니다.
+
+[그림: Axis 방식의 Relative 타입 설정 창]
+
+Type을 Relative로 설정하면 Delta 값을 사용하여 Center Point와 Axial Direction을 설정할 수 있습니다.
+
+Delta 값은 기준 포인트의 기준 좌표계를 기준으로 적용됩니다.
+
+[그림: Axis 방식의 User Coor. 타입 설정 창]
+
+Type을 User Coor.로 설정하면 기준 좌표계를 기준으로 Center Point와 Axial Direction을 설정할 수 있습니다.
+
+Delta 값은 기준 포인트의 기준 좌표계를 기준으로 적용됩니다.
+
+### 1.4 툴의 자세(Orientation) 옵션
+
+[그림: Ori. Type 목록과 유형별 툴 자세 변화]
+
+툴의 자세(Orientation)를 정의하는 방법에는 네 가지가 있습니다.
+
+Constant는 이동 중에도 현재 자세를 유지합니다.
+
+Radial은 TCP의 Z축을 이동 방향과 평행하게 유지합니다.
+
+Intended는 이동 중 Via Pose의 자세와 Destination Pose의 자세를 유지합니다.
+
+Smooth는 Via Pose의 자세는 무시하고 Destination Pose의 자세만 유지합니다.
+
+예제 1024
+
+## 2. 따라 하기: 두 가지 방법으로 원 그리기
+
+위에서 설명한 두 가지 방법으로 만든 원 동작을 영상으로 비교해 봅니다.
+
+### 2.1 3 Point로 그리기
+
+- 녹색 점 : via point
+- 빨간색 점 : destination point
+
+[그림: 예제 영상]
+
+### 2.2 Axis로 그리기
+
+- 녹색 점 : center point
+- 빨간색 화살표 : axis
+- Degree : 360
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_circle)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/pinjoint_function
+8.1.6 핀조인트 기능
+
+# 핀조인트 기능
+
+[그림]
+
+[그림]
+
+특정 자세/위치의 정보를 조인트 변수로 저장하기 위한 기능입니다.
+
+특정 자세를 티칭해둔 상태에서 핀조인트를 생성하고 핀조인트의 이름을 부여하면, 해당 자세 정보는 조인트 변수 형태로 변수화 됩니다.
+
+조인트 변수로 저장된 정보는 다른 동작 명령어/설정 등에서 사용 가능합니다.
+
+## 1. 세부 설명
+
+### 1.1 Pin Joint를 쓰는 이유
+
+- 'Move' 기능을 사용할 때는 각 위치에 대한 'Joint'가 'Move' 안에 포함되어야 합니다.
+- 작업이 복잡해질수록 필요한 'Joint'의 수는 증가합니다.
+- 이로 인해 프로그램의 라인 수가 증가합니다.
+- 작업 위치를 'Pin Joint'로 지정하면 해당 위치를 변수처럼 사용할 수 있어 프로그램 관리 측면에서 효율적입니다.
+- 'Pin Point'와 달리 'Pin Joint'는 'MoveJ'에서만 사용할 수 있습니다.
+
+또한 'Pin Joint'는 'Joint' 조그의 정보를 기억할 수 있습니다.
+
+예제 1020
+
+## 2. 따라 하기: Pin Joint를 만들어 Move J에 쓰기
+
+작업 위치를 Pin Joint로 저장한 다음, 변수처럼 Move J에 넣어 봅니다.
+
+### 2.1 선언하기
+
+[그림: Pin Joint의 이름과 위치를 설정하는 창]
+
+[그림: 프로그램 트리에 선언된 Pin Joint]
+
+1. 사용자는 'Pin Joint'의 이름을 지정한 후 이를 변수처럼 사용할 수 있습니다.
+2. 'Get'을 사용하여 Joint를 추가할 수 있습니다. 로봇은 'MoveJ' 또는 'MoveL'을 사용하여 해당 위치로 이동할 수 있습니다.
+3. 'Joint'는 변수처럼 사용할 수 있습니다.
+
+### 2.2 사용하기
+
+[그림: Variable 방식으로 Pin Joint를 사용하는 창]
+
+- **4**: 'Joint'는 'MoveJ'에서 'Variable' 방식으로 사용할 수 있습니다.
+
+### 2.3 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/pin_joint)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion
+8.2 고급 동작 기능
+
+# 고급 동작 기능
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/pattern_function
+8.2.1 패턴(Pattern) 기능
+
+# 패턴(Pattern) 기능
+
+[그림]
+
+반복 동작을 정의하는 기능입니다. 반복 동작을 수행할 공간에 대한 정보를 정의하고, 각 위치에서 수행할 반복 동작을 정의하면 모든 공간 지점에서 같은 동작을 수행합니다.
+
+이 기능을 통하여 팔래타이징(palletizing)을 구현 가능합니다. 3가지의 하위 설정이 있습니다.
+
+- Pattern Property:
+반복 동작을 수행할 대상 면/공간을 정의합니다.
+직선, 평면, 3차원큐브, 임의의 지점 등 다양한 형태를 지원합니다.
+- Pattern Anchor:
+Pattern Action에서 정의할 동작의 기준점을 정의합니다.
+- Pattern Action:
+Pattern Anchor에서 설정된 기준점에 대비하여 상대적인 동작을 정의하는 구역입니다. 정의된 상대적인 동작은, Pattern Property에서 설정한 모든 패턴 지점에서 마다 반복됩니다.
+
+1. **[Step 1]** Pattern Property를 아래와 같이 세팅합니다.
+
+[그림]
+
+이 설정을 통해 아래와 반복 지점들이 공간상에 형성됩니다.
+
+[그림]
+
+2. **[Step 2]** Pattern Anchor와 Pattern Action을 통해 아래와 같은 상대 움직임을 정의합니다.
+
+[그림]
+
+3. **[Step 3]** 최종적으로 Step-2에서 설정한 상대움직임이 Step-1에서 설정된 패턴 지점들 모두에게 반영되면서 같은 동작을 반복하는 동작이 완성됩니다.
+
+[그림]
+
+## 1. 세부 설명
+
+### 1.1 아이콘과 하위 옵션
+
+[Pattern] 함수는 팔레타이징과 같은 반복 작업을 수행할 때 사용하는 기능입니다. 작업 공간에 대한 정보를 정의하고 각 위치에서 수행할 동작을 설정함으로써, 로봇이 공간상의 모든 지점에서 동일한 작업을 수행하도록 설정할 수 있습니다.
+
+[Pattern] 아이콘은 아래와 같습니다.
+
+아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Pattern]이 추가됩니다.
+
+[Pattern]에는 다음과 같은 하위 옵션이 있습니다.
+
+- Pattern Property (패턴 속성)
+- Pattern Anchor (패턴 기준점)
+- Pattern Action (패턴 동작)
+
+[그림: Pattern 아이콘]
+
+[그림: 프로그램 트리에 추가된 Pattern]
+
+### 1.2 Property, Anchor, Action의 역할
+
+[Pattern]에는 다음과 같은 하위 옵션이 있습니다.
+
+**Pattern Property:**
+
+반복 동작이 수행될 대상 공간을 정의합니다.
+
+직선, 평면, 3D 큐브, 임의 포인트 등 다양한 형태를 지원합니다.
+
+**Pattern Anchor:**
+
+Pattern Action에서 정의된 동작의 기준점(Reference Point) 입니다.
+
+**Pattern Action:**
+
+Pattern Anchor에서 설정한 기준점을 기준으로 수행될 동작(모션)을 정의합니다.
+
+여기에서 정의된 상대 동작은 Pattern Property에서 설정한 각 패턴 지점마다 반복 수행됩니다.
+
+[그림: Pattern Property, Anchor, Action으로 구성된 프로그램 트리]
+
+**[Pattern Property]**
+
+반복 동작이 수행될 대상 공간을 정의합니다.
+
+이 기능은 직선, 평면, 3D 큐브, 임의 포인트 등 다양한 형태를 지원합니다.
+
+[그림: Pattern Property 설정 창]
+
+패턴의 형태와 해당 형태 내에 배치할 포인트의 개수를 설정하는 기능입니다.
+
+위의 그림과 같이 설정하면, 평면 상에서 반복될 공간상의 포인트가 아래 그림과 같이 형성됩니다.
+
+[그림: 3×4 평면 패턴의 포인트 배치]
+
+**[Pattern Anchor]**
+
+Pattern Action에서 정의된 동작의 기준점(Reference Point)입니다.
+
+[그림: Pattern Anchor 포인트 설정 창]
+
+**[Pattern Action]**
+
+'Pattern Action' 구간에서 정의된 동작은 Pattern Anchor에서 설정한 기준점에 대한 상대 동작을 의미합니다.
+
+이렇게 정의된 상대 동작은 Pattern Property에서 설정된 각 패턴 포인트마다 반복 수행됩니다.
+
+Pattern Anchor와 Pattern Action을 사용하여 아래와 같이 상대 이동을 정의합니다.
+
+[그림: Anchor Point와 Pattern Action의 관계]
+
+[그림: 모든 패턴 포인트에 상대 이동이 적용되는 모습]
+
+마지막으로 Pattern Anchor와 Pattern Action에서 설정한 상대 이동은 Pattern Property에서 설정한 모든 패턴 포인트에 적용됩니다.
+
+따라서 모든 포인트에서 동일한 작업이 반복 수행됩니다.
+
+예제 1011
+
+## 2. 따라 하기: 3×4 평면에 반복 동작 만들기
+
+위에서 설명한 세 가지 옵션을 모두 사용해, 평면의 12개 지점에서 같은 동작을 반복하는 프로그램을 만들어 봅니다.
+
+### 2.1 프로그램 만들기
+
+[그림: 평면 패턴 예제 프로그램과 항목별 설명]
+
+- **Repeat**: 평면 패턴에서 3×4 포인트로 설정했기 때문에, 한 사이클을 완료하려면 총 12회 반복이 필요합니다.
+- **Pattern**: 평면 패턴을 정의하는 4개의 코너 포인트를 설정합니다.
+- **Pattern Anchor**: Pattern Anchor Point를 설정합니다. (일반적으로 이 포인트는 코너 포인트 중 하나와 동일한 위치로 설정합니다.)
+- **MoveJ**: 패턴에서 수행될 동작 외의 추가 동작을 설정합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: 패턴 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_pattern)에서 볼 수 있습니다.
+
+예제 5003
+
+## 3. 따라 하기: 불규칙한 배열로 팔레타이징하기
+
+층마다 놓는 모양이 다르면 패턴 기능만으로는 만들기 어렵습니다. 이 예제는 홀수 층과 짝수 층의 위치를 따로 계산해서 쌓는 방법입니다. 뒤에 나오는 예제와 비교해 보고, 작업에 맞는 방법을 고르세요.
+
+### 3.1 개념
+
+- 가장 기본적인 팔레타이징 프로그램 시퀀스입니다.
+- 본 프로그램은 PLC와 실제 배선을 기반으로 작성되었습니다.
+- Pick과 Place 각각에 대해 두 가지 개념 유형이 존재합니다.
+
+[그림: 개념 화면]
+
+- (Pick-Concept1) 기계식 스토퍼 사용
+- (Pick-Concept2) 제품 위치를 얻기 위해 비전 사용
+- (Place-Concept1) 홀수/짝수 레이어 각각 개별 티칭 (총 10포인트)
+- (Place-Concept2) 티칭 없음 (모든 티칭 포인트를 계산으로 적용)
+
+User 좌표계를 사용합니다. 베이스 프레임과 동일한 방향으로 설정하여 티칭을 쉽게 하고, 팔레트 위치 변경에도 유연하게 대응하기 위함입니다.
+
+### 3.2 Concept 1: 모든 위치를 티칭하기
+
+- Pick : 기계식 스토퍼 사용
+- Place : 전체 개별 티칭
+
+**Main**
+
+[그림: 예제 프로그램 : Concept 1 화면]
+
+- PreProgram : 프로그램 시작 시 1회만 실행 (티칭 포인트, 변수 값, 초기화 : 디지털 I/O 신호)
+- Repeat : Pick & Place
+- PostProgram : 프로그램 종료 시 1회만 실행
+
+**PreProgram – Teaching Points**
+
+[그림: 예제 프로그램 : Concept 1 화면]
+
+**Repeat – Pick & Place**
+
+[그림: 예제 프로그램 : Concept 1 화면]
+
+- 폴더 Pick : Pick 준비 신호를 기다린 뒤, Pick Point(Type: Relative, pPick)로 이동하여 Vacuum On 폴더를 실행합니다.
+- 폴더 Place : Calc_count 폴더에서 적재할 위치 및 레이어를 계산하고, Calc_Offset 폴더에서 충돌 방지를 위한 오프셋 값을 계산합니다.
+- Place 포인트 : Type-Relative, 기준 포인트 Place, 기준 좌표계 User0
+- Vacuum Off 폴더를 실행한 뒤 Count를 갱신합니다.
+
+**Repeat – Calculate**
+
+[그림: 예제 프로그램 : Concept 1 화면]
+
+- Calc_count 폴더 : 적재 위치 및 레이어를 계산하고, 계산된 레이어의 높이를 결정합니다.
+- 홀수 레이어 : 홀수 티칭 포인트를 pPlace에 임시 저장 / 짝수 레이어 : 짝수 티칭 포인트를 pPlace에 임시 저장
+- 제품을 바로 내려놓으면 기존 제품과 충돌할 수 있으므로 일정 오프셋을 적용합니다. 사용자 좌표계가 설정되어 있으면 오프셋 값을 더 쉽게 계산할 수 있습니다.
+
+### 3.3 Concept 2: 비전과 계산 사용하기
+
+- Pick : 제품 위치 획득을 위해 비전 사용
+- Place : 홀수/짝수 레이어, 1개 포인트만 티칭 (나머지 티칭 포인트는 계산으로 적용)
+
+**Main**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+**PreProgram – Teaching Points**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+**Repeat – Pick & Place**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+**Repeat – Receive vision data & Calculate**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+- Get_Vision_Data : 비전 데이터를 배열로 수신하여 각 변수에 저장합니다.
+- Calc_count 폴더 : 놓을 위치와 적재 층을 계산합니다.
+
+**Repeat – Calculate**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+- 홀수층 및 짝수층 : user-coordinate0을 기준으로 각 티칭 포인트를 계산합니다.
+- 제품을 바로 내려놓을 경우 다른 제품과 충돌할 수 있으므로 일정한 오프셋을 적용합니다.
+
+### 3.4 실행해서 확인하기
+
+[그림: 동작 영상]
+
+왼쪽은 홀수층, 오른쪽은 짝수층 동작 영상입니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/palletizing_irregular)에서 볼 수 있습니다.
+
+예제 5002
+
+## 4. 따라 하기: Pattern으로 팔레타이징하기
+
+규칙적으로 쌓을 때는 Pattern 하나로 충분합니다. 위에서 배운 Property, Anchor, Action으로 상자를 쌓는 프로그램을 만들어 봅니다.
+
+### 4.1 개념
+
+- 이 프로그램은 패턴 명령을 이용한 팔레타이징 프로그램입니다.
+- 본 프로그램은 PLC와 실제 배선을 기반으로 작성되었습니다.
+
+[그림: 개념 화면]
+
+왼쪽은 Lay-out(Top view), 오른쪽은 Lay-out(Side view)입니다.
+
+### 4.2 프로그램 만들기
+
+[그림: 예제 프로그램 화면]
+
+- **PreProgram** : 프로그램 시작 시 1회만 실행 (티칭 포인트, 변수 값, 초기화 : 디지털 I/O 신호)
+- **Repeat** : Pick & Place
+- **PostProgram** : 프로그램 종료 시 1회만 실행
+
+[그림: 예제 프로그램 화면]
+
+- **Pin-Point** : 티칭 포인트 저장
+- **Assign** : 변수 선언
+- **Initialize** : 로봇 속도 설정 및 I/O 신호 초기화
+
+[그림: 예제 프로그램 화면]
+
+- **폴더 Pick** : 흡착할 위치로 이동한 뒤 진공(Vaccum_On)을 켜고 흡착을 확인합니다.
+- **폴더 Place** : 놓을 위치로 이동한 뒤 Pattern 명령으로 적재합니다.
+
+[그림: 예제 프로그램 화면]
+
+- **Pattern Property** : 패턴 형상 및 포인트 개수 설정 (Cube, Point Num p1~p2 = 3, p2~p3 = 3, p1~p5 = 4)
+- **PatternAnchor** : 패턴의 기준점 설정
+- **PatternAction** : 기준점을 기반으로 동작 및 명령 실행
+
+### 4.3 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/palletizing_pattern)에서 볼 수 있습니다.
+
+예제 5010
+
+## 5. 따라 하기: 패턴에서 원하는 지점만 건너뛰기
+
+패턴 지점 중 일부에서만 동작해야 할 때 사용하는 방법입니다. 패턴 카운터로 홀수 지점을 건너뜁니다.
+
+### 5.1 개념
+
+- 본 매뉴얼은 '패턴'만을 사용하여 다음 레이아웃 포인트를 티칭하는 방법을 설명합니다.
+- 많은 변수를 사용하지 않아 프로그램이 매우 간단합니다.
+- 패턴 영역에서 특정 포인트를 건너뛰고자 할 때 참고하기 좋습니다.
+
+[그림: 개념 화면]
+
+(레이아웃)
+
+### 5.2 프로그램 만들고 확인하기
+
+[그림: 예제 프로그램 화면]
+
+- 티칭 포인트: 4개만 사용합니다.
+- Pattern 설정 / Pattern 속성: Plane, Point Num p1~p2 = 7, Point Num = 9
+- pattern 기준점: PatternPoint1을 사용하는 것을 권장합니다.
+- 각 포인트마다 반복 동작을 설정합니다.
+① 패턴 카운터를 p_cnt에 저장합니다.
+② p_cnt의 나머지가 짝수일 때만 동작을 반복합니다. p_cnt % 연산 결과가 1이면 p_cnt의 나머지는 홀수입니다.
+- 빨간 포인트는 홀수입니다. 따라서 동작하지 않습니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/pattern_advanced)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/motion_macro_m_macro_function
+8.2.2 모션 매크로(M.Macro) 기능
+
+# 모션 매크로(M.Macro) 기능
+
+[그림]
+
+[그림]
+
+매크로 타입(Flat plane, Rounded Plane(R), Rounded Plane(H), Triangle Plane, 3D Round Plane, Expanding Spiral(M), Expanding Spiral(P), Shrinking Spiral)에 따른 동작을 자동으로 생성 해줍니다.
+
+이때, 각 매크로에 맞게 티칭을 진행해야 하며 사용자가 원하는 형상에 맞게 각각의 파라미터를 설정하게 되면 원하는 동작을 개별 포인트에 대한 티칭 없이 자동으로 생성할 수 있습니다.
+
+## 1. 세부 설명
+
+### 1.1 아이콘과 특징
+
+[M.Macro]는 Motion Macro의 약자입니다.
+
+M.Macro를 사용하려면 각 리스트의 기능에 필요한 포인트를 미리 할당하고 세부 설정을 적용하면, 로봇이 설정에 따라 움직입니다.
+
+로봇 팔은 삼각형, 사각형, 원형 또는 경사면 등 다양한 형태의 동작을 수행할 수 있습니다.
+
+[그림: M.Macro 아이콘]
+
+[그림: 프로그램 트리에 추가된 Motion Macro]
+
+### 1.2 Flat Plane
+
+[그림: Flat Plane 설정 창]
+
+[그림: Flat Plane의 포인트와 경로]
+
+평면상의 각 코너 포인트 P1, P2, P3, P4를 할당해야 하며, 이 포인트들은 사각형을 정의합니다. 'Rotation options'에는 Constant, Intended, Smooth의 세 가지 옵션이 있습니다.
+
+Constant는 첫 번째 포인트의 자세를 유지하며, Intended는 각 포인트의 자세를 반영합니다. Smooth에서는 로봇 팔이 시작점과 끝점에 가까워질수록 속도가 감소합니다.
+
+'Margin' 값은 사각형으로부터 일정 거리를 두도록 설정하는 값입니다.
+
+각 옵션은 위 그림을 참고하여 설정해야 합니다.
+
+사용자는 'Number of intervals'에서 라인의 개수를 설정할 수 있으며, 'Speed Mag.'에서 코너 라인의 속도를 조정할 수 있습니다.
+
+[그림: Flat Plane 영상]
+
+### 1.3 Rounded Plane (R)
+
+[그림: Rounded Plane (R) 설정 창]
+
+[그림: Rounded Plane (R)의 포인트와 경로]
+
+[Rounded Plane (R)]은 곡면 위에 6개의 포인트를 사용합니다.
+
+서로 다른 높이의 2개 포인트가 추가되며, 이 포인트들이 표면의 곡률을 형성합니다. Margin, Number of Interval, Speed, Acceleration은 Flat Plane과 동일한 방식으로 설정할 수 있습니다.
+
+[그림: Rounded Plane (R) 영상]
+
+### 1.4 Rounded Plane (H)
+
+[그림: Rounded Plane (H) 설정 창]
+
+[그림: Rounded Plane (H)의 포인트와 경로]
+
+[Rounded Plane (H)]는 6개의 포인트를 가집니다.
+
+이전과 마찬가지로 곡면을 가지지만, 가장 큰 차이점은 오목한 형태라는 점입니다.
+
+[그림: Rounded Plane (H) 영상]
+
+[TIP]
+포인트 구성은 '1.3 Rounded Plane (R)'을 참고하세요.
+
+### 1.5 Triangle Plane
+
+[그림: Triangle Plane 설정 창]
+
+[그림: Triangle Plane의 포인트와 경로]
+
+[Triangle Plane]은 3개의 포인트를 할당해야 합니다.
+
+시작 포인트는 프로그램의 Begin 포인트와 동일합니다. 'C.Margin'은 위 그림과 같이 꼭짓점에 곡률을 형성하도록 설정하는 값입니다.
+
+[그림: Triangle Plane 영상]
+
+### 1.6 3D Round Plane
+
+[그림: 3D Round Plane 설정 창]
+
+[그림: 3D Round Plane의 포인트와 경로]
+
+[3D Round Plane]은 평면 위에 9개의 포인트를 할당해야 합니다.
+
+각 포인트는 구형의 곡면을 형성합니다.
+
+Number of intervals, Margin 등의 의미는 이전과 동일합니다.
+
+초기 위치는 P1과 동일하게 설정해야 합니다.
+
+[그림: 3D Round Plane 영상]
+
+### 1.7 Expanding Spiral (M)
+
+[그림: Expanding Spiral (M) 설정 창]
+
+[그림: Expanding Spiral (M)의 포인트와 경로]
+
+[Expanding Spiral (M)]은 포인트가 필요하지 않습니다.
+
+나선형 동작의 기준이 되는 시작점만 필요합니다. 'Number of pinning wheels (N)'은 나선형 층의 개수를 의미합니다.
+
+[그림: Expanding Spiral (M) 영상]
+
+### 1.8 Expanding Spiral (P)
+
+[그림: Expanding Spiral (P) 설정 창]
+
+[그림: Expanding Spiral (P)의 포인트와 경로]
+
+[Expanding Spiral (P)]은 하나의 포인트 [TP]가 필요합니다.
+
+이 포인트는 동작의 마지막 위치를 의미합니다.
+
+이 옵션에는 높이 설정과 자세 변경 기능이 없습니다.
+
+'Number of pinning wheels(N)'은 나선의 층 수를 의미합니다.
+
+[그림: Expanding Spiral (P) 영상]
+
+### 1.9 Shrinking Spiral (P)
+
+[그림: Shrinking Spiral (P) 설정 창]
+
+[그림: Shrinking Spiral (P)의 포인트와 경로]
+
+[Shrinking Spiral (P)]은 하나의 포인트 [TP]가 필요합니다.
+
+이 포인트는 나선의 중심에 위치한 마지막 포인트를 의미합니다.
+
+이 옵션에는 높이 설정과 자세 변경 기능이 없습니다.
+
+'Number of pinning wheels(N)'은 나선의 층 수를 의미합니다.
+
+[그림: Shrinking Spiral (P) 영상]
+
+예제 1023
+
+## 2. 따라 하기: 조건이 되면 매크로 동작 멈추기 (Finish at)
+
+위의 매크로는 모두 정해진 경로를 끝까지 움직입니다. Finish at을 함께 쓰면 원하는 조건이 되었을 때 동작을 멈출 수 있습니다.
+
+[그림: Finish at과 Stopping Time이 입력된 Motion Macro 설정 창]
+
+[M.Macro]는 Finish at 기능을 지원합니다.
+
+Finish at에는 다양한 논리 조건을 입력할 수 있습니다.
+
+조건이 True가 되면, 설정한 Stopping Time 내에 로봇 팔이 정지합니다.
+
+[그림: Finish at with M.Macro 영상]
+
+[그림: 영상에 사용된 Finish at과 Stopping Time 값]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_motion_macro)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/external_axis_ext_axis_function
+8.2.3 부가축(Ext.Axis) 기능
+
+# 부가축(Ext.Axis) 기능
+
+[그림]
+
+[그림]
+
+최대 6개까지 부가축을 제어할 수 있으며 Set-up의 Device에서 설정한 내용을 기반으로 부가축을 움직일 수 있습니다.
+
+각 축에 대한 목표 값을 설정할 수 있으며 속도 및 가속도는 0 ~ 1 의 값을 집어 넣습니다.
+
+- ‘옵션 : 다축 동작’의 경우, 동작하고자 하는 축이 여러 개 있을 경우 동시에 작업을 종료할지 각각 개별적으로 종료할지를 결정합니다.
+- ‘옵션 : 명령어 종료 조건’의 경우, 해당 명령어가 실행된 후 동작이 종료 될 때까지 대기할지 계속 진행할지 등에 대한 선택이 가능합니다.
+
+## 1. 세부 설명
+
+부가축을 쓰려면 하드웨어를 연결하고, 서보드라이브와 로봇을 차례로 설정해야 합니다.
+
+**사용 기능:** RS Automation, RSware, Ext.Axis, M.Point
+
+주의사항
+
+본 매뉴얼은 RS Automation의 CSD7 서보드라이브와 CSMT 모터를 기준으로 작성되었습니다. 다른 서보드라이브 또는 모터를 사용하는 경우에는 설정 값이 본 매뉴얼과 다를 수 있습니다.
+
+[그림: RS Automation CSD7 서보드라이브와 CSMT 모터]
+
+### 1.1 하드웨어 연결
+
+본 매뉴얼은 RS-Automation의 서보드라이브 **CSD7** 모델을 기준으로 작성되었습니다.
+
+[그림: 하드웨어 연결 화면]
+
+- 서보 드라이브 메인 전원 (220V, 단상 or 3상)
+- USB(mini 5pin) : RSware 설정 (external computer)
+- 3상 모터 전원 케이블, 엔코더 케이블, 접지
+- RS – RB 통신 케이블 : 펄스 트레인 제어 (Max pulse : 90,000 pulse/sec)
+- RB 외부축 보드 : 24V, CAN 통신
+
+[그림: 하드웨어 연결 화면]
+
+### 1.2 서보드라이브 설정 (RSware)
+
+1. "RSware"를 설치 후 실행합니다.
+2. "Create new file"을 확인한 후 OK를 클릭합니다.
+
+[그림: 소프트웨어 연결: RS-ware 세팅 화면]
+
+3. 메인 전원 확인 : 단상 or 3상
+4. 모터 모델 확인 : CSMT-04BQ
+
+[그림: 소프트웨어 연결: RS-ware 세팅 화면]
+
+5. 회전 방향 선택 : Step/Direction Negative Logic
+6. 기어비 설정
+- 모터가 1 회전(360도)하기 위한 pulse 비율 설정
+- 4000(RB UI) : 131,072(motor encoder) 로 설정 (motor encoder의 값은 고정이나 RB UI의 pulse 값은 조절이 가능합니다.)
+
+[그림: 소프트웨어 연결: RS-ware 세팅 화면]
+
+주의
+
+RB UI의 Encoder Pulse값과 RS-ware의 Pulse 값은 항상 같아야 합니다. 그렇지 않으면 오류가 발생하거나 정확한 위치로 이동하지 않을 수 있습니다.
+
+기어비 설정은 모터 모델에 따라 **엔코더 분해능이 다르므로**, 반드시 모터 매뉴얼을 확인하여 **해당 분해능 값을 적용**해야 합니다.
+
+예) CSMA 모터 ▶ 23-bit ▶ 8,388,608 / CSMT 모터 ▶ 17-bit ▶ 131,072
+
+7. 기어비 설정 (6번과 같습니다.)
+8. 백업 배터리 장착 여부 확인 : Installed (장착 여부에 따라 Installed 또는 Not Installed로 설정)
+9. Encoder Reset : 엔코더의 현재 위치를 영점으로 초기화
+
+[그림: 소프트웨어 연결: RS-ware 세팅 화면]
+
+### 1.3 로봇 설정
+
+**Type : Rotation**
+
+[그림: 로봇 설정 화면]
+
+1. 외부 축 사용 여부 설정
+2. 타입 선택 : 회전(Rotation)
+3. 최대 속도 & 가감속(deg/sec)
+예) 감속기 비율 : 101, RB Encoder : 4000pulse
+(1) 90,000 pulse/sec × 360 deg / 4,000 pulse = 8,100 deg/sec
+(2) 8,100 pulse/sec × 1 rotation / 360 deg = 22.5 rotation/sec
+(3) 101(감속기 비율) × 1 rotation / 22.5 rotation/sec = 4.49 sec
+(4) 360 deg / 4.49 sec = 80.19 (최대 속도)
+**주의) 이 최대 이상을 입력하면 error가 발생합니다.**
+4. 최대 이동 가능 범위 입력 (deg)
+5. 설치된 모터의 감속기 비율 입력
+6. 조깅 속도 및 가감속 설정 (0.0 ~ 1.0)
+7. RB 외부축 제어보드 엔코더 값 입력
+- RB 외부축 제어보드의 엔코더 pulse 수는 RSware 설정 값과 동일
+- RB 기본값 : 4,000(권장)
+8. "Make" 메뉴에서 외부축 조깅 버튼 활성화
+9. 저장한 데이터 값 가져오기
+
+**Type : Linear**
+
+[그림: 로봇 설정 화면]
+
+1. 외부 축 사용 여부 설정
+2. 타입 선택 : 직선(Linear)
+3. 최대 속도 및 가감속 (mm/sec)
+예) 모터 1회전당 이동 거리 : 35 mm
+① 감속비 : 360 (deg) / 35 (mm) = 10.285
+② 90,000 pulse/sec (RB 외부축 제어보드, 고정값) × 35mm / 1,000 pulse(RB encoder) = 3150 mm/sec
+**최대 값을 초과하면 에러 알람이 발생합니다.**
+4. 최대 이동 가능 범위 입력 (mm)
+5. 감속비 입력 (Enter 10.285)
+6. 조깅 속도 및 가감속 설정 (0.00 ~ 1.00)
+7. RB 외부축 제어보드 엔코더 값 입력
+- RB 외부축 제어보드의 엔코더 펄스 수는 RSware 설정 값과 동일해야 합니다.
+- 1,000 (속도와 정밀도를 고려하여 계산된 값을 입력)
+8. "Make" 메뉴에서 외부축 조깅 버튼 활성화
+9. 저장한 데이터 값 가져오기
+
+### 1.4 부가축 캘리브레이션
+
+[그림: 로봇 설정 화면]
+
+1. 설정 – 부가축 캘리브레이션
+2. 부가축 번호 선택
+3. 캘리브레이션 시작
+4. 캘리브레이션 지점 추가 : 최소 4개 이상의 포인트를 추가합니다.
+5. 캘리브레이션 완료
+
+주의
+
+외부 축(Ext. Axis)을 정확하게 보정하기 위해서는 TCP를 반드시 설정해야 합니다.
+
+**부가축 캘리브레이션 - Rotation**
+
+[그림: 로봇 설정 화면]
+
+- Step1) Tool Center Point 설정
+- Step2) 동일한 지점을 티칭할 수 있도록 회전하는 물체에 표시를 합니다.
+- Step3) "Calibration Start" 클릭
+- Step4) 외부 축을 일정 간격으로 회전시키면서 TCP가 표시된 티칭 마크와 정확히 일치하도록 티칭한 후 "Calibration Add+"를 누릅니다. (최소 4개 이상의 포인트 추가)
+- Step5) "Calibration Finish" 클릭
+
+[그림: 로봇 설정 화면]
+
+**부가축 캘리브레이션 - Linear (Track)**
+
+[그림: 로봇 설정 화면]
+
+- Step1) Tool Center Point 설정
+- Step2) 기준 티칭 포인트를 생성합니다.
+- Step3) "Calibration Start" 클릭
+- Step4) 트랙을 일정 간격으로 이동시키면서 TCP가 기준 티칭 포인트와 정확히 일치하도록 티칭한 후 "Calibration Add+"를 누릅니다. (최소 4개 이상의 포인트 추가)
+- Step5) "Calibration Finish" 클릭
+
+### 1.5 부가축 이동
+
+**Jogging**
+
+[그림: 부가축 이동 화면]
+
+1. "External Axis Jogging Button" 활성화
+2. "Ext. Axis" 활성화
+
+**이동 명령 : Ext.Axis**
+
+[그림: 부가축 이동 화면]
+
+1. 동작 모드 : Absolute & Relative
+2. 목표 값 (deg / sec)
+3. 속도 (deg (mm) / s)
+4. 가속도 (degree (mm) / s²)
+5. 기능 : 가져오기 (save the current point) & 이동
+6. 옵션 : 다축 동작
+- 동시 동작 : 시간 기준으로 이동
+- 로봇 팔과 별도로 이동
+7. 옵션 : 명령어 종료 조건
+- 동작 종료 대기
+- 다음 동작 동기화
+- 계속 진행
+
+**이동 명령 : M.Point**
+
+[그림: 부가축 이동 화면]
+
+- Move : Starting point : Pro Clear + Add / Middle point : Pro Add / Last point : Pro Add + Run
+- Type : Linear movement : Normal Pnt. / Round movement : Corner Pnt.
+- 속도 반영 : 로봇 속도 우선 / 시간 기반 속도(동시 고려) : Time sync
+- 가져오기 : 현재 부가축 위치 저장
+- 이동 : 저장된 위치로 이동
+
+예제 3004
+
+## 2. 따라 하기: 부가축과 로봇 함께 움직이기
+
+위에서 설정한 부가축을 프로그램에서 사용합니다. 부가축만 따로 움직인 다음, 로봇과 동기화해서 움직입니다.
+
+### 2.1 실행 화면
+
+[그림: 동작 영상]
+
+### 2.2 로봇 프로그램
+
+[그림: 예제 프로그램 화면]
+
+- 부가 축 이동 (로봇과 별도 동작)
+- 속도 설정 : 모든 직선 이동 속도를 8 mm/s로 고정
+- 부가 축 & 로봇 이동 (로봇과 동기화)
+
+[그림: 예제 프로그램 화면]
+
+- 작업 절차 : Pro Clear(Clear points) → Pro Add(Add positions) → Pro Run (Move start)
+- Pro Clear와 Pro Run의 데이터는 중요하지 않습니다.
+- 경로에 따라 Type의 Normal Pnt.와 Corner Pnt.를 적절히 사용해야 합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_ext_axis)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/moving_point_m_point_function
+8.2.4 이동점+(M.Point) 기능
+
+# 이동점+(M.Point) 기능
+
+[그림]
+
+[그림]
+
+이동점+ 기능은 로봇 팔과 부가축의 동기 제어를 위한 기능입니다. 동기 제어를 원한다면 부가축 목표점 우측의 체크 박스를 클릭하면 됩니다.
+
+만약 동기 제어가 아닌 일반 제어를 원한다면 체크 박스를 해제하고 좌측 상단의 동작을 이용하여 로봇 팔만 단독으로 동작시키는 것도 가능합니다.
+
+하단의 스크립트 란에 스크립트 명령어를 넣는 경우 해당 위치를 지날 때 작성된 스크립트 명령어를 실행합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/g_code_function
+8.2.5 G 코드(G Code) 기능
+
+# G 코드(G Code) 기능
+
+[그림]
+
+[그림]
+
+로봇이 G code에 저장된 경로대로 움직이도록 하는 기능입니다. 지정된 경로의 폴더(\Tablet\Android\data\com.rainbow.cobot\files\work)에 G code 파일을 미리 저장해 놓아야 사용 가능한 기능입니다.
+
+File Name에 저장한 G code 파일의 이름을 입력합니다. 이때 로봇이 움직이는 평면은 사용자 지정 좌표계의 xy, yz, zx 평면을 시작 평면으로 지정할 수 있습니다.

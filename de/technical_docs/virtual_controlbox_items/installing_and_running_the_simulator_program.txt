@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/virtual_controlbox_items/installing_and_running_the_simulator_program
+
+# Installieren und Starten des Programms der virtuellen Steuerbox
+
+**Starten der virtuellen Steuerbox mit VirtualBox**
+
+(1)	Öffnen Sie die Einstellung **Tools->Network**.
+
+[Abbildung]
+
+(2)	Gehen Sie zu Tools → Network, öffnen Sie den Bereich Adapter und stellen Sie die Netzwerkadresse wie folgt ein. Geben Sie zum Beispiel „_10.0.2.100_“ ein.
+Verwenden Sie bereits eine IP-Adresse im Bereich _10.0.2.100_, können Sie eine andere, nicht belegte IP-Adresse zuweisen.
+Klicken Sie nach Eingabe der IP-Adresse zur Bestätigung auf die Schaltfläche „OK“.
+
+[Abbildung]
+
+(3)	Öffnen Sie die offizielle Website von Rainbow Robotics und gehen Sie zu Tech Support → Cobot Resources.
+
+[Abbildung]
+
+(4)	Klicken Sie oben auf der Seite der technischen Dokumente für Cobots von Rainbow Robotics auf die Registerkarte „Downloads“.
+
+[Abbildung]
+
+(5)	Suchen Sie auf der Seite [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download#software-simulator) unter „Software > Virtuelle Steuerbox“ die „Virtuelle Steuerbox 8.4.4“ und klicken Sie auf „OVA“, um sie herunterzuladen.
+
+(6)	Kehren Sie zu VirtualBox zurück und gehen Sie zu File → Import Appliance.
+
+[Abbildung]
+
+(7)	Importieren Sie die in Schritt (5) heruntergeladene Datei RBVirtualSimulator.ova.
+
+[Abbildung]
+
+(8)	Prüfen Sie im Einstellungsbereich unten, ob die Konfiguration mit dem Referenzbild übereinstimmt. Klicken Sie dann auf „Finish“, um den Vorgang abzuschließen.
+
+[Abbildung]
+
+(9) Wurde das virtuelle System erfolgreich hinzugefügt, wird links RBVirtualSimulator registriert.
+
+[Abbildung]
+
+(10) Tritt beim Ausführen ein Fehler auf, klicken Sie auf die Schaltfläche „Change Network Settings“.
+
+[Abbildung]
+
+(11) Klicken Sie links auf RBVirtualSimulator und dann oben auf „Settings“. Öffnen Sie den Bereich „Network“. Stellen Sie für Adapter 1 „Attached to:“ auf „Host-Only Adapter“. Wählen Sie im Feld „Name:“ den „VirtualBox Host-Only Ethernet Adapter“. Klicken Sie zuletzt auf „OK“, um die Einstellungen zu speichern.
+
+[Abbildung]
+
+(12) Starten Sie RBVirtualSimulator nach Abschluss der Einstellungen neu.
+Die virtuelle Steuerbox sollte nun erfolgreich hochfahren. Warten Sie, bis auf dem Bildschirm die Meldung „***daemon started successfully**“ erscheint.
+
+[Abbildung]

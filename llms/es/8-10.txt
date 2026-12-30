@@ -1,0 +1,649 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_bar_control
+8.8.16 Control de la barra de velocidad (Speed Bar Control)
+
+# Control de la barra de velocidad (Speed Bar Control)
+
+[Figura]
+
+Función que permite ajustar desde el programa la barra de control de velocidad de la UI (parte inferior derecha de la pantalla). Puede utilizarse para modificar la barra en el tramo deseado.
+
+## 1. Descripción detallada
+
+### 1.1 Significado de los valores de velocidad y aceleración
+
+La velocidad y la aceleración configuradas en cada [Point] de Move son porcentajes de la velocidad máxima/aceleración máxima del robot.
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+Si la velocidad/aceleración se configura en 40%/10%, como en la figura anterior, significa que se configuran una **velocidad del 40% y una aceleración del 10%** respecto a los valores máximos del robot.
+
+En la parte inferior de la UI se encuentra la Speed-control Bar, como se muestra en la figura, llamada de forma abreviada Speed-Bar.
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+La Speed-Bar gestiona el porcentaje de velocidad de todos los movimientos y de la ejecución.
+
+Es un porcentaje que multiplica la velocidad de movimiento configurada en el programa.
+
+El siguiente ejemplo muestra la relación entre la velocidad configurada en [Point] y el valor de la Speed-Bar, así como el resultado.
+
+En las dos situaciones siguientes, la velocidad de [Point] está configurada en 73% y la aceleración en 10%.
+
+La velocidad final depende de la posición de la Speed-Bar. Aquí se muestran como ejemplo dos casos: 50% y 100%.
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Control de la barra de velocidad (Speed Bar Control)
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+El usuario puede controlar la Speed-Bar de la UI haciendo clic directamente en ella. También puede controlarse con <Speed Bar Control>, función subordinada de [Set].
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+### 1.3 Factores de velocidad y aceleración (Override)
+
+Con <Speed-Override> y <Acceleration-Override>, funciones subordinadas de [Set], el usuario puede configurar a la vez los factores de velocidad y aceleración de un tramo del programa.
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+### 1.4 Velocidad y aceleración fijas (Fixed Vel/Acc)
+
+El usuario puede aplicar de forma global (forzada) la velocidad/aceleración que desee, con independencia de los valores configurados en cada [Point]. En este caso, los valores no se introducen en porcentaje (%), sino en unidades físicas (Physical Unit).
+
+Los valores de velocidad/aceleración especificados con esta función se aplican de forma forzada, sin tener en cuenta los porcentajes configurados en cada [Point].
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+Los valores iniciales de 'Speed' y 'Acc.' están configurados en 45% y 30%, respectivamente. En cada paso, el valor de la Speed-Bar puede cambiarse a 10%, 50%, etc. Sin embargo, como la velocidad de las articulaciones se ha configurado por separado, el cambio de la Speed-Bar no le afecta. Esta opción permite controlar la velocidad/aceleración de las articulaciones mediante valores numéricos concretos. Es decir, la velocidad y la aceleración articulares/lineales son independientes de la Speed-Bar, que se aplica en la última fase del programa.
+
+[Figura: Control de la barra de velocidad (Speed Bar Control)]
+
+Ejemplo 1006
+
+## 2. Paso a paso: comparar velocidades cambiando el valor de la Speed-Bar
+
+Compruebe cómo varía la velocidad final al ejecutar el mismo programa cambiando solo el valor de la Speed-Bar.
+
+[Figura: Vídeo 1 sobre el significado de la velocidad/aceleración en [Point]]
+
+[Figura: Vídeo 2 sobre el significado de la velocidad/aceleración en [Point]]
+
+En ambos vídeos, la velocidad configurada en [Point] es la misma, pero la velocidad final calculada varía según el valor de la Speed-Bar.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/collision_stop_mode
+8.8.17 Modo de parada del robot tras detectar una colisión (Collision Stop Mode)
+
+# Modo de parada del robot tras detectar una colisión (Collision Stop Mode)
+
+[Figura]
+
+Permite elegir cómo actúa el robot al detectar una colisión externa. Hay tres opciones.
+
+- Parada normal (General Stop) : tras detectar la colisión, la trayectoria se pone en pausa en ese mismo lugar.
+- Parada con evasión (Evasion Stop): tras detectar la colisión, el robot se mueve ligeramente en la dirección que evita la fuerza externa y después pone en pausa la trayectoria.
+El grado de evasión puede ser Normal, Smallest, Small, Big o Biggest.
+- Parada con guiado manual (Free Drive Stop): tras detectar la colisión, el brazo robótico cambia al estado de guiado manual durante un tiempo determinado, que puede ser de 0.8 segundos o 1.6 segundos.
+Tiene el mismo significado físico que el ‘modo de protección de la detección de colisiones’ (Action after Collision) de Setup-Cobot.
+
+## 1. Descripción detallada
+
+### 1.1 Tres modos de parada tras una colisión
+
+Permite elegir cómo actúa el robot después de detectar una colisión externa. Hay tres opciones.
+
+1. **General Stop**: el robot se pone en pausa al detectar una colisión.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: tras detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+#### General Stop
+
+El robot se pone en pausa al detectar una colisión.
+
+[Figura: Modo de parada del robot tras detectar una colisión (Collision Stop Mode)]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+
+[Figura: Modo de parada del robot tras detectar una colisión (Collision Stop Mode)]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Al detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+[Figura: Modo de parada del robot tras detectar una colisión (Collision Stop Mode)]
+
+[Figura: Modo de parada del robot tras detectar una colisión (Collision Stop Mode)]
+
+Es imprescindible configurar el peso; de lo contrario, es muy probable que el robot caiga en la dirección de la gravedad.
+
+### 1.2 Modo de protección de la detección de colisiones
+
+Función que configura cómo se detiene el robot al detectar una colisión.
+
+Según el entorno de uso, puede configurarse para que el robot **se detenga inmediatamente**, se aleje una distancia determinada en la **dirección contraria** a la colisión y se detenga, o **cambie al modo de guiado manual**.
+
+- **Ruta de configuración**: Set-up → Cobot → modo de protección de la detección de colisiones
+- **Tipos**: parada normal, parada con evasión, parada con guiado manual
+
+### 1.3 Guía para elegir el modo de protección
+
+| Modo | Características | Entorno recomendado |
+|---|---|---|
+| Parada normal | Parada inmediata | Tareas de automatización generales |
+| Parada con evasión | Se detiene después de moverse en la dirección contraria | Espacios no estrechos en los que deba eliminarse la interferencia tras la colisión |
+| Parada con guiado manual | Cambio a Free Drive | Cuando el operario debe ajustar la posición manualmente |
+
+Ejemplo 1017
+
+## 2. Paso a paso: cambiar el modo de parada tras una colisión
+
+Los tres modos anteriores pueden elegirse en dos lugares: en Setup y en el programa. En Setup se define el valor predeterminado; en el programa, el cambio solo se aplica durante la ejecución.
+
+### 2.1 Configuración en Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figura: Modo de parada del robot tras detectar una colisión (Collision Stop Mode)]
+
+### 2.2 Configuración en el programa
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figura: Modo de parada del robot tras detectar una colisión (Collision Stop Mode)]
+
+[CONSEJO]
+Al finalizar el programa, se restablece la configuración predeterminada.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Ejemplo 5016
+
+## 3. Paso a paso: comprobar la reacción del robot en cada modo de protección
+
+**Función utilizada:** Set-up › Cobot
+
+En la pantalla Cobot de Set-up, cambie el modo de protección de la detección de colisiones y compruebe cómo se detiene el robot en caso de colisión.
+
+### 3.1 Parada normal (General Stop)
+
+Al detectar una colisión, el robot se detiene en la posición actual.
+
+- Es el modo de protección más básico
+
+[Figura: Vídeo del movimiento]
+
+### 3.2 Parada con evasión (Evasion Stop)
+
+Al detectar una colisión, el robot se mueve una distancia determinada en la **dirección contraria** a la colisión y se detiene.
+
+- Smallest: evasión mínima
+- Small: evasión pequeña
+- Normal: evasión predeterminada
+- Big: evasión grande
+- Biggest: evasión máxima
+
+※ Cuanto mayor es la distancia de evasión, más se aleja el robot del punto de colisión antes de detenerse.
+
+[Figura: Vídeo del movimiento]
+
+### 3.3 Parada con guiado manual (Free Drive Stop)
+
+Al detectar una colisión, transcurrido un tiempo determinado, el robot cambia al modo de guiado manual.
+
+En este modo, el operario puede mover el robot con la mano para cambiar su posición.
+
+- Parada con guiado manual (0.8 sec)
+- Parada con guiado manual (1.6 sec)
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_shift
+8.8.18 Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)
+
+# Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)
+
+[Figura]
+
+Función que permite desplazar (Shift) temporalmente el origen del sistema de coordenadas del usuario.
+
+Configure el número del sistema de coordenadas del usuario que desea desplazar y la distancia de Shift, y seleccione respecto a qué sistema de coordenadas se aplicará esa distancia.
+
+Ejemplo 2018
+
+## 1. Paso a paso: desplazar el origen del sistema de coordenadas del usuario
+
+Hay dos formas de mover el sistema de coordenadas del usuario: temporalmente, solo mientras se ejecuta el programa, o de forma permanente, introduciendo los valores directamente en Setup. Practicaremos ambas en ese orden.
+
+**Función utilizada:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 1.1 Desplazamiento temporal: User Coordinate Shift
+
+[Figura: Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)]
+
+Esta función mueve temporalmente el origen del sistema de coordenadas del usuario.
+
+1. Seleccione el número del sistema de coordenadas del usuario que desea mover.
+2. Seleccione el sistema de coordenadas de referencia para la distancia de desplazamiento.
+3. Configure la distancia de desplazamiento.
+
+[Figura: Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)]
+
+En el programa de la izquierda de la figura anterior, "my_project_250917", el Move L n.º 1 y el Move L n.º 2 tienen el mismo punto. Sin embargo, al pasar por el recuadro rojo (User Coordinate Shift), el sistema de coordenadas del usuario n.º 0 del Move L n.º 2 se desplaza +100 en el eje Z respecto al sistema de coordenadas base.
+
+[Figura: Vídeo del movimiento]
+
+### 1.2 Desplazamiento permanente: introducción directa de las coordenadas
+
+[Figura: Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)]
+
+Esta función permite introducir directamente los valores del sistema de coordenadas del usuario.
+
+Es decir, se pueden especificar y aplicar los valores deseados sin enseñar el sistema de coordenadas del usuario.
+
+Por ejemplo, si desea mover el sistema de coordenadas del usuario n.º 0, ya configurado, solo en la dirección del eje Y, basta con introducir el offset Y deseado.
+
+Esta función se encuentra en Set-up › Inbox/Frame › User Coordinate.
+
+[Figura: Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)]
+
+1. Seleccione el método 2.
+2. Seleccione el sistema de coordenadas del usuario que desea modificar.
+3. Introduzca los valores que desea establecer para el sistema de coordenadas del usuario.
+
+Con este procedimiento, pueden introducirse directamente los valores del sistema de coordenadas del usuario sin enseñarlo.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/after_collision_detect
+8.8.19 Flujo del programa tras detectar una colisión (After Collision Detect)
+
+# Flujo del programa tras detectar una colisión (After Collision Detect)
+
+[Figura]
+
+Permite elegir el flujo del programa después de detectar una colisión externa. De forma predeterminada, el programa se pone en pausa tras la detección.
+
+En ese caso, aparece una ventana de aviso de colisión y se ponen en pausa el programa y los Thread. Si desea que el programa finalice tras detectar una colisión, seleccione con esta función la opción Program Stop State.
+
+- Program Pause State : el flujo del programa se pone en pausa después de detectar una colisión externa.
+- Program Stop State : el flujo del programa se detiene después de detectar una colisión externa.
+
+## 1. Descripción detallada
+
+### 1.1 Modo de protección de la detección de colisiones
+
+Función que configura cómo se detiene el robot al detectar una colisión.
+
+Según el entorno de uso, puede configurarse para que el robot **se detenga inmediatamente**, se aleje una distancia determinada en la **dirección contraria** a la colisión y se detenga, o **cambie al modo de guiado manual**.
+
+- **Ruta de configuración**: Set-up → Cobot → modo de protección de la detección de colisiones
+- **Tipos**: parada normal, parada con evasión, parada con guiado manual
+
+### 1.2 Guía para elegir el modo de protección
+
+| Modo | Características | Entorno recomendado |
+|---|---|---|
+| Parada normal | Parada inmediata | Tareas de automatización generales |
+| Parada con evasión | Se detiene después de moverse en la dirección contraria | Espacios no estrechos en los que deba eliminarse la interferencia tras la colisión |
+| Parada con guiado manual | Cambio a Free Drive | Cuando el operario debe ajustar la posición manualmente |
+
+### 1.3 Tres modos de parada tras una colisión
+
+Permite elegir cómo actúa el robot después de detectar una colisión externa. Hay tres opciones.
+
+1. **General Stop**: el robot se pone en pausa al detectar una colisión.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: tras detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+#### General Stop
+
+El robot se pone en pausa al detectar una colisión.
+
+[Figura: Flujo del programa tras detectar una colisión (After Collision Detect)]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+
+[Figura: Flujo del programa tras detectar una colisión (After Collision Detect)]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Al detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+[Figura: Flujo del programa tras detectar una colisión (After Collision Detect)]
+
+[Figura: Flujo del programa tras detectar una colisión (After Collision Detect)]
+
+Es imprescindible configurar el peso; de lo contrario, es muy probable que el robot caiga en la dirección de la gravedad.
+
+Ejemplo 5016
+
+## 2. Paso a paso: comprobar la reacción del robot en cada modo de protección
+
+**Función utilizada:** Set-up › Cobot
+
+En la pantalla Cobot de Set-up, cambie el modo de protección de la detección de colisiones y compruebe cómo se detiene el robot en caso de colisión.
+
+### 2.1 Parada normal (General Stop)
+
+Al detectar una colisión, el robot se detiene en la posición actual.
+
+- Es el modo de protección más básico
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 Parada con evasión (Evasion Stop)
+
+Al detectar una colisión, el robot se mueve una distancia determinada en la **dirección contraria** a la colisión y se detiene.
+
+- Smallest: evasión mínima
+- Small: evasión pequeña
+- Normal: evasión predeterminada
+- Big: evasión grande
+- Biggest: evasión máxima
+
+※ Cuanto mayor es la distancia de evasión, más se aleja el robot del punto de colisión antes de detenerse.
+
+[Figura: Vídeo del movimiento]
+
+### 2.3 Parada con guiado manual (Free Drive Stop)
+
+Al detectar una colisión, transcurrido un tiempo determinado, el robot cambia al modo de guiado manual.
+
+En este modo, el operario puede mover el robot con la mano para cambiar su posición.
+
+- Parada con guiado manual (0.8 sec)
+- Parada con guiado manual (1.6 sec)
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+Ejemplo 1017
+
+## 3. Paso a paso: cambiar el modo de parada tras una colisión
+
+Los tres modos anteriores pueden elegirse en dos lugares: en Setup y en el programa. En Setup se define el valor predeterminado; en el programa, el cambio solo se aplica durante la ejecución.
+
+### 3.1 Configuración en Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figura: Flujo del programa tras detectar una colisión (After Collision Detect)]
+
+### 3.2 Configuración en el programa
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figura: Flujo del programa tras detectar una colisión (After Collision Detect)]
+
+[CONSEJO]
+Al finalizar el programa, se restablece la configuración predeterminada.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_box_d_out
+8.8.20 Control temporal de las salidas de la caja de control (Disable Box D.out)
+
+# Control temporal de las salidas de la caja de control (Disable Box D.out)
+
+[Figura]
+
+Función que desactiva temporalmente las salidas digitales de la caja de control. Con este comando Set pueden ignorarse los comandos de salida digital de un tramo determinado sin necesidad de borrarlos del programa.
+
+Puede utilizarse para pruebas de desarrollo, entre otros fines, y sus opciones permiten desactivar/activar las salidas por tramos del programa.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_projection
+8.8.21 Fijación de la posición XYZ en movimientos de la familia L (XYZ Projection)
+
+# Fijación de la posición XYZ en movimientos de la familia L (XYZ Projection)
+
+[Figura]
+
+Función que fija las coordenadas de posición de destino de los movimientos de la familia Move L (p. ej., Move L, Move PB o Circle). Al seleccionar el valor que se fijará y el sistema de coordenadas de referencia, esa configuración se aplica a todos los movimientos de la familia Move L.
+
+Por ejemplo, si se selecciona el sistema de coordenadas base (Global) y se selecciona/introduce 100mm en el eje Z, la altura Z de todas las coordenadas de destino/configuradas pasa a ser de 100mm.
+
+Como función de Set, también puede activarse/desactivarse en cada tramo del programa. Para desactivarla, seleccione None en el sistema de coordenadas.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/orientation_align
+8.8.22 Fijación de la rotación en movimientos de la familia L (Orientation Align)
+
+# Fijación de la rotación en movimientos de la familia L (Orientation Align)
+
+[Figura]
+
+Función que fija las coordenadas de rotación de destino (RX, RY, RZ) de los movimientos de la familia Move L (p. ej., Move L, Move PB o Circle). La rotación de la familia Move L queda fijada en la del punto seleccionado.
+
+Como función subordinada de Set, puede activarse o desactivarse por tramos del programa, y resulta útil para unificar a la vez la rotación del TCP.
+
+## 1. Descripción detallada
+
+### 1.1 Procedimiento de configuración
+
+[Figura: Fijación de la rotación en movimientos de la familia L (Orientation Align)]
+
+1. Vaya a Make › Setting.
+2. Seleccione Orientation Alignment.
+3. Seleccione el eje del TCP (X, Y, Z).
+4. Seleccione el sistema de coordenadas (Global, User 0~2, User Input).
+5. Seleccione el eje de destino (±X, ±Y, ±Z).
+6. Haga clic en el botón Alignment.
+El eje del TCP seleccionado se alinea con el eje de destino. Durante este proceso el robot se mueve realmente, y **el programa debe estar en Real Robot Mode.**
+
+Ejemplo 3007
+
+## 2. Paso a paso: alinear la herramienta con el eje de destino
+
+Realice la configuración en el orden anterior, pulse el botón Alignment y compruebe cómo se mueve el robot para alinear la herramienta.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_align).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_config
+8.8.23 Configuración temporal del sistema de coordenadas del usuario (User Coordinate Config)
+
+# Configuración temporal del sistema de coordenadas del usuario (User Coordinate Config)
+
+[Figura]
+
+Función que permite cambiar temporalmente la configuración del sistema de coordenadas del usuario. Seleccionando 3 puntos, puede cambiarse en mitad del flujo del programa.
+
+Como es una función subordinada de Set, al finalizar el programa el sistema de coordenadas del usuario vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_shift
+8.8.24 Desplazamiento de la posición del punto de destino (XYZ Shift)
+
+# Desplazamiento de la posición del punto de destino (XYZ Shift)
+
+[Figura]
+
+Función que permite cambiar temporalmente el punto de destino. Puede seleccionarse el sistema de coordenadas base/de la herramienta/del usuario e introducirse el desplazamiento respecto al punto de destino.
+
+Elija si el cambio se aplica solo a la familia Move L o a las familias Move L y Move J. Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_shift2
+8.8.25 Desplazamiento de la posición del punto de destino (XYZ Shift2)
+
+# Desplazamiento de la posición del punto de destino (XYZ Shift2)
+
+[Figura]
+
+Función que permite cambiar temporalmente el punto de destino. Puede seleccionarse el sistema de coordenadas base/de la herramienta/del usuario e introducirse el desplazamiento respecto al punto de destino.
+
+Este desplazamiento solo se aplica a la familia Move L y admite valores tanto para la posición XYZ como para la rotación. Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/vibration_sensor
+8.8.26 On/Off de la detección del sensor de vibración (Vibration sensor)
+
+# On/Off de la detección del sensor de vibración (Vibration sensor)
+
+[Figura]
+
+Función que excluye de la detección de colisiones las detecciones debidas a vibraciones. Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/digital_input_simulation
+8.8.27 Simulación de señales de entrada digital (Digital Input Simulation)
+
+# Simulación de señales de entrada digital (Digital Input Simulation)
+
+[Figura]
+
+Función que introduce señales virtuales mediante simulación. Configure el estado de los puertos para obtener la entrada deseada.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/program_flow_control
+8.8.28 Control del flujo del programa (Program Flow Control)
+
+# Control del flujo del programa (Program Flow Control)
+
+[Figura]
+
+Función que permite poner en pausa y reanudar el programa en ejecución sin utilizar alarmas ni funciones especiales de I/O.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/high_acceleration_mode
+8.8.29 Modo de alta aceleración (High Acceleration Mode)
+
+# Modo de alta aceleración (High Acceleration Mode)
+
+[Figura]
+
+El modo de alta aceleración modifica el perfil de aceleración/deceleración para reducir el tiempo que tarda el robot en alcanzar la velocidad deseada.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/motion_time_constraints
+8.8.30 Restricción del tiempo de movimiento (Motion Time Constraints)
+
+# Restricción del tiempo de movimiento (Motion Time Constraints)
+
+[Figura]
+
+Función que fija en el valor introducido el tiempo que tarda el robot en ir de un punto a otro dentro de una función de movimiento.
+
+El tiempo puede aumentarse, pero no reducirse. Debe introducirse un valor igual o superior a 0.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/high_sensitivity_coll_detect
+8.8.31 Detección de colisiones de alta sensibilidad (High Sensitivity Coll. Detect)
+
+# Detección de colisiones de alta sensibilidad (High Sensitivity Coll. Detect)
+
+[Figura]
+
+La detección de colisiones de alta sensibilidad añade 30%p a la sensibilidad existente para detectar las colisiones con mayor sensibilidad.
+
+Resulta un 30% más sensible incluso que la insensibilidad de 0%, la configuración más sensible de la detección de colisiones en Setup.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/micro_offset_value
+8.8.32 Ajuste fino del desplazamiento (Micro offset value)
+
+# Ajuste fino del desplazamiento (Micro offset value)
+
+[Figura]
+
+Permite aplicar un pequeño desplazamiento respecto al sistema de coordenadas deseado. Con esta función puede configurarse temporalmente un desplazamiento de hasta 20 mm.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_shift_6d
+8.8.33 Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)
+
+# Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)
+
+[Figura]
+
+Permite desplazar temporalmente el sistema de coordenadas del usuario. Con esta función pueden modificarse temporalmente su posición y su rotación.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+## 1. Descripción detallada
+
+### 1.1 Características del desplazamiento 6D
+
+- La función **User Coordinate 6D** permite **modificar temporalmente**, durante la ejecución del programa, la posición y la orientación de un sistema de coordenadas del usuario ya configurado.
+- El usuario puede modificar los valores X, Y, Z y las rotaciones Rx, Ry, Rz del sistema de coordenadas del usuario respecto al sistema de coordenadas de referencia seleccionado.
+- El desplazamiento configurado solo se aplica mientras se ejecuta el programa correspondiente; cuando este finaliza, se **restauran** los valores guardados del sistema de coordenadas del usuario.
+
+[Figura: Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)]
+
+Ejemplo) El sistema de coordenadas del usuario n.º 0 se desplaza **50mm en la dirección del eje Z** del sistema de coordenadas Base.
+
+### 1.2 Procedimiento de configuración del desplazamiento 6D
+
+**Función utilizada:** set-User Coordinate Shift 6D
+
+[Figura: Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)]
+
+Haga clic en el icono [set] en la página [Make].
+
+En las propiedades, seleccione [User Coordinate Shift 6D].
+
+[Figura: Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)]
+
+1. Seleccione el sistema de coordenadas del usuario al que se aplicará el desplazamiento durante la ejecución del programa.
+2. Seleccione el sistema de coordenadas de referencia del desplazamiento.
+3. Introduzca el desplazamiento deseado y pulse el botón [Aplicar].
+
+Ejemplo 2024
+
+## 2. Paso a paso: desplazarse -100mm en el eje Z y trazar el mismo rectángulo
+
+Al mover el sistema de coordenadas del usuario con la configuración anterior, puede repetirse el mismo movimiento en otra posición sin volver a enseñar los puntos. Lo comprobaremos con una trayectoria cuadrada.
+
+### 2.1 Creación del programa
+
+Cree una trayectoria cuadrada respecto al sistema de coordenadas del usuario n.º 0.
+
+Después, copie y pegue los mismos comandos Move L y aplique **User Coordinate Shift 6D**: se dibujará un cuadrado del mismo tamaño en la **posición desplazada -100mm en la dirección del eje Z** respecto al sistema de coordenadas del usuario.
+
+[Figura: Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)]
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d).

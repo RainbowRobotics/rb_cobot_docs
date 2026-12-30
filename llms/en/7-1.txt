@@ -1,0 +1,473 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/icons_and_action_screen
+7.1 Icons & Action Screen
+
+# Icons and Action Screen
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/icons_and_action_screen_items/make
+7.1.1 Make
+
+# Make
+
+Description of components in Make screen display
+
+[Figure]
+
+| Num | Description |
+| ① | Show the program list in tree form. |
+| ② | Shows the angle of each joint of the robot arm and the Cartesian coordinate position of the TCP. |
+| ③ | TCP Jog: can change the Cartesian coordinate position. (base/tool/user defined coordinate system Selectable) / Joint: Jog: can change the angle of each joint. |
+| ④ | Button to switch to Simulation or Real mode. / ※Real mode must be selected to drive the real robot arm. |
+| ⑤ | Can import saved projects and create new projects. |
+| ⑥ | Starts or stops the program and exists Motion Speed Adjustment Bar. |
+| ⑦ | Various editing tools are located, such as Copy/Paste/Annotations. |
+| ⑧ | Various program functions (command/action) are deployed. / Click the arrow on the right to include more functions. |
+| ⑨ | Determines Jog Method – either Smooth Mode or Tick Mode. |
+
+[TIP]
+
+- Teaching: programming RB’s motion by means of moving the robot by hand
+- TCP (Tool Center Point): The point defined for the tool center point within the robot’s base coordinate system. It may also be the origin of the end-effector.
+
+[Figure: Basic View Mode]
+
+[Figure: Icon Extended View Mode]
+
+[Figure: Program-only Mode]
+
+## 1. Teaching Icon (Function Icon, Make screen)
+
+| Icon | Description |
+| [Figure] | You can set the movement methods for the robot arm for teaching. / There are two types of movements: Move J, / which moves each joint to the specified target joint angles, / and Move L, which moves the TCP linearly to the specified target TCP values. / Additionally, there are four other movements that can be applied based on / these two basic movements: Move JB, Move PB, Move JL, / Move ITPL, and Move Pro, making a total of seven built-in movements. |
+| [Figure] | This feature allows you to input the target values as sub-items of the movements. / For Move J and Move JB, the target values are the joint angle values. / For Move L, Move PB, Move JL, Move Pro, and Move ITPL, the target values are / the orthogonal coordinates of the TCP (x, y, z, rx, ry, rz). |
+| [Figure] | In addition to the Move, there is a feature specifically for circular motion. / It includes a mode for drawing an arc by specifying a starting point / and two additional points, forming an arc that passes through all three points. / There is also a mode that allows you to draw a circle by setting a center point / and a rotation axis. |
+| [Figure] | This is a function that can be used by storing certain posture/position information / as a variable and then referring to (calling) another motion function. / However, this function itself does not move to that position. |
+| [Figure] | This is the pin joint feature used to store and assign specific joint angle values as variables. / It does not move to the specified location. / Instead, the joint angle values are saved as variables and can be referenced (called) / in other motion functions for use. |
+| [Figure] | This function moves the robot to either the starting position of the program or / the zero position of the robot's joints. / The movement method can be chosen between Move J and Move L. |
+| [Figure] | This function allows the robot to wait for a specified condition or amount of time. / There are 5 modes available: / waiting for a specified time, waiting while a condition is true, / ending the wait when a condition becomes true, / waiting while an input condition is true, and / ending the wait when an input condition becomes true. |
+| [Figure] | This feature helps organize program commands into modules by grouping them under sub-items. / Each folder can be named differently, making it easier to manage the program. |
+| [Figure] | This icon allows a user to add a comment or memo to the program. |
+| [Figure] | This function allows for program termination and the display of an alarm pop-up message. / There are four options: terminate the program, terminate only the sub-program, / terminate only the folder's sub-programs, and display an alarm pop-up message. |
+| [Figure] | This is the Debug function for internal value debugging. / There are two options: Debug Pop-up and User Log. / The Debug Pop-up allows you to check specific variable values or / internal parameters by requesting them in a pop-up format. / The User Log lets you leave a string or string variable in the log system. / However, logging too frequently may affect the system. |
+| [Figure] | The user input function pauses during program execution to allow users to change / the value of a variable/arrangement/point/character/global/ROM by entering it. / You can change the value, ignore it, and skip it, depending on your situation. |
+| [Figure] | This function is for controlling external axis in addition to the robot. / Up to 6 can be added. |
+| [Figure] | This icon is used to create a conditional statement. / A user can generate separate motion program branches depending on conditions using If, Else if, and Else. |
+| [Figure] | This icon is used to create another type of conditional statement. For the Switch statement, a user defines each case. |
+| [Figure] | This feature includes the Pre Program, which executes the contents only once at the beginning, and the Post Program, / which defines functions to be performed after the program ends. / In cases where the program runs continuously, such as in Play mode, the Pre Program content is executed only once. / For one-time commands like variable declaration or communication setup, you can manage them under the Pre Program. / The functions declared under the Post Program are executed sequentially after the program ends. / Motion-related commands cannot be used in the Post Program. |
+| [Figure] | This is the Set function. It allows you to configure various setting parameters / that are typically set in the Setup menu directly within the program. / You can change specific setting parameters during program execution. |
+| [Figure] | The TCP setting function allows you to temporarily change the TCP value / during program execution by loading a pre-saved TCP value. / TCP values can be saved in advance in the Tool List on the Setup page. |
+| [Figure] | This manual operation feature allows you to pause the program and / perform direct teaching during its execution. |
+| [Figure] | It is a function to operate the robot joint and the external axis at the same time. |
+| [Figure] | This is a loop function. It repeats the sub-program based on a specified condition or number of times. / There are four modes: / repeating a set number of times, repeating while a condition is true, / the Do While function (executes at least once and continues while the condition is true), / and ending the loop when the condition becomes true. |
+| [Figure] | This function forcefully breaks out of a loop. It is used under the repeat function, / and even if a specific condition is declared for the loop, / using the break function allows you to exit the loop early. / Additionally, the continue function moves the program flow to the top of the loop, / the program logic jump function allows you to jump to a logic point marked with Here, / and there is also a function to jump to a folder or the logic jump destination. |
+| [Figure] | This is the thread function, which includes two options: / adding a general/non-stop thread and calling an event thread. / There are five thread properties: general thread, non-stop thread, non-stop thread 2, / event general thread, and event non-stop thread. / The sub-items of the thread function run in parallel with the main program. / However, motion-related commands cannot be placed under the thread function. |
+| [Figure] | The G-code function is available when a G-code file is placed in the specified folder. / The robot will execute the path defined by the G-code. |
+| [Figure] | This is a function to replay a recorded motion using the motion recording feature. / The motion recorded via direct teaching can be replayed using either the J or L type with this feature. |
+| [Figure] | This function adjusts the TCP position based on feedback from the welding current via analog input signals. / The user must adjust the current/voltage signal according to the analog input range (0~10V) provided by Rainbow. |
+| [Figure] | This function automatically generates predefined motions. / Multiple predefined motions are available, and you can modify the parameters to create the desired motion. |
+| [Figure] | This command controls the digital output of the control box. There are seven functions: / individual output, bit combination output, signal toggle output, full signal output, / unit pulse output, pulse width modulation (PWM), and condition-based output. / The selected signal is output through the chosen port among the 16 ports available. / Each port can be set to High, Low, or Bypass signals. |
+| [Figure] | This command controls the analog output of the control box. / The selected voltage is output through the chosen port among the four analog ports available. / Each port can output a voltage range of 0~10V. / There are two functions: individual analog output and speed-based analog output. |
+| [Figure] | The tool flange has two digital outputs. You can assign signals to these two digital outputs. / Additionally, the voltage level (0V, 12V, or 24V) for the output from the tool flange can be adjusted. |
+| [Figure] | This is the gripper function. Functions for third-party grippers are pre-installed. / By selecting the gripper you wish to use and the function provided by that gripper, / the system helps you easily operate the gripper automatically. |
+| [Figure] | This function is available when an I/O expansion module is added. / You can configure the digital/analog outputs of the I/O expansion module, / which works similarly to the existing digital and analog output functions. |
+| [Figure] | This is a dedicated macro function for arc welding. / It groups functions that can be implemented through common D.out or Wait functions / into a macro format for quick use. / Settings for the arc welder are performed in Setup > Device. |
+| [Figure] | This function is for using digital welders. / After selecting the brand of digital welder to be used, / you can choose the mode and options to easily operate the digital welder. |
+| [Figure] | This is a script function that allows the user to write custom scripts. / It can be used for specific calculations, variable substitution, / and assignment beyond the basic functions. |
+| [Figure] | This is the Assign function for declaring variables, with five types available. / The types include variable for storing single numbers, / array for storing arrays of numbers, / point for storing positional information (x, y, z, rx, ry, rz), / joint for storing joint angle information, and string for storing text. |
+| [Figure] | This function declares variables (single variables, arrays, point variables, etc.) / for real-time monitoring during program execution. / Variables declared in the monitoring function can be observed in real-time / during program execution by clicking the monitor icon on the right side of the Make/Play page. |
+| [Figure] | This function enables RS485/232 output via the tool flange/control box. / You can output in ASCII mode or hex mode. / The communication protocol is set in the Setup > Socket/Serial menu. |
+| [Figure] | This is a socket communication function. / It allows you to open a socket, connect to a specific server, send request messages, / and receive specific data from the server. / Up to five different servers can be connected simultaneously. |
+| [Figure] | This is a Modbus client function. / It allows requesting data from a specific IP/address and retrieving the returned data. / The request interval and format can be specified. / A separate protocol is provided for the Modbus server included with this product. |
+| [Figure] | This function integrates features for using external products like HMI and PLC easily. / You can select the desired product and its specific features for use. |
+| [Figure] | This function allows you to insert a pre-created program file (teaching file) into the current project. / There are three options: sub-program call, copy command content, and switch program. / The sub-program call allows viewing the sub-project without modification. / If modification is necessary, the sub-project must be opened separately. / The copy command content option lets you insert another program file into the current document in an editable form. / Unlike sub-program call, which simply calls the program, / copy command content copies the program in a modifiable format. / The switch program option is used when you want to replace the main program with another project. |
+| [Figure] | This function defines repetitive actions. / It defines the space where the repeated actions will be performed and the actions at each location. / The same actions will be performed at all defined points. / This function is useful for implementing palletizing. |
+| [Figure] | This is a conveyor tracking function. / Once the conveyor speed and direction are set, the sub-actions (L, PB, ITPL, Pro, Circle) / of the conveyor function will be added to the conveyor flow. |
+| [Figure] | This is a force control function. / You can select the direction and coordinate system for the desired force. / Sub-actions under force control will have this force control feature applied automatically. |
+| [Figure] | This is a dedicated function for weaving movements. / Movements like L-series and Circle under weaving are combined with the set weaving options. / The available weaving patterns are Trapezoidal, SineWave, Triangle, C-Wave, and Circle. |
+| [Figure] | This is a dedicated function for weaving movements. / Unlike the existing weaving functions, the reference for weaving is through the TCP coordinate system. / Movements like L-series and Circle under weaving are combined with the set weaving options. / The available weaving patterns are Trapezoidal, SineWave, Triangle, C-Wave, and Circle. |
+| [Figure] | This function is used for welding applications. / It detects the movement of the base material and reflects the movement and direction to proceed with welding. |
+
+## 2. Editing Icon (Left side in Make screen)
+
+| Icon | Description |
+| [Figure] | You can raise or lower commands one space at a time. |
+| [Figure] | Revert the operation to a step before, after, up to 50 times. |
+| [Figure] | It can copy the selected command and you can the copied command to a different location. |
+| [Figure] | It can paste the copied or cut command into the selected location. |
+| [Figure] | It can cut the selected command. This command can be pasted to a different location. |
+| [Figure] | It can delete the selected command. |
+| [Figure] | This is Annotation function. It prevents the selected command from running. / Annotated commands exist in the program but not executed. / If you press the disable button on the annotated command, it is activated. |
+| [Figure] | It can mark the highlight (marking) in the desired program line. / Therefore, you can underline important program lines. / There are two colors, blue and pink. |
+
+## 3. Jog and other utilities (Right side of Make screen)
+
+| Icon | Description |
+| [Figure] | It can move TCP’s position relative to a global coordinate system fixed to the base. |
+| [Figure] | It can move the position of TCP based on the local coordinate system / (tool coordinate system) fixed to TCP. |
+| [Figure] | It can move the position of TCP based on the user-defined coordinate system / (User Coordinate). |
+| [Figure] | It can allow to move each joint of the robot arm separately. |
+| [Figure] | This is a collection of settings such as User coordinate system settings, / automatic TCP find, and other easy-to-use settings with a Jog. / These settings can also be set in the Setup menu by default. |
+| [Figure] | This is a collection of special features which can view status and set-up values / such as I/O status information of the system, / user-coordinate Setting information and current/temperature information of the robot. |
+| [Figure] | It is a window for real-time observation of the values selected variables through / the Monitor function. / In addition to the selected variables, system variables that need to be checked / frequently are also displayed. |
+| [Figure] | This function allows the user to select the UI mode. / Users can select UI mode according to their level and environment. / There are four mode options: Expert Mode, Beginner Mode, / Welding Mode (Analog), and Welding Mode (Digital). |
+
+## 4. System function button
+
+| Icon | Description |
+| [Figure] | This icon is used to move to home screen & another page. / (It is located in the top left.). |
+| [Figure] | This icon is used to power off the UI. / When the tablet PC is connected to the robot, / the robot will also be turned off. / Screen Lock function is included in here. (It is located in the bottom right.). |
+
+[TIP]
+
+- A detailed description of each function is described later.
+:::
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/create_teaching_env
+7.2 Create Teaching Env.
+
+# Create Teaching Environment
+
+Robot teaching (programming) is available only in the Make screen.
+
+Please open the Make screen from the Play or Setup screen via the
+[Figure]  button located at the top of the UI.
+
+It is also possible to move to the Make screen from the Home screen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/create_teaching_env_items/connect_tablet_pc_to_control_box
+7.2.1 Connect Tablet PC to Control Box
+
+# Connect Tablet PC to Control Box
+
+[Figure]  This icon is in the bottom left of each screen.
+
+The robot control box and tablet PC must be connected before teaching.
+
+When this icon is pressed, the following screen is displayed.
+
+[Figure]
+
+Press the ‘Connect’ button to link the tablet PC to the robot control box.
+
+- ‘Connect’ button: Will connects the tablet PC to the robot control box.
+
+CAUTION
+
+- Make sure that the control box is turned on and that the emergency stop switch is turned off.
+
+- If the control box is not on, the light beneath ‘Device Off’ will turn red.
+
+The figure below shows a display when the tablet PC and control box are being connected.
+
+[Figure]
+
+‘Network Connecting’ lights yellow when the tablet PC is trying to connect to the control box.
+
+‘Network Connected’ becomes blue when the table PC and control box are connected properly. The ‘Control’ button is also activated once more.
+
+[Figure]
+
+After ‘Network Connected’, press the ‘Control’ button to activate the robot control system.
+
+- ‘Control’ button: Will initialize the robot arm for operation.
+
+Pressing the activation button initializes the robot arm, bringing it into a controllable state. During this process, the brakes on each joint will release, producing sequential sounds from the robot arm. Once all systems are powered on and connected, all status indicators will turn blue, as shown on the screen below.
+
+[Figure]
+
+[TIP]
+
+- If the robot does not show a blue light indicating successful activation and instead displays a red light, please check the emergency stop switch status, tool load settings, and robot installation angle. Follow the instructions in the popup message to review and adjust the settings and operating conditions as necessary.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/create_teaching_env_items/create_new_project
+7.2.2 Create New Project
+
+# Create New Project
+
+To create a new project, click the 'New' button at the bottom of the Make screen. In the 'Create New Project' screen, select 'Start with an empty project,' and a screen will appear where you can assign a file name.
+
+[Figure]
+
+The default name of a new project is **my_project**.
+
+Please type a name for the new project and press the ‘Save’ button in the dialog.
+
+Note that the new project is not created if the ‘Save’ button is not clicked.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming
+7.3 Teaching (Programming)
+
+# Teaching (Programming)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/ways_to_move_the_robot
+7.3.1 Ways to Move the Robot
+
+# Ways to Move the Robot
+
+There are two ways to drive the robot.
+
+- Direct-Teaching: When a user manually rotates each joint to change the pose of the robot.
+- Jogging: When a user uses the jog buttons in the UI to move the robot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/direct_teaching_gravity_compensation
+7.3.2 Direct-teaching / Gravity Compensation
+
+# Direct-teaching / Gravity Compensation
+
+[Figure]
+
+For ‘Direct-Teaching’, a user must press and hold the mechanical button located on the tool flange.
+
+Pressing this button allows each joint to move freely.
+
+CAUTION
+
+- ‘Direct-Teaching’ can be used only when the robot is initialized and activated.
+
+- The load value in ‘Setup-Tool’ should be set prior to using ‘Direct-Teaching’ when a tool is installed at the tool flange.
+      Without a proper value of the load, ‘Direct-Teaching’ may not work properly.
+
+- In ‘Setup-Interface’, the sensitivity of joint reaction can be adjusted.
+
+- Please ensure that the robot is not moving before using ‘Direct-Teaching’.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/jogging
+7.3.3 Jogging
+
+# Jogging
+
+[Figure]
+
+There are four modes of jogging.
+
+| Mode 1 [Figure] | TCP Movement in the Cartesian coordinate system with respect to the base (global) frame. |
+| Mode 2 [Figure] | TCP Movement in the Cartesian coordinate system with respect to the tool (local) frame. |
+| Mode 3 [Figure] | TCP Movement in the Cartesian coordinate system with respect to the user coordinate frame. |
+| Mode 4 [Figure] | Angular joint movement. |
+
+[Figure]
+
+There two ways to control jogging:
+
+- Smooth: Use for continuous motion of the robot. When the ‘+’ or the ‘-‘ button is pressed and held, the robot moves continuously until the button is released.
+- Tick: Use for discontinuous motion of the robot. The robot will move a specific amount as defined by the user each button click.
+
+[TIP]
+
+- The control method for jogging can be selected via a toggle button located in the top right in ‘Make’ screen.
+
+- In ‘Setup-Interface’, a user can specify the amount of movement for each ‘Tick’ button press.
+
+Or it can be directly changed in pop-up window as below.
+
+[Figure]
+
+[WARNING]
+
+1. Make sure that there are no obstacles or people in the robot’s workspace before the use of jogging.
+2. It is highly recommended to use the ‘Safety Slider’ feature in ‘Setup-Interface’. This feature is deactivated by factory default, so activate it before use.
+:::
+
+[Figure]
+
+[ Jog Mode 1: TCP jog w/ Global coordinate ]
+
+[Figure]
+
+[ Jog Mode 2: TCP jog w/ Local coordinate ]
+
+[Figure]
+
+[ Jog Mode 3: TCP jog w/ User coordinate ]
+
+[Figure]
+
+[ Jog Mode 4: Joint jog w/ joint coordinates ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/real_robot_and_simulation_modes
+7.3.4 Real Robot and Simulation Modes
+
+# Real Robot and Simulation Modes
+
+Two Modes are available for testing the robot’s movement.
+
+[Figure]
+
+- Simulation Mode:
+
+Allows the user to virtually move the robot arm on the UI screen without moving the actual robot.
+
+It is recommended to run simulation mode first for safety reasons before teaching a new motion.
+- Real Robot Mode:
+
+Drives the real robot as displayed on the UI screen.
+
+CAUTION
+
+- Real Robot mode is only available when the robot is connected and activated.
+
+- Simulation mode only requires the provided tablet and the control box. It does not require the robot arm.
+
+- When using Real Robot mode, please make sure that the nearby environment is clear & safe before operating, as the robot will move.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/teaching_robot_movement
+7.3.5 Teaching Robot Movement
+
+# Teaching Robot Movement
+
+    The basic robot teaching functions are
+      [Figure]   Move and
+      [Figure]   Point.
+
+Both icons are on the top bar when using the **Make** screen.
+
+- **Move**: Defines motion property for the robot arm.
+- **Point**: A sub-function of **Move**. Defines a destination position for each movement.
+
+After using the **Move** and **Point** functions in an empty program, the script field in the UI will look like the following.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/difference_between_move_j_and_move_l
+7.3.6 Difference between Move J and Move L
+
+# Difference between Move J and Move L
+
+[Figure]
+
+Move J does not consider the movement trajectory of the terminal (TCP).
+
+It is an operation that only uses the joint angle information of the starting point and the joint angle of the target point.
+
+The driving speed of other joints are adjusted to the joints that require the most driving time.
+
+Move L is a mode that uses inverse kinematics to move the trajectory of the terminal (TCP) linearly from the starting point to the target point.
+
+6 Cartesian coordinate values (x, y, z, Rx, Ry, Rz) are the inputs for the target point value.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/difference_between_move_l_move_pb_and_move_itpl
+7.3.7 Difference between Move L, Move PB, and Move ITPL
+
+# Difference between Move L, Move PB, and Move ITPL
+
+[Figure]
+
+Move L moves in a straight, linear path between the start and destination points.
+
+The arm will arrive at each sequential arrival Point, stop, and then continue to the next Point.
+
+Move PB starts at the initial Point, uses each intermediate Point as a waypoint, then stops at the final Point.
+
+The arm will not stop at the specified waypoints.
+
+Instead, it will arc around each point according to the blend distance, and then continue without stopping.
+
+Move ITPL, the points other than the arrival point move to the waypoint, creating a trajectory that passes exactly through the waypoint.
+
+The trajectory is created without stopping and a separate speed setting is possible for each waypoint.
+
+CAUTION
+
+- The five linear motion commands (Move L, Move PB (Formerly Move LB), Move JL, Move ITPL, Move Pro) move the robot using inverse kinematics calculations.
+
+      Therefore, movement may be limited in singularity positions where inverse kinematics calculations are not possible.
+
+- Certain joints may move faster or be restricted in motion while in the dead zone of the robot.
+
+      Further information about dead zones can be found in Section 1.7.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/changing_move_function_commands
+7.3.8 Changing Move Function Commands
+
+# Changing Move Function Commands
+
+When the Move Function is used for the first time in a program, the program tree will be created as shown below. By default, the Move function is set to Move J.
+
+[Figure]
+
+Click Move J in order to change the Move command type. A popup will appear as shown below.
+
+[Figure]
+
+Select the desired movement type and click close to change the movement type.
+
+An example of a teaching program is shown below.
+
+[Figure]
+
+| Move J, Move JB |
+| The arm moves to the joint angle configuration contained within each Point. Each angle value is relative to the base position. / ※ Since the robot arm consists of six joints, the Move J and Move JB functions will move all six joints based on the configuration contained within each Point. |
+| Move L, Move PB (formerly Move LB), Move JL, Move ITPL, Move Pro |
+| The arm moves relative to or directly to a target TCP position contained within each Point. Each Point determines a target location within the Cartesian coordinate system for the TCP to pass through. / ※ Since the Cartesian coordinate system consists of six values (x, y, z, Rx, Ry, Rz), all six values will need to be set as subitems of Move L, Move PB, Move JL, Move ITPL and Move Pro. |
+
+## 1. Details
+
+### 1.1 End a motion partway with Finish At
+
+<Finish At> is used to end a motion on a certain condition before the motion command is complete.
+
+[Figure: Finish at input box in the Point settings window]
+
+Under the [Point] function there is an input box for the <Finish At> function.
+
+If you leave this item empty, <Finish At> is not used. If you enter a condition, <Finish At> is enabled.
+
+When Finish At is not used
+
+(When the item is left empty)
+
+The motion ends after the robot reaches the target point originally set, then the next command runs.
+
+[Figure: Path that moves to the target point]
+
+When Finish At is used
+
+(When a condition is entered)
+
+When the Finish At condition occurs, the motion ends even before the robot reaches the target point, and the next command runs.
+
+If the condition does not occur during the motion, the next command runs after the robot reaches the target point normally.
+
+[Figure: Path that ends because an event occurs during the movement]
+
+**<Finish at>**
+
+Enter the condition for using <Finish At> here.
+
+[Figure: Finish at and Stopping time input boxes]
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+**<Stopping time>**
+
+Sets the time taken to end the motion when a <Finish At> event occurs.
+
+For example, if you enter 0 seconds, the robot stops immediately (sudden stop).
+
+Example 1007
+
+## 2. Try it: End a motion when a signal comes in
+
+Put the condition above in a Point, run it, and check that the motion ends before the robot reaches the target point.
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_finishat).

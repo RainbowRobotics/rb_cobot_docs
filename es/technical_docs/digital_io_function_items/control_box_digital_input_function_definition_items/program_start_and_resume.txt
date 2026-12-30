@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/program_start_and_resume
+
+# Ejecución y reanudación del programa
+
+## 10.16.1.11 R=Point Add
+
+Añade la posición actual del brazo robótico como un punto dentro de la función Move.
+
+(flanco ascendente)
+
+## 10.16.1.12 R=Start Program (Repeat)
+
+En reposo: inicia la ejecución repetida del programa cargado actualmente.
+
+En pausa: reanuda el programa.
+
+(flanco ascendente)
+
+## 10.16.1.13 R=Approach to Begin
+
+Se mueve a la posición inicial (Home-pos) definida en el programa cargado actualmente.
+
+(flanco ascendente)
+
+## 10.16.1.14 R=Program Resume
+
+Reanuda el programa en pausa.
+
+(flanco ascendente)
+
+## 10.16.1.15 H=Quick Freedrive Change
+
+Función que activa el bloqueo de los servos al salir del modo de guiado manual.
+
+(estado High)
+
+## 10.16.1.16 R=Pause / F=Resume Program
+
+R=Pone en pausa el programa.
+
+F=Reanuda el programa.
+
+## 10.16.1.17 F=Pause / R=Resume Program
+
+F=Pone en pausa el programa.
+
+R=Reanuda el programa.
+
+## 10.16.1.18 H=Speed 100% / F=0%
+
+H=Ajusta la barra de velocidad al 100%.
+
+F=Ajusta la barra de velocidad al 0%.
+
+## 10.16.1.19 R=Load Default Program
+
+Carga el programa configurado como programa predeterminado.
+
+(flanco ascendente)
+
+## 10.16.1.20 F=Robot Arm Power Down
+
+Desconecta la alimentación de CC aplicada al brazo robótico.
+
+(flanco descendente)

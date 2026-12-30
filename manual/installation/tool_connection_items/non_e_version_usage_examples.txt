@@ -1,0 +1,39 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/tool_connection_items/non_e_version_usage_examples
+
+# Non-E Version Usage Examples
+
+- The image shown below illustrates how to turn on/off a load with 12V or 24V. The voltage level can be specified in the Tool Out block.
+
+[Figure]
+
+[TIP]
+It is strongly recommended to use a diode to protect the tool using an inductive load.
+
+[Figure]
+
+- The tools digital inputs use PNP and pull-down resistors. Therefore, when the input port is not connected (floating), the corresponding input port is read as low (0). Electrical specifications are as follows.
+
+| - | Min | Nominal | Max | Unit |
+| Input Voltage | 0 | - | 24 | V |
+| Logic Low-Voltage | - | - | 9 | V |
+| Logic High-Voltage | 10 | - | - | V |
+
+- The figure shown below illustrates how to use the digital input for a simple switch.
+
+[Figure]
+
+- The tool analog input measures the voltage in a non-differential manner. The measurement categories are as follows.
+
+| - | Min | Nominal | Max | Unit |
+| Input Voltage | 0 | - | 10 | V |
+| Resolution | - | 12 | - | bit |
+
+- The figure below shows how to connect an analog sensor with non-differential voltage output characteristics to the tool flange.
+
+[Figure]
+
+- The figure below shows how to connect an analog sensor with differential voltage output characteristics to the tool flange.
+
+Connecting the negative output of the sensor to GND (ground) works the same as the non-differential light sensor.
+
+[Figure]

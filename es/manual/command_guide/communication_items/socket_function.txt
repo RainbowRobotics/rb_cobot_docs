@@ -1,0 +1,302 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/socket_function
+
+# Función Socket (comunicación por socket)
+
+[Figura]
+
+Función para la comunicación por socket. Permite abrir un socket para conectarse a un servidor, enviarle mensajes de solicitud y recibir datos de él.
+
+La comunicación por socket admite la conexión con hasta 5 servidores distintos. La IP de la caja de control para la comunicación por socket puede configurarse en la pestaña Socket/Serial de la pantalla Setup.
+
+La función Socket ofrece las 6 funciones siguientes.
+
+[Figura]
+
+[Figura]
+
+- Close: cierra el socket.
+- Open : abre el socket y se conecta al servidor.
+- Read ASCII Variable : lee un número de la cadena recibida del servidor y lo guarda en una variable de tipo variable.
+- Read ASCII Array : lee una matriz de la cadena recibida del servidor y la guarda en una variable de tipo array.
+- Read String : lee la cadena recibida del servidor y la guarda en una variable de tipo string.
+- Send String : envía al servidor la cadena especificada.
+- Clear Buffer : vacía el búfer.
+
+## 1. Descripción detallada
+
+### 1.1 Descripción de la función Socket
+
+La función [Socket] se utiliza para intercambiar datos con otro sistema mediante la comunicación TCP/IP.
+
+La caja de control del robot puede funcionar como servidor o como cliente en la comunicación por socket.
+
+El icono de [Socket] es el siguiente.
+
+[Figura: Función Socket (comunicación por socket)]
+
+Al hacer clic en él, se inserta la función [Socket] en el árbol del programa, como se muestra a continuación.
+
+[Figura: Función Socket (comunicación por socket)]
+
+La función [Socket] tiene las siguientes opciones subordinadas. Pueden utilizarse 5 controladores de socket (0 ~ 4) para gestionar distintas conexiones.
+
+- Open
+- Close
+- Read String
+- Send String
+- Read ASCII Variable
+- Read ASCII Array
+
+### 1.2 Open
+
+[Figura]
+
+Activa la función de socket del número seleccionado y se conecta al servidor remoto. Configure la dirección IP y el número de puerto del servidor al que desea conectarse.
+
+Como se explica en la figura anterior, la selección del modo permite configurar el modo servidor/cliente.
+
+Abre el controlador de socket seleccionado (0 ~ 4) y se conecta al servidor remoto.
+
+Para utilizar esta opción, deben configurarse la dirección IP y el número de puerto del servidor.
+
+[Figura: Función Socket (comunicación por socket)]
+
+Si se introduce 0.0.0.0 como dirección IP, el controlador de socket funciona como **servidor** de socket y abre el puerto con el número introducido en Port.
+
+### 1.3 Close
+
+[Figura]
+
+Cierra la función de socket del número seleccionado.
+
+Finaliza la comunicación con el sistema remoto y cierra el controlador de socket.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.4 Read String
+
+[Figura]
+
+Permite elegir una de las variables de tipo String declaradas previamente con Assign, etc., leer la cadena recibida del servidor y guardarla en dicha variable.
+
+Guarda en la variable String seleccionada la cadena ASCII recibida mediante la comunicación por socket.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.5 Send String
+
+[Figura]
+
+Se utiliza para enviar una cadena determinada al servidor. Puede introducirse directamente la cadena (p. ej., “req_data”) o enviarse una variable de tipo String declarada previamente.
+
+Envía la cadena deseada al sistema remoto mediante la comunicación por socket.
+
+El usuario puede introducir directamente la cadena en el campo de entrada o enviar una variable de tipo cadena (String) definida previamente.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.6 Read ASCII Variable
+
+[Figura]
+
+Permite elegir una de las variables de tipo Variable declaradas previamente con Assign, etc., leer un número de la cadena recibida del servidor y guardarlo en dicha variable.
+
+Si se activa la opción de seguir leyendo hasta que se complete correctamente, se configura un tiempo límite; transcurrido ese tiempo, la lectura se detiene.
+
+Si la cadena recibida por el socket tiene forma de número, la convierte en número y la guarda en la variable Variable seleccionada.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.7 Read ASCII Array
+
+[Figura]
+
+Permite elegir una de las variables de tipo Array declaradas previamente con Assign, etc., leer una matriz de la cadena recibida del servidor y guardarla en dicha variable.
+
+Si la cadena recibida por el socket tiene forma de matriz de números, la convierte en una matriz numérica y la guarda en la variable Array seleccionada.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.8 Clear Buffer
+
+[Figura]
+
+Vacía todo el contenido del búfer del número correspondiente.
+
+### 1.9 Reglas de formato de datos y variables del sistema
+
+Para utilizar las opciones Read ASCII Variable, ASCII Array y String de [Socket], los datos recibidos de otros sistemas deben tener obligatoriamente el siguiente formato.
+
+**Read ASCII Variable**
+
+Si la cadena recibida solo contiene números, puede leerse con <Read ASCII Variable>.
+
+El número convertido se guarda en una variable **Variable**.
+
+- Ex) “123.456” => 123.456
+- Ex) “123.456s” : no puede convertirse, porque la cadena no está formada solo por números.
+
+**Read ASCII Array**
+
+Si la cadena recibida tiene formato de matriz de números (“{#, #, #, #}”), puede leerse como matriz con <Read ASCII Array>. La matriz numérica convertida se guarda en una variable **Array**.
+
+- Ex) “{100, 200, 300}” => {100, 200, 300}
+- Ex) “{100, 200, 300s}” : no puede convertirse, porque no es una matriz puramente numérica.
+
+**Variables del sistema**
+
+La RB Series dispone de variables del sistema para comprobar el estado del socket y los datos recibidos. Las variables internas son las siguientes y pueden utilizarse mediante Script Function o con funciones que acceden a variables (p. ej., If).
+
+- **SD_SOCK_IS_OPEN_#** (# es el número de socket, 0 ~ 4)
+Variable que guarda si el socket está abierto o conectado al servidor.
+Después de abrir o conectar el socket con <Socket-Open>, puede utilizarse ‘If (SD_SOCK_IS_OPEN_#)’ para comprobar si se ha conectado (bind) correctamente.
+- **SD_SOCK_LAST_READ_#** (# es el número de socket, 0 ~ 4)
+Variable que guarda el resultado de la última función Read. Permite comprobar si la función Read se ha ejecutado correctamente.
+Por ejemplo, después de utilizar la opción ReadAsciiVariable de Socket, puede utilizarse ‘If (SD_SOCK_LAST_READ_0)’ para comprobar si la última función Read se ha realizado correctamente. Si no se han recibido datos del servidor, el valor de esta variable es 0.
+
+PRECAUCIÓN
+
+- Sintaxis que debe cumplir el servidor:
+
+        Para utilizar las funciones Read ASCII Variable, Read ASCII Array y Read String que ofrece el fabricante del robot, los datos que devuelve el servidor deben tener el siguiente formato.
+
+        Si se requiere una sintaxis de comunicación especial distinta de la siguiente, consulte con el fabricante.
+
+- Read ASCII Variable
+
+        Para enviar un número, el servidor debe enviar únicamente el número. (i.e. No debe enviarse el número entre comillas, como cadena.)
+
+        (e.g. 123, 4567)
+
+- Read ASCII Array
+
+        Para enviar una matriz, el servidor debe enviar los números entre llaves {}.
+
+        Los números deben separarse con comas (,). (i.e. No debe enviarse la matriz entre comillas, como cadena.)
+
+        (e.g. {100,200,300})
+
+- Read String
+
+        El servidor debe enviar la cadena con comillas, en el formato “this_is_string_from_server”.
+
+        Para conocer el estado de la conexión y de las respuestas de la comunicación por socket existen las siguientes variables internas.
+
+        Ambas pueden seleccionarse en el tipo Shared Date.
+
+          - SD_SOCK_IS_OPEN_# (# es el número de socket, 0~4)
+
+            Variable que guarda si el socket correspondiente se ha abierto correctamente y está conectado al servidor.
+
+            Después de Socket-Open puede comprobarse si el socket se ha conectado correctamente con, por ejemplo, If(SD_SOCK_IS_OPEN_0).
+
+          - SD_SOCK_LAST_READ_# (# es el número de socket, 0~4)
+
+            Variable que guarda si la función Read se ha realizado correctamente en el socket correspondiente.
+
+            Por ejemplo, después de Socket-ReadAsciiVariable, puede comprobarse con If(SD_SOCK_LAST_READ_0) si la última función Read se ha realizado correctamente.
+
+            Si no se han recibido datos del servidor, el valor de esta variable es 0.
+
+La siguiente figura muestra un ejemplo de comunicación por socket.
+
+[Figura]
+
+Ejemplo 2001
+
+## 2. Paso a paso: intercambiar datos como cliente y como servidor
+
+**Funciones utilizadas:** Socket, Script
+
+Con las opciones y variables del sistema descritas anteriormente se crea un programa real. Primero se utiliza el sistema RB como cliente y después como servidor.
+
+### 2.1 Uso del sistema RB como Socket Client
+
+**Creación del programa**
+
+[Figura: Función Socket (comunicación por socket)]
+
+1. Se conecta al servidor ‘192.168.200.50’ por el puerto 5555.
+2. Comprueba si el socket se ha conectado correctamente al servidor. (True = conectado, False = fallo de conexión)
+3. Envía al servidor la cadena “Hello!!”.
+4. Tras recibir una cadena del servidor, la guarda en la variable de cadena **recv_str**.
+5. Tras comprobar que la recepción es correcta, muestra la cadena recibida con la función [Debug].
+La variable SD_SOCK_LAST_READ_# devuelve True si la función Read se ha realizado correctamente.
+
+**Configuración de los comandos de socket**
+
+Los comandos de socket del programa se configuran de la siguiente manera.
+
+[Figura: Función Socket (comunicación por socket)]
+
+**Ejecución y comprobación**
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 Uso del sistema RB como Socket Server
+
+**Creación del programa**
+
+[Figura: Función Socket (comunicación por socket)]
+
+1. Si se introduce 0.0.0.0 como dirección IP, el sistema RB funciona en modo servidor.
+2. En modo servidor, la variable **SD_SOCK_IS_OPEN_#** permite comprobar si se ha conectado un cliente.
+3. Envía al cliente la cadena “Hello client”.
+4. Tras recibir un número del cliente, lo guarda en la variable **recv_var**.
+5. Tras comprobar que la recepción es correcta, muestra la variable recibida con la función [Debug].
+La variable SD_SOCK_LAST_READ_# devuelve **True** si la función Read se ha realizado correctamente.
+
+**Configuración de los comandos de socket**
+
+Los comandos de socket del programa se configuran de la siguiente manera.
+
+[Figura: Función Socket (comunicación por socket)]
+
+**Ejecución y comprobación**
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_tcp_socket).
+
+Ejemplo 5004
+
+## 3. Paso a paso: recoger un producto en la posición indicada por la visión
+
+Los valores recibidos por socket se utilizan en una tarea real. La posición del producto enviada por el sistema de visión se recibe como matriz y el robot recoge el producto en la posición corregida.
+
+### 3.1 Concepto
+
+- Este sistema recoge productos mediante visión.
+- Intercambia datos con la visión mediante comunicación TCP.
+- La visión y el robot se sincronizan con una placa de calibración.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 3.2 Calibración de la visión
+
+[Figura: Función Socket (comunicación por socket)]
+
+Se sincronizan los puntos de referencia de la visión y de la coordenada del usuario 0 del robot.
+
+PRECAUCIÓN
+
+La sincronización es muy importante para mejorar la precisión. Consulte con el proveedor de visión para sincronizar con exactitud el punto de referencia y la orientación.
+
+### 3.3 Creación del programa
+
+[Figura: Función Socket (comunicación por socket)]
+
+- PreProgram: se ejecuta 1 vez al iniciar el programa.
+- Target_Point: punto de enseñanza de referencia del producto después de sincronizar la visión y el robot.
+- Connect_Socket: conecta el sistema de visión (Robot (Server) - PC (Client)).
+- Move JL: el robot se mueve a la posición de espera.
+
+[Figura: Función Socket (comunicación por socket)]
+
+- Wait: espera la señal de preparación de la visión.
+- Get_Vision_Data: recibe los datos de visión en forma de matriz. Si no se reciben datos o no tienen formato de matriz, se produce un error.
+- Move PB: aplica los valores de corrección recibidos de la visión.
+
+[Figura: Función Socket (comunicación por socket)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/pick_and_place_vision).

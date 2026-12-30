@@ -1,0 +1,1225 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/speed_override
+8.8.11 속도 배율 일괄 조정(Speed Override)
+
+# 속도 배율 일괄 조정(Speed Override)
+
+[그림]
+
+티칭 시 동작기능 하위의 포인트 기능에 설정된 속도 값을 한꺼번에 바꾸는 기능입니다.
+
+0~2.0 사이 값을 넣을 수 있으며, 변수에 값을 저장하여 입력할 수 있습니다. 예시는 아래와 같습니다.
+
+[그림]
+
+위의 예시에서는 동작J 앞에서 Set-Speed-Override 1.5가 되어 있습니다.
+
+따라서 동작J 쪽 동작에서는 설정한 속도의 1.5 배의 속도가 설정된 것과 같은 효과로 동작합니다.
+
+동작J와 동작L사이에는 Set-Speed-Override 0.70이 사용 되었습니다. 따라서 동작L에서는 설정한 속도의 0.70 배의 속도가 설정된 것과 같은 효과로 동작합니다.
+
+## 1. 세부 설명
+
+### 1.1 속도와 가속도 값의 의미
+
+Move의 각 [Point]에서 설정한 속도 및 가속도는 로봇이 이동할 수 있는 최대 속도/최대 가속도 대비 비율을 의미합니다.
+
+[그림: Point 설정 창의 속도와 가속도 항목]
+
+위의 그림과 같이 속도/가속도를 40%/10%로 설정하면, 로봇이 낼 수 있는 최대 값 대비 속도 40%, 가속도 10%로 설정한다는 의미입니다.
+
+UI 프로그램 하단에는 그림과 같이 Speed-control Bar가 있으며, 줄여서 Speed-Bar라고 부릅니다.
+
+[그림: UI 하단의 Speed-Bar]
+
+Speed-Bar는 전체 동작/실행 속도 비율을 관리합니다.
+
+프로그램에서 설정한 동작 속도에 곱해지는 비율 값입니다.
+
+아래 예시는 [Point]에서 설정한 속도와 Speed-Bar 설정 값 사이의 관계 및 그 결과를 보여줍니다.
+
+아래 두 가지 상황 모두에서, [Point]에서 속도는 73%, 가속도는 10%로 설정되어 있습니다.
+
+Speed-Bar의 위치에 따라 최종 동작 속도가 달라집니다. 여기서는 50%와 100% 두 가지 경우를 예로 보여줍니다.
+
+[그림: Speed-Bar 50%와 100%의 최종 동작 속도 비교]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 속도와 가속도 배율 (Override)
+
+사용자가 [Set] 함수의 하위 기능인 <Speed-Override> 및 <Acceleration-Override>를 사용하면, 프로그램 진행 구간에 따라 속도 및 가속도 배율을 한 번에 설정할 수 있습니다.
+
+[그림: Speed Override 설정 창]
+
+[그림: Acceleration Override 설정 창]
+
+[그림: Override 설정에 따른 Point별 속도와 가속도 변화]
+
+### 1.3 고정 속도와 가속도 (Fixed Vel/Acc)
+
+각 [Point]에서 설정된 속도/가속도 값과 관계없이, 사용자는 속도/가속도를 원하는 값으로 일괄 적용(강제 설정)할 수 있습니다. 이때 입력 값은 백분율(%)이 아닌 물리 단위(Physical Unit)로 입력합니다.
+
+각 [Point]에 설정된 속도/가속도 비율과 무관하게, 이 기능을 통해 지정한 속도/가속도 값으로 강제 적용됩니다.
+
+[그림: Fixed Vel/Acc의 Joint type 설정 창]
+[그림: Fixed Vel/Acc의 Linear type 설정 창]
+
+초기 'Speed'와 'Acc.' 값은 각각 45%와 30%로 설정되어 있습니다. 각 단계에서 Speed-Bar 값은 10%, 50% 등으로 변경될 수 있습니다. 그러나 조인트 속도가 별도로 설정되어 있기 때문에, Speed-Bar 값을 변경하더라도 조인트 속도에는 영향을 주지 않습니다. 이 옵션을 사용하면 조인트 속도/가속도를 수치 기반으로 구체적으로 제어할 수 있습니다. 즉, 프로그램의 마지막 단계에서 적용되는 Speed-Bar와 관계없이, 조인트/리니어의 속도 및 가속도는 독립적으로 동작합니다.
+
+[그림: 고정 조인트 속도와 Speed-Bar 값에 따른 Point별 조인트 속도]
+
+### 1.4 속도 바 제어 (Speed Bar Control)
+
+[그림: Speed Bar Control 설정 창]
+
+UI 프로그램의 Speed-Bar는 사용자가 직접 클릭하여 제어할 수 있습니다. 또한, [Set]의 하위 기능인 <Speed Bar Control>을 통해서도 제어할 수 있습니다.
+
+[그림: Speed bar 설정이 포함된 프로그램]
+
+예제 1006
+
+## 2. 따라 하기: Speed-Bar 값을 바꿔 속도 비교하기
+
+같은 프로그램을 Speed-Bar 값만 바꿔 실행하면 최종 속도가 어떻게 달라지는지 확인합니다.
+
+[그림: [Point]에서의 속도/가속도 설정의 의미 영상 1]
+
+[그림: [Point]에서의 속도/가속도 설정의 의미 영상 2]
+
+두 영상 모두 [Point]의 속도 설정은 동일하지만, Speed-Bar 값에 따라 계산되는 최종 속도는 달라집니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_speed_setting)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/acceleration_override
+8.8.12 가속도 배율 일괄 조정(Acceleration Override)
+
+# 가속도 배율 일괄 조정(Acceleration Override)
+
+[그림]
+
+티칭 시 동작기능 하위의 포인트에 기능에 설정된 가속도 값을 한꺼번에 바꾸는 기능입니다.
+
+0~2.0 사이 값을 넣을 수 있으며, 변수에 저장된 값을 지정할 수 있습니다.
+
+[그림]
+
+위 예시를 통해 Speed Override, Acceleration Override를 사용할 경우 속도와 가속도가 어떻게 변화하는지 확인할 수 있습니다.
+
+초기 속도와 가속도는 각각 45%, 30%로 설정되어 있고, 설정의 배율에 따라 변합니다.
+
+## 1. 세부 설명
+
+### 1.1 속도와 가속도 값의 의미
+
+Move의 각 [Point]에서 설정한 속도 및 가속도는 로봇이 이동할 수 있는 최대 속도/최대 가속도 대비 비율을 의미합니다.
+
+[그림: Point 설정 창의 속도와 가속도 항목]
+
+위의 그림과 같이 속도/가속도를 40%/10%로 설정하면, 로봇이 낼 수 있는 최대 값 대비 속도 40%, 가속도 10%로 설정한다는 의미입니다.
+
+UI 프로그램 하단에는 그림과 같이 Speed-control Bar가 있으며, 줄여서 Speed-Bar라고 부릅니다.
+
+[그림: UI 하단의 Speed-Bar]
+
+Speed-Bar는 전체 동작/실행 속도 비율을 관리합니다.
+
+프로그램에서 설정한 동작 속도에 곱해지는 비율 값입니다.
+
+아래 예시는 [Point]에서 설정한 속도와 Speed-Bar 설정 값 사이의 관계 및 그 결과를 보여줍니다.
+
+아래 두 가지 상황 모두에서, [Point]에서 속도는 73%, 가속도는 10%로 설정되어 있습니다.
+
+Speed-Bar의 위치에 따라 최종 동작 속도가 달라집니다. 여기서는 50%와 100% 두 가지 경우를 예로 보여줍니다.
+
+[그림: Speed-Bar 50%와 100%의 최종 동작 속도 비교]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 속도와 가속도 배율 (Override)
+
+사용자가 [Set] 함수의 하위 기능인 <Speed-Override> 및 <Acceleration-Override>를 사용하면, 프로그램 진행 구간에 따라 속도 및 가속도 배율을 한 번에 설정할 수 있습니다.
+
+[그림: Speed Override 설정 창]
+
+[그림: Acceleration Override 설정 창]
+
+[그림: Override 설정에 따른 Point별 속도와 가속도 변화]
+
+### 1.3 고정 속도와 가속도 (Fixed Vel/Acc)
+
+각 [Point]에서 설정된 속도/가속도 값과 관계없이, 사용자는 속도/가속도를 원하는 값으로 일괄 적용(강제 설정)할 수 있습니다. 이때 입력 값은 백분율(%)이 아닌 물리 단위(Physical Unit)로 입력합니다.
+
+각 [Point]에 설정된 속도/가속도 비율과 무관하게, 이 기능을 통해 지정한 속도/가속도 값으로 강제 적용됩니다.
+
+[그림: Fixed Vel/Acc의 Joint type 설정 창]
+[그림: Fixed Vel/Acc의 Linear type 설정 창]
+
+초기 'Speed'와 'Acc.' 값은 각각 45%와 30%로 설정되어 있습니다. 각 단계에서 Speed-Bar 값은 10%, 50% 등으로 변경될 수 있습니다. 그러나 조인트 속도가 별도로 설정되어 있기 때문에, Speed-Bar 값을 변경하더라도 조인트 속도에는 영향을 주지 않습니다. 이 옵션을 사용하면 조인트 속도/가속도를 수치 기반으로 구체적으로 제어할 수 있습니다. 즉, 프로그램의 마지막 단계에서 적용되는 Speed-Bar와 관계없이, 조인트/리니어의 속도 및 가속도는 독립적으로 동작합니다.
+
+[그림: 고정 조인트 속도와 Speed-Bar 값에 따른 Point별 조인트 속도]
+
+### 1.4 속도 바 제어 (Speed Bar Control)
+
+[그림: Speed Bar Control 설정 창]
+
+UI 프로그램의 Speed-Bar는 사용자가 직접 클릭하여 제어할 수 있습니다. 또한, [Set]의 하위 기능인 <Speed Bar Control>을 통해서도 제어할 수 있습니다.
+
+[그림: Speed bar 설정이 포함된 프로그램]
+
+예제 1006
+
+## 2. 따라 하기: Speed-Bar 값을 바꿔 속도 비교하기
+
+같은 프로그램을 Speed-Bar 값만 바꿔 실행하면 최종 속도가 어떻게 달라지는지 확인합니다.
+
+[그림: [Point]에서의 속도/가속도 설정의 의미 영상 1]
+
+[그림: [Point]에서의 속도/가속도 설정의 의미 영상 2]
+
+두 영상 모두 [Point]의 속도 설정은 동일하지만, Speed-Bar 값에 따라 계산되는 최종 속도는 달라집니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_speed_setting)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/serial_configuration
+8.8.13 시리얼 통신 설정(Serial Configuration)
+
+# 시리얼 통신 설정(Serial Configuration)
+
+[그림]
+
+시리얼 통신의 통신 속도 (Baud Rate)와 규약(Stop bit / Parity)을 임시 설정합니다. Setup-Serial에서 설정하는 것과 같은 의미를 가집니다.
+
+## 1. 세부 설명
+
+**사용 기능:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 데이터를 주고받는 함수
+
+[그림: 문자열을 받고 숫자를 보내는 프로그램]
+
+사용자는 UI Script를 사용하여 데이터를 송수신할 수 있습니다.
+
+"get_box_serial_str()" 함수는 박스 측 시리얼 포트를 통해 ASCII 데이터를 수신합니다.
+
+ASCII 데이터는 다음 형식을 따라야 합니다.
+
+:RBS(**data**)@
+
+예) 데이터가 "**1234**"인 경우
+
+전송 ASCII 데이터 : ":RBS**1234**@"
+
+수신 ASCII 데이터 : "**1234**"
+
+"box_serial_write()" 함수는 박스 측 시리얼 포트를 통해 ASCII 데이터를 전송합니다.
+
+### 1.2 시리얼 설정 확인하기
+
+[그림: Setup의 Socket/Serial 화면에 있는 시리얼 설정]
+
+사용자는 Setup › Socket/Serial › Control Box에서 시리얼 설정을 확인 및 수정할 수 있습니다.
+
+예제 3011
+
+## 2. 따라 하기: 시리얼로 문자열 주고받기
+
+위의 두 함수를 사용하는 예제 2개를 따라 해 봅니다.
+
+### 2.1 예제 1: 문자열 받고 숫자 보내기
+
+외부 장치가 보낸 문자열을 컨트롤 박스가 받고, 1초마다 숫자를 하나씩 늘려 보내는 프로그램입니다.
+
+[그림: 문자열을 받고 숫자를 보내는 예제 프로그램]
+
+1. Assign으로 받은 문자열을 담을 변수 received_data와, 보낼 숫자 cnt(처음 값 0)를 만듭니다.
+2. Repeat 안에 Wait 1초를 넣습니다.
+3. Script로 get_box_serial_str()에서 받은 값을 received_data에 넣습니다.
+4. Script로 box_serial_write()를 써서 cnt를 보냅니다. 숫자는 to_str()로 문자열로 바꿉니다.
+5. Script로 cnt를 1 늘립니다.
+
+[그림: 동작 영상]
+
+### 2.2 예제 2: 받은 값으로 로봇 움직이기
+
+[그림: 예제 2에서 설명하는 데이터 송수신 프로그램]
+
+사용자는 UI Script를 사용하여 데이터를 송수신할 수 있습니다.
+
+"get_box_serial_str()" 함수는 박스 측 시리얼 포트를 통해 ASCII 데이터를 수신합니다.
+
+ASCII 데이터는 다음 형식을 따라야 합니다.
+
+:RBS(**data**)@
+
+예) 데이터가 "**1234**"인 경우
+
+전송 ASCII 데이터 : ":RBS**1234**@"
+
+수신 ASCII 데이터 : "**1234**"
+
+"box_serial_write()" 함수는 박스 측 시리얼 포트를 통해 ASCII 데이터를 전송합니다.
+
+아래 영상은 같은 함수로 관절 값 6개를 받아 Move J로 움직이는 프로그램입니다. 받은 값이 6개가 아니면 알람을 띄웁니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_rs232)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/fixed_vel_acc
+8.8.14 동작 속도 직접 설정(Fixed Vel/Acc)
+
+# 동작 속도 직접 설정(Fixed Vel/Acc)
+
+[그림]
+
+동작의 포인트 마다 비율로 설정된 속도/가속도를 무시하고, 고정된 값을 사용하고 싶을 때 사용하는 기능입니다. 동작J와 동작L, 2가지 하위 옵션이 존재합니다.
+
+동작J에서 설정된 각속도 (deg/s)와 각가속도 (deg/s2)는 동작J 타입인 동작J와 동작JB의 동작 속도와 가속도에 영향을 미칩니다.
+
+동작L에서 설정된 선속도 (mm/s)와 선가속도 (mm/s2)는 동작L 타입인 동작L, 동작PB(구 동작LB), 동작JL, 동작ITPL 그리고 원 동작의 동작 선속도와 선가속도에 영향을 미칩니다.
+
+이 기능을 통해서 선속도/선가속도를 강제하고 싶지 않을 경우, 체크 박스를 해제하면 됩니다. 이 경우, 동작 시 포인트마다 설정된 선속도/선가속도 값을 따릅니다.
+
+예) 동작 시 특정 선속도와 선가속도를 지켜야 하는 경우, 이 설정(Set) 기능을 아래 코드와 같이 사용하면 됩니다.
+
+[그림]
+
+## 1. 세부 설명
+
+### 1.1 속도와 가속도 값의 의미
+
+Move의 각 [Point]에서 설정한 속도 및 가속도는 로봇이 이동할 수 있는 최대 속도/최대 가속도 대비 비율을 의미합니다.
+
+[그림: Point 설정 창의 속도와 가속도 항목]
+
+위의 그림과 같이 속도/가속도를 40%/10%로 설정하면, 로봇이 낼 수 있는 최대 값 대비 속도 40%, 가속도 10%로 설정한다는 의미입니다.
+
+UI 프로그램 하단에는 그림과 같이 Speed-control Bar가 있으며, 줄여서 Speed-Bar라고 부릅니다.
+
+[그림: UI 하단의 Speed-Bar]
+
+Speed-Bar는 전체 동작/실행 속도 비율을 관리합니다.
+
+프로그램에서 설정한 동작 속도에 곱해지는 비율 값입니다.
+
+아래 예시는 [Point]에서 설정한 속도와 Speed-Bar 설정 값 사이의 관계 및 그 결과를 보여줍니다.
+
+아래 두 가지 상황 모두에서, [Point]에서 속도는 73%, 가속도는 10%로 설정되어 있습니다.
+
+Speed-Bar의 위치에 따라 최종 동작 속도가 달라집니다. 여기서는 50%와 100% 두 가지 경우를 예로 보여줍니다.
+
+[그림: Speed-Bar 50%와 100%의 최종 동작 속도 비교]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 고정 속도와 가속도 (Fixed Vel/Acc)
+
+각 [Point]에서 설정된 속도/가속도 값과 관계없이, 사용자는 속도/가속도를 원하는 값으로 일괄 적용(강제 설정)할 수 있습니다. 이때 입력 값은 백분율(%)이 아닌 물리 단위(Physical Unit)로 입력합니다.
+
+각 [Point]에 설정된 속도/가속도 비율과 무관하게, 이 기능을 통해 지정한 속도/가속도 값으로 강제 적용됩니다.
+
+[그림: Fixed Vel/Acc의 Joint type 설정 창]
+[그림: Fixed Vel/Acc의 Linear type 설정 창]
+
+초기 'Speed'와 'Acc.' 값은 각각 45%와 30%로 설정되어 있습니다. 각 단계에서 Speed-Bar 값은 10%, 50% 등으로 변경될 수 있습니다. 그러나 조인트 속도가 별도로 설정되어 있기 때문에, Speed-Bar 값을 변경하더라도 조인트 속도에는 영향을 주지 않습니다. 이 옵션을 사용하면 조인트 속도/가속도를 수치 기반으로 구체적으로 제어할 수 있습니다. 즉, 프로그램의 마지막 단계에서 적용되는 Speed-Bar와 관계없이, 조인트/리니어의 속도 및 가속도는 독립적으로 동작합니다.
+
+[그림: 고정 조인트 속도와 Speed-Bar 값에 따른 Point별 조인트 속도]
+
+### 1.3 속도와 가속도 배율 (Override)
+
+사용자가 [Set] 함수의 하위 기능인 <Speed-Override> 및 <Acceleration-Override>를 사용하면, 프로그램 진행 구간에 따라 속도 및 가속도 배율을 한 번에 설정할 수 있습니다.
+
+[그림: Speed Override 설정 창]
+
+[그림: Acceleration Override 설정 창]
+
+[그림: Override 설정에 따른 Point별 속도와 가속도 변화]
+
+### 1.4 속도 바 제어 (Speed Bar Control)
+
+[그림: Speed Bar Control 설정 창]
+
+UI 프로그램의 Speed-Bar는 사용자가 직접 클릭하여 제어할 수 있습니다. 또한, [Set]의 하위 기능인 <Speed Bar Control>을 통해서도 제어할 수 있습니다.
+
+[그림: Speed bar 설정이 포함된 프로그램]
+
+예제 1006
+
+## 2. 따라 하기: Speed-Bar 값을 바꿔 속도 비교하기
+
+같은 프로그램을 Speed-Bar 값만 바꿔 실행하면 최종 속도가 어떻게 달라지는지 확인합니다.
+
+[그림: [Point]에서의 속도/가속도 설정의 의미 영상 1]
+
+[그림: [Point]에서의 속도/가속도 설정의 의미 영상 2]
+
+두 영상 모두 [Point]의 속도 설정은 동일하지만, Speed-Bar 값에 따라 계산되는 최종 속도는 달라집니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_speed_setting)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/spiral_circle_mode
+8.8.15 나선 원형 동작 설정(Spiral Circle Mode)
+
+# 나선 원형 동작 설정(Spiral Circle Mode)
+
+[그림]
+
+원형 동작을 나선형 (Spiral) 동작으로 바꾸기 위한 기능입니다. 원 동작 기능만 사용할 경우 원/호를 그립니다.
+
+원 동작 기능 위에 Set-Spiral mode가 적용되면, 기존의 원/호는 나선형 동작으로 변경됩니다. 따라서 나선형 동작을 구현하기 위해서는 이 기능을 원 동작 기능 위에 삽입해야 합니다.
+
+속성에서 Distance는 나선 원형 동작을 구현할 때 한 나선이 시작점을 기준하여 얼만큼 이동시킬 것인지를 설정하는 것이고, Rate는 원이나 호의 반지름에 비율을 적용하여 이동 시킵니다. 따라서 Rate를 사용할 시 1은 100%에 해당합니다.
+
+예 1) Circle만 사용된 경우: 일반적인 원/호 궤적
+
+[그림]
+
+[그림]
+
+예 2) Set-Spiral Mode + Circle 기능: 나선형 궤적
+
+[그림]
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/speed_bar_control
+8.8.16 속도 조절 바 제어(Speed Bar Control)
+
+# 속도 조절 바 제어(Speed Bar Control)
+
+[그림]
+
+UI의 속도 조절 바 (화면 하단 우측)를 프로그램으로 조절할 수 있는 기능입니다. 원하는 구간에서 이 기능을 사용함으로써 UI 속도 조절 바를 바꿀 수 있습니다.
+
+## 1. 세부 설명
+
+### 1.1 속도와 가속도 값의 의미
+
+Move의 각 [Point]에서 설정한 속도 및 가속도는 로봇이 이동할 수 있는 최대 속도/최대 가속도 대비 비율을 의미합니다.
+
+[그림: Point 설정 창의 속도와 가속도 항목]
+
+위의 그림과 같이 속도/가속도를 40%/10%로 설정하면, 로봇이 낼 수 있는 최대 값 대비 속도 40%, 가속도 10%로 설정한다는 의미입니다.
+
+UI 프로그램 하단에는 그림과 같이 Speed-control Bar가 있으며, 줄여서 Speed-Bar라고 부릅니다.
+
+[그림: UI 하단의 Speed-Bar]
+
+Speed-Bar는 전체 동작/실행 속도 비율을 관리합니다.
+
+프로그램에서 설정한 동작 속도에 곱해지는 비율 값입니다.
+
+아래 예시는 [Point]에서 설정한 속도와 Speed-Bar 설정 값 사이의 관계 및 그 결과를 보여줍니다.
+
+아래 두 가지 상황 모두에서, [Point]에서 속도는 73%, 가속도는 10%로 설정되어 있습니다.
+
+Speed-Bar의 위치에 따라 최종 동작 속도가 달라집니다. 여기서는 50%와 100% 두 가지 경우를 예로 보여줍니다.
+
+[그림: Speed-Bar 50%와 100%의 최종 동작 속도 비교]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 속도 바 제어 (Speed Bar Control)
+
+[그림: Speed Bar Control 설정 창]
+
+UI 프로그램의 Speed-Bar는 사용자가 직접 클릭하여 제어할 수 있습니다. 또한, [Set]의 하위 기능인 <Speed Bar Control>을 통해서도 제어할 수 있습니다.
+
+[그림: Speed bar 설정이 포함된 프로그램]
+
+### 1.3 속도와 가속도 배율 (Override)
+
+사용자가 [Set] 함수의 하위 기능인 <Speed-Override> 및 <Acceleration-Override>를 사용하면, 프로그램 진행 구간에 따라 속도 및 가속도 배율을 한 번에 설정할 수 있습니다.
+
+[그림: Speed Override 설정 창]
+
+[그림: Acceleration Override 설정 창]
+
+[그림: Override 설정에 따른 Point별 속도와 가속도 변화]
+
+### 1.4 고정 속도와 가속도 (Fixed Vel/Acc)
+
+각 [Point]에서 설정된 속도/가속도 값과 관계없이, 사용자는 속도/가속도를 원하는 값으로 일괄 적용(강제 설정)할 수 있습니다. 이때 입력 값은 백분율(%)이 아닌 물리 단위(Physical Unit)로 입력합니다.
+
+각 [Point]에 설정된 속도/가속도 비율과 무관하게, 이 기능을 통해 지정한 속도/가속도 값으로 강제 적용됩니다.
+
+[그림: Fixed Vel/Acc의 Joint type 설정 창]
+[그림: Fixed Vel/Acc의 Linear type 설정 창]
+
+초기 'Speed'와 'Acc.' 값은 각각 45%와 30%로 설정되어 있습니다. 각 단계에서 Speed-Bar 값은 10%, 50% 등으로 변경될 수 있습니다. 그러나 조인트 속도가 별도로 설정되어 있기 때문에, Speed-Bar 값을 변경하더라도 조인트 속도에는 영향을 주지 않습니다. 이 옵션을 사용하면 조인트 속도/가속도를 수치 기반으로 구체적으로 제어할 수 있습니다. 즉, 프로그램의 마지막 단계에서 적용되는 Speed-Bar와 관계없이, 조인트/리니어의 속도 및 가속도는 독립적으로 동작합니다.
+
+[그림: 고정 조인트 속도와 Speed-Bar 값에 따른 Point별 조인트 속도]
+
+예제 1006
+
+## 2. 따라 하기: Speed-Bar 값을 바꿔 속도 비교하기
+
+같은 프로그램을 Speed-Bar 값만 바꿔 실행하면 최종 속도가 어떻게 달라지는지 확인합니다.
+
+[그림: [Point]에서의 속도/가속도 설정의 의미 영상 1]
+
+[그림: [Point]에서의 속도/가속도 설정의 의미 영상 2]
+
+두 영상 모두 [Point]의 속도 설정은 동일하지만, Speed-Bar 값에 따라 계산되는 최종 속도는 달라집니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_speed_setting)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/collision_stop_mode
+8.8.17 충돌 감지 후 로봇 정지 모드(Collision Stop Mode)
+
+# 충돌 감지 후 로봇 정지 모드(Collision Stop Mode)
+
+[그림]
+
+외부 충돌 감지 시 로봇의 동작 유형을 선택합니다. 이는 세 가지 옵션이 존재합니다.
+
+- 일반 정지(General Stop) : 충돌 감지 후, 그 자리에서 궤적 움직임을 일시 정지합니다.
+- 회피 정지(Evasion Stop) : 충돌 감지 후, 외부 힘을 피하는 방향으로 로봇이 조금 이동 후 궤적 움직임을 일시 정지합니다.
+회피정지의 정도는 각각 Normal, Smallest, Small, Big, Biggest로 나뉩니다.
+- 직접 교시 정지(Free Drive Stop) : 충돌 감지 후 로봇 팔이 일정 시간 동안 직접 교시 상태로 전환합니다. 직접 교시 정지의 시간은 각각 0.8초, 1.6초로 나뉩니다.
+이는 Setup-Cobot의 ‘충돌 감지 보호모드’(Action after Collision)와 같은 물리적 의미를 가집니다.
+
+## 1. 세부 설명
+
+### 1.1 충돌 후 정지 방식 세 가지
+
+외부 충돌을 감지한 후 로봇의 동작 방식을 선택합니다. 세 가지 옵션이 있습니다..
+
+1. **General Stop**: 충돌이 감지되면 로봇이 일시 정지합니다.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: 충돌 감지 후 외부 힘을 줄이는 방향으로 로봇이 이동합니다.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: 충돌 감지 후 일정 시간 동안 로봇 팔이 Free drive 모드로 전환되어 충격을 완화합니다.
+
+#### General Stop
+
+충돌이 감지되면 로봇이 일시 정지합니다.
+
+[그림: General Stop의 정지 위치와 설정 항목]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+충돌 감지 후 외부 힘을 줄이는 방향으로 로봇이 이동합니다.
+
+[그림: Evasion Stop의 정지 지점과 설정 항목]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+충돌이 감지되면 일정 시간 동안 로봇 팔이 Free drive 모드로 전환되어 충격을 완화합니다.
+
+[그림: Free Drive Stop의 동작]
+
+[그림: Free Drive Stop 설정 항목]
+
+무게를 설정하지 않으면 중력 방향으로 떨어질 가능성이 높기 때문에 반드시 무게를 설정해야 합니다.
+
+### 1.2 충돌 감지 보호모드
+
+충돌이 감지되었을 때 로봇이 어떠한 방식으로 정지할 것인지를 설정하는 기능입니다.
+
+사용 환경에 따라 충돌 발생 시 **즉시 정지**하거나, 충돌 **반대 방향**으로 일정 거리 회피한 후 정지하거나, **직접 교시모드로 전환**되도록 설정할 수 있습니다.
+
+- **설정 경로**: Set-up → Cobot → 충돌 감지 보호모드
+- **종류**: 일반 정지, 회피 정지, 직접 교시 정지
+
+### 1.3 보호모드 선택 가이드
+
+| 모드 | 특징 | 추천 환경 |
+|---|---|---|
+| 일반 정지 | 즉시 정지 | 일반적인 자동화 작업 |
+| 회피 정지 | 반대 방향으로 이동 후 정지 | 협소하지 않은 공간, 충돌 후 간섭 해소가 필요한 경우 |
+| 직접 교시 정지 | Free Drive 전환 | 작업자가 직접 위치를 조정해야 하는 경우 |
+
+예제 1017
+
+## 2. 따라 하기: 충돌 후 정지 방식 바꾸기
+
+위의 세 가지 방식은 Setup과 프로그램, 두 곳에서 고를 수 있습니다. Setup에서는 기본값을 정하고, 프로그램에서는 실행하는 동안에만 바꿉니다.
+
+### 2.1 Setup에서 설정하기
+
+**Set-up –> Cobot –> Action after Collision**
+
+[그림: Setup의 Action after Collision 설정]
+
+### 2.2 프로그램에서 설정하기
+
+**Make –> Set –> Collision Stop Mode**
+
+[그림: Set의 Collision Stop Mode 설정 창]
+
+[TIP]
+프로그램이 종료되면 기본 설정으로 복원됩니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_action_after_coll)에서 볼 수 있습니다.
+
+예제 5016
+
+## 3. 따라 하기: 보호모드별로 로봇의 반응 확인하기
+
+**사용 기능:** Set-up › Cobot
+
+Set-up의 Cobot 화면에서 충돌 감지 보호모드를 바꿔 가며, 충돌했을 때 로봇이 어떻게 멈추는지 확인합니다.
+
+### 3.1 일반 정지 (General Stop)
+
+충돌이 감지되면 로봇이 현재 위치에서 정지합니다.
+
+- 가장 기본적인 보호 방식
+
+[그림: 동작 영상]
+
+### 3.2 회피 정지 (Evasion Stop)
+
+충돌이 감지되면 충돌이 발생한 방향의 **반대 방향**으로 일정 거리 이동한 후 정지합니다.
+
+- Smallest: 가장 적게 회피
+- Small: 작게 회피
+- Normal: 기본 회피
+- Big: 크게 회피
+- Biggest: 가장 크게 회피
+
+※ 회피 거리가 커질수록 충돌 지점에서 더 멀리 이동한 후 정지합니다.
+
+[그림: 동작 영상]
+
+### 3.3 직접 교시 정지 (Free Drive Stop)
+
+충돌이 감지되면 일정 시간이 지난 후 로봇이 직접 교시 모드로 전환됩니다.
+
+직접 교시 모드에서는 작업자가 로봇을 손으로 움직여 위치를 변경할 수 있습니다.
+
+- 직접 교시 정지(0.8 sec)
+- 직접 교시 정지(1.6 sec)
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/action_after_collision)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_shift
+8.8.18 사용자 좌표계 시프트(User Coordinate Shift)
+
+# 사용자 좌표계 시프트(User Coordinate Shift)
+
+[그림]
+
+사용자 좌표계의 원점을 임시로 이동 (Shift)할 수 있는 기능입니다.
+
+Shift 시키고자 하는 사용자 좌표계 번호와 Shift 거리를 설정하고, Shift 거리를 어떤 좌표계를 기준으로 움직일 지를 선택할 수 있습니다.
+
+예제 2018
+
+## 1. 따라 하기: 사용자 좌표계의 원점 옮기기
+
+사용자 좌표계를 옮기는 방법은 두 가지입니다. 프로그램이 도는 동안만 임시로 옮기는 방법과, Setup에서 값을 직접 넣어 영구로 바꾸는 방법을 차례로 따라 해 봅니다.
+
+**사용 기능:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 1.1 임시로 옮기기: User Coordinate Shift
+
+[그림: 사용자 좌표계 이동 (임시) 화면]
+
+해당 기능은 사용자 좌표계의 원점을 임시로 이동하는 기능입니다.
+
+1. 이동할 사용자 좌표계 번호를 선택합니다.
+2. 이동 거리를 어떤 좌표계를 기준으로 움직일지를 선택합니다.
+3. 이동 거리를 설정합니다.
+
+[그림: 사용자 좌표계 이동 (임시) 화면]
+
+위 그림의 왼쪽 프로그램을 보면, "my_project_250917" 프로그램 내에서 1번 Move L과 2번 Move L이 동일한 포인트지만, 빨간 사각 박스(User Coordinate Shift)를 거치면서 2번 Move L의 사용자 좌표계 0번이 베이스 좌표계 기준으로 Z 축으로 +100만큼 이동하여 움직이게 됩니다.
+
+[그림: 동작 영상]
+
+### 1.2 영구로 옮기기: 좌표 값 직접 입력
+
+[그림: 사용자 좌표계 이동 (영구) 화면]
+
+해당 기능은 사용자 좌표계의 값을 직접 입력할 수 있는 기능입니다.
+
+즉, 사용자 좌표계를 티칭하지 않고 원하는 값을 직접 지정하여 적용할 수 있습니다.
+
+예를 들어, 이미 설정된 사용자 좌표계 0번에서 Y 축 방향으로만 이동하려는 경우, 원하는 Y 오프셋 값을 입력하면 됩니다.
+
+본 기능은 Set-up › Inbox/Frame › User Coordinate에서 확인할 수 있습니다.
+
+[그림: 사용자 좌표계 이동 (영구) 화면]
+
+1. 방법2를 선택합니다.
+2. 변경할 사용자 좌표계를 선택합니다.
+3. 사용자 좌표계로 설정하고자 하는 수치 값을 입력합니다.
+
+위 과정을 거친다면, 사용자 좌표계를 티칭하지 않고 직접 좌표계 값을 넣어줄 수 있습니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_set_coordinate_shift)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/after_collision_detect
+8.8.19 충돌 감지 후 프로그램 흐름(After Collision Detect)
+
+# 충돌 감지 후 프로그램 흐름(After Collision Detect)
+
+[그림]
+
+외부 충돌 감지 후 프로그램 흐름을 선택할 수 있습니다. 당사의 기본 설정은 외부 충돌 감지 후, 프로그램이 일시정지 하는 형태입니다.
+
+충돌 감지 후 충돌 감지 알림 창이 뜨며 프로그램 및 쓰레드가 일시 정지되는 것이 기본 형태입니다. 만약 충돌 감지 후 프로그램을 종료하고 싶다면, 이 기능을 사용하여 옵션을 Program Stop State로 선택하면 됩니다.
+
+- Program Pause State : 외부 충돌 감지 후 프로그램 흐름이 일시정지 됩니다.
+- Program Stop State : 외부 충돌 감지 후 프로그램 흐름이 정지됩니다.
+
+## 1. 세부 설명
+
+### 1.1 충돌 감지 보호모드
+
+충돌이 감지되었을 때 로봇이 어떠한 방식으로 정지할 것인지를 설정하는 기능입니다.
+
+사용 환경에 따라 충돌 발생 시 **즉시 정지**하거나, 충돌 **반대 방향**으로 일정 거리 회피한 후 정지하거나, **직접 교시모드로 전환**되도록 설정할 수 있습니다.
+
+- **설정 경로**: Set-up → Cobot → 충돌 감지 보호모드
+- **종류**: 일반 정지, 회피 정지, 직접 교시 정지
+
+### 1.2 보호모드 선택 가이드
+
+| 모드 | 특징 | 추천 환경 |
+|---|---|---|
+| 일반 정지 | 즉시 정지 | 일반적인 자동화 작업 |
+| 회피 정지 | 반대 방향으로 이동 후 정지 | 협소하지 않은 공간, 충돌 후 간섭 해소가 필요한 경우 |
+| 직접 교시 정지 | Free Drive 전환 | 작업자가 직접 위치를 조정해야 하는 경우 |
+
+### 1.3 충돌 후 정지 방식 세 가지
+
+외부 충돌을 감지한 후 로봇의 동작 방식을 선택합니다. 세 가지 옵션이 있습니다..
+
+1. **General Stop**: 충돌이 감지되면 로봇이 일시 정지합니다.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: 충돌 감지 후 외부 힘을 줄이는 방향으로 로봇이 이동합니다.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: 충돌 감지 후 일정 시간 동안 로봇 팔이 Free drive 모드로 전환되어 충격을 완화합니다.
+
+#### General Stop
+
+충돌이 감지되면 로봇이 일시 정지합니다.
+
+[그림: General Stop의 정지 위치와 설정 항목]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+충돌 감지 후 외부 힘을 줄이는 방향으로 로봇이 이동합니다.
+
+[그림: Evasion Stop의 정지 지점과 설정 항목]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+충돌이 감지되면 일정 시간 동안 로봇 팔이 Free drive 모드로 전환되어 충격을 완화합니다.
+
+[그림: Free Drive Stop의 동작]
+
+[그림: Free Drive Stop 설정 항목]
+
+무게를 설정하지 않으면 중력 방향으로 떨어질 가능성이 높기 때문에 반드시 무게를 설정해야 합니다.
+
+예제 5016
+
+## 2. 따라 하기: 보호모드별로 로봇의 반응 확인하기
+
+**사용 기능:** Set-up › Cobot
+
+Set-up의 Cobot 화면에서 충돌 감지 보호모드를 바꿔 가며, 충돌했을 때 로봇이 어떻게 멈추는지 확인합니다.
+
+### 2.1 일반 정지 (General Stop)
+
+충돌이 감지되면 로봇이 현재 위치에서 정지합니다.
+
+- 가장 기본적인 보호 방식
+
+[그림: 동작 영상]
+
+### 2.2 회피 정지 (Evasion Stop)
+
+충돌이 감지되면 충돌이 발생한 방향의 **반대 방향**으로 일정 거리 이동한 후 정지합니다.
+
+- Smallest: 가장 적게 회피
+- Small: 작게 회피
+- Normal: 기본 회피
+- Big: 크게 회피
+- Biggest: 가장 크게 회피
+
+※ 회피 거리가 커질수록 충돌 지점에서 더 멀리 이동한 후 정지합니다.
+
+[그림: 동작 영상]
+
+### 2.3 직접 교시 정지 (Free Drive Stop)
+
+충돌이 감지되면 일정 시간이 지난 후 로봇이 직접 교시 모드로 전환됩니다.
+
+직접 교시 모드에서는 작업자가 로봇을 손으로 움직여 위치를 변경할 수 있습니다.
+
+- 직접 교시 정지(0.8 sec)
+- 직접 교시 정지(1.6 sec)
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/action_after_collision)에서 볼 수 있습니다.
+
+예제 1017
+
+## 3. 따라 하기: 충돌 후 정지 방식 바꾸기
+
+위의 세 가지 방식은 Setup과 프로그램, 두 곳에서 고를 수 있습니다. Setup에서는 기본값을 정하고, 프로그램에서는 실행하는 동안에만 바꿉니다.
+
+### 3.1 Setup에서 설정하기
+
+**Set-up –> Cobot –> Action after Collision**
+
+[그림: Setup의 Action after Collision 설정]
+
+### 3.2 프로그램에서 설정하기
+
+**Make –> Set –> Collision Stop Mode**
+
+[그림: Set의 Collision Stop Mode 설정 창]
+
+[TIP]
+프로그램이 종료되면 기본 설정으로 복원됩니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_action_after_coll)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/disable_box_d_out
+8.8.20 컨트롤 박스 출력 임시 제어(Disable Box D.out)
+
+# 컨트롤 박스 출력 임시 제어(Disable Box D.out)
+
+[그림]
+
+임시로 컨트롤 박스의 디지털 출력을 비활성화 하는 기능입니다. 프로그램에 삽입한 디지털 출력 명령어를 지우지 않아도 이 Set 명령어를 사용하면, 특정 구간의 디지털 출력 명령을 무시할 수 있습니다.
+
+개발 테스트 등의 목적으로 사용 가능하며 옵션 선택을 통하여, 프로그램 구간에 따라 출력을 비활성/활성 시킬 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/xyz_projection
+8.8.21 L계열 동작 XYZ 위치 값 고정(XYZ Projection)
+
+# L계열 동작 XYZ 위치 값 고정(XYZ Projection)
+
+[그림]
+
+동작L 계열 동작 (예 : 동작L, 동작PB, 원 동작 등)의 목표 위치 좌표 값을 고정하는 기능입니다. 고정시킬 값과 기준 좌표계를 선택하면, 해당 설정으로 모든 동작L 계열의 설정값이 고정됩니다.
+
+예를 들어, 좌표계를 베이스 좌표계 (Global)을 선택하고, Z축으로 100mm를 선택/기입할 경우, 모든 이동 목표값/설정 좌표 값들의 Z 높이는 100mm로 일괄 적용됩니다.
+
+이 기능 또한 설정(Set)의 기능으로써 프로그램 각 구간 마다 활성화/비활성화 가능합니다. 비활성화 하고 싶을 경우 좌표계에서 None을 선택하면 됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/orientation_align
+8.8.22 L계열 동작 회전 값 고정(Orientation Align)
+
+# L계열 동작 회전 값 고정(Orientation Align)
+
+[그림]
+
+동작L 계열 동작 (예 : 동작L, 동작PB, 원 동작 등)의 목표 회전 좌표 값(RX, RY, RZ)을 고정시키는 기능입니다. 선택한 포인트의 회전 값으로 동작L 계열 회전을 고정시킵니다.
+
+설정(Set)기능의 하위 기능으로써 프로그램 구간에 따라 이 기능을 켜거나 끌 수 있으며, TCP의 회전을 일정하게 한 번에 통일시키고 싶을 때 사용할 수 있는 기능입니다.
+
+## 1. 세부 설명
+
+### 1.1 설정 방법
+
+[그림: 특징 화면]
+
+1. Make › Setting으로 이동합니다.
+2. Orientation Alignment를 선택합니다.
+3. TCP의 축(X, Y, Z)을 선택합니다.
+4. 좌표계(Global, User 0~2, User Input)를 선택합니다.
+5. 목표 축(±X, ±Y, ±Z)을 선택합니다.
+6. Alignment 버튼을 클릭합니다.
+선택한 TCP 축이 목표 축에 맞춰 정렬됩니다. 이 과정은 로봇이 실제로 이동하면서 수행되며, **프로그램은 Real Robot Mode 상태여야 합니다.**
+
+예제 3007
+
+## 2. 따라 하기: 툴 방향을 목표 축에 맞추기
+
+위의 순서대로 설정하고 Alignment 버튼을 눌러, 로봇이 움직이며 툴 방향을 맞추는 모습을 확인합니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_orientation_align)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_config
+8.8.23 사용자 좌표계 임시 설정(User Coordinate Config)
+
+# 사용자 좌표계 임시 설정(User Coordinate Config)
+
+[그림]
+
+사용자 좌표계 설정을 임시로 바꿀 수 있는 기능입니다. 프로그램 흐름 중간에 3점을 선택함으로써 사용자 좌표계 설정을 프로그램 중간에 임의로 변경 가능합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면, 사용자 좌표계 설정은 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/xyz_shift
+8.8.24 목표 지점 위치 값 시프트(XYZ Shift)
+
+# 목표 지점 위치 값 시프트(XYZ Shift)
+
+[그림]
+
+목표 지점을 임시로 바꿀 수 있는 기능입니다. 각각 베이스/툴/사용자 좌표계를 선택할 수 있고 목표 지점으로부터 시프트 값을 입력합니다.
+
+이때 값의 변경을 동작L 계열에만 적용할지, 동작L 계열과 동작J 계열 동작 모두 적용할지 선택합니다. 설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/xyz_shift2
+8.8.25 목표 지점 위치 값 시프트(XYZ Shift2)
+
+# 목표 지점 위치 값 시프트(XYZ Shift2)
+
+[그림]
+
+목표 지점을 임시로 바꿀 수 있는 기능입니다. 각각 베이스/툴/사용자 좌표계를 선택할 수 있고 목표 지점으로부터 시프트 값을 입력합니다.
+
+이때, 이 시프트는 동작L 계열에만 적용되며 XYZ 위치 값과 회전 값 모두 시프트 값을 입력할 수 있습니다. 설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/vibration_sensor
+8.8.26 진동 센서 감지 On/Off(Vibration sensor)
+
+# 진동 센서 감지 On/Off(Vibration sensor)
+
+[그림]
+
+충돌 감지 시 진동에 의한 충돌 감지는 제외하도록 하는 기능입니다. 설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/digital_input_simulation
+8.8.27 디지털 입력 신호 시뮬레이션(Digital Input Simulation)
+
+# 디지털 입력 신호 시뮬레이션(Digital Input Simulation)
+
+[그림]
+
+시뮬레이션을 통해 가상의 신호를 입력하는 기능입니다. 입력 받고자 하는 포트의 상태를 설정하여 원하는 입력을 구성합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/program_flow_control
+8.8.28 프로그램 흐름 제어(Program Flow Control)
+
+# 프로그램 흐름 제어(Program Flow Control)
+
+[그림]
+
+프로그램이 실행되고 있을 경우 알람 및 I/O 특수기능을 사용하지 않고 일시 정지 및 재시작 할 수 있도록 하는 기능입니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/high_acceleration_mode
+8.8.29 고속 가속도 모드(High Acceleration Mode)
+
+# 고속 가속도 모드(High Acceleration Mode)
+
+[그림]
+
+고속 가속도 모드는 감/가속 프로파일의 변화를 통해 로봇의 동작 속도가 원하는 동작 속도에 도달하는 시간을 줄여주는 기능입니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/motion_time_constraints
+8.8.30 동작 시간 구속(Motion Time Constraints)
+
+# 동작 시간 구속(Motion Time Constraints)
+
+[그림]
+
+동작 시간 구속은 동작기능 하위의 포인트에서 포인트로 이동 시에 걸리는 시간을 입력한 시간으로 구속하는 기능입니다.
+
+이때 시간을 늘리는 것은 가능하지만 줄이는 것은 불가능 합니다. 시간은 0 이상의 값을 입력해야 합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/high_sensitivity_coll_detect
+8.8.31 고 민감도 충돌 감지(High Sensitivity Coll. Detect)
+
+# 고 민감도 충돌 감지(High Sensitivity Coll. Detect)
+
+[그림]
+
+고민감도 충돌 감지는 기존의 민감도에 30%p를 추가하여 더 민감하게 충돌의 감지가 가능하도록 한 기능입니다.
+
+Setup에서 충돌감지를 가장 민감하게 한 둔감도 0%보다도 추가로 30% 민감해지게 됩니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/micro_offset_value
+8.8.32 오프셋 미세 조정(Micro offset value)
+
+# 오프셋 미세 조정(Micro offset value)
+
+[그림]
+
+원하는 좌표계를 기준으로 약간의 오프셋을 줄 수 있습니다. 이 기능을 통해 최대 20 mm의 오프셋 임시 설정이 가능합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_shift_6d
+8.8.33 사용자 좌표계 시프트 6D(User Coordinate Shift 6D)
+
+# 사용자 좌표계 시프트 6D(User Coordinate Shift 6D)
+
+[그림]
+
+사용자 좌표계를 임시로 시프트 시킬 수 있습니다. 이 기능을 통해 사용자 좌표계의 위치, 회전을 임시로 변경할 수 있습니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+## 1. 세부 설명
+
+### 1.1 시프트 6D의 특징
+
+- **사용자 좌표계 6D** 기능은 기존에 설정된 사용자 좌표계의 위치와 자세를 프로그램 실행 중 **임시로 변경**하는 기능입니다.
+- 사용자는 선택한 기준 좌표계를 기준으로 사용자 좌표계의 X, Y, Z와 Rx, Ry, Rz 방향의 회전 값을 변경할 수 있습니다.
+- 설정된 시프트 값은 해당 프로그램이 실행되는 동안에만 적용되며, 프로그램이 종료되면 기존에 저장된 사용자 좌표계 값으로 **복원**됩니다.
+
+[그림: 사용자 좌표계 0번이 Z축 방향으로 옮겨진 그림]
+
+예제) 사용자 좌표계 0번을 Base 좌표계의 **Z축 방향으로 50mm**만큼 시프트합니다.
+
+### 1.2 시프트 6D 설정 방법
+
+**사용 기능:** set-User Coordinate Shift 6D
+
+[그림: Set 아이콘]
+
+[Make] 페이지에서 [set] 아이콘을 클릭합니다.
+
+속성에서 [사용자 좌표계 시프팅 6D] 를 선택합니다.
+
+[그림: 사용자 좌표계 시프팅 6D 설정 창의 1~3번 항목]
+
+1. 프로그램 실행 중 시프트를 적용할 사용자 좌표계를 선택합니다.
+2. 시프트의 기준이 될 기준 좌표계를 선택합니다.
+3. 원하는 시프트 값을 입력한 후 [적용] 버튼을 눌러 적용합니다.
+
+예제 2024
+
+## 2. 따라 하기: Z축으로 -100mm 옮겨 같은 사각형 그리기
+
+위의 설정으로 사용자 좌표계를 옮기면, 포인트를 다시 티칭하지 않고도 같은 동작을 다른 위치에서 반복할 수 있습니다. 사각형 경로 하나로 확인해 봅니다.
+
+### 2.1 프로그램 만들기
+
+사용자 좌표계 0번을 기준으로 사각형 경로를 생성합니다.
+
+이후 동일한 Move L 명령을 복사하여 붙여 넣은 후 **사용자 좌표계 시프트 6D**를 적용하면, 사용자 좌표계를 기준으로 **Z축 방향으로 -100mm 시프트 된 위치**에 동일한 크기의 사각형이 그려집니다.
+
+[그림: 사각형 경로를 만든 프로그램(왼쪽)과 ΔZ에 -100을 입력한 시프트 6D 설정 창(오른쪽)]
+
+### 2.2 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_user_coordinate_shift_6d)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_auto_alignment
+8.8.34 사용자 좌표계 자동 정렬(User Coordinate Auto Alignment)
+
+# 사용자 좌표계 자동 정렬(User Coordinate Auto Alignment)
+
+[그림]
+
+선택한 사용자 좌표계를 기존 좌표계에서 현재 로봇의 TCP 좌표계로 변경시킬 수 있습니다. 다시 기존에 세팅해 놓은 사용자 좌표계로의 전환도 가능합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+## 1. 세부 설명
+
+### 1.1 자동 정렬 설정 방법
+
+[그림: 특징 화면]
+
+1. Make › Setting으로 이동합니다.
+2. User Coordinate Auto Alignment를 선택합니다.
+3. 설정할 좌표계를 선택합니다.
+4. Activate를 클릭합니다.
+
+[그림: 특징 화면]
+
+5. 아래 버튼을 클릭합니다. 그러면 선택한 사용자 좌표계가 현재 TCP 프레임 기준으로 변경됩니다.
+
+예제 3010
+
+## 2. 따라 하기: 현재 TCP에 맞춰 사용자 좌표계 바꾸기
+
+위의 순서대로 설정한 프로그램을 실행해, 선택한 사용자 좌표계가 현재 TCP 기준으로 바뀌는 모습을 확인합니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_user_coord_auto_alignment)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/timer_setting
+8.8.35 타이머 세팅(Timer Setting)
+
+# 타이머 세팅(Timer Setting)
+
+[그림]
+
+사용하고자 하는 타이머의 선택과 타이머의 초기 값을 세팅할 수 있습니다. 타이머는 세팅한 초기 값부터 시작합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+## 1. 세부 설명
+
+### 1.1 타이머 변수 사용 방법
+
+타이머 변수는 제조사에서 미리 정의되어 있으며, 변수 이름은 SD_TIMER_# 형식으로 되어 있습니다.
+
+[그림: Set의 Timer Setting 설정 창]
+
+SD_TIMER_0부터 SD_TIMER_9까지 총 10개의 타이머 변수가 제공됩니다.
+
+각 타이머 변수는 시간이 지남에 따라 자동으로 증가합니다.
+
+사용자는 [Set]의 하위 기능인 [Timer Setting]을 사용하여 각 타이머를 원하는 값으로 초기화(리셋)할 수 있습니다.
+
+예제 1010
+
+## 2. 따라 하기: 5초가 지나면 알람 띄우기
+
+위의 타이머 변수를 Wait 조건으로 사용해 봅니다.
+
+### 2.1 프로그램 만들기
+
+아래는 디지털 입력 신호 1번이 들어오거나 Timer 3번의 시간이 5초를 초과할 때 알람을 표시하는 예제입니다.
+
+[그림: 타이머 초기화와 Wait 조건을 사용하는 프로그램 및 Timer Setting 창]
+
+'Timer 3' 값을 0초로 초기화(리셋) 합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: Example 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_timer)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/no_arc_move_speed
+8.8.36 노아크 동작 속도(No-Arc Move speed)
+
+# 노아크 동작 속도(No-Arc Move speed)
+
+[그림]
+
+용접을 진행하지 않는 노아크 상태일 때 로봇의 동작 속도를 설정합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/manual_user_coordinate_6d
+8.8.37 수동 사용자 좌표계 6D(Manual User Coordinate 6D)
+
+# 수동 사용자 좌표계 6D(Manual User Coordinate 6D)
+
+[그림]
+
+프로그램 진행 중에 사용자 좌표계를 변경할 수 있습니다. 방식을 임시 변경으로 하면 해당 프로그램이 실행될 경우만 입력한 사용자 좌표계가 반영되고, 영구 변경으로 하게 되면 해당 값이 영구히 적용됩니다.
+
+아래 그림과 같이 기존의 0번 사용자 좌표계는 Setup-Coordinate에서 X와 Z값이 각각 400mm으로 설정되어 있습니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+[그림]
+
+이때 수동 사용자 좌표계 6D를 아래와 같이 설정하고, 프로그램을 실행합니다.
+
+[그림]
+
+아래와 같이 변경됨을 확인할 수 있습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/jacobian_based_speed_control
+8.8.38 자코비안 기반 속도 조절(Jacobian based Speed Control)
+
+# 자코비안 기반 속도 조절(Jacobian based Speed Control)
+
+[그림]
+
+기구학적으로 좋지 못한 자세 혹은 진입할 때 자동으로 진행 속도를 가변하는 알고리즘을 On/Off 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/external_f_t_sensor_signal
+8.8.39 외부 F/T 센서 신호(External F/T sensor signal)
+
+# 외부 F/T 센서 신호(External F/T sensor signal)
+
+[그림]
+
+외부 F/T 센서의 신호를 0(N)으로 재설정합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/joint_to_point
+8.8.40 Joint ⇒ Point
+
+# Joint ⇒ Point
+
+[그림]
+
+조인트 변수에 해당하는 좌표 값을 포인트 변수에 지정할 수 있습니다.
+
+기존에 선언한 조인트 변수나 핀조인트를 조인트 이름에 넣고, 사용할 포인트 변수나 핀포인트를 포인트 이름에 넣어 사용합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/point_to_joint
+8.8.41 Point ⇒ Joint
+
+# Point ⇒ Joint
+
+[그림]
+
+포인트 변수에 해당하는 관절 각도 값을 조인트 변수에 지정할 수 있습니다.
+
+기존에 선언한 포인트 변수나 핀포인트를 포인트 이름에 넣고, 사용할 조인트 변수나 핀조인트를 조인트 이름에 넣어 사용합니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tcp_linear_speed_limit
+8.8.42 TCP 선형 속도 제한(TCP Linear Speed Limit)
+
+# TCP 선형 속도 제한(TCP Linear Speed Limit)
+
+[그림]
+
+로봇의 TCP의 선형 속도를 제한할 수 있습니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.

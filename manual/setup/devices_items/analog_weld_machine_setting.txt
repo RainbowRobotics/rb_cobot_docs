@@ -1,0 +1,186 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/analog_weld_machine_setting
+
+# Analog Weld Machine Setting
+
+[Figure]
+
+1. Setting can be carried out for the analog welding machine and parameters related to the welding output are set as a linear function.
+2. You can save the changed settings.
+
+Example 5009
+
+## 1. Try it: Set up an analog welder and learn the welding commands
+
+Set the tool end point (TCP), set up the welding machine, then teach the welding path and insert the welding commands, in this order.
+
+### 1.1 Set the TCP
+
+**Set the TCP offset values**
+
+[Figure: TCP settings screen]
+
+1. Check Setting › Auto TCP › Change TCP: Activate.
+2. With direct teaching, teach postures 1 to 4 so that the end of the wire is exactly at the TCP setting device. (Move in a circle as much as possible to get various postures) After teaching, click 'Change TCP Info' to save.
+
+[Tip]
+- Set the wire so that it sticks out about 15~20mm from the end of the tool.
+- If you do not have a dedicated TCP setting device, attach a piece of wire to a fixed jig (magnet) and teach with it.
+
+**TCP Orientation Change (Frame)**
+
+[Figure: TCP settings screen]
+
+1. Check Setting › TCP Orientation Change (Frame) › Activate.
+2. With direct teaching, teach so that the direction in which the wire comes out matches the Base coordinate system, then click 'Change TCP Orientation Info' to save.
+
+[Tip]
+If you know the angle values from a drawing, you can enter them directly.
+
+CAUTION
+
+If you skip the work above, the difference between the default tool data and the actual welding tool may make it hard to get the weaving control you want, depending on the shape of the Tool.
+
+### 1.2 Set up the analog welding machine
+
+**Set the arc signals and control range**
+
+[Figure: Analog welding machine settings screen]
+
+1. Check SETUP › Devices › A.Weld Machine Setting › Using Welding Machine Settings.
+2. Select the signals to use for welding.
+3. Enter the analog signal and the actual welding current range for the welding machine of each manufacturer.
+4. Set the initial values used when an Arc-weld command is created.
+5. Check the No Arc button to check the trajectory without generating an Arc.
+
+[Tip]
+Check the welding current range of your welding machine model before entering it.
+
+**Welding monitoring : wire forward & backward, and adjustment of the current & voltage**
+
+[Figure: Analog welding machine settings screen]
+
+1. Wire forward & backward
+2. The welding current & voltage can be adjusted in real time during welding
+
+CAUTION
+
+You must switch from UI mode to welding (analog) mode to use this window.
+
+### 1.3 Teach the welding path
+
+**MovePro**
+
+[Figure: Welding teaching screen]
+
+- Constant option : The orientation is ignored when the position changes
+- Intended option : Moves with the ratio of position change to orientation change fixed at 1:1
+- Smooth option : Adjusts the position and orientation change so that the robot is not strained
+- Normal point : Used for straight sections and inflection points
+- Corner point : Used for curved and rotating sections
+
+**How to teach curved welding** (Red : normal point, blue : corner point)
+
+[Figure: Welding teaching screen]
+
+When you draw a circle, set the angle between points to 180° or less.
+
+### 1.4 Turn the arc on and off
+
+**Arc-On**
+
+[Figure: Welding command screen]
+
+Select Arc On in Arc-weld : The items are placed so that you can set Arc On in the order it runs.
+
+1. Early waiting : Sets whether to wait after reaching the start position
+2. Condition Setting : Sets welding conditions such as speed, acceleration and welding machine current
+3. Arc Start Signal Generation : Turns on the signal set in the welding machine settings when the arc starts
+4. Time to Wait for Arcing to Occur : If no arc occurs after Arc On, raises an alarm after the set time
+5. Waiting for Follow-up : Sets the time to wait in place after the arc occurs (the robot moves after the set time)
+
+- Option 1) Pause status operation : Normal pause (pauses with the arc On) / Arc signal control (turns the arc Off, then pauses)
+- Option 2) Speed Bar control : Default / Auto 100%
+- Option 3) Arc-On Retry : Sets the number of Arc On retries and the time between retries when no arc occurs
+
+**Arc-Off**
+
+[Figure: Welding command screen]
+
+Select Arc Off in Arc-weld : The items are placed so that you can set Arc Off in the order it runs.
+
+1. Early waiting : Sets whether to wait after reaching the end position
+2. Condition Setting : Sets welding conditions such as the welding machine current
+3. Waiting in the Middle : Sets the time to wait at the welding end position before the arc ends
+4. Arc Signal Off
+5. Waiting for Follow-up : Sets the time to wait in place after the arc ends (the robot moves after the set time)
+
+**Arc Set & Arc Condition**
+
+[Figure: Welding command screen]
+
+- Select Arc Set in Arc-weld : Used to change the welding conditions during welding.
+- Select Arc Condition in Arc-weld : This command saves welding work so that you can use it when needed. If there are many welding sections, setting conditions lets you change all sections with a certain condition at the same time.
+
+### 1.5 Weaving commands
+
+**Weaving – straight welding (weaving based on the welding surface) / Trapezoidal**
+
+[Figure: Welding command screen]
+
+- L1 : Upward weaving distance
+- L2 : Downward weaving distance
+- Vel1 : Upward weaving speed
+- Vel2 : Downward weaving speed
+- ΔT1~4 : Controls the movement time of the sections between weaves
+- Bending(%) : Controls, in %, how much margin is used when moving
+- Scale : Weaving width (%)
+
+If you save a point on each of the two surfaces to weld, the weaving section is calculated and set automatically.
+
+- Set-point1 : Get the point on welding surface 1 with direct teaching, then save it
+- Set-point2 : Get the point on welding surface 2 with direct teaching, then save it
+
+**Weaving – Others**
+
+[Figure: Welding command screen]
+
+Settings screens for the SineWave, Triangle, C-Wave and Circle weaving shapes.
+
+**Weaving2 – various welding surfaces such as curves (weaving based on the TCP) / Trapezoidal**
+
+[Figure: Welding command screen]
+
+- L1, L2, Vel1, Vel2, ΔT1~4, Scale : Same as Weaving.
+- Torch Axis : Direction in which the wire comes out
+- Weaving Axis : Direction in which the weaving moves
+- Tilt(deg) : Wire angle compensation value
+- Rotation(deg) : Applies a rotation based on the Torch Axis
+- Distortion(deg) : Applies a rotation based on the Weaving Axis
+
+**Weaving2 – Others**
+
+[Figure: Welding command screen]
+
+### 1.6 Arc sensing
+
+**Arc Sensing – corrects the TCP (1 axis) with the analog voltage value sent from the welding machine**
+
+[Figure: Welding command screen]
+
+Precautions for use
+
+You must insert [Arc-Sensing On] after the [Arc-On] function.
+
+We recommend inserting [Arc-sensing Off] before the [Arc-Off] function.
+
+- Sensing Input Channel : Selects the analog signal that receives the arc sensor signal
+- Tracking Target Value : Time based setting (time-based control : controlled by the average voltage during ΔT2 after ΔT1) / Constant Target (tracks a constant value (specified voltage) after ΔT1)
+- ΔT1 : Transient time after the arc occurs / ΔT2 : Section in which the voltage is stable after the transient time
+- Frame : Reference coordinate system
+- Axis : Reference axis (the vertical direction is usually set as the Z axis)
+- Tracking Gain (Speed / error) : Tracking sensitivity (speed/error). The higher the value, the more sensitive the response
+- Variation Limit (mm) : Maximum correction value
+- Low Pass Filter (Hz) : Low-pass filter. Responds sensitively to frequencies above the set value
+- Variation Speed Limit(mm/s) : Limit of the correction speed
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/analog_welding_machine).

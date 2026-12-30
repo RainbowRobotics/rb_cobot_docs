@@ -1,0 +1,803 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/motion_macro_m_macro_function
+8.2.2 Función de macros de movimiento (M.Macro)
+
+# Función de macros de movimiento (M.Macro)
+
+[Figura]
+
+[Figura]
+
+Genera automáticamente movimientos según el tipo de macro (Flat plane, Rounded Plane(R), Rounded Plane(H), Triangle Plane, 3D Round Plane, Expanding Spiral(M), Expanding Spiral(P), Shrinking Spiral).
+
+La enseñanza debe realizarse según cada macro; al configurar los parámetros según la forma deseada, el movimiento se genera automáticamente sin enseñar cada punto.
+
+## 1. Descripción detallada
+
+### 1.1 Icono y características
+
+[M.Macro] es la abreviatura de Motion Macro.
+
+Para utilizar M.Macro, asigne previamente los puntos necesarios para cada función de la lista y aplique la configuración detallada; el robot se moverá según dicha configuración.
+
+El brazo robótico puede realizar movimientos de diversas formas, como triángulos, rectángulos, círculos o superficies inclinadas.
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+### 1.2 Flat Plane
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+Deben asignarse los puntos de las esquinas del plano, **P1, P2, P3, P4**, que definen un rectángulo. En 'Rotation options' hay tres opciones: **Constant, Intended, Smooth**.
+
+**Constant** mantiene la postura del primer punto, e **Intended** aplica la postura de cada punto. Con **Smooth**, la velocidad del brazo robótico disminuye a medida que se acerca a los puntos inicial y final.
+
+El valor '**Margin**' establece una distancia determinada respecto al rectángulo.
+
+Configure cada opción según la figura anterior.
+
+El usuario puede configurar el número de líneas en '**Number of intervals**' y ajustar la velocidad de las líneas de las esquinas en '**Speed Mag**.'.
+
+[Figura: Vídeo de Flat Plane]
+
+### 1.3 Rounded Plane (R)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Rounded Plane (R)]** utiliza 6 puntos sobre una superficie curva.
+
+Se añaden 2 puntos de distinta altura, que forman la curvatura de la superficie. Margin, Number of Interval, Speed y Acceleration se configuran igual que en Flat Plane.
+
+[Figura: Vídeo de Rounded Plane (R)]
+
+### 1.4 Rounded Plane (H)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Rounded Plane (H)]** tiene 6 puntos.
+
+Como en el caso anterior, la superficie es curva, pero la principal diferencia es que su forma es cóncava.
+
+[Figura: Vídeo de Rounded Plane (H)]
+
+[CONSEJO]
+Para la composición de los puntos, consulte '1.3 Rounded Plane (R)'.
+
+### 1.5 Triangle Plane
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Triangle Plane]** requiere asignar 3 puntos.
+
+El punto inicial es el mismo que el punto Begin del programa. **'C.Margin'** es el valor que configura la curvatura de los vértices, como en la figura anterior.
+
+[Figura: Vídeo de Triangle Plane]
+
+### 1.6 3D Round Plane
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[3D Round Plane]** requiere asignar 9 puntos sobre el plano.
+
+Los puntos forman una superficie curva esférica.
+
+Number of intervals, Margin, etc., tienen el mismo significado que en los casos anteriores.
+
+La posición inicial debe configurarse igual que P1.
+
+[Figura: Vídeo de 3D Round Plane]
+
+### 1.7 Expanding Spiral (M)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Expanding Spiral (M)]** no requiere puntos.
+
+Solo necesita el punto inicial que sirve de referencia para el movimiento en espiral. 'Number of pinning wheels (N)' es el número de vueltas de la espiral.
+
+[Figura: Vídeo de Expanding Spiral (M)]
+
+### 1.8 Expanding Spiral (P)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Expanding Spiral (P)]** requiere un punto [TP].
+
+Este punto es la última posición del movimiento.
+
+Esta opción no permite configurar la altura ni cambiar la postura.
+
+**'Number of pinning wheels(N)'** es el número de vueltas de la espiral.
+
+[Figura: Vídeo de Expanding Spiral (P)]
+
+### 1.9 Shrinking Spiral (P)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Shrinking Spiral (P)]** requiere un punto [TP].
+
+Este punto es el último y se encuentra en el centro de la espiral.
+
+Esta opción no permite configurar la altura ni cambiar la postura.
+
+'Number of pinning wheels(N)' es el número de vueltas de la espiral.
+
+[Figura: Vídeo de Shrinking Spiral (P)]
+
+Ejemplo 1023
+
+## 2. Paso a paso: detener el movimiento de la macro al cumplirse una condición (Finish at)
+
+Todas las macros anteriores recorren la trayectoria definida hasta el final. Con Finish at, el movimiento puede detenerse cuando se cumpla la condición deseada.
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[M.Macro]** admite la función **Finish at**.
+
+En Finish at pueden introducirse diversas condiciones lógicas.
+
+Cuando la condición pasa a ser True, el brazo robótico se detiene dentro del **Stopping Time** configurado.
+
+[Figura: Vídeo de Finish at with M.Macro]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_motion_macro).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/external_axis_ext_axis_function
+8.2.3 Función de ejes externos (Ext.Axis)
+
+# Función de ejes externos (Ext.Axis)
+
+[Figura]
+
+[Figura]
+
+Permite controlar hasta 6 ejes externos, que se mueven según lo configurado en Device, en Set-up.
+
+Puede configurarse el valor de destino de cada eje; para la velocidad y la aceleración se introducen valores de 0 ~ 1.
+
+- La ‘opción: movimiento multieje’ determina si, cuando se mueven varios ejes, todos terminan a la vez o cada uno por separado.
+- La ‘opción: condición de finalización del comando’ permite elegir, entre otras posibilidades, si se espera a que termine el movimiento después de ejecutar el comando o si se continúa.
+
+## 1. Descripción detallada
+
+Para utilizar ejes externos, hay que conectar el hardware y configurar después el servoaccionamiento y el robot, en ese orden.
+
+**Funciones utilizadas:** RS Automation, RSware, Ext.Axis, M.Point
+
+Precauciones
+
+Este manual se basa en el servoaccionamiento CSD7 y el motor CSMT de RS Automation. Si se utilizan otros servoaccionamientos o motores, los valores de configuración pueden ser distintos de los de este manual.
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+### 1.1 Conexión del hardware
+
+Este manual se basa en el modelo **CSD7** de servoaccionamiento de RS-Automation.
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+- Alimentación principal del servoaccionamiento (220V, monofásica o trifásica)
+- USB(mini 5pin) : configuración de RSware (external computer)
+- Cable de alimentación del motor trifásico, cable del encoder, puesta a tierra
+- Cable de comunicación RS – RB : control por tren de pulsos (Max pulse : 90,000 pulse/sec)
+- Placa de ejes externos RB : 24V, comunicación CAN
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+### 1.2 Configuración del servoaccionamiento (RSware)
+
+1. Instale "RSware" y ejecútelo.
+2. Seleccione "Create new file" y haga clic en OK.
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+3. Comprobación de la alimentación principal : monofásica o trifásica
+4. Comprobación del modelo de motor : CSMT-04BQ
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+5. Selección del sentido de rotación : Step/Direction Negative Logic
+6. Configuración de la relación de transmisión
+- Configuración de la relación de pulse para que el motor gire 1 vuelta (360 grados)
+- Configurar como 4000(RB UI) : 131,072(motor encoder) (el valor del motor encoder es fijo, pero el valor de pulse de la RB UI puede ajustarse)
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+PRECAUCIÓN
+
+El valor de Encoder Pulse de la RB UI y el valor de Pulse de RS-ware deben ser siempre iguales. De lo contrario, puede producirse un error o el eje puede no llegar a la posición exacta.
+
+Como la **resolución del encoder varía** según el modelo de motor, para configurar la relación de transmisión es imprescindible consultar el manual del motor y **aplicar la resolución correspondiente**.
+
+Ej.) Motor CSMA ▶ 23-bit ▶ 8,388,608 / Motor CSMT ▶ 17-bit ▶ 131,072
+
+7. Configuración de la relación de transmisión (igual que en el n.º 6)
+8. Comprobación de la batería de respaldo : Installed (configurar como Installed o Not Installed según esté instalada o no)
+9. Encoder Reset : inicializa a cero la posición actual del encoder
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+### 1.3 Configuración del robot
+
+**Type : Rotation**
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+1. Configurar si se utiliza el eje externo
+2. Selección del tipo : rotación (Rotation)
+3. Velocidad máxima y aceleración/deceleración (deg/sec)
+Ej.) Relación del reductor : 101, RB Encoder : 4000pulse
+(1) 90,000 pulse/sec × 360 deg / 4,000 pulse = 8,100 deg/sec
+(2) 8,100 pulse/sec × 1 rotation / 360 deg = 22.5 rotation/sec
+(3) 101(relación del reductor) × 1 rotation / 22.5 rotation/sec = 4.49 sec
+(4) 360 deg / 4.49 sec = 80.19 (velocidad máxima)
+**Atención) Si se introduce un valor superior a este máximo, se produce un error.**
+4. Introducir el rango máximo de desplazamiento (deg)
+5. Introducir la relación del reductor del motor instalado
+6. Configurar la velocidad y la aceleración/deceleración del jog (0.0 ~ 1.0)
+7. Introducir el valor del encoder de la placa de control de ejes externos RB
+- El número de pulse del encoder de la placa de control de ejes externos RB es igual al valor configurado en RSware
+- Valor predeterminado de RB : 4,000 (recomendado)
+8. Activar el botón de jog del eje externo en el menú "Make"
+9. Obtener los datos guardados
+
+**Type : Linear**
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+1. Configurar si se utiliza el eje externo
+2. Selección del tipo : lineal (Linear)
+3. Velocidad máxima y aceleración/deceleración (mm/sec)
+Ej.) Distancia recorrida por 1 vuelta del motor : 35 mm
+① Relación de reducción : 360 (deg) / 35 (mm) = 10.285
+② 90,000 pulse/sec (placa de control de ejes externos RB, valor fijo) × 35mm / 1,000 pulse(RB encoder) = 3150 mm/sec
+**Si se supera el valor máximo, se genera una alarma de error.**
+4. Introducir el rango máximo de desplazamiento (mm)
+5. Introducir la relación de reducción (Enter 10.285)
+6. Configurar la velocidad y la aceleración/deceleración del jog (0.00 ~ 1.00)
+7. Introducir el valor del encoder de la placa de control de ejes externos RB
+- El número de pulsos del encoder de la placa de control de ejes externos RB debe ser igual al valor configurado en RSware.
+- 1,000 (introducir el valor calculado teniendo en cuenta la velocidad y la precisión)
+8. Activar el botón de jog del eje externo en el menú "Make"
+9. Obtener los datos guardados
+
+### 1.4 Calibración de los ejes externos
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+1. Configuración – Calibración de ejes externos
+2. Seleccionar el número del eje externo
+3. Iniciar la calibración
+4. Añadir puntos de calibración : se añaden como mínimo 4 puntos.
+5. Finalizar la calibración
+
+PRECAUCIÓN
+
+Para calibrar con precisión un eje externo (Ext. Axis), es imprescindible configurar el TCP.
+
+**Calibración de ejes externos - Rotation**
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+- Step1) Configurar el Tool Center Point
+- Step2) Hacer una marca en el objeto giratorio para poder enseñar siempre el mismo punto.
+- Step3) Hacer clic en "Calibration Start"
+- Step4) Girar el eje externo a intervalos regulares, enseñar la posición de modo que el TCP coincida exactamente con la marca y pulsar "Calibration Add+". (Añadir como mínimo 4 puntos)
+- Step5) Hacer clic en "Calibration Finish"
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+**Calibración de ejes externos - Linear (Track)**
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+- Step1) Configurar el Tool Center Point
+- Step2) Crear un punto de enseñanza de referencia.
+- Step3) Hacer clic en "Calibration Start"
+- Step4) Desplazar el track a intervalos regulares, enseñar la posición de modo que el TCP coincida exactamente con el punto de referencia y pulsar "Calibration Add+". (Añadir como mínimo 4 puntos)
+- Step5) Hacer clic en "Calibration Finish"
+
+### 1.5 Desplazamiento de los ejes externos
+
+**Jogging**
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+1. Activar "External Axis Jogging Button"
+2. Activar "Ext. Axis"
+
+**Comando de desplazamiento : Ext.Axis**
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+1. Modo de movimiento : Absolute & Relative
+2. Valor de destino (deg / sec)
+3. Velocidad (deg (mm) / s)
+4. Aceleración (degree (mm) / s²)
+5. Función : obtener (save the current point) y mover
+6. Opción : movimiento multieje
+- Movimiento simultáneo : desplazamiento basado en el tiempo
+- Desplazamiento independiente del brazo robótico
+7. Opción : condición de finalización del comando
+- Esperar a que termine el movimiento
+- Sincronizar con el siguiente movimiento
+- Continuar
+
+**Comando de desplazamiento : M.Point**
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+- Move : Starting point : Pro Clear + Add / Middle point : Pro Add / Last point : Pro Add + Run
+- Type : Linear movement : Normal Pnt. / Round movement : Corner Pnt.
+- Aplicación de la velocidad : prioridad a la velocidad del robot / velocidad basada en el tiempo (consideración simultánea) : Time sync
+- Obtener : guardar la posición actual del eje externo
+- Mover : moverse a la posición guardada
+
+Ejemplo 3004
+
+## 2. Paso a paso: mover juntos el eje externo y el robot
+
+Se utiliza en un programa el eje externo configurado anteriormente. Primero se mueve solo el eje externo y después se mueve sincronizado con el robot.
+
+### 2.1 Pantalla de ejecución
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 Programa del robot
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+- Desplazamiento del eje externo (independiente del robot)
+- Configuración de la velocidad : todos los desplazamientos lineales fijados en 8 mm/s
+- Desplazamiento del eje externo y del robot (sincronizados)
+
+[Figura: Función de ejes externos (Ext.Axis)]
+
+- Procedimiento : Pro Clear(Clear points) → Pro Add(Add positions) → Pro Run (Move start)
+- Los datos de Pro Clear y Pro Run no son relevantes.
+- Según la trayectoria, deben utilizarse adecuadamente Normal Pnt. y Corner Pnt. en Type.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_ext_axis).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/moving_point_m_point_function
+8.2.4 Función Point+ (M.Point)
+
+# Función Point+ (M.Point)
+
+[Figura]
+
+[Figura]
+
+Función para el control sincronizado del brazo robótico y los ejes externos. Para utilizar el control sincronizado, haga clic en la casilla situada a la derecha del punto de destino del eje externo.
+
+Si se desea un control normal en lugar del sincronizado, puede desmarcarse la casilla y utilizar Move, en la parte superior izquierda, para mover únicamente el brazo robótico.
+
+Si se introducen comandos en el campo de script de la parte inferior, estos se ejecutan al pasar por esa posición.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/g_code_function
+8.2.5 Función G Code
+
+# Función G Code
+
+[Figura]
+
+[Figura]
+
+Esta función mueve el robot por la trayectoria guardada en un G code. Para utilizarla, el archivo G code debe guardarse previamente en la carpeta especificada (\Tablet\Android\data\com.rainbow.cobot\files\work).
+
+En File Name se introduce el nombre del archivo G code guardado. Como plano inicial del movimiento del robot puede especificarse el plano xy, yz o zx del sistema de coordenadas del usuario.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/conveyor_function
+8.2.6 Función Conveyor (transportador)
+
+# Función Conveyor (transportador)
+
+[Figura]
+
+Función de seguimiento de transportador. Al configurar la velocidad y la dirección del transportador, los movimientos subordinados (Move L, Move PB, Circle, etc.) se suman al flujo del transportador.
+
+Los movimientos de la familia Move J, como Move J y Move JB, no pueden incluirse como subordinados del transportador. Solo se admiten Move L, Move PB (antes Move LB), Move JL, Move ITPL y Circle.
+
+Añada la función Conveyor al Tree del programa y haga clic en ella para ver las siguientes opciones.
+
+[Figura]
+
+1. Configura el tipo y la velocidad del transportador, el objeto del seguimiento, etc.
+2. Vector de la dirección de avance del transportador (los valores x, y, z se refieren al sistema de coordenadas de la base del brazo robótico).
+
+Un programa creado con esta función tiene la siguiente estructura.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Icono y cableado
+
+[Conveyor] es una función de uso habitual en la industria que sincroniza el movimiento del brazo robótico con el desplazamiento de la cinta transportadora.
+
+Este manual describe el método básico de sincronización de la posición al utilizar la función de transportador.
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+- Tensión de entrada : 24V
+- Tensión del encoder : 5V
+- EA, EB(TTL) : si el encoder es de colector abierto, deben instalarse resistencias pull-up de aprox. 4.7kΩ (5V-EA, 5V-EB).
+
+### 1.2 Comprobación de la distancia recorrida y del valor del encoder
+
+[Figura: Función Conveyor (transportador)]
+
+La configuración inicial para utilizar el transportador es la de la figura anterior. Marque una posición cualquiera.
+
+[Figura: Función Conveyor (transportador)]
+
+La cinta transportadora de la que disponemos mide aprox. 480mm de longitud, como se ve en la figura.
+
+[Figura: Función Conveyor (transportador)]
+
+Si se ajusta la posición de la cinta transportadora (aprox. 480mm) como en la parte izquierda de la figura anterior, la variable 'SD_CONV_POS_TICK' muestra el valor de pulsos del encoder correspondiente a la distancia recorrida.
+
+Al desplazar la cinta transportadora 480mm, se miden aprox. 162284.0 pulsos.
+
+### 1.3 Ventana de configuración de Conveyor
+
+[Figura: Función Conveyor (transportador)]
+
+- Configure 'Type' como Linear y 'Tracking Type' como Encoder Pos.
+
+La 'Resolution' se obtiene dividiendo 480mm / 162284tick, lo que da 0.00295777777mm/tick.
+- Introduzca este valor. Por último, 'Direction' se configura respecto al sistema de coordenadas Base del robot.
+- Si se introduce 1 en X, como en la figura, el brazo robótico se mueve en la dirección del eje X cuando se desplaza el transportador.
+- Si se introduce 1 en los ejes X e Y, el robot se mueve en diagonal.
+- 'Resolution' es la distancia recorrida en relación con el número de pulsos generados al desplazarse la cinta transportadora.
+
+Ejemplo 1022
+
+## 2. Paso a paso: moverse siguiendo el transportador
+
+Introduzca los valores de Resolution y Direction obtenidos anteriormente y cree un programa en el que el robot se mueva junto con el transportador.
+
+### 2.1 Creación del programa
+
+[Figura: Función Conveyor (transportador)]
+
+Inserte Conveyor dentro de un 'Repeat' infinito e introduzca 10 segundos en 'Wait'.
+
+Introduzca 'SD_CONV_POS_TICK' en la función de supervisión para comprobar en tiempo real el valor del encoder.
+
+[NOTA]
+En Conveyor solo debe utilizarse MoveL.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo de uso de Conveyor 1]
+
+[Figura: Vídeo de uso de Conveyor 2]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/conveyor).
+
+Ejemplo 3001
+
+## 3. Paso a paso: corregir en tiempo real la posición del TCP durante la soldadura (Imaginary Conveyor)
+
+Aunque no haya un transportador real, es posible añadir un desplazamiento al movimiento del robot como si lo hubiera. Se empieza con un movimiento simple y se añaden sucesivamente la soldadura por arco y la corrección en tiempo real.
+
+**Funciones utilizadas:** Socket Communication / Script / Move L
+
+### 3.1 Ejemplo 1: movimiento simple
+
+El siguiente programa de ejemplo consta de tres movimientos.
+
+Desde la posición Home, el robot se mueve a {500, 100, 0} con MoveJ y, a continuación, a {500, 400, 0} con MoveL.
+
+Por último, vuelve a la posición Home con MoveJ.
+
+Al ejecutar este programa, se genera la trayectoria de la segunda figura siguiente.
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+### 3.2 Ejemplo 2: movimiento + soldadura por arco
+
+Supongamos que el tramo recto (MoveL) del ejemplo 1 es el tramo de soldadura.
+
+Coloque comandos [Arc Welding] antes y después del comando [MoveL], de la siguiente manera.
+
+En este tramo se realiza la soldadura y el robot se mueve de {500,100,0} a {500,400,0} a una velocidad de 10 mm/s.
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+### 3.3 Ejemplo 3: movimiento + soldadura por arco + Imaginary Conveyor
+
+Supongamos un ejemplo en el que la posición del TCP del robot se corrige en tiempo real mediante un sensor de visión o de corriente externo, como en el siguiente esquema.
+
+Por ejemplo, la posición del TCP puede corregirse con un sistema de medición láser o mediante Arc-sensing.
+
+[Figura: Función Conveyor (transportador)]
+
+Para implementar esta función se necesitan los tres comandos de script siguientes.
+
+- **icv_on()** : inicia el modo Imaginary Conveyor.
+- **icv_off()** : detiene/finaliza el modo Imaginary Conveyor.
+- **icv_set(#0, #1, #2, #3, #4)** : configura el desplazamiento respecto a la posición actual del TCP.
+#0 = tiempo en el que se aplica el desplazamiento de destino (unidad: segundos, 0~20)
+#1 = Frame (0~4, 0=Global Frame, 1=Tool Frame, 2~4: User Coordinate)
+#2 = X value (mm)
+#3 = Y value (mm)
+#4 = Z value (mm)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7)** : #5~#7 : ángulos de Euler RxRyRz (deg)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7, #8)** : #8 : Relative Mode o Absolute Mode
+
+El modo Imaginary-Conveyor funciona desde que se llama a la función icv_on() hasta que se llama a icv_off().
+
+Durante este tramo, la posición del TCP puede modificarse en tiempo real con la función icv_set(~).
+
+[Figura: Función Conveyor (transportador)]
+
+Al añadir al ejemplo 2 las funciones de Imaginary Conveyor, se obtiene lo siguiente.
+
+[Figura: Función Conveyor (transportador)]
+
+El movimiento del tramo [MoveL], visto en el plano YZ, es el siguiente.
+
+[Figura: Función Conveyor (transportador)]
+
+El comando icv_set (1.5, 0, 0, 0, 5) desplaza la trayectoria del TCP (0, 0, 5) mm en las direcciones X, Y, Z respecto a la trayectoria original, en el Global Frame. El tiempo de aplicación del cambio está configurado en 1.5 segundos.
+
+Si no se vuelve a llamar a icv_set(~) en el tramo Imaginary-Conveyor, el movimiento termina en la posición de destino original (Original Target Z = 0mm).
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_imaginary_conveyor).
+
+Ejemplo 5005
+
+## 4. Paso a paso: recoger productos de un transportador en movimiento
+
+El seguimiento de transportador visto anteriormente se aplica a una tarea real. En este programa, un sensor detecta el producto y el robot lo recoge sin detener el transportador.
+
+### 4.1 Composición del sistema
+
+- Este sistema recoge productos mediante el seguimiento de transportador.
+- Para recoger los productos de forma uniforme sin visión, se necesita una guía mecánica.
+- Permite el funcionamiento continuo sin detener el transportador ni utilizar un tope mecánico.
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+- **Tracking Type**: se elige entre Constant Vel, Encoder Pos y Encoder Vel. En este ejemplo se utiliza Encoder Pos.
+- **Resolution**: configuración de la velocidad del transportador
+- **Direction**: sincroniza la dirección del transportador con la del sistema de coordenadas del robot.
+
+### 4.2 Programa de ejemplo
+
+[Figura: Función Conveyor (transportador)]
+
+- **Wait → Exit (And) 0=H**: espera hasta que el sensor detecte el producto.
+- **Wait → 2.0 sec**: espera hasta que el producto llegue a la zona de trabajo.
+- **Conveyor → linear EncPos**: activa el sistema de seguimiento de transportador.
+- **Move L**: desciende para recoger el producto.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/conveyor_tracking).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/replay_function
+8.2.7 Función Replay
+
+# Función Replay
+
+[Figura]
+
+[Figura]
+
+Función para reproducir movimientos de enseñanza grabados. La grabación se realiza en la configuración de la página Make. Al seleccionar el nombre del movimiento grabado y su velocidad/atributo, se reproduce dicho movimiento.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/manual_direct_teaching_manual_d_function
+8.2.8 Función de manejo manual (Manual.D)
+
+# Función de manejo manual (Manual.D)
+
+[Figura]
+
+[Figura]
+
+Permite utilizar el guiado manual durante la ejecución del programa.
+
+Si se activa el guiado manual por tramos, al ejecutarse el comando de manejo manual el programa se pone en pausa y aparece la ventana emergente de la siguiente figura.
+
+[Figura]
+
+En la ventana emergente pueden seleccionarse 4 funciones.
+
+1. Utilizar el guiado manual con el programa en pausa.
+2. Si se ha utilizado el guiado manual en ①, desactivarlo y reanudar el programa.
+3. Ignorar la función de manejo manual y reanudar el programa.
+4. Finalizar el programa.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control
+8.3 Funciones de control de flujo
+
+# Funciones de control de flujo
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/folder_function
+8.3.1 Función Folder (carpeta)
+
+# Función Folder (carpeta)
+
+[Figura]
+
+Función que agrupa los comandos del programa como elementos subordinados de una carpeta para gestionarlos por módulos.
+
+Puede asignarse un nombre distinto a cada carpeta para facilitar la gestión.
+
+Tras añadir la función Folder al Tree del programa, pueden incluirse en ella diversas funciones, como se muestra a continuación.
+
+[Figura]
+
+Para cambiar el nombre de Folder, haga clic en su icono.
+
+[Figura]
+
+Una vez cambiado, el nuevo nombre de la carpeta se muestra en el Tree.
+
+[Figura]
+
+Puede utilizarse la función Finish at, que no es obligatoria; si no se utiliza, Folder no afecta al funcionamiento del programa, al igual que la función Text.
+
+Esta función facilita la gestión por módulos y por grupos durante la enseñanza.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/debug_function
+8.3.2 Función Debug (depuración)
+
+# Función Debug (depuración)
+
+[Figura]
+
+Función para depurar valores internos. Al solicitar una variable o un parámetro interno, su valor se muestra en una ventana emergente.
+
+Sirve para observar las variables internas. Se utiliza principalmente durante la enseñanza o el desarrollo del programa para comprobar el valor de las variables.
+
+[Figura]
+
+Tras añadir la función Debug al Tree del programa y hacer clic en ella, aparece la ventana emergente anterior.
+
+Introduzca el nombre de la variable en el campo Name. Para observar varias variables a la vez, pulse el botón Añadir (Add) para agregar elementos.
+
+Veamos la función Debug con un ejemplo.
+
+Con la función de variables, declare una variable de tipo variable (my_var = 3.14) y otra de tipo array (my_arr = {100,200,300}), como se muestra a continuación.
+
+[Figura]
+
+Añada debajo la función Debug.
+
+En la ventana de propiedades de Debug, configure la observación de las dos variables declaradas, como se muestra a continuación.
+
+[Figura]
+
+Una vez finalizada la configuración, ejecute el programa (antes, la tablet PC y la caja de control deben estar conectadas).
+
+En el momento en que se ejecuta el comando Debug, aparece la siguiente ventana emergente con los valores de las variables especificadas.
+
+[Figura]
+
+- Continuar (Resume): continúa con el siguiente comando.
+- Detener (Halt): finaliza el programa en este punto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/if_function
+8.3.3 Función If (sentencia condicional)
+
+# Función If (sentencia condicional)
+
+[Figura]
+
+Sentencia condicional. Permite configurar bifurcaciones para que el robot ejecute distintos comandos según la condición. Admite If/else if /else.
+
+Tras añadir la función If al árbol del programa y hacer clic en ella, aparece la siguiente ventana emergente, en la que se introduce directamente la condición.
+
+[Figura]
+
+Si se necesita Else if o Else, pulse el botón de añadir para crear la bifurcación.
+
+## 1. Icono y características
+
+La función [If] se utiliza para bifurcar el programa según una condición determinada.
+
+El icono de [If] es el siguiente.
+
+Al hacer clic en él, se añade la función [If] al árbol del programa, como se muestra a continuación.
+
+Como funciones subordinadas de [If] existen [else if] y [else].
+
+[Figura: Función If (sentencia condicional)]
+
+[Figura: Función If (sentencia condicional)]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/if_else_if_else
+8.3.4 If / else if / else
+
+# If / else if / else
+
+Introduzca en 'Condition' la condición que evaluará [If].
+
+A continuación se muestran ejemplos de condiciones.
+
+[Figura: If / else if / else]
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+Si se necesitan condiciones y bifurcaciones adicionales, puede añadirse [else if] o [else].
+
+[Figura: If / else if / else]
+
+Ejemplo 1003
+
+## 1. Paso a paso: actuar de forma distinta según el valor de una variable
+
+Este programa ejecuta una alarma, una depuración o una salida digital según el valor de la variable cnt. Utiliza If, Else if y Else, descritos anteriormente.
+
+[Figura: Vídeo de If / else if / else]
+
+Si el valor de cnt es 3, se ejecuta [Alarm]; si es 8, se ejecuta [Debug].
+
+En los demás casos, se envía una señal de salida digital.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_if).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/wait_function
+8.3.5 Función Wait (espera)
+
+# Función Wait (espera)
+
+[Figura]
+
+Función que espera un tiempo o una condición especificados.
+
+Existen 5 modos.
+
+1. Esperar el tiempo especificado
+2. Esperar mientras la condición sea verdadera
+3. Terminar la espera cuando la condición sea verdadera
+4. Esperar mientras la condición de entrada sea verdadera
+5. Terminar la espera cuando la condición de entrada sea verdadera

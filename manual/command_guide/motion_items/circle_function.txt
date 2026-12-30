@@ -1,0 +1,158 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/circle_function
+
+# Circle Function
+
+[Figure]
+
+The Circle Function provides a movement method for circular motion.
+
+There is a type that draws an arc that passes three points by taking a starting point and two points, and there is a type that can draw a circle by setting the center point and the axis of rotation.
+
+[Figure]
+
+1. Three Point Circle Type : A mode of drawing an arc with three points of information
+2. Axis/Center Circle Type: Mode of drawing an arc/circle with rotation center and rotation axis information
+
+Apart from the type of circle drawing, the original operation feature provides four rotation options as follows.
+
+[Figure]
+
+- Constant: Maintains the initial TCP orientation (Rx, Ry, and Rz) of the TCP through the movements.
+- Intended: The TCP rotation set by the user is followed.
+
+- Smooth: The turn changes immediately from the start point to the destination point. The rotation information of the waypoint is ignored.
+
+## 1. Details
+
+How to make a circle and how to set the tool orientation are explained in turn.
+
+### 1.1 Two ways to make a circle
+
+[Figure: Circle icon]
+
+[Figure: Property list in the Circle settings window]
+
+This function provides circular motion of the TCP.
+
+There are two ways to define the motion.
+
+1. Using 3 points
+2. Using a rotation axis and a rotation angle
+
+### 1.2 3-Point method
+
+This type draws an arc that connects three points: the start point, the via point and the destination point.
+
+[Figure]
+[Figure]
+
+1. Type for circular motion (3-point setting type)
+2. Point property (Absolute / Variable / Relative / UserCoord.)
+3. Rotation option (Constant / Radial / Intended / Smooth)
+4. Information on the via point
+5. Information on the destination point
+
+[Figure: Path of the 3-Point method and the Absolute type settings window]
+
+When you use 3 points, the TCP starts from the current position and moves along a circular path.
+
+The circle is defined by the Current Pose, Via Pose and Destination Pose.
+
+You can set the Via Pose and Destination Pose by clicking the Get button.
+
+Click the Set button to save the changes.
+
+[Figure: Variable type settings window of the 3-Point method]
+
+If you set Type to Variable, you can set the Via Pose and Destination Pose manually.
+
+[Figure: Relative type settings window of the 3-Point method]
+
+If you set Type to Relative, you can set the Via Pose and Destination Pose with Delta values.
+
+The Delta values are applied based on the reference coordinate system of the reference point.
+
+[Figure: User Coor. type settings window of the 3-Point method]
+
+If you set Type to User Coor., you can set the Via Pose and Destination Pose based on the reference coordinate system.
+
+### 1.3 Axis method
+
+This type makes a circular motion when you set the center point, the rotation axis and the angle to rotate.
+
+[Figure]
+[Figure]
+
+1. Type for circular motion (axis/center setting type)
+2. Point property (Absolute / Variable / Relative / UserCoord)
+3. Rotation option (Constant / Radial / Intended / Smooth)
+4. Information on the center point
+5. Information on the rotation axis
+6. Information on the rotation angle (degree)
+
+[Figure: Path of the Axis method and the Absolute type settings window]
+
+When you use a rotation axis and a rotation angle, the TCP also starts from the current position and moves along a circular path.
+
+The circle is defined by the Current Pose, the Center Point and the Axial Direction.
+
+You can set the center point by clicking the Get button or by entering the point values directly.
+
+You can set the axial direction by entering direction values.
+
+You can set the rotation angle by entering a value.
+
+Click the Set button to save the changes.
+
+[Figure: Variable type settings window of the Axis method]
+
+If you set Type to Variable, you can set the Center Point and Axial Direction manually.
+
+[Figure: Relative type settings window of the Axis method]
+
+If you set Type to Relative, you can set the Center Point and Axial Direction with Delta values.
+
+The Delta values are applied based on the reference coordinate system of the reference point.
+
+[Figure: User Coor. type settings window of the Axis method]
+
+If you set Type to User Coor., you can set the Center Point and Axial Direction based on the reference coordinate system.
+
+The Delta values are applied based on the reference coordinate system of the reference point.
+
+### 1.4 Tool orientation options
+
+[Figure: Ori. Type list and how the tool orientation changes for each type]
+
+There are four ways to define the tool orientation.
+
+Constant keeps the current orientation while moving.
+
+Radial keeps the Z axis of the TCP parallel to the direction of movement.
+
+Intended follows the orientation of the Via Pose and the Destination Pose while moving.
+
+Smooth ignores the orientation of the Via Pose and follows only the orientation of the Destination Pose.
+
+Example 1024
+
+## 2. Try it: Draw a circle in two ways
+
+Compare in the videos the circular motions made with the two methods explained above.
+
+### 2.1 Draw with 3 Points
+
+- Green point : via point
+- Red point : destination point
+
+[Figure: Example video]
+
+### 2.2 Draw with Axis
+
+- Green point : center point
+- Red arrow : axis
+- Degree : 360
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_circle).

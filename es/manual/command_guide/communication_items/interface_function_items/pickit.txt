@@ -1,0 +1,141 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/interface_function_items/pickit
+
+# Pickit
+
+## 1. Configuración de la conexión
+
+[Figura]
+
+Función que establece la comunicación entre Pickit y el sistema RB. Se introducen el número de socket y la dirección IP.
+
+También permite elegir si, en caso de fallo de conexión o error de comunicación, se muestra una alarma emergente o se ignora.
+
+## 2. Envío de comandos
+
+[Figura]
+
+Configura el comando que se enviará a Pickit y los datos correspondientes.
+
+Ejemplo 5006
+
+## 3. Paso a paso: localizar y recoger productos con Pickit
+
+La configuración de la conexión y el envío de comandos descritos anteriormente se utilizan en el orden de trabajo real. Tras conectar el hardware y realizar la calibración, el robot recoge los productos localizados por la visión.
+
+### 3.1 Concepto
+
+- Este sistema recoge productos mediante PICK-IT (sistema de visión 3D).
+- Intercambia datos con la visión mediante comunicación TCP.
+- La visión es fija, y su sistema de coordenadas puede sincronizarse fácilmente con el del robot mediante una placa de calibración.
+
+[Figura: Pickit]
+
+### 3.2 Composición y conexión del hardware
+
+[Figura: Pickit]
+
+[Figura: Pickit]
+
+| Concepto | Configuración |
+|---|---|
+| PC IP Address | IP : 169.254.5.182 / Subnet mask : 255.255.255.0 |
+| Robot IP Address | IP : 169.254.5.182 (Port 5001) / Subnet mask : 255.255.255.0 / Gate way : 169.254.5.1 |
+
+※ La dirección IP puede variar según la versión o las especificaciones de la cámara. Para más información, consulte la documentación correspondiente o póngase en contacto con el responsable de PICK-IT.
+
+### 3.3 Calibración de la visión
+
+[Figura: Pickit]
+
+1. Haga clic en el botón Calibration.
+2. Haga clic en el botón Start calibration.
+3. Seleccione el modo de instalación de la cámara y el tipo de robot.
+4. Haga clic en el botón Next.
+
+[Figura: Pickit]
+
+5. Instalación de la placa de calibración y enseñanza de Calib-pos
+- Al enseñar cada calib-pos, la cámara de visión debe reconocer como mínimo 3 caras de la placa de calibración.
+6. Haga clic en el botón Next.
+7. Calibración automática mediante la ejecución del programa del robot
+8. Haga clic en el botón Next.
+
+※ El método de calibración puede variar según la versión del sistema PICK-IT. Para más información, consulte la documentación correspondiente o póngase en contacto con el responsable de PICK-IT.
+
+[Figura: Pickit]
+
+- Puntos de enseñanza : Calib_Pos 1~5
+- Conexión con Vision-PC
+- Calibración automática de la visión
+- Envío de la solicitud de calibración
+- Comprobación del estado de la conexión entre Vision-PC y el robot (opcional, no obligatorio)
+
+**Robot Program**
+
+[Figura: Pickit]
+
+De izquierda a derecha, pantallas de configuración de Connect to Vision-PC y Send calibration request.
+
+[Figura: Pickit]
+
+### 3.4 Configuración del programa de visión
+
+**Configuración : ROI y visión**
+
+[Figura: Pickit]
+
+1. Configuración del origen de ROI
+2. Configuración del tamaño de ROI
+
+**Detección : configuración y registro de productos**
+
+[Figura: Pickit]
+
+3. Configuración de la tolerancia de detección y de la puntuación de coincidencia
+
+**Picking : configuración de la herramienta y de la recogida del producto**
+
+[Figura: Pickit]
+
+[Figura: Pickit]
+
+1. Configuración de la forma de la herramienta y del TCP
+2. Configuración del punto Pick
+- PICK-IT puede recoger los productos de diversas formas. (Ej.: recogida horizontal, recogida vertical, etc.)
+3. Prioridad de las tareas Pick y otros ajustes
+
+※ Para más información, consulte la documentación correspondiente o póngase en contacto con el responsable de PICK-IT.
+
+### 3.5 Creación del programa del robot
+
+[Figura: Pickit]
+
+El sistema PICK-IT calcula los valores de corrección respecto al sistema de coordenadas de la base del robot, por lo que se recomienda configurar la orientación del TCP igual que la de dicho sistema.
+
+- Cómo cambiar la orientación del TCP
+1) Mueva el robot de forma paralela al sistema de coordenadas de la base, en la dirección de recogida del producto.
+2) Configuración – Cambio de orientación del TCP – Marco Global(Base) – Cambiar la información de orientación del TCP
+
+[Figura: Pickit]
+
+- Conéctese a Vision-PC.
+- Compruebe el modo de PICK-IT. Si no es "Enable robot mode", cámbielo en la interfaz web.
+- Envío de los modelos de visión y de trabajo del producto
+- Repeat : Pick(Vision) & Place
+- Recepción del estado y los datos de detección de la visión
+- Si falla la detección del producto o se produce un error, el robot se mueve al origen y se detiene el programa.
+- Movimiento Pick : configuración de la posición de offset de espera de recogida – la posición de espera se configura en la dirección vertical del producto, respecto al sistema de coordenadas de destino del TCP
+
+[Figura: Pickit]
+
+De izquierda a derecha, pantallas de configuración de Connect to Vision-PC, Check the PICK-IT mode y Send Vision and Product Job Model.
+
+[Figura: Pickit]
+
+De izquierda a derecha, pantallas de configuración de Receive Vision detection status & data y Set Pick-wait offset pos.
+
+### 3.6 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/3d_vision_pickit).

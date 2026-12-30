@@ -1,0 +1,74 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/execute_modbus_comm_items/example_2012_execute_prog_modbus
+
+# Beispiel 2012. Execute Prog. (Modbus)
+
+## 1. Einzelheiten
+
+### 1.1 Adressen zum Lesen des Status
+
+**Status des Roboterarms**
+
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+|---|---|---|---|---|
+| 50 | Roboter aktiviert | o | x | 0 oder 1 |
+| 51 | Real-Modus aktiv | o | x | 0 oder 1 |
+| 52 | Kollision erkannt | o | x | 0 oder 1 |
+| 53 | Stromversorgung des Roboterarms eingeschaltet | o | x | 0 oder 1 |
+| 54 | Is Direct Teaching mode | o | x | 0 oder 1 |
+| 55 | Roboter in Bewegung | o | x | 0 oder 1 |
+| 56 | Pausenzustand | o | x | 0 oder 1 |
+| 57 | Teach-Pendant verbunden | o | x | 0 oder 1 |
+| 58 | Programm läuft | o | x | 0 oder 1 |
+| 59 | No-Arc-Modus aktiv | o | x | 0 oder 1 |
+| 60 | Not-Halt-Taster (EMG) entriegelt | o | x | 0 oder 1 |
+| 61 | Erster Programmlauf | o | x | 0 oder 1 |
+
+### 1.2 Adressen zum Schreiben von Befehlen
+
+**Grundbefehle zum Bedienen des Roboterarms**
+
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+|---|---|---|---|---|
+| 100 | Befehl: Programm einmal starten | o | o | Steigende Flanke löst den Befehl aus |
+| 101 | Befehl: Programm wiederholt starten | o | o | Steigende Flanke löst den Befehl aus |
+| 102 | Befehl: Programm pausieren | o | o | Steigende Flanke löst den Befehl aus |
+| 103 | Befehl: Programm stoppen | o | o | Steigende Flanke löst den Befehl aus |
+| 104 | Befehl: Aus der Pause fortsetzen | o | o | Steigende Flanke löst den Befehl aus |
+| 105 | Befehl: Nach einer Kollision fortsetzen | o | o | Steigende Flanke löst den Befehl aus |
+| 106 | Befehl: Standardprogramm laden | o | o | Steigende Flanke löst den Befehl aus |
+| 107 | Befehl: Roboterarm aktivieren | o | o | Steigende Flanke löst den Befehl aus |
+| 108 | Befehl: In den Real-Modus wechseln | o | o | Steigende Flanke löst den Befehl aus |
+| 109 | Befehl: Stromversorgung des Roboterarms ausschalten | o | o | Steigende Flanke löst den Befehl aus |
+
+### 1.3 Einen Befehl erneut senden
+
+[WARNUNG]
+Beim Schreiben der Adressen 100 ~ 109 muss der Wert der Adresse entsprechen.
+Um einen bereits geschriebenen Befehl erneut auszuführen, überschreiben Sie ihn zuerst mit einem anderen Wert und senden Sie dann den Befehlswert erneut.
+
+Beispiel 2012
+
+## 2. Schritt für Schritt: Roboter über Modbus einschalten und Programm ausführen
+
+Lesen und schreiben Sie die obigen Adressen der Reihe nach, vom Einschalten des Roboterarms bis zum Ausschalten seiner Stromversorgung.
+
+### 2.1 Reihenfolge der Ausführung
+
+1. **Roboterarm aktivieren**
+Modbus-Adresse 107 (Robot Arm activation) schreiben → Modbus-Adresse 50 (Is Robot Activated) lesen
+2. **In den Realmodus wechseln**
+Modbus-Adresse 108 (Change to Real-mode) schreiben → Modbus-Adresse 51 (Is Real-mode) lesen
+3. **Programm starten**
+Modbus-Adresse 100 (Start Program Once) schreiben (Programm einmal ausführen)
+Modbus-Adresse 101 (Start Program Repeat) schreiben (Programm wiederholt ausführen)
+→ Modbus-Adresse 58 (Is Program Run) lesen
+4. **Programm stoppen**
+Modbus-Adresse 103 (Stop Program) schreiben → Modbus-Adresse 58 (Is Program Run) lesen
+5. **Stromversorgung des Roboterarms ausschalten**
+Modbus-Adresse 109 (Power off the robot arm) schreiben → Modbus-Adresse 50 (Is Robot Activated) lesen
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_execute_modbus_comm).

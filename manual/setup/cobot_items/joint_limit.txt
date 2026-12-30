@@ -1,0 +1,136 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/cobot_items/joint_limit
+
+# Joint Limit
+
+It is possible to set angle limits for each joint of the robotic arm.
+
+[Figure]
+
+## 1. Details
+
+### 1.1 What is the joint torque limit?
+
+**Features used:** Set-up › Cobot › Joint Limitation
+
+[Figure: What is the joint torque limit? screen]
+
+You can find this function in Set-up › Cobot › Joint Limitation.
+
+This function sets a torque limit on each joint of the robot arm to protect the robot in an unexpected collision.
+
+In other words, the preset torque limits keep the robot arm from being damaged when excessive force is applied.
+
+This function works based on the difference between the predicted and measured current of each joint, so the tool weight and center of gravity must be set as precisely as possible.
+
+For example, if the tool weight is set to 0kg in the UI but a 3kg tool is actually mounted, the torque limit may be exceeded and the robot may sag downward.
+
+[Figure: What is the joint torque limit? screen]
+
+For example, if you set the limit to about 5A, the robot arm responds flexibly and absorbs the impact when an external force of the same size (about 5A) acts on the joint.
+
+Therefore, use of this function is limited when the process itself needs more than a certain force from the robot arm.
+
+If an impact makes a joint of the robot arm deviate by about 7° or more, this function shows an error message.
+
+Example 2020
+
+## 2. Try it: Set and check a joint torque limit
+
+Set the torque limit, then check how the joints move when a force larger than the limit is applied.
+
+### 2.1 Set the limit values
+
+[Figure: How to use the joint torque limit screen]
+
+1. Set the torque limit value for each joint.
+2. When all 6 joints are set, click the [Change] button at the bottom.
+
+### 2.2 Run and check
+
+[Figure: Video]
+
+In this video, the joint torque limit is set to 2A on the lower 3 joints, and a force of 2A or more is applied to the lower 3 joints.
+
+[Figure: Video]
+
+In this video, the joint torque limit is set to 2A on the upper 3 joints, and a force of 2A or more is applied to the upper 3 joints.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_joint_torque_bound).
+
+Example 3018
+
+## 3. Try it: Limit the work area with a Safety Plane
+
+**Features used:** Make › Setting › Safety Plane
+
+Besides limiting by joint angle, you can also create a plane that keeps the robot from passing it.
+
+### 3.1 What is a Safety Plane?
+
+Safety Plane limits the work area based on a plane you specify.
+
+It keeps the robot from going beyond the area set by the plane, which helps prevent collisions with workers and nearby equipment.
+
+[Figure: Safety Plane settings window opened from the Setting menu]
+
+CAUTION
+
+The Safety Plane you set is applied only after the control box is rebooted.
+
+### 3.2 Items in the settings window
+
+[Figure: Items 1 to 7 in the Safety Plane settings window]
+
+| No. | Item | Description |
+|---|---|---|
+| 1 | View Safety Planes in 3D | Shows the set Safety Plane in RB UI. |
+| 2 | Erase Safety Planes in 3D | Hides the Safety Plane shown in RB UI. |
+| 3 | Select Plane | You can create 4 Planes in total, from Plane 0 to Plane 3. |
+| 4 | Change Safety Plane Setting | Saves the 3 coordinates that define the plane with the [Get] button. |
+| 5 | Check range | No Check: The Safety Plane is not checked.
+Check TCP: Checks whether the TCP goes out of the limits of the Safety Plane.
+Check Elbow: Checks whether the Elbow joint goes out of the limits of the Safety Plane.
+Check TCP + Elbow: Checks whether the TCP or the Elbow joint goes out of the limits of the Safety Plane. |
+| 6 | Set Safety Plane | Registers the plane made with the 3 specified points. |
+| 7 | Safety Plane Initialization | Resets the plane that was made. |
+
+### 3.3 Set the Safety Plane
+
+1. **Step1**: Select the number of the Plane to set.
+2. **Step2**: Teach the 3 points (P1, P2, P3) that make the plane. The points must not be on one straight line.
+3. **Step3**: At each position, press the **[Get]** button to save the current position.
+4. **Step4**: Set the check range to which the Safety Plane applies.
+5. **Step5**: Click the **[Set Safety Plane]** button to register the Plane.
+6. **Step6**: Fully reboot the control box power.
+7. **Step7**: Click [View Safety Planes in 3D] to check the applied Safety Plane.
+
+[Figure: Safety Plane settings window before entering values]
+
+**Precautions for setting**
+
+- P1, P2 and P3 must be **different positions**.
+- If the three points are on one straight line, the Plane is not created.
+- After changing the Plane settings, you must reboot the control box to apply them.
+- Before working, we recommend checking the position of the Plane with [View Safety Planes in 3D].
+
+[Figure: Settings window with the P1~P3 values saved (left) and the notice window for the completed Safety Plane setting (right)]
+
+### 3.4 Run and check
+
+If you move the robot arm out of the limits of the set Safety Plane, a warning alarm occurs.
+
+[Figure: The Safety Plane setting applied. The circle on the left is the area where the robot can move, and the X is the restricted area]
+
+In the figure above, the robot arm may move in the **O** area, and its movement is restricted in the **X** area.
+
+If the robot arm goes out of the limits of the set Safety Plane, the warning window below appears.
+
+[Figure: Warning window saying that the robot left the Safety Plane area]
+
+[Figure: Inside the Safety Plane range (left), and outside the range with the plane shown in red (right)]
+
+Press [View Safety Planes in 3D] to also check the center point and vector of the plane.
+
+[Figure: View Safety Planes in 3D button (left) and the window showing the center point and vector of the plane (right)]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_safety_plane).

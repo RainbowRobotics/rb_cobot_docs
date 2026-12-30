@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/technical_docs/common/socket_communication/1-1.png",c="/rb_cobot_docs/technical_docs/common/socket_communication/1-2-1.png",t="/rb_cobot_docs/technical_docs/common/socket_communication/1-2-2.png";export{o as _,c as a,t as b};

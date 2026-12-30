@@ -1,0 +1,43 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/control_box_i_o_and_temperature
+
+# 컨트롤 박스 I/O·온도
+
+## 11.2.8 float analog_in[4]
+
+컨트롤 박스 아날로그 입력 각 채널의 측정 정보 (단위: 전압)
+
+> Channel number: 0 ~ 3
+
+## 11.2.9 float analog_out[4]
+
+컨트롤 박스 아날로그 출력 각 채널의 정보 (단위: 전압)
+
+> Channel number: 0 ~ 3
+
+## 11.2.10 int digital_in[16]
+
+컨트롤 박스 디지털 입력 각 채널의 측정 정보 (값: 0 또는 1)
+
+> Channel number: 0 ~ 15
+
+## 11.2.11 int digital_out[16]
+
+컨트롤 박스 디지털 출력 각 채널의 정보 (값: 0 또는 1)
+
+> Channel number: 0 ~ 15
+
+## 11.2.12 float jnt_temperature[6]
+
+각 관절의 실측 온도 (단위: 섭씨 °C)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz

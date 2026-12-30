@@ -1,0 +1,1856 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script
+RB/Ui 스크립트 개요
+
+# RB UI Script v6.10
+
+## 1. 세부 설명
+
+### 1.1 User Script란
+
+[그림: RB UI Script 매뉴얼 표지]
+
+User Script는 [Ui_Script] 매뉴얼에서 제공하고 있는 함수를 활용하거나 RB 문법에 따라 사용할 수 있습니다.
+
+[UI_Script] 매뉴얼 다운로드 방법은 바로 아래에 안내되어 있습니다.
+
+### 1.2 Ui Script 매뉴얼 내려받기
+
+1. 레인보우로보틱스 공식 홈페이지에서 상단 “Tech support” > “Cobot Tech Resource” 를 클릭합니다.
+
+[그림: 홈페이지 상단 메뉴의 Tech support에서 Cobot Tech Resources를 고르는 화면]
+
+2. 레인보우로보틱스 협동로봇 기술 자료 라는 새로운 페이지가 열리게 됩니다. 해당 페이지에서 상단 “Download” 를 클릭하여 [다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download#documents) 페이지에 접속합니다.
+
+[그림: 기술 자료 페이지 상단의 Download 메뉴]
+
+3. ‘매뉴얼·기술 문서’에서 ‘Ui Script’를 찾아서 다운로드 합니다.
+
+### 1.3 User Script 입력 위치
+
+- Set-up > System > User Script Command 에서 사용 가능합니다.
+- Set-up > I/O 1 에서도 함께 결합하여 사용 할 수 있습니다.
+
+[그림: Set-up의 System 화면에 있는 User Script Command]
+
+예제 2015
+
+## 2. 따라 하기: 디지털 입력으로 스크립트 실행하기
+
+**사용 기능:** User Script, Set-up › User Script Command, I/O 1
+
+위에서 살펴본 User Script Command에 스크립트를 넣고, 디지털 입력에 할당해 실행합니다. 단위 펄스 출력, 계산, 프로그램 실행의 세 가지 예를 차례로 따라 해 봅니다.
+
+### 2.1 예제 1: 단위 펄스 출력하기
+
+[그림: 프로그램 트리의 노트 아이콘, 프로그램 문법, Digital Out의 단위 펄스 설정 창]
+
+- Make 탭에서 노트 모양을 클릭하여 현재 RB 프로그램 트리에서 어떤 문법으로 프로그램이 실행되고 있는지 파악 할 수 있습니다.
+- 위 예시는 Digital Out 에서 단위 펄스로 2번 신호를 출력하고 있습니다.
+- 프로그램 트리창에서 상단의 노트 표식(위 그림 왼쪽의 빨간 사각형)을 클릭하여 RB에서 단위 펄스가 어떻게 쓰이는지 확인합니다.
+
+Digital Out을 단위 펄스로 출력하고자 한다면, Set-up > System > User Script Command 에서 앞에서 노트 표식으로 확인한 RB 문법에 맞게 입력해줍니다.
+
+[그림: User Script Command 0번에 단위 펄스 출력 명령을 입력한 화면]
+
+User Script Command 0 번에 넣어준 Digital 출력을 Set-up > I/O 1 > D in 13 에 할당해줍니다.
+
+[그림: I/O 1에서 Din 13에 Run User Script 0을 할당한 화면(왼쪽)과 디지털 입출력 상태(오른쪽)]
+
+결과는 Digital Input 13 이 High 가 되면, User Script 0 번에 할당 해준 Digital 2번 신호가 단위 펄스로 High가 됩니다.
+
+### 2.2 예제 2: 계산 결과를 변수에 넣기
+
+[Ui_Script] 매뉴얼에 있는 함수를 활용하여 User Script Command 1번에 입력해줍니다.
+
+[그림: 제곱근 함수 sqrt의 설명(왼쪽)과 User Script Command 1번에 입력한 화면(오른쪽)]
+
+앞에서 작성한 User Script 1 번을 Digital 14번에 할당합니다.
+
+할당 방법은 기능 목록에서 User Script 1 부분을 선택하여 set 을 클릭합니다.
+
+[그림: Din 14에 Run User Script 1을 할당한 화면]
+
+할당 해준 Digital 14번이 High가 되면 User Script Command 1에 입력해준 값이 실행됩니다.
+
+[그림: Din 14가 켜진 화면(왼쪽)과 my_result 값이 표시된 알림창(오른쪽)]
+
+### 2.3 예제 3: 저장된 프로그램 불러와 실행하기
+
+[Ui_Script] 매뉴얼에 있는 함수를 활용하여 User Script Command 2번에 입력해줍니다.
+
+User Script Command 에는 “ 가 아니라 @ 로 문자열을 넣어줍니다.
+
+[그림: program_load_and_run 함수의 설명(왼쪽)과 User Script Command 2번에 입력한 화면(오른쪽)]
+
+앞에서 작성한 User Script 2 번을 Digital 15번에 할당합니다.
+
+할당 방법은 기능 목록에서 User Script 2 부분을 선택하여 set 을 클릭합니다.
+
+[그림: Din 15에 Run User Script 2를 할당한 화면]
+
+할당 해준 Digital 15번이 High가 되면 User Script Command 2에 넣어준 프로그램명이 로드 되고 실행됩니다.
+
+[그림: Din 15가 켜져 프로그램이 불러와지고 실행되는 화면]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_ui_script)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/variable_types_and_declaration
+12.1 변수 선언 및 기초
+
+# 변수 선언 및 기초
+
+레인보우 로보틱스의 UI Script 에서는 아래와 같은 형태의 데이터 형을 지원합니다.
+
+- **var** : 단일 숫자를 저장합니다.
+- **arr** : 배열을 저장합니다. (최대 길이 20 개)
+- **str** : 문자열을 저장합니다.
+- **point, pnt** : 자세 정보(x, y, z, Rx, Ry, Rz)를 저장합니다.
+- **joint, jnt** : 관절 정보(J0, J1, J2, J3, J4, J5)를 저장합니다.
+- **vec** : 숫자를 관리하는 벡터 입니다.
+
+(숫자 / 문자열 벡터는 **10장**을 별도 참고하세요.)
+
+변수 선언의 예시는 아래와 같습니다.
+
+## 1. var
+
+Example :
+
+```
+var my_val          # 초기화 없이 할당합니다
+var my_val = 1      # 초기화 하여 할당합니다
+```
+
+## 2. arr
+
+Example :
+
+```
+arr my_arr              # 초기화 없이 할당합니다
+arr my_arr = {1, 2, 3}  # 초기화 하여 할당합니다
+```
+
+## 3. str
+
+Example :
+
+```
+str my_str              # 초기화 없이 할당합니다
+str my_str = “Hello”    # 초기화 하여 할당합니다
+```
+
+## 4. point, pnt
+
+Example :
+
+```
+point my_point                                # 초기화 없이 할당합니다
+point my_point = {100, 200, 300, 90, 0, 90}   # 초기화 하여 할당합니다
+pnt my_point = {50, 100, 100, 90, 0, 0}
+```
+
+## 5. joint, jnt
+
+Example :
+
+```
+joint my_joint                          # 초기화 없이 할당합니다
+joint my_joint = {0, 0, 0, 90, 0, 0}    # 초기화 하여 할당합니다
+jnt my_joint = {30,0,0,90,0,0}
+```
+
+## 6. 약어
+
+본 문서에서 사용하는 약어는 아래와 같습니다.
+
+| 약어 | 의미 |
+| v | var 타입 변수 또는 상수를 지칭 |
+| a | arr 타입 변수를 지칭 |
+| s | str 타입 변수 또는 문자열을 지칭 |
+| P | point 타입 변수를 지칭 |
+| J | joint 타입 변수를 지칭 |
+
+## 7. point 타입과 joint 타입
+
+앞서 설명한 point 타입과 joint 타입은 임시 변수를 활용할 수 있습니다.
+
+- point 임시 변수 : pnt[x, y, z, Rx, Ry, Rz]
+- joint 임시 변수 : jnt[J0, J1, J2, J3, J4, J5]
+
+이러한 임시 변수는 별도의 이름 선언 없이 바로 사용할 수 있으며, 아래와 같이 활용될 수 있습니다.
+
+- **방법 1**은 별도의 변수를 선언하고, 함수에서 사용하는 구조입니다.
+- **방법 2**는 변수를 별도로 선언하지 않고, 임시 변수 기능을 활용하여 함수 호출 인자로 바로 넘겨주는 구조입니다.
+
+방법 1 :
+
+```
+jnt my_angle = {0,0,90,0,90,0}  # my_angle 이라는 joint 형 변수를 선언합니다.
+move_j(my_angle, 60, 80)        # my_angle 이라는 변수를 move_j 의 인자로 전달합니다.
+
+pnt my_point = {100, 200, 300, 90, 0, 0}  # my_point 이라는 point 형 변수를 선언합니다.
+move_l(my_point, 20, 5)                   # my_point 라는 변수를 move_l 의 인자로 전달합니다.
+```
+
+방법 2 :
+
+```
+move_j(jnt[0,0,90,0,90,0], 60, 80)       # 별도의 변수 선언 없이 바로 move_j 의 인자로 전달합니다.
+move_l(pnt[100,200,300,90,0,0], 60, 80)  # 별도의 변수 선언 없이 바로 move_l 의 인자로 전달합니다.
+```
+
+위의 예시는 move_j(J, v, v)와 move_l(P, v, v)를 활용한 예시이며, 해당 함수와 관련된 자세한 내용은 7.동작 함수에서 확인할 수 있습니다.
+
+## 8. UI Script 예시
+
+RB UI Script 는 아래와 같이 사용됩니다.
+
+예시 1. 단순 산술 연산
+
+```
+var a = 1                # a 라는 variable 선언, 초기값 1
+var b = 2                # b 라는 variable 선언, 초기값 2
+var c                    # c 라는 variable 선언
+c = a *b + 5 + sqrt(4)   # c 값이 9 가 대입됨.
+```
+
+예시 2. 기본 동작
+
+```
+joint target_angle = {0, 0, 90, 0, 90, 0}   # target_j 라는 joint 타입 변수 선언
+
+move_j(target_angle, 60, 80)                # move_j 로 이동, 속도/가속도 = 60/80
+target_angle[0] = target_angle[0] + 45      # 0 번축 각도 값, 기존 값 + 45
+move_j(target_angle, 60, 80)                # move_j 로 이동, 속도/가속도 = 60/80
+target_angle[0] = target_angle[0] + 45       # 0 번축 각도 값, 기본 값 + 45
+move_j(target_angle, 60, 80)                # move_j 로 이동, 속도/가속도 = 60/80
+
+move_j(jnt[0, 0, 0, 0, 0, 0], 60, 80)       # 모든 관절 0 도로 이동
+```
+
+예시 3. 문자열 함수
+
+```
+str my_text = “123.78”                  # my_text 라는 문자열 선언
+
+var result_1 = to_num_int(my_text)      # result_1 에는 123 이 저장
+var result_2 = to_num(my_text)          # result_2 에는 123.78 이 저장
+var result_3 = round( to_num(my_text) ) # result_3 에는 124 가 저장
+
+str my_text2 = “abc”                    # my_text2 라는 문자열 선언
+str my_text3 = my_text + my_text2       # my_text3 에는 “123.78abc”
+```
+
+## 9. 연산자
+
+아래와 같은 비교 연산자, 논리 연산자를 사용할 수 있습니다.
+
+### 9.1 비교 연산자
+
+1. A >= B
+- 좌변이 우변보다 같거나 크면 1 (True), 작으면 0 (False)
+2. A <= B
+- 우변이 좌변보다 같거나 크면 1 (True), 작으면 0 (False)
+3. A == B
+- 좌변과 우변이 같으면 1 (True), 다르면 0 (False)
+4. A != B
+- 좌변과 우변이 다르면 1 (True), 같으면 0 (False)
+
+### 9.2 논리 연산자
+
+A && B
+
+A and B
+
+A AND B
+
+A And B
+
+- 좌변과 우변이 모두 True 일 경우만 1 (True), 아니면 0 (False)
+
+A || B
+
+A or B
+
+A OR B
+
+A Or B
+
+- 좌변과 우변 중 하나라도 True 일 경우 1 (True), 두 값 모두 False 일 경우 0 (False)
+
+### 9.3 참과 거짓
+
+비교/논리 연산에서 사용되는 참과 거짓은 아래와 같은 값으로 대응됩니다.
+
+참 : True = TRUE = true = 1
+
+거짓 : False = FALSE = false = 0
+
+따라서 다음과 같은 예시 2개는 **같은 표현**이 됩니다.
+
+예 1.
+
+```
+if (SD_SOCK_IS_OPEN_0 == True){
+    // something to do
+}
+```
+
+예 2.
+
+```
+if (SD_SOCK_IS_OPEN_0 == 1){
+    // something to do
+}
+```
+
+## 10. 단위
+
+Rainbow Robotics 의 Script 문법에서는 아래와 같은 단위를 사용합니다.
+
+- 각도 : Degree (도)
+- 위치 : mm (미리미터, 0.001m)
+
+Rainbow Robotics 의 Script 문법 및 표기에서는 아래와 같은 회전 표기법을 사용합니다.
+
+- Z-Y’-X’’ Euler angle (Degree)
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/math_functions
+12.2 수학 함수 및 상수
+
+# 수학 함수 및 상수
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/math_functions_items/trigonometric_functions
+12.2.1~12.2.6 삼각 함수
+
+# 삼각 함수
+
+## 12.2.1 v = cos(v)
+
+삼각함수 코사인 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수 (단위: radian)
+
+- Return :
+
+v : 코사인 함수 값인 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = cos(45*D2R)     # my_result 에는 0.7071이 저장됩니다.
+```
+
+## 12.2.2 v = cosd(v)
+
+삼각함수 코사인 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수 **(단위: degree)**
+
+- Return :
+
+v : 코사인 함수 값인 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = cosd(45)    # my_result 에는 0.7071이 저장됩니다.
+```
+
+## 12.2.3 v = sin(v)
+
+삼각함수 사인 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수 **(단위: radian)**
+
+- Return :
+
+v : 사인 함수 값인 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = sin(30*D2R)   # my_result 에는 0.5가 저장됩니다.
+```
+
+## 12.2.4 v = sind(v)
+
+삼각함수 사인 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수 **(단위: degree)**
+
+- Return :
+
+v : 사인 함수 값인 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = sind(30)    # my_result 에는 0.5가 저장됩니다.
+```
+
+## 12.2.5 v = tan(v)
+
+삼각함수 탄젠트 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수 **(단위: radian)**
+
+- Return :
+
+v : 탄젠트 함수 값인 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = tan(45*D2R)   # my_result 에는 1이 저장됩니다.
+```
+
+## 12.2.6 v = tand(v)
+
+삼각함수 탄젠트 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수 **(단위: degree)**
+
+- Return :
+
+v : 탄젠트 함수 값인 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = tand(45)    # my_result 에는 1이 저장됩니다.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/math_functions_items/inverse_trigonometric_functions
+12.2.7~12.2.14 역삼각 함수
+
+# 역삼각 함수
+
+## 12.2.7 v = acos(v)
+
+역삼각함수 아크 코사인 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다. **(단위: radian)**
+
+Example :
+
+```
+var my_result = acos(-1)    # my_result 에는 원주율 PI가 저장됩니다.
+```
+
+## 12.2.8 v = acosd(v)
+
+역삼각함수 아크 코사인 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다. **(단위: degree)**
+
+Example :
+
+```
+var my_result = acosd(-1)    # my_result 에는 180이 저장됩니다.
+```
+
+## 12.2.9 v = asin(v)
+
+역삼각함수 아크 사인 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다. **(단위: radian)**
+
+Example :
+
+```
+var my_result = asin(1)    # my_result 에는 1.5708이 저장됩니다.
+```
+
+## 12.2.10 v = asind(v)
+
+역삼각함수 아크 사인 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다. **(단위: degree)**
+
+Example :
+
+```
+var my_result = asind(1)    # my_result 에는 90이 저장됩니다.
+```
+
+## 12.2.11 v = atan(v)
+
+역삼각함수 아크 탄젠트 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다. **(단위: radian)**
+
+Example :
+
+```
+var my_result = atan(1)    # my_result 에는 0.7854가 저장됩니다.
+```
+
+## 12.2.12 v = atand(v)
+
+역삼각함수 아크 탄젠트 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다. **(단위: degree)**
+
+Example :
+
+```
+var my_result = atand(1)    # my_result 에는 45가 저장됩니다.
+```
+
+## 12.2.13 v = atan2(v, v)
+
+역삼각함수 4 사분면 아크 탄젠트 연산 함수 입니다.
+
+- Input :
+
+두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: y 방향 variable 또는 상수
+
+v: x 방향 variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다. **(단위: radian)**
+
+Example :
+
+```
+var my_result = atan2(1, 1)    # my_result 에는 0.7854가 저장됩니다.
+```
+
+## 12.2.14 v = atan2d(v, v)
+
+역삼각함수 4 사분면 아크 탄젠트 연산 함수 입니다.
+
+- Input :
+
+두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: y 방향 variable 또는 상수
+
+v: x 방향 variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다. **(단위: degree)**
+
+Example :
+
+```
+var my_result = atan2d(1, 1)    # my_result 에는 45가 저장됩니다.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/math_functions_items/constants
+12.2.15~12.2.17 상수
+
+# 상수
+
+## 12.2.15 PI
+
+원주율(𝜋)을 나타내는 상수 입니다.
+
+Example :
+
+```
+var my_val = PI    # my_val 에는 3.142가 저장됩니다.
+```
+
+## 12.2.16 R2D
+
+radian 에서 degree 로 변환하기 위한 연산 상수 **(180/PI)** 입니다.
+
+Example :
+
+```
+var my_val= PI*R2D    # my_val 에는 180이 저장됩니다.
+```
+
+## 12.2.17 D2R
+
+degree 에서 radian 으로 변환하기 위한 연산 상수 **(PI/180)** 입니다.
+
+Example :
+
+```
+var my_val= 180*D2R    # my_val 에는 3.142가 저장됩니다.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/math_functions_items/general_math_functions
+12.2.18~12.2.26 일반 수학 함수
+
+# 일반 수학 함수
+
+## 12.2.18 v = abs(v)
+
+절대값 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = abs(-5.2)    # my_result 에는 5.2가 저장됩니다.
+```
+
+## 12.2.19 v = sqrt(v)
+
+제곱근 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = sqrt(4)    # my_result 에는 2가 저장됩니다.
+```
+
+## 12.2.20 v = cell(v)
+
+올림 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = cell(4.2)    # my_result 에는 5가 저장됩니다.
+```
+
+## 12.2.21 v = floor(v)
+
+내림 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = floor(4.8)    # my_result 에는 4가 저장됩니다.
+```
+
+## 12.2.22 v = round(v)
+
+반올림 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = round(4.2)    # my_result 에는 4가 저장됩니다.
+var my_result = round (4.8)   # my_result 에는 5가 저장됩니다.
+```
+
+## 12.2.23 v = log(v)
+
+자연 로그(ln) 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = log(4)  # my_result 에는 1.3862가 저장됩니다.
+```
+
+## 12.2.24 v = log10(v)
+
+상용 로그(log10) 연산 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = log10(3)    # my_result 에는 0.4771이 저장됩니다.
+```
+
+## 12.2.25 v = pow(v, v)
+
+거듭 제곱 연산 함수입니다.
+
+- Input :
+
+두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 거듭 제곱의 밑이 되는 variable 또는 상수
+
+v: 거듭 제곱의 지수가 되는 variable 또는 상수
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = pow(2,3)    # my_result 에는 8이 저장됩니다.
+```
+
+## 12.2.26 v = rand()
+
+0 과 1 사이의 균등 분포(uniform distribution)를 따르는 난수 생성 함수입니다.
+
+- Input :
+
+없음.
+
+- Return :
+
+v : 단일 숫자를 return 합니다.
+
+Example :
+
+```
+var my_result = rand()    # my_result 에는 0.1315 가 저장됩니다.
+var my_result = rand()    # my_result 에는 0.7869 가 저장됩니다.
+var my_result = rand()    # my_result 에는 0.4277 가 저장됩니다.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/math_functions_items/array_functions
+12.2.27~12.2.29 배열 함수
+
+# 배열 함수
+
+## 12.2.27 v = arr_size(a)
+
+입력된 배열 변수의 사이즈를 반환합니다.
+
+- Input :
+
+a: target array variable.
+
+- Return :
+
+v: return single number.
+
+Example :
+
+```
+var my_size
+arr my_arr = {1,2,3,4}
+my_size = arr_size(my_arr)    # my_size= 4
+```
+
+## 12.2.28 a = arr_sub(a, v)
+
+입력된 배열 변수를 첫번째 인덱스부터 주어진 길이 만큼 잘라서 새로운 배열을 만듭니다.
+
+- Input :
+
+a: target array variable
+
+v: target size
+
+- Return :
+
+a: trimmed array
+
+## 12.2.29 a = arr_sub(a, v, v)
+
+입력된 배열 변수를 주어진 인덱스부터 주어진 길이 만큼 잘라서 새로운 배열을 만듭니다.
+
+- Input :
+
+a: target array variable
+
+v: starting point index
+
+v: target size
+
+- Return :
+
+a: trimmed array
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/math_functions_items/rotation_and_coordinate_conversion
+12.2.30~12.2.38 회전·좌표 변환
+
+# 회전·좌표 변환
+
+## 12.2.30 a = zyzE_to_zyxE(a), a = xyzE_to_zyxE(a), a = xyxE_to_zyxE(a), a = xzxE_to_zyxE(a), a = yzyE_to_zyxE(a), a = yxyE_to_zyxE(a), a = zxzE_to_zyxE(a)
+
+3by1의 Euler 각도를 3by1의 ZY'X''의 Euler 각도로 변환합니다.
+
+- Input :
+
+a: Source Euler angle array (length should be 3)
+
+- Return :
+
+a: Converted Euler angle array (ZY’X’’) (length = 3)
+
+## 12.2.31 a = zyzE_to_R(a), a = xyzE_to_R(a), a = xyxE_to_R(a), a = xzxE_to_R(a), a = yzyE_to_R(a), a = yxyE_to_R(a), a = zxzE_to_R(a), a = zyxE_to_R(a)
+
+3by1의 Euler 각도를 Rotation Matrix로 변환합니다.
+
+- Input :
+
+a: Source Euler angle array (length should be 3)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.32 a = RxMat(v), a = RyMat(v), a = RzMat(v)
+
+입력된 각도를 기반으로 Rotation Matrix를 생성합니다. Rx, Ry, Rz는 각 회전 축을 의미합니다.
+
+- Input :
+
+v: angle in degree unit
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.33 a = R_TCP
+
+현재 TCP의 Rotation Matrix를 반환합니다.
+
+- Input :
+
+None.
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.34 a = point_to_R(P, v)
+
+입력된 포인트 변수에서 Rotation Matrix룰 추출합니다.
+
+- Input :
+
+P: target Point variable
+
+v: Option
+
+- 0 : X,Y,Z,Rx,Ry,Rz Point -> R
+- 1 : X,Y,Z,Rz,Ry,Rx Point -> R
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.35 a = Rinverse(a), a = Rtranspose(a)
+
+Rotation Matrix의 Inverse (Transpose)를 구합니다.
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.36 a = R_x_R(a, a)
+
+Rotation Matrix 곱셈 연산
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.37 a = R_x_V(a, a)
+
+Rotation Matrix 와Vector (3by1) 의 곱셈 연산
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+a: Source Vector (length should be 3)
+
+- Return :
+
+a: Multiplied Vector (length = 3)
+
+## 12.2.38 a = R_to_zyxE(a)
+
+Rotation Matrix를 ZY’X’’오일러 각도로 변환합니다.
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Euler angle array (length = 3)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/string_functions
+12.3 문자열 함수
+
+# 문자열 함수
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/string_functions_items/string_handling
+12.3.1~12.3.6 문자열 처리
+
+# 문자열 처리
+
+## 12.3.1 v = str_empty(s)
+
+문자열의 데이터 유무를 반환하는 함수입니다.
+
+- Input :
+
+하나의 string 또는 문자열을 입력 인자로 가집니다.
+
+s: string 또는 문자열
+
+- Return :
+
+v : 단일 숫자 0 또는 1을 return 합니다. **(데이터가 없을 때 1, 있을 때 0)**
+
+Example :
+
+```
+string my_str1 = “rainbow”
+string my_str2
+
+var my_result1 = str_empty(my_str1)    # my_result1 에는 0이 저장됩니다.
+var my_result2 = str_empty(my_str2)    # my_result2 에는 1이 저장됩니다.
+```
+
+## 12.3.2 v = str_find(s, s)
+
+다른 문자열 내에서 문자열을 위치 인덱스를 반환하는 함수입니다.
+
+- Input :
+
+두 개의 string 또는 문자열을 입력 인자로 가집니다.
+
+s: 검색 범위가 되는 string 또는 문자열
+
+s: 검색어가 되는 string 또는 문자열
+
+- Return :
+
+v: 인덱스에 해당하는 단일 숫자를 return 합니다.
+
+: 존재하지 않을 경우 -1 을 return 합니다.
+
+Example :
+
+```
+string my_str1 = “rainbow_robotics”
+string my_str2 = “robotics”
+
+var my_result = str_find(my_str1, my_str2)  # my_result 에는 8이 저장됩니다.
+```
+
+## 12.3.3 v = str_len(s)
+
+문자열의 길이를 반환하는 함수입니다.
+
+- Input :
+
+하나의 string 또는 문자열을 입력 인자로 가집니다.
+
+s: string 또는 문자열
+
+- Return :
+
+v: 길이에 해당하는 단일 숫자를 return 합니다.
+
+Example :
+
+```
+string my_str = “rainbow_robotics”
+var my_result = str_len(my_str)    # my_result 에는 16이 저장됩니다.
+```
+
+## 12.3.4 s = str_sub(s, v, v)
+
+문자열을 잘라내어 일부를 반환하는 함수입니다.
+
+- Input :
+
+하나의 string 또는 문자열과 두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+s: string 또는 문자열
+
+v: 문자열의 시작 인덱스를 나타내는 variable 또는 상수
+
+v: 문자열의 길이를 나타내는 variable 또는 상수
+
+- Return :
+
+s: 잘라낸 문자열을 return 합니다.
+
+Example :
+
+```
+string my_str = “rainbow_robotics”
+string my_result = str_sub(my_str, 3, 7)    # my_result 에는 “nbow_ro”가 저장됩니다.
+```
+
+## 12.3.5 s = str_cat(s, s)
+
+문자열을 서로 결합하는 함수입니다.
+
+- Input :
+
+두 개의 string 또는 문자열을 입력 인자로 가집니다.
+
+s: 왼쪽에 붙이고자 하는 string 또는 문자열
+
+s: 오른쪽에 붙이고자 하는 string 또는 문자열
+
+- Return :
+
+s: 결합된 문자열을 return 합니다.
+
+Example :
+
+```
+string my_str1 = “hi”
+string my_str2 = “rainbow”
+
+string my_res = str_cat(my_str1, my_str2)  # my_res 에는 “hirainbow”가 저장됩니다.
+                                           # my_res = my_str1 + my_str2 도 지원합니다.
+```
+
+## 12.3.6 v = str_cmp(s, s)
+
+문자열을 서로 비교하는 함수입니다.
+
+- Input :
+
+두 개의 string 또는 문자열을 입력 인자로 가집니다.
+
+s: 기준이 되는 string 또는 문자열
+
+s: 비교하고자 하는 string 또는 문자열
+
+- Return :
+
+v: 문자열이 동일하면 0, 다르면 0 이 아닌 단일 숫자를 return 합니다.
+
+문자열이 동일하지 않은 경우, 동일하지 않은 첫 번째 문자를 비교해 기준 문자열이 비교 문자열 보다 크면 0 보다 큰 값, 작으면 0 보다 작은 값의 단일 숫자를 return 합니다.
+
+Example :
+
+```
+string my_str1 = “hello”
+string my_str2 = “hello”
+string my_str3 = “hgello”
+string my_str4 = “Hello”
+
+var my_result1 = str_cmp(my_str1, my_str2)  # my_result1 에는 0 이 저장됩니다.
+var my_result2 = str_cmp(my_str2, my_str3)  # my_result2 에는 -2 가 저장됩니다. e(101)와 g(103)를 비교.
+var my_result3 = str_cmp(my_str3, my_str2)  # my_result3 에는 2 가 저장됩니다. g(103)와 e(101)를 비교.
+var my_result4 = str_cmp(my_str1, my_str4)  # my_result4 에는 32 가 저장됩니다. h(104) H(72)를 비교.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/string_functions_items/string_conversion_and_parsing
+12.3.7~12.3.11 문자열 변환·분리
+
+# 문자열 변환·분리
+
+## 12.3.7 v = to_num(s)
+
+문자열을 단일 숫자로 변환하는 함수입니다.
+
+- Input :
+
+하나의 string 또는 문자열을 입력 인자로 가집니다.
+
+s: string 또는 문자열
+
+- Return :
+
+v: 문자열에서 변환된 단일 숫자를 return 합니다.
+
+Example :
+
+```
+str my_string = “123.45”
+var my_result = to_num(my_string)   # my_result 에는 123.45가 저장됩니다.
+```
+
+## 12.3.8 s = to_str (v), s = to_str (a), s = to_str (P), s = to_str (J)
+
+## 12.3.9 s = to_str_raw (v), s = to_str_raw (a), s = to_str_raw (P), s = to_str_raw (J)
+
+variable(point, joint)를 문자열로 변환하는 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다. (array 변수, point 변수, joint 변수)
+
+v/a/P/J: variable 또는 상수 (array 변수, point 변수, joint 변수)
+
+- Return :
+
+s: 문자열을 return 합니다.
+
+Example :
+
+```
+var my_value = 123.45
+str my_result = to_str(my_value)        # my_result에는 “123.45”가 저장됩니다.
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str(my_point)        # my_result에는 “{100,200,300,90,0,0}”가 저장됩니다.
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str(my_joint)        # my_result에는 “{90,0,0,90,0,0}”가 저장됩니다.
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str_raw(my_point)    # my_result에는 “100,200,300,90,0,0”가 저장
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str_raw(my_joint)    # my_result에는 “90,0,0,90,0,}”가 저장
+```
+
+## 12.3.10 s = to_str_int(v)
+
+단일 숫자를 정수 문자열로 변환하는 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+s: 문자열을 return 합니다.
+
+Example :
+
+```
+var my_value = 123.45
+str my_result = to_str_int(my_value)    # my_result 에는 “123”이 저장됩니다.
+```
+
+## 12.3.11 a = str_parse(s, s, s, s)
+
+헤더 및 테일이 포함된 문자열을 파싱하여 숫자 배열 형태로 저장합니다.
+
+- Input :
+
+s: 소스 문자열 변수 혹은 문자열
+
+s: 헤더 문자열 변수 혹은 문자열
+
+s: 테일 문자열 변수 혹은 문자열
+
+s: 구분자 문자열 변수 혹은 문자열
+
+- Return :
+
+a: 배열 변수를 return 합니다.
+
+Example :
+
+```
+str my_source_str = “S43,22,31,44,-5”
+var my_result = str_parse(my_source_str, “S”, “”, “,”)
+# my_result[0] = 5 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44, my_result[5] = -5
+
+str my_source_str = “S{43/22/31/44}E”
+var my_result = str_parse(my_source_str, “S{”, “}E”, “/”)
+# my_result[0] = 4 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44
+
+str my_source_str = “-100,200,-300”
+var my_result = str_parse(my_source_str, “”, “”, “,”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+
+str my_source_str = “STX-100$200$-300ETX”
+var my_result = str_parse(my_source_str, “STX”, “ETX”, “$”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/bit_functions
+12.4 비트 함수
+
+# 비트 함수
+
+## 1. v = get_bit(v, v)
+
+variable 또는 상수에서 특정 비트 자리의 비트를 획득하는 함수입니다.
+
+- Input :
+
+두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: bit 를 획득하고자 하는 variable/상수
+
+v: 원하는 bit 자리, 비트는 0부터 시작됩니다.
+
+- Return :
+
+v: 단일 숫자 0 또는 1을 return 합니다.
+
+Example :
+
+```
+var my_bit = get_bit(1234, 3)   # my_bit 에는 0 이 저장됩니다.
+                                # 1234 = 0b10011010010
+```
+
+## 2. set_bit(v, v)
+
+variable 에서 특정 비트 자리의 비트를 1 로 변경하는 함수입니다.
+
+- Input :
+
+두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: bit 를 바꾸고자 하는 variable
+
+v: 원하는 bit 자리, 비트는 0 부터 시작됩니다.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+var my_var = 1234    # 1234 = 0b10011010010
+set_bit(my_var, 3)   # my_var 에는 1242가 저장됩니다.
+```
+
+## 3. clear_bit(v, v)
+
+variable 에서 특정 비트 자리의 비트를 0 으로 변경하는 함수입니다.
+
+- Input :
+
+두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: bit 를 바꾸고자 하는 variable
+
+v: 원하는 bit 자리, 비트는 0 부터 시작됩니다.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+var my_var = 1234       # 1234 = 0b10011010010
+clear_bit(my_var, 1)    # my_var 에는 1232가 저장됩니다.
+```
+
+## 4. <<, >>, &, |
+
+비트 시프트 연산자, 비트 and / or 연산자
+
+비트 시프트 연산 및 논리 연산을 지원합니다.
+
+Example :
+
+```
+Var my_num = 12             # my_num = 0b1100
+Var my_num2 = my_num << 2   # my_num2 = 48 (0b110000)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_functions
+12.5 시스템 함수
+
+# 시스템 함수
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_functions_items/halt_initialization_and_mode_change
+12.5.1~12.5.5 정지·초기화·모드 전환
+
+# 정지·초기화·모드 전환
+
+## 12.5.1 halt
+
+모든 프로그램 흐름 및 동작을 정지합니다.
+
+Example :
+
+```
+halt
+```
+
+## 12.5.2 task stop
+
+모든 프로그램 흐름 및 동작을 정지합니다.
+
+Example :
+
+```
+task stop
+```
+
+## 12.5.3 mc jall init
+
+로봇 팔에 DC 전원을 인가하고, 서보 온을 하여 활성화 시킵니다. (로봇 활성화)
+
+## 12.5.4 pgmode real
+
+로봇의 운용 모드를 ‘Real-Robot’으로 전환합니다.
+
+## 12.5.5 pgmode simulation
+
+로봇의 운용 모드를 ‘Simulation’으로 전환합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_functions_items/program_load_and_run
+12.5.6~12.5.12 프로그램 불러오기·실행
+
+# 프로그램 불러오기·실행
+
+## 12.5.6 program_load_and_run(s)
+
+컨트롤 박스에 저장된 프로그램을 불러오고 재생까지 수행합니다.
+
+- Input :
+
+s: 불러오기 및 재생을 하고자 하는 프로그램 이름을 문자열 형식으로 표기.
+
+- Return :
+
+None.
+
+Example :
+
+```
+program_load_and_run(“my_project”)
+program_load_and_run(“hello_world_v90”)
+```
+
+## 12.5.7 task load your_project_name
+
+로봇 컨트롤 박스에 저장된 프로젝트를 불러옵니다.
+
+- Input :
+
+Name of project/program wsl name
+
+- Return :
+
+None.
+
+Example :
+
+```
+task load hello_world
+task load my_project_123
+```
+
+## 12.5.8 task play once
+
+현재 로드 되어있는 프로그램을 재생합니다.
+
+## 12.5.9 task stop
+
+프로그램 흐름 및 동작을 완전히 종료합니다.
+
+## 12.5.10 task pause
+
+프로그램 및 동작을 일시정지 합니다.
+
+## 12.5.11 task resume_a
+
+일시정지 상태에서 흐름을 다시 진행합니다.
+
+## 12.5.12 task resume_b
+
+충돌감지 상황에서 멈춘 흐름을 다시 진행합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_functions_items/pattern_and_kinematics
+12.5.13~12.5.16 패턴·기구학 계산
+
+# 패턴·기구학 계산
+
+## 12.5.13 v = pattern_get_count(v)
+
+패턴 기능에서 수행 중인 그리드의 현재 인덱스를 획득하는 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 패턴 번호 (할당된 번호의 확인이 필요합니다.)
+
+: 패턴 고유 번호는 패턴 액션에 설정되어 있습니다.
+
+- Return :
+
+v: 그리드의 현재 인덱스를 return 합니다.
+
+Example :
+
+```
+var current_count = pattern_get_count(6691)   # 패턴 번호 6691의 현재 그리드 인덱스를 획득합니다.
+```
+
+## 12.5.14 pattern_set_count(v, v)
+
+패턴 기능에서 작업을 수행하는 그리드의 인덱스를 강제로 설정하는 함수입니다.
+
+- Input :
+
+두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 패턴 번호 (할당된 번호의 확인이 필요합니다.)
+
+: 패턴 고유 번호는 패턴 액션에 설정되어 있습니다.
+
+v: 수행하려는 그리드 인덱스
+
+: 만약 패턴이 2 차원 평면 패턴이고, 3x5 = 15 의 그리드 포인트가 있다면, 설정 가능한 인덱스는 0 ~ 14입니다.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+pattern_set_count(6691, 3)  # 패턴 번호 6691의 그리드 인덱스를 3으로 설정합니다.
+```
+
+## 12.5.15 P = calc_fk_tcp(v, v, v, v, v, v), P = calc_fk_tcp(J)
+
+주어진 관절 정보로, TCP 의 직교 좌표 값을 연산합니다.
+
+- Input type 1:
+
+여섯 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v, v, v, v, v, v: 각 관절 각도 (단위: Degree)
+
+- Input type 2:
+
+J: 각 관절 정보 (joint 타입 변수)
+
+- Return :
+
+P: 베이스 좌표계를 기준으로 TCP 의 직교 좌표 값을 return 합니다.
+
+Example :
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tcp(my_joint)     # my_result 에는 {0, -207.62,1100.59,0,0,0}가 저장됩니다.
+                                            # TCP 를 변경하면 예제와 다르게 출력될 수 있습니다.
+
+point my_result = calc_fk_tcp(0,0,0,0,0,0)  # 위와 동일한 동작을 수행합니다.
+```
+
+## 12.5.16 P = calc_fk_tfc(v, v, v, v, v, v), P = calc_fk_tfc(J)
+
+주어진 관절 정보로, 툴 플랜지 중심점 (TFC, Tool Flange Center)의 직교 좌표 값을 연산합니다.
+
+**※ 툴 플랜지는 로봇에 그리퍼/툴이 장착되는 부분입니다.**
+
+- Input type 1:
+
+여섯개의 variable 또는 상수를 입력인자로 가집니다.
+
+v, v, v, v, v, v: 각 관절 정보
+
+- Input type 2:
+
+J: 각 관절 정보 (joint 타입 변수)
+
+- Return :
+
+P: 베이스 좌표계를 기준으로 TFC 의 직교 좌표 값을 return 합니다.
+
+Example :
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tfc(my_joint)     # my_result 에는 {0, -207.62,1100.59,0,0,0}가 저장됩니다.
+
+point my_result = calc_fk_tfc(0,0,0,0,0,0)  # 위와 동일한 동작을 수행합니다.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_functions_items/point_calculation
+12.5.17~12.5.25 포인트 계산
+
+# 포인트 계산
+
+## 12.5.17 v = point_dist(P, P)
+
+두 점 사이의 거리를 연산하는 함수입니다.
+
+- Input :
+
+두 개의 point 를 입력 인자로 가집니다.
+
+P: 거리를 계산하고자 하는 point 1
+
+P: 거리를 계산하고자 하는 point 2
+
+- Return :
+
+v: 두 점 사이의 거리 값인 단일 숫자를 return 합니다.
+
+Example :
+
+```
+point my_ptr1 = {100, 200, 300, 0, 0, 0}
+point my_ptr2 = {100, 200, 200, 0, 0, 0}
+
+var my_result = point_dist(my_ptr1, my_ptr2)   # my_result 에는 100 이 저장됩니다.
+```
+
+## 12.5.18 P = point_add(P, P)
+
+두 점의 덧셈을 연산하는 함수입니다.
+
+- Input :
+
+두 개의 point 를 입력 인자로 가집니다.
+
+P: 덧셈을 수행하고자 하는 point 1
+
+P: 덧셈을 수행하고자 하는 point 2
+
+- Return :
+
+v: 두 점의 덧셈 연산 결과 값인 point 를 return 합니다.
+
+Example :
+
+```
+point my_ptr1 = {100, 0, 300, 150, 0, 30}
+point my_ptr2 = {100, 200, 300, 90, 0, 90}
+
+point my_result = point_add(my_ptr1, my_ptr2)
+
+# my_result 에는 {200, 200, 600, -90, -30, -60}이 저장됩니다.
+# x,y,z 거리 값들은 단순 산술 연산으로 처리됩니다.
+# Rx,Ry,Rz 회전 값들은 회전 행렬 연산으로 처리됩니다.
+```
+
+## 12.5.19 P = point_sub(P, P)
+
+두 점의 뺄셈을 연산하는 함수입니다.
+
+- Input :
+
+두 개의 point 를 입력 인자로 가집니다.
+
+P: 뺄셈을 수행하고자 하는 point 1
+
+P: 뺄셈을 수행하고자 하는 point 2
+
+- Return :
+
+v: 두 점의 뺄셈 연산 결과 값인 point 를 return 합니다.
+
+Example :
+
+```
+point my_ptr1 = {100, 0, 300, 150, 0, 30}
+point my_ptr2 = {100, 200, 300, 90, 0, 90}
+
+point my_result = point_sub(my_ptr1, my_ptr2)
+
+# my_result 에는 {0, -200, 0, 0, 60, -60}이 저장됩니다.
+# x,y,z 거리 값들은 단순 산술 연산으로 처리됩니다.
+# Rx,Ry,Rz 회전 값들은 회전 행렬 연산으로 처리됩니다.
+```
+
+## 12.5.20 P = point_mid(P, P)
+
+두 점 사이의 중점을 연산하는 함수입니다.
+
+- Input :
+
+두 개의 point 를 입력 인자로 가집니다.
+
+P: 중점을 구하고자 하는 point 1
+
+P: 중점을 구하고자 하는 point 2
+
+- Return :
+
+P: 두 점 사이의 중점인 point 를 return 합니다.
+
+Example :
+
+```
+point my_ptr1 = {100, 0, 300, 150, 0, 30}
+point my_ptr2 = {100, 200, 300, 90, 0, 90}
+
+point my_result = point_mid(my_ptr1, my_ptr2)
+
+# my_result 에는 {100, 100, 300, 120, -8.21, 60}이 저장됩니다.
+# x,y,z 거리 값들은 단순 산술 연산으로 처리됩니다.
+# Rx,Ry,Rz 회전 값들은 회전 행렬 연산으로 처리됩니다.
+```
+
+## 12.5.21 P = point_interpolate(P, P, v)
+
+두 점 사이의 보간 점을 연산하는 함수입니다.
+
+- Input :
+
+두 개의 point, 하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+P: 보간 하고자 하는 point 1
+
+P: 보간 하자고 하는 point 2
+
+v: 보간에 이용할 점의 가중치 **(0 에서 1 사이의 값)**
+
+- Return :
+
+두 점 사이의 보간 결과인 point 를 return 합니다.
+
+Example :
+
+```
+point my_ptr1 = {100, 0, 300, 150, 0, 30}
+point my_ptr2 = {100, 200, 300, 90, 0, 90}
+
+point my_result = point_interpolate(my_ptr1, my_ptr2, 0.1)
+
+# my_result 에는 {100, 20, 300, 144.43, -2.86, 35.37}이 저장됩니다.
+# x,y,z 거리 값들은 단순 산술 연산으로 처리됩니다.
+# Rx,Ry,Rz 회전 값들은 회전 행렬 연산으로 처리됩니다.
+```
+
+## 12.5.22 P = point_trans_g2u(P, v)
+
+글로벌 좌표계에서 사용자 정의 좌표계로 변환을 수행하는 함수입니다.
+
+- Input :
+
+하나의 point, 하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+P: 변환하고자 하는 point
+
+v: 사용자 좌표계 번호 **(사용자 좌표계: 0, 1, 2)**
+
+- Return :
+
+P: 글로벌 좌표계에서 사용자 정의 좌표계로 변환된 point 좌표 값을 return 합니다.
+
+Example :
+
+```
+point my_global_p
+point my_local_p = point_trans_g2u(my_global_p, 0)
+```
+
+## 12.5.23 P = point_trans_u2g(P, v)
+
+사용자 정의 좌표계에서 글로벌 좌표계로 변환을 수행하는 함수입니다.
+
+- Input :
+
+하나의 point, 하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+P: 변환하고자 하는 point
+
+v: 사용자 좌표계 번호 **(사용자 좌표계 : 0, 1, 2)**
+
+- Return :
+
+P: 사용자 정의 좌표계에서 글로벌 좌표계로 변환된 point 좌표 값을 return 합니다.
+
+Example :
+
+```
+point my_local_p
+point my_global_p = point_trans_u2g(my_local_p, 0)
+```
+
+## 12.5.24 P = get_tcp_info()
+
+현재 로봇의 TCP 정보를 획득하는 함수입니다.
+
+- Input :
+
+없음.
+
+- Return :
+
+P: 직교 좌표계 기준 현재 로봇의 TCP 를 return 합니다. **(단위: mm & degree)**
+
+Example :
+
+```
+point my_result = get_tcp_info()   # my_result 에는 현재 TCP 정보가 저장됩니다.
+```
+
+## 12.5.25 P = get_tfc_info()
+
+현재 로봇의 툴 플랜지 중심 정보를 획득하는 함수입니다.
+
+- Input :
+
+없음.
+
+- Return :
+
+P: 직교 좌표계 기준 현재 로봇의 툴 플랜지 중심을 return 합니다. **(단위: mm & degree)**
+
+Example :
+
+```
+point my_result = get_tfc_info()   # my_result 에는 현재 툴 플랜지 중심 정보가 저장됩니다.
+```

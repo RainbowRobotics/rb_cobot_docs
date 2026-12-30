@@ -1,0 +1,347 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/check_list_and_period
+14.1 Elementos y periodicidad de inspección
+
+# Elementos y periodicidad de inspección
+
+Para mantener el robot en condiciones óptimas a largo plazo, es necesario inspeccionarlo de forma continua.
+
+El responsable de la inspección debe elaborar un plan y llevarlo a cabo. Es necesario inspeccionar periódicamente los siguientes elementos.
+
+Si durante la inspección detecta un problema que no pueda resolver por sí mismo, póngase en contacto con el fabricante.
+
+Este capítulo está dirigido a todos los usuarios de los robots colaborativos RB Series de Rainbow Robotics, para que puedan realizar con seguridad las tareas de mantenimiento y resolver los problemas de funcionamiento del robot.
+
+Rainbow Robotics no puede garantizar el funcionamiento ni la seguridad del robot si se realizan reparaciones, modificaciones u otros trabajos sin su autorización. Si es necesario realizarlos, se recomienda consultar antes a la sede central para confirmar el procedimiento.
+
+El significado de las indicaciones de peligro, advertencia y precaución de este capítulo puede consultarse en [Indicaciones de seguridad del manual de usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_and_precautions/safety_indications).
+
+PRECAUCIÓN
+
+- Durante el mantenimiento, desconecte la alimentación del sistema (caja de control y brazo robótico) antes de realizar los trabajos.
+
+- En los modelos con paso de tubos neumáticos y cables, desconecte las fuentes de energía (neumática/eléctrica) antes de realizar los trabajos.
+
+## 1. Contacto
+
+- Sede central y fábrica de Rainbow Robotics Inc.: 8, Jiphyeonjungang 3-ro, Sejong-si, 30141, República de Corea
+- Teléfono: 044-860-9600
+- FAX: 044-864-9602
+- Correo electrónico: [rainbow@rainbow-robotics.com](mailto:rainbow@rainbow-robotics.com)
+- Consultas comerciales: [sales@rainbow-robotics.com](mailto:sales@rainbow-robotics.com)
+- Sitio web: [www.rainbow-robotics.com](https://www.rainbow-robotics.com)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/check_list_and_period_items/collaborative_robot_inspection_items_and
+14.1.1 Elementos y periodicidad de inspección del robot colaborativo
+
+# Elementos y periodicidad de inspección del robot colaborativo
+
+| Concepto | Aspectos que se deben inspeccionar | Elemento de inspección | Contenido y criterios de inspección | Periodicidad |
+| Brazo robótico / (Robot Arm) | Aspecto exterior y hardware | Aspecto exterior y daños | Comprobar si hay grietas, deformaciones estructurales o arañazos profundos en el exterior (superficie) del brazo robótico | 6 meses |
+| Fijación de los pernos | Comprobar la fijación de los pernos de la base del robot y de su soporte de fijación (con marcas de alineación hechas durante la instalación) |
+| Comprobar la fijación de los pernos entre la brida de herramienta y el efector final (pinza, etc.) |
+| Limpieza | Comprobar que se hayan eliminado de la superficie del brazo robótico el polvo, los disolventes orgánicos, la neblina de aceite y otras sustancias extrañas | 1 mes |
+| Cables y cableado | Cables y conectores | Comprobar el desgaste, los daños en el revestimiento y la fijación de los conectores del cable que une el brazo robótico y la caja de control | 6 meses |
+| Comprobación del origen y corrección de la precisión | Llevar el robot a la postura de cero, comprobar el origen en los orificios de las articulaciones y ajustar los encoders | 12 meses |
+| Caja de control / (Control Box) | Refrigeración y entorno | Funcionamiento de los ventiladores | Comprobar que los ventiladores de la caja de control funcionen correctamente | 12 meses |
+| Inspección de los filtros de los ventiladores | Comprobar la suciedad de los filtros de los ventiladores de la caja de control (limpiar o sustituir si es necesario) |
+| Seguridad y sistema | Copia de seguridad de los datos del sistema | Copia de seguridad de los programas del robot, los ajustes de SET-UP y los datos de configuración de seguridad | 6 meses |
+| Actualización del software | Revisar los parches de seguridad recomendados por el fabricante y la última versión del firmware antes de actualizar | 12 meses |
+| Entorno de instalación | Comprobar que no esté instalada en un espacio cerrado (instalación prohibida) | Una vez, tras la instalación |
+| Comprobar si el ventilador de aspiración, situado a la izquierda visto desde la puerta frontal, está orientado hacia la pared y si hay espacio suficiente para la entrada de aire |
+| Comprobación de la tensión de entrada | Comprobar que la tensión de entrada sea monofásica de 110V o 220V | Una vez, tras la instalación |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/robot_arm_maintenance
+14.2 Inspección del brazo robótico
+
+# Inspección del brazo robótico
+
+- Periodicidad de inspección
+
+Realice la inspección al menos una vez al año. La periodicidad necesaria puede variar según la parte inspeccionada.
+
+- Comprobación y limpieza del brazo robótico
+
+1. Lleve el brazo robótico a la posición inicial (Home).
+2. Apague la caja de control del robot.
+3. Compruebe lo siguiente.
+
+     ① Si el cable que une la caja de control y el brazo robótico presenta anomalías
+
+     ② Si los tornillos expuestos al exterior están flojos o sueltos
+
+     ③ Si los motores, frenos, reductores, etc., presentan anomalías
+4. Si hay manchas, polvo u otra suciedad, elimínelos.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/robot_arm_maintenance_items/appearance_check
+14.2.1 Inspección del estado exterior del brazo robótico
+
+# Inspección del estado exterior del brazo robótico
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Mantener limpio el brazo robótico y comprobar que el entorno permita un funcionamiento normal
+
+## 2. Método de mantenimiento/inspección
+
+- Examine el exterior del brazo robótico y compruebe si hay sustancias extrañas adheridas.
+- Si la carcasa del brazo robótico es de plástico, compruebe si presenta grietas.
+- Compruebe que el brazo robótico esté correctamente fijado y sujeto a la estructura. ([Fijación del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/mounting_the_robot))
+
+[Figura: Inspección del estado exterior del brazo robótico]
+
+- Compruebe la limpieza de los demás accesorios.
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- Estado exterior y fijación de los pernos: 6 meses
+- Limpieza: 1 mes
+
+## 4. Solución de problemas/medidas
+
+- Si hay sustancias extrañas adheridas, elimínelas con un paño seco o similar.
+- Si la carcasa de plástico presenta grietas, séllelas con silicona o similar, o póngase en contacto con la sede central.
+- Si el brazo robótico no está correctamente fijado, apriete los pernos para fijarlo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/robot_arm_maintenance_items/encoder_origin_check
+14.2.2 Inspección del origen de los encoders del brazo robótico
+
+# Inspección del origen de los encoders del brazo robótico
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Inspección para restablecer el origen inicial cuando el origen del brazo robótico se ha desviado
+
+## 2. Método de mantenimiento/inspección
+
+- Lleve el robot al origen, como en la siguiente foto, y compruebe si algún eje no coincide con el origen.
+
+[Figura: Inspección del origen de los encoders del brazo robótico]
+[Figura: Inspección del origen de los encoders del brazo robótico]
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- 12 meses / cuando se produzca un problema
+
+## 4. Solución de problemas/medidas
+
+- Active “Set-up – Utility – Mantenimiento de articulaciones”, libere el freno del eje que no coincide con el origen y alinéelo. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/log_utility_items/utility))
+
+[Figura: Inspección del origen de los encoders del brazo robótico]
+
+- Después de alinear el origen, inicialice los encoders. Realice la inicialización 2 veces y, a continuación, reinicie la caja de control.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/robot_arm_maintenance_items/motor_brake_and_manual_motion_check
+14.2.3 Inspección de los frenos de los motores y del movimiento manual del brazo robótico
+
+# Inspección de los frenos de los motores y del movimiento manual del brazo robótico
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Comprobar la liberación del freno de cada eje
+- Mover manualmente cada eje para detectar anomalías de funcionamiento
+
+## 2. Método de mantenimiento/inspección
+
+- Active “Set-up – Utility – Mantenimiento de articulaciones”, libere cada eje en orden y compruebe el funcionamiento del freno. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/log_utility_items/utility))
+
+[Figura: Inspección de los frenos de los motores y del movimiento manual del brazo robótico]
+
+- Después de liberar el freno de cada eje, muévalo manualmente y compruebe si hay anomalías de funcionamiento. (Realice la prueba en el máximo rango posible)
+
+[Figura: Inspección de los frenos de los motores y del movimiento manual del brazo robótico]
+[Figura: Inspección de los frenos de los motores y del movimiento manual del brazo robótico]
+[Figura: Inspección de los frenos de los motores y del movimiento manual del brazo robótico]
+
+PRECAUCIÓN
+
+El elemento n.º 3 de “Mantenimiento de articulaciones” es el botón de inicialización del origen de las articulaciones, por lo que debe extremarse la precaución
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- Cada mes (1/Month)
+
+## 4. Solución de problemas/medidas
+
+- Si el freno de algún eje no se libera correctamente, contactar con el equipo de servicio de RB
+- Si se nota algo extraño al mover un eje después de liberar su freno, contactar con el equipo de servicio de RB
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/robot_arm_maintenance_items/internal_pneumatic_line_check
+14.2.4 Inspección de las líneas neumáticas integradas
+
+# Inspección de las líneas neumáticas integradas
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Inspección para comprobar si hay sustancias extrañas en las líneas neumáticas integradas del brazo robótico y si están bien conectadas
+
+## 2. Método de mantenimiento/inspección
+
+- Comprobar si hay sustancias extrañas o defectos en los racores neumáticos superiores e inferiores del brazo robótico
+- Aplicar presión neumática en el racor inferior del brazo robótico y comprobarla con un medidor en el racor superior del mismo color (si no se dispone de medidor, comprobarla manualmente)
+
+[Figura: Inspección de las líneas neumáticas integradas]
+[Figura: Inspección de las líneas neumáticas integradas]
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- Cada mes (1/Month)
+
+## 4. Solución de problemas/medidas
+
+- Si hay sustancias extrañas en los racores neumáticos, eliminarlas
+- Si un racor neumático es defectuoso, contactar con el equipo de servicio o el equipo comercial de RB
+- Si la salida es débil en comparación con la entrada, contactar con el equipo de servicio o el equipo comercial de RB
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/control_box_maintenance
+14.3 Inspección de la caja de control del robot
+
+# Inspección de la caja de control del robot
+
+La acumulación de polvo en el interior de la caja de control del robot puede causar fallos de funcionamiento por electricidad estática o sobrecalentamiento.
+
+Revise periódicamente el interior de la caja de control, limpie el polvo y compruebe que los cables internos estén bien conectados.
+
+- Periodicidad de inspección
+
+Realice la inspección al menos cada 6 meses. La periodicidad puede variar según el entorno en el que esté instalado el producto.
+
+- Comprobación y limpieza del brazo robótico
+
+1. Apague la caja de control del robot.
+
+2. Abra la cubierta de la caja de control del robot.
+
+3. Compruebe si hay polvo acumulado en el interior de la caja de control del robot.
+
+4. Si hay polvo, retírelo con cuidado con una aspiradora u otro medio.
+
+5. Compruebe que los cables de los conectores estén bien conectados y no se hayan soltado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/control_box_maintenance_items/appearance_check
+14.3.1 Inspección del estado exterior de la caja de control
+
+# Inspección del estado exterior de la caja de control
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Mantener limpia la caja de control y comprobar que el entorno permita un funcionamiento normal
+
+## 2. Método de mantenimiento/inspección
+
+- Compruebe que las aberturas de ventilación (conductos) izquierda y derecha de la caja de control no estén obstruidas por elementos cercanos.
+- Compruebe que las aberturas de ventilación (conductos) izquierda y derecha de la caja de control no estén obstruidas por polvo o sustancias extrañas y que los ventiladores (FAN) giren con normalidad.
+- Compruebe que la caja de control esté correctamente fijada y sujeta a la estructura.
+- Compruebe la limpieza de los demás accesorios.
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- 12 meses
+
+## 4. Solución de problemas/medidas
+
+- Si las aberturas de ventilación (conductos) están obstruidas por elementos mecánicos u objetos externos, despéjelas.
+- Si se ha acumulado polvo o sustancias extrañas en las aberturas de ventilación (conductos), límpielas.
+
+[Figura: Disposición de los ventiladores de refrigeración]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/control_box_maintenance_items/input_power_check
+14.3.2 Inspección eléctrica de la alimentación de entrada
+
+# Inspección eléctrica de la alimentación de entrada
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Inspección para garantizar el funcionamiento normal con una alimentación conforme a las especificaciones de la caja de control (110V o 220V CA monofásica)
+
+## 2. Método de mantenimiento/inspección
+
+- Mida la tensión de CA de la toma de corriente con un multímetro digital.
+- Al medir como en la siguiente foto, la tensión de CA entre los dos contactos de la toma debe ser similar a la de la alimentación suministrada (110V o 220V). (La foto muestra un ejemplo de medición con alimentación de 220V)
+
+[Figura: Inspección eléctrica de la alimentación de entrada]
+
+- Al medir como en la siguiente foto, la tensión de CA entre uno de los dos contactos de la toma y tierra debe ser similar a la de la alimentación suministrada (110V o 220V), y la del otro contacto, cercana a 0 (0~10 AC V).
+
+[Figura: Inspección eléctrica de la alimentación de entrada]
+[Figura: Inspección eléctrica de la alimentación de entrada]
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- Una vez, tras la instalación
+- No periódica: cuando se instalen equipos adicionales o se modifique la instalación eléctrica en la zona donde se encuentra el equipo
+
+## 4. Solución de problemas/medidas
+
+- Si la alimentación no es de 110V o 220V CA monofásica, interrumpa el suministro a la caja de control y proporcione una alimentación conforme a las especificaciones, de 110V o 220V CA monofásica.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/control_box_maintenance_items/software_version_management
+14.3.3 Gestión de la versión del software de la caja de control
+
+# Gestión de la versión del software de la caja de control
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Utilizar las funciones más recientes y mejorar la estabilidad mediante actualizaciones periódicas del software
+
+## 2. Método de mantenimiento/inspección
+
+- Compruebe la versión actual del software de la caja de control en la parte superior izquierda de la pantalla “Home” de la UI de la tablet.
+- System Version : versión del software de la caja de control (Ex) 22051203 : 2022/05/12 - versión 03
+- UI Version : versión de la UI de la tablet
+
+[Figura: Gestión de la versión del software de la caja de control]
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- 12 meses
+
+## 4. Solución de problemas/medidas
+
+- Compruebe si se ha publicado una versión más reciente en el sitio de descarga del software RB ([Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download)) y realice la actualización. ([Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software))
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/fastening_and_wiring_check
+14.4 Inspección de otras conexiones y del cableado
+
+# Inspección de otras conexiones y del cableado
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Comprobar si los cables están dañados y si los conectores de los cables están bien conectados
+- Comprobar el estado de los cables de los equipos periféricos y la instalación de los conectores de la caja de control (Safety, E/S, etc.)
+- Comprobar los LED de las señales de salida y el funcionamiento de la caja de control y de la brida de herramienta
+
+## 2. Método de mantenimiento/inspección
+
+- Compruebe si los conectores de los cables están dañados y bien conectados.
+- Compruebe si los conectores de la caja de control están dañados y bien instalados.
+- Compruebe los LED y el funcionamiento en “Make – Utility – Prueba de salidas de la caja de control (brida de herramienta)”. ([Subfunciones de Utility](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/utility_sub_functions))
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- 6 meses
+
+## 4. Solución de problemas/medidas
+
+- Si los cables o conectores están mal conectados, comprobar su estado y volver a instalarlos
+- Si los cables o sus conectores están dañados, sustituirlos
+- Si los LED de las señales de salida presentan anomalías, contactar con el equipo de servicio de RB
+
+[Figura: Conectores y LED de la caja de control]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table
+14.5 Tabla de códigos del sistema
+
+# Tabla de códigos del sistema RB v7.3

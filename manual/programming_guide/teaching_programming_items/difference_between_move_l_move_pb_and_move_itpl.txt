@@ -1,0 +1,29 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/difference_between_move_l_move_pb_and_move_itpl
+
+# Difference between Move L, Move PB, and Move ITPL
+
+[Figure]
+
+Move L moves in a straight, linear path between the start and destination points.
+
+The arm will arrive at each sequential arrival Point, stop, and then continue to the next Point.
+
+Move PB starts at the initial Point, uses each intermediate Point as a waypoint, then stops at the final Point.
+
+The arm will not stop at the specified waypoints.
+
+Instead, it will arc around each point according to the blend distance, and then continue without stopping.
+
+Move ITPL, the points other than the arrival point move to the waypoint, creating a trajectory that passes exactly through the waypoint.
+
+The trajectory is created without stopping and a separate speed setting is possible for each waypoint.
+
+CAUTION
+
+- The five linear motion commands (Move L, Move PB (Formerly Move LB), Move JL, Move ITPL, Move Pro) move the robot using inverse kinematics calculations.
+
+      Therefore, movement may be limited in singularity positions where inverse kinematics calculations are not possible.
+
+- Certain joints may move faster or be restricted in motion while in the dead zone of the robot.
+
+      Further information about dead zones can be found in Section 1.7.

@@ -1,0 +1,578 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/arm-comm
+Kommunikationsfehler des Roboterarms (A5, A130 usw.)
+
+# Kommunikationsfehler des Roboterarms (A5, A130 usw.)
+
+Ein Fehler meldet, dass Steuerbox und Roboterarm nicht kommunizieren können.
+
+## A5, A38~A43, A130, A134, A135: Kommunikation des Roboterarms
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A5** Prüfung der Motorsteuerung fehlgeschlagen. Prüfen Sie die Verbindung zum Roboter.
+- **A130** Prüfen Sie den Zustand der Kabelverbindung (zwischen Roboter und Steuerbox).
+- **A134** Die Informationen von Gelenk 0 1 2 wurden nicht normal empfangen. Es liegt ein Problem mit dem unteren Kommunikationskanal vor. Prüfen Sie den Anschluss des Hauptkabels des Roboterarms.
+- **A135** Die Informationen von Gelenk 3 4 5 wurden nicht normal empfangen. Es liegt ein Problem mit dem oberen Kommunikationskanal vor. Prüfen Sie den Anschluss des Hauptkabels des Roboterarms.
+- **M64** Prüfen Sie den Zustand der Kabelverbindung (zwischen Roboter und Steuerbox).
+- **M65** Prüfung der Verbindung zur Motorsteuerung des Roboters fehlgeschlagen.
+- **A38** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 0 (Base) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A39** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 1 (Shoulder) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A40** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 2 (Elbow) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A41** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 3 (Wrist 1) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A42** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 4 (Wrist 2) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A43** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 5 (Wrist 3) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+
+Steuerbox und Roboterarm können möglicherweise nicht miteinander kommunizieren.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Ziehen Sie das Hauptkabel an der Steuerboxseite ab und stecken Sie es wieder vollständig ein. Prüfen Sie auch, dass kein Pin verbogen ist.
+
+[Abbildung: Steuerboxseite des Hauptkabels. Dieser Stecker hat Stifte.]
+
+3. Stecken Sie die Roboterarmseite auf dieselbe Weise neu ein.
+
+[Abbildung: Roboterarmseite des Hauptkabels. Dieser Stecker hat Buchsen.]
+
+4. Haben Sie das Kabel gewechselt oder verwenden Sie das Kabel eines anderen Roboters, prüfen Sie, ob es für dieselbe [Robotergeneration](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation) bestimmt ist. N und U sind nicht kompatibel, obwohl beide 10 Pins haben.
+
+[Abbildung: Hauptkabelstecker nach Generation. N und U haben dieselbe Pin-Anzahl, aber eine andere Belegung.]
+
+5. Schalten Sie die Stromversorgung ein und aktivieren Sie den Roboter erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a5).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/arm-sag
+Arm sinkt beim Ausschalten ab
+
+# Arm sinkt beim Ausschalten ab
+
+Der Roboterarm (ein Gelenk) sinkt beim Ausschalten ab. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Art des Ausschaltens
+
+Prüfen Sie, wie ausgeschaltet wurde.
+
+Jedes Gelenk hat eine mechanische Bremse, die die Achse bei Stromunterbrechung hält.
+
+### Wenn Sie die Steuerbox direkt ausgeschaltet oder den Not-Halt gedrückt haben
+
+Der Arm kann sich leicht bewegen, bis die Bremsen greifen.
+
+1. Drücken Sie oben rechts in der RB UI auf das Verbindungssymbol.
+
+[Abbildung: Drücken Sie oben rechts auf das Verbindungssymbol.]
+
+2. Drücken Sie Powerdown, um zuerst die Stromversorgung des Roboterarms auszuschalten. Sie hören, wie die Bremsen nacheinander greifen.
+
+[Abbildung: Durch Drücken von Powerdown werden die Gelenkbremsen verriegelt.]
+
+3. Halten Sie die Ein-/Aus-Taste an der Oberseite der Steuerbox mindestens 3 Sekunden gedrückt.
+
+[Abbildung: Halten Sie die Ein-/Aus-Taste an der Oberseite der Steuerbox mindestens 3 Sekunden gedrückt.]
+
+4. Schalten Sie den Netzschalter an der Unterseite der Steuerbox aus.
+
+[Abbildung: Schalten Sie den Netzschalter an der Unterseite der Steuerbox aus.]
+
+Zugehörige Handbuchseiten: [Betrieb des Roboters](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/start_user_guide_items/operating_the_robot), [Bremssystem](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/brake_system)
+
+### Wenn Sie mit einem Befehl eines externen Programms ausgeschaltet haben
+
+Die Ursache ist möglicherweise die Reihenfolge des Ausschaltens.
+
+1. Schalten Sie mit Powerdown in der RB UI aus.
+2. Sinkt der Arm beim Ausschalten über die UI nicht ab, prüfen Sie die Reihenfolge, in der das externe Programm ausschaltet.
+
+### Wenn Sie zuerst die Stromversorgung des Roboterarms in der RB UI ausgeschaltet haben
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Bewegung nach dem Absinken
+
+Sehen Sie nach, ob der Arm nach dem Absinken an seiner Position bleibt.
+
+### Wenn er sich ein wenig bewegt und sofort stehen bleibt
+
+Dies ist möglicherweise die Bewegung, bis die Bremsen greifen.
+
+1. Sie können den Roboter weiter verwenden, wenn sich die Positionen nicht verschieben.
+2. Sinkt der Arm immer stärker ab, beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn er stark absinkt oder immer weiter rutscht
+
+Die Bremsen müssen möglicherweise überprüft werden.
+
+Verwenden Sie den Roboter nicht weiter und halten Sie Personen vom Bereich unter dem Arm fern. Nehmen Sie aus sicherer Entfernung ein Video auf, auf dem das Absinken zu sehen und das Geräusch zu hören ist. Teilen Sie uns mit, ob sich geteachte Positionen verschoben haben, und geben Sie die Seriennummern an. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#arm-drop-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/vibration
+Vibration und ungewöhnliche Geräusche
+
+# Vibration und ungewöhnliche Geräusche
+
+Der Roboter vibriert oder macht ungewöhnliche Geräusche. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Weit ausgestreckter Arm
+
+Prüfen Sie, ob der Roboter nur bei weit ausgestrecktem Arm vibriert.
+
+### Wenn er nur im ausgestreckten Zustand vibriert
+
+Möglicherweise handelt es sich um Resonanz, bei der sich die Vibration in langen Posen verstärkt.
+
+1. Wechseln Sie zu einer Pose mit weniger ausgestrecktem Arm.
+
+2. Verringern Sie Geschwindigkeit und Beschleunigung.
+
+3. Prüfen Sie, ob das Gewicht von Werkzeug und Gegenstand innerhalb der Traglast liegt.
+
+[Abbildung: Traglast nach Modell. Je weiter der Schwerpunkt entfernt ist, desto weniger Gewicht kann der Roboter tragen.]
+
+Zugehörige Handbuchseiten: [Maximale Traglast des Roboterarms](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/product_introduction/robot_arm_max_payload)
+
+### Wenn er auch in anderen Posen vibriert
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Steuerung durch ein externes Programm
+
+Prüfen Sie, ob der Roboter nur bei Steuerung durch ein externes Programm vibriert.
+
+### Wenn er nur bei externer Steuerung vibriert
+
+Möglicherweise sind Intervall oder Werte der von außen gesendeten Befehle ungleichmäßig.
+
+1. Führen Sie dieselbe Bewegung in der RB UI aus und vergleichen Sie.
+2. Ist die Bewegung in der UI einwandfrei, passen Sie Befehlsintervall und Servo-Befehlseinstellungen des externen Programms an.
+
+### Wenn er auch beim Bewegen über die RB UI vibriert
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Ohne Werkzeug oder Vorrichtung
+
+Prüfen Sie, ob Geräusche oder Vibrationen auch nach dem Abnehmen von Werkzeug oder Vorrichtung auftreten.
+
+### Wenn ohne sie alles in Ordnung ist
+
+Möglicherweise stoßen Werkzeug, Vorrichtung oder ein Kabel an oder sind locker.
+
+1. Ziehen Sie die Befestigungsschrauben von Werkzeug und Vorrichtung nach.
+2. Verlegen Sie die Kabel so, dass sie nicht hängen bleiben und nicht am Arm ziehen.
+
+### Wenn sich ohne sie nichts ändert
+
+Das Innere eines Gelenks muss möglicherweise überprüft werden.
+
+Bewegen Sie die Gelenke einzeln, um das Gelenk mit dem Geräusch zu finden, und nehmen Sie ein Video mit Ton auf. Teilen Sie uns mit, ob es eine starke Kollision gab. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#vibration-noise-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/emergency-move
+Emergency Move verwenden
+
+# Emergency Move verwenden
+
+So bewegen Sie den Roboterarm von Hand, wenn er sich nicht aktivieren lässt.
+
+## Ablauf
+
+VORSICHT
+
+Beim Lösen der Bremse kann der Arm plötzlich absinken. Stützen Sie dabei immer Roboterarm und Werkzeug ab.
+
+1. Drücken Sie oben rechts in der RB UI auf das Verbindungssymbol, um das Fenster mit dem Roboterstatus zu öffnen.
+
+[Abbildung: Verbindungssymbol oben rechts]
+
+2. Prüfen Sie, ob das Feld Network grün ist, und drücken Sie auf das Symbol oben rechts im Fenster.
+
+[Abbildung: Rot umrahmtes Symbol oben rechts im Fenster mit dem Roboterstatus]
+
+3. Wählen Sie die Methode für das Gelenk, das bewegt werden soll. Method 1 gilt für die drei unteren Gelenke, Method 2 für die drei oberen Gelenke und Method 3 für alle Gelenke.
+
+[Abbildung: Wählen Sie die Methode für das Gelenk, das bewegt werden soll.]
+
+4. Stützen Sie den Roboterarm ab, drücken Sie OK, um die Bremse zu lösen, und bewegen Sie den Arm langsam von Hand.
+
+[Abbildung: Die Bremse wird gelöst, sobald Sie OK drücken.]
+
+5. Drücken Sie zum Abschluss „Robot Arm Power Off“.
+
+[Abbildung: Drücken Sie zum Abschluss Robot Arm Power Off.]
+
+Zugehörige Handbuchseiten: [Emergency Move im Detail](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#joint-stuck).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program
+Programme und Positionen
+
+# Programme und Positionen
+
+Wählen Sie unten das Thema, das Sie prüfen möchten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-start
+Programm läuft nicht
+
+# Programm läuft nicht
+
+Ein Programm läuft nicht. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Meldung „Parsing Error“
+
+Sehen Sie nach, ob in der RB UI die Meldung „Parsing Error“ erscheint.
+
+### Wenn die Meldung erscheint
+
+Möglicherweise liegt ein Problem in der Programmdatei oder in ihrer Syntax vor.
+
+1. Prüfen Sie, dass keine vom Programm aufgerufene Unterprogrammdatei fehlt.
+2. Prüfen Sie bei Befehlen, die eine Datei lesen, ob der Dateiname in doppelten Anführungszeichen steht.
+3. Prüfen Sie, dass kein Variablenname mit einer Zahl beginnt.
+4. Wurde die Datei auf einem anderen Tablet erstellt, prüfen Sie, ob die UI-Versionen gleich sind.
+
+### Wenn die Meldung nicht erscheint
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. LEDs am Roboterarm
+
+Sehen Sie nach, ob alle drei LEDs am Roboterarm leuchten oder blinken.
+
+### Wenn nur zwei leuchten
+
+Der Roboter ist möglicherweise im Simulationsmodus, sodass sich der reale Roboter nicht bewegt.
+
+1. Stellen Sie sicher, dass sich niemand in der Nähe des Roboters befindet.
+
+2. Drücken Sie oben auf dem Bildschirm der RB UI auf Real Robot und bestätigen Sie.
+
+[Abbildung: Wechseln Sie oben auf dem Bildschirm zwischen Simulation und Real Robot.]
+
+3. Prüfen Sie, ob alle drei LEDs leuchten.
+
+[Abbildung: Drei LEDs am Roboterarm]
+
+Zugehörige Handbuchseiten: [LED-Status des Roboterarms](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/product_introduction/robot_arm_items/robot_arm_led_status)
+
+### Wenn nur eine oder keine leuchtet
+
+Siehe [Roboterarm lässt sich nicht aktivieren (A-Codes)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/no-activation).
+
+### Wenn alle drei leuchten oder blinken
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Speed-Bar
+
+Sehen Sie nach, ob die Speed-Bar unten auf dem Bildschirm der RB UI auf 0 steht.
+
+### Wenn sie auf 0 steht
+
+Der Roboter bewegt sich nicht, weil die Geschwindigkeit 0 ist.
+
+1. Erhöhen Sie die Speed-Bar langsam.
+
+[Abbildung: Bildschirm Make. Die Speed-Bar befindet sich unten rechts.]
+
+2. Springt sie beim Loslassen auf 0 zurück, schalten Sie „Activate Safety Slider“ unter Setup > Interface aus.
+
+[Abbildung: Sicherheitsschieberegler unter Setup > Interface (Nr. 2)]
+
+Zugehörige Handbuchseiten: [Einstellungen von Interface](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface_items/general_setting)
+
+### Wenn sie nicht auf 0 steht
+
+Siehe [Programm stoppt während der Ausführung](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-stop).
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#program-not-running-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-stop
+Programm stoppt während der Ausführung
+
+# Programm stoppt während der Ausführung
+
+Ein Programm stoppt mittendrin oder führt immer nur eine Zeile aus.
+
+## Zuerst prüfen: Art des Stopps
+
+Sehen Sie nach, wie das Programm stoppt, und folgen Sie den passenden Schritten.
+
+### Wenn es eine Zeile ausführt und dann stoppt
+
+Möglicherweise ist Advanced program run mode eingeschaltet.
+
+1. Stellen Sie unter Setup > System den Advanced program run mode auf Off und speichern Sie.
+
+[Abbildung: Advanced program run mode unter Setup > System]
+
+2. Führen Sie das Programm erneut aus.
+
+Zugehörige Handbuchseiten: [Systemeinstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/system_items/general)
+
+### Wenn der Roboter bei jeder Ausführung zuerst in die Home-Position fährt
+
+In Begin ist möglicherweise die Fahrt in die Home-Position eingestellt.
+
+VORSICHT
+
+Nach dieser Änderung fährt der Roboter von der aktuellen Position direkt zum ersten Punkt. Prüfen Sie zuerst, dass er nirgends anstoßen kann.
+
+1. Öffnen Sie Begin am Anfang des Programms.
+
+[Abbildung: Fenster Begin am Anfang des Programms]
+
+2. Stellen Sie die Funktion zur Fahrt in die Home-Position auf „Disable“ und drücken Sie Set.
+
+### Wenn er zwischen den Punkten kurz anhält
+
+Der Roboter bremst möglicherweise bei jedem Bewegungsbefehl ab.
+
+1. Verwenden Sie Bewegungsbefehle desselben Typs nacheinander.
+2. Stellen Sie für die Punkte ein Überschleifen (Blend) ein.
+3. Zwischen Bewegungsbefehlen unterschiedlichen Typs hält der Roboter an.
+
+### Wenn es unregelmäßig stoppt
+
+Die Logs werden benötigt, um Wartezeiten auf Signale und den Kommunikationsstatus zu prüfen.
+
+Senden Sie die Logs direkt nach dem Stopp und halten Sie auch die Programmdatei bereit. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn es gar nicht startet
+
+Programm und Logs müssen gemeinsam überprüft werden.
+
+Nehmen Sie ein Video des RB-UI-Bildschirms beim Drücken der Startschaltfläche auf. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#program-not-running-q4).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/position-shift
+Geteachte Positionen haben sich verschoben
+
+# Geteachte Positionen haben sich verschoben
+
+Der Roboter fährt nicht mehr zu den geteachten Positionen. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Position beim Programmstart
+
+Prüfen Sie, ob er nur beim Programmstart zur falschen Position fährt.
+
+### Wenn die Position nur beim Start falsch ist
+
+Die Position von Begin enthält möglicherweise noch einen alten Wert.
+
+1. Bewegen Sie den Roboter an die gewünschte Startposition.
+
+2. Öffnen Sie Begin, drücken Sie „Get“ und dann Set.
+
+[Abbildung: Fenster Begin am Anfang des Programms]
+
+3. Verringern Sie die Geschwindigkeit und führen Sie das Programm zur Prüfung erneut aus.
+
+### Wenn die Position auch nach dem Start abweicht
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Vergleich von Move J und Move L
+
+Prüfen Sie, ob Move J stimmt und nur Move L abweicht.
+
+### Wenn nur Move L abweicht
+
+Die TCP-Einstellungen weichen möglicherweise von denen beim Teachen der Punkte ab.
+
+1. Stellen Sie unter Setup > Tool/TCP die TCP-Position wieder auf die beim Teachen verwendeten Werte ein.
+
+[Abbildung: TCP-Position unter Setup > Tool/TCP]
+
+2. Ändert sich der TCP, erreicht Move L auch bei demselben Punkt eine andere Position.
+
+3. Verringern Sie die Geschwindigkeit und führen Sie das Programm zur Prüfung erneut aus.
+
+Zugehörige Handbuchseiten: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp)
+
+### Wenn auch Move J abweicht
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Kürzliche Reparatur, Austausch oder Neuinstallation
+
+Prüfen Sie, ob der Roboter kürzlich repariert, ausgetauscht oder neu installiert wurde.
+
+### Wenn er repariert, ausgetauscht oder neu installiert wurde
+
+Referenzposition oder Montageposition des Roboters haben sich möglicherweise geändert.
+
+1. Teachen Sie die Punkte im Programm neu.
+
+### Wenn nichts davon zutrifft
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Nullpunktmarkierungen an den Gelenken
+
+Bewegen Sie alle Gelenke in den Nullpunkt und sehen Sie nach, ob die Markierungen an den einzelnen Gelenken fluchten.
+
+Stellen Sie sicher, dass der Roboter nirgends anstoßen kann, und prüfen Sie dann mit „Move Joint to Origin“ unter Utility.
+
+[Abbildung: Utility > Move Joint to Origin. Die Pfeile in der Abbildung zeigen die Nullpunktmarkierungen.]
+
+### Wenn einzelne Gelenke abweichen
+
+Der Gelenk-Referenzpunkt (Nullpunkt) hat sich möglicherweise verschoben.
+
+Dies kann nach einer starken Kollision oder bei leerer Batterie vorkommen. Fotografieren Sie die abweichenden Gelenke. Der Referenzpunkt wird zusammen mit dem technischen Support neu eingestellt. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn alle Markierungen fluchten
+
+Gehen Sie zu Prüfung 5.
+
+## Prüfung 5. Spiel im Arm
+
+Schalten Sie die Stromversorgung des Roboterarms aus, halten Sie den Arm fest und rütteln Sie leicht daran, um zu prüfen, ob er Spiel hat.
+
+Fassen Sie dabei den Roboterarm an, nicht das Werkzeug.
+
+### Wenn er Spiel hat
+
+Das Getriebe oder ein anderes Teil im Gelenk ist möglicherweise verschlissen oder beschädigt.
+
+Nehmen Sie ein Video auf, in dem das Spiel zu sehen ist. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn er kein Spiel hat
+
+Die Befestigung von Roboter, Werkzeug oder Werkstück hat sich möglicherweise geändert.
+
+1. Prüfen Sie, dass die Schrauben der Roboterbasis nicht locker sind.
+
+[Abbildung: Position der Befestigungsschrauben der Roboterbasis]
+
+2. Prüfen Sie die Befestigungsschrauben des Werkzeugs und die Position des Werkstücks.
+
+3. Teachen Sie nur die Punkte neu, bei denen es nötig ist.
+
+Zugehörige Handbuchseiten: [Roboter befestigen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/mounting_the_robot)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#position-shift-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration
+Externe Anbindung
+
+# Externe Anbindung
+
+Wählen Sie unten das Thema, das Sie prüfen möchten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-control
+Steuerung durch eine SPS oder ein anderes Gerät
+
+# Steuerung durch eine SPS oder ein anderes Gerät
+
+So steuern Sie den Roboter oder laden Programme von einem externen Gerät wie einer SPS aus.
+
+## Steuerungsart auswählen
+
+Über TCP/IP-Socket-Kommunikation oder Modbus TCP können Sie von außen Programme laden und ausführen sowie den Roboterstatus prüfen.
+
+### Wenn Sie über eine SPS Programme ausführen und den Status prüfen möchten
+
+Programme lassen sich über Modbus TCP ausführen.
+
+VORSICHT
+
+Schreiben Sie bei den Adressen 100 bis 109 denselben Wert wie die Adresse. Um denselben Befehl erneut zu senden, schreiben Sie zuerst einen anderen Wert. Der Roboter kann sich bewegen; stellen Sie daher vorher sicher, dass der Bereich sicher ist.
+
+1. Stellen Sie die SPS als Client (Master) ein. Der Roboter ist der Server (Slave).
+
+[Abbildung: Wie in der unteren Abbildung ist der Roboter der Server (Slave) und die SPS der Client (Master).]
+
+2. Stellen Sie als IP die IP der Steuerbox und als Port 502 ein.
+
+[Abbildung: Beispiel für die Einstellungen eines Client-Programms. Geben Sie die IP der Steuerbox und Port 502 ein.]
+
+3. Schreiben Sie auf Adresse 107, um den Roboterarm zu aktivieren, und auf Adresse 108, um in den Realmodus zu wechseln.
+
+4. Adresse 106 lädt das Standardprogramm, 100 führt es einmal aus, 101 führt es wiederholt aus und 103 stoppt es.
+
+5. Lesen Sie die Adressen 50 (Aktivierung), 51 (Realmodus) und 58 (Programm läuft), um den Status zu prüfen.
+
+Zugehörige Handbuchseiten: [Programmausführung über Modbus](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/execute_modbus_comm), [Modbus-Server](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server)
+
+Funktioniert die Kommunikation nicht, siehe [Kommunikation mit externen Geräten schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm).
+
+### Wenn Sie Daten mit einem Roboterprogramm austauschen möchten
+
+Der Datenaustausch ist über einen TCP/IP-Socket möglich.
+
+1. Der Roboter kann Server oder Client sein. Wählen Sie die Rolle passend zum anderen Gerät.
+
+[Abbildung: So tauscht ein Roboterprogramm Daten mit einem anderen Gerät aus]
+
+2. Fügen Sie dem Roboterprogramm die Funktion Socket hinzu und stellen Sie IP und Port ein. Ports unter 1000 sowie die Ports 2000, 2001, 5000 und 5001 können nicht verwendet werden.
+
+3. Schreiben Sie das Programm so, dass der empfangene Text oder die empfangenen Zahlen die nächste Bewegung bestimmen.
+
+Zugehörige Handbuchseiten: [Grundlagen der Socket-Kommunikation](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_communication)
+
+Funktioniert die Kommunikation nicht, siehe [Kommunikation mit externen Geräten schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm).
+
+### Wenn Sie den Roboter mit einem eigenen Programm bewegen möchten
+
+Befehle lassen sich mit externen Skripten senden.
+
+1. Ihr Programm sendet Befehle an Port 5000 der Steuerbox und empfängt den Roboterstatus über Port 5001.
+
+[Abbildung: So sendet Ihr Programm Befehle an den Roboter]
+
+2. Sie können jede Sprache verwenden, zum Beispiel C++, C# oder Python. Es muss lediglich Text im richtigen Format gesendet werden.
+
+3. Wenn Sie Bewegungsbefehle nacheinander senden, vergewissern Sie sich, dass die vorherige Bewegung beendet ist, bevor Sie den nächsten Befehl senden. Bei zu frühem Senden kann ein Fehler auftreten oder der Roboter kann stoppen.
+
+Zugehörige Handbuchseiten: [API für externe Skriptsteuerung](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api), [Grundlagen der Socket-Kommunikation](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_communication)
+
+Funktioniert die Kommunikation nicht, siehe [Kommunikation mit externen Geräten schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm).
+
+### Wenn Sie ein Herstellerprotokoll verwenden möchten (S7, FINS, MC, XGT)
+
+Bei Herstellerprotokollen ist die SPS der Server.
+
+1. Verwenden können Sie das S7-Protokoll für Siemens, FINS für Omron, MC (1E, 3E Binary) für Mitsubishi und XGT für LS ELECTRIC.
+2. Dabei ist die SPS der Server und der Roboter der Client.
+3. Die Einstellungen der einzelnen Modelle finden Sie in der Anleitung zur SPS-Kommunikation. Auch das Menü „Beispiele“ enthält Kommunikationsbeispiele (2000er-Reihe).
+
+Zugehörige Handbuchseiten: [Kommunikation mit SPS/HMI](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/plc_connectivity)
+
+Funktioniert die Kommunikation nicht, siehe [Kommunikation mit externen Geräten schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm).
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#plc-howto-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

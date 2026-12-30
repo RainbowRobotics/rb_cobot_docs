@@ -1,0 +1,86 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/initialization_stop_state_and_inbox
+
+# Inicialización, estado de parada e Inbox
+
+## 8.11.32 SD_INIT_STATE_INFO
+
+Esta variable del sistema indica la etapa de activación del robot.
+
+- 0 = predeterminado
+- 1 = comprobación de la alimentación
+- 2 = comprobación de los dispositivos
+- 3 = comprobación de la inicialización de los servos
+- 4 = comprobación de los parámetros
+- 5 = comprobación de la carga útil
+- 6 = activación finalizada
+
+## 8.11.33 SD_INIT_ERR
+
+Esta variable del sistema indica la información de los errores de activación del robot.
+
+## 8.11.34 SD_OP_STAT_COLLISION_OCCUR
+
+Esta variable indica si el robot ha sufrido una colisión.
+
+- 0 = En reposo
+- 1 = Se ha producido una colisión externa
+
+## 8.11.35 SD_OP_STAT_SOS_FLAG
+
+Esta variable indica si hay algún problema en la alimentación de la caja de control, en el controlador de las articulaciones u otros.
+
+- 0 = Ninguno
+- 1 = Error de encoder (PVL)
+- 2 = Error de CPU
+- 3 = Error Big
+- 4 = Error de entrada (Input)
+- 5 = Error JAM
+- 6 = Error de sobrecorriente
+- 7 = Error de límite de posición
+- 8 = Error de modo
+- 9 = Error de coincidencia (Match)
+- 10 = Error de sobrecorriente/baja tensión
+- 11 = Error de temperatura
+- 12 = Error de exceso de velocidad
+
+## 8.11.36 SD_OP_STAT_SELF_COLLISION
+
+Esta variable indica si el robot ha entrado en el rango de autocolisión durante el movimiento.
+
+- 0 = En reposo
+- 1 = Ha entrado en el rango de autocolisión
+
+## 8.11.37 SD_OP_STAT_SOFT_ESTOP_OCCUR
+
+Esta variable indica si el robot (programa) está en estado de pausa.
+
+- 0 = En reposo
+- 1 = Estado de pausa
+
+## 8.11.38 SD_OP_STAT_EMS_FLAG
+
+Esta variable indica si el algoritmo de cálculo de la posición del robot no obtiene solución o si se ha alcanzado el límite de una articulación.
+
+- 0 = Ninguno
+- 1 = Brazo estirado (Arm Stretch)
+- 2 = Límite cartesiano
+- 3 = Límite de articulación
+- 4 = Sin solución
+
+## 8.11.39 SD_DIGITAL_IN_CONFIG_0, SD_DIGITAL_IN_CONFIG_1
+
+Estas dos variables indican la información de los dos terminales de parada de seguridad (Din 16 y 17).
+
+## 8.11.40 SD_INBOX_TRAP_FLAG_0~1
+
+Esta variable indica si se ha producido un evento configurado en el modo Inbox.
+
+## 8.11.41 SD_INBOX_CHECK_MODE_0~1
+
+Esta variable indica el modo de Inbox configurado al utilizar la función Inbox.
+
+- 0: Sin comprobación
+- 1: Check Tool Flange Center (supervisa si el centro de la brida de herramienta entra en un área determinada)
+- 2: Check Tool Center Point (supervisa si el TCP configurado entra en un área determinada)
+- 3: Check Tool Box (supervisa si la caja virtual configurada entra en un área determinada)
+- 4: Check All (supervisa si se cumple en un área determinada cualquiera de las tres condiciones anteriores)

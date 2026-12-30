@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/arm-comm
+
+# Robot arm communication errors (A5, A130, etc.)
+
+An error says the control box and the robot arm cannot communicate.
+
+## A5, A38~A43, A130, A134, A135: Robot arm communication
+
+[See the description of each code]
+- **A5** Motor Controller check fail. Please check the Robot Connection.
+- **A130** Check Cable-connection (between Robot and ControlBox) status.
+- **A134** Information reception of joint 0 1 2 was not performed normally. There is a problem with the bottom communication channel. Check the connection status of the main cable of the robot arm.
+- **A135** Information reception of joint 3 4 5 was not performed normally. There is a problem with the top communication channel. Check the connection status of the main cable of the robot arm.
+- **M64** Check Cable-connection (between Robot and ControlBox) status.
+- **M65** Robot Motor Controller connection check Fail.
+- **A38** Motor Controller check fail. Fail to check Joint 0 (Base) status. Please check the Robot Connection.
+- **A39** Motor Controller check fail. Fail to check Joint 1 (Shoulder) status. Please check the Robot Connection.
+- **A40** Motor Controller check fail. Fail to check Joint 2 (Elbow) status. Please check the Robot Connection.
+- **A41** Motor Controller check fail. Fail to check Joint 3 (Wrist 1) status. Please check the Robot Connection.
+- **A42** Motor Controller check fail. Fail to check Joint 4 (Wrist 2) status. Please check the Robot Connection.
+- **A43** Motor Controller check fail. Fail to check Joint 5 (Wrist 3) status. Please check the Robot Connection.
+
+The control box and the robot arm may not be able to communicate.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Unplug the main cable at the control box side and plug it all the way back in. Also check that no pin is bent.
+
+[Figure: Control box side of the main cable. This connector has pins.]
+
+3. Replug the robot arm side in the same way.
+
+[Figure: Robot arm side of the main cable. This connector has holes.]
+
+4. If you changed the cable or use one from another robot, check that it is for the same [robot generation](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation). N and U are not compatible even though both have 10 pins.
+
+[Figure: Main cable connectors by generation. N and U have the same number of pins but different wiring.]
+
+5. Turn on the power and activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a5).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

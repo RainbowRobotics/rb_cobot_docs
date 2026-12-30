@@ -1,0 +1,69 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/linear_movement_type
+
+# Linear Movement Type
+
+The Linear Movement Commands generate movement by setting the position of the TCP in the Cartesian coordinate system.
+
+These commands use Cartesian coordinates (x,y,z coordinate values and rotations) as the target values for the movement.
+
+Sub-elements include Move L, Move PB (formerly Move LB), Move JL, Move ITPL, and Move Pro.
+
+- Move L (Move Linear):
+
+The TCP moves in a straight line from the starting point (current position) to the target point (set position).
+
+The tool's orientation rotates with the least possible angle.
+
+For tasks where the TCP movement and orientation change take a significant amount of time, the speed of other tasks is adjusted accordingly.
+
+- Move PB (Move Point Blend, Old Move LB):
+
+The TCP moves smoothly from the starting point (current position) between points using the Move L method without stopping.
+
+A blend distance is assigned to each point, cutting and connecting the previous and next paths with an arc, allowing the TCP to follow a smooth trajectory.
+
+If the designated blend distance is larger than half the length of the adjacent paths, it is automatically adjusted to half the length of the shorter path.
+
+The blend ratio at each via point can be set in distance units or as a percentage (%). Additionally, the speed can be configured individually for each via point.
+
+Move PB has three modes:
+
+Constant Mode: The tool’s orientation remains the same as it was at the starting point (current position) during movement.
+
+Intended Mode: The tool’s orientation changes according to the saved orientation at each point.
+
+Smooth Mode: Unlike Intended Mode, where the rate of change in X, Y, Z, and orientation remains constant, Smooth Mode has a lower rate of change in orientation as it approaches the start and end points.
+
+- Move JL (Move J with Linear Input):
+
+Like Move L, the Cartesian value of the target point is used as input.
+
+However, instead of going straight to the point, it uses Move J's method.
+
+When the Cartesian coordinate system input is received, it is converted into the target joint angle through inverse kinematics and inputted again to Move J.
+
+- Move ITPL (Move Interpolation):
+
+The TCP moves smoothly from the starting point (current position) between points using the Move L method without stopping.
+
+While Move PB blends paths without passing through each waypoint exactly, Move ITPL moves along a trajectory that passes through each waypoint precisely, and thus does not require a separate blend setting.
+
+Move ITPL has six modes:
+
+Constant Mode: The tool’s orientation remains the same as it was at the starting point (current position) during movement.
+
+Intended Mode: The tool’s orientation changes according to the saved orientation at each point.
+
+Smooth Mode: Unlike Intended Mode, where the rate of change in X, Y, Z, and orientation remains constant, Smooth Mode has a lower rate of change in orientation as it approaches the start and end points.
+
+Additionally, the speed can be configured individually for each intermediate waypoint.
+
+- Move Pro (Move Process):
+
+The TCP moves smoothly from the starting point (current position) between points using the Move L method without stopping.
+
+Cartesian coordinate values (X, Y, Z, etc.) are used as input values, and blend radii or blend ratios can be set at intermediate waypoints. The speed can also be configured individually for each waypoint.
+
+By using general points and corner points, the TCP moves smoothly along a trajectory that precisely passes through each waypoint.
+
+Move Pro has three modes, similar to Move PB: Constant, Intended, and Smooth Modes.

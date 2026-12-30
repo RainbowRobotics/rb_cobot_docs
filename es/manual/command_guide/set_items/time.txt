@@ -1,0 +1,41 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/time
+
+# Restablecimiento del temporizador (Time)
+
+[Figura]
+
+Inicia el temporizador y configura su valor inicial. El temporizador aumenta a partir del valor introducido.
+
+## 1. Descripción detallada
+
+### 1.1 Uso de las variables de temporizador
+
+Las variables de temporizador están predefinidas por el fabricante y su nombre tiene el formato **SD_TIMER_#**.
+
+[Figura: Restablecimiento del temporizador (Time)]
+
+Se ofrecen 10 variables de temporizador en total, de SD_TIMER_0 a SD_TIMER_9.
+
+Cada variable de temporizador aumenta automáticamente con el tiempo.
+
+El usuario puede inicializar (restablecer) cada temporizador en el valor que desee con [Timer Setting], función subordinada de [Set].
+
+Ejemplo 1010
+
+## 2. Paso a paso: mostrar una alarma transcurridos 5 segundos
+
+La variable de temporizador anterior se utiliza como condición de Wait.
+
+### 2.1 Creación del programa
+
+El siguiente ejemplo muestra una alarma cuando se recibe la señal de la entrada digital 1 o cuando Timer 3 supera los 5 segundos.
+
+[Figura: Restablecimiento del temporizador (Time)]
+
+Inicialice (restablezca) 'Timer 3' en 0 segundos.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer).

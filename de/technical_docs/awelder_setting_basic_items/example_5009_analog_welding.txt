@@ -1,0 +1,181 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/awelder_setting_basic_items/example_5009_analog_welding
+
+# Beispiel 5009. Analog Welding
+
+Beispiel 5009
+
+## 1. Schritt für Schritt: Analoges Schweißgerät einrichten und Schweißbefehle kennenlernen
+
+Gehen Sie in dieser Reihenfolge vor: Werkzeugspitze (TCP) einstellen, Schweißgerät einrichten, Schweißbahn teachen und Schweißbefehle einfügen.
+
+### 1.1 TCP einstellen
+
+**TCP-Offsetwerte einstellen**
+
+[Abbildung: Bildschirm der TCP-Einstellungen]
+
+1. Aktivieren Sie Setting › Auto TCP › Change TCP: Activate.
+2. Teachen Sie per Handführung die Posen 1 bis 4 so, dass das Drahtende genau an der TCP-Einstellvorrichtung liegt. (Bewegen Sie den Roboter möglichst kreisförmig, um unterschiedliche Posen zu erhalten.) Klicken Sie nach dem Teachen zum Speichern auf 'Change TCP Info'.
+
+[TIPP]
+- Stellen Sie den Draht so ein, dass er etwa 15~20mm aus dem Werkzeugende herausragt.
+- Wenn Sie keine spezielle TCP-Einstellvorrichtung haben, befestigen Sie ein Stück Draht an einer festen Vorrichtung (Magnet) und teachen Sie damit.
+
+**TCP Orientation Change (Frame)**
+
+[Abbildung: Bildschirm der TCP-Einstellungen]
+
+1. Aktivieren Sie Setting › TCP Orientation Change (Frame) › Activate.
+2. Teachen Sie per Handführung so, dass die Austrittsrichtung des Drahts mit dem Basiskoordinatensystem übereinstimmt, und klicken Sie zum Speichern auf 'Change TCP Orientation Info'.
+
+[TIPP]
+Wenn die Winkelwerte aus einer Zeichnung bekannt sind, können Sie sie direkt eingeben.
+
+VORSICHT
+
+Wenn Sie die obigen Arbeiten auslassen, kann die gewünschte Pendelsteuerung wegen der Abweichung zwischen den Standard-Werkzeugdaten und dem tatsächlichen Schweißwerkzeug je nach Werkzeugform schwer zu erreichen sein.
+
+### 1.2 Analoges Schweißgerät einrichten
+
+**Lichtbogensignale und Regelbereich einstellen**
+
+[Abbildung: Bildschirm der Einstellungen des analogen Schweißgeräts]
+
+1. Aktivieren Sie SETUP › Devices › A.Weld Machine Setting › Using Welding Machine Settings.
+2. Wählen Sie die zum Schweißen verwendeten Signale.
+3. Geben Sie das Analogsignal und den tatsächlichen Schweißstrombereich des Schweißgeräts des jeweiligen Herstellers ein.
+4. Legen Sie die Anfangswerte fest, die beim Erstellen eines Arc-weld-Befehls verwendet werden.
+5. Aktivieren Sie die Schaltfläche No Arc, um die Bahn ohne Lichtbogen zu prüfen.
+
+[TIPP]
+Prüfen Sie vor der Eingabe den Schweißstrombereich Ihres Schweißgerätemodells.
+
+**Schweißüberwachung: Drahtvorlauf und -rücklauf sowie Anpassung von Strom und Spannung**
+
+[Abbildung: Bildschirm der Einstellungen des analogen Schweißgeräts]
+
+1. Drahtvorlauf und -rücklauf
+2. Schweißstrom und -spannung können während des Schweißens in Echtzeit angepasst werden
+
+VORSICHT
+
+Für dieses Fenster muss vom UI-Modus in den Schweißmodus (analog) gewechselt werden.
+
+### 1.3 Schweißbahn teachen
+
+**MovePro**
+
+[Abbildung: Bildschirm zum Teachen der Schweißbahn]
+
+- Option Constant: Die Orientierung wird bei Positionsänderungen ignoriert
+- Option Intended: Bewegung mit festem Verhältnis 1:1 zwischen Positions- und Orientierungsänderung
+- Option Smooth: Passt Positions- und Orientierungsänderung so an, dass der Roboter nicht übermäßig belastet wird
+- Normal point: Für gerade Abschnitte und Wendepunkte
+- Corner point: Für Kurven und Drehabschnitte
+
+**Kurvenschweißen teachen** (rot: Normal point, blau: Corner point)
+
+[Abbildung: Bildschirm zum Teachen der Schweißbahn]
+
+Stellen Sie beim Zeichnen eines Kreises den Winkel zwischen den Punkten auf höchstens 180° ein.
+
+### 1.4 Lichtbogen ein- und ausschalten
+
+**Arc-On**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+Wählen Sie in Arc-weld Arc On: Die Elemente sind in der Reihenfolge angeordnet, in der Arc On ausgeführt wird.
+
+1. Early waiting: Legt fest, ob nach Erreichen der Startposition gewartet wird
+2. Condition Setting: Stellt Schweißbedingungen wie Geschwindigkeit, Beschleunigung und Strom des Schweißgeräts ein
+3. Arc Start Signal Generation: Schaltet beim Lichtbogenstart das in den Einstellungen des Schweißgeräts festgelegte Signal ein
+4. Time to Wait for Arcing to Occur: Entsteht nach Arc On kein Lichtbogen, wird nach der eingestellten Zeit ein Alarm ausgelöst
+5. Waiting for Follow-up: Legt die Wartezeit an Ort und Stelle nach Entstehen des Lichtbogens fest (der Roboter bewegt sich nach Ablauf der eingestellten Zeit)
+
+- Option 1) Pause status operation: Normal pause (Pause bei eingeschaltetem Lichtbogen) / Arc signal control (Lichtbogen ausschalten, dann Pause)
+- Option 2) Speed Bar control : Default / Auto 100%
+- Option 3) Arc-On Retry: Legt die Anzahl der Wiederholungen von Arc On und die Zeit dazwischen fest, wenn kein Lichtbogen entsteht
+
+**Arc-Off**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+Wählen Sie in Arc-weld Arc Off: Die Elemente sind in der Reihenfolge angeordnet, in der Arc Off ausgeführt wird.
+
+1. Early waiting: Legt fest, ob nach Erreichen der Endposition gewartet wird
+2. Condition Setting: Stellt Schweißbedingungen wie den Strom des Schweißgeräts ein
+3. Waiting in the Middle: Legt die Wartezeit an der Endposition der Schweißung vor dem Ende des Lichtbogens fest
+4. Arc Signal Off: Lichtbogensignal aus
+5. Waiting for Follow-up: Legt die Wartezeit an Ort und Stelle nach dem Ende des Lichtbogens fest (der Roboter bewegt sich nach Ablauf der eingestellten Zeit)
+
+**Arc Set & Arc Condition**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+- Wählen Sie in Arc-weld Arc Set: Damit werden die Schweißbedingungen während des Schweißens geändert.
+- Wählen Sie in Arc-weld Arc Condition: Dieser Befehl speichert Schweißarbeiten, damit sie bei Bedarf verwendet werden können. Bei vielen Schweißabschnitten können Sie über Bedingungen alle Abschnitte mit einer bestimmten Bedingung gleichzeitig ändern.
+
+### 1.5 Pendelbefehle
+
+**Weaving – gerade Schweißnaht (Pendeln bezogen auf die Schweißfläche) / Trapezoidal**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+- L1: Pendelweg nach oben
+- L2: Pendelweg nach unten
+- Vel1: Pendelgeschwindigkeit nach oben
+- Vel2: Pendelgeschwindigkeit nach unten
+- ΔT1~4: Steuert die Bewegungszeit der Abschnitte zwischen den Pendelbewegungen
+- Bending(%): Steuert in %, mit wie viel Spielraum die Bewegung erfolgt
+- Scale: Pendelbreite (%)
+
+Wenn Sie auf jeder der beiden zu verschweißenden Flächen einen Punkt speichern, wird der Pendelabschnitt automatisch berechnet und eingestellt.
+
+- Set-point1: Punkt auf Schweißfläche 1 per Handführung anfahren und speichern
+- Set-point2: Punkt auf Schweißfläche 2 per Handführung anfahren und speichern
+
+**Weaving – Weitere**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+Einstellungsbildschirme für die Pendelformen SineWave, Triangle, C-Wave und Circle.
+
+**Weaving2 – verschiedene Schweißflächen wie Kurven (Pendeln bezogen auf den TCP) / Trapezoidal**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+- L1, L2, Vel1, Vel2, ΔT1~4, Scale: Wie bei Weaving.
+- Torch Axis: Austrittsrichtung des Drahts
+- Weaving Axis: Richtung der Pendelbewegung
+- Tilt(deg): Korrekturwert für den Drahtwinkel
+- Rotation(deg): Wendet eine Drehung bezogen auf Torch Axis an
+- Distortion(deg): Wendet eine Drehung bezogen auf Weaving Axis an
+
+**Weaving2 – Weitere**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+### 1.6 Arc Sensing (Lichtbogensensorik)
+
+**Arc Sensing – korrigiert den TCP (1 Achse) anhand des vom Schweißgerät gesendeten Analogspannungswerts**
+
+[Abbildung: Bildschirm der Schweißbefehle]
+
+Hinweise zur Verwendung
+
+[Arc-Sensing On] muss nach der Funktion [Arc-On] eingefügt werden.
+
+Wir empfehlen, [Arc-sensing Off] vor der Funktion [Arc-Off] einzufügen.
+
+- Sensing Input Channel: Wählt das Analogsignal, das das Signal des Lichtbogensensors empfängt
+- Tracking Target Value: Time based setting (zeitbasierte Regelung: Regelung auf die Durchschnittsspannung während ΔT2 nach ΔT1) / Constant Target (Verfolgen eines konstanten Werts (angegebene Spannung) nach ΔT1)
+- ΔT1: Einschwingzeit nach Entstehen des Lichtbogens / ΔT2: Abschnitt mit stabiler Spannung nach der Einschwingzeit
+- Frame: Referenzkoordinatensystem
+- Axis: Referenzachse (üblicherweise wird die senkrechte Richtung als Z-Achse eingestellt)
+- Tracking Gain (Speed / error): Nachführempfindlichkeit (Geschwindigkeit/Abweichung). Je höher der Wert, desto empfindlicher die Reaktion
+- Variation Limit (mm): Maximaler Korrekturwert
+- Low Pass Filter (Hz): Tiefpassfilter. Reagiert empfindlich auf Frequenzen oberhalb des eingestellten Werts
+- Variation Speed Limit(mm/s): Grenze der Korrekturgeschwindigkeit
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/analog_welding_machine).

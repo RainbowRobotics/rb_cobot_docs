@@ -1,0 +1,396 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/modbus_tcp_client_function
+
+# Funktion Modbus TCP (Client)
+
+[Abbildung]
+
+Mit dieser Funktion können Daten von einer bestimmten IP/Adresse angefordert und empfangen werden. Häufigkeit und Format der Datenanforderung sind einstellbar.
+
+Die Portnummer für Modbus TCP ist fest auf 502 eingestellt (Modbus-Standard).
+
+Protokolle und Formate zu Modbus-TCP-Servern sind in Anhang I Modbus-Server aufgeführt. Die Funktion Modbus TCP Client muss ganz oben im Programm unter Pre.P. eingefügt werden.
+
+[Abbildung]
+
+① Feld für die IP-Adresse des Servers, zu dem die Verbindung als Modbus-Client hergestellt wird
+
+② Feld für eine ID zur Identifizierung
+
+③ Feld zur Auswahl des Signaltyps: Read bit (1 Bit), Read word (16 Bit), Write bit (1 Bit) oder Write word (16 Bit)
+
+④ Feld für die Adresse, auf die auf dem Server zugegriffen wird
+
+⑤ Feld zur Auswahl der Zyklusfrequenz für Lese-/Schreibvorgänge (Einheit: Hz)
+
+⑥ Feld für den Namen der Variablen, in der der gelesene Wert gespeichert wird (bei Read), oder der auszugebenden Variablen (bei Write)
+
+⑦ Anfangswert der in Schritt 5 festgelegten Variablen
+
+⑧ Schaltfläche zum Hinzufügen des zu verwendenden Signals
+
+Im Folgenden sehen Sie Beispiele für die Einstellungen der Funktion Modbus.
+
+[Abbildung]
+
+- Beispiel 1)
+
+Liest Daten vom Typ Word aus der Adresse 100 des Servers (IP: 192.168.0.100) und speichert sie in der Variablen mod_return_value. Der Lesezyklus beträgt 1 Hz.
+- Beispiel 2)
+
+Schreibt den in mod_write_bit gespeicherten Wert in die Adresse 200 des Servers (IP: 192.168.0.100). Der Wert von mod_write_bit wird mit einem Zyklus von 100 Hz an den Server gesendet.
+
+## 1. Einzelheiten
+
+### 1.1 Zwei Verfahren für den Modbus-Client
+
+MODBUS TCP/IP gehört zur MODBUS-Familie einfacher, herstellerunabhängiger industrieller Kommunikationsprotokolle, mit denen Automatisierungsgeräte überwacht und gesteuert werden.
+
+Das RB-System unterstützt sowohl den Modbus-Servermodus (= Slave-Modus) als auch den Client-Modus (= Master-Modus).
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+**Dieses Dokument behandelt den Fall, dass das RB-System als Modbus-Client arbeitet.**
+
+Das RB-System kann im Modbus-Client-Modus auf zwei Arten verwendet werden.
+
+**[Polling-Verfahren]**
+Tauscht vorab festgelegte Daten periodisch mit dem Modbus-Server aus. Die Daten werden in einem festen Intervall fortlaufend gelesen oder geschrieben, unabhängig davon, ob sie sich geändert haben.
+
+**[Interrupt-Verfahren]**
+Kommuniziert nur dann, wenn Daten gelesen oder geschrieben werden sollen. Fügen Sie im Roboterprogramm an der gewünschten Stelle einen bestimmten Befehl ein.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Beispiel 2007
+
+## 2. Schritt für Schritt: Nur bei Bedarf lesen und schreiben (Interrupt)
+
+Bei diesem Verfahren wird nur im gewünschten Moment kommuniziert. Stellen Sie mit Interface die Verbindung zum Server her und fügen Sie dort Befehle ein, wo Daten gelesen oder geschrieben werden sollen.
+
+**Verwendete Funktionen:** Interface
+
+### 2.1 Interface in das Programm einfügen
+
+**Dieses Dokument behandelt das [Interrupt-Verfahren].**
+
+Im RB-System können Sie die Kommunikation **Modbus client Interrupt** über die Unterfunktionen von [Interface] verwenden.
+
+Klicken Sie auf das Symbol [Interface], um die Funktion [Interface] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Die Funktion [Interface - Modbus] hat die folgenden Unteroptionen.
+
+- Connection Configure (Verbindung einrichten)
+- Write Single variable (einzelne Variable schreiben)
+- Read Single variable (einzelne Variable lesen)
+- Write Array (Array schreiben)
+- Read Array (Array lesen)
+
+### 2.2 Mit dem Server verbinden: Connection Configure
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion stellt für die Modbus-Kommunikation die Verbindung zum Modbus-Server her.
+
+Geben Sie IP-Adresse und Portnummer des Modbus-Servers ein. (Üblicherweise wird die Portnummer 502 verwendet.)
+
+### 2.3 Einen Wert senden und empfangen
+
+**Write Single Variable**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion sendet eine Zahl an eine bestimmte Adresse des Modbus-Servers.
+
+Sie müssen den vom Modbus-Server vorgegebenen Function Code und die vorgegebene Adresse verwenden.
+
+**Read Single Variable**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion liest die Daten einer bestimmten Adresse des Modbus-Servers und speichert sie in einer Benutzervariablen des Roboterprogramms.
+
+Sie müssen den vom Modbus-Server vorgegebenen Function Code und die vorgegebene Adresse verwenden.
+
+### 2.4 Arrays senden und empfangen
+
+**Write Array**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion sendet Zahlen an bestimmte Adressen des Modbus-Servers.
+
+Sie müssen den vom Modbus-Server vorgegebenen Function Code und die vorgegebene Adresse verwenden.
+
+**Read Array**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion liest mehrere Datenwerte aus bestimmten Adressen des Modbus-Servers und speichert sie in einem Benutzer-Array (Array) des Roboterprogramms.
+
+Sie müssen den vom Modbus-Server vorgegebenen Function Code und die vorgegebene Adresse verwenden.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_client_interrupt).
+
+Beispiel 2006
+
+## 3. Schritt für Schritt: Periodisch lesen und schreiben (Polling)
+
+Bei diesem Verfahren wird in einem festgelegten Intervall fortlaufend kommuniziert. Fügen Sie die Funktion Modbus unter PreProgram ein und prüfen Sie sie mit einem Simulator als Server.
+
+**Verwendete Funktionen:** Modsim64 (Simulation eines Modbus-Servers)
+
+### 3.1 Modbus in das Programm einfügen
+
+**Dieses Dokument behandelt das [Polling-Verfahren].**
+
+Im RB-System können Sie die Kommunikation **Modbus client Polling** mit der Funktion [Modbus] verwenden.
+
+Das Symbol [Modbus] ist unten abgebildet. Klicken Sie auf das Symbol, um die Funktion [Modbus] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Die Funktion [Modbus] muss unter PreProgram eingefügt werden. (Platzierung/Deklaration ganz oben im Programm)
+
+### 3.2 Adresse und Intervall einstellen
+
+[Abbildung: Bildschirm der Funktionsbeschreibung]
+
+1. Geben Sie die IP-Adresse des Servers ein.
+2. Wählen Sie den Signaltyp. (Read bit (1bit), Read word (16bit), Write bit (1bit), Write word (16bit))
+3. Geben Sie die Zieladresse auf der Serverseite ein.
+4. Wählen Sie die Frequenz (Hz) der Lese-/Schreibanforderungen.
+5. Geben Sie bei Read den Namen der Variablen ein, in der der gelesene Wert gespeichert wird. Geben Sie bei Write den Namen der auszugebenden Variablen ein.
+6. Geben Sie den Anfangswert der in Schritt 5 festgelegten Variablen ein.
+7. Mit dieser Schaltfläche wird ein Signal hinzugefügt.
+
+[Abbildung: Bildschirm der Funktionsbeschreibung]
+
+Mit den Einstellungen im obigen Bild kommuniziert das Roboterprogramm während der Ausführung automatisch mit dem Modbus-Server.
+
+Der Wert der Variablen 'my_tx_val' wird mit 25Hz an die Serveradresse 456 gesendet und der Wert der Serveradresse 123 wird mit 50Hz in der Variablen 'my_rx_val' gespeichert.
+
+[Abbildung: Bildschirm der Funktionsbeschreibung]
+
+### 3.3 Simulator vorbereiten
+
+Richten Sie für den Test das Programm ModSim64 wie folgt ein. ModSim64 ist ein Simulator, der als Modbus-Server arbeiten kann.
+
+[Abbildung: Beispielbildschirm]
+
+Links sehen Sie die Einstellungen des Modbus-Servermodus, rechts oben die Einstellungen der Bitdaten und rechts unten die Einstellungen der Word-Daten.
+
+### 3.4 Lesen
+
+[Abbildung: Beispielbildschirm]
+
+- Der Bitwert der Serveradresse 1 wird mit 50Hz in der Variablen 'read_b' gespeichert.
+- Der Word-Wert der Serveradresse 20 wird mit 50Hz in der Variablen 'read_w' gespeichert.
+
+[Abbildung: Video]
+
+Links sehen Sie den Roboter (Modbus-Client), rechts den Simulator (Modbus-Server).
+
+### 3.5 Schreiben
+
+[Abbildung: Beispielbildschirm]
+
+- Sendet den Wert von 'write_b' mit 50Hz an die Serveradresse 4.
+- Sendet den Wert von 'write_w' mit 50Hz an die Serveradresse 24.
+
+[Abbildung: Video]
+
+Links sehen Sie den Roboter (Modbus-Client), rechts den Simulator (Modbus-Server).
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_client_polling).
+
+Beispiel
+
+## 4. Schritt für Schritt: Über Modbus TCP mit einer LS ELECTRIC-SPS kommunizieren
+
+Dieses Beispiel verbindet eine reale SPS. Es behandelt beide Fälle: das RB-System als Client und als Server.
+
+**Verwendete Funktionen:** Modbus (Modbus TCP), PreProgram (Pre. Program)
+
+Dieser Abschnitt erklärt zwei Möglichkeiten der Kommunikation zwischen einer LS ELECTRIC-SPS und dem RB-System über Modbus TCP. Für die SPS-Einstellungen wird die Software XG5000 verwendet.
+
+1. RB SYS als Client, LS-SPS als Server
+2. LS-SPS als Client, RB SYS als Server
+
+### 4.1 RB SYS als Client, LS-SPS als Server
+
+**1) Einstellungen der Software XG5000**
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+1. Klicken Sie auf 'New'.
+2. Geben Sie einen Projektnamen ein und wählen Sie die CPU.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+3. Klicken Sie auf 'Online > Connect'.
+4. Klicken Sie auf 'Online > Diagnosis > I/O Information'.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+5. Klicken Sie auf 'I/O Sync' und dann auf 'OK'.
+6. Klicken Sie auf 'Yes' und dann auf 'OK'.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+7. Doppelklicken Sie in der Netzwerkkonfiguration auf das angeschlossene Ethernet-Modul.
+8. Stellen Sie die IP ein.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+9. Wählen Sie Server mode → Modbus server.
+10. Stellen Sie die zu verwendenden Operanden ein. (Tatsächlich genutzt werden nur die Adressen für Bit schreiben und Word schreiben)
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+11. Erstellen Sie ein Dummy-Programm.
+12. Wählen Sie 'Online > Write'.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+13. Wählen Sie 'OK'. → Fahren Sie mit der SPS im Zustand STOP fort.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+14. Wählen Sie 'Device Monitor'.
+15. Wählen Sie 'Device D, P'.
+
+**2) Programm im RB SYS erstellen**
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+- Der Befehl Modbus muss vor dem Programmstart erstellt werden.
+- Erstes Modbus: Lesen/Schreiben wortweise, zweites Modbus: Lesen/Schreiben bitweise
+- Skript test_w=test_w+1: Erhöht die Variable zum Schreiben von Wörtern jeweils um 1.
+- If/Else-Skript: Schaltet die Variable zum Schreiben von Bits um.
+- Monitoring: Überwacht die Variablen.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+- IP: IP-Adresse der SPS
+- Read word wählen, Adresse 0 → D1000, 25Hz, Variable test_r erstellen, Anfangswert 52
+- Write word wählen, Adresse 1 → D1001, 25Hz, Variable test_w erstellen, Anfangswert 23
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+- IP: IP-Adresse der SPS
+- Read bit wählen, Adresse 0 → P100, 25Hz, Variable test_rb erstellen, Anfangswert 0
+- Write bit wählen, Adresse 1 → P101, 25Hz, Variable test_wb erstellen, Anfangswert 0
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+Geben Sie die Namen der in Echtzeit zu prüfenden Variablen an.
+
+**3) Beispielvideo**
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+P1000 kann unter P100 geprüft werden.
+
+### 4.2 LS-SPS als Client, RB SYS als Server
+
+**1) Einstellungen der Software XG5000**
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+1. Klicken Sie auf 'New'.
+2. Geben Sie einen Projektnamen ein und wählen Sie die CPU.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+3. Klicken Sie auf 'Online > Connect'.
+4. Klicken Sie auf 'Online > Diagnosis > I/O Information'.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+5. Klicken Sie auf 'I/O Sync' und dann auf 'OK'.
+6. Klicken Sie auf 'Yes' und dann auf 'OK'.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+7. Doppelklicken Sie in der Netzwerkkonfiguration auf das angeschlossene Ethernet-Modul.
+8. Stellen Sie die IP ein.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+9. Klicken Sie in der Netzwerkkonfiguration mit der rechten Maustaste auf das angeschlossene Ethernet-Modul → Add Item → P2P-Kommunikation wählen.
+10. Wählen Sie die P2P-Nummer und prüfen Sie, ob P2P 01 erstellt wurde.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+11. Doppelklicken Sie auf den P2P-Kanal.
+12. Geben Sie die IP-Adresse der Steuerbox ein und wählen Sie Modbus TCP client.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+13. Doppelklicken Sie auf den P2P-Block, um das unten gezeigte Fenster des Blocks P2P 01 zu erzeugen.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+- Wählen Sie den zuvor eingestellten P2P-Kanal.
+- Wählen Sie Read/Write.
+- Geben Sie die gewünschte Startbedingung ein. (In diesem Beispiel ein Takt von 1 Sekunde)
+- Wählen Sie als Verfahren Individual. (Continuous wird nicht unterstützt)
+- Wählen Sie als Datentyp WORD. (BIT wird nicht unterstützt)
+- Entfernen Sie das Häkchen bei der Gegenstation.
+- Stellen Sie in den Einstellungen Adresse und Operand zum Lesen und Schreiben ein.
+
+**Bei Read**
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+1. Klicken Sie auf die Einstellungen.
+2. Der Standardwert ist 0x30000.
+3. Geben Sie die gewünschte Adresse hexadezimal ein. (Die erste Ziffer, die Zehntausenderstelle, muss auf 4 geändert werden.) Bsp.: Adresse 128 → 0x40080
+4. Stellen Sie den Operandenbereich ein, in dem der gelesene Wert gespeichert wird.
+
+**Bei Write**
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+1. Klicken Sie auf die Einstellungen.
+2. Geben Sie den zu sendenden Operandenbereich an.
+3. Geben Sie die gewünschte Adresse hexadezimal ein. (Die erste Ziffer, die Zehntausenderstelle, bleibt fest auf 4.) Bsp.: Adresse 129 → 0x40081
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+Die Einstellungen des Modbus-TCP-Clients sind abgeschlossen.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+14. Erstellen Sie ein Dummy-Programm.
+15. Wählen Sie 'Online > Write'.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+16. Wählen Sie 'OK'. → Fahren Sie mit der SPS im Zustand STOP fort.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+17. Wählen Sie 'Device Monitor'.
+18. Wählen Sie 'Device D'.
+
+**2) Programm im RB SYS erstellen**
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+- Skript SD_MOD_USER_1++: Erhöht die Modbus-Benutzervariable jeweils um 1.
+- Monitoring: Überwacht die Variablen. (SD_MOD_USER_0 → Adresse 128 (0x40080), SD_MOD_USER_1 → Adresse 129 (0x40081))
+
+**3) Beispielvideo**
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_ls_electric).

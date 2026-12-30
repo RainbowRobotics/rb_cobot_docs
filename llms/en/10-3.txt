@@ -1,0 +1,877 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/inbox_frame_items/user_coordinate
+10.8.2 User Coordinate
+
+# User Coordinate
+
+This section is for configuring a user-defined coordinate system (User-Coordinate).
+
+[Figure]
+
+1. Displays the Current User-Defined Coordinate System Information. The information is displayed relative to the manufacturer’s robot base coordinate system.
+2. There are two methods to set the user coordinate system.
+## 1. Details
+
+### 1.1 Method 1
+
+Change the settings of the user-defined coordinate system. You can set 3 user coordinate systems in total.
+
+Each coordinate is set with the reference coordinate system of the robot arm base as the origin.
+
+Set the coordinate system with the 3-point setting.
+
+- Point 1 (P1) is the origin of the user coordinate system.
+
+- Point 2 (P2) is any point on the X axis of the user coordinate system. It is better to set P2 as far from P1 as possible.
+
+- Point 3 (P3) is any point on the XY plane of the user coordinate system. Point 3 determines the direction of the Z axis.
+
+### 1.2 Method 2
+
+This function lets you enter the values of a user coordinate system directly.
+
+In other words, you can specify the values you want directly, without teaching the user coordinate system.
+
+### 1.3 What is a User Coordinate system?
+
+[Figure: Screen for moving the TCP relative to the user coordinate system in User jog]
+
+You can move the TCP position relative to a user-defined coordinate system (User Coordinate).
+
+The User Coordinate system can be changed to suit the user's settings.
+
+By default, the user coordinate system is the same as the robot's Base coordinate system.
+
+[Figure: Coordinate screen in Setup]
+
+- The User Coordinate system can be set from the Coordinate menu on the Setup screen or with the Setting function on the Make screen.
+- Up to three user coordinate systems can be set and used.
+
+### 1.4 Set it in Setup
+
+**Set up - Coordinate**
+
+[Figure: Coordinate screen: ① current settings and ② change settings]
+
+- **①**: Shows the user coordinate systems that are currently set.
+
+These coordinates are based on the manufacturer's Base coordinate system.
+- **②**: Sets a user coordinate system.
+
+A user coordinate system can be defined with the three-point method (Method 1) or with the position and orientation method (Method 2).
+
+### 1.5 Set it in a program
+
+**Make – Setting – User Coordinate**
+
+[Figure: User Coordinate window in Setting]
+
+If the three points are close together, errors accumulate and the user coordinate system is not set accurately.
+
+To set an accurate user coordinate system, we recommend keeping the three points as far apart as possible.
+
+Use the 'Get' button to save each point.
+
+[Figure: Comparison of points that are close together and points that are far apart]
+
+[Figure: Point window with the User Coordinate type]
+
+User Coordinate option of Point
+
+Press the Get button to load the current posture and position of the robot relative to the selected coordinate system.
+
+Use this selection box to choose the user coordinate system to use as the reference.
+
+The User Coordinate option is similar to Variable, but it lets you set target points relative to a predefined user coordinate system. You can also enter variables.
+
+Example 1015
+
+## 2. Try it: Move based on a user coordinate system
+
+Save points relative to the user coordinate system you set above, then run the program and watch how the robot moves.
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_coordinate).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface
+10.9 Interface
+
+# Set-up (Interface)
+
+Perform the settings required for the user to operate the robot and UI.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface_items/general_setting
+10.9.1 General Setting
+
+# General Setting
+
+[Figure]
+
+1. Enter the number of repetitions on the Play screen.
+2. Select whether to use the safety slider function on the Make screen.
+
+When the safety slider function is enabled, if the user removes their hand from the screen, the speed adjustment bar will return to 0.
+
+When the safety slider function is disabled, the user can set the speed adjustment bar to the desired level, and even after removing their hand from the screen, the speed setting will remain as it is.
+3. Set the speed to use when the Smooth option is enabled in the Jog function on the Make screen.
+4. Choose whether to visualize the auto-rotation alignment button at the bottom of the Jog function on the Make screen.
+5. Set the movement amount when the Tick option is enabled in the Jog function on the Make screen.
+6. Limit the upper value of the speed adjustment bar in the UI.
+7. Set the direct teaching sensitivity for each joint. The higher the sensitivity, the less force is needed to operate the robot manually.
+8. Define the role of the play button on the dedicated jog/emergency stop interface device provided by the manufacturer.
+9. Set the default settings for operations on the Make screen.
+10. Choose whether to visualize the auto-rotation alignment button at the bottom of the Jog function on the Make screen.
+11. Enable or disable the No Arc button on the Make screen.
+12. Save the modified settings.
+
+Example 2017
+
+## 1. Try it: Align the tool with the Auto Orientation button
+
+Use this button when it is hard to set the tool angle exactly with the jog. Turn on the button on the Interface screen and check how the angle changes.
+
+**Features used:** Set-up › Interface
+
+### 1.1 Turn on the button
+
+[Figure: Auto orientation alignment button screen]
+
+This button automatically aligns the robot arm to the nearest multiple of 45° (0°, 45°, 90°, 135° ..) in the global coordinate system.
+
+[Figure: Auto orientation alignment button screen]
+
+When you enable the auto orientation alignment button in Set-up › Interface, the button is enabled on the Make page.
+
+### 1.2 Compare before and after pressing the button
+
+The orientation is automatically aligned to the nearest multiple of 45°, such as 0°, 45°, 90° and 135°. Each example shows the screen before (left) and after (right) pressing the button.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RX = 85.37° and RZ = 89.81° are within the 10° error range from 90°, so they were aligned to 90°. RY = 12.15° is outside the 10° error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RY = -7.20° and RZ = 82.39° are within the 10° error range from 0° and 90°, so they were aligned. RX = 56.48° is outside the error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RX = 83.30° and RZ = 133.87° are within the 10° error range from 90° and 135°, so they were aligned. RY = 11.79° is outside the error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RX = 80.02° and RZ = 92.07° are within the 10° error range from 90°, so they were aligned. RY = 15.52° is outside the error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RY = -5.41° and RZ = 86.91° are within the 10° error range from 0° and 90°, so they were aligned. RX = 114.37° is outside the error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RX = 50.69° is within the 10° error range from 45°, so it was aligned. RY = -12.50° and RZ = 74.24° are outside the error range, so they were not aligned.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_auto_orientation_alignment_button).
+
+Example 3008
+
+## 2. Try it: Lock the orientation jog (Orientation Jog Lock)
+
+This keeps the tool orientation from changing when you only want to move the position. Turn it on in the Interface screen, then lock it on the jog screen.
+
+[Figure: Features screen]
+
+When Orientation Jog Lock is enabled, the Orientation Jog is locked.
+
+To use Orientation Jog Lock:
+
+1. Go to Setup › Interface.
+2. Enable the Orientation Jog Lock button.
+3. Click the Save button.
+
+This function limits orientation changes in Global, Local and User Jog.
+
+[Figure: Features screen]
+
+When it is enabled, a lock icon appears on the left of the orientation jog.
+
+[Figure: Features screen]
+
+Click the lock icon to lock the rotation jog.
+
+The right side of the figure above is the screen when it is locked.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_jog_lock).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface_items/handcontroller_function
+10.9.2 HandController Function
+
+# HandController Function
+
+CAUTION
+
+- For safety reasons, use the Mounted(connected) state of the hand controller as much as possible.
+
+[Figure]
+
+1.  Check the setting values of the additional function buttons below the emergency stop button.
+
+    When you press the additional function button, the corresponding button number lights up. This allows you to check if the UI is functioning properly.
+2.  - **Change Button Functions** : You can assign functions to each button.
+
+     - **Hand Controller Attachment Status** : When the robot arm is activated, you can configure whether to use the hand controller or not.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface_items/ethernet_ip_profinet_opc_ua
+10.9.3 EtherNet/IP, ProfiNet, OPC-UA
+
+# EtherNet/IP, ProfiNet, OPC-UA
+
+[Figure]
+
+1. Enable or disable the Ethernet/IP Adapter function and check its current status.
+2. Enable or disable the ProfiNet Device function and check its current status.
+3. Enable or disable the OPC-UA Server function.
+4. Enable or disable the REST API Server function.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface_items/onrobot_box
+10.9.4 OnRobot Box
+
+# OnRobot Box
+
+[Figure]
+
+1. Set the IP address for configuring the On-Robot Box.
+
+Example 3006
+
+## 1. Try it: Find workpieces and landmarks with OnRobot Eye
+
+**Features used:** Interface (OnRobot Eye)
+
+In this example, you install the OnRobot Eye camera, find workpieces and landmarks, and move the robot. The camera needs to be set up only once at first.
+
+### 1.1 Set up OnRobot Eye
+
+1. Connect the Eye Box and the PC.
+2. Open a browser and go to 192.168.1.1.
+
+[Figure: OnRobot Eye setup screen]
+
+3. Enter the initial USERNAME and PASSWORD. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Figure: OnRobot Eye setup screen]
+
+4. Select Eyes.
+
+[Figure: OnRobot Eye setup screen]
+
+5. Check the device information.
+
+[Figure: OnRobot Eye setup screen]
+
+6. Check the Mounting Settings. Select the robot [Model] → HANWHA(NONE) (RB will be added soon.)
+
+[Figure: OnRobot Eye setup screen]
+
+7. Check the Mounting Settings.
+Select the camera mounting position → ROBOT (when the camera is mounted on the robot with the dedicated mount)
+Select the camera mounting position → EXTERNAL (when the camera is not mounted on the robot)
+
+[Figure: OnRobot Eye setup screen]
+
+8. Check the Mounting Settings. Select the rotation and tilt for the direction in which the camera is installed.
+9. Save the mounting settings.
+
+[Figure: OnRobot Eye setup screen]
+
+### 1.2 Set up Inspection
+
+**Set the camera view**
+
+1. Go to Inspection – Camera View – ADD NEW CAMERA VIEW or ADD NEW CLOSE-UP CAMERA VIEW. Select one of the two options depending on the field of view. This manual is based on Close-up Camera View.
+
+[Figure: Inspection setup screen]
+
+2. Position the robot.
+3. Set the Exposure.
+4. Set the Color White Balance.
+5. When the image looks good enough, place the Landmark. (This enables the NEXT button.)
+6. Click the NEXT button to complete the camera view calibration.
+
+[Figure: Inspection setup screen]
+
+7. Remove the Landmark. (This enables the NEXT button.)
+8. Click the NEXT button to complete the background setting.
+
+[Figure: Inspection setup screen]
+
+9. Send the current pose of the robot through the UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (This lets the Eye Box recognize the base coordinates of the RB, and the NEXT button is enabled.)
+10. Click the NEXT button.
+
+[Figure: Inspection setup screen]
+
+11. Name the camera view, then save it.
+
+[Figure: Inspection setup screen]
+
+**Set the workpiece**
+
+1. Go to Inspection → Workpiece.
+2. Select the camera view to use.
+3. Change the settings to suit the workpiece.
+
+[Figure: Inspection setup screen]
+
+4. Enter the workpiece name, then click Save.
+
+[Figure: Inspection setup screen]
+
+**Set the task**
+
+1. Go to Inspection → Task.
+2. Click ADD NEW TASK.
+
+[Figure: Inspection setup screen]
+
+3. Select the Method that suits the features of the workpiece.
+
+[Figure: Inspection setup screen]
+
+4. Enter the Task name.
+5. Click the NEXT button.
+
+[Figure: Inspection setup screen]
+
+6. Select the camera view to use.
+7. Check the parameters if necessary.
+
+[Figure: Inspection setup screen]
+
+### 1.3 Inspection commands
+
+**OnRobot Eye – Connection settings**
+
+The default IP address of OnRobot Eye is 192.168.1.1.
+
+[Figure: Function - Inspection screen]
+
+**OnRobot Eye – Send Command**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Figure: Function - Inspection screen]
+
+**OnRobot Eye – Detect Object**
+
+Select the Task by its Task number.
+
+[Figure: Function - Inspection screen]
+[Figure: Function - Inspection screen]
+
+### 1.4 Run the Inspection example
+
+[Figure: Video]
+
+1. Connect
+2. Send the robot pose (not required)
+3. Keep sending the Detect signal in the inner loop until a workpiece is detected
+4. Move to the x, y position of the detected workpiece
+5. Move to the Home pose.
+
+### 1.5 Landmark commands
+
+1. Select the Detect Object function and set the **Task number to 255**.
+2. This function returns the center coordinates of the OnRobot Landmark.
+3. You must send **the current pose of the robot beforehand**. (This lets the OnRobot Box calculate the center coordinates of the Landmark based on the robot base coordinate system.)
+
+CAUTION
+
+Landmark detection does not need the Inspection setup, but you must send the current pose of the robot beforehand.
+
+[Figure: Function - Landmark screen]
+
+### 1.6 Run the Landmark example
+
+[Figure: Video]
+
+1. Connect
+2. Send the current pose of the robot beforehand
+3. If you set the Task number of Detect Object to 255, the Eye detects the Landmark.
+4. When the Landmark is detected, the inner loop ends.
+5. Create a user coordinate system based on the Landmark.
+6. Move to 3 points based on the user coordinate system.
+7. Move to the Home pose.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices
+10.10 Devices
+
+# Set-up (Devices)
+
+Set up additional devices (Devices) connected to the robot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/analog_weld_machine_setting
+10.10.1 Analog Weld Machine Setting
+
+# Analog Weld Machine Setting
+
+[Figure]
+
+1. Setting can be carried out for the analog welding machine and parameters related to the welding output are set as a linear function.
+2. You can save the changed settings.
+
+Example 5009
+
+## 1. Try it: Set up an analog welder and learn the welding commands
+
+Set the tool end point (TCP), set up the welding machine, then teach the welding path and insert the welding commands, in this order.
+
+### 1.1 Set the TCP
+
+**Set the TCP offset values**
+
+[Figure: TCP settings screen]
+
+1. Check Setting › Auto TCP › Change TCP: Activate.
+2. With direct teaching, teach postures 1 to 4 so that the end of the wire is exactly at the TCP setting device. (Move in a circle as much as possible to get various postures) After teaching, click 'Change TCP Info' to save.
+
+[Tip]
+- Set the wire so that it sticks out about 15~20mm from the end of the tool.
+- If you do not have a dedicated TCP setting device, attach a piece of wire to a fixed jig (magnet) and teach with it.
+
+**TCP Orientation Change (Frame)**
+
+[Figure: TCP settings screen]
+
+1. Check Setting › TCP Orientation Change (Frame) › Activate.
+2. With direct teaching, teach so that the direction in which the wire comes out matches the Base coordinate system, then click 'Change TCP Orientation Info' to save.
+
+[Tip]
+If you know the angle values from a drawing, you can enter them directly.
+
+CAUTION
+
+If you skip the work above, the difference between the default tool data and the actual welding tool may make it hard to get the weaving control you want, depending on the shape of the Tool.
+
+### 1.2 Set up the analog welding machine
+
+**Set the arc signals and control range**
+
+[Figure: Analog welding machine settings screen]
+
+1. Check SETUP › Devices › A.Weld Machine Setting › Using Welding Machine Settings.
+2. Select the signals to use for welding.
+3. Enter the analog signal and the actual welding current range for the welding machine of each manufacturer.
+4. Set the initial values used when an Arc-weld command is created.
+5. Check the No Arc button to check the trajectory without generating an Arc.
+
+[Tip]
+Check the welding current range of your welding machine model before entering it.
+
+**Welding monitoring : wire forward & backward, and adjustment of the current & voltage**
+
+[Figure: Analog welding machine settings screen]
+
+1. Wire forward & backward
+2. The welding current & voltage can be adjusted in real time during welding
+
+CAUTION
+
+You must switch from UI mode to welding (analog) mode to use this window.
+
+### 1.3 Teach the welding path
+
+**MovePro**
+
+[Figure: Welding teaching screen]
+
+- Constant option : The orientation is ignored when the position changes
+- Intended option : Moves with the ratio of position change to orientation change fixed at 1:1
+- Smooth option : Adjusts the position and orientation change so that the robot is not strained
+- Normal point : Used for straight sections and inflection points
+- Corner point : Used for curved and rotating sections
+
+**How to teach curved welding** (Red : normal point, blue : corner point)
+
+[Figure: Welding teaching screen]
+
+When you draw a circle, set the angle between points to 180° or less.
+
+### 1.4 Turn the arc on and off
+
+**Arc-On**
+
+[Figure: Welding command screen]
+
+Select Arc On in Arc-weld : The items are placed so that you can set Arc On in the order it runs.
+
+1. Early waiting : Sets whether to wait after reaching the start position
+2. Condition Setting : Sets welding conditions such as speed, acceleration and welding machine current
+3. Arc Start Signal Generation : Turns on the signal set in the welding machine settings when the arc starts
+4. Time to Wait for Arcing to Occur : If no arc occurs after Arc On, raises an alarm after the set time
+5. Waiting for Follow-up : Sets the time to wait in place after the arc occurs (the robot moves after the set time)
+
+- Option 1) Pause status operation : Normal pause (pauses with the arc On) / Arc signal control (turns the arc Off, then pauses)
+- Option 2) Speed Bar control : Default / Auto 100%
+- Option 3) Arc-On Retry : Sets the number of Arc On retries and the time between retries when no arc occurs
+
+**Arc-Off**
+
+[Figure: Welding command screen]
+
+Select Arc Off in Arc-weld : The items are placed so that you can set Arc Off in the order it runs.
+
+1. Early waiting : Sets whether to wait after reaching the end position
+2. Condition Setting : Sets welding conditions such as the welding machine current
+3. Waiting in the Middle : Sets the time to wait at the welding end position before the arc ends
+4. Arc Signal Off
+5. Waiting for Follow-up : Sets the time to wait in place after the arc ends (the robot moves after the set time)
+
+**Arc Set & Arc Condition**
+
+[Figure: Welding command screen]
+
+- Select Arc Set in Arc-weld : Used to change the welding conditions during welding.
+- Select Arc Condition in Arc-weld : This command saves welding work so that you can use it when needed. If there are many welding sections, setting conditions lets you change all sections with a certain condition at the same time.
+
+### 1.5 Weaving commands
+
+**Weaving – straight welding (weaving based on the welding surface) / Trapezoidal**
+
+[Figure: Welding command screen]
+
+- L1 : Upward weaving distance
+- L2 : Downward weaving distance
+- Vel1 : Upward weaving speed
+- Vel2 : Downward weaving speed
+- ΔT1~4 : Controls the movement time of the sections between weaves
+- Bending(%) : Controls, in %, how much margin is used when moving
+- Scale : Weaving width (%)
+
+If you save a point on each of the two surfaces to weld, the weaving section is calculated and set automatically.
+
+- Set-point1 : Get the point on welding surface 1 with direct teaching, then save it
+- Set-point2 : Get the point on welding surface 2 with direct teaching, then save it
+
+**Weaving – Others**
+
+[Figure: Welding command screen]
+
+Settings screens for the SineWave, Triangle, C-Wave and Circle weaving shapes.
+
+**Weaving2 – various welding surfaces such as curves (weaving based on the TCP) / Trapezoidal**
+
+[Figure: Welding command screen]
+
+- L1, L2, Vel1, Vel2, ΔT1~4, Scale : Same as Weaving.
+- Torch Axis : Direction in which the wire comes out
+- Weaving Axis : Direction in which the weaving moves
+- Tilt(deg) : Wire angle compensation value
+- Rotation(deg) : Applies a rotation based on the Torch Axis
+- Distortion(deg) : Applies a rotation based on the Weaving Axis
+
+**Weaving2 – Others**
+
+[Figure: Welding command screen]
+
+### 1.6 Arc sensing
+
+**Arc Sensing – corrects the TCP (1 axis) with the analog voltage value sent from the welding machine**
+
+[Figure: Welding command screen]
+
+Precautions for use
+
+You must insert [Arc-Sensing On] after the [Arc-On] function.
+
+We recommend inserting [Arc-sensing Off] before the [Arc-Off] function.
+
+- Sensing Input Channel : Selects the analog signal that receives the arc sensor signal
+- Tracking Target Value : Time based setting (time-based control : controlled by the average voltage during ΔT2 after ΔT1) / Constant Target (tracks a constant value (specified voltage) after ΔT1)
+- ΔT1 : Transient time after the arc occurs / ΔT2 : Section in which the voltage is stable after the transient time
+- Frame : Reference coordinate system
+- Axis : Reference axis (the vertical direction is usually set as the Z axis)
+- Tracking Gain (Speed / error) : Tracking sensitivity (speed/error). The higher the value, the more sensitive the response
+- Variation Limit (mm) : Maximum correction value
+- Low Pass Filter (Hz) : Low-pass filter. Responds sensitively to frequencies above the set value
+- Variation Speed Limit(mm/s) : Limit of the correction speed
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/analog_welding_machine).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/advanced_analog_welder
+10.10.2 Advanced Analog Welder
+
+# Advanced Analog Welder
+
+[Figure]
+
+1. The parameters associated with the welding output can be set to the user's discretion.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/digital_weld_machine_setting
+10.10.3 Digital Weld Machine Setting
+
+# Digital Weld Machine Setting
+
+[Figure]
+
+1. If you use the digital welder function in the Make window, you will immediately see what you set in the corresponding compartment.
+2. You can save the changed settings.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/gripper_setting
+10.10.4 Gripper Setting
+
+# Gripper Setting
+
+[Figure]
+
+1. If you use the gripper function in the Make window, you will see what you set up in the corresponding space immediately.
+2. You can save the changed settings.
+
+Example 5007
+
+## 1. Try it: Pick and place with an OnRobot gripper
+
+Connect the gripper, then set up initialization and movement with the Gripper function explained above. Use a variable to check whether the product is gripped.
+
+### 1.1 Concept
+
+- There are two ways to connect the robot and the OnRobot gripper.
+1) Connect to the tool flange
+2) Connect the OnRobot box to the RB controller over TCP/IP communication
+- We recommend the tool flange connection because it makes the OnRobot gripper easy to control.
+- If you use the tool flange, you must make a connection cable.
+- If you use the Compute Box, you must connect it to the robot over TCP communication and check the IP address and port.
+
+[Figure: Concept screen]
+
+(On-Robot 2FG7)
+
+### 1.2 Hardware connection – Tool Flange
+
+[Figure: Hardware connection – Tool Flange screen]
+
+Connection between the On-Robot 8Pin Connector (left) and the RB 12Pin Connector (right).
+
+CAUTION
+
+Be careful not to cause a short circuit when making the cable.
+
+### 1.3 Hardware connection – Computer Box
+
+[Figure: Hardware connection – Computer Box screen]
+
+Robot IP Address
+
+\- IP : 162.168.1.100 (Port 502)
+
+\- Subnet mask : 255.255.255.0
+
+\- Gate way : 192.168.1.1
+
+※ The IP and port of On-Robot are fixed.
+
+If you use the computer box, we also recommend updating the RB software to the latest version.
+
+### 1.4 Create the robot program
+
+[Figure: Robot program screen]
+
+- Gripper (Initialization): Grip initialization
+- Gripper (Movement): Grip movement
+- If OR_2FG7_STATE != 2: Checks the grip state
+
+[Figure: Robot program screen]
+
+Grip Initialization (left) and Grip Movement (right) screens.
+
+**On-Robot Grip-Status**
+
+| Code | Descrip. |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Command | Descrip. |
+|---|---|
+| OR_2FG7_POS_EXT | (External grip) Current Pos |
+| OR_2FG7_POS_INT | (Internal grip) Current Pos |
+| OR_2FG7_MIN_EXT | (External grip) Minimum Pos |
+| OR_2FG7_MAX_EXT | (External grip) Maximum Pos |
+| OR_2FG7_MIN_INT | (Internal grip) Minimum Pos |
+| OR_2FG7_MAX_INT | (Internal grip) Maximum Pos |
+| OR_2FG7_FORCE | Current Force |
+
+※ Grip direction : Select the grip direction
+
+[Figure: Robot program screen]
+
+### 1.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Example 5008
+
+## 2. Try it: Pick and place with a Robotiq gripper
+
+Connect the gripper, then create a program with the Gripper function in the order initialization, reset, movement.
+
+### 2.1 Concept
+
+- There are two ways to connect the robot and the gripper.
+1) Connect to the tool flange
+2) Connect to the RB controller
+- We recommend the tool flange connection because it makes the Robotiq gripper easy to control.
+- If you use the tool flange, you must make a connection cable.
+- If you connect to the RB controller, you must communicate with the robot through the USB port.
+
+[Figure: Concept screen]
+
+(Robotiq Hand-E)
+
+### 2.2 Hardware connection – Tool Flange
+
+[Figure: Hardware connection – Tool Flange screen]
+
+Connection between Robotiq's tool changer (left) and the RB 12Pin Connector (right). The connector picture on the right shows the connector mounted on the robot side.
+
+CAUTION
+
+Be careful not to cause a short circuit when making the cable.
+
+### 2.3 Hardware connection – Control box
+
+[Figure: Hardware connection – Control box screen]
+
+### 2.4 Create the robot program
+
+[Figure: Robot program screen]
+
+- Gripper (Initialization): Gripper initialization
+- Gripper (Reset): Gripper reset
+- Gripper (Movement): Gripper movement
+
+[Figure: Robot program screen]
+
+From left, the Grip initialization, Grip reset and Grip movement screens.
+
+[Note]
+If you use dual grippers, change the ID of the second gripper to 10 and set "Gripper Connection Point" to "Tool Flange (second, ID=10)".
+
+### 2.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/communication_i_o_map
+10.10.5 Communication I/O Map
+
+# Communication I/O Map
+
+[Figure]
+
+1. You can map the device in the PLC to the I/O in the control box, and it can be used even if the program is not running.
+2. You can save the changed settings.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/external_axis_setting
+10.10.6 External Axis Setting
+
+# External Axis Setting
+
+[Figure]
+
+1. Proceed with the settings for each parameter on the external axis.
+2. You can save the changed settings.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/example_5015_ft_sensor
+10.10.7 Example 5015. FT Sensor
+
+# Example 5015. FT Sensor
+
+**Features used:** - Set-up, FT Sensor
+
+Example 5015
+
+## 1. Try it: Connect an FT sensor and check its values
+
+**Features used:** Set-up, FT Sensor
+
+To use force control, you first need an external FT sensor. Connect the sensor and check that the force values appear on the robot screen.
+
+### 1.1 Connect and select the sensor
+
+1. Check the pin map of your sensor and wire it, then connect it to the port shown in the figure below.
+
+[Figure: Port for connecting the FT sensor]
+
+2. Select the sensor you are using, then click the [Save] button at the bottom.
+
+[Figure: External F/T sensor list and Save button on the System screen]
+
+3. When the settings are saved, turn off the power of the robot arm first, then turn off the power of the control box. After that, reboot the system to apply the changed settings.
+
+### 1.2 Additional settings for ROBOTOUS and AIDIN products
+
+If your FT sensor is a **ROBOTOUS** or **AIDIN** product, you must enter a user command in the path below.
+
+Path: [Make] → [Utility] > [Function list: Status] → [User Manual Command]
+
+[Figure: Utility icon]
+
+[Figure: ① Function list, ② User Manual Command and ③ Send button in the Utility window]
+
+Enter the command below for your product, then send it.
+
+- ROBOTOUS products: **ROBOTOUS_ID_SETTING()**
+- AIDIN products: **AIDIN_ID_SETTING()**
+
+When the command has been sent, reboot the whole system.
+
+### 1.3 Check the force and torque values
+
+When the product settings are complete, you can check the Fx, Fy, Fz, Mx, My and Mz values shown at the bottom.
+
+[Figure: Fx, Fy, Fz, Mx, My and Mz values at the lower right of the screen]
+
+- **Fx, Fy, Fz** : Force in each axis direction
+- **Mx, My, Mz** : Torque (moment) in each axis direction
+
+The unit of force is **N**, and the unit of torque is **Nm**.
+
+### 1.4 Initialize the sensor
+
+You can initialize the external FT sensor and make advanced settings through [Setting] on the right of the screen.
+
+[Figure: Setting icon]
+
+[Figure: Settings window showing the current signal of the external F/T sensor]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).

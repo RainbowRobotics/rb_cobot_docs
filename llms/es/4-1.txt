@@ -1,0 +1,496 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/installation_precaution
+4.1 Precauciones durante la instalación
+
+# Precauciones durante la instalación
+
+El instalador del robot debe instalarlo y utilizarlo conforme a las directrices de las normas ISO 12100 e ISO 10218-2, y cumplir los requisitos aplicables de las normas internacionales, como ISO/TS 15066, y de la legislación nacional.
+
+El fabricante no se responsabiliza de los accidentes que se produzcan por no cumplir los requisitos aplicables de las normas internacionales y la legislación nacional, o por no haber considerado la evaluación de riesgos mencionada en el capítulo anterior.
+
+Nuestros robots deben instalarse teniendo en cuenta los criterios de inspección del “Reglamento sobre normas de seguridad y salud en el trabajo” y del “Aviso oficial sobre inspecciones de seguridad” (normativa de Corea). Para obtener más información, consulte el apéndice M.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/installation_location
+4.2 Lugar de instalación
+
+# Lugar de instalación
+
+Se recomienda instalar el sistema en un lugar que cumpla las siguientes condiciones.
+
+- Edificio con diseño sismorresistente
+- Lugar sin ninguna fuga de agua
+- Lugar sin materiales inflamables ni explosivos
+- Lugar donde la temperatura y la humedad puedan mantenerse constantes
+- Lugar con poca entrada de polvo
+
+PRECAUCIÓN
+
+    Si el sistema no se instala en un lugar recomendado, el rendimiento y la vida útil del robot pueden reducirse.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/examples_of_installation
+4.3 Tipos de instalación
+
+# Tipos de instalación
+
+El brazo robótico puede instalarse donde se desee, por ejemplo, en el suelo o en la pared, y también en un poste de fijación. El poste de fijación no se incluye con el producto.
+
+También puede instalarse en la pared, en el techo o con cualquier ángulo. Si la instalación no es sobre una superficie horizontal, debe introducirse el ángulo de instalación en la configuración del sistema.
+
+[Figura]
+
+[ Ejemplo de instalación en el suelo ]
+
+[Figura]
+
+[ Ejemplo de instalación en un poste de fijación ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/mounting_the_robot
+4.4 Fijación del robot
+
+# Fijación del robot
+
+Se recomienda instalar el brazo robótico RB3-730ES Series con 4 pernos M6*25 mm, y los demás brazos robóticos con 4 pernos M8*30 mm.
+
+[Figura]
+
+PRECAUCIÓN
+
+1. Al fijar el robot, apriete bien los pernos para que no se aflojen.
+2. Instale el robot en una superficie firme, capaz de soportar su peso y las cargas que genera durante el funcionamiento.
+3. Compruebe que la superficie de instalación del brazo robótico esté en contacto completo con la superficie de la base.
+4. No desmonte nunca por su cuenta los pernos montados en el robot. Antes de poner en funcionamiento el brazo robótico, compruebe que todos los pernos estén bien fijados.
+5. Si se utiliza el robot con pernos desmontados, o si se instalan soportes u otros elementos utilizando las uniones atornilladas, el producto puede dañarse o la seguridad puede verse gravemente afectada.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection
+4.5 Conexión de la herramienta al robot
+
+# Conexión de la herramienta al robot
+
+Fije la herramienta a la brida de herramienta con 4 pernos M6 (norma: ISO 9409-1-50-4-M6).
+
+- La herramienta y los pernos de fijación M6 no se incluyen con el producto.
+- El método de acoplamiento puede variar según la herramienta. Para obtener más información, consulte el manual de usuario del fabricante de la herramienta.
+
+[Figura]
+
+- Después de fijar la herramienta, conecte los cables necesarios a la E/S de la herramienta o a los puertos de E/S de la caja de control.
+- Las especificaciones del conector de E/S de la brida de herramienta varían según el modelo de robot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection_items/non_e_e_version
+4.5.1 Non-E, E Version
+
+# Non-E, E Version
+
+[Figura]
+
+- I/O connector A : **[Lado del robot]** Sam Woo Electronics/M12 x P0.5 female circular connector, **[Lado del cable]** 12pin/SW-10W-12(P)
+
+| Puerto | Disposición / (lado del robot) | N.º de pin | Señal / (Non-E Version) | Señal / (E Version) |
+| Tool I/O | [Figura] | 1 | Digital Output A | Digital Output A |
+| 2 | Digital Output B | Digital Output B |
+| 3 | 0/12/24 VCC | 0/12/24 VCC |
+| 4 | Ground | Ground |
+| 5 | Digital Input A | Digital Input A |
+| 6 | Digital Input B | Digital Input B |
+| 7 | Analog Input A | Digital Input C |
+| 8 | Analog Input B | Digital Input D |
+| 9 | RS485+ | RS485+ |
+| 10 | RS485- | RS485- |
+| 11 | Common Ground | Digital Input E |
+| 12 | Common Ground | Digital Input F |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection_items/u_version
+4.5.2 U Version
+
+# U Version
+
+[Figura]
+
+- **[Lado del robot]** I/O connector A : Binder / M8 male panel mount connector, **[Lado del cable]** 8pin / 76 6319 1111 00008-0200
+- **[Lado del robot]** I/O connector B : Binder / M8 female panel mount connector, **[Lado del cable]** 8pin / 76 6618 1111 00008-0200
+
+| Puerto | Disposición / (lado del robot) | N.º de pin | U Version / A Port | U Version / B Port | Color (igual en A y B) |
+| Tool I/O | [Figura] A: Robot=Male [Figura] B: Robot=Female | 1 | D+(RS485+) | NC | Blanco (White) |
+| 2 | D-(RS485-) | NC | Marrón (Brown) |
+| 3 | Digital Input 1 (PNP) | Digital Input 3 (PNP) | Verde (Green) |
+| 4 | Digital Input 0 (PNP) | Digital Input 2 (PNP) | Amarillo (Yellow) |
+| 5 | Power(+) | Power(+) | Gris (Grey) |
+| 6 | Digital Output 1 (PNP) | Digital Input 5 (PNP) | Rosa (Pink) |
+| 7 | Digital Output 0 (PNP) | Digital Input 4 (PNP) | Azul (Blue) |
+| 8 | Ground (-) | Ground (-) | Rojo (Red) |
+
+- Las especificaciones de la brida de herramienta de Non-E Version son distintas de las de E Version y U Version.
+- [Común] La alimentación interna puede ajustarse a 0V, 12V o 24V en la pestaña I/O de la GUI.
+
+| - | Mínimo | Típico | Máximo | Unidad |
+| Tensión de alimentación en modo 24V | - | 24 | - | V |
+| Tensión de alimentación en modo 12V | - | 12 | - | V |
+| Corriente de alimentación en ambos modos | - | - | 2000 | mA |
+
+- [Non-E Version] La salida digital de la herramienta es de tipo NPN. Al activar la salida digital, el puerto correspondiente se conecta a GND (ground).
+
+Al desactivarla, el puerto de salida queda abierto (colector abierto/drenador abierto). Las especificaciones eléctricas son las siguientes.
+
+| Non-E Version | Mínimo | Típico | Máximo | Unidad |
+| Tensión en estado abierto | 0 | - | 24 | V |
+| Corriente a través de GND | 0 | - | 2000 | mA |
+
+[E, U Version] La salida digital de la herramienta es de tipo PNP. Al activar la salida digital, el puerto correspondiente se conecta a VCC.
+
+Al desactivarla, el puerto de salida queda abierto (colector abierto/drenador abierto). Las especificaciones eléctricas son las siguientes.
+
+| E, U Version | Mínimo | Típico | Máximo | Unidad |
+| Tensión en estado abierto | 0 | - | 24 | V |
+| Corriente a través de VCC | 0 | - | 50 | mA |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection_items/non_e_version_usage_examples
+4.5.3 Ejemplos de uso de Non-E Version
+
+# Ejemplos de uso de Non-E Version
+
+- Para utilizar la salida digital de la herramienta, la siguiente figura muestra cómo activar una carga con una alimentación de 12V o 24V. La tensión de salida puede definirse en el bloque Tool Out.
+
+[Figura]
+
+[CONSEJO]
+Se recomienda encarecidamente utilizar un diodo de protección para las cargas inductivas, como se muestra en la siguiente figura.
+
+[Figura]
+
+- La entrada digital de la herramienta es de tipo PNP con resistencia pull-down. Por lo tanto, si el terminal de entrada no está conectado (floating), el puerto de entrada se lee como nivel bajo (Low, 0). Las especificaciones eléctricas son las siguientes.
+
+| - | Mínimo | Típico | Máximo | Unidad |
+| Tensión de entrada | 0 | - | 24 | V |
+| Tensión lógica baja | - | - | 9 | V |
+| Tensión lógica alta | 10 | - | - | V |
+
+- La siguiente figura muestra cómo conectar un botón sencillo para utilizar la entrada digital de la herramienta.
+
+[Figura]
+
+- La entrada analógica de la herramienta mide la tensión de forma no diferencial (non-differential), con el siguiente rango de medición.
+
+| - | Mínimo | Típico | Máximo | Unidad |
+| Tensión de entrada en modo de tensión | 0 | - | 10 | V |
+| Resolución | - | 12 | - | bit |
+
+- La siguiente figura muestra cómo conectar a la brida de herramienta un sensor analógico con salida de tensión no diferencial (non-differential). (Método no diferencial)
+
+[Figura]
+
+- La siguiente figura muestra cómo conectar a la brida de herramienta un sensor analógico con salida de tensión diferencial (differential).
+
+Si la salida negativa del sensor (negative output part) se conecta a GND (ground), funciona igual que un sensor no diferencial.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection_items/e_version_u_version_usage_examples
+4.5.4 Ejemplos de uso de E Version y U Version
+
+# Ejemplos de uso de E Version y U Version
+
+- Para utilizar la salida digital de la herramienta, la siguiente figura muestra cómo activar una carga con una alimentación de 12V o 24V.
+
+La tensión de salida puede definirse en el bloque Tool Out.
+
+[Figura]
+
+[CONSEJO]
+Se recomienda encarecidamente utilizar un diodo de protección para las cargas inductivas, como se muestra en la siguiente figura.
+
+[Figura]
+
+- La entrada digital de la herramienta es de tipo PNP. Por lo tanto, si el terminal de entrada no está conectado (floating), el puerto de entrada se lee como nivel bajo (Low, 0). Las especificaciones eléctricas son las siguientes.
+
+| - | Mínimo | Típico | Máximo | Unidad |
+| Tensión de entrada | 0 | - | 24 | V |
+| Tensión lógica baja | - | - | 3 | V |
+| Tensión lógica alta | 4 | - | - | V |
+
+- La siguiente figura muestra cómo conectar un botón sencillo para utilizar la entrada digital de la herramienta.
+
+[Figura]
+
+- E Version y U Version no admiten entradas analógicas de herramienta.
+
+PRECAUCIÓN
+
+- Las especificaciones técnicas detalladas y los ejemplos de cableado se incluyen en el apéndice D.
+
+- Para consultar la sección transversal de la brida de herramienta, véase el apéndice C.
+
+La brida de herramienta admite la comunicación serie RS485, con las siguientes especificaciones.
+
+| Velocidad de transmisión | 9600, 19200, 38400, 57600, 115200, 1M |
+| Bits de parada | 1,2 |
+| Paridad | Ninguna, impar, par |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/cable_connection
+4.6 Conexión de cables
+
+# Conexión de cables
+
+Las conexiones de cables de la caja de control son las siguientes.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/cable_connection_items/connecting_the_robot_arm_to_the_robot_control
+4.6.1 Conexión del cable entre la caja de control y el brazo robótico
+
+# Conexión del cable entre la caja de control y el brazo robótico
+
+Conecte el conector hembra al brazo robótico y el conector macho a la caja de control del robot. Tenga cuidado de no doblar los pines al conectarlos.
+
+[Figura]
+
+[ Punto de conexión del cable del brazo robótico ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/cable_connection_items/connecting_the_power_cable_to_robot_control_box
+4.6.2 Conexión de la alimentación a la caja de control del robot
+
+# Conexión de la alimentación a la caja de control del robot
+
+Conecte el cable de alimentación correspondiente al terminal de alimentación.
+
+[Figura]
+
+[ Punto de conexión del terminal de alimentación de CA ]
+
+[Figura]
+
+[ Punto de conexión del terminal de alimentación de CC ]
+
+Las especificaciones eléctricas de la alimentación son las siguientes.
+
+- Alimentación de CA
+
+| Alimentación de entrada | 100 ~ 240 VAC |
+| Frecuencia de entrada | 50 ~ 60 Hz |
+
+- Alimentación de CC
+
+| Alimentación de entrada | 48 VDC |
+
+PRECAUCIÓN
+
+- Mientras el robot esté encendido, no desconecte el conector del robot, el conector de alimentación, el conector de la tablet PC, etc.
+
+- La alimentación de CA/CC debe tener una conexión a tierra (Ground) común con los equipos periféricos.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/overview_cbox_io
+4.7 Descripción general de las E/S de la caja de control del robot
+
+# Descripción general de las E/S de la caja de control del robot
+
+Para conectar otros equipos externos a la caja de control del robot, conéctelos a las E/S situadas en su interior.
+
+Las E/S de la caja de control del robot son muy flexibles y permiten conectar diversos equipos, como relés, PLC o botones de parada de emergencia.
+
+La disposición de las interfaces eléctricas del interior de la caja de control del robot es la siguiente.
+
+[Figura]
+
+Las especificaciones de la alimentación y de las E/S digitales de la caja de control son las siguientes.
+
+Todas las E/S digitales son compatibles con la norma IEC 61131-2.
+
+- IEC 61131-2: norma IEC para controladores programables
+
+| Terminal | Parámetro | Mínimo | Típico | Máximo | Unidad |
+| Salida digital |
+| [ DOx ] | Corriente | 0 | - | 1 | A |
+| [ DOx ] | Caída de tensión | 0 | - | 0.5 | V |
+| [ DOx ] | Corriente de fuga | 0 | - | 0.1 | mA |
+| [ DOx ] | Tipo de dispositivo | - | PNP | - | Type |
+| [ DOx ] | IEC 61131-2 | - | 1A | - | Type |
+| Entrada digital |
+| [ DIx ] | Tensión | -3 | - | 30 | V |
+| [ DIx ] | Rango OFF | -3 | - | 5 | V |
+| [ DIx ] | Rango ON | 11 | - | 30 | V |
+| [ DIx ] | Corriente (11-30V) | 2 | - | 15 | mA |
+| [ DIx ] | Tipo de dispositivo | - | PNP+ | - | Type |
+| [ DIx ] | IEC 61131-2 | - | 1 | - | Type |
+
+PRECAUCIÓN
+
+- Para conectar el cableado de E/S, apague la caja de control y prepare previamente los conectores de E/S.
+
+- Los daños del producto debidos a descuidos del usuario (cortocircuito de la alimentación de 24V, cableado incorrecto, etc.) no están cubiertos por la garantía gratuita.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_safety_input
+4.8 Configuración de las entradas de seguridad
+
+# Configuración de las entradas de seguridad
+
+Para garantizar la seguridad durante el uso, todas las E/S relacionadas con la seguridad deben configurarse de forma redundante. Los dispositivos y equipos de seguridad deben instalarse conforme a las instrucciones del capítulo 2, Seguridad, y del capítulo 4, Instalación. Las entradas de seguridad incluyen la parada de protección de seguridad. La entrada de parada de emergencia sirve para la parada de emergencia del robot, y la entrada de parada de protección de seguridad, para la protección de seguridad del robot en todos sus niveles.
+
+ADVERTENCIA
+
+- No conecte nunca señales de seguridad a un PLC que no sea un PLC de seguridad.
+
+- Si no se respeta esta advertencia, la función de parada de seguridad puede no funcionar correctamente, lo que puede provocar lesiones graves o la muerte.
+
+- Las señales de seguridad deben estar separadas de las señales de E/S generales.
+
+PRECAUCIÓN
+
+- Todas las entradas y salidas de seguridad son redundantes.
+
+- Los canales correspondientes deben mantenerse separados para evitar que un fallo de señal impida el funcionamiento de la función de seguridad.
+
+- Las funciones de seguridad deben comprobarse obligatoriamente antes de instalar el robot. Además, debe verificarse periódicamente que funcionen correctamente.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_safety_input_items/initial_safety_configuration
+4.8.1 Configuración inicial de seguridad
+
+# Configuración inicial de seguridad
+
+El robot se entrega con la configuración inicial de seguridad establecida por defecto, por lo que puede utilizarse sin ajustes adicionales. La configuración inicial de seguridad es la siguiente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_safety_input_items/safety_protection_stop_and_automatic_restart
+4.8.2 Parada de protección de seguridad y reinicio automático
+
+# Parada de protección de seguridad y reinicio automático
+
+Un ejemplo básico de dispositivo de parada de protección de seguridad es un interruptor de puerta que detiene el robot cuando se abre la puerta. La configuración de esta función es la siguiente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_safety_input_items/enabling_device_input_option
+4.8.3 Entrada de Enabling Device (Option)
+
+# Entrada de Enabling Device (Option)
+
+El usuario puede conectar una interfaz de entrada de dispositivo de habilitación mediante un interruptor de habilitación de 3 posiciones.
+
+El robot empieza a moverse cuando el interruptor de habilitación de 3 posiciones está en la posición de funcionamiento (posición intermedia). Cuando el usuario suelta el interruptor o lo presiona a fondo, este queda en la posición de no funcionamiento y el brazo robótico no se mueve.
+
+El fabricante no suministra el Enabling Device; el usuario puede utilizarlo de forma opcional si lo desea. La configuración de esta función es la siguiente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_general_dio
+4.9 Configuración de las E/S digitales de uso general
+
+# Configuración de las E/S digitales de uso general
+
+Todas las Digital I/O pueden utilizarse como E/S digitales de uso general. Si desea utilizar otros equipos externos con el robot, debe conectarlos a las E/S de la caja de control del robot.
+
+Las E/S digitales de uso general pueden utilizarse para configurar dispositivos como relés o sistemas PLC.
+
+En este tipo de configuración, las salidas se mantienen siempre en LOW si el programa no está en ejecución. En los siguientes subapartados se muestran algunos ejemplos.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_general_dio_items/electric_load_control_with_digital_output
+4.9.1 Control de una carga con una salida digital
+
+# Control de una carga con una salida digital
+
+Este método permite controlar una carga con una salida digital. La configuración es la siguiente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_general_dio_items/control_of_digital_input_with_a_button
+4.9.2 Control de una entrada digital con un botón
+
+# Control de una entrada digital con un botón
+
+Este método permite conectar un botón sencillo a una entrada digital. La configuración es la siguiente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_general_dio_items/communication_with_other_system_or_plc
+4.9.3 Comunicación con otros equipos o PLC
+
+# Comunicación con otros equipos o PLC
+
+Si se utiliza un GND común y el equipo es compatible con PNP, las E/S digitales pueden configurarse para comunicarse con otros equipos. La configuración es la siguiente.
+
+[Figura]
+
+[CONSEJO]
+Las especificaciones técnicas detalladas y los ejemplos de cableado se incluyen en el apéndice D.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_general_aio
+4.10 Configuración de las E/S analógicas de uso general
+
+# Configuración de las E/S analógicas de uso general
+
+Para obtener una alta fiabilidad, se recomienda lo siguiente.
+
+- Utilice el GND analógico más cercano a la E/S.
+- Utilice el mismo GND para el equipo y la caja de control del robot. Las E/S analógicas no están aisladas de la caja de control del robot.
+- Utilice cables apantallados o de par trenzado. Conecte el apantallamiento al GND del terminal Power(J12).
+
+| Terminal | Parámetro | Mínimo | Típico | Máximo | Unidad |
+| Entrada en modo de tensión |
+| AIx - AG | Tensión | 0 | - | 10 | V |
+| AIx - AG | Resolución | - | 16 | - | bits |
+| Salida en modo de tensión |
+| AOx – AG | Tensión | 0 | - | 10 | V |
+| AOx – AG | Resolución | - | 16 | - | bits |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_general_aio_items/analog_output
+4.10.1 Salida analógica
+
+# Salida analógica
+
+La salida analógica puede utilizarse como entrada de control de velocidad de una cinta transportadora. La configuración es la siguiente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_general_aio_items/analog_input
+4.10.2 Entrada analógica
+
+# Entrada analógica
+
+El valor de salida de un sensor analógico puede utilizarse como entrada analógica. La configuración es la siguiente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_general_aio_items/lcd_status_display
+4.10.3 Descripción de la pantalla LCD de estado
+
+# Descripción de la pantalla LCD de estado
+
+[Figura]
+
+1. Cuadro de aviso (1): cuadro de aviso sobre el estado del sistema.
+
+- Please Wait: indica que el PC interno de la caja de control no está listo.
+
+- default: indica que el PC interno de la caja de control está listo.
+2. Cuadro de aviso (2): cuadro de aviso sobre el movimiento y el estado del robot.
+3. Iconos de movimiento: indican el estado de
+freno bloqueado ( [Figura] ) o
+liberado ( [Figura] ),
+reproducción ( [Figura] ) o
+parada ( [Figura] ),
+colisión ( [Figura] ) o
+seguridad ( [Figura] ).
+
+4. Consumo de energía: indica el consumo total de energía en vatios (W).
+5. Información de versión del sistema: muestra la versión del sistema.

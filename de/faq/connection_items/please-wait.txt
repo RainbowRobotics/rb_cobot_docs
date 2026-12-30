@@ -1,0 +1,96 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/please-wait
+
+# Bleibt bei „Please Wait“ stehen
+
+Das LCD der Steuerbox zeigt dauerhaft „Please Wait“ an und es geht nicht weiter. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Leuchte des Hauptschalters
+
+Sehen Sie nach, ob der Hauptschalter an der Oberseite der Steuerbox leuchtet.
+
+### Wenn der Schalter nicht leuchtet
+
+Der interne PC ist möglicherweise nicht eingeschaltet.
+
+1. Drücken Sie den Hauptschalter an der Oberseite, um ihn einzuschalten. Bei manchen Modellen muss dieser Schalter nach dem Einschalten an der Unterseite gesondert gedrückt werden.
+
+[Abbildung: Hauptschalter an der Oberseite. Das Hochfahren ist abgeschlossen, wenn das LCD von „Please Wait“ zu „default“ wechselt.]
+
+2. Warten Sie, bis das LCD zu „default“ oder zum Namen der Arbeitsdatei wechselt.
+
+### Wenn der Schalter leuchtet
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Dauer des Hochfahrens
+
+Warten Sie etwa 10 Minuten und prüfen Sie, ob das LCD zu „default“ oder zum Namen der Arbeitsdatei wechselt.
+
+Nach dem Einschalten zeigt das LCD „Please Wait“ an, während der interne PC hochfährt, und wechselt zu „default“ oder zum Namen der Arbeitsdatei, sobald er bereit ist. Dies kann einige Minuten dauern.
+
+### Wenn die Anzeige nach einiger Zeit wechselt
+
+Die Steuerbox fährt hoch, braucht aber lange.
+
+1. Sie können sie weiter verwenden.
+2. Dauert es deutlich länger als früher, müssen möglicherweise die interne Batterie oder das Speichermedium überprüft werden.
+
+### Wenn „Please Wait“ stehen bleibt
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Hochfahren ohne USB- und LAN-Kabel
+
+Prüfen Sie, ob die Steuerbox hochfährt, wenn Sie alle USB- und LAN-Kabel abziehen und sie wieder einschalten.
+
+[Schalten Sie die Stromversorgung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down), ziehen Sie die Kabel ab, warten Sie einen Moment und schalten Sie wieder ein.
+
+### Wenn sie hochfährt
+
+Die Ursache ist möglicherweise ein angeschlossenes Peripheriegerät oder ein Kabel.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+2. Schließen Sie nur ein Kabel an und schalten Sie wieder ein.
+3. Schließen Sie die Kabel auf dieselbe Weise einzeln nacheinander an, bis Sie das verursachende Gerät oder Kabel gefunden haben, und entfernen Sie es.
+
+### Wenn sich nichts ändert
+
+Siehe [Startbildschirm an einem Monitor prüfen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/boot-monitor). Wenn Sie keinen Monitor haben, gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Was unmittelbar davor geschah
+
+Folgen Sie den Schritten, die zu dem passen, was unmittelbar vor dem Problem geschah.
+
+### Wenn die Steuerbox lange ausgeschaltet war oder der Strom ausgefallen ist
+
+Die Batterie, die die Einstellungen des internen PCs speichert, ist möglicherweise leer.
+
+VORSICHT
+
+Dies kann bei älteren Steuerboxen (CB02, CB03) vorkommen.
+
+1. Schließen Sie eine Tastatur an einen USB-Port der Steuerbox an.
+2. Drücken Sie F1 und prüfen Sie, ob sich die LCD-Anzeige ändert.
+3. Ändert sich die LCD-Anzeige nicht, drücken Sie F10, um zu speichern und zu beenden. Ändern Sie keine anderen Einstellungen.
+4. Prüfen Sie, ob das LCD zu „default“ oder zum Namen der Arbeitsdatei wechselt.
+5. Auch wenn die Steuerbox hochfährt, kann dasselbe Problem bei jedem Einschalten erneut auftreten. Muss die interne Batterie ausgetauscht werden, beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn Sie die Software aktualisiert haben
+
+Das Update wurde möglicherweise nicht normal abgeschlossen.
+
+Schalten Sie die Stromversorgung nicht wiederholt aus und ein. Teilen Sie uns mit, auf welche Version Sie aktualisiert haben. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn nichts Besonderes vorgefallen ist
+
+Das interne Speichermedium, die Platine und die Kommunikationskabel müssen überprüft werden.
+
+Senden Sie ein Foto des LCDs und teilen Sie uns mit, ob die Schalterlampe leuchtete und der Lüfter zu hören war. Geben Sie die Seriennummern von Roboterarm und Steuerbox an. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-boot-q2).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

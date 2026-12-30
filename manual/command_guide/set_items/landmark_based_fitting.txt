@@ -1,0 +1,130 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/landmark_based_fitting
+
+# Landmark based Fitting
+
+[Figure]
+
+This function automatically calculates and applies an offset to the robot's trajectory based on three user-defined landmarks.
+
+For reference points, input the teaching information defined initially during direct teaching. For current landmarks, input the positional information acquired through sensors, such as vision systems.
+
+## 1. Details
+
+### 1.1 Function and settings
+
+[Figure: Landmark-based Fitting settings window of Set]
+
+Landmark-based Fitting automatically corrects a robot path taught earlier to match the current position of the workpiece.
+
+Even if the position or angle of the workpiece changes, the whole path is transformed automatically using the reference points (Landmarks) you specify, so you can do the same work without teaching the path again.
+
+[Figure: Function list of Landmark-based Fitting]
+
+Function list:
+
+- **off**: Disables Landmark-based Fitting
+- **L type Move**: Applies fitting only to L-type motions
+- **L & J type Move**: Applies fitting to both Move L and Move J
+- **J type Move**: Applies fitting only to Move J-type motions
+
+**Tolerance (mm)**: If the difference between the current landmarks and the reference landmarks is more than the value entered, a fitting failure warning is raised.
+
+### 1.2 Steps
+
+- **Step1**: Teach the reference Landmark points
+- **Step2**: Teach the current Landmark points
+- **Step3**: Calculate the coordinate transformation
+
+The translation, rotation and tilt of the plane are calculated.
+- **Step4**: Correct the whole path automatically
+
+The calculated transformation is applied to the whole existing program.
+
+Therefore, you can run a motion that matches the current workpiece position without teaching the program again.
+
+### 1.3 Application examples
+
+**Application example 1. Jig position change**
+
+- The robot path has been taught at the existing Jig position
+- The Jig is replaced and its position moves slightly
+- Measure the Landmarks again
+- The whole existing program is corrected automatically
+- → You can work without teaching again
+
+**Application example 2. Vision-based Pick & Place**
+
+- A camera detects the product position
+- The product position is different each time
+- The path is corrected automatically based on the detected Landmarks
+- → Flexible automation is possible
+
+**Application example 3. Welding/dispensing work**
+
+- The product comes in slightly rotated
+- The path rotation is corrected based on the Landmarks
+- → An accurate path can be maintained
+
+Precautions for use
+
+- We recommend placing the Landmarks far enough apart from each other.
+
+- If the Landmarks are too close together, the correction may be less accurate.
+
+- If the Landmark measurement error is large, the error of the whole path may also increase.
+
+- Deformation of the workpiece itself cannot be corrected.
+
+Example 1029
+
+## 2. Try it: Correct the path for a moved workpiece
+
+Follow the steps above with one square path. Make the path with the reference landmarks, then check how it changes when the workpiece is moved or rotated.
+
+### 2.1 Make the landmarks and the path
+
+[Figure: 3 reference landmarks and the square trajectory]
+
+Create 3 reference landmarks (white), My_p1, My_p2 and My_p3, and a square trajectory.
+
+[Figure: Comparison of the trajectories of the reference landmarks (white) and the current landmarks (black)]
+
+- **Reference landmarks (white)**: My_p1, My_p2, My_p3
+- **Current landmarks (black)**: My_p11, My_p22, My_p33
+
+The square taught based on the 3 reference landmarks (white) is automatically recalculated to a new position and angle (black) according to the position change of the 3 current landmarks.
+
+### 2.2 When the workpiece is moved
+
+[Figure: White square taught with the reference landmarks]
+[Figure: Black square corrected with the current landmarks]
+
+The square taught based on the 3 reference landmarks (white) is automatically recalculated to a new position and angle (black) according to the position change of the 3 current landmarks.
+
+[Figure: Application video 1]
+
+[Figure: Application video 2]
+
+- **Video 1**: Square taught based on the 3 reference landmarks (white): before applying the landmarks
+- **Video 2**: New position and angle calculated automatically from the position change of the 3 current landmarks (black): after applying the landmarks, corrected automatically
+
+### 2.3 When the workpiece is rotated 30 degrees
+
+[Figure: Landmark positions before and after the 30-degree rotation]
+
+After rotating the workpiece about 30 degrees, teach again the 3 current landmarks that correspond to the existing reference landmark positions.
+
+As a result, the same work trajectory as before the rotation is made automatically even with the workpiece rotated.
+
+- **Reference landmarks**: My_p1, My_p2, My_p3
+- **Current landmarks**: My_p111, My_p222, My_p333
+
+[Figure: Workpiece rotated about 30 degrees and the square trajectory]
+
+[Figure: Application video]
+
+After rotating the workpiece about 30 degrees, teach again the 3 current landmarks that correspond to the existing reference landmark positions.
+
+As a result, the same work trajectory as before the rotation is made automatically even with the workpiece rotated. (30-degree rotation)
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting).

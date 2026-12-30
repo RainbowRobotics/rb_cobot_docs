@@ -1,0 +1,145 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm
+
+# Kommunikation mit externen Geräten schlägt fehl
+
+Der Roboter kann nicht mit einer SPS, einem PC oder einem anderen externen Gerät kommunizieren. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Kommunikationskabel und Lampen am LAN-Port
+
+Sehen Sie nach, ob das Kommunikationskabel an der Steuerbox und am externen Gerät eingesteckt ist und die Lampen am LAN-Port leuchten.
+
+### Wenn die Lampen aus sind oder nur auf einer Seite leuchten
+
+Das LAN-Kabel ist möglicherweise nicht richtig angeschlossen.
+
+1. Ziehen Sie das LAN-Kabel an der Steuerbox und am anderen Gerät ab und stecken Sie es wieder ein, bis es einrastet.
+
+[Abbildung: Verbinden Sie den LAN-Port des Routers direkt mit dem LAN-Port der Steuerbox.]
+
+2. Prüfen Sie, ob die Lampen der LAN-Ports an beiden Enden leuchten. Ist eine davon aus, ist das Kabel möglicherweise nicht verbunden.
+
+3. Prüfen Sie, dass das Kabel nicht geknickt oder gequetscht und die Rastnase nicht abgebrochen ist.
+
+4. Versuchen Sie es an einem anderen Port des Routers oder Hubs. Ändert sich nichts, versuchen Sie ein anderes LAN-Kabel.
+
+### Wenn Sie ein RS232/485-Kabel verwenden
+
+Prüfen Sie die Verdrahtung des seriellen Kommunikationskabels.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Prüfen Sie, dass die Leitungen nicht vertauscht sind: bei RS485 die beiden Signalleitungen (A, B), bei RS232 Senden (TX) und Empfangen (RX).
+
+3. Prüfen Sie, dass sich keine Leitung aus ihrer Klemme gelöst hat und keine Schraube locker ist.
+
+[Abbildung: Klemmenanordnung der Steuerbox]
+
+4. Prüfen Sie, ob die GND-Anschlüsse beider Geräte verbunden sind.
+
+5. Prüfen Sie, ob Einstellungen wie die Baudrate an beiden Geräten gleich sind.
+
+### Wenn die Lampen leuchten
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Ping-Antwort
+
+Senden Sie vom externen Gerät einen Ping an die IP der Steuerbox und prüfen Sie, ob eine Antwort kommt.
+
+Geben Sie unter Windows in der Eingabeaufforderung „ping (IP der Steuerbox)“ ein. Sie können auch Ping Test unter Setup > Socket/Serial verwenden.
+
+### Wenn keine Antwort kommt
+
+Möglicherweise besteht keine Netzwerkverbindung.
+
+1. Prüfen Sie die IP der Steuerbox unter Setup > Socket/Serial. Die Standard-IP ist 10.0.2.7.
+
+[Abbildung: Prüfen Sie die IP der Steuerbox unter Setup > Socket/Serial.]
+
+2. Stellen Sie die ersten drei Zahlen der IP-Adressen an beiden Geräten gleich ein.
+
+[Abbildung: Stellen Sie die ersten drei Zahlen wie beim Router ein und die letzte auf eine nicht belegte Zahl.]
+
+3. Prüfen Sie erneut mit einem Ping.
+
+### Wenn eine Antwort kommt
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Kommunikationsart
+
+Folgen Sie den Schritten für die von Ihnen verwendete Kommunikationsart.
+
+### Wenn Sie Modbus TCP verwenden
+
+Möglicherweise stimmen die Server-/Client-Rollen, der Port oder die Adressen nicht überein.
+
+1. Stellen Sie die SPS als Client (Master) ein. Der Roboter ist der Server (Slave).
+
+[Abbildung: Wie in der unteren Abbildung ist der Roboter der Server (Slave) und die SPS der Client (Master).]
+
+2. Stellen Sie als IP die IP der Steuerbox und als Port 502 ein.
+
+[Abbildung: Beispiel für die Einstellungen eines Client-Programms. Geben Sie die IP der Steuerbox und Port 502 ein.]
+
+3. Vergleichen Sie die gelesenen und geschriebenen Adressen mit der Adresstabelle im Handbuch.
+
+Zugehörige Handbuchseiten: [Modbus-Server](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server)
+
+### Wenn Sie eine andere Kommunikationsart verwenden (MC, XGT, S7, ProfiNet usw.)
+
+Die Einstellungen dieser Kommunikationsart müssen überprüft werden.
+
+Teilen Sie uns Hersteller und Modell der SPS, die Kommunikationsart und den Verbindungsaufbau mit. Im Menü „Beispiele“ des Handbuchs finden Sie zu jeder Kommunikationsart ein Beispiel. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn Sie Sockets oder externe Steuerskripte verwenden
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Laufendes Programm auf dem Tablet
+
+Prüfen Sie, ob auf dem Tablet ein Programm läuft.
+
+### Wenn ein Programm läuft
+
+Ein Teach-Programm und die externe Steuerung können nicht gleichzeitig verwendet werden.
+
+1. Stoppen Sie das Programm auf dem Tablet.
+2. Senden Sie den Befehl vom externen Gerät erneut.
+
+### Wenn kein Programm läuft
+
+Gehen Sie zu Prüfung 5.
+
+## Prüfung 5. Welche Befehle nicht funktionieren
+
+Prüfen Sie, ob nur einige Befehle nicht funktionieren oder gar keiner.
+
+### Wenn nur einige Befehle nicht funktionieren
+
+Die Version der Steuerbox unterstützt diesen Befehl möglicherweise nicht.
+
+1. Prüfen Sie die Softwareversion auf dem Hauptbildschirm der RB UI.
+
+[Abbildung: Versionen auf dem Hauptbildschirm. System ist die Version der Steuerbox, UI die Version der App.]
+
+2. Aktualisieren Sie die Software und prüfen Sie erneut.
+
+Zugehörige Handbuchseiten: [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+### Wenn kein Befehl funktioniert
+
+Port oder Befehlsformat müssen überprüft werden.
+
+1. Senden Sie einen Beispielbefehl aus dem Handbuch genau so, wie er dort steht.
+2. Funktioniert auch das Beispiel nicht, kopieren Sie den gesendeten Befehl und die empfangene Antwort und beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+Zugehörige Handbuchseiten: [API für externe Skriptsteuerung](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#external-comm-line).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

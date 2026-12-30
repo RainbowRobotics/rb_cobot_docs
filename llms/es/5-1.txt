@@ -1,0 +1,859 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/start/control_box_on_off
+5.1 Encendido y apagado de la caja de control del robot
+
+# Encendido y apagado de la caja de control del robot
+
+PRECAUCIÓN
+
+- Nuestras cajas de control funcionan con CA 100~240V monofásica (50~60Hz) o CC 48V.
+
+La caja de control del robot se enciende y se apaga de la siguiente manera.
+
+- Encendido de la caja de control
+
+1. Accione el interruptor de alimentación de CA/CC de la parte inferior de la caja de control para suministrar alimentación de CA/CC.
+2. Pulse el interruptor de alimentación principal de la parte superior de la caja de control para encender la alimentación principal.
+3. En la pantalla LCD de la caja de control del robot aparece "Please Wait". Esto indica que la caja de control está en la fase inicial de arranque.
+4. Cuando la caja de control está lista para su uso, el mensaje de la pantalla LCD cambia a "default".
+
+- Apagado de la caja de control
+- Mantenga pulsado el interruptor principal de la parte superior de la caja de control para apagarla.
+
+     [Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/start/tablet_pc
+5.2 Encendido de la tablet PC
+
+# Encendido de la tablet PC
+
+PRECAUCIÓN
+
+- Compruebe que la tablet PC esté conectada a la caja de control y ejecute la aplicación suministrada por el fabricante.
+
+            No realice operaciones innecesarias en la pantalla mientras el sistema se está iniciando. Podrían producirse problemas en el sistema.
+
+Si ha elegido la opción de tablet PC para la caja de control que ofrece el fabricante, se suministran la tablet PC y la funda que se muestran a continuación.
+
+Para encender la tablet PC, pulse el botón de encendido situado en la parte superior izquierda.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/start_user_guide
+5.3 Guía de inicio para el usuario
+
+# Guía de inicio para el usuario v240227
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/start_user_guide_items/installing_the_robot
+5.3.1 Instalación del robot
+
+# Instalación del robot
+
+## 1. Instalación del robot
+
+1. Después de desembalar el robot, colóquelo alineado con la posición de los orificios de los pernos que lo fijarán.
+
+[Figura]
+
+2. Fije el robot con la llave y los pernos suministrados.
+
+[Figura]
+
+[ADVERTENCIA]
+
+1. Al fijar el robot, compruebe que los pernos estén bien apretados para que no se aflojen.
+2. Instale el robot sobre una superficie sólida que pueda soportar su peso y la carga que se genera durante su funcionamiento.
+3. Compruebe que la superficie de instalación del robot esté completamente en contacto con la superficie de la base.
+4. No desmonte nunca por su cuenta los pernos montados en el robot. Antes de poner en funcionamiento el brazo robótico, compruebe que todos los pernos estén bien apretados.
+5. Utilizar el robot con los pernos desmontados o instalar soportes u otros componentes en la zona de montaje de los pernos puede dañar el producto o afectar gravemente a la seguridad.
+
+## 2. Conexión de la caja de control
+
+Conecte los cables incluidos en los componentes a los conectores correspondientes de la parte inferior de la caja de control.
+
+[CONSEJO]
+※ El aspecto de la caja de control puede variar según las especificaciones del robot.
+
+[Figura]
+
+1. **Cable de alimentación de CA**
+
+Conecte el cable de alimentación de CA en la posición correcta de la caja de control. **(AC Power)**
+- La alimentación debe ser monofásica de **CA 220/110V**.
+
+[Figura]
+
+2. **Interfaz de parada de emergencia/jog (macho)**
+
+Conecte la interfaz de parada de emergencia/jog en la posición correcta de la caja de control y gírela en sentido horario para apretarla. (**E-STOP/JOG**)
+
+[Figura]
+
+3. **Cable de conexión entre el robot y la caja de control (macho)**
+
+Conecte el cable de conexión entre el robot y la caja de control (macho) en la posición correcta de la caja de control. (ROBOT)
+
+[Figura]
+
+4. **Cable de conexión entre el robot y la caja de control (hembra)**
+
+Conecte el cable de conexión entre el robot y la caja de control (hembra) en la posición correcta del robot.
+- **Al enchufar el cable, preste atención a la dirección de los pines.**
+
+[Figura]
+
+PRECAUCIÓN
+
+- No desconecte el cable de alimentación de CA, el cable de conexión entre el robot y la caja de control, el conector de la tablet PC, etc., mientras el robot esté encendido.
+
+- La alimentación de CA debe estar conectada a tierra.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/start_user_guide_items/operating_the_robot
+5.3.2 Manejo del robot
+
+# Manejo del robot
+
+## 1. Encendido
+
+1. Encienda el interruptor de alimentación de CA de la caja de control.
+
+[Figura]
+
+2. Pulse el botón de encendido de la parte superior de la caja de control para arrancar el PC principal.
+
+※ Mientras arranca el PC principal, en el panel LCD se muestra “Please Wait”. Cuando el PC principal está listo para funcionar, se muestra “default” (o el nombre del archivo de programa básico).
+
+[Figura]
+
+3. Desbloquee el interruptor de emergencia de la interfaz de parada de emergencia/jog girándolo en sentido horario.
+
+[Figura]
+
+4. Conecte la tablet PC a la caja de control.
+
+[Figura]
+
+## 2. Conexión de la UI con el robot
+
+1. Pulse la aplicación “Rainbow-RB” de la consola para ejecutar la UI.
+
+[Figura]
+
+Desde los tres (3) menús de la pantalla principal se accede a las tres etapas: crear los movimientos del robot (Make), ponerlo en movimiento (Play) y configurar el entorno de trabajo (Set-up).
+
+2. Pulse el botón “Make”.
+
+[Figura]
+
+3. Pulse el icono del recuadro rojo que se muestra en la imagen.
+
+[Figura]
+
+4. Cuando aparezca la pantalla Robot State, pulse el botón “Connect” para conectar la caja de control y la tablet PC.
+
+[Figura]
+
+PRECAUCIÓN
+
+- Antes de intentar la conexión, compruebe que la caja de control esté encendida y que el interruptor de parada de emergencia esté desbloqueado. Si la caja de control no está encendida, “Device Off” se ilumina en rojo y se vuelve a la pantalla anterior.
+
+5. Cuando la conexión con el robot es correcta, el indicador LED del recuadro rojo cambia a verde, como se muestra en la imagen.
+
+[Figura]
+
+[CONSEJO]
+※ Si tiene problemas de conexión de red, consulte [5.3.3, 1. Problemas de conexión de red](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/start_user_guide_items/appendix_troubleshooting#_1-network-connection-issues).
+
+[Figura]
+
+6. Pulse “Control” para manejar físicamente el robot.
+
+Al pulsar el botón “Control”, el brazo robótico se inicializa y queda en un estado en el que puede controlarse.
+
+En ese momento se liberan los frenos de las articulaciones y el brazo robótico emite sonidos de forma secuencial.
+
+[Figura]
+
+[CONSEJO]
+※ Si tiene problemas al activar el robot, consulte [5.3.3, 2. Problemas de activación](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/start_user_guide_items/appendix_troubleshooting#_2-activation-issues).
+
+[Figura]
+
+7. Todos los indicadores LED deben estar en verde (de lo contrario, se muestra un código de error); a continuación, pulse el botón “Close”.
+
+[Figura]
+
+8. Pulse “Real Robot” en el recuadro rojo que se muestra en la imagen.
+
+El modo “Real Robot” mueve no solo el robot de la pantalla de la UI, sino también el robot real.
+
+[Figura]
+
+9. Cuando aparezca el mensaje, pulse el botón “Yes”.
+
+[Figura]
+
+10. Puede mover el robot con el jog del recuadro rojo que se muestra en la imagen. Para obtener más información, consulte el manual de usuario.
+
+[Figura]
+
+[ADVERTENCIA]
+
+1. Al mover el robot con la interfaz de parada de emergencia/jog, compruebe antes que no haya obstáculos ni personas alrededor.
+
+## 3. Apagado
+
+1. Pulse el icono del recuadro rojo que se muestra en la imagen.
+
+[Figura]
+
+2. Pulse “Powerdown” para apagar el robot. En ese momento se accionan los frenos de las articulaciones y el brazo robótico emite sonidos de forma secuencial.
+
+[Figura]
+
+3. Pulse el botón “Disconnect”.
+
+[Figura]
+
+※ Si desea apagar el robot y la UI al mismo tiempo, pulse el botón de encendido de la parte inferior derecha y, a continuación, el botón UI+Robot Shut Down.
+
+[Figura]
+[Figura]
+
+4. Mantenga pulsado el botón de encendido de la parte superior de la caja de control durante más de 3 segundos para apagar el PC principal.
+
+[Figura]
+
+5. Pulse el interruptor de alimentación de CA de la parte inferior de la caja de control para cortar la alimentación.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/start_user_guide_items/appendix_troubleshooting
+5.3.3 Apéndice (resolución de problemas)
+
+# Apéndice (resolución de problemas)
+
+## 1. Problemas de conexión de red
+
+1. Desconecte el cable USB-C conectado a la tablet.
+
+[Figura]
+
+2. Vaya a ‘Developer options’ en los ajustes de la tablet. Si no aparece, actívelo primero siguiendo la [5.4.1 Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting_items/android_tablet_settings_for_using_rainbow_ui).
+
+[Figura]
+
+3. Si la depuración USB (USB debugging) está activada, desactívela.
+
+[Figura]
+
+4. Vaya a la sección de depuración, en la parte inferior, y seleccione Revoke USB debugging authorizations.
+
+[Figura]
+
+5. Pulse el botón “OK”.
+
+[Figura]
+
+6. Vuelva a activar la función USB debugging.
+
+[Figura]
+
+7. Pulse el botón "OK" y vuelva a conectar el cable USB-C.
+
+[Figura]
+
+8. Pulse el botón “Allow”.
+
+[Figura]
+
+9. Marque la casilla “Always allow from the computer” y pulse el botón “Allow”.
+
+[Figura]
+
+10. Desconecte y vuelva a conectar el cable USB-C de la tablet.
+
+[Figura]
+
+11. Pulse el botón “Allow”.
+
+[Figura]
+
+※ Si el problema persiste, póngase en contacto con **Rainbow Robotics.**
+
+## 2. Problemas de activación
+
+### a. Si aparece el código de error A2
+
+[Figura]
+
+1. Compruebe si está pulsado el interruptor de la interfaz de parada de emergencia/jog.
+2. Compruebe que los cables de conexión entre el robot y la caja de control estén bien enchufados.
+
+### b. Si aparece el código de error A4
+
+[Figura]
+
+1. Compruebe que el cable que conecta el robot y la caja de control esté bien conectado.
+
+### c. Si aparece el código de error A12
+
+[Figura]
+
+1. Compruebe que los puentes de cortocircuito estén insertados en las zonas EMO y PRS del bloque de terminales.
+
+### d. Si aparece el código de error A53
+
+[Figura]
+
+1. Compruebe que los puentes de cortocircuito estén insertados en las zonas del fusible y de la alimentación externa del bloque de terminales.
+2. Compruebe si el fusible está fundido.
+
+### e. Si aparece el código de error A93
+
+[Figura]
+
+1. Compruebe que los puentes de cortocircuito estén insertados en las zonas HSS y SSS del bloque de terminales.
+
+[CONSEJO]
+※ Si el problema persiste, póngase en contacto con Rainbow Robotics Inc.
+
+※ Si aparece cualquier otro código de error, consulte el manual de usuario.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting
+5.4 Configuración de la tablet Android
+
+# Configuración de la tablet Android v7.4
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting_items/android_tablet_settings_for_using_rainbow_ui
+5.4.1 Configuración básica de la tablet Android para usar Rainbow UI
+
+# Configuración básica de la tablet Android para usar Rainbow UI
+
+PRECAUCIÓN
+
+- Antes de utilizar el programa de UI de Rainbow Robotics para tablet Android, es necesario realizar los siguientes ajustes en la tablet.
+
+- La siguiente captura de pantalla puede variar según el fabricante de la tablet Android y la versión del sistema operativo.
+
+1. Abra los Ajustes (Settings) de Android.
+
+[Figura]
+
+2. Si la pestaña “Developer Options” no aparece en los ajustes de la tablet, siga los pasos 3~4. Si las opciones de desarrollador ya están activadas, puede omitir los pasos 3~4.
+
+[Figura]
+
+3. Vaya a “About tablet” -> “Software information”.
+
+[Figura]
+
+4. Pulse varias veces (7 o más) “Build number” en la información de la tablet.
+
+[Figura]
+
+5.	Debajo de “About tablet” aparecerá el menú “Developer option”, como se muestra a continuación.
+
+[Figura]
+
+6.	Active “USB Debugging” en “Developer Options”.
+
+[Figura]
+
+7.	Ejecute el APK distribuido por Rainbow Robotics para instalar el programa de UI en la tablet.
+
+8. Vaya a “Developer Options” – Network – “Default USB Configuration” y configure el USB como “MIDI”.
+
+[Figura]
+
+[Figura]
+
+9. Al conectar por primera vez la tablet Android y la caja de control del robot (con un cable USB), aparece el mensaje **‘Allow USB debugging?’**.
+
+Marque 'Always allow from this computer' y pulse '_Allow_'.
+
+A continuación, es necesario desconectar y volver a conectar físicamente el cable USB una vez.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting_items/how_to_resolve_usb_connection_failure
+5.4.2 Cómo resolver los fallos de conexión USB
+
+# Cómo resolver los fallos de conexión USB
+
+PRECAUCIÓN
+
+Si falla la conexión USB, siga estos pasos para resolver el problema.
+
+[Figura]
+
+1.	Desactive “USB debugging”, vuelva a activarlo y pulse “OK” en el mensaje que aparece en la parte inferior de la pantalla.
+
+[Figura]
+
+2.	Busque y pulse “Default USB configuration” y, en la pantalla siguiente, seleccione “MIDI”. Si ya está en “MIDI”, seleccione otra opción y vuelva a cambiarla a “MIDI”.
+
+[Figura]
+
+[Figura]
+
+3.	Desconecte y vuelva a conectar el cable USB de la consola y repita el paso 1 dos o tres veces. Con ello debería establecerse la conexión.
+
+4.	Si el problema persiste, ejecute “Revoke USB debugging authorizations” y repita los pasos 1 a 3. También puede probar con otro cable USB. Si ninguno de estos métodos resuelve el problema, póngase en contacto con el equipo de soporte técnico de Rainbow Robotics.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_usb
+5.5 Conexión de la UI (USB)
+
+# Uso del programa de UI mediante conexión USB
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_usb_items/usb_connection_setup_procedure
+5.5.1 Procedimiento de configuración de la conexión USB
+
+# Procedimiento de configuración de la conexión USB
+
+(1) En la tablet, configure las opciones de desarrollador (Developer Options), USB debugging y la configuración USB predeterminada (MIDI). Para saber cómo configurarlas, consulte la [5.4.1 Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting_items/android_tablet_settings_for_using_rainbow_ui).
+
+(2)	Conecte la tablet y la caja de control con un cable USB A a C.
+
+(3)	Seleccione ‘Allow’ en el mensaje ‘Allow access to tablet data’.
+
+[Figura]
+
+(4)	Al conectar por primera vez la tablet y la caja de control, marque ‘Always allow on this computer’ en el mensaje ‘Allow USB Debugging?’ y, a continuación, seleccione ‘Allow’.
+
+(5)	Desconecte de la tablet el cable USB A a C y vuelva a conectarlo.
+
+    (6)	Ejecute la UI de Rainbow Robotics y pulse el icono de conexión de la esquina superior derecha. (
+     [Figura]
+    )
+
+[Figura]
+
+(7)	Configure el modo de conexión de la tablet como ‘USB connection’.
+
+[Figura]
+
+(8) Después de confirmar que la caja de control no está en estado Please Wait, pulse el botón de conexión para conectar la caja de control y la UI.
+
+[Figura]
+
+(9) Si (8) falla, cierre el proceso de la UI y repita los pasos (5) a (8).
+
+(10) Confirme que se ha conectado correctamente a la caja de control. Si las versiones de la UI y de la caja de control son diferentes, aparece un mensaje de aviso. No supone ningún problema para el uso.
+
+[Figura]
+
+[Actualización del software]
+Para igualar las versiones de software de la UI y de la caja de control, consulte la [13.1 Actualización del sistema](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update). Las actualizaciones del sistema deben realizarse siempre mediante una conexión USB.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_wifi
+5.6 Conexión de la UI (Wi-Fi)
+
+# Uso del programa de UI mediante conexión Wi-Fi
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_wifi_items/tcp_ip_ui_connection_setup_procedure
+5.6.1 Procedimiento de configuración de la conexión Wireless UI
+
+# Procedimiento de configuración de la conexión de la UI por TCP/IP
+
+- Conexión de la UI por TCP/IP mediante Wi-Fi con la tablet
+
+(1)	Conecte con un cable el puerto LAN de la caja de control y el puerto LAN del router Wi-Fi.
+
+(2)	Conecte la tablet al Wi-Fi emitido por el router y compruebe el rango de IP.
+
+Ej.) Si la dirección IP asignada a la tablet es 111.222.333.☆, el rango de IP del Wi-Fi es 111.222.333. En este caso, ☆ es un ‘número aleatorio inferior a 254 y distinto de 1’ que el router ha asignado a la tablet.
+
+(3)	Mediante la conexión USB, configure la dirección IP de la caja de control para que coincida con el rango de IP del Wi-Fi.
+
+Ej.) 111.222.333.★; en este caso, la última cifra ★ debe ser ‘un número natural cualquiera inferior a 254, distinto de 1 y de ☆’.
+
+(4)	Configure la máscara de subred (subnet mask) como 255.255.255.0.
+
+(5)	Configure el gateway.
+
+Ej.) 111.222.333.1; el gateway utiliza la dirección 1 del rango de IP.
+
+(6)	Seleccione el modo de conexión TCP/IP. Introduzca la dirección IP de la caja de control y pulse el botón de conexión.
+
+(7)	Si (6) falla, revise el proceso anterior.
+
+- Conexión de la UI por TCP/IP mediante Wi-Fi con un PC Windows
+
+(1)	Conecte con un cable el puerto LAN de la caja de control y el puerto LAN del router Wi-Fi.
+
+(2)	Conecte la tablet al Wi-Fi emitido por el router y compruebe el rango de IP.
+
+Ej.) Si la dirección IP asignada a la tablet es 111.222.333.☆, el rango de IP del Wi-Fi es 111.222.333. En este caso, ☆ es un ‘número aleatorio inferior a 254 y distinto de 1’ que el router ha asignado a la tablet.
+
+(3)	Mediante la conexión USB, configure la dirección IP de la caja de control para que coincida con el rango de IP del Wi-Fi.
+
+Ej.) 111.222.333.★; en este caso, la última cifra ★ debe ser ‘un número natural cualquiera inferior a 254, distinto de 1 y de ☆’.
+
+(4)	Configure la máscara de subred (subnet mask) como 255.255.255.0.
+
+(5)	Configure el gateway.
+
+Ej.) 111.222.333.1; el gateway utiliza la dirección 1 del rango de IP.
+
+(6)	Seleccione el modo de conexión TCP/IP. Introduzca la dirección IP de la caja de control y pulse el botón de conexión.
+
+(7)	Si (6) falla, revise el proceso anterior.
+
+## 1. Configuración de la dirección IP (UI en tablet con Android OS)
+
+- Se recomienda utilizar un router por robot (1:1).
+
+(1)	Conecte el router directamente a la caja de control, como se muestra a continuación. (recomendado)
+
+[Figura]
+
+(2)	Conecte la tablet al Wi-Fi del router.
+(En este documento, el router genera un Wi-Fi llamado RB_SW_Team)
+
+[Figura]
+
+(3)	En el siguiente mensaje, pulse ‘Always connect’.
+
+[Figura]
+
+(4)	Pulse los iconos marcados con un recuadro rojo en la siguiente imagen para comprobar el rango de IP del Wi-Fi.
+
+[Figura]
+
+(5)	En el siguiente ejemplo, el router ha asignado a la tablet la dirección 192.168.0.4. Esto significa que se ha asignado la dirección 4 del rango 192.168.0.
+
+[Figura]
+
+[Figura]
+
+(6)	Conecte la caja de control y la tablet con un cable USB y vaya a ‘Setup > Socket/Serial’.
+
+[Figura]
+
+(7)	Modifique IP/Netmask/Gateway para que coincidan con el rango y la netmask del router.
+Configure la dirección IP de la caja de control con una dirección del mismo rango distinta de 4. (En este caso, la tablet tiene asignada la dirección 4).
+El gateway utiliza la dirección 1 del mismo rango de IP.
+En este ejemplo, puede realizar la prueba de ping introduciendo la dirección IP de la tablet.
+Al cabo de unos segundos aparece una ventana emergente con el resultado de la prueba.
+
+[Figura]
+
+## 2. Configuración de la dirección IP (UI en PC con Windows OS)
+
+- Se utiliza como ejemplo la conexión directa entre el PC y la caja de control.
+
+(1)	Conecte el router directamente a la caja de control, como se muestra a continuación. (recomendado)
+
+[Figura]
+
+(2)	Conecte el PC al Wi-Fi del router. Pulse ‘Propiedades’.
+
+(En este documento, el router genera un Wi-Fi llamado RB_SW_Team)
+[Figura]
+
+(3)	Cuando se abra la ventana de configuración, desplácese hasta el final y compruebe la dirección IPv4.
+
+(En este caso, se confirma que al PC se le ha asignado la dirección 5 del rango 192.168.0)
+
+[Figura]
+
+(4)	Conecte la caja de control y la tablet con un cable USB y vaya a ‘Setup > Socket/Serial’.
+[Figura]
+
+(5)	Modifique IP/Netmask/Gateway para que coincidan con el rango y la netmask del router. Configure la dirección IP de la caja de control con una dirección del mismo rango distinta de 5. (En este caso, el PC tiene asignada la dirección 5). El gateway utiliza la dirección 1 del mismo rango de IP.
+
+En este ejemplo, puede realizar la prueba de ping introduciendo la dirección IP de la tablet. Al cabo de unos segundos aparece una ventana emergente con el resultado de la prueba.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_wifi_items/connecting_the_ui_to_the_control_box_via_tcp_ip
+5.6.2 Conexión de la UI con la caja de control mediante TCP/IP
+
+# Conexión de la UI con la caja de control mediante TCP/IP
+
+    (1)	Ejecute la UI de Rainbow Robotics y pulse el icono de conexión de la esquina superior derecha. (
+     [Figura]
+    )
+
+(2)	Seleccione ‘TCP/IP Connection’ en el modo de conexión de la tablet.
+
+[Figura]
+
+(3)	Introduzca la dirección IP de la caja de control configurada anteriormente y pulse conectar.
+
+[Figura]
+
+(4)	Confirme que se ha conectado correctamente a la caja de control. Si las versiones de la UI y de la caja de control son diferentes, aparece un mensaje de aviso. No supone ningún problema para el uso.
+
+[Figura]
+
+    (5)	Si la conexión es correcta, el icono de conexión cambia y aparece un botón de activación. (
+     [Figura]
+    )
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/tcp_wireless
+5.7 Conexión de la UI por TCP/inalámbrica
+
+# Uso del programa de UI por LAN / conexión inalámbrica v2.1
+
+[CONSEJO]
+(Esta página solo es válida para las versiones antiguas de RB UI, excepto el apartado 5.7.1, que también muestra la última RB UI.
+Para las últimas versiones de RB UI, consulte **General → Software Update**.
+Además, en las últimas versiones de RB UI no es necesario **RB_Driver**.)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/tcp_wireless_items/update_the_software_s_ui_and_controlbox_software
+5.7.1 Actualización del software a la última versión
+
+# Actualización del software (UI y caja de control) a la última versión
+
+PRECAUCIÓN
+
+- Las actualizaciones del sistema deben realizarse siempre mediante una conexión USB
+
+- Para obtener más información sobre cómo actualizar el software, consulte el documento de actualización del software.
+
+(1) La versión del software debe ser compatible con la versión de la UI: 6.6.# o superior para la última UI, o 3.7.# o superior para la UI antigua. Puede comprobar la versión del software como se muestra en la siguiente imagen.
+
+[Figura: UI versión 6.6 o superior]
+
+[Figura: UI antigua]
+
+(2) Si la versión de la UI y la del software de la caja de control no coinciden, aparece una ventana emergente que recomienda actualizar el software, como la siguiente.
+
+[Figura: UI versión 6.6 o superior]
+
+[Figura: UI antigua]
+
+(3) Vaya a ‘Setup > System’, como se muestra a continuación.
+
+[Figura: UI versión 6.6 o superior]
+
+[Figura: UI antigua]
+
+(4) Pulse ‘Activate Software Update’ y realice la actualización.
+
+[Figura: UI versión 6.6 o superior]
+
+[Figura: UI antigua]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/tcp_wireless_items/rb_driver_installation
+5.7.2 Instalación de RB Driver
+
+# Instalación de RB Driver
+
+Para conectar el programa de UI con la caja de control mediante comunicación TCP/inalámbrica es necesario instalar RB Driver.
+
+Instale la aplicación RB Driver en la tablet Android en el siguiente orden.
+
+(Obtenga RB Driver.apk a través del distribuidor o del fabricante)
+
+[Figura]
+
+[Figura]
+
+[Figura]
+
+Al ejecutar la aplicación RB Driver, aparece la siguiente pantalla.
+
+[Figura]
+
+Pulse Step 1 para conectar la caja de control del robot y la tablet.
+
+Si el color del icono Step 1 cambia después de la conexión, la conexión es correcta.
+
+[Figura]
+
+[Figura]
+
+Seleccione TCP/IP en Step 2.
+
+[Figura]
+
+Pulse el botón de descarga en Step 3 para transferir a la caja de control el archivo del controlador incluido en la aplicación RB Driver.
+
+[Figura]
+
+Si se ha pulsado correctamente, aparece el siguiente mensaje. (1~5 segundos)
+
+[Figura]
+
+Espere a que aparezca la siguiente ventana emergente y pulse ‘OK’. (1~5 segundos)
+
+[Figura]
+
+Pulse el botón Install en Step 4 para instalar en la caja de control el archivo del controlador descargado.
+
+[Figura]
+
+Si se ha pulsado correctamente, aparece el siguiente mensaje. (3~8 segundos)
+
+[Figura]
+
+Espere a que aparezca la siguiente ventana emergente y pulse ‘OK’. (3~8 segundos)
+
+[Figura]
+
+Si aparece OK, la instalación del controlador ha finalizado. Reinicie todo el sistema.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/tcp_wireless_items/ip_address_setting_android_os_ui
+5.7.3 Configuración de la dirección IP (UI en Android OS)
+
+# Configuración de la dirección IP (UI en Android OS)
+
+Se recomienda utilizar un router **_exclusivo para los robots._**
+
+Conecte el router directamente a la caja de control, como se muestra a continuación. _(Recomendado)_
+
+[Figura]
+
+Conecte el Wi-Fi de la tablet Android al router instalado, como se muestra a continuación.
+
+(En el ejemplo, el nombre del AP (router) es rainbow_software_team).
+
+[Figura]
+
+Si el AP (router) y la caja de control del robot están conectados directamente, puede aparecer el siguiente mensaje; en ese caso, pulse ‘Keep Wi-Fi connection’.
+
+[Figura]
+
+Pulse el botón de abajo para comprobar la configuración/estado IP del router Wi-Fi (AP).
+
+(Si ya conoce la dirección IP del dispositivo AP, puede omitir este paso.)
+
+[Figura]
+
+Compruebe la dirección IP. En el siguiente ejemplo, la IP de la tablet PC es 192.168.0.8.
+
+De ello se deduce que el rango de IP en el que funciona el router es 192.168.0.X.
+
+(Si ha configurado la IP del router por separado, este proceso no es necesario.)
+
+[Figura]
+
+Después de conectar la caja de control y la tablet con un cable USB, vaya a ‘Setup > System’.
+
+Modifique IP/Netmask/Gateway dentro del recuadro rojo para que coincidan con el rango de direcciones del router comprobado anteriormente.
+
+Para que el rango coincida, los tres primeros números de la IP deben ser iguales y el último, diferente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/tcp_wireless_items/ip_address_setting_window_os_ui
+5.7.4 Configuración de la dirección IP (UI en Windows OS)
+
+# Configuración de la dirección IP (UI en Windows OS)
+
+Este es un ejemplo de conexión directa entre el PC del usuario y la caja de control del robot.
+
+Conecte directamente el PC del usuario y la caja de control del robot con un cable LAN.
+
+PC > ‘Inicio > Configuración’
+
+[Figura]
+
+Seleccione ‘Red e Internet’
+
+[Figura]
+
+Haga clic en ‘Configuración de red avanzada > Cambiar opciones del adaptador’
+
+[Figura]
+
+Abra las Propiedades del adaptador de red
+
+[Figura]
+
+Seleccione ‘Protocolo de Internet versión 4 (TCP/IPv4)’ > Propiedades
+
+[Figura]
+
+Seleccione la configuración manual de la IP.
+
+[Figura]
+
+Introduzca la dirección IP deseada.
+
+[Figura]
+
+Para configurar la IP de la caja de control del robot, proceda del mismo modo que en 3.1.6 ~ 3.1.7.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/tcp_wireless_items/connect_ui_program_and_robot_control_box_via_tcp
+5.7.5 Conexión de la UI con la caja de control mediante comunicación TCP/IP
+
+# Conexión de la UI con la caja de control mediante comunicación TCP/IP
+
+Ejecute la UI de Rainbow Robotics y pulse el botón State/Connection ( [Figura] ).
+
+En ‘Connection Setting’, seleccione ‘TCP/IP mode’.
+
+[Figura]
+
+Introduzca la dirección IP de la caja de control configurada anteriormente y pulse el botón ‘Connect’.
+
+[Figura]
+
+Compruebe que el programa de UI se haya conectado correctamente a la caja de control.
+
+[Figura]
+
+Cuando el programa de UI está conectado a la caja de control en modo TCP/IP, dentro del icono de conexión aparece la palabra ‘TCP’, como se muestra en la siguiente figura.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/use_linux_ui
+5.8 Uso de la UI en Linux
+
+# Uso de la UI en Linux
+
+PRECAUCIÓN
+
+Este manual se ha probado con Ubuntu 22.04.
+
+1. Acceda al sitio web de Rainbow Robotics. (https://www.rainbow-robotics.com)
+
+2. En la barra superior, vaya a ‘Tech support’ -> ‘Cobot Tech Resources’.
+
+[Figura]
+
+3. Pulse ‘Descargas’ en la barra superior para abrir la página de [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download).
+
+[Figura]
+
+4.	Pulse ‘Linux’ en ‘Último software’ para descargar el archivo .zip.
+
+5.	Descomprima el archivo .zip.
+
+6.	Haga clic con el botón derecho en el archivo ejecutable y abra Propiedades.
+
+[Figura]
+
+7. En la pestaña Permisos, marque ‘Permitir ejecutar el archivo como un programa’
+
+[Figura]
+
+8. Haga doble clic en el archivo ejecutable para abrir la UI de Rainbow Robotics.

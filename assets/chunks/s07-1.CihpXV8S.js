@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/example_manual/common/how_to_use_user_coordinate_shift_6d/s05-2.jpg",_="/rb_cobot_docs/example_manual/common/how_to_use_user_coordinate_shift_6d/s07-1.jpg";export{o as _,_ as a};

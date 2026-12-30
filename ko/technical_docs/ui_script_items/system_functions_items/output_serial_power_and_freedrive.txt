@@ -1,0 +1,179 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_functions_items/output_serial_power_and_freedrive
+
+# 출력·시리얼·전원·직접 교시
+
+## 12.5.42 set_box_dout(v, v)
+
+컨트롤 박스의 디지털 출력을 설정합니다.
+
+- Input :
+
+두 개의 variable 변수 또는 상수를 입력 인자로 가집니다.
+
+v: 컨트롤 박스의 디지털 출력 포트 번호 **(0 ~ 15번)**
+
+v: 디지털 출력 동작 **(-1 = Bypass, 0 = Low, 1 = High)**
+
+- Return :
+
+없음.
+
+Example :
+
+```
+set_box_dout(0, 0)     # 0번 포트에서 low 출력
+set_box_dout(0, -1)    # 0번 포트에서 low 유지
+set_box_dout(0, 1)     # 0번 포트에서 high 출력
+set_box_dout(0, -1)    # 0번 포트에서 high 유지
+```
+
+## 12.5.43 set_box_aout(v, v)
+
+컨트롤 박스의 아날로그 출력을 설정합니다.
+
+- Input :
+
+두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 컨트롤 박스의 아날로그 출력 포트 번호 **(0 ~ 3번)**
+
+v: 아날로그 출력 전압 **(0 ~ 10V)**
+
+- Return :
+
+없음.
+
+Example :
+
+```
+set_box_aout(3, 7)  # 3번 포트에서 7V를 출력합니다.
+```
+
+## 12.5.44 set_box_dout_toggle(v)
+
+컨트롤 박스의 현재 디지털 출력을 토글하여 설정합니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 컨트롤 박스의 디지털 출력 포트 번호 **(0 ~ 15번)**
+
+- Return :
+
+없음.
+
+Example :
+
+```
+set_box_dout (1, 1)         # 1번 포트에서 high 출력
+set_box_dout_toggle (1)     # 1번 포트를 토글하여 low 출력
+repeat (1 times){           # 3번 포트 1초마다 깜빡
+    set_box_dout_toggle(3)
+    wait (1 sec)
+}
+```
+
+## 12.5.45 set_serial_tool(v, v, v)
+
+로봇의 툴 플랜지에서 제공되는 serial 통신 (RS232/485)을 설정합니다.
+
+주의
+
+- 이 함수에서 설정된 값은 프로그램 종료 후, 기본 값으로 돌아옵니다.
+
+- 이 함수를 별도로 호출하지 않을 경우, Setup 페이지에서 설정한 값이 사용됩니다.
+
+- 프로그램 흐름 중, 다시 이 함수가 호출되기 전까지 이 함수에서 설정된 값이 유지됩니다.
+
+- Input :
+
+세 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 통신 속도(Baud rate)
+
+v: 스탑 비트(Stop bit), (0 or 1, **권장 1**)
+
+v: 패리티 비트(Parity bit), (0 : none, 1 : odd, 2 : even, **권장 0**)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+set_serial_tool(115200, 1, 0)
+# 툴플랜지 serial 통신 속도는 115200bps, 스탑 비트는 1, 패리티 비트는 none 으로 설정합니다.
+```
+
+## 12.5.46 set_serial_box(v, v, v)
+
+컨트롤 박스에서 제공되는 serial 통신 (RS232/485)을 설정합니다.
+
+주의
+
+- 이 함수에서 설정된 값은 프로그램 종료 후, 기본 값으로 돌아옵니다.
+
+- 이 함수를 별도로 호출하지 않을 경우, Setup 페이지에서 설정한 값이 사용됩니다.
+
+- 프로그램 흐름 중, 다시 이 함수가 호출되기 전까지 이 함수에서 설정된 값이 유지됩니다.
+
+- Input :
+
+세 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 통신 속도(Baud rate)
+
+v: 스탑 비트(Stop bit), (0 or 1, **권장 1**)
+
+v: 패리티 비트(Parity bit), (0 : none, 1 : odd, 2 : even, **권장 0**)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+set_serial_box(9600, 1, 0)
+# 컨트롤 박스와 serial 통신 속도는 9600bps, 스탑 비트는 1, 패리티 비트는 none 으로 설정합니다.
+```
+
+## 12.5.47 arm_powerdown()
+
+로봇 팔 전력 공금을 중단합니다.
+
+주의
+
+- 로봇 팔의 전원이 내려 갑니다. 사용에 주의하세요. 컨트롤 박스는 꺼지지 않습니다.
+
+- Input :
+
+없음.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+arm_powerdown()   # 에러 메시지와 함께 로봇 팔이 정지합니다.
+```
+
+## 12.5.48 freedrive_teach_on()
+
+직접 교시 모드를 켭니다.
+
+주의
+
+- 본 함수를 수행 시 로봇 팔의 제어 모드가 변경됩니다. 주의하여 사용하세요.
+
+## 12.5.49 freedrive_teach_off()
+
+직접 교시 모드를 종료합니다.
+
+주의
+
+- 본 함수를 수행 시 로봇 팔의 제어 모드가 변경됩니다. 주의하여 사용하세요.

@@ -1,0 +1,19 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/unit_pulse_shot
+
+# Unit Pulse shot (Einzelpuls)
+
+Wählen Sie den gewünschten Anschluss und geben Sie für T1 bis T3 eine Zeit zwischen 0 und 3 Sekunden ein. Das Pulssignal wird entsprechend der eingestellten Zeit ausgegeben.
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Tablet-PC das Feld Target Signal wie in der obigen Abbildung ein und drücken Sie Preview. Die Steuerbox gibt dann ein Digitalsignal aus.
+
+[Abbildung]
+
+Stellen Sie T1 auf 2 Sekunden, T2 auf 3 Sekunden und T3 auf 2 Sekunden, wird der Puls in der Vorschau für die jeweils eingestellte Zeit erzeugt.
+
+Bei „normal pulse“ gilt wie rechts in der obigen Abbildung der Signalzyklus LOW-HIGH-LOW, bei „inverted pulse“ der Signalzyklus HIGH-LOW-HIGH.
+
+Für normale und invertierte Pulse gibt es jeweils einen Non-Block-Modus. In diesem Modus wird der nächste Befehl parallel zur Pulsausgabe ausgeführt.
+
+Ohne Non-Block-Modus wird der gesamte Pulszyklus abgewartet, bevor der nächste Befehl ausgeführt wird.

@@ -1,0 +1,70 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tool_collision_box
+
+# Configuración del área de seguridad de la herramienta (Tool Collision Box)
+
+[Figura]
+
+Configura temporalmente el tamaño y la posición de la caja virtual de la herramienta para la función de prevención de autocolisiones. Tiene el mismo significado físico que la configuración de Setup-Tool.
+
+## 1. Descripción detallada
+
+La carga, la posición del TCP y la caja de autocolisión son valores que deben comprobarse juntos cada vez que se cambia la herramienta.
+
+### 1.1 Tamaño de la caja de autocolisión
+
+Configure un área de colisión virtual con forma de ortoedro alrededor de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración del área de seguridad de la herramienta (Tool Collision Box)]
+
+- **Posición**: posición del centro de la caja de colisión
+- **X-width, Y-width, Z-width**: tamaño de la caja en la dirección de cada eje
+
+Con la posición y el tamaño introducidos se genera una caja de colisión virtual alrededor de la herramienta. Si durante el movimiento se determina que la caja entra en contacto con el cuerpo del robot, **se detecta una autocolisión y el movimiento del robot se limita o se detiene.**
+
+[CONSEJO]
+
+- Si la caja de autocolisión se configura más pequeña que la herramienta real, es posible que no se detecten suficientemente las colisiones entre la herramienta y el cuerpo del robot.
+- Si la caja de autocolisión se configura mucho más grande que la herramienta real, pueden detectarse autocolisiones en posiciones en las que no se produce ninguna colisión.
+- Después de cambiar la herramienta, deben volver a introducirse la carga, la posición del TCP y la caja de autocolisión según las especificaciones de la nueva herramienta.
+
+### 1.2 Posición del centro del extremo del robot (posición del TCP)
+
+Introduzca la posición y la orientación del TCP de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración del área de seguridad de la herramienta (Tool Collision Box)]
+
+- **X, Y, Z**: posición del TCP respecto a la brida de herramienta
+- **RX, RY, RZ**: rotación del sistema de coordenadas del TCP
+
+El TCP (Tool Center Point) es el punto de referencia en el que se realiza realmente la tarea, como el extremo de la pinza o de la antorcha de soldadura.
+
+Al modificar el TCP, cambia el punto de referencia de trabajo que reconoce el robot. Por ello, si se ejecutan con comandos de la familia Move L los puntos ya enseñados, la posición y la trayectoria reales pueden ser distintas de las anteriores.
+
+**Para trabajar con precisión, configure primero la posición del TCP de la herramienta y realice después la enseñanza.**
+
+### 1.3 Carga
+
+Introduzca la masa y la posición del centro de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración del área de seguridad de la herramienta (Tool Collision Box)]
+
+- **Masa**: introduzca el peso real de la herramienta montada.
+- **Centro de masa**: introduzca la posición del centro de gravedad de la herramienta.
+
+Si la carga configurada de la herramienta no coincide con la real, es posible que la compensación de la gravedad del robot no sea exacta. En ese caso, durante el **guiado manual** el robot puede resultar pesado o ligero, o moverse en una dirección no deseada.
+
+| Ejemplo | Masa real de la herramienta | Masa configurada de la herramienta | Resultado |
+| EX1 | 10kg | 0kg | Al iniciar el guiado manual, no se compensa por completo el peso de la herramienta y el robot puede descender hacia abajo. |
+| EX2 | 1kg | 10kg | Al iniciar el guiado manual, la compensación excesiva de la gravedad puede hacer que el robot se eleve hacia arriba. |
+
+Ejemplo 1030
+
+## 2. Paso a paso: aplicar y comprobar la caja de autocolisión
+
+Al introducir la posición y el tamaño descritos anteriormente, se muestra una caja de colisión alrededor de la herramienta. Si la caja toca el cuerpo del robot, se detecta una autocolisión.
+
+[Figura: Configuración del área de seguridad de la herramienta (Tool Collision Box)]
+
+[Figura: Configuración del área de seguridad de la herramienta (Tool Collision Box)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting).

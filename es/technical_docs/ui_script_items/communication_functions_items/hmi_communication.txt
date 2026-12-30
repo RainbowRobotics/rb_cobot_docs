@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/communication_functions_items/hmi_communication
+
+# Comunicación HMI
+
+## 12.9.10 hmi_set_one_word (v, v, v, v=1)
+
+Envía los datos Word deseados (16 bits) a la dirección deseada del equipo HMI. (mediante Memory-Link de Proface/TOP)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+v: dirección de la HMI (0 ~ 9999)
+
+v: valor que se desea transmitir (variable)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: indica si se ha recibido una señal válida (Handshake) de la HMI.
+- 0: recepción fallida
+- 1: recepción correcta
+
+Ejemplo:
+
+```
+var target_address = 6000
+var target_write_value = 150
+var is_tx_success = hmi_set_one_word(0, target_address, target_write_value)
+# Using socket 0, send the value 150 to HMI address 6000.
+
+# Same meaning can be written as below.
+var is_tx_success = hmi_set_one_word(0, 6000, 150)
+```
+
+## 12.9.11 hmi_set_multi_word (v, v, v, v=1, A)
+
+Envía los datos Word deseados (16 bits x longitud deseada) al área de direcciones deseada del equipo HMI. (mediante Memory-Link de Proface/TOP)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+v: dirección inicial de la HMI (0 ~ 9999)
+
+v: número de datos que se envían al dispositivo HMI (máx. 20)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+A: nombre de la matriz que se envía
+
+- Devuelve:
+
+v: indica si se ha recibido una señal válida (Handshake) de la HMI.
+- 0: recepción fallida
+- 1: recepción correcta
+
+Ejemplo:
+
+```
+arr my_arr = {150, 160, 200, 210}
+var is_tx_success = hmi_set_multi_word(0, 6000, 4, my_arr)
+
+# Using socket 0, send the 4 values (150, 160, 200, 210) stored in the array to the 4 address values (6000 ~ 6003) of the HMI.
+```
+
+## 12.9.12 hmi_req_one_word (v, v, v=1)
+
+Lee los datos Word deseados (16 bits) de la dirección deseada del equipo HMI. (mediante Memory-Link de Proface/TOP)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+v: dirección de la HMI (0 ~ 9999)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: valor guardado en la dirección correspondiente de la HMI
+
+Ejemplo:
+
+```
+var my_num
+my_num = hmi_req_one_word(0, 7000)
+# Using socket 0, read the value of HMI address 7000 and store it in the variable my_num.
+```
+
+## 12.9.13 hmi_req_multi_word (v, v, v, v=1)
+
+Lee los datos Word deseados (16 bits x longitud deseada) del área de direcciones deseada del equipo HMI. (mediante Memory-Link de Proface/TOP)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+v: dirección inicial de la HMI (0 ~ 9999)
+
+v: número de datos que se leen del dispositivo HMI (máx. 20)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+A: tiempo de espera de la señal Handshake (matriz)
+
+Ejemplo:
+
+```
+arr my_array
+my_array = hmi_req_multi_word(0, 7000, 10)
+# Using socket 0, read 10 values (address values 7000~7009) from HMI and store them in the array ‘my_array’.
+```

@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/alarm_halt_function
+
+# Alarm/Halt Function
+
+[Figure]
+
+## 1. Alarm
+
+The Alarm function allows you to display a popup message. You can insert an alarm message at specific conditions or sections of the program to prompt the user for confirmation.
+
+When you insert the alarm function into the program and click on it, a setup window like the one below will appear.
+
+[Figure]
+
+You can enter the title and content of the alarm message.
+
+After setting it up as shown above and running the program, a popup like the one below will appear the moment the alarm command is executed.
+
+[Figure]
+
+- Resume: Continues with the next command.
+- Halt: Stops the program at this point.
+
+While the alarm function is active, the program flow is paused.
+
+If you click the Resume button in the popup window, the next command will be executed, and if you click Halt, the program will stop running at that point.
+
+When the alarm function is used, the main program is temporarily paused, and any threads that are running are also paused at the same time.
+
+## 2. Halt
+
+The Halt function is used to stop the program.
+
+You can use this function when you need to terminate the program under specific conditions.
+
+The Halt function is divided into Halt, Sub.P Halt (Sub Program Halt), and Folder Halt.
+
+- Halt: Terminates the main program, regardless of whether it is executed from the main or sub-program.
+- Sub.P Halt: Must be used within a sub-program. It terminates the sub-program and returns to the main program.
+- Folder Halt: Must be used within a folder. It terminates the folder and then executes the commands below the folder.
+
+Please refer to the diagram below for clarification.
+
+[Figure]
+
+In the example below, an If condition checks whether a certain condition is true. If the condition is met, the program is set to call the Halt function.
+
+If the condition is true, the program will stop at that point, and the following commands will not be executed.
+
+[Figure]
+
+WARNING
+
+- When the Halt function is executed, the main program will terminate – this includes any additional Thread functions.

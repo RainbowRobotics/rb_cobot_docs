@@ -1,0 +1,105 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/count_of_task_stack
+
+# Número de elementos de la pila de tareas (Count of Task-Stack)
+
+[Figura]
+
+Consulte el manual [How to use Task-Stack].
+
+## 1. Descripción detallada
+
+### 1.1 Qué es la pila de tareas
+
+**Función utilizada:** Make › Set
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+Cuando se solicitan varias tareas a la vez, esta función asigna una prioridad a cada una para procesarlas.
+
+Esta función incluye los siguientes elementos.
+
+- Añadir a la pila de tareas (Push to Task-Stack)
+- Extraer de la pila de tareas (Pull from Task-Stack)
+- Vaciar la pila de tareas (Clear Task-Stack)
+- Número de elementos de la pila de tareas (Count of Task-Stack)
+
+Ejemplo 3016
+
+## 2. Paso a paso: apilar tareas y ejecutarlas por orden de prioridad
+
+Este programa recibe números de tarea, los añade a la pila y los extrae uno a uno, según el método elegido, para ejecutarlos. Utiliza los cuatro elementos anteriores.
+
+### 2.1 Extraer de la pila de tareas
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+**PreProgram** : declara las variables.
+
+st_work : variable de la tarea que se realizará
+
+st_cnt : tareas restantes en la pila
+
+st_num : variable de la tarea introducida por el usuario
+
+**st_work_folder** : con la variable de tarea, crea las tareas correspondientes a cada valor asignado. Utiliza **Extraer de la pila de tareas**.
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+1. Seleccione una pila de Stack 0~2.
+2. Seleccione el método de extracción cuando hay tareas apiladas.
+3. Seleccione la variable a la que se asignará la pila de tareas.
+
+En el programa st_work_folder anterior, si se introduce 1, se ejecuta el Task ID 1 de stack 0. Si se introduce 2, se ejecuta el Task ID 2 de stack 0.
+
+### 2.2 Añadir a la pila de tareas
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : obtiene mediante un Thread el número de tareas restantes. (Número de elementos de la pila de tareas)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : crea las tareas que se asignarán a cada ID de la pila. (Añadir a la pila de tareas)
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+- Puede seleccionarse una pila de tareas, de la 0 a la 2.
+- Introduzca el ID de la tarea.
+- Introduzca la prioridad de la tarea.
+- Si el mismo ID ya existe en la pila de tareas, puede elegirse una de las siguientes opciones.
+· Añadir incondicionalmente (Push it in unconditionally)
+· Conservar solo las de prioridad alta (Keep only the high priority ones)
+· No hacer nada (Do nothing)
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 1 con prioridad 1.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 2 con prioridad 2.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 3 con prioridad 3.
+
+### 2.3 Comparación de los métodos de extracción
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+El orden de ejecución depende del método de extracción (Pull Method). (Ej.: Task ID 1, Task-Priority 1)
+
+| Pull Method | Descripción | input → output |
+|---|---|---|
+| Highest Priority ID | Se ejecuta primero la tarea con el número de prioridad más alto. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | Se ejecuta primero la tarea con el número de prioridad más bajo. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | Se ejecuta la primera tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | Se ejecuta la última tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Highest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Lowest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Latest ID.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).

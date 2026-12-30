@@ -1,0 +1,859 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/start/control_box_on_off
+5.1 Steuerbox ein- und ausschalten
+
+# Steuerbox ein- und ausschalten
+
+VORSICHT
+
+- Unsere Steuerbox arbeitet mit AC 100-240V, einphasig (50-60Hz), DC 48V.
+
+Die Steuerbox wird wie folgt ein- und ausgeschaltet.
+
+- Steuerbox einschalten
+
+1. Betätigen Sie den AC/DC-Netzschalter an der Unterseite der Steuerbox, um die AC/DC-Spannung anzulegen.
+2. Drücken Sie den Hauptschalter oben an der Steuerbox, um sie einzuschalten.
+3. Auf dem LCD der Steuerbox erscheint die Meldung „Please Wait“. Sie zeigt an, dass die Steuerbox gerade startet.
+4. Sobald die Steuerbox betriebsbereit ist, wechselt die LCD-Meldung zu „default“.
+
+- Steuerbox ausschalten
+- Halten Sie zum Ausschalten den Hauptschalter einige Sekunden lang gedrückt.
+
+     [Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/start/tablet_pc
+5.2 Tablet-PC einschalten
+
+# Tablet-PC einschalten
+
+VORSICHT
+
+- Vergewissern Sie sich, dass der Tablet-PC mit der Steuerbox verbunden ist, und starten Sie die vom Hersteller bereitgestellte App.
+
+            Führen Sie während des Systemstarts keine unnötigen Bedienvorgänge auf dem Bildschirm aus. Dies kann zu Problemen im System führen.
+
+Wenn Sie zur Steuerbox die Tablet-PC-Option des Herstellers gewählt haben, erhalten Sie den Tablet-PC und die Hülle wie unten gezeigt.
+
+Drücken Sie zum Einschalten die Ein/Aus-Taste oben links am Tablet.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/start_user_guide
+5.3 Kurzanleitung für den Einstieg
+
+# Kurzanleitung für den Einstieg v240227
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/start_user_guide_items/installing_the_robot
+5.3.1 Installation des Roboters
+
+# Installation des Roboters
+
+## 1. Installation des Roboters
+
+1. Setzen Sie den Roboter nach dem Auspacken so auf, dass er mit den Bohrungen der Befestigungsschrauben fluchtet.
+
+[Abbildung]
+
+2. Befestigen Sie den Roboter mit dem mitgelieferten Schraubenschlüssel und den Schrauben.
+
+[Abbildung]
+
+[WARNUNG]
+
+1. Achten Sie beim Befestigen des Roboters darauf, dass die Schrauben fest angezogen sind, damit sie sich nicht lösen.
+2. Installieren Sie den Roboter auf einer stabilen Fläche, die seinem Gewicht und der im Betrieb auftretenden Belastung standhält.
+3. Achten Sie darauf, dass die Montagefläche des Roboters vollständig auf der Unterlage aufliegt.
+4. Lösen Sie niemals eigenmächtig die am Roboter montierten Schrauben. Vergewissern Sie sich vor dem Betrieb des Roboterarms, dass alle Schrauben fest angezogen sind.
+5. Wird der Roboter mit gelösten Schrauben betrieben oder werden Halterungen oder andere Bauteile an den Verschraubungsstellen angebracht, kann das Produkt beschädigt oder die Sicherheit erheblich beeinträchtigt werden.
+
+## 2. Anschluss der Steuerbox
+
+Schließen Sie die mitgelieferten Kabel an die jeweiligen Anschlüsse an der Unterseite der Steuerbox an.
+
+[TIPP]
+※ Das Aussehen der unten abgebildeten Steuerbox kann je nach Ausführung Ihres Roboters abweichen.
+
+[Abbildung]
+
+1. **AC-Netzkabel**
+
+Stecken Sie das AC-Netzkabel an der richtigen Stelle der Steuerbox ein. **(AC Power)**
+- Die Stromversorgung muss einphasig mit **AC220/110V** erfolgen.
+
+[Abbildung]
+
+2. **Not-Halt-/Jog-Schnittstelle (Stecker)**
+
+Stecken Sie die Not-Halt-/Jog-Schnittstelle an der richtigen Stelle der Steuerbox ein und drehen Sie sie zum Festziehen im Uhrzeigersinn. (**E-STOP/JOG**)
+
+[Abbildung]
+
+3. **Verbindungskabel Roboter–Steuerbox (Stecker)**
+
+Stecken Sie das Verbindungskabel Roboter–Steuerbox (Stecker) an der richtigen Stelle der Steuerbox ein. (ROBOT)
+
+[Abbildung]
+
+4. **Verbindungskabel Roboter–Steuerbox (Buchse)**
+
+Stecken Sie das Verbindungskabel Roboter–Steuerbox (Buchse) an der richtigen Stelle des Roboters ein.
+- **Achten Sie beim Einstecken des Kabels auf die Ausrichtung der Stifte.**
+
+[Abbildung]
+
+VORSICHT
+
+- Ziehen Sie AC-Netzkabel, Verbindungskabel Roboter–Steuerbox, Tablet-PC-Stecker usw. nicht ab, während der Roboter eingeschaltet ist.
+
+- Die AC-Stromversorgung muss geerdet sein.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/start_user_guide_items/operating_the_robot
+5.3.2 Betrieb des Roboters
+
+# Betrieb des Roboters
+
+## 1. Einschalten
+
+1. Schalten Sie den AC-Netzschalter an der Steuerbox ein.
+
+[Abbildung]
+
+2. Drücken Sie die Einschalttaste oben an der Steuerbox, um den Haupt-PC hochzufahren.
+
+※ Während der Haupt-PC hochfährt, wird auf dem LCD-Panel „Please Wait“ angezeigt. Ist der Haupt-PC betriebsbereit, wird „default“ (oder der Name der Standard-Programmdatei) auf dem LCD-Panel angezeigt.
+
+[Abbildung]
+
+3. Entriegeln Sie den Not-Halt-Schalter der Not-Halt-/Jog-Schnittstelle durch Drehen im Uhrzeigersinn.
+
+[Abbildung]
+
+4. Verbinden Sie den Tablet-PC mit der Steuerbox.
+
+[Abbildung]
+
+## 2. Verbindung zwischen UI und Roboter
+
+1. Klicken Sie auf dem Pendant auf die App „Rainbow-RB“, um die UI zu starten.
+
+[Abbildung]
+
+Über die drei (3) Menüs des Hauptbildschirms gelangen Sie zu drei Bereichen: Roboterbewegungen erstellen (Make), Roboter tatsächlich bewegen (Play) und Arbeitsumgebung einrichten (Set-up).
+
+2. Klicken Sie auf die Schaltfläche „Make“.
+
+[Abbildung]
+
+3. Klicken Sie auf das Symbol im roten Kasten im Bild.
+
+[Abbildung]
+
+4. Drücken Sie auf dem Bildschirm Robot State die Schaltfläche „Connect“, um die Steuerbox und den Tablet-PC zu verbinden.
+
+[Abbildung]
+
+VORSICHT
+
+- Vergewissern Sie sich vor dem Verbinden, dass die Steuerbox eingeschaltet und der Not-Halt-Schalter entriegelt ist. Ist die Steuerbox nicht eingeschaltet, leuchtet „Device Off“ rot und der Bildschirm kehrt zum obigen Bildschirm zurück.
+
+5. Bei richtiger Verbindung mit dem Roboter wechselt die LED-Anzeige im roten Kasten wie im Bild gezeigt auf Grün.
+
+[Abbildung]
+
+[TIPP]
+※ Bei Problemen mit der Netzwerkverbindung siehe [5.3.3, 1. Probleme mit der Netzwerkverbindung](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/start_user_guide_items/appendix_troubleshooting#_1-probleme-mit-der-netzwerkverbindung).
+
+[Abbildung]
+
+6. Klicken Sie auf „Control“, um den Roboter tatsächlich zu steuern.
+
+Ein Klick auf die Schaltfläche „Control“ initialisiert den Roboterarm in einen steuerbaren Zustand.
+
+Dabei werden die Bremsen in den Gelenken gelöst, und der Roboterarm gibt nacheinander Geräusche ab.
+
+[Abbildung]
+
+[TIPP]
+※ Bei Problemen mit der Aktivierung des Roboters siehe [5.3.3, 2. Probleme bei der Aktivierung](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/start_user_guide_items/appendix_troubleshooting#_2-probleme-bei-der-aktivierung).
+
+[Abbildung]
+
+7. Alle LED-Anzeigen müssen grün sein (andernfalls wird ein Fehlercode angezeigt). Klicken Sie dann auf die Schaltfläche „Close“.
+
+[Abbildung]
+
+8. Klicken Sie im roten Kasten im Bild auf „Real Robot“.
+
+Im Modus „Real Robot“ bewegt sich nicht nur der Roboter auf dem UI-Bildschirm, sondern auch der tatsächliche Roboter.
+
+[Abbildung]
+
+9. Wenn ein Meldungsfenster erscheint, klicken Sie auf die Schaltfläche „Yes“.
+
+[Abbildung]
+
+10. Mit dem Jog im roten Kasten im Bild können Sie den Roboter bewegen. Weitere Informationen finden Sie im Benutzerhandbuch.
+
+[Abbildung]
+
+[WARNUNG]
+
+1. Vergewissern Sie sich vor dem Bewegen des Roboters mit der Not-Halt-/Jog-Schnittstelle, dass sich keine Hindernisse oder Personen in der Umgebung befinden.
+
+## 3. Ausschalten
+
+1. Klicken Sie auf das Symbol im roten Kasten im Bild.
+
+[Abbildung]
+
+2. Klicken Sie auf „Powerdown“, um den Roboter auszuschalten. Dabei werden die Gelenkbremsen aktiviert, und der Roboterarm gibt nacheinander Geräusche ab.
+
+[Abbildung]
+
+3. Klicken Sie auf die Schaltfläche „Disconnect“.
+
+[Abbildung]
+
+※ Um Roboter und UI gleichzeitig herunterzufahren, klicken Sie unten rechts auf die Ein-/Aus-Schaltfläche und dann auf die Schaltfläche UI+Robot Shut Down.
+
+[Abbildung]
+[Abbildung]
+
+4. Halten Sie die Einschalttaste oben an der Steuerbox länger als 3 Sekunden gedrückt, um den Haupt-PC auszuschalten.
+
+[Abbildung]
+
+5. Drücken Sie den AC-Netzschalter an der Unterseite der Steuerbox, um die Stromversorgung auszuschalten.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/start_user_guide_items/appendix_troubleshooting
+5.3.3 Anhang (Fehlerbehebung)
+
+# Anhang (Fehlerbehebung)
+
+## 1. Probleme mit der Netzwerkverbindung
+
+1. Ziehen Sie das am Tablet angeschlossene USB-C-Kabel ab.
+
+[Abbildung]
+
+2. Öffnen Sie in den Tablet-Einstellungen die „Entwickleroptionen“. Werden sie nicht angezeigt, aktivieren Sie sie zuerst gemäß [5.4.1 Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting_items/android_tablet_settings_for_using_rainbow_ui).
+
+[Abbildung]
+
+3. Ist USB-Debugging eingeschaltet, schalten Sie es aus.
+
+[Abbildung]
+
+4. Gehen Sie unten zum Bereich Debugging und wählen Sie „USB-Debugging-Autorisierungen aufheben“.
+
+[Abbildung]
+
+5. Klicken Sie auf die Schaltfläche „OK“.
+
+[Abbildung]
+
+6. Schalten Sie USB-Debugging wieder ein.
+
+[Abbildung]
+
+7. Klicken Sie auf die Schaltfläche „OK“ und schließen Sie das USB-C-Kabel wieder an.
+
+[Abbildung]
+
+8. Klicken Sie auf die Schaltfläche „Zulassen“.
+
+[Abbildung]
+
+9. Aktivieren Sie das Kontrollkästchen „Immer von diesem Computer zulassen“ und klicken Sie auf „Zulassen“.
+
+[Abbildung]
+
+10. Ziehen Sie das am Tablet angeschlossene USB-C-Kabel ab und schließen Sie es wieder an.
+
+[Abbildung]
+
+11. Klicken Sie auf die Schaltfläche „Zulassen“.
+
+[Abbildung]
+
+※ Besteht das obige Problem weiterhin, wenden Sie sich an **Rainbow Robotics.**
+
+## 2. Probleme bei der Aktivierung
+
+### a. Bei Fehlercode A2
+
+[Abbildung]
+
+1. Prüfen Sie, ob der Schalter der Not-Halt-/Jog-Schnittstelle gedrückt ist.
+2. Vergewissern Sie sich, dass die Verbindungskabel zwischen Roboter und Steuerbox richtig eingesteckt sind.
+
+### b. Bei Fehlercode A4
+
+[Abbildung]
+
+1. Prüfen Sie, ob das Kabel zwischen Roboter und Steuerbox richtig angeschlossen ist.
+
+### c. Bei Fehlercode A12
+
+[Abbildung]
+
+1. Prüfen Sie, ob die Kurzschlussbrücken in den Bereichen EMO und PRS der Klemmleiste eingesteckt sind.
+
+### d. Bei Fehlercode A53
+
+[Abbildung]
+
+1. Prüfen Sie, ob die Kurzschlussbrücken in den Bereichen Sicherung und externe Stromversorgung der Klemmleiste eingesteckt sind.
+2. Prüfen Sie, ob die Sicherung durchgebrannt ist.
+
+### e. Bei Fehlercode A93
+
+[Abbildung]
+
+1. Prüfen Sie, ob die Kurzschlussbrücken in den Bereichen HSS und SSS der Klemmleiste eingesteckt sind.
+
+[TIPP]
+※ Besteht das obige Problem weiterhin, wenden Sie sich an Rainbow Robotics Inc.
+
+※ Bei anderen Fehlercodes lesen Sie bitte in diesem Benutzerhandbuch nach.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting
+5.4 Einstellungen des Android-Tablets
+
+# Einstellung des Android-Tablets v7.4
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting_items/android_tablet_settings_for_using_rainbow_ui
+5.4.1 Einstellungen des Android-Tablets für die Verwendung der Rainbow UI
+
+# Einstellungen des Android-Tablets für die Verwendung der Rainbow UI
+
+VORSICHT
+
+- Vor der Verwendung des UI-Programms von Rainbow Robotics für Android-Tablets sind die folgenden Tablet-Einstellungen erforderlich.
+
+- Die folgenden Bildschirmaufnahmen können je nach Hersteller des Android-Tablets und OS-Version abweichen.
+
+1. Öffnen Sie den Bereich „Einstellungen“ von Android.
+
+[Abbildung]
+
+2. Wenn der Eintrag „Entwickleroptionen“ in den Tablet-Einstellungen nicht erscheint, führen Sie die Schritte 3 und 4 aus. Sind die Entwickleroptionen bereits aktiviert, können Sie die Schritte 3 und 4 überspringen.
+
+[Abbildung]
+
+3. Gehen Sie zu „Tablet-Info“ -> „Softwareinformationen“.
+
+[Abbildung]
+
+4. Tippen Sie in den Tablet-Informationen mehrmals (7-mal oder öfter) auf „Buildnummer“.
+
+[Abbildung]
+
+5.	Unter „Tablet-Info“ erscheint wie unten gezeigt das Menü „Entwickleroptionen“.
+
+[Abbildung]
+
+6.	Aktivieren Sie in den „Entwickleroptionen“ das „USB-Debugging“.
+
+[Abbildung]
+
+7.	Führen Sie die von Rainbow Robotics bereitgestellte APK aus, um das UI-Programm auf Ihrem Tablet zu installieren.
+
+8. Gehen Sie zu „Entwickleroptionen“ – Netzwerk – „Standard-USB-Konfiguration“ und stellen Sie die USB-Konfiguration auf „MIDI“.
+
+[Abbildung]
+
+[Abbildung]
+
+9. Wenn Sie das Android-Tablet und die Steuerbox zum ersten Mal (per USB-Kabel) verbinden, erscheint die Meldung **„USB-Debugging zulassen?“**.
+
+Aktivieren Sie „Immer von diesem Computer zulassen“ und klicken Sie auf „_Zulassen_“.
+
+Danach müssen Sie das USB-Kabel einmal abziehen und wieder anschließen.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting_items/how_to_resolve_usb_connection_failure
+5.4.2 Beheben von USB-Verbindungsfehlern
+
+# Beheben von USB-Verbindungsfehlern
+
+VORSICHT
+
+Wenn die USB-Verbindung fehlschlägt, beheben Sie das Problem mit den folgenden Schritten.
+
+[Abbildung]
+
+1.	Deaktivieren Sie „USB-Debugging“, aktivieren Sie es wieder und klicken Sie in der Meldung am unteren Bildschirmrand auf „OK“.
+
+[Abbildung]
+
+2.	Tippen Sie auf „Standard-USB-Konfiguration“ und wählen Sie auf dem folgenden Bildschirm „MIDI“. Ist bereits „MIDI“ eingestellt, wählen Sie eine andere Option und stellen Sie dann wieder auf „MIDI“ um.
+
+[Abbildung]
+
+[Abbildung]
+
+3.	Ziehen Sie das USB-Kabel vom Pendant ab, schließen Sie es wieder an und wiederholen Sie Schritt 1 zwei- bis dreimal. Damit sollte die Verbindung hergestellt werden.
+
+4.	Besteht das Problem weiterhin, führen Sie „USB-Debugging-Autorisierungen aufheben“ aus und wiederholen Sie die Schritte 1 bis 3. Probieren Sie alternativ ein anderes USB-Kabel. Wenn keine der genannten Methoden hilft, wenden Sie sich an den technischen Support von Rainbow Robotics.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_usb
+5.5 UI-Verbindung (USB)
+
+# Betrieb des UI-Programms über USB-Verbindung
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_usb_items/usb_connection_setup_procedure
+5.5.1 Einrichten der USB-Verbindung
+
+# Einrichten der USB-Verbindung
+
+(1) Stellen Sie auf dem Tablet Entwickleroptionen, USB-Debugging und die Standard-USB-Konfiguration (MIDI) ein. Wie das geht, finden Sie unter [5.4.1 Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting_items/android_tablet_settings_for_using_rainbow_ui).
+
+(2)	Verbinden Sie Tablet und Steuerbox mit einem USB-A-auf-C-Kabel.
+
+(3)	Wählen Sie in der Meldung „Zugriff auf Tablet-Daten zulassen“ die Option „Zulassen“.
+
+[Abbildung]
+
+(4)	Aktivieren Sie beim ersten Verbinden von Tablet und Steuerbox in der Meldung „USB-Debugging zulassen?“ die Option „Immer von diesem Computer zulassen“ und wählen Sie dann „Zulassen“.
+
+(5)	Ziehen Sie das USB-A-auf-C-Kabel vom Tablet ab und schließen Sie es wieder an.
+
+    (6)	Starten Sie die Rainbow Robotics UI und klicken Sie oben rechts auf das Verbindungssymbol. (
+     [Abbildung]
+    )
+
+[Abbildung]
+
+(7)	Stellen Sie den Modus der Tablet-Verbindungseinstellungen auf „USB connection“.
+
+[Abbildung]
+
+(8) Vergewissern Sie sich, dass die Steuerbox nicht im Zustand Please Wait ist, und drücken Sie die Verbindungsschaltfläche, um Steuerbox und UI zu verbinden.
+
+[Abbildung]
+
+(9) Schlägt (8) fehl, beenden Sie den UI-Prozess und wiederholen Sie die Schritte (5) bis (8).
+
+(10) Vergewissern Sie sich, dass die Verbindung zur Steuerbox richtig hergestellt ist. Weichen UI-Version und Steuerbox-Version voneinander ab, erscheint eine entsprechende Meldung. Die Verwendung ist dennoch problemlos möglich.
+
+[Abbildung]
+
+[Softwareupdate]
+Um die Softwareversionen von UI und Steuerbox anzugleichen, siehe [13.1 Systemupdate](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update). Systemupdates müssen immer über eine USB-Verbindung durchgeführt werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_wifi
+5.6 UI-Verbindung (WLAN)
+
+# Betrieb des UI-Programms über WLAN-Verbindung
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_wifi_items/tcp_ip_ui_connection_setup_procedure
+5.6.1 Einrichten der UI-Verbindung über TCP/IP
+
+# Einrichten der UI-Verbindung über TCP/IP
+
+- TCP/IP-Verbindung der UI über WLAN mit einem Tablet
+
+(1)	Verbinden Sie den LAN-Port der Steuerbox und den LAN-Port des WLAN-Routers mit einem Kabel.
+
+(2)	Verbinden Sie das Tablet mit dem WLAN des Routers und prüfen Sie den IP-Bereich.
+
+Bsp.: Ist dem Tablet die IP-Adresse 111.222.333.☆ zugewiesen, ist der IP-Bereich des WLANs 111.222.333. ☆ ist dabei eine vom Router zugewiesene „beliebige Zahl unter 254, außer 1“.
+
+(3)	Stellen Sie über die USB-Verbindung die IP-Adresse der Steuerbox passend zum IP-Bereich des WLANs ein.
+
+Bsp.: 111.222.333.★; für die letzte Zahl ★ wird „eine beliebige natürliche Zahl unter 254, außer 1 und ☆“ eingestellt.
+
+(4)	Stellen Sie die Subnetzmaske auf 255.255.255.0 ein.
+
+(5)	Stellen Sie das Gateway ein.
+
+Bsp.: 111.222.333.1; das Gateway verwendet die Adresse 1 des IP-Bereichs.
+
+(6)	Wählen Sie den Modus TCP/IP connection. Geben Sie die IP-Adresse der Steuerbox ein und drücken Sie die Schaltfläche Connect.
+
+(7)	Schlägt (6) fehl, prüfen Sie die obigen Schritte.
+
+- TCP/IP-Verbindung der UI über WLAN mit einem Windows-PC
+
+(1)	Verbinden Sie den LAN-Port der Steuerbox und den LAN-Port des WLAN-Routers mit einem Kabel.
+
+(2)	Verbinden Sie das Tablet mit dem WLAN des Routers und prüfen Sie den IP-Bereich.
+
+Bsp.: Ist dem Tablet die IP-Adresse 111.222.333.☆ zugewiesen, ist der IP-Bereich des WLANs 111.222.333. ☆ ist dabei eine vom Router zugewiesene „beliebige Zahl unter 254, außer 1“.
+
+(3)	Stellen Sie über die USB-Verbindung die IP-Adresse der Steuerbox passend zum IP-Bereich des WLANs ein.
+
+Bsp.: 111.222.333.★; für die letzte Zahl ★ wird „eine beliebige natürliche Zahl unter 254, außer 1 und ☆“ eingestellt.
+
+(4)	Stellen Sie die Subnetzmaske auf 255.255.255.0 ein.
+
+(5)	Stellen Sie das Gateway ein.
+
+Bsp.: 111.222.333.1; das Gateway verwendet die Adresse 1 des IP-Bereichs.
+
+(6)	Wählen Sie den Modus TCP/IP connection. Geben Sie die IP-Adresse der Steuerbox ein und drücken Sie die Schaltfläche Connect.
+
+(7)	Schlägt (6) fehl, prüfen Sie die obigen Schritte.
+
+## 1. Einstellung der IP-Adresse (Tablet-UI unter Android OS)
+
+- Es wird empfohlen, Router und Roboter 1:1 zu verwenden.
+
+(1)	Verbinden Sie den Router wie unten gezeigt direkt mit der Steuerbox. (empfohlen)
+
+[Abbildung]
+
+(2)	Verbinden Sie das Tablet mit dem WLAN des Routers.
+(In diesem Dokument erzeugt der Router ein WLAN mit dem Namen RB_SW_Team)
+
+[Abbildung]
+
+(3)	Drücken Sie bei der folgenden Meldung auf „Immer verbinden“.
+
+[Abbildung]
+
+(4)	Klicken Sie auf die im folgenden Bild rot umrandeten Symbole, um den IP-Bereich des WLANs zu prüfen.
+
+[Abbildung]
+
+(5)	Im folgenden Beispiel hat der Router dem Tablet die Adresse 192.168.0.4 zugewiesen, also die Adresse 4 im Bereich 192.168.0.
+
+[Abbildung]
+
+[Abbildung]
+
+(6)	Verbinden Sie Steuerbox und Tablet mit einem USB-Kabel und gehen Sie zu „Setup > Socket/Serial“.
+
+[Abbildung]
+
+(7)	Ändern Sie IP/Netzmaske/Gateway passend zu Bereich und Netzmaske des Routers.
+Stellen Sie als IP-Adresse der Steuerbox eine Adresse im selben Bereich ein, jedoch nicht Adresse 4. (In diesem Fall ist dem Tablet die Adresse 4 zugewiesen.)
+Das Gateway verwendet die Adresse 1 im selben IP-Bereich.
+In diesem Beispiel können Sie den Ping-Test durch Eingabe der IP-Adresse des Tablets durchführen.
+Nach einigen Sekunden erscheint ein Popup mit dem Testergebnis.
+
+[Abbildung]
+
+## 2. Einstellung der IP-Adresse (PC-UI unter Windows OS)
+
+- Als Beispiel dient die direkte Verbindung zwischen PC und Steuerbox.
+
+(1)	Verbinden Sie den Router wie unten gezeigt direkt mit der Steuerbox. (empfohlen)
+
+[Abbildung]
+
+(2)	Verbinden Sie den PC mit dem WLAN des Routers. Drücken Sie auf „Eigenschaften“.
+
+(In diesem Dokument erzeugt der Router ein WLAN mit dem Namen RB_SW_Team)
+[Abbildung]
+
+(3)	Scrollen Sie im geöffneten Einstellungsfenster ganz nach unten und prüfen Sie die IPv4-Adresse.
+
+(Prüfen Sie in diesem Fall, dass dem PC die Adresse 5 im Bereich 192.168.0 zugewiesen wurde)
+
+[Abbildung]
+
+(4)	Verbinden Sie Steuerbox und Tablet mit einem USB-Kabel und gehen Sie zu „Setup > Socket/Serial“.
+[Abbildung]
+
+(5)	Ändern Sie IP/Netzmaske/Gateway passend zu Bereich und Netzmaske des Routers. Stellen Sie als IP-Adresse der Steuerbox eine Adresse im selben Bereich ein, jedoch nicht Adresse 5. (In diesem Fall ist dem PC die Adresse 5 zugewiesen.) Das Gateway verwendet die Adresse 1 im selben IP-Bereich.
+
+In diesem Beispiel können Sie den Ping-Test durch Eingabe der IP-Adresse des Tablets durchführen. Nach einigen Sekunden erscheint ein Popup mit dem Testergebnis.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_wifi_items/connecting_the_ui_to_the_control_box_via_tcp_ip
+5.6.2 Verbinden der UI mit der Steuerbox über TCP/IP
+
+# Verbinden der UI mit der Steuerbox über TCP/IP
+
+    (1)	Starten Sie die Rainbow Robotics UI und klicken Sie oben rechts auf das Verbindungssymbol. (
+     [Abbildung]
+    )
+
+(2)	Wählen Sie als Modus der Tablet-Verbindungseinstellung „TCP/IP Connection“.
+
+[Abbildung]
+
+(3)	Geben Sie die zuvor eingestellte IP-Adresse der Steuerbox ein und klicken Sie auf Connect.
+
+[Abbildung]
+
+(4)	Vergewissern Sie sich, dass die Verbindung zur Steuerbox richtig hergestellt ist. Weichen UI-Version und Steuerbox-Version voneinander ab, erscheint eine entsprechende Meldung. Die Verwendung ist dennoch problemlos möglich.
+
+[Abbildung]
+
+    (5)	Bei richtiger Verbindung ändert sich das Verbindungssymbol und eine Aktivierungsschaltfläche erscheint. (
+     [Abbildung]
+    )
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/tcp_wireless
+5.7 UI-Verbindung über TCP/WLAN
+
+# Verwendung des UI-Programms über LAN / WLAN v2.1
+
+[TIPP]
+(Diese Seite gilt nur für ältere Versionen der RB UI, mit Ausnahme von 5.7.1, wo auch die neueste RB UI gezeigt wird.
+Für die neuesten Versionen der RB UI siehe **General → Software Update**.
+Außerdem ist **RB_Driver** in den neuesten Versionen der RB UI nicht erforderlich.)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/tcp_wireless_items/update_the_software_s_ui_and_controlbox_software
+5.7.1 Software (UI und Steuerbox) auf die neueste Version aktualisieren
+
+# Software (UI und Steuerbox) auf die neueste Version aktualisieren
+
+VORSICHT
+
+- Systemupdates sollten immer über eine USB-Verbindung durchgeführt werden
+
+- Weitere Informationen zum Softwareupdate finden Sie im Dokument zum Softwareupdate.
+
+(1) Die Softwareversion muss mit der UI-Version kompatibel sein: 6.6.# oder höher für die neueste UI bzw. 3.7.# oder höher für die ältere UI. Die Softwareversion können Sie wie im folgenden Bild prüfen.
+
+[Abbildung: UI-Version 6.6 oder höher]
+
+[Abbildung: Ältere UI]
+
+(2) Stimmen UI-Version und Softwareversion der Steuerbox nicht überein, erscheint wie unten gezeigt ein Popup mit der Empfehlung zum Softwareupdate.
+
+[Abbildung: UI-Version 6.6 oder höher]
+
+[Abbildung: Ältere UI]
+
+(3) Gehen Sie wie unten gezeigt zu „Setup > System“.
+
+[Abbildung: UI-Version 6.6 oder höher]
+
+[Abbildung: Ältere UI]
+
+(4) Klicken Sie auf „Activate Software Update“ und führen Sie das Update durch.
+
+[Abbildung: UI-Version 6.6 oder höher]
+
+[Abbildung: Ältere UI]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/tcp_wireless_items/rb_driver_installation
+5.7.2 Installation von RB Driver
+
+# Installation von RB Driver
+
+Um das UI-Programm über TCP-/Funkkommunikation mit der Steuerbox zu verbinden, muss RB Driver installiert werden.
+
+Installieren Sie die Anwendung RB Driver in der unten gezeigten Reihenfolge auf dem Android-Tablet.
+
+(RB Driver.apk erhalten Sie beim Vertriebspartner oder Hersteller)
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+Wenn Sie die App RB Driver starten, erscheint der folgende Bildschirm.
+
+[Abbildung]
+
+Drücken Sie Step 1, um Steuerbox und Tablet zu verbinden.
+
+Ändert sich nach dem Verbinden die Farbe des Symbols Step 1, ist die Verbindung normal hergestellt.
+
+[Abbildung]
+
+[Abbildung]
+
+Wählen Sie in Step 2 TCP/IP.
+
+[Abbildung]
+
+Klicken Sie in Step 3 auf die Schaltfläche zum Herunterladen, um die Treiberdatei aus der App RB Driver auf die Steuerbox zu übertragen.
+
+[Abbildung]
+
+Bei normaler Ausführung erscheint die folgende Meldung. (1~5 Sekunden)
+
+[Abbildung]
+
+Warten Sie, bis das folgende Popup erscheint, und klicken Sie dann auf „OK“. (1~5 Sekunden)
+
+[Abbildung]
+
+Klicken Sie in Step 4 auf die Schaltfläche Install, um die übertragene Treiberdatei in der Steuerbox zu installieren.
+
+[Abbildung]
+
+Bei normaler Ausführung erscheint die folgende Meldung. (3~8 Sekunden)
+
+[Abbildung]
+
+Warten Sie, bis das folgende Popup erscheint, und klicken Sie dann auf „OK“. (3~8 Sekunden)
+
+[Abbildung]
+
+Wird OK angezeigt, ist die Treiberinstallation abgeschlossen. Starten Sie das gesamte System neu.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/tcp_wireless_items/ip_address_setting_android_os_ui
+5.7.3 Einstellung der IP-Adresse (UI unter Android OS)
+
+# Einstellung der IP-Adresse (UI unter Android OS)
+
+Es wird empfohlen, den Router **_ausschließlich für Roboter_** zu verwenden.
+
+Verbinden Sie den Router wie unten gezeigt direkt mit der Steuerbox. _(Empfohlen)_
+
+[Abbildung]
+
+Verbinden Sie das WLAN des Android-Tablets wie unten gezeigt mit dem installierten Router.
+
+(Im Beispiel lautet der Name des AP (Routers) rainbow_software_team.)
+
+[Abbildung]
+
+Sind AP (Router) und Steuerbox direkt verbunden, kann die folgende Meldung erscheinen. Klicken Sie in diesem Fall auf „WLAN-Verbindung beibehalten“.
+
+[Abbildung]
+
+Klicken Sie auf die Schaltfläche unten, um IP-Einstellung/-Status des WLAN-AP-Routers zu prüfen.
+
+(Kennen Sie die IP-Adresse des AP-Geräts bereits, können Sie diesen Schritt überspringen.)
+
+[Abbildung]
+
+Prüfen Sie die IP-Adresse. Im folgenden Beispiel ist die IP des Tablet-PCs auf 192.168.0.8 eingestellt.
+
+Daraus lässt sich schließen, dass der IP-Bereich des Routers 192.168.0.X ist.
+
+(Haben Sie die IP des Routers selbst eingestellt, ist dieser Schritt nicht erforderlich.)
+
+[Abbildung]
+
+Verbinden Sie Steuerbox und Tablet mit einem USB-Kabel und gehen Sie zu „Setup > System“.
+
+Ändern Sie IP/Netzmaske/Gateway im roten Kasten passend zum zuvor geprüften Adressbereich des AP-Routers.
+
+Damit der Bereich übereinstimmt, sind die ersten drei Zahlen der IP gleich, die letzte Zahl wird abweichend eingestellt.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/tcp_wireless_items/ip_address_setting_window_os_ui
+5.7.4 Einstellung der IP-Adresse (UI unter Windows OS)
+
+# Einstellung der IP-Adresse (UI unter Windows OS)
+
+Dies ist ein Beispiel für eine direkte Verbindung zwischen Benutzer-PC und Steuerbox.
+
+Verbinden Sie Benutzer-PC und Steuerbox direkt mit einem LAN-Kabel.
+
+PC > „Start > Einstellungen“
+
+[Abbildung]
+
+„Netzwerk und Internet“ auswählen
+
+[Abbildung]
+
+Auf „Erweiterte Netzwerkeinstellungen > Adapteroptionen ändern“ klicken
+
+[Abbildung]
+
+Eigenschaften des Netzwerktreibers öffnen
+
+[Abbildung]
+
+„Internetprotokoll, Version 4 (TCP/IPv4)“ > Eigenschaften auswählen
+
+[Abbildung]
+
+Wählen Sie „Folgende IP-Adresse verwenden“ (manuelle IP-Einstellung).
+
+[Abbildung]
+
+Geben Sie die gewünschte IP-Adresse ein.
+
+[Abbildung]
+
+Stellen Sie die IP der Steuerbox auf dieselbe Weise wie in 3.1.6 ~ 3.1.7 ein.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/tcp_wireless_items/connect_ui_program_and_robot_control_box_via_tcp
+5.7.5 UI-Programm und Steuerbox über TCP/IP-Kommunikation verbinden
+
+# UI-Programm und Steuerbox über TCP/IP-Kommunikation verbinden
+
+Starten Sie die Rainbow Robotics UI und klicken Sie auf die Schaltfläche State/Connection ( [Abbildung] ).
+
+Wählen Sie unter „Connection Setting“ den Modus „TCP/IP mode“.
+
+[Abbildung]
+
+Geben Sie die zuvor eingestellte IP-Adresse der Steuerbox ein. Klicken Sie auf die Schaltfläche „Connect“.
+
+[Abbildung]
+
+Prüfen Sie, ob das UI-Programm richtig mit der Steuerbox verbunden ist.
+
+[Abbildung]
+
+Ist das UI-Programm im TCP/IP-Modus mit der Steuerbox verbunden, steht wie in der folgenden Abbildung im Verbindungssymbol das Wort „TCP“.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/use_linux_ui
+5.8 Verwendung der Linux-UI
+
+# Verwendung der Linux-UI
+
+VORSICHT
+
+Diese Anleitung wurde mit Ubuntu 22.04 getestet.
+
+1. Öffnen Sie die Website von Rainbow Robotics. (https://www.rainbow-robotics.com)
+
+2. Öffnen Sie in der oberen Leiste „Tech support“ -> „Cobot Tech Resources“.
+
+[Abbildung]
+
+3. Klicken Sie in der oberen Leiste auf „Downloads“, um die Seite [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download) zu öffnen.
+
+[Abbildung]
+
+4.	Klicken Sie unter „Neueste Software“ auf „Linux“, um die .zip-Datei herunterzuladen.
+
+5.	Entpacken Sie die .zip-Datei.
+
+6.	Klicken Sie mit der rechten Maustaste auf die ausführbare Datei und öffnen Sie Properties.
+
+[Abbildung]
+
+7. Aktivieren Sie auf der Registerkarte Permissions die Option „Allow executing file as program“
+
+[Abbildung]
+
+8. Doppelklicken Sie auf die ausführbare Datei, um die Rainbow Robotics UI zu starten.

@@ -1,0 +1,116 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_2_items/boot_up_output_action
+
+# Boot-up Output/Action
+
+[Figure]
+
+1. After the Control Box is first booted up, select the digital output options for the Control Box.
+
+The ports configured here will output the specified values immediately after the program ends.
+
+2. - Just after ControlBox Boot-Up: Select the User Script to run immediately after the Control Box boots up.
+
+- Just after Activation Done: Select the User Script to run immediately after the robot activate.
+
+- Just after Real-Mode: Select the User Script to run immediately after switching to Real Mode.
+
+3. Save the modified settings.
+
+Example 2022
+
+## 1. Try it: Automate everything from boot-up to program start
+
+If you connect one script to each of the three times above, you can make a program run just by turning on the power.
+
+**Features used:** Set-up › I/O 2 › Boot-Up Output/Action
+
+This section explains how to make the User Script you want run automatically right after the control box boots up, right after the robot is activated, and right after switching to Real-Mode.
+
+### 1.1 Select the script for each time
+
+On the Set-up › I/O 2 › Boot-Up Output/Action screen, select the User Script for each time.
+
+[Figure: Conditional Script Execution screen]
+
+1. **Just after Control Box Boot-Up**
+Select the User Script to run right after the control box boots up.
+2. **Just after Activation Done**
+Select the User Script to run right after the robot is activated.
+3. **Just after Real-Mode**
+Select the User Script to run right after switching from simulation mode to real mode.
+
+### 1.2 Assign the scripts to use
+
+These are the [UI_Script] examples used in this manual.
+
+[Figure: Descriptions of the pgmode real, mc jall init and program_load_and_run(s) functions]
+
+| UI_Script | Description |
+|---|---|
+| pgmode real | Switches the operation mode of the robot to 'Real-Robot'. |
+| mc jall init | Supplies DC power to the robot arm and activates it with servo on. |
+| program_load_and_run(s) | Loads a saved program and runs it. Enter the program file name with @, not ".
+Ex) program_load_and_run(@my_project@) |
+
+Assign the functions in the Set-up › System › User Script Command menu.
+
+[Figure: Conditional Script Execution screen]
+
+In the menu above, assign the function you want to a number from 0 to 9. In this example, they are assigned as follows.
+
+- 0 : mc jall init
+- 1 : pgmode real
+- 2 : program_load_and_run(@my_project_11@)
+
+### 1.3 Check the automatic order
+
+When the setup is complete, everything from boot-up to running the program is done automatically.
+
+[Figure: Conditional Script Execution screen]
+
+1. **Just after Control Box Boot-Up** (User Script 0 · mc jall init)
+When the control box has booted up, power is supplied to the robot arm automatically.
+2. **Just after Activation Done** (User Script 1 · pgmode real)
+When power is supplied to the robot arm, it switches to Real-Mode automatically.
+3. **Just after Real-Mode** (User Script 2 · program_load_and_run)
+After switching to Real-Mode, the program named "my_project_11" runs.
+
+### 1.4 Assign the run signal to a digital input
+
+CAUTION
+
+To run the Just after functions you set, you must assign I/O 1 › Conditional Script Exe Key.
+
+Assign I/O 1 › Conditional Script Exe Key.
+
+[Figure: Conditional Script Execution screen]
+
+1. **I/O 1 › Control Box Digital In Function Definition**
+Select H=Conditional Script Exe Key as the function to change.
+2. **Select Din**
+Assign the function to the port you wired. The port number does not have to match the User Script number.
+3. **Activate the signal**
+In this manual, the function is assigned to port Din 15. When Din 15 is active, everything from right after the control box boots up to running the program is performed.
+
+### 1.5 Run and check
+
+Check in the video how the program runs automatically after the control box is powered on.
+
+[Figure: Video]
+
+1. **Power on the control box**
+Turn on both the main AC switch and the Push switch, and keep the Din 15 signal on.
+2. **Activate the robot arm**
+DC power is supplied to the robot arm, and it is activated with servo on.
+3. **Switch to Real-Mode**
+Right after the robot arm is activated, it switches to Real-Mode automatically.
+4. **Run the program**
+The program named "the file you set" runs automatically.
+
+When the power is turned on, activation → switching to Real-Mode → running the program are done automatically.
+
+[WARNING]
+When you run the example in this manual, the robot arm moves at the **maximum speed** of the speed control bar.
+The program **runs immediately** even if the robot is not at the home position, which **may be dangerous**, so be sure to check that the area around the robot is safe before running it.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_boot_up).

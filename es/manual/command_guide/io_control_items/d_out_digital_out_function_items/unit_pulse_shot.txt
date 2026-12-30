@@ -1,0 +1,19 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/unit_pulse_shot
+
+# Salida de pulso unitario
+
+Seleccione el puerto que desea utilizar e introduzca en T1~T3 un tiempo de entre 0~3 segundos; se emite una señal de pulso unitario según los tiempos introducidos.
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas, configure la señal de destino como en la figura anterior y pulse el botón de vista previa; la caja de control emite la señal de salida Digital, como se muestra a continuación.
+
+[Figura]
+
+Si se configuran T1 en 2 segundos, T2 en 3 segundos y T3 en 2 segundos y se pulsa la vista previa, se genera un pulso con esos tiempos.
+
+Con el modo de pulso normal se configuran sucesivamente los periodos de las señales LOW-HIGH-LOW, como en la forma de pulso de la derecha de la figura anterior; con el modo invertido, la señal se invierte y se configuran como HIGH-LOW-HIGH.
+
+Tanto el pulso normal como el invertido tienen su propio modo Non-Block, que ejecuta la siguiente sentencia en paralelo.
+
+Es decir, si no se utiliza el modo Non-Block, el programa permanece en la sentencia de salida de pulso unitario durante el periodo configurado; con el modo Non-Block, se ejecuta la siguiente sentencia mientras se emite el pulso.

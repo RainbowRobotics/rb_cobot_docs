@@ -1,0 +1,661 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/thread_function
+8.3.12 Funktion Thread
+
+# Funktion Thread
+
+[Abbildung]
+
+Erstellt einen eigenen Programmbaum namens „Thread“.
+
+Dieses Programm läuft parallel (gleichzeitig) zum Hauptprogramm. Im Thread können jedoch nur Funktionen verwendet werden, die den Roboter NICHT bewegen.
+
+Move, Point oder Circle können also nicht in den Thread eingefügt werden.
+
+[Abbildung]
+
+Wie oben gezeigt, wird der Thread parallel zum Hauptprogramm eingerichtet
+
+- Threads werden nicht automatisch wiederholt und enden mit dem Hauptprogramm, auch wenn der Thread noch nicht abgeschlossen ist. Um Befehle zu wiederholen, markieren Sie einen Befehl im Thread und drücken das Symbol Repeat.
+
+Für einen Thread, der sich jede Sekunde wiederholt, fügen Sie mit dem Symbol Thread einen Thread ein, darin ein Repeat und darin ein Wait von einer Sekunde.
+- Es werden höchstens 4 verschiedene Threads unterstützt.
+- Threads funktionieren nur im aktuell laufenden Programm. Verwendet ein mit Sub.P aufgerufenes Unterprogramm einen Thread, funktioniert dieser nicht richtig.
+
+Es gibt die folgenden Thread-Arten:
+
+- General Thread : Hält bei Pause durch den Benutzer, Alarm, Kollisionserkennung usw. an.
+- Non-Stop Thread : Hält nur bei Kollisionserkennung an.
+- Non-Stop Thread2 : Hält erst an, wenn das Programm mit Halt beendet wird.
+- Event General Thread : General Thread, der durch den Event-Thread-Aufruf im Hauptprogramm gestartet wird.
+- Event Non-Stop Thread : Non-Stop Thread, der durch den Event-Thread-Aufruf im Hauptprogramm gestartet wird.
+
+[Abbildung]
+
+Wie in der obigen Abbildung gezeigt, startet der Event-Thread, sobald im Hauptprogramm der Event-Thread-Aufruf ausgeführt wird.
+
+Die folgende Abbildung zeigt, wie Threads in ein Projekt eingefügt werden. Im Beispiel sind zwei Threads eingefügt.
+
+[Abbildung]
+
+WARNUNG
+
+- Für die Stabilität des Programms wird die Verwendung von Threads in mit Sub.P aufgerufenen Programmen nicht empfohlen.
+
+- Befehle wie Move oder Circle können nicht in einen Thread eingefügt werden.
+
+- Bei Pause oder Alarm werden Hauptprogramm und Thread angehalten. Endet das Hauptprogramm, endet auch der Thread, selbst wenn er noch nicht vollständig ausgeführt ist.
+
+## 1. Einzelheiten
+
+### 1.1 Thread und Event Thread Call
+
+[Abbildung: Position des Symbols Thread]
+
+[Abbildung: Fenster zur Auswahl von Thread oder Event Thread Call]
+
+Threads können in einem Programm auf zwei Arten verwendet werden.
+
+Die eine ist Thread, die andere Event Thread Call.
+
+Beide laufen parallel zum Hauptprogramm zwischen Begin und End.
+
+Ein Thread startet zusammen mit dem Hauptprogramm, ein Event Thread erst, wenn ihn das Hauptprogramm aufruft.
+
+In einem Programm können bis zu 4 Threads verwendet werden.
+
+Sie werden nach ihrer Verwendung wie folgt unterschieden.
+
+### 1.2 Arten nach Stoppverhalten
+
+1. Erstens die Art, die zusammen mit dem Programm anhält, wenn eine Kollision erkannt wird oder das Programm pausiert (General Thread).
+2. Zweitens die Art, die nur bei einer erkannten Kollision anhält (Non-Stop Thread).
+3. Drittens die Art, die unabhängig von Kollisionserkennung und Programmpause weiterläuft (Non-Stop Thread2).
+
+[Abbildung: Liste Type von Thread]
+
+### 1.3 Event-Thread aufrufen
+
+Ein Event General Thread startet, wenn er aufgerufen wird.
+
+Jeder Call Event Thread hat eine Nummer. Diese entspricht der Reihenfolge der Event General Threads.
+
+### 1.4 Befehle, die in einem Thread nicht verwendet werden können
+
+VORSICHT
+
+- Move-Befehle können in einem Thread nicht verwendet werden.
+Es wäre logisch nicht zulässig, in einem Thread ein Move zu befehlen, während im Hauptprogramm ein Move ausgeführt wird.
+
+[Abbildung: Fehlerfenster beim Einfügen eines Move in einen Thread]
+
+Beispiel 1018
+
+## 2. Schritt für Schritt: Thread parallel zum Hauptprogramm ausführen
+
+Führen Sie die oben erklärten Thread-Arten aus und prüfen Sie, wie sie zusammen mit dem Hauptprogramm laufen.
+
+### 2.1 Thread
+
+[Abbildung: Video Thread]
+
+### 2.2 General Thread
+
+[Abbildung: Video General Thread]
+
+### 2.3 Event Thread / Call Event Thread
+
+[Abbildung: Video Event Thread/Call Event Thread]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_thread).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/sub_p_sub_program_function
+8.3.13 Funktion Sub.P (Unterprogramm)
+
+# Funktion Sub.P (Unterprogramm)
+
+[Abbildung]
+
+Mit dieser Funktion fügen Sie eine vorhandene Programmdatei (Teach-Datei) in das aktuelle Dokument ein.
+
+„Call as Sub-Program“ ruft ein anderes Programm nur auf. „Copy Command Content“ kopiert die Befehle eines anderen Programms und fügt sie in das Hauptprogramm ein.
+
+Bei „Call by program switching method“ wechselt die Anzeige beim Aufruf in das Fenster des Unterprogramms und führt es aus.
+
+[Abbildung]
+
+Als Beispiel wird wie unten gezeigt eine Datei namens „sample_prog“ erstellt.
+
+[Abbildung]
+
+Beispiel 1: sample_prog in einem neuen Programm als Unterprogramm aufrufen.
+
+[Abbildung]
+
+Beispiel 2: sample_prog in einem neuen Programm mit „Copy Command Content“ aufrufen.
+
+[Abbildung]
+
+Beispiel 3: sample_prog in einem neuen Programm mit „Call as Program Switch“ aufrufen.
+
+[Abbildung]
+
+In Beispiel 1 wird sample_prog als Unterprogramm aufgerufen und ausgeführt, kann im Hauptprogramm aber nicht bearbeitet werden.
+
+Wird das aufgerufene Unterprogramm geändert, wirkt sich das auch auf die Ausführung des Hauptprogramms aus.
+
+In Beispiel 2 wird das Unterprogramm mit „Copy Command Content“ in bearbeitbarer Form in das Hauptprogramm übernommen.
+
+Nach dem Kopieren wirken sich Änderungen am ursprünglichen Unterprogramm nicht mehr auf den kopierten Inhalt im Hauptprogramm aus.
+
+In Beispiel 3 können Sie mit „Call as Program Switch“ die Anzahl der Wiederholungen des Unterprogramms festlegen. Die Benutzeroberfläche wechselt zum Unterprogramm und zeigt den ausgeführten Code an.
+
+WARNUNG
+
+- Der Inhalt eines mit Sub.P aufgerufenen Unterprogramms ist sichtbar, kann aber nicht geändert werden. Für Änderungen muss das Projekt separat geöffnet werden.
+
+- Sub.P kann bis zu 10 Ebenen tief aufgerufen werden. Rekursion mit Sub.P wird nicht empfohlen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control
+8.4 E/A-Steuerfunktionen
+
+# E/A-Steuerfunktionen
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function
+8.4.1 Funktion D.Out (Digitalausgang)
+
+# Funktion D.Out (Digitalausgang)
+
+[Abbildung]
+
+Mit dieser Funktion stellen Sie die Digitalausgänge der Steuerbox ein. Das Ausgangssignal kann für jeden Anschluss (0~15) festgelegt werden.
+
+Jeder Anschluss hat drei mögliche Einstellungen: High-Signal, Low-Signal und Bypass.
+
+Fügen Sie die Funktion D.Out in das Programm ein und klicken Sie im Programmbaum darauf. Das folgende Popup-Fenster erscheint.
+
+[Abbildung]
+
+① Auswahl der Detailfunktionen von D.out.
+
+② Zeigt den aktuellen Status der Digitalausgänge der Steuerbox an.
+
+③ Hier legen Sie die gewünschte Einstellung für jeden Anschluss (0~15) fest. Möglich sind Bypass, Low und High.
+
+- Bypass : Behält den vorherigen Ausgangszustand bei (grau).
+- Low : Setzt das Ausgangssignal auf Low (0) (rot).
+- High : Setzt das Ausgangssignal auf High (1) (grün).
+
+④ Vorschau der im Menü Target Signal gewählten Einstellungen. Eine ausführlichere Erklärung folgt unten.
+
+⑤ Speichert die im Menü Target Signal festgelegten Einstellungen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/concept
+Konzept
+
+# Konzept
+
+Eine Bitkombination (Bit Combination) wird verwendet, wenn mehr Signalverzweigungen benötigt werden.
+
+Werden Digitalsignale 1:1 verwendet, ist die Anzahl der übertragbaren Signale durch die Anzahl der digitalen Anschlüsse begrenzt.
+
+Mit einer Bitkombination lassen sich nach dem Binärprinzip deutlich mehr Signale senden und empfangen.
+
+Bei 4 Ausgängen können mit 1:1-Zuordnung zum Beispiel nur insgesamt 4 Signale übertragen werden. Mit einer Bitkombination sind es insgesamt 16 (= 2⁴) Signale.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/read_bit_combination_signal
+Digitales Bitkombinationssignal lesen
+
+# Digitales Bitkombinationssignal lesen
+
+Angenommen, Sie verwenden insgesamt 4 Eingänge, die Digitaleingänge 0 bis 3.
+
+Bei Verwendung als 1:1-Signale sind insgesamt nur 4 Programmverzweigungen möglich.
+
+[Abbildung: If-Programm mit 1:1-Signalen]
+
+Mit einer Bitkombination können Sie aus den 4 Eingängen mehr Programmverzweigungen bilden.
+
+Die [if]-Anweisung kann dann wie folgt geschrieben werden.
+
+[Abbildung: If-Bedingung, die die vier Eingänge kombiniert]
+
+Diese Schreibweise der if-Anweisung erfordert jedoch viel Tipparbeit.
+
+Außerdem können dabei Tippfehler entstehen, und spätere Programmänderungen sind umständlich.
+
+Um dies zu erleichtern, gibt es Systemvariablen der Form SD_BIT_#_#.
+
+Die erste Zahl ist der erste, die zweite Zahl der letzte Digitaleingang der zu lesenden Bitkombination.
+
+SD_BIT_0_3 liest zum Beispiel die Digitaleingänge 0 bis 3 und speichert das Ergebnis als Bitkombination.
+
+Folgende Variablennamen können verwendet werden.
+
+| Variable | Bereich |
+| SD_BIT_0_3 | 0 ~ 15 |
+| SD_BIT_0_7 | 0 ~ 255 |
+| SD_BIT_0_11 | 0 ~ 4095 |
+| SD_BIT_0_15 | 0 ~ 65535 |
+| SD_BIT_4_7 | 0 ~ 15 |
+| SD_BIT_8_11 | 0 ~ 15 |
+| SD_BIT_12_15 | 0 ~ 15 |
+
+Im folgenden Beispiel werden die Digitaleingänge 0 bis 3 als Bits kombiniert. Beim Ergebnis 6 wird ein Alarm ausgelöst.
+
+[Abbildung: Programm, das bei SD_BIT_0_3 gleich 6 einen Alarm auslöst, und Zustand der Eingänge]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/write_bit_combination_signal
+Digitales Bitkombinationssignal schreiben
+
+# Digitales Bitkombinationssignal schreiben
+
+Wie bei Digitaleingängen lassen sich auch bei Digitalausgängen mit einer Bitkombination viele Fälle abdecken.
+
+[Abbildung: Fenster zum einzelnen Einstellen der Ausgangskombination unter General output]
+
+Mit der Einzelausgabe müssen Sie wie in der obigen Abbildung jeden Ausgang der gewünschten Kombination einzeln anklicken.
+
+[Bit Combination] ist eine Unterfunktion von [D.out], mit der sich Bitkombinationen an Digitalausgängen effizient nutzen lassen.
+
+[Abbildung: Einstellungsfenster Bit Combination von Digital Out]
+
+Mit dieser Funktion erstellen Sie auf einfache Weise eine Ausgabe als Bitkombination.
+
+[Abbildung: Vergleich der D.Out-Befehle vor und nach Verwendung von Bit Combination]
+
+Beispiel 1008
+
+## 1. Schritt für Schritt: Bitkombinationssignal ausgeben
+
+Führen Sie das mit den obigen Einstellungen erstellte Programm aus und prüfen Sie, ob der eingegebene Wert als Bitkombination ausgegeben wird.
+
+[Abbildung: Video zum Schreiben eines digitalen Bitkombinationssignals]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_bit_combination).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/general_output
+General output (allgemeine Ausgabe)
+
+# General output (allgemeine Ausgabe)
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Teach-Pendant das Menü Target Signal wie oben (rechts) gezeigt ein. Drücken Sie dann Preview.
+
+Wie oben gezeigt, ändert sich das Menü Current Signal entsprechend den Einstellungen im Menü Target Signal.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/bit_combination
+Bit Combination (Bitkombination)
+
+# Bit Combination (Bitkombination)
+
+Wählen Sie Start- und Endanschluss und geben Sie den gewünschten Wert im Zielfeld ein, um ein Digitalsignal als Bitkombination auszugeben.
+
+Start- und Endanschluss stehen hier für die Bitpositionen. Ist der Startanschluss 0 und der Endanschluss 3, entspricht das einem 4-Bit-Signal.
+
+Ein im Zielfeld eingegebener Dezimalwert wird in eine Binärzahl umgewandelt. Die entsprechenden Anschlüsse werden dann eingeschaltet.
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Tablet-PC das Feld Target Signal wie in der folgenden Abbildung ein und drücken Sie Preview. Die Steuerbox gibt das Digitalsignal wie gezeigt aus.
+
+[Abbildung]
+
+Wird wie in der obigen Abbildung „forward“ gewählt, ist Anschluss 0 das LSB und Anschluss 7 das MSB. Der Dezimalwert 100 ergibt binär 0110 0100, also werden die Anschlüsse 2, 5 und 6 HIGH.
+
+Bei „reverse“ ist dagegen Anschluss 0 das MSB und Anschluss 7 das LSB, sodass die Anschlüsse 1, 2 und 5 HIGH werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/signal_toggle
+Signal Toggle (Signal umschalten)
+
+# Signal Toggle (Signal umschalten)
+
+Das Signal wird umgeschaltet: HIGH wird zu LOW und LOW wird zu HIGH.
+
+[Abbildung]
+
+Bei verbundener Steuerbox und verbundenem Tablet-PC können Sie das Feld Target Signal wie in der obigen Abbildung einstellen (umgeschaltete Signale sind blau dargestellt). Mit Preview wird das Digitalausgangssignal der Steuerbox wie in der folgenden Abbildung umgeschaltet.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/whole_port_control
+Whole port control (alle Anschlüsse steuern)
+
+# Whole port control (alle Anschlüsse steuern)
+
+Sie können alle Ausgänge auf einmal auf HIGH oder LOW schalten.
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Tablet-PC das Feld Target Signal wie in der obigen Abbildung ein und drücken Sie Preview. Die Steuerbox gibt das Digitalsignal aus. Die Änderung des Signals ist in der folgenden Abbildung zu sehen.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/unit_pulse_shot
+Unit Pulse shot (Einzelpuls)
+
+# Unit Pulse shot (Einzelpuls)
+
+Wählen Sie den gewünschten Anschluss und geben Sie für T1 bis T3 eine Zeit zwischen 0 und 3 Sekunden ein. Das Pulssignal wird entsprechend der eingestellten Zeit ausgegeben.
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Tablet-PC das Feld Target Signal wie in der obigen Abbildung ein und drücken Sie Preview. Die Steuerbox gibt dann ein Digitalsignal aus.
+
+[Abbildung]
+
+Stellen Sie T1 auf 2 Sekunden, T2 auf 3 Sekunden und T3 auf 2 Sekunden, wird der Puls in der Vorschau für die jeweils eingestellte Zeit erzeugt.
+
+Bei „normal pulse“ gilt wie rechts in der obigen Abbildung der Signalzyklus LOW-HIGH-LOW, bei „inverted pulse“ der Signalzyklus HIGH-LOW-HIGH.
+
+Für normale und invertierte Pulse gibt es jeweils einen Non-Block-Modus. In diesem Modus wird der nächste Befehl parallel zur Pulsausgabe ausgeführt.
+
+Ohne Non-Block-Modus wird der gesamte Pulszyklus abgewartet, bevor der nächste Befehl ausgeführt wird.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/pulse_width_modulation_pwm
+Pulse Width Modulation (PWM) (Pulsweitenmodulation)
+
+# Pulse Width Modulation (PWM) (Pulsweitenmodulation)
+
+Funktion zur PWM-Ausgabe (Pulsweitenmodulation). Geben Sie Frequenz und Tastverhältnis des PWM-Pulses ein, um ein PWM-Signal über den Digitalausgang auszugeben.
+
+PWM Bsp. 1)
+
+[Abbildung]
+
+[Abbildung]
+
+PWM Bsp. 2)
+
+[Abbildung]
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/condition_based_out
+Condition Based out (bedingte Ausgabe)
+
+# Condition Based out (bedingte Ausgabe)
+
+Statt mit D.Out können Sie Digitalausgaben auch wie unten gezeigt mit der Skriptfunktion erstellen.
+
+[Abbildung]
+
+※ Skriptfunktion: manual_digital_out(Anschlussnummer, Ausgangspegel)
+
+[Abbildung]
+
+VORSICHT
+
+- Ist einem Digitalausgang unter Setup-I/O eine Sonderfunktion zugewiesen, steht dieser Anschluss in D.out nicht zur Verfügung.
+
+- Digitalausgänge mit zugewiesener Sonderfunktion werden gelb dargestellt.
+
+- Mit der Memo-Funktion oben rechts im Popup-Fenster können Sie einen Kommentar zur eingestellten Funktion D.out hinterlassen.
+
+- Machen Sie sich vor der Verwendung des Digitalausgangs mit den vom Hersteller angegebenen elektrischen Eigenschaften des Digitalausgangs vertraut.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/example_5001_bit_comb_program_op
+Beispiel 5001. Programmbetrieb mit Bitkombination
+
+# Beispiel 5001. Programmbetrieb mit Bitkombination
+
+## 1. Einzelheiten
+
+### 1.1 Arbeitskonzept
+
+- Der Roboter nimmt den angegebenen von drei Bechern auf und stellt ihn an der Ausgabeposition ab.
+- Der Greifer ist an [Digitalausgang 4] angeschlossen.
+- Die Nummer des aufzunehmenden Bechers wird von der SPS über die [Bitkombination der Digitaleingänge 0~3] empfangen.
+- Gibt die SPS ein Signal an Digitaleingang 4 des Roboters, liest der Roboter die Digitaleingänge 0~3 als Bitkombination und erkennt so die Bechernummer.
+- Der Roboter sendet die empfangene Nummer dann über die Digitalausgänge 0~3 an die SPS zurück und führt die Arbeit aus.
+- Nach Abschluss der Arbeit setzt der Roboter die Digitalausgänge 0~3 auf 0 zurück, um der SPS das Ende der Arbeit zu melden.
+
+[Abbildung: Bildschirm Konzept]
+
+### 1.2 Signalreihenfolge zwischen SPS und Roboter
+
+| Reihenfolge | PLC | ROBOT |
+|---|---|---|
+| 1 | Bechernummer senden (Bitkombination) | |
+| 2 | Signal „Bechernummer bereit“ setzen (Roboter D.In 4) | |
+| 3 | | Auf das Signal D.In 4 warten |
+| 4 | | Bitkombination lesen (D.In 0~3) |
+| 5 | | Wert der Bitkombination über D.Out 0~3 zurücksenden |
+| 6 | Signal D.In 4 des Roboters zurücksetzen | |
+| 7 | Signale D.In 0~3 des Roboters zurücksetzen | Roboterbewegung |
+| 8 | | D.Out 0~3 zurücksetzen |
+| 9 | Zum Anfang zurückkehren | Zum Anfang zurückkehren |
+
+Beispiel 5001
+
+## 2. Schritt für Schritt: Becher mit der von der SPS gesendeten Nummer bewegen
+
+Wird die obige Signalreihenfolge direkt in ein Programm umgesetzt, ergibt sich Folgendes.
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/bit_comb_program_operation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/an_out_analog_out_function
+8.4.2 Funktion An.out (Analogausgang)
+
+# Funktion An.out (Analogausgang)
+
+[Abbildung]
+
+Die Funktion Analog Out steuert die Analogausgänge der Steuerbox. Sie gibt die gewählte Spannung über die Analoganschlüsse (0~3) aus. Jeder Anschluss kann 0~10V ausgeben.
+
+Fügen Sie An.Out in das Programm ein und klicken Sie im Programmbaum darauf, um das folgende Popup-Fenster zu öffnen.
+
+[Abbildung]
+
+① Hier wählen Sie die Funktionen von An.Out.
+
+② Zeigt den aktuellen Status der Analogausgabe der Steuerbox an.
+
+③ Die bisherige Spannungsausgabe wird beibehalten. Aktivieren Sie das Kontrollkästchen und geben Sie die gewünschte Spannung (0-10V) ein, um sie einzustellen.
+
+④ Vorschau der unter Punkt 3 gewählten Einstellungen.
+
+⑤ Übernimmt die unter Punkt 3 gewählten Einstellungen für die Funktion An. Output.
+
+## 1. Allgemeine Analogausgabe (General Analog output)
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Tablet-PC das Feld Target Signal wie in der obigen Abbildung ein und drücken Sie Preview. Die Steuerbox gibt das Analogsignal wie unten gezeigt aus. Links im Bild hat sich das Feld Current Signal geändert.
+
+## 2. Geschwindigkeitsabhängige Analogausgabe (Speed based Analog output)
+
+[Abbildung]
+
+Stellt für den Analogausgang mit der gewählten Kanalnummer eine geschwindigkeitsabhängige Ausgabe ein.
+
+Ist On/Off auf On gestellt, richtet sich die Ausgangsspannung nach der TCP-Geschwindigkeit. Ist die TCP-Geschwindigkeit niedriger als Speed Low, wird der Wert von Voltage_1 ausgegeben. Liegt sie zwischen Speed Low und Speed High, steigt die Ausgangsspannung proportional zur TCP-Geschwindigkeit bis zum Wert von Voltage_2.
+
+Die proportional zur TCP-Geschwindigkeit steigende Ausgangsspannung wird durch den Wert von Voltage_2 begrenzt.
+
+Statt mit An.Out können Sie eine Analogausgabe auch wie unten gezeigt mit der Skriptfunktion erstellen.
+
+※ Skriptfunktion: manual_analog_out(Anschlussnummer, Ausgangsspannung)
+
+[Abbildung]
+
+VORSICHT
+
+- Mit der Memo-Funktion oben rechts im Popup-Fenster können Sie einen Kommentar zur eingestellten Funktion A.out hinterlassen.
+
+- Machen Sie sich vor der Verwendung des Analogausgangs mit den vom Hersteller angegebenen elektrischen Eigenschaften des Analogausgangs vertraut.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/tool_out_function
+8.4.3 Funktion Tool Out (Werkzeugausgang)
+
+# Funktion Tool Out (Werkzeugausgang)
+
+[Abbildung]
+
+Der Werkzeugflansch hat zwei Digitalausgänge. Die Signale der beiden Digitalausgänge können festgelegt werden.
+
+Außerdem kann der Pegel der Ausgangsspannung am Werkzeugflansch (0V, 12V oder 24V) eingestellt werden.
+
+Klicken Sie auf das Symbol Tool, um die Funktion in das Programm einzufügen. Klicken Sie dann im Programmbaum auf Tool. Das folgende Popup-Fenster erscheint.
+
+[Abbildung]
+
+① Zeigt den aktuellen Status der Ausgänge am Werkzeugflansch.
+
+② Stellt die gewünschte Spannung und die Digitalausgänge ein. Als Ausgangsspannung kann 0V, 12V, 24V oder Bypass gewählt werden. Die Digitalausgänge können auf Bypass, Low oder High gestellt werden.
+
+③ Vorschau der im Menü Target Signal gewählten Einstellungen. Eine ausführlichere Erklärung folgt unten.
+
+④ Speichert die im Menü Target Signal festgelegten Einstellungen.
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Teach-Pendant nach der Aktivierung des Roboters das Menü Target Signal wie oben gezeigt ein. Drücken Sie dann Preview, um das Ausgangssignal am Werkzeugflansch vorab zu prüfen. Das Menü Current Signal ändert sich entsprechend den Einstellungen im Menü Target Signal.
+
+[Abbildung]
+
+VORSICHT
+
+- Mit der Memo-Funktion oben links im Popup-Fenster können Sie einen Kommentar zur Funktion Tool.out hinzufügen.
+
+- Machen Sie sich vor der Verwendung der Ausgänge am Werkzeugflansch mit den vom Hersteller angegebenen elektrischen Eigenschaften des Anschlusses vertraut.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/extension_board_i_o_extend_function
+8.4.4 Funktion Extension Board (E/A-Erweiterungsmodul)
+
+# Funktion Extension Board (E/A-Erweiterungsmodul)
+
+[Abbildung]
+
+[Abbildung]
+[Abbildung]
+
+Steuert die Digital-/Analogausgänge eines zusätzlich erworbenen E/A-Erweiterungsmoduls. Die Verwendung entspricht D.output und An.output.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication
+8.5 Kommunikationsfunktionen
+
+# Kommunikationsfunktionen
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/rs485_function
+8.5.1 Funktion RS485
+
+# Funktion RS485
+
+[Abbildung]
+
+Mit dieser Funktion wird die RS485/232-Ausgabe für den Werkzeugflansch oder die Steuerbox eingestellt. Die Ausgabe ist im ASCII-Modus oder im HEX-Modus möglich.
+
+Das UI-Tablet (Teach-Pendant) unterstützt nur UI485 Tx. Mit der Schaltfläche Preview rechts im Popup-Fenster können Sie die Einstellung vorab prüfen.
+
+     [Abbildung]
+
+    [ ASCII-Modus ]
+
+     [Abbildung]
+
+    [ HEX-Modus ]
+
+Baudrate und weitere Protokolleinstellungen (Paritätsbit, Stoppbit) für die serielle Kommunikation werden im Menü Setup-Socket/Serial eingestellt. Alternativ können Sie ganz oben im Projekt die Option Set-Serial Configuration verwenden.
+
+Für die serielle Kommunikation an der Steuerbox stecken Sie einen handelsüblichen USB-Seriell-Adapter (RS232 / 422/485) in den USB-Anschluss.
+
+## 1. Einzelheiten
+
+**Verwendete Funktionen:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Funktionen zum Senden und Empfangen von Daten
+
+[Abbildung: Programm, das eine Zeichenkette empfängt und eine Zahl sendet]
+
+Mit UI Script können Sie Daten senden und empfangen.
+
+Die Funktion „get_box_serial_str()“ empfängt ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Die ASCII-Daten müssen dem folgenden Format entsprechen.
+
+:RBS(**Daten**)@
+
+Bsp.: Bei den Daten „**1234**“
+
+Zu sendende ASCII-Daten: „:RBS**1234**@“
+
+Empfangene ASCII-Daten: „**1234**“
+
+Die Funktion „box_serial_write()“ sendet ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+### 1.2 Serielle Einstellungen prüfen
+
+[Abbildung: Serielle Einstellungen auf dem Bildschirm Socket/Serial von Setup]
+
+Unter Setup › Socket/Serial › Control Box können Sie die seriellen Einstellungen prüfen und ändern.
+
+Beispiel 3011
+
+## 2. Schritt für Schritt: Zeichenketten über eine serielle Verbindung austauschen
+
+Führen Sie zwei Beispiele mit den beiden oben genannten Funktionen durch.
+
+### 2.1 Beispiel 1: Zeichenkette empfangen und Zahl senden
+
+In diesem Programm empfängt die Steuerbox eine von einem externen Gerät gesendete Zeichenkette und sendet eine Zahl, die sich jede Sekunde um eins erhöht.
+
+[Abbildung: Beispielprogramm, das eine Zeichenkette empfängt und eine Zahl sendet]
+
+1. Erstellen Sie mit Assign die Variable received_data für die empfangene Zeichenkette und die zu sendende Zahl cnt (Anfangswert 0).
+2. Fügen Sie in Repeat ein Wait von 1 Sekunde ein.
+3. Übernehmen Sie mit Script den von get_box_serial_str() empfangenen Wert in received_data.
+4. Senden Sie cnt mit Script und box_serial_write(). Die Zahl wird mit to_str() in eine Zeichenkette umgewandelt.
+5. Erhöhen Sie cnt mit Script um 1.
+
+[Abbildung: Video]
+
+### 2.2 Beispiel 2: Roboter mit empfangenen Werten bewegen
+
+[Abbildung: In Beispiel 2 erklärtes Programm zum Senden/Empfangen von Daten]
+
+Mit UI Script können Sie Daten senden und empfangen.
+
+Die Funktion „get_box_serial_str()“ empfängt ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Die ASCII-Daten müssen dem folgenden Format entsprechen.
+
+:RBS(**Daten**)@
+
+Bsp.: Bei den Daten „**1234**“
+
+Zu sendende ASCII-Daten: „:RBS**1234**@“
+
+Empfangene ASCII-Daten: „**1234**“
+
+Die Funktion „box_serial_write()“ sendet ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Das folgende Video zeigt ein Programm, das mit derselben Funktion sechs Gelenkwerte empfängt und mit Move J verfährt. Sind es nicht sechs empfangene Werte, erscheint ein Alarm.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).

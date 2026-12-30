@@ -1,0 +1,787 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/grippers_and_sensors_items/jrt_gripper
+12.8.16~12.8.23 Pinza JRT
+
+# Pinza JRT
+
+## 12.8.16 gripper_jrt_jegb485_init(v)
+
+JRT – inicialización de la pinza JEGB485.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_jrt_jegb485_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.17 gripper_jrt_jegb485_go(v, v)
+
+JRT – movimiento de la pinza JEGB485.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_jrt_jegb485_go(1, 100)  # Move the gripper connected to the control box to 100% position.
+```
+
+## 12.8.18 gripper_jrt_jegb485_go(v, v, v, v)
+
+JRT – movimiento de la pinza JEGB485 con configuración avanzada.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+v: velocidad de destino % (rango: 0~100)
+
+v: aceleración de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_jrt_jegb485_go(1, 100, 50, 50)
+# Move the gripper connected to the control box to 100% position. (with speed & acceleration 50%)
+```
+
+## 12.8.19 gripper_jrt_jegb485_set(v, v, v, v)
+
+JRT – configuración de la pinza JEGB485.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: velocidad de destino % (rango: 0~100)
+
+v: aceleración de destino % (rango: 0~100)
+
+v: fuerza de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_jrt_jegb485_set(1, 50, 30, 20)
+# Set the motion properties speed/acceleration/force of the gripper connected to the control box to 50, 30, and 20%, respectively
+```
+
+## 12.8.20 gripper_jrt_jegb4140_init(v)
+
+JRT – inicialización de la pinza JEGB4140.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_jrt_jegb4140_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.21 gripper_jrt_jegb4140_go(v, v)
+
+JRT – movimiento de la pinza JEGB4140.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_jrt_jegb4140_go(1, 100)  # Move the gripper connected to the control box to 100% position.
+```
+
+## 12.8.22 gripper_jrt_jegb4140_go(v, v, v, v)
+
+JRT – movimiento de la pinza JEGB4140 con configuración avanzada.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+v: velocidad de destino % (rango: 0~100)
+
+v: aceleración de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_jrt_jegb4140_go(1, 100, 50, 50)
+# Move the gripper connected to the control box to 100% position. (with speed & acceleration 50%)
+```
+
+## 12.8.23 gripper_jrt_jegb4140_set(v, v, v, v)
+
+JRT – configuración de la pinza JEGB4140.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: velocidad de destino % (rango: 0~100)
+
+v: aceleración de destino % (rango: 0~100)
+
+v: fuerza de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_jrt_jegb4140_set(1, 50, 30, 20)
+# Set the motion properties speed/acceleration/force of the gripper connected to the control box to 50, 30, and 20%, respectively
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/grippers_and_sensors_items/dh_ag95_and_setech
+12.8.24~12.8.28 DH AG95 y SETECH
+
+# DH AG95 y SETECH
+
+## 12.8.24 gripper_dh_ag95_init(v)
+
+DH Robotics – inicialización de la pinza AG95.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_dh_ag95_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.25 gripper_dh_ag95_gripforce(v, v)
+
+DH Robotics – configuración de la fuerza de agarre de la pinza AG95.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: fuerza de agarre % (20 ~ 100 %)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_dh_ag95_gripforce(1, 30)
+# Set the gripping force limit of the gripper connected to the control box to 30%.
+```
+
+## 12.8.26 gripper_dh_ag95_openforce(v, v)
+
+DH Robotics – configuración de la fuerza de apertura de la pinza AG95.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control o USB
+
+v: fuerza de apertura % (20 ~ 100 %)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_dh_ag95_openforce(1, 70)
+# Set the opening force limit of the gripper connected to the control box to 70%.
+```
+
+## 12.8.27 gripper_dh_ag95_go(v, v)
+
+DH Robotics – movimiento de la pinza AG95.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control o USB
+
+v: posición de destino % (0 ~ 100 %)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_dh_ag95_go(1, 50)   # Move the gripper connected to the control box to the 50% position.
+```
+
+## 12.8.28 gripper_setech_cmd(v)
+
+Setech –NutRunner
+
+- Entrada:
+
+v: número de comando
+
+- 0 = Stop (parada)
+- 1 = Reset (restablecer)
+- 2 = Quick Start (inicio rápido)
+- 3 = First stage (primera etapa)
+- 4 = Second stage (segunda etapa)
+- 5 = Reverse (sentido inverso)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_setech_cmd(#)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/communication_functions
+12.9 Funciones de comunicación
+
+# Funciones de comunicación
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/communication_functions_items/mc_communication
+12.9.1~12.9.4 Comunicación MC
+
+# Comunicación MC
+
+## 12.9.1 mc_comm_set_bit(v, S, v, v=1)
+
+Envía el dato Bit deseado (1 bit) a la dirección deseada del PLC. (mediante MC Protocol de Mitsubishi)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: dirección del PLC (tipo cadena)
+
+- La dirección tiene la forma D...., X...., etc.
+
+v: dato Bit deseado (0 o 1)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: indica si se ha recibido una señal válida (Handshake) del PLC
+- 0: recepción fallida
+- 1: recepción correcta
+
+Ejemplo:
+
+```
+str target_address = “D2000”
+var target_write_value = 1
+var is_tx_success = mc_comm_set_bit(0, target_address, target_write_value)
+# Using socket 0, send value 1 to PLC address D2000.
+
+# Same meaning can be written as below.
+var is_tx_success = mc_comm_set_bit(0, “D2000”, 1)
+```
+
+## 12.9.2 mc_comm_set_word(v, S, v, v=1)
+
+Envía el dato Word deseado (16 bits) a la dirección deseada del PLC. (mediante MC Protocol de Mitsubishi)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: dirección del PLC (tipo cadena)
+
+- La dirección tiene la forma D...., X...., etc.
+
+v: dato Word deseado
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: indica si se ha recibido una señal válida (Handshake) del PLC
+- 0: recepción fallida
+- 1: recepción correcta
+
+Ejemplo:
+
+```
+str target_address = “D2000”
+var target_write_value = 150
+var is_tx_success = mc_comm_set_word(0, target_address, target_write_value)
+# Using socket 0, send value 150 to PLC address D2000.
+
+# Same meaning can be written as below.
+var is_tx_success = mc_comm_set_word(0, “D2000”, 150)
+```
+
+## 12.9.3 mc_comm_req_bit(v, S, v=1)
+
+Lee el dato Bit deseado (1 bit) de la dirección deseada del PLC. (mediante MC Protocol de Mitsubishi)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: dirección del PLC (tipo cadena)
+
+- La dirección tiene la forma D...., X...., etc.
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: valor del dato Bit recibido del PLC.
+- -1: recepción fallida
+- 0 o 1: valor de bit recibido
+
+Ejemplo:
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_bit(0, target_address)
+# Using socket 0, read bit value from the PLC address D2000.
+
+# Same meaning can be written as below.
+var rx_data = mc_comm_req_bit(0, “D2000”)
+```
+
+## 12.9.4 mc_comm_req_word(v, S, v=1)
+
+Lee el dato Word deseado (16 bits) de la dirección deseada del PLC. (mediante MC Protocol de Mitsubishi)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0~4)
+
+S: dirección del PLC (tipo cadena)
+
+- La dirección tiene la forma D...., X...., etc.
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: valor del dato Word recibido del PLC.
+- -1: recepción fallida
+
+Ejemplo:
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_word(0, target_address)
+# Using socket 0, read word value from the PLC address D2000.
+
+# Same meaning can be written as below.
+var rx_data = mc_comm_req_word(0, “D2000”)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/communication_functions_items/socket_communication
+12.9.5~12.9.9 Comunicación por socket
+
+# Comunicación por socket
+
+## 12.9.5 socket_connect(v, S, v)
+
+Abre un puerto de socket para la comunicación TCP/IP y se conecta al servidor.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: dirección IP del servidor de destino (tipo cadena)
+
+- i.e. ”192.168.0.10”
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+socket_connect(0, “192.168.0.10”, 5678)
+# Using socket 0, connect to port 5678 of the server address “192.168.0.10”
+```
+
+## 12.9.6 socket_disconnect(v)
+
+Cierra el puerto de socket de la comunicación TCP/IP y se desconecta.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+socket_disconnect(0)    # Disconnect opened communication on socket 0 and exit.
+```
+
+## 12.9.7 socket_send_str(v, S)
+
+Transmite una cadena al servidor mediante comunicación TCP/IP.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: cadena que se transmite.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+socket_send_str(0, “hello world”)   # Send “hello world” to the server where socket 0 is connected.
+
+var my_var = 1234
+socket_send_str(0, to_str(my_var))  # Transmit the variable value as a string to the server connected to socket 0
+```
+
+## 12.9.8 socket_read_str(v)
+
+Devuelve la cadena recibida del servidor mediante comunicación TCP/IP.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+- Devuelve:
+
+S: cadena recibida del servidor
+
+Ejemplo:
+
+```
+str receive_str = socket_read_str(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_str”
+}
+
+# Receives a string from the server connected to socket 0, and if there is a received string, it is displayed in the alarm window.
+# When the server sends “rainbow”, “rainbow” is stored in the receivce_str string variable.
+```
+
+## 12.9.9 socket_read_var(v)
+
+Si la cadena recibida del servidor mediante comunicación TCP/IP tiene forma de número, se devuelve como número.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+- Devuelve:
+
+v: número recibido del servidor
+
+Ejemplo:
+
+```
+var receive_var = socket_read_var(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_var”
+}
+
+# Receives a string from the server connected to socket 0, and converts the received string into a numeric variable. And if there is a reception, it is displayed in the alarm window.
+# When the server sends “123.456”, 123.456 is stored in the receivce_var.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/communication_functions_items/hmi_communication
+12.9.10~12.9.13 Comunicación HMI
+
+# Comunicación HMI
+
+## 12.9.10 hmi_set_one_word (v, v, v, v=1)
+
+Envía los datos Word deseados (16 bits) a la dirección deseada del equipo HMI. (mediante Memory-Link de Proface/TOP)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+v: dirección de la HMI (0 ~ 9999)
+
+v: valor que se desea transmitir (variable)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: indica si se ha recibido una señal válida (Handshake) de la HMI.
+- 0: recepción fallida
+- 1: recepción correcta
+
+Ejemplo:
+
+```
+var target_address = 6000
+var target_write_value = 150
+var is_tx_success = hmi_set_one_word(0, target_address, target_write_value)
+# Using socket 0, send the value 150 to HMI address 6000.
+
+# Same meaning can be written as below.
+var is_tx_success = hmi_set_one_word(0, 6000, 150)
+```
+
+## 12.9.11 hmi_set_multi_word (v, v, v, v=1, A)
+
+Envía los datos Word deseados (16 bits x longitud deseada) al área de direcciones deseada del equipo HMI. (mediante Memory-Link de Proface/TOP)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+v: dirección inicial de la HMI (0 ~ 9999)
+
+v: número de datos que se envían al dispositivo HMI (máx. 20)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+A: nombre de la matriz que se envía
+
+- Devuelve:
+
+v: indica si se ha recibido una señal válida (Handshake) de la HMI.
+- 0: recepción fallida
+- 1: recepción correcta
+
+Ejemplo:
+
+```
+arr my_arr = {150, 160, 200, 210}
+var is_tx_success = hmi_set_multi_word(0, 6000, 4, my_arr)
+
+# Using socket 0, send the 4 values (150, 160, 200, 210) stored in the array to the 4 address values (6000 ~ 6003) of the HMI.
+```
+
+## 12.9.12 hmi_req_one_word (v, v, v=1)
+
+Lee los datos Word deseados (16 bits) de la dirección deseada del equipo HMI. (mediante Memory-Link de Proface/TOP)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+v: dirección de la HMI (0 ~ 9999)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: valor guardado en la dirección correspondiente de la HMI
+
+Ejemplo:
+
+```
+var my_num
+my_num = hmi_req_one_word(0, 7000)
+# Using socket 0, read the value of HMI address 7000 and store it in the variable my_num.
+```
+
+## 12.9.13 hmi_req_multi_word (v, v, v, v=1)
+
+Lee los datos Word deseados (16 bits x longitud deseada) del área de direcciones deseada del equipo HMI. (mediante Memory-Link de Proface/TOP)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+v: dirección inicial de la HMI (0 ~ 9999)
+
+v: número de datos que se leen del dispositivo HMI (máx. 20)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+A: tiempo de espera de la señal Handshake (matriz)
+
+Ejemplo:
+
+```
+arr my_array
+my_array = hmi_req_multi_word(0, 7000, 10)
+# Using socket 0, read 10 values (address values 7000~7009) from HMI and store them in the array ‘my_array’.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/vector
+12.10 Vectores (VECTOR)
+
+# Vector
+
+Un vector es un tipo de variable con asignación dinámica: una matriz de longitud no especificada.
+
+En lenguajes como C++ suelen declararse como vector<float> o vector<string>.
+
+El sistema de script de Rainbow Robotics admite vectores numéricos y vectores de cadenas, que corresponden a vector<float> y vector<string> del estándar C++.
+
+## 1. Vector numérico
+
+```
+# The declaration uses the declarator vec.
+vec hello_world
+
+# Initialization is possible at the same time as declaration.
+vec hello_world = {10, 20, 30}
+
+# The length of the vector can be obtained with the vec_length (or vec_leng) function.
+# In this case, the input argument of the function is the name of the vector.
+var num = vec_length( hello_world)
+
+# To add an argument to a vector, use the vec_push (or vec_push_back, or vec_add) function.
+# In this case, the input argument of the function is the name of vector and the number to be added.
+vec_push( hello_world, 40)
+vec_push( hello_world, 50)
+
+# Vector can be cleared through the vec_clear (or vec_clr) function.
+# In this case, the input argument of the function is the name of the vector.
+vec_clear(hello_world)
+
+# If you want to refer to the value stored in the vector, use the vec_at function.
+# In this case, the input parameters of the function are the name of the vector and the index to be referenced.
+# Index references are also possible through the [] operator.
+var value = vec_at(hello_world, 2)
+var value = hello_world[2]
+```
+
+Ejemplo:
+
+```
+vec mung = {10, 20}             # declare vector. Name = mung, initial values are 10 and 20
+var my_num = vec_length(mung)   # my_num = 2 (length of the vector)
+vec_push( mung, 30)             # Add the number 30 to the end of the mung vector
+vec_push( mung, 40)             # Add the number 40 to the end of the mung vector
+var my_num = vec_length(mung)   # my_num = 4 (length of the vector)
+var a = vec_at(mung, 1)         # a = 20 (value saved in the index 1 of the vector mung)
+var b = mung[3]                 # b = 40 (value saved in the index 3 of the vector mung)
+vec_clear(mung)                 # clear the vector mung
+var my_num = vec_length(mung)   # my_num = 0 (length of the vector)
+```
+
+## 2. Vector de cadenas
+
+Las funciones para los vectores de cadenas se utilizan igual que las de los vectores numéricos.
+
+No obstante, debido a las limitaciones de memoria del sistema, en los vectores de cadenas solo pueden utilizarse nombres predefinidos.
+
+En el sistema hay definidos 10 vectores de cadenas, como se muestra a continuación. El usuario puede utilizarlos directamente con esos nombres, sin declararlos.
+
+Vectores de cadenas predefinidos: **str_vec_0, str_vec_1, … , str_vec_9**
+
+Las funciones de los vectores son las mismas que las de los vectores numéricos descritos en el capítulo anterior.
+
+Ejemplo:
+
+```
+vec_push(str_vec_3, “hello”)        # add “hello” to the string vector ‘str_vec_3’
+vec_push(str_vec_3, “world”)        # add “world” to the string vector ‘str_vec_3’
+var my_num = vec_length(str_vec_3)  # my_num = 2 (length of the vector)
+vec_push(str_vec_3, “aa”)           # add “aa” to the string vector ‘str_vec_3’
+vec_push(str_vec_3, “bb”)           # add “bb” to the string vector ‘str_vec_3’
+var my_num = vec_length(str_vec_3)  # my_num = 4 (length of the vector)
+str sa = vec_at(str_vec_3, 1)       # “world” is stored in ‘sa’ with reference to str_vec_3 vector index 1.
+str sb = str_vec_3[3]               # “bb” is stored in ‘sb’ with reference to str_vec_3 vector index 3.
+vec_clear(str_vec_3)                # clear the string vector ‘str_vec_3’
+var my_num = vec_length(str_vec_3)  # my_num = 0 (length of the vector)
+```

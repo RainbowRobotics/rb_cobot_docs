@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-off
+
+# Power turns off during use
+
+The power turns off suddenly while you use the robot. Go through the checks below in order.
+
+## Check 1. What turned off
+
+Look at whether only the robot arm turned off or the control box LCD turned off as well.
+
+[Figure: LCD screen. Line 1 shows the system status, and line 2 shows the robot motion and status.]
+
+### If everything turned off, including the LCD
+
+The power supply to the control box may have been cut.
+
+1. Check that the power cable is plugged all the way in.
+
+[Figure: Line up the power cable connector and plug it all the way in.]
+
+2. Check whether the breaker has tripped.
+
+3. Check whether it turns off when another machine on the same power line turns on.
+
+### If only the robot arm turned off
+
+Go to Check 2.
+
+## Check 2. Error code in the RB UI
+
+Check which error code is shown in the RB UI.
+
+M0 is a notice that the robot arm power turned off.
+
+### If only M0 appeared or there is no code
+
+Go to Check 3.
+
+### If A97 or M58 appeared
+
+See [Power supply error (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/smps-error).
+
+### If a JAM, BIG, or CUR error appeared
+
+See [Joint overcurrent error (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/cur-error).
+
+### If an HCT error appeared
+
+See [Control box overheating (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/hct-error).
+
+### If a different code appeared
+
+See [Robot arm does not activate (A codes)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/no-activation).
+
+## Check 3. Connected emergency stop and safety devices
+
+Check whether an emergency stop switch, a safety device, or an external power-off signal is connected to the control box.
+
+### If a device is connected
+
+Poor contact in a switch or wiring may have cut the power.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off. If your equipment uses a safety device such as a door switch, do not replace it with a shorting bar.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Check that the screws on the safety terminals are tight, and check the wiring.
+
+[Figure: Example of a connected door switch]
+
+3. Check that no switch connector is loose and no cable is broken.
+
+4. If a power-off function is assigned to a digital input, check whether that signal is coming in.
+
+Related manuals: [Safety Input Configuration](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/config_safety_input)
+
+### If no device is connected
+
+Go to Check 4.
+
+## Check 4. Motion when it turns off
+
+Check whether it turns off only during a certain motion, such as screw tightening, pressing, or tool operation.
+
+### If it turns off only during a certain motion
+
+The impact or load of that motion may be the cause.
+
+1. Reduce the pressing force and the speed.
+2. Check that the current used by the tool is within the limit of the control box.
+3. Run the same motion again to check.
+
+### If it can turn off at any time
+
+The logs need to be checked.
+
+Logs are erased over time. Send the logs right after it turns off, and write down when it happened. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#power-off-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

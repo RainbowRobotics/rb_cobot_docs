@@ -1,0 +1,131 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_epick_and_rh_p12_rn
+
+# Robotiq EPick und RH-P12-RN
+
+## 12.8.10 gripper_rtq_epick_reset(v)
+
+Robotiq – Zurücksetzen des Greifers E-pick.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_epick_reset(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.11 gripper_rtq_epick_suction(v)
+
+Robotiq – Ansaugen mit dem Greifer E-pick.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_epick_suction(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.12 gripper_rtq_epick_release(v)
+
+Robotiq – Lösen mit dem Greifer E-pick.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_epick_release(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.13 gripper_rtq_epick_hold(v)
+
+Robotiq – Halten mit dem Greifer E-pick.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_epick_hold(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.14 gripper_rts_rhp12rn_init(v)
+
+Robotis – Initialisierung des Greifers RHP12RN.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rts_rhp12rn_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.15 gripper_rts_rhp12rn_go(v, v)
+
+Robotis – Bewegung des Greifers RHP12RN.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rts_rhp12rn_go(1, 100)  # Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%.
+```

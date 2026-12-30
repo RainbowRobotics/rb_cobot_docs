@@ -1,0 +1,496 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function
+8.4.1 D.Out (Digital out) Function
+
+# D.Out (Digital out) Function
+
+[Figure]
+
+Allows the user to set the digital output of the control box. The user can set the digital output signal of whichever port (0~15) they would like.
+
+Each port has three possible settings: high signal, low signal, and bypass.
+
+After adding the D.Out function to the program, click on D.Out in the program tree to have the following pop-up window appear.
+
+[Figure]
+
+① Selection the detailed features available in the D.out function.
+
+② Shows the status of the current Digital Out output from the control box.
+
+③ Allows the user to set their desired setting for a port (0~15). The three setting toggles are Bypass, Low and High.
+
+- Bypass : Maintains the previous output signal state (gray).
+- Low : Sets the output signal to the low (0) level (red).
+- High : Sets the output signal to the high (1) level (green).
+
+④ Allows the user to review the settings selected within the target signal menu. A further explanation is shown below.
+
+⑤ Saves the settings specified within target signal menu.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/concept
+Concept
+
+# Concept
+
+A bit combination (Bit Combination) is used when you want more signal branches.
+
+If digital signals are used 1:1, the number of signals the system can send and receive is limited by the number of digital ports.
+
+With a bit combination, however, many more signals can be sent and received, following the binary principle.
+
+For example, with 4 output ports, 1:1 signal matching can send and receive only 4 signals in total. With a bit combination, a total of 16 (= 2⁴) signals can be sent and received.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/read_bit_combination_signal
+Read a digital Bit-Combination signal
+
+# Read a digital Bit-Combination signal
+
+For example, suppose you use a total of 4 input ports, digital inputs 0 to 3.
+
+If you use them as 1:1 signals, you can make only 4 program branches in total.
+
+[Figure: If program that uses 1:1 signals]
+
+You can use a bit combination to make more program branches with the 4 input ports.
+
+In this case, the [if] statement can be written as follows.
+
+[Figure: If condition that combines the four inputs]
+
+However, writing the if statement this way takes a lot of typing.
+
+Errors may also occur while typing, and changing the program later may be inefficient.
+
+To reduce this inconvenience and inefficiency, system variables in the form SD_BIT_#_# are provided.
+
+The first number is the digital input from which the bit combination starts to be read, and the second number is the last digital input to read.
+
+For example, SD_BIT_0_3 reads digital inputs 0 to 3 and stores the result as a bit combination.
+
+The variable names you can use are as follows.
+
+| Variable | Range |
+| SD_BIT_0_3 | 0 ~ 15 |
+| SD_BIT_0_7 | 0 ~ 255 |
+| SD_BIT_0_11 | 0 ~ 4095 |
+| SD_BIT_0_15 | 0 ~ 65535 |
+| SD_BIT_4_7 | 0 ~ 15 |
+| SD_BIT_8_11 | 0 ~ 15 |
+| SD_BIT_12_15 | 0 ~ 15 |
+
+The example below combines digital input ports 0 to 3 as bits and raises an alarm when the result is 6.
+
+[Figure: Program that raises an alarm when SD_BIT_0_3 is 6, and the input state]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/write_bit_combination_signal
+Write a digital Bit-Combination signal
+
+# Write a digital Bit-Combination signal
+
+Like digital inputs, digital outputs can also handle various cases with a bit combination.
+
+[Figure: Window for setting the output combination one by one in General output]
+
+If you use the individual output function, you must click each output of the combination you want one by one, as in the figure above.
+
+[Bit Combination] is a sub-function of [D.out] for using bit-combination digital outputs efficiently.
+
+[Figure: Bit Combination settings window of Digital Out]
+
+With this function, you can easily make a bit-combination output.
+
+[Figure: Comparison of the D.Out commands before and after using Bit Combination]
+
+Example 1008
+
+## 1. Try it: Output a bit combination signal
+
+Run the program made with the settings above and check that the value entered is output as a bit combination.
+
+[Figure: Writing a digital Bit-Combination signal video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_bit_combination).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/general_output
+General output
+
+# General output
+
+[Figure]
+
+With the control box connected to the teaching pendant, set the Target Signal menu as shown above (to the right). Then, press the Preview button.
+
+As shown above, the Current Signal menu will change to match the settings that the user has put in the Target Signal menu.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/bit_combination
+Bit Combination
+
+# Bit Combination
+
+You can select the start and end ports, then input the desired value into the target field to output a digital signal using a bit combination.
+
+Here, the start and end ports represent the bit positions. For example, if you set the start port to port 0 and the end port to port 3, it corresponds to a 4-bit signal.
+
+When you input a decimal value in the target field, it will be converted into its binary equivalent, and the corresponding ports will turn on based on the value.
+
+[Figure]
+
+When the control box is connected to the tablet PC, you can configure the target signal field as shown in the figure below, and by pressing the preview button, the control box will output the digital signal as displayed.
+
+[Figure]
+
+As shown in the above figure, if you choose the "forward" option, port 0 will be the LSB and port 7 will be the MSB. Converting the decimal value 100 to binary gives 0110 0100, which means ports 2, 5, and 6 will turn HIGH.
+
+Conversely, if you choose the "reverse" option, port 0 will be the MSB and port 7 will be the LSB, resulting in ports 1, 2, and 5 turning HIGH.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/signal_toggle
+Signal Toggle
+
+# Signal Toggle
+
+The signal will be toggled, meaning signals that are HIGH will become LOW, and those that are LOW will become HIGH.
+
+[Figure]
+
+With the control box connected to the tablet PC, you can configure the target signal field as shown in the figure above (toggled signals are displayed in blue). By pressing the Preview button, the digital output signal from the control box will be toggled, as shown in the following figure.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/whole_port_control
+Whole port control
+
+# Whole port control
+
+You can switch all output ports to HIGH or LOW at once.
+
+[Figure]
+
+When the control box is connected to the tablet PC, set the target signal field as shown in the figure above, and press the Preview button. The control box will output the digital signal, and you will be able to see that the signal has changed, as shown in the figure below.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/unit_pulse_shot
+Unit Pulse shot
+
+# Unit Pulse shot
+
+You can select the port you want to use and input a time between 0 and 3 seconds for T1 to T3. The pulse signal will be output according to the set time.
+
+[Figure]
+
+When the control box is connected to the tablet PC, configure the target signal field as shown in the figure above and press the Preview button. The control box will then output a digital signal.
+
+[Figure]
+
+If you set T1 to 2 seconds, T2 to 3 seconds, and T3 to 2 seconds, the pulse will be generated for each set time when previewed.
+
+Additionally, if you set the pulse mode to "normal pulse," the LOW-HIGH-LOW signal cycle will be set, as shown on the right side of the figure above. In "inverted pulse" mode, the HIGH-LOW-HIGH signal cycle will be set.
+
+Both normal and inverted pulses have a separate Non-Block mode. In Non-Block mode, the next command will be executed in parallel while the pulse is being output.
+
+If Non-Block mode is not used, the unit pulse output process will wait for the full cycle to complete before proceeding to the next command.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/pulse_width_modulation_pwm
+Pulse Width Modulation(PWM)
+
+# Pulse Width Modulation(PWM)
+
+This is the PWM (Pulse Width Modulation) output function. By inputting the frequency and duty cycle of the PWM pulse, you can send a PWM signal through the digital output port.
+
+PWM Ex 1)
+
+[Figure]
+
+[Figure]
+
+PWM Ex 2)
+
+[Figure]
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/condition_based_out
+Condition Based out
+
+# Condition Based out
+
+In addition to using the D.Out function, you can create commands to send digital outputs using the script function, as shown below.
+
+[Figure]
+
+※ Script function: manual_digital_out(port number, output level)
+
+[Figure]
+
+CAUTION
+
+- If a special function is assigned to a specific digital output port in Setup-I/O, that port is not available through the D.out function.
+
+- If a special function is assigned to a specific digital output port, it will be indicated in color yellow.
+
+- If you want to leave a comment about the D.out function you set, you can use the memo function at the top right of the popup window.
+
+- Before using the digital output, please fully understand the electrical properties of the digital output port provided by the manufacturer.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/example_5001_bit_comb_program_op
+Example 5001. Bit Comb. Program Op.
+
+# Example 5001. Bit Comb. Program Op.
+
+## 1. Details
+
+### 1.1 Work concept
+
+- The robot picks up the specified cup out of three cups and puts it down at the discharge position.
+- The gripper is connected to [Digital output 4].
+- The number of the cup to pick up is received from the PLC through the [bit combination of digital inputs 0~3].
+- When the PLC gives a signal to digital input 4 of the robot, the robot reads digital inputs 0~3 as a bit combination and recognizes the cup number.
+- The robot then sends the received number back to the PLC through digital outputs 0~3 and performs the work.
+- When the work is complete, the robot sets digital outputs 0~3 back to 0 to tell the PLC that the work is complete.
+
+[Figure: Concept screen]
+
+### 1.2 Signal order between the PLC and the robot
+
+| Order | PLC | ROBOT |
+|---|---|---|
+| 1 | Send the cup number (bit combination) | |
+| 2 | Set the cup number ready signal (robot D.In 4) | |
+| 3 | | Wait for the D.In 4 signal |
+| 4 | | Read the bit combination (D.In 0~3) |
+| 5 | | Return the bit combination value through D.Out 0~3 |
+| 6 | Reset the D.In 4 signal of the robot | |
+| 7 | Reset the D.In 0~3 signals of the robot | Robot motion |
+| 8 | | Reset D.Out 0~3 |
+| 9 | Return to the beginning | Return to the beginning |
+
+Example 5001
+
+## 2. Try it: Move the cup whose number the PLC sends
+
+If you turn the signal order above into a program as it is, you get the following.
+
+[Figure: Example program screen]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/bit_comb_program_operation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/an_out_analog_out_function
+8.4.2 An.out (Analog out) Function
+
+# An.out (Analog out) Function
+
+[Figure]
+
+The Analog Out Function controls the analog output of the control box. Outputs the selected voltage through the target (0~3) analog ports. Each port can output a voltage range of 0~10V.
+
+After adding An.Out to the program, click on An.out in the program tree to open the following popup window.
+
+[Figure]
+
+① You can configure the features provided in An.Out.
+
+② Displays the current status of the Analog Out being output by the control box.
+
+③ This setting maintains the existing voltage output. Check the checkbox and input the desired voltage (0-10V) to set the voltage.
+
+④ This function allows you to preview the settings selected in item 3.
+
+⑤ This configures the An. Output function with the settings selected in item 3.
+
+## 1. General Analog output
+
+[Figure]
+
+When the control box is connected to the tablet PC, set the Target Signal field as shown in the figure above, and press the Preview button. The control box will output the analog signal, as shown below. You can see that the Current Signal field on the left side of the image has changed.
+
+## 2. Speed based Analog output
+
+[Figure]
+
+Sets speed-based analog output for the analog output channel corresponding to the channel number.
+
+When you set On in the On/Off setting, the output voltage is based on the TCP speed. If the TCP speed is lower than the speed set in Speed Low, the output voltage is set to the value in Voltage_1. If the TCP speed is between Speed Low and Speed High, the output voltage increases proportionally to the TCP speed, up to the value set in Voltage_2.
+
+The output voltage, increasing proportionally with TCP speed, is limited by the voltage set in Voltage_2.
+
+In addition to using the An.Out function, you can also create commands to send analog output using the script function, as shown below.
+
+※ Script function: manual_analog_out(port number, output voltage)
+
+[Figure]
+
+CAUTION
+
+- If you want to leave a comment about the A.out function you set, you can use the memo function at the top right of the popup window.
+
+- Before using the analog output, please fully understand the electrical properties of the analog output port provided by the manufacturer.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/tool_out_function
+8.4.3 Tool Out Function
+
+# Tool Out Function
+
+[Figure]
+
+The tool flange has two digital outputs. Signals from two digital outputs can be specified.
+
+In addition, the level of voltage to be output from the tool flange (0V or 12V or 24V) can be adjusted together.
+
+Click the Tool Icon to add it to the program. Click on Tool in the program tree to have the following pop-up window appear.
+
+[Figure]
+
+① Shows the current status of the tool flange output at the end of the robot.
+
+② Sets desired voltage and digital output. The output voltage can be selected between 0V, 12V, and 24V. There is also an option to Bypass. The digital output can be toggled between Bypass, Low, and High.
+
+③ Allows the user to preview the settings selected within the target signal menu. A further explanation is shown below.
+
+④ Saves the settings specified within target signal menu.
+
+[Figure]
+
+With the control box connected to the teaching pendant, and after activating the robot, set the Target Signal menu as shown above. Then press the Preview button to preview the tool flange output signal. The Current Signal menu will change to match the settings that the user has put in the Target Signal menu.
+
+[Figure]
+
+CAUTION
+
+- The user can add a comment about the Tool.out function by using the memo function at the top left of the popup window.
+
+- Before using the tool flange output, please fully understand the electrical properties of the port provided by the manufacturer.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/extension_board_i_o_extend_function
+8.4.4 Extension Board (I/O Extend) Function
+
+# Extension Board (I/O Extend) Function
+
+[Figure]
+
+[Figure]
+[Figure]
+
+A feature that controls digital/analog output when purchasing and using an extended I/O module. The method of use is the same as the existing D.output and An.output.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication
+8.5 Communication Functions
+
+# Communication Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/rs485_function
+8.5.1 RS485 Function
+
+# RS485 Function
+
+[Figure]
+
+This function allows the user to set the RS485/232 output for the tool flange or the control Box. Users can output in ASCII mode, or in HEX mode.
+
+The UI Tablet (Teaching pendant) only supports UI485 Tx. The configuration can be previewed through the Preview button on the right side of the popup window.
+
+     [Figure]
+
+    [ ASCII mode ]
+
+     [Figure]
+
+    [ HEX mode ]
+
+Baud rate and other protocols (Parity bit, Stop bit) for use in Serial-Communication can be set in Setup-Socket/Serial menu. Alternatively, the user can use the Set-Serial Configuration option at the top of the project.
+
+To use serial communication on the box side, plug a commercially available USB-Serial (RS232 / 422/485) device into the USB port.
+
+## 1. Details
+
+**Features used:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Functions that send and receive data
+
+[Figure: Program that receives a string and sends a number]
+
+You can send and receive data using UI Script.
+
+The "get_box_serial_str()" function receives ASCII data through the serial port on the box side.
+
+The ASCII data must follow the format below.
+
+:RBS(**data**)@
+
+Ex) When the data is "**1234**"
+
+ASCII data to send : ":RBS**1234**@"
+
+ASCII data received : "**1234**"
+
+The "box_serial_write()" function sends ASCII data through the serial port on the box side.
+
+### 1.2 Check the serial settings
+
+[Figure: Serial settings on the Socket/Serial screen of Setup]
+
+You can check and change the serial settings in Setup › Socket/Serial › Control Box.
+
+Example 3011
+
+## 2. Try it: Exchange strings over a serial connection
+
+Follow two examples that use the two functions above.
+
+### 2.1 Example 1: Receive a string and send a number
+
+In this program, the control box receives a string sent by an external device and sends a number that increases by one every second.
+
+[Figure: Example program that receives a string and sends a number]
+
+1. Use Assign to create the variable received_data for the received string and the number to send, cnt (initial value 0).
+2. Put a 1-second Wait in Repeat.
+3. Use Script to put the value received by get_box_serial_str() in received_data.
+4. Use Script with box_serial_write() to send cnt. The number is changed to a string with to_str().
+5. Use Script to increase cnt by 1.
+
+[Figure: Video]
+
+### 2.2 Example 2: Move the robot with received values
+
+[Figure: Data send/receive program explained in Example 2]
+
+You can send and receive data using UI Script.
+
+The "get_box_serial_str()" function receives ASCII data through the serial port on the box side.
+
+The ASCII data must follow the format below.
+
+:RBS(**data**)@
+
+Ex) When the data is "**1234**"
+
+ASCII data to send : ":RBS**1234**@"
+
+ASCII data received : "**1234**"
+
+The "box_serial_write()" function sends ASCII data through the serial port on the box side.
+
+The video below shows a program that receives six joint values with the same function and moves with Move J. If the number of values received is not six, an alarm appears.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).

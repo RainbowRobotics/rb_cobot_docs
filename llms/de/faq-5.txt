@@ -1,0 +1,660 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm
+Kommunikation mit externen Geräten schlägt fehl
+
+# Kommunikation mit externen Geräten schlägt fehl
+
+Der Roboter kann nicht mit einer SPS, einem PC oder einem anderen externen Gerät kommunizieren. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Kommunikationskabel und Lampen am LAN-Port
+
+Sehen Sie nach, ob das Kommunikationskabel an der Steuerbox und am externen Gerät eingesteckt ist und die Lampen am LAN-Port leuchten.
+
+### Wenn die Lampen aus sind oder nur auf einer Seite leuchten
+
+Das LAN-Kabel ist möglicherweise nicht richtig angeschlossen.
+
+1. Ziehen Sie das LAN-Kabel an der Steuerbox und am anderen Gerät ab und stecken Sie es wieder ein, bis es einrastet.
+
+[Abbildung: Verbinden Sie den LAN-Port des Routers direkt mit dem LAN-Port der Steuerbox.]
+
+2. Prüfen Sie, ob die Lampen der LAN-Ports an beiden Enden leuchten. Ist eine davon aus, ist das Kabel möglicherweise nicht verbunden.
+
+3. Prüfen Sie, dass das Kabel nicht geknickt oder gequetscht und die Rastnase nicht abgebrochen ist.
+
+4. Versuchen Sie es an einem anderen Port des Routers oder Hubs. Ändert sich nichts, versuchen Sie ein anderes LAN-Kabel.
+
+### Wenn Sie ein RS232/485-Kabel verwenden
+
+Prüfen Sie die Verdrahtung des seriellen Kommunikationskabels.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Prüfen Sie, dass die Leitungen nicht vertauscht sind: bei RS485 die beiden Signalleitungen (A, B), bei RS232 Senden (TX) und Empfangen (RX).
+
+3. Prüfen Sie, dass sich keine Leitung aus ihrer Klemme gelöst hat und keine Schraube locker ist.
+
+[Abbildung: Klemmenanordnung der Steuerbox]
+
+4. Prüfen Sie, ob die GND-Anschlüsse beider Geräte verbunden sind.
+
+5. Prüfen Sie, ob Einstellungen wie die Baudrate an beiden Geräten gleich sind.
+
+### Wenn die Lampen leuchten
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Ping-Antwort
+
+Senden Sie vom externen Gerät einen Ping an die IP der Steuerbox und prüfen Sie, ob eine Antwort kommt.
+
+Geben Sie unter Windows in der Eingabeaufforderung „ping (IP der Steuerbox)“ ein. Sie können auch Ping Test unter Setup > Socket/Serial verwenden.
+
+### Wenn keine Antwort kommt
+
+Möglicherweise besteht keine Netzwerkverbindung.
+
+1. Prüfen Sie die IP der Steuerbox unter Setup > Socket/Serial. Die Standard-IP ist 10.0.2.7.
+
+[Abbildung: Prüfen Sie die IP der Steuerbox unter Setup > Socket/Serial.]
+
+2. Stellen Sie die ersten drei Zahlen der IP-Adressen an beiden Geräten gleich ein.
+
+[Abbildung: Stellen Sie die ersten drei Zahlen wie beim Router ein und die letzte auf eine nicht belegte Zahl.]
+
+3. Prüfen Sie erneut mit einem Ping.
+
+### Wenn eine Antwort kommt
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Kommunikationsart
+
+Folgen Sie den Schritten für die von Ihnen verwendete Kommunikationsart.
+
+### Wenn Sie Modbus TCP verwenden
+
+Möglicherweise stimmen die Server-/Client-Rollen, der Port oder die Adressen nicht überein.
+
+1. Stellen Sie die SPS als Client (Master) ein. Der Roboter ist der Server (Slave).
+
+[Abbildung: Wie in der unteren Abbildung ist der Roboter der Server (Slave) und die SPS der Client (Master).]
+
+2. Stellen Sie als IP die IP der Steuerbox und als Port 502 ein.
+
+[Abbildung: Beispiel für die Einstellungen eines Client-Programms. Geben Sie die IP der Steuerbox und Port 502 ein.]
+
+3. Vergleichen Sie die gelesenen und geschriebenen Adressen mit der Adresstabelle im Handbuch.
+
+Zugehörige Handbuchseiten: [Modbus-Server](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server)
+
+### Wenn Sie eine andere Kommunikationsart verwenden (MC, XGT, S7, ProfiNet usw.)
+
+Die Einstellungen dieser Kommunikationsart müssen überprüft werden.
+
+Teilen Sie uns Hersteller und Modell der SPS, die Kommunikationsart und den Verbindungsaufbau mit. Im Menü „Beispiele“ des Handbuchs finden Sie zu jeder Kommunikationsart ein Beispiel. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn Sie Sockets oder externe Steuerskripte verwenden
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Laufendes Programm auf dem Tablet
+
+Prüfen Sie, ob auf dem Tablet ein Programm läuft.
+
+### Wenn ein Programm läuft
+
+Ein Teach-Programm und die externe Steuerung können nicht gleichzeitig verwendet werden.
+
+1. Stoppen Sie das Programm auf dem Tablet.
+2. Senden Sie den Befehl vom externen Gerät erneut.
+
+### Wenn kein Programm läuft
+
+Gehen Sie zu Prüfung 5.
+
+## Prüfung 5. Welche Befehle nicht funktionieren
+
+Prüfen Sie, ob nur einige Befehle nicht funktionieren oder gar keiner.
+
+### Wenn nur einige Befehle nicht funktionieren
+
+Die Version der Steuerbox unterstützt diesen Befehl möglicherweise nicht.
+
+1. Prüfen Sie die Softwareversion auf dem Hauptbildschirm der RB UI.
+
+[Abbildung: Versionen auf dem Hauptbildschirm. System ist die Version der Steuerbox, UI die Version der App.]
+
+2. Aktualisieren Sie die Software und prüfen Sie erneut.
+
+Zugehörige Handbuchseiten: [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+### Wenn kein Befehl funktioniert
+
+Port oder Befehlsformat müssen überprüft werden.
+
+1. Senden Sie einen Beispielbefehl aus dem Handbuch genau so, wie er dort steht.
+2. Funktioniert auch das Beispiel nicht, kopieren Sie den gesendeten Befehl und die empfangene Antwort und beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+Zugehörige Handbuchseiten: [API für externe Skriptsteuerung](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#external-comm-line).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/input-error
+Eingabefehler der externen Steuerung (M350~M355)
+
+# Eingabefehler der externen Steuerung (M350~M355)
+
+Der Gelenkschutzfehler Input Error (M350~M355) erscheint, während ein externes Programm den Roboter steuert.
+
+## Was Sie tun können
+
+Die vom externen Programm gesendeten Befehlswerte haben sich möglicherweise zu schnell geändert.
+
+1. Prüfen Sie, dass die mit Servo J, L oder T gesendeten Werte nicht stark von den vorherigen Werten abweichen.
+
+2. Prüfen Sie, ob die Befehle in gleichmäßigen Abständen gesendet werden.
+
+3. Schalten Sie die Steuerbox aus und stecken Sie das LAN-Kabel an beiden Enden neu ein.
+
+[Abbildung: Verbinden Sie den LAN-Port des Routers direkt mit dem LAN-Port der Steuerbox.]
+
+4. Führen Sie das Programm zur Prüfung erneut mit niedriger Geschwindigkeit aus.
+
+Zugehörige Handbuchseiten: [Servo-Befehle](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#stops-running-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/gripper-rs485
+RS485-Greifer funktioniert nicht
+
+# RS485-Greifer funktioniert nicht
+
+Ein über RS485 angeschlossener Greifer funktioniert nicht.
+
+## Was Sie tun können
+
+Möglicherweise stimmen Steckerbelegung oder Kommunikationseinstellungen nicht überein.
+
+1. Prüfen Sie die Version des Roboterarms (Non-E, E, U). Der Stecker hängt von der Version ab.
+
+2. Die Versionen Non-E und E verwenden einen 12-poligen Stecker.
+
+[Abbildung: Werkzeugstecker der Versionen Non-E und E (12 Pins)]
+
+3. Die Version U verwendet einen 8-poligen Stecker.
+
+[Abbildung: Werkzeugstecker der Version U (8 Pins)]
+
+4. Kennen Sie die Generation nicht, siehe [Robotergeneration feststellen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation).
+
+5. Prüfen Sie, ob das Greiferkabel für Ihre Roboterversion bestimmt ist.
+
+6. Prüfen Sie, ob die Kommunikationsleitungen in beiden Steckern vollständig eingesteckt sind und kein Pin verbogen und keine Leitung gebrochen ist. Haben Sie selbst verdrahtet, prüfen Sie auch, dass die beiden Signalleitungen (A, B) nicht vertauscht sind.
+
+7. Prüfen Sie unter Setup > Cobot, ob die Ausgangsspannung des Werkzeugflansches („TFB Default Voltage“) zum Greifer passt.
+
+[Abbildung: Einstellungen des Werkzeugflansches unter Setup > Cobot (Nr. 5), einschließlich Ausgangsspannung und Vibrationssensor.]
+
+8. Bei einem RS485-Greifer ist es normal, dass auf dem Bildschirm I/O kein Signal angezeigt wird.
+
+Zugehörige Handbuchseiten: [Werkzeug anschließen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#io-signal-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/io-signal
+Digitale E/A-Signale funktionieren nicht
+
+# Digitale E/A-Signale funktionieren nicht
+
+Die Signale eines an digitale E/A angeschlossenen Greifers, Geräts, Sensors oder Tasters funktionieren nicht. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Nicht funktionierendes Gerät
+
+Prüfen Sie, wie das nicht funktionierende Gerät angeschlossen ist.
+
+### Wenn es ein über RS485 angeschlossener Greifer ist
+
+Siehe [RS485-Greifer funktioniert nicht](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/gripper-rs485).
+
+### Wenn es ein an digitale E/A angeschlossener Greifer, ein Gerät, ein Sensor oder ein Taster ist
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Mehrere Ports gleichzeitig
+
+Prüfen Sie, ob mehrere Ports gleichzeitig ausgefallen sind oder A53 bzw. A132 angezeigt wurde.
+
+[Abbildung: Fehlerbildschirm A53 und Position der Sicherung und der Klemmen für die externe Stromversorgung]
+
+### Wenn mehrere Ports ausgefallen sind oder ein Code angezeigt wurde
+
+Siehe [Prüfung der 24V-Sicherung (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/fuse-a132).
+
+### Wenn beides nicht zutrifft
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Signaländerung in der RB UI
+
+Sehen Sie nach, ob sich das Signal auf dem Bildschirm der RB UI ändert.
+
+Sie sehen dies unter Utility in Input Signal View und Output Signal View.
+
+[Abbildung: Utility > Output Signal View]
+
+### Wenn sich der Ausgang ändert, das Gerät aber nicht reagiert
+
+Die Ursache können die Verdrahtung, die Spannung oder die Strombelastbarkeit sein.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Prüfen Sie, ob eine Seite des Geräts an DO und die andere an GND angeschlossen ist. Die Ausgänge der Steuerbox sind vom Typ PNP.
+
+[Abbildung: Verdrahtungsbeispiel für Digitalausgänge. Schließen Sie eine Seite des Geräts an DO und die andere an GND an.]
+
+3. Prüfen Sie die Stromaufnahme des Geräts. Die Grenze beträgt 1A pro Port und insgesamt 2A.
+
+4. Ist das Gerät am Werkzeugflansch angeschlossen, prüfen Sie die Ausgangsspannung (0V, 12V, 24V) unter Setup > Cobot.
+
+[Abbildung: Einstellungen des Werkzeugflansches unter Setup > Cobot (Nr. 5), einschließlich Ausgangsspannung und Vibrationssensor.]
+
+5. Der Ausgang des Werkzeugflansches ist bei Robotern N (Non-E) NPN und bei E und U PNP. Prüfen Sie, ob das Gerät vom selben Typ ist und höchstens 2A aufnimmt. Zur Generation siehe [Robotergeneration feststellen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation).
+
+Zugehörige Handbuchseiten: [Digitalausgänge der Steuerbox](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/cbox_digital_output)
+
+### Wenn sich der Eingang beim Betätigen von Sensor oder Taster nicht ändert
+
+Möglicherweise passen Sensortyp oder Verdrahtung nicht.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Schließen Sie eine Seite des Schalters an +24V und die andere an DI an.
+
+[Abbildung: Verdrahtungsbeispiel für Digitaleingänge. Schließen Sie eine Seite des Schalters an +24V und die andere an DI an.]
+
+3. Prüfen Sie, ob der Sensor vom Typ PNP ist und 24V und GND angeschlossen sind. Ab 11V wird der Eingang als eingeschaltet erkannt.
+
+[Abbildung: Verdrahtungsbeispiel für einen PNP-Sensor]
+
+4. Schalten Sie die Stromversorgung ein und prüfen Sie erneut unter Utility in Input Signal View.
+
+[Abbildung: Utility > Input Signal View. Grün bedeutet, dass das Signal eingeschaltet ist.]
+
+Zugehörige Handbuchseiten: [Digitaleingänge der Steuerbox](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/cbox_digital_input)
+
+### Wenn sich der Ausgang nicht ändert
+
+Siehe [Programm läuft nicht](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-start).
+
+## Prüfung 4. Funktion an einem anderen Port
+
+Lösen die obigen Schritte das Problem nicht, schließen Sie dieselbe Verdrahtung an einem anderen Port an und prüfen Sie, ob sie dort funktioniert.
+
+[Schalten Sie die Stromversorgung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down), bevor Sie sie umstecken.
+
+[Abbildung: Klemmenanordnung der Steuerbox]
+
+### Wenn es an einem anderen Port funktioniert
+
+Der ursprüngliche Port ist möglicherweise beschädigt.
+
+1. Schließen Sie das Gerät an den funktionierenden Port an.
+2. Ändern Sie die Portnummer im Programm.
+3. Ist eine Reparatur erforderlich, beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn es auch an einem anderen Port nicht funktioniert
+
+Das Problem liegt möglicherweise am angeschlossenen Gerät oder am Kabel.
+
+1. Prüfen Sie nach Herstellerangaben, ob das Gerät für sich allein funktioniert.
+2. Prüfen Sie, dass das Kabel nicht gebrochen ist.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#io-signal-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software
+Software und Sicherung
+
+# Software und Sicherung
+
+Wählen Sie unten das Thema, das Sie prüfen möchten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/software-update
+Versionsabweichung und Update
+
+# Versionsabweichung und Update
+
+Eine Meldung weist darauf hin, dass die Versionen von UI und Steuerbox nicht übereinstimmen. Führen Sie vor dem Update die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Sicherung der Programmdateien
+
+Prüfen Sie, ob Sie die Programmdateien (.wsl) auf dem Tablet gesichert haben.
+
+Diese Meldung erscheint, wenn sich die Versionen von UI und Steuerbox unterscheiden. Sie beeinträchtigt den Roboterbetrieb nicht. Wir empfehlen ein Update, damit die Meldung verschwindet und Sie die neuesten Funktionen nutzen können. Das Update wirkt sich nicht auf die Roboterhardware aus, es können jedoch Informationen wie Logs gelöscht werden. Erstellen Sie daher zuerst eine Sicherung.
+
+[Abbildung: Meldung bei abweichenden Versionen]
+
+### Wenn Sie sie gesichert haben
+
+Gehen Sie zu Prüfung 2. Ist die Version der Steuerbox (System Version) 5.x oder niedriger, lesen Sie zuerst [Update von Version 5.x oder niedriger](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/update-5x).
+
+### Wenn Sie sie nicht gesichert haben
+
+Sichern Sie zuerst die Programmdateien.
+
+1. Verbinden Sie das Tablet mit einem PC und stellen Sie die USB-Konfiguration des Tablets auf Dateiübertragung.
+
+[Abbildung: Öffnen Sie am PC Tablet > Interner Speicher > Android > data.]
+
+2. Öffnen Sie den Ordner com.rainbow.cobot > files > work.
+
+[Abbildung: Öffnen Sie den Ordner com.rainbow.cobot > files.]
+
+3. Kopieren Sie alle .wsl-Dateien auf den PC.
+
+4. Stellen Sie nach dem Kopieren die USB-Konfiguration des Tablets wieder auf MIDI.
+
+Zugehörige Handbuchseiten: [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+Gehen Sie nach der Sicherung zu Prüfung 2. Ist die Version der Steuerbox (System Version) 5.x oder niedriger, lesen Sie zuerst [Update von Version 5.x oder niedriger](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/update-5x).
+
+## Prüfung 2. UI-Version auf dem Tablet
+
+Aktualisieren Sie zuerst die UI, und zwar mit der Methode für die UI-Version auf dem Tablet.
+
+Sie finden sie auf dem Hauptbildschirm der RB UI unter UI Version.
+
+[Abbildung: Versionen auf dem Hauptbildschirm. System ist die Version der Steuerbox, UI die Version der App.]
+
+### Wenn die UI-Version 5.x ist
+
+Deinstallieren Sie die vorhandene App und installieren Sie die neue UI.
+
+VORSICHT
+
+Beim Deinstallieren der App werden auch die Programmdateien (.wsl) auf dem Tablet gelöscht. Sichern Sie sie unbedingt vorher.
+
+1. Laden Sie die Installationsdatei der RB UI (.apk) im Menü „Downloads“ herunter und kopieren Sie sie auf das Tablet.
+2. Vergewissern Sie sich noch einmal, dass sich die gesicherten .wsl-Dateien auf dem PC befinden.
+3. Deinstallieren Sie die vorhandene App.
+4. Öffnen Sie die kopierte .apk-Datei und installieren Sie sie.
+
+Zugehörige Handbuchseiten: [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download), [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+### Wenn die UI-Version 6.x oder höher ist
+
+Aktualisieren Sie die UI, ohne die vorhandene App zu entfernen.
+
+1. Laden Sie die Installationsdatei der RB UI (.apk) im Menü „Downloads“ herunter und kopieren Sie sie auf das Tablet.
+2. Öffnen Sie die kopierte .apk-Datei und installieren Sie sie. Wenn Sie sie installieren, ohne die vorhandene App zu entfernen, bleiben Programmdateien und Einstellungen erhalten.
+
+Zugehörige Handbuchseiten: [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download), [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+## Steuerbox aktualisieren
+
+Aktualisieren Sie nach der UI die Steuerbox.
+
+VORSICHT
+
+Führen Sie das Update immer über USB durch. Aktualisieren Sie nicht über WLAN oder LAN. Schalten Sie die Stromversorgung während des Updates nicht aus.
+
+1. Verbinden Sie das Tablet über USB. Aktivieren Sie den Roboterarm nicht.
+
+[Abbildung: Wählen Sie „USB connection“ als Verbindungsmodus.]
+
+2. Wählen Sie unter Setup > System bei Software Update die Option Activate und drücken Sie Update.
+
+[Abbildung: Software Update unter Setup > System. Die Schaltfläche Update erscheint, wenn Sie Activate wählen.]
+
+3. Drücken Sie oben auf „System reboot after software update“.
+
+[Abbildung: Drücken Sie oben auf „System reboot after software update“.]
+
+4. Prüfen Sie die Version und drücken Sie OK.
+
+[Abbildung: Prüfen Sie die neue Version und drücken Sie OK.]
+
+5. Warten Sie, bis die Steuerbox von selbst neu startet. Während des Neustarts zeigt das LCD „Please Wait“ an.
+
+[Abbildung: Nach Abschluss startet die Steuerbox nach einem Moment neu.]
+
+6. Stellen Sie die Verbindung wieder her und prüfen Sie beide Versionen auf dem Hauptbildschirm der RB UI.
+
+[Abbildung: Beispiel für die nach einem Update angezeigten Versionen]
+
+Zugehörige Handbuchseiten: [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+Bleibt sie bei „Please Wait“ stehen, siehe [Bleibt bei „Please Wait“ stehen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/please-wait).
+
+Verbindet sich das Tablet nicht, siehe [USB-Verbindung des Tablets schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/usb-connection).
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#software-update-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/update-5x
+Update von Version 5.x oder niedriger
+
+# Update von Version 5.x oder niedriger
+
+Ist die Version der Steuerbox 5.x oder niedriger, ist ein direktes Update auf 6.x oder höher möglicherweise nicht möglich. Prüfen Sie daher zuerst die Version.
+
+## Zuerst prüfen: Version der Steuerbox
+
+Prüfen Sie, ob die Version der Steuerbox (System Version) 5.x oder niedriger ist.
+
+Sie finden sie auf dem Hauptbildschirm der RB UI unter System Version.
+
+[Abbildung: Versionen auf dem Hauptbildschirm. System ist die Version der Steuerbox, UI die Version der App.]
+
+### Wenn sie 5.x oder niedriger ist
+
+Von Version 5.x oder niedriger ist ein direktes Update auf 6.x oder höher möglicherweise nicht möglich.
+
+Führen Sie das Update nicht selbst durch. Beantragen Sie mit der aktuellen Version und der Seriennummer den Service bei Ihrem Vertriebspartner.
+
+### Wenn Sie die Version nicht feststellen können
+
+Die Version muss vor dem Update geprüft werden.
+
+Beantragen Sie mit der Seriennummer der Steuerbox den Service bei Ihrem Vertriebspartner.
+
+### Wenn sie 6.x oder höher ist
+
+Siehe [Versionsabweichung und Update](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/software-update).
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#software-update-q2).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet
+Neues Tablet und Programmsicherung
+
+# Neues Tablet und Programmsicherung
+
+So übertragen und sichern Sie Ihre Programme, wenn ein Tablet defekt ist oder Sie auf ein neues wechseln.
+
+## Prüfung 1. Was Sie tun möchten
+
+Gehen Sie zu dem Teil, der zu Ihrem Vorhaben passt.
+
+### Wenn Sie auf ein anderes Tablet wechseln möchten
+
+Gehen Sie zu Prüfung 2.
+
+### Wenn Sie Programme und Logs sichern möchten
+
+Gehen Sie unten zu [Programme und Logs sichern](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet#backup-logs).
+
+### Wenn Sie statt eines Tablets einen PC verwenden möchten
+
+Gehen Sie unten zu [RB UI auf einem Windows-PC verwenden](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet#use-pc).
+
+## Prüfung 2. Zustand des alten Tablets
+
+Sehen Sie nach, ob sich das bisher verwendete Tablet einschalten lässt.
+
+### Wenn es sich einschalten lässt
+
+Gehen Sie unten zu [Programme vom alten Tablet kopieren](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet#copy-programs).
+
+### Wenn es defekt ist und sich nicht einschalten lässt
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Gesicherte Programmdateien (.wsl)
+
+Prüfen Sie, ob .wsl-Dateien oder ein Sicherungsordner auf einem PC vorhanden sind.
+
+### Wenn eine Sicherung vorhanden ist
+
+Gehen Sie unten zu [Neues Tablet einrichten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet#new-tablet).
+
+### Wenn keine Sicherung vorhanden ist
+
+Nicht gesicherte Programme können nicht wiederhergestellt werden.
+
+1. Programmdateien (.wsl) sind auf dem Tablet gespeichert. Ohne Sicherung lassen sich Programme eines defekten Tablets nicht auf ein neues übertragen.
+2. Richten Sie das neue Tablet ein und erstellen Sie die Programme neu.
+3. Sichern Sie künftig auf einem PC, wenn Sie ein Programm erstellen oder ändern.
+
+## Programme vom alten Tablet kopieren
+
+1. Verbinden Sie das Tablet mit einem PC, stellen Sie die USB-Konfiguration auf Dateiübertragung und öffnen Sie Android > data.
+
+[Abbildung: Öffnen Sie am PC Tablet > Interner Speicher > Android > data.]
+
+2. Öffnen Sie den Ordner com.rainbow.cobot > files > work.
+
+[Abbildung: Öffnen Sie den Ordner com.rainbow.cobot > files.]
+
+3. Kopieren Sie alle .wsl-Dateien auf den PC.
+
+Zugehörige Handbuchseiten: [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+## Neues Tablet einrichten
+
+1. Halten Sie ein Android-Tablet bereit, laden Sie die Installationsdatei der RB UI (.apk) im Menü „Downloads“ herunter und installieren Sie sie.
+
+2. Tippen Sie unter Tablet-Info > Softwareinformationen mindestens 7-mal auf „Buildnummer“, um die Entwickleroptionen einzuschalten.
+
+[Abbildung: „Buildnummer“ in den Softwareinformationen]
+
+3. Schalten Sie in den Entwickleroptionen das USB-Debugging ein.
+
+[Abbildung: „USB-Debugging“ in den Entwickleroptionen]
+
+4. Ändern Sie die „Standard-USB-Konfiguration“ auf MIDI.
+
+[Abbildung: Wählen Sie MIDI.]
+
+5. Haben Sie gesicherte .wsl-Dateien, legen Sie sie auf dem neuen Tablet im selben Ordner ab (com.rainbow.cobot > files > work).
+
+6. Verbinden Sie das Tablet mit der Steuerbox und wählen Sie im angezeigten Dialog „Immer zulassen“.
+
+[Abbildung: Aktivieren Sie „Immer von diesem Computer zulassen“ und tippen Sie auf „Zulassen“.]
+
+Zugehörige Handbuchseiten: [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download), [Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting)
+
+Kommt keine Verbindung zustande, siehe [USB-Verbindung des Tablets schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/usb-connection).
+
+## Programme und Logs sichern
+
+1. Verbinden Sie das Tablet über USB mit der Steuerbox. Über WLAN oder LAN ist keine Sicherung möglich.
+
+[Abbildung: Verbinden Sie das Tablet mit dem USB-Port in der Steuerbox.]
+
+2. Drücken Sie unter Setup > Log auf „Backup Control-Box files“.
+
+[Abbildung: „Backup Control-Box files“ unter Setup > Log. Nach dem Drücken wird der Speicherort angezeigt.]
+
+3. Verbinden Sie das Tablet mit einem PC, stellen Sie die USB-Konfiguration auf Dateiübertragung und öffnen Sie Android > data.
+
+4. Kopieren Sie unter com.rainbow.cobot > files den Ordner mit dem Sicherungsdatum auf den PC. Er enthält die Logs und die .wsl-Dateien.
+
+Zugehörige Handbuchseiten: [Sicherung der Steuerbox-Dateien](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_control_box_file), [Log-Sicherung](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_log)
+
+Schlägt die Sicherung fehl, siehe [USB-Verbindung des Tablets schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/usb-connection).
+
+## RB UI auf einem Windows-PC verwenden
+
+1. Laden Sie die RB UI für Windows im Menü „Downloads“ herunter und installieren Sie sie.
+
+2. Ein PC kann nicht über USB verbunden werden. Verbinden Sie ihn daher per LAN über einen Router.
+
+[Abbildung: Verbinden Sie den LAN-Port des Routers direkt mit dem LAN-Port der Steuerbox.]
+
+3. Stellen Sie den Verbindungsmodus in der RB UI auf „TCP/IP connection“ und geben Sie die IP der Steuerbox ein.
+
+[Abbildung: Geben Sie die IP der Steuerbox ein und drücken Sie Connect.]
+
+Zugehörige Handbuchseiten: [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download), [UI-Verbindung (WLAN)](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_wifi)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#tablet-backup-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility
+Roboterversionen und Kompatibilität
+
+# Roboterversionen und Kompatibilität
+
+Wählen Sie unten das Thema, das Sie prüfen möchten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation
+Robotergeneration (N, E, U) feststellen
+
+# Robotergeneration (N, E, U) feststellen
+
+Die Generation (N, E, U) Ihres Roboters hängt vom Herstellungszeitpunkt ab.
+
+## So stellen Sie die Generation fest
+
+1. Vergleichen Sie das Herstellungsdatum des Roboterarms mit den Produktionszeiträumen in der Abbildung. Das Herstellungsdatum geht aus der Seriennummer auf dem Typenschild hervor.
+
+[Abbildung: Robotergenerationen nach Produktionszeitraum]
+
+2. Prüfen Sie die Seriennummer auf dem Typenschild des Roboterarms.
+
+[Abbildung: Typenschild des Roboterarms mit Modellname und Seriennummer.]
+
+3. Im November 2021 und im Dezember 2023 überschneiden sich zwei Generationen. Wurde Ihr Roboter in dieser Zeit hergestellt oder können Sie die Generation nicht feststellen, beantragen Sie mit der Seriennummer den Service bei Ihrem Vertriebspartner.
+
+Zugehörige Handbuchseiten: [Typenschild](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/nameplate)
+
+Zur Kabelkompatibilität siehe [Kompatibilität der Roboterkabel](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/cable-compatibility).
+
+Zum Ausgang des Werkzeugflansches siehe [Ausgangstyp und Strom des Werkzeugflansches](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/tool-flange-output).
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#robot-version-gen).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

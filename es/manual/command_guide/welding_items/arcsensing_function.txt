@@ -1,0 +1,185 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/welding_items/arcsensing_function
+
+# Función ArcSensing (detección de arco)
+
+[Figura]
+
+[Figura]
+
+La detección de arco utiliza la corriente de la máquina de soldar para mantener la calidad de la soldadura ante los problemas debidos a la desviación del material base o de la enseñanza.
+
+Se divide en detección de arco unidireccional y multidireccional; para utilizarla junto con la oscilación, debe emplearse la multidireccional.
+
+[Figura]
+
+En la detección de arco unidireccional puede configurarse el valor medio de la entrada analógica durante un tiempo determinado o un valor de destino.
+
+Los parámetros permiten configurar en qué dirección y en qué medida se realiza la corrección según el valor de entrada.
+
+[Figura]
+
+En la detección de arco multidireccional, el valor de destino se define como la media de la entrada analógica durante un tiempo determinado, y puede configurarse en qué medida se corrige para seguirlo en la dirección de avance del robot y en la dirección de oscilación.
+
+Las funciones avanzadas permiten configurar la capacidad de respuesta de la detección de arco y aplicar una excentricidad voluntaria.
+
+## 1. Descripción detallada
+
+### 1.1 Principio de funcionamiento de la detección de arco
+
+La detección de arco corrige automáticamente la altura y la dirección del punto central de la oscilación a partir de las variaciones de la señal de arco (corriente/tensión) de la máquina de soldar.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Combina los valores del sensor de corriente/tensión con los parámetros de RB para seguir automáticamente la trayectoria de soldadura.
+
+### 1.2 Condiciones de uso
+
+[Figura: Función ArcSensing (detección de arco)]
+
+1. La función Arc Sensing solo puede utilizarse en el modo “Weaving2 → Trapezoidal”.
+2. Como esta función corrige la simetría izquierda-derecha de Weaving Direction, el ángulo de la antorcha (ángulo del TCP) debe configurarse a 45 grados respecto al material base.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Si durante la enseñanza se ha producido un error de ángulo o una desviación grandes, la corrección también se basa en ese error en el tramo de adquisición de datos, por lo que es posible que la detección de arco no sea precisa. En ese caso, utilice la función Advanced para corregirlo.
+
+### 1.3 Configuración básica y filtro
+
+[Figura: Función ArcSensing (detección de arco)]
+
+**① On (Multi Direction)**
+
+Corrige tanto la dirección de avance del hilo (Feeding Direction) como la dirección izquierda-derecha de la oscilación (Weaving Direction).
+
+**② Analog Input CH, T1, T2, Filter**
+
+- **Analog Input CH**: especifica el canal analógico que recibe la señal Arc Voltage o Arc Current de la máquina de soldar.
+- **T1(sec)**: inicio del intervalo con el que se define el valor de destino en la dirección de avance del hilo (Feeding Direction).
+- Como la corriente presenta mucho ruido justo después de generarse el arco, normalmente se recomienda un valor de unos 0.5~1.0 sec después.
+- **T2(sec)**: final del intervalo con el que se define el valor de destino en la dirección de avance del hilo (Feeding Direction).
+- La media de la corriente obtenida entre T1 y T2 define el valor de destino en la dirección de avance del hilo (Feeding Direction).
+- Arc-Sensing empieza a funcionar a partir de este momento.
+- Debe introducirse un valor mayor que T1; normalmente se especifica un tiempo posterior a T1 en más de un periodo de oscilación. Si no se necesita la detección de arco en la dirección de avance del hilo (Feeding Direction), T1 y T2 pueden tener valores muy pequeños.
+- **Filter(Hz)**: valor del filtro que elimina el ruido de la señal analógica.
+- Con un valor alto: la respuesta es rápida, pero más sensible.
+- Con un valor bajo: la respuesta es lenta, pero más estable y suave.
+
+### 1.4 Corrección en la dirección de avance (Feeding Direction)
+
+Valores que corrigen la altura del hilo en la dirección de avance.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+- **P gain**: valor que corrige en proporción al error instantáneo de la tensión de arco (valor Arc de destino – valor Arc real). (Normalmente se empieza en 0.1 y se aumenta de forma gradual.)
+- Con un valor alto: la respuesta es rápida, pero inestable.
+- Con un valor bajo: la respuesta es estable, pero lenta.
+- Al aumentar P, el cordón puede oscilar de izquierda a derecha; se recomienda aumentarlo poco a poco hasta encontrar el punto adecuado.
+- **I gain**: parámetro que corrige el error acumulado. (Se recomienda ajustar primero P gain y modificar después I gain poco a poco para comprobar el rendimiento; en general, basta con P gain.)
+- **Anti Wind Rate**: limita el efecto de la corrección debida a I gain.
+- **Max Deviation**: corrección máxima que el robot puede desplazarse en la dirección Feeding dentro de un periodo o ciclo.
+
+### 1.5 Corrección en la dirección izquierda-derecha (Weaving Direction)
+
+Parámetros que calculan la posición central comparando los valores Arc en los dos extremos de la trayectoria de oscilación.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+- **P gain**: mismo principio que en Feeding Direction.
+- **I gain**: mismo principio que en Feeding Direction.
+- **Anti Wind Rate**: mismo principio que en Feeding Direction.
+- **Max Deviation**: corrección máxima que el robot puede desplazarse en la dirección izquierda-derecha de la oscilación en 1 corrección.
+
+### 1.6 Opciones avanzadas (Advanced)
+
+[Figura: Función ArcSensing (detección de arco)]
+
+- **Average Window**: permite elegir cómo se calcula la media de los valores de Arc sensing.
+- Full Period: utiliza la media de todo el periodo de oscilación. (Recomendado)
+- Half Period: utiliza la media de solo la mitad del periodo de oscilación.
+- **Weaving Direction Rate**: controla la corrección de la dirección respecto a la simetría del periodo de oscilación. (Pruebe valores adecuados a partir de 0.01)
+- Función que corrige aumentando el valor de tensión del tramo simétrico del periodo de oscilación. Por ejemplo, si la tensión de referencia del tramo simétrico es de 5A, la corrección se realiza introduciendo un valor de tensión mayor, como 6A, según la corrección necesaria.
+- **Weaving Direction Ref(A)**: valor Arc de referencia de la detección de arco. (Normalmente no se utiliza)
+- **Weighting Mode**: aplica una ponderación a los valores de corriente medidos en la trayectoria de oscilación. Como en los extremos de la oscilación (donde cambia la dirección) el ruido de la corriente es grande, este modo determina en qué medida se tiene en cuenta la corriente de esa zona.
+- Curve: para minimizar el ruido de los puntos de inflexión, reduce la ponderación hacia los extremos y da prioridad a los datos del tramo central, más estable.
+- Linear: tiene en cuenta la corriente de forma lineal, incluido el ruido de los puntos de inflexión.
+- None: tiene en cuenta por igual todos los valores medidos.
+
+Ejemplo 5012
+
+## 2. Paso a paso: ajustar la detección de arco durante la soldadura
+
+**Función utilizada:** Make › ArcSensing
+
+Los elementos descritos anteriormente se aplican a una soldadura real. Prepare el equipo, cambie los valores uno a uno y compare los resultados.
+
+### 2.1 Preparación del equipo
+
+Este manual se ha elaborado con el siguiente sistema.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Se ha utilizado un equipo de soldadura que integra la fuente de alimentación y el alimentador de hilo, como en la foto de la izquierda de la figura anterior. Además, esta tarea se basa en la soldadura MIG, en la que la antorcha es el polo positivo (+) y el material base el polo negativo (–), por lo que el sensor Hall se ha orientado como en la foto del centro.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Las entradas analógicas de la caja de control de los robots colaborativos Rainbow utilizan el rango 0~10V; por ello, el sensor Hall convierte la corriente de soldadura DC de 0~500A en una tensión analógica de 0~10V DC.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+La soldadura MIG utiliza un control de tensión constante, en el que la tensión se mantiene fija y la corriente varía automáticamente según la velocidad de alimentación del hilo. Para supervisar con exactitud el estado real de la soldadura, la corriente debe medirse con rapidez y precisión, por lo que es necesario activar el modo ADC de alta resolución.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Comparación de Arc Sensing On / Off
+
+### 2.3 Ajuste del filtro y los parámetros
+
+**Si solo se modifica Filter(Hz)**
+
+[Figura: Función ArcSensing (detección de arco)]
+
+**Ajuste de los parámetros**
+
+Ajuste los parámetros de la detección de arco según el rendimiento y las características de la máquina de soldar.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+### 2.4 Comparación de Weaving Direction Rate
+
+Weaving Direction Rate: controla la corrección de la dirección respecto a la anchura de oscilación. (Se recomienda introducir un valor adecuado a partir de 0.01.)
+
+**0.1 (foto de la izquierda) / -0.01 (foto de la derecha)**
+
+[Figura: Función ArcSensing (detección de arco)]
+
+**0.01 (foto de la izquierda) / 0.02 (foto de la derecha)**
+
+[Figura: Función ArcSensing (detección de arco)]
+
+**Comparación de los resultados de la soldadura**
+
+No se ha aplicado Arc Sensing; solo se ha utilizado “Weaving2 → Trapezoidal”.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Posición de la antorcha con Weaving Direction Rate en 0 (izquierda) y en 0.02 (derecha).
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Resultado de la soldadura con Weaving Direction Rate en 0.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Resultado de la soldadura con Weaving Direction Rate en 0.02.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Foto sin detección de arco / Weaving Direction Rate: 0 / Weaving Direction Rate: 0.02 (desde la izquierda)
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/arc_sensing).

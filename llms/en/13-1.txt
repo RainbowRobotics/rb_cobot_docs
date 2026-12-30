@@ -1,0 +1,213 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update
+13.1 System Update
+
+# RB Series Software Update v8.0
+
+[TIP]
+If the software versions of the RB UI and the control box are different,
+
+an alarm window may appear during the process of connecting the UI to the control box, as shown below.
+
+This alarm does not affect the normal operation of the robot; however,
+
+to avoid any inconvenience caused by the alarm display, we recommend performing a software update.
+
+The control box software must be compatible with UI version 6.6.# or higher.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software
+13.1.1 How to Update Software
+
+# How to Update Software
+
+WARNING
+
+- System updates must always be performed through a USB connection.
+
+- It is recommended to back-up the program files (.wsl) inside the tablet UI before the system update.
+
+## 1. Rainbow Robotics' system update is a two-step process.
+
+UI update through APK install → System software (control box) update
+
+## 2. Backup Program file
+
+Connect the tablet and personal / business PC and obtain the program files (.wsl) from the path below and back them up.
+
+- It is recommended that you back up the acquired files before proceeding to the next step.
+
+Tablet > Android > data > com.rainbow.cobot > files > work > GET .wsl files
+
+## 3. UI Program Update
+
+Rainbow Robotics' tablet UI program is distributed in the form of APK.
+
+This is the same installation file as a regular Android application. Therefore, UI program is updated by moving the installation APK file to the tablet and installing it.
+
+[WARNING]
+
+- Rainbow Robotics recommends installing after deleting the existing application.
+- Since the program files (.wsl) are also deleted when the existing application is deleted, back up the program file in step 2 above before proceeding with this process.
+- When updating without deleting the existing application, program files (wsl) and other settings are maintained. Nevertheless, it is recommended to perform the backup in step 2.
+:::
+
+Copy the distributed APK file into Table → APK install
+
+## 4. Connection between Tablet PC and Control Box
+
+Connect the tablet to the control box using a USB cable and run the UI program. After running the UI program, connect the tablet and the control box communication.
+
+- If the communication between the tablet and the control box is normal, the first box will be lit blue. For safety reasons, it is recommended not to initialize the robot arm
+
+    UI Home → Make or Setup → Click ‘State’ button at the top right
+     [Figure]
+    → Connect
+
+## 5. Go to and activate the system software update
+
+Navigate to the system software update path as shown below.
+
+UI Home → Setup → System Tab
+
+[Figure]
+
+In the [Software Update] section on the left, click the Activate checkbox.
+
+[Figure]
+
+## 6. Progress Control-Box System Software Update
+
+The Update button will appear and click this button to open a popup window.
+
+At the top of the screen, click **System reboot after software update.**
+
+[Figure]
+
+Press “OK” button to update the control box software.
+
+[Figure]
+
+If the update is completed normally after clicking the OK button, the PC of the control box (controller) will automatically restart within 5 ~ 15 seconds.
+
+[Figure]
+
+- During the restart process, “Please Wait…” is displayed on the LCD of the control box. This indicates that the control box is rebooting.
+- After the reboot is completed, “Normal Operation” (or another message such as “USB CONNECTED”) is displayed on the LCD of the control box.
+
+## 7. Check the Software Update
+
+Reconnect the UI tablet and control box.
+
+    UI Home → Make → Click ‘State’ button
+     [Figure]
+    → Connect
+
+When you go back to the home screen of the UI, the software version is displayed on the upper left (upper right or lower left, depending on the UI version). Check if it is updated to the correct version.
+
+"System Version" refers to the software version of the control box, while "UI Version" refers to the software version of the tablet PC.
+
+[Figure]
+
+[Figure]
+
+When the update is completed normally, this update
+
+System Version: 25122404 [8.0.4], Ui Version: 8.0.4 should be displayed
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_log
+13.2 Log Back-up
+
+# How To Log Data Back-up v7.7
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_log_items/log_data_extraction
+13.2.1 Log Data extraction
+
+# Log Data extraction
+
+[TIP]
+This manual was created based on Control Box and UI version 7.7.4.
+
+When the Control Box and UI are connected via USB, **up to 10 days** of log data can be accessed.
+
+If connected via TCP/IP, **only one day’s** worth of log data is available.
+
+[Figure]
+
+To retrieve the log data, go to Set-up > Log/Utility > Log and click the Get button.
+[Figure]
+
+After clicking the Get button, if a popup window like the one shown on the bottom appears, the log data has been successfully retrieved.
+[Figure]
+
+By clicking the Load button below Get, you can view up to 10 days of log data, as shown in the image on the bottom.
+[Figure]
+
+By selecting the desired date, you can view the log data for that day, as shown in the image on the bottom.
+[Figure]
+
+On the right, you can selectively extract and view only the desired items by using the All ~ User options.
+[Figure]
+
+Click the Mail button on the right, enter the email subject, and then click Send at the bottom to easily send the log file to the technical support team.
+
+※ Please ensure that the tablet is **connected to the internet**.
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_log_items/location_log_data_file
+13.2.2 Location Log Data file
+
+# Location Log Data file
+
+After connecting the tablet to the PC, navigate to the following path:
+
+**File Explorer > [Tablet Name] > Android > data**
+[Figure]
+
+Go to the **com.rainbow.cobot > files folder**.
+[Figure]
+
+Navigate to the **Log > _SysLog folder** to check the backed-up log files.
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_control_box_file
+13.3 Control-Box files Back-up
+
+# How To Back-up Control Box Files v7.7
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_control_box_file_items/back_up_control_box_files
+13.3.1 Back-up Control-Box files
+
+# Back-up Control-Box files
+
+[WARNING]
+Please ensure that the control box and the RB UI are connected via **USB**, as backup is only supported under this connection.
+
+In the UI, go to **Setup > Log** and click the **Backup Control-Box files** button. If the backup fails, check the USB connection.
+
+[Figure]
+[Figure]
+
+When you click "Backup Control-Box files", the files will be saved to the path shown in the popup window. After connecting the tablet to a PC and changing the tablet's USB configuration to **file transfer** mode, you can access the saved files by navigating to the specified path.
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_control_box_file_items/location_of_the_back_up_files
+13.3.2 Location of the back-up files
+
+# Location of the back-up files
+
+Enter **Tablet -> Android -> data**
+[Figure]
+
+The backup files are stored in the **com.rainbow.cobot -> files** directory. Please refer to the backup date to identify the correct folder.
+
+This folder contains log files, wsl files.
+[Figure]

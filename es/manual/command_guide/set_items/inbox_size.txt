@@ -1,0 +1,110 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/inbox_size
+
+# Configuración del área de Inbox (Inbox Size)
+
+[Figura]
+
+Configura temporalmente la posición y el tamaño de la Inbox. Tiene el mismo significado físico que la configuración de Setup-Inbox.
+
+## 1. Descripción detallada
+
+**Funciones utilizadas:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Posición y tamaño de la Inbox
+
+La posición y el tamaño de la Inbox pueden configurarse en dos lugares: en la pantalla Setup y con el icono Set. Ambos ofrecen la misma función.
+
+**Setup - Inbox**
+
+[Figura: Configuración del área de Inbox (Inbox Size)]
+
+Panel de entrada para especificar el centro y el tamaño de las cajas Inbox 0 y 1.
+
+El sistema de coordenadas es el del fabricante (sistema de coordenadas Base del robot).
+
+Guarda los cambios.
+
+**Make - Set - Inbox Size**
+
+[Figura: Configuración del área de Inbox (Inbox Size)]
+
+[Figura: Configuración del área de Inbox (Inbox Size)]
+
+Configura temporalmente la posición y el tamaño de la Inbox.
+
+Esta función es la misma que la función Inbox que se configura en Setup → Inbox.
+
+Al finalizar el programa, vuelve al valor predeterminado guardado.
+
+**Relación entre Setup y Set**
+
+[Figura: Configuración del área de Inbox (Inbox Size)]
+
+① y ② tienen el mismo significado: ① configura la posición y el tamaño de la Inbox en Setup, y ②, en el programa.
+
+### 1.2 Parte que se comprueba (Mode)
+
+**Make - Set - Inbox**
+
+El usuario puede **activar la función Inbox Checking**.
+
+La función Inbox Checking comprueba si una parte determinada del robot se encuentra dentro de un **área predefinida (configurada en la pantalla Setup o con la función Set)**.
+
+Pueden comprobarse las siguientes partes del robot.
+
+[Figura: Configuración del área de Inbox (Inbox Size)]
+
+- Si el centro de la brida de herramienta está dentro del área especificada
+- Si el TCP está dentro del área especificada
+- Si una parte de la pinza (caja de la herramienta) está dentro del área especificada
+- Todos los elementos anteriores
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Figura: Configuración del área de Inbox (Inbox Size)]
+
+Variables que indican el modo de Inbox configurado al utilizar la función Inbox.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Uso del resultado de la comprobación
+
+**Uso como variable**
+
+El tamaño y la posición de la caja pueden configurarse en la pantalla Inbox del modo Setup (o con la función Set).
+
+Una vez activada la función Inbox Checking, el usuario puede utilizar su valor en funciones como Script o If.
+
+Seleccione “Shared Data” en 'Type'. A continuación, en “List” podrá utilizar las variables **SD_INBOX_TRAP_FLAG_0** (Inbox 0) o **SD_INBOX_TRAP_FLAG_1** (Inbox 1).
+
+[Figura: Configuración del área de Inbox (Inbox Size)]
+
+**Comprobación mediante una salida digital (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Figura: Configuración del área de Inbox (Inbox Size)]
+
+El estado de la Inbox puede comprobarse mediante una salida digital (Digital Output).
+
+Ejemplo 1016
+
+## 2. Paso a paso: activar una salida digital al entrar en la Inbox
+
+Se utilizan todos los elementos de configuración anteriores. Mientras el robot se mueve entre dos puntos, este programa activa la salida digital 0 cuando entra en Inbox 0 y la 1 cuando entra en Inbox 1.
+
+### 2.1 Creación del programa
+
+1. Inserte Set en la sección previa al inicio del programa (PreProgram) y configure el Mode de Inbox 0 y 1 como Check Tool Flange Center.
+2. Con Inbox Size, de Set, configure la posición y el tamaño de Inbox 0 y 1.
+3. Inserte Move J dentro de Repeat y cree los 2 puntos entre los que se moverá el robot.
+4. Inserte If dentro del Repeat de General Thread y configure D.Out 0 en H si SD_INBOX_TRAP_FLAG_0 == true, y en L en caso contrario.
+5. Del mismo modo, configure D.Out 1 en H si SD_INBOX_TRAP_FLAG_1 == true, y en L en caso contrario.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).

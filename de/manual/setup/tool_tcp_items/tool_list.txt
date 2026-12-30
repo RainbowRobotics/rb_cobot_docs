@@ -1,0 +1,84 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp_items/tool_list
+
+# Tool List (Werkzeugliste)
+
+Bis zu fünf Werkzeugkonfigurationen (TCP, Schwerpunkt und Traglast) können gespeichert werden.
+
+[Abbildung]
+
+- **Saved Tool List**: Zeigt die aktuellen Einstellungen des TCP an.
+- **Tool List modification**: Wählen Sie die zu ändernde TCP-Nummer. Stellen Sie Name, TCP-Position und Schwerpunkt ein und speichern Sie die Änderungen.
+- **Save**: Speichert die geänderten Einstellungen.
+
+## 1. Einzelheiten
+
+### 1.1 Werkzeugliste erstellen und auswählen
+
+[Abbildung: Bildschirm Tool/TCP von Setup]
+
+TCP und Traglast stellen Sie unter Setup > Tool/TCP ein.
+
+Wenn Sie mehrere Werkzeuge verwenden, können Sie Tool List nutzen.
+
+Es können bis zu 5 TCPs und Payloads eingestellt werden.
+
+[Abbildung: Bildschirm Tool List von Setup]
+
+1. Öffnen Sie Setup > Tool List.
+2. Wählen Sie eine Werkzeugnummer und geben Sie ihr einen Namen.
+3. Stellen Sie die Werte für TCP und Payload ein.
+4. Klicken Sie zum Speichern auf Save und prüfen Sie dann die Einstellungen.
+
+[Abbildung: Bildschirm Tool List Select von Setting]
+
+5. Öffnen Sie Make > Setting.
+6. Stellen Sie Function list auf Tool List Select.
+7. Wählen Sie unter Tool List das zu verwendende Werkzeug.
+8. Klicken Sie auf die Schaltfläche Select, um die Einstellungen für TCP und Payload anzuwenden.
+
+(Diese Einstellung wird nur einmal angewendet.)
+
+(Nach der Auswahl ändert sich der Name des aktuellen TCP.)
+
+(Alle Teach-Punkte müssen mit der richtigen TCP-Einstellung erstellt werden.)
+
+[Abbildung: Symbol TCP Set auf dem Bildschirm Make]
+
+9. Öffnen Sie Make > TCP Set.
+
+[Abbildung: List und Option im Einstellungsfenster Tool Changer]
+
+10. Wählen Sie in der Liste das zu verwendende Werkzeug.
+11. Wählen Sie eine Option und klicken Sie auf die Schaltfläche Set.
+
+(Mit den gespeicherten Werkzeuginformationen können Sie die Werkzeugeinstellungen im Code ändern.)
+
+Beispiel 1025
+
+## 2. Schritt für Schritt: Werkzeug wechseln und dieselbe Position anfahren
+
+Wechseln Sie in einem Programm zwischen den oben gespeicherten Werkzeugen.
+
+### 2.1 Programm ansehen
+
+[Abbildung: Beispielprogramm mit Standard-TCP und Tool_1]
+
+Dieses Beispiel zeigt den Unterschied zwischen zwei Werkzeugeinstellungen.
+
+Die Bewegungen 2 und 5 fahren denselben Punkt an.
+
+Auch die Bewegungen 3 und 6 fahren denselben Punkt an.
+
+Die Bewegungen 2 und 3 verwenden jedoch den Standard-TCP und die Bewegungen 5 und 6 verwenden Tool_1.
+
+Die Bewegungen 2 und 3 wurden also mit der Standard-TCP-Einstellung und die Bewegungen 5 und 6 mit der TCP-Einstellung von Tool_1 geteacht.
+
+Dies sind die im Beispiel verwendeten Einstellungen von Tool_1.
+
+[Abbildung: Einstellungen von Tool_1]
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_list).

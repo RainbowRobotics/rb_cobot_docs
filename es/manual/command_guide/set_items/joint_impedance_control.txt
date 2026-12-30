@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_impedance_control
+
+# Control de impedancia de las articulaciones (Joint Impedance Control)
+
+[Figura]
+
+Función que aplica el control de impedancia a cada articulación.
+
+Ejemplo 3015
+
+## 1. Paso a paso: mover dos robots a la vez de forma remota
+
+**Funciones utilizadas:** Make › Set › Tele-operation, Gravity Compensation
+
+El modo de compensación de la gravedad se utiliza aquí para la operación remota (Tele-operation). El robot que el operario mueve con la mano es el Master, y el robot que reproduce ese movimiento es el Slave. Si se activa el modo de compensación de la gravedad en el robot Master, puede moverse con la mano sin esfuerzo.
+
+### 1.1 Preparación de Tele-operation
+
+Antes de ejecutar la función Tele-operation, **el robot Master y el robot Slave** deben alinearse en la misma postura.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+ADVERTENCIA
+
+Si se utiliza Tele-operation cuando las posturas iniciales de los dos robots son distintas, el robot Slave puede realizar movimientos anormalmente bruscos, con el consiguiente riesgo de colisión y otros peligros para la seguridad.
+
+1. Conecte las cajas de control de los dos robots con un cable Lan.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+2. Configure las direcciones IP de las cajas de control en el mismo rango de red.
+Ej.) Caja de control 1 (Master) : 10.0.2.7 / caja de control 2 (Slave) : 10.0.2.8
+
+### 1.2 Programas de los dos robots
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+Pantalla de ejecución del programa en el robot Master. La configuración del programa solo se realiza en el robot Master.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+Pantalla de ejecución del programa en el robot Slave. En el robot Slave solo se activa el control de impedancia de las articulaciones.
+
+### 1.3 Configuración del robot Master
+
+**① Conexión con la caja de control del Slave**
+
+Conéctese mediante comunicación por socket a la caja de control del **Slave** para utilizar la función Tele-operation.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+**② Cambio al modo Real Robot**
+
+Cambie el modo de funcionamiento del robot Slave de Simulation a Real Robot.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+**③ Activación de la función Tele-operation**
+
+Introduzca la IP del robot Slave y active la función Tele-operation.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+- **Data Frequency(Hz)**: configura cuántas veces por segundo (1) se envían datos de posición al robot Slave.
+- **Speed Gain**: parámetro que configura la velocidad de sincronización de la posición entre el robot Master y el robot Slave.
+- **Filtering**: parámetro que determina hasta qué nivel se elimina el ruido de la señal que puede producirse durante el movimiento, para que el robot funcione de forma más estable y suave. Cuanto menor es el valor del Low pass Filter, más suave es el movimiento.
+- **Torque Reflection**: configura, mediante el valor de un parámetro, si la fuerza de reacción debida a una fuerza externa o una colisión en el robot Slave se transmite al robot Master.
+
+**④ Reducción de la velocidad del robot Slave**
+
+Configure la barra de control de velocidad del robot Slave en un valor bajo para que se mueva lentamente hasta la postura actual del robot Master.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+**⑤ Activación del modo de compensación de la gravedad**
+
+Active el modo de compensación de la gravedad (control de corriente) del robot Master.
+
+Esta función compensa automáticamente el par gravitatorio debido al propio peso del robot y lo mantiene estable, sin que descienda ni caiga.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+- **Additional Force**: configura si se aplica la fuerza ejercida desde el exterior.
+- **Execution time**: permite elegir si el comando se ejecuta inmediatamente o mediante el botón de guiado manual.
+
+### 1.4 Configuración del robot Slave
+
+Active en el robot Slave el control de impedancia de las articulaciones.
+
+Esta función aplica un elemento elástico (comportamiento de muelle) a cada articulación, para que reaccione con elasticidad ante una fuerza externa.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+- **Stiffness**: con un valor de rigidez bajo, el robot se mueve con facilidad ante una fuerza externa; con un valor alto, apenas se desplaza.
+- **Torque Limitation**: magnitud del par que intenta devolver la articulación a su posición original cuando una fuerza externa la ha desplazado. Este parámetro configura, en porcentaje, hasta qué punto puede resistir cada articulación la fuerza externa (nivel de par admisible).
+
+El usuario debe configurar los valores de rigidez y límite de par según las características del modelo de robot. Los valores de este ejemplo corresponden al modelo RB20-1900.
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).

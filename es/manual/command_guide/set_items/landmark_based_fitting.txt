@@ -1,0 +1,130 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/landmark_based_fitting
+
+# Ajuste basado en Landmark (Landmark Based Fitting)
+
+[Figura]
+
+Función que calcula y aplica automáticamente el desplazamiento de la trayectoria del brazo robótico a partir de la información de tres puntos definidos por el usuario (Landmark de referencia).
+
+En los puntos de referencia se introduce la información enseñada inicialmente mediante guiado manual, y en los Landmark actuales, las posiciones obtenidas con un sensor, como un sistema de visión.
+
+## 1. Descripción detallada
+
+### 1.1 Función y elementos de configuración
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+El ajuste basado en Landmark (Landmark-based Fitting) corrige automáticamente las trayectorias del robot ya enseñadas según la posición actual de la pieza.
+
+Aunque cambien la posición o el ángulo de la pieza, toda la trayectoria se transforma automáticamente a partir de los puntos de referencia (Landmark) especificados por el usuario, por lo que puede realizarse la misma tarea sin volver a enseñar la trayectoria.
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+Lista de funciones:
+
+- **off**: desactiva el ajuste basado en Landmark
+- **L type Move**: aplica el ajuste solo a los movimientos de la familia L
+- **L & J type Move**: aplica el ajuste a Move L + Move J
+- **J type Move**: aplica el ajuste solo a los movimientos de la familia Move J
+
+**Tolerancia (mm)**: genera un aviso de fallo del ajuste si la diferencia entre los Landmark actuales y los de referencia supera el valor introducido.
+
+### 1.2 Pasos de uso
+
+- **Step1**: enseñanza de los puntos Landmark de referencia
+- **Step2**: enseñanza de los puntos Landmark actuales
+- **Step3**: cálculo de la transformación de coordenadas
+
+Calcula el desplazamiento (Translation), el ángulo de rotación (Rotation) y la inclinación del plano (Tilt).
+- **Step4**: corrección automática de toda la trayectoria
+
+Aplica la transformación calculada a todo el programa existente.
+
+De este modo, el robot realiza los movimientos adecuados a la posición actual de la pieza sin que el usuario tenga que volver a enseñar el programa.
+
+### 1.3 Ejemplos de aplicación
+
+**Ejemplo de aplicación 1. Cambio de posición del Jig**
+
+- Trayectoria del robot ya enseñada con el Jig en su posición original
+- El Jig se sustituye y su posición cambia ligeramente
+- Se vuelven a medir los Landmark
+- Corrección automática de todo el programa existente
+- → Permite trabajar sin volver a enseñar
+
+**Ejemplo de aplicación 2. Pick & Place basado en visión**
+
+- La cámara detecta la posición del producto
+- La posición del producto cambia cada vez
+- Corrección automática de la trayectoria a partir de los Landmark detectados
+- → Permite una automatización flexible
+
+**Ejemplo de aplicación 3. Soldadura/aplicación de material**
+
+- El producto entra ligeramente girado
+- Corrección de la rotación de la trayectoria a partir de los Landmark
+- → Permite mantener la trayectoria exacta
+
+Precauciones de uso
+
+- Se recomienda utilizar Landmark suficientemente separados entre sí.
+
+- Si la distancia entre los Landmark es demasiado pequeña, la precisión de la corrección puede disminuir.
+
+- Si el error de medición de los Landmark es grande, también puede aumentar el error de toda la trayectoria.
+
+- No es posible corregir la deformación de la propia pieza.
+
+Ejemplo 1029
+
+## 2. Paso a paso: corregir la trayectoria según el desplazamiento de la pieza
+
+Siga los pasos anteriores con una trayectoria rectangular. Se crea la trayectoria con los Landmark de referencia y se comprueba cómo cambia cuando la pieza se desplaza o gira.
+
+### 2.1 Creación de los Landmark y la trayectoria
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+Cree los 3 Landmark de referencia (blanco), My_p1, My_p2 y My_p3, y la trayectoria rectangular.
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+- **Landmark de referencia (blanco)**: My_p1, My_p2, My_p3
+- **Landmark actuales (negro)**: My_p11, My_p22, My_p33
+
+La posición y el ángulo del rectángulo enseñado respecto a los 3 Landmark de referencia (blanco) se recalculan automáticamente (negro) según el cambio de posición de los 3 Landmark actuales.
+
+### 2.2 Cuando la pieza se ha desplazado
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+La posición y el ángulo del rectángulo enseñado respecto a los 3 Landmark de referencia (blanco) se recalculan automáticamente (negro) según el cambio de posición de los 3 Landmark actuales.
+
+[Figura: Vídeo de aplicación 1]
+
+[Figura: Vídeo de aplicación 2]
+
+- **Vídeo 1**: rectángulo enseñado respecto a los 3 Landmark de referencia (blanco): antes de aplicar los Landmark
+- **Vídeo 2**: nueva posición y nuevo ángulo automáticos (negro) según el cambio de posición de los 3 Landmark actuales: corrección automática después de aplicar los Landmark
+
+### 2.3 Cuando la pieza ha girado 30 grados
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+Gire la pieza unos 30 grados y vuelva a enseñar los 3 Landmark actuales correspondientes a las posiciones de los Landmark de referencia.
+
+Como resultado, aunque la pieza esté girada, se genera automáticamente la misma trayectoria de trabajo que antes del giro.
+
+- **Landmark de referencia**: My_p1, My_p2, My_p3
+- **Landmark actuales**: My_p111, My_p222, My_p333
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+[Figura: Vídeo de aplicación]
+
+Gire la pieza unos 30 grados y vuelva a enseñar los 3 Landmark actuales correspondientes a las posiciones de los Landmark de referencia.
+
+Como resultado, aunque la pieza esté girada, se genera automáticamente la misma trayectoria de trabajo que antes del giro. (Giro de 30 grados)
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting).

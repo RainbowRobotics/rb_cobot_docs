@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/technical_docs/common/backup/2_1.png",c="/rb_cobot_docs/technical_docs/common/backup/2_2.jpg",_="/rb_cobot_docs/technical_docs/common/backup/2_3.png";export{o as _,c as a,_ as b};

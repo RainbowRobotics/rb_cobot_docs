@@ -1,0 +1,51 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/script_items/example_2021_input_data
+
+# Beispiel 2021. Input Data (Eingabedaten)
+
+**Verwendete Funktionen:** Make › Variable, Script
+
+## 1. Einzelheiten
+
+### 1.1 Funktion program_parameter()
+
+[Abbildung: Bildschirm program_parameter()]
+[Abbildung: Bildschirm program_parameter()]
+
+Wird ein Programm von außen über eine Kommunikationsschnittstelle gestartet, empfängt die Funktion program_parameter die übergebenen Argumentwerte. (In program_parameter können nur Zahlen und keine Zeichen eingegeben werden.)
+
+Beispiel 2021
+
+## 2. Schritt für Schritt: Roboter mit extern gesendeten Werten bewegen
+
+Empfangen Sie die beim Programmstart gesendeten sechs Werte als Array und verwenden Sie sie als Gelenkwinkel des Roboters.
+
+### 2.1 Kommunikation herstellen
+
+[Abbildung: Beispielbildschirm program_parameter()]
+
+Stellen Sie mit Hercules die Socket-Verbindung zur Steuerbox her.
+
+Arbeitet die RB-Steuerbox als Server, ist der Port 5000 immer geöffnet.
+
+### 2.2 Programm erstellen
+
+[Abbildung: Beispielbildschirm program_parameter()]
+
+1. Deklarieren Sie die Variablen.
+2. Empfangen Sie die Argumente in den deklarierten Variablen.
+3. Prüfen Sie die empfangenen Argumentwerte.
+4. Verwenden Sie die Argumentwerte als Variablen und weisen Sie sie dem Befehl Move zu.
+
+[Abbildung: Beispielbildschirm program_parameter()]
+
+Geben Sie die in Schritt 2 empfangenen Argumentwerte als Variable ein, indem Sie Point › Type: Variable einstellen.
+
+### 2.3 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Argumentwerte (10,20,30,40,50,60) werden der Reihe nach input_data[0] bis input_data[5] zugewiesen und der Roboterarm bewegt sich entsprechend.
+
+→ program_run("Name des auszuführenden Programms", Argumentwerte)
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_input_data).

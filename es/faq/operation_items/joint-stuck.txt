@@ -1,0 +1,119 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-stuck
+
+# Una articulación no se mueve (JAM, BIG)
+
+Una articulación concreta no se mueve. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Atrapamiento con objetos cercanos
+
+Observe si el brazo robótico está atrapado o presionado por algún objeto cercano.
+
+### Si está atrapado o presionado
+
+Es posible que una fuerza externa impida el movimiento de la articulación.
+
+PRECAUCIÓN
+
+Al liberar los frenos, el brazo puede descender de repente. Sujete siempre el brazo robótico y la herramienta durante la operación.
+
+1. En la ventana de movimiento de emergencia, elija el método adecuado para la articulación que va a mover. Para abrirla, consulte [Cómo realizar el movimiento de emergencia](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/emergency-move).
+
+[Figura: Elija el método adecuado para la articulación que va a mover.]
+
+2. Sujetando el brazo robótico, pulse el botón de confirmación para liberar los frenos.
+
+[Figura: Al pulsar el botón de confirmación, los frenos se liberan de inmediato.]
+
+3. Mueva el brazo despacio para sacarlo del punto donde está atrapado.
+
+4. Pulse "Robot Arm Power Off".
+
+[Figura: Al terminar, pulse Robot Arm Power Off.]
+
+5. Active de nuevo el robot.
+
+[Figura: Botón de activación (Control)]
+
+Manuales relacionados: [Movimiento de emergencia en detalle](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+### Si no está atrapado ni presionado
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Peso y centro de gravedad de la herramienta
+
+Compruebe que el peso y el centro de gravedad introducidos coincidan con los de la herramienta real.
+
+Puede comprobarlo en Setup > Tool/TCP.
+
+### Si los valores son distintos o no está seguro
+
+Es posible que se haya interpretado como sobrecarga la diferencia entre la carga configurada y la real.
+
+1. Abra Setup > Tool/TCP, introduzca la masa y el centro de gravedad de la herramienta real y guárdelos.
+
+[Figura: Masa y centro de gravedad en Setup > Tool/TCP]
+
+2. Si el peso cambia cada vez que se sujeta un objeto, utilice Tool List o añada al programa el ajuste de la carga en el TCP para modificar el peso.
+
+[Figura: Set > Payload (carga en el TCP) en el programa]
+
+3. Active de nuevo el robot o ejecute el programa para comprobarlo.
+
+Manuales relacionados: [Configuración del peso de la herramienta y del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/tool_tcp), [Ajuste de la carga en el TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tool_payload)
+
+### Si los valores son los mismos
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Movimiento con la mano
+
+Mueva esa articulación con la mano mediante el guiado manual de emergencia.
+
+El brazo puede descender: sujételo siempre, compruébelo con el método 3 de [Cómo realizar el movimiento de emergencia](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/emergency-move) y, al terminar, corte la alimentación del brazo robótico.
+
+### Si se mueve con normalidad
+
+Continúe con la comprobación 4.
+
+### Si solo se mueve en un sentido
+
+Es posible que el freno no se libere en el sentido en que no se mueve.
+
+Anote el número de la articulación y el sentido en que no se mueve. No abra usted mismo la cubierta de la articulación. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no se mueve en ningún sentido
+
+Puede haber una avería en el freno o en el interior de la articulación.
+
+No la gire a la fuerza. Indique el número de la articulación. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si se mueve con la mano, pero da error con el jog
+
+El problema puede estar en el sistema de control del motor.
+
+Envíe el registro inmediatamente después de producirse el error. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+## Comprobación 4. Estado tras volver a encender
+
+Observe si el error reaparece después de apagar y volver a encender el equipo.
+
+Apague el equipo siguiendo el [orden de apagado](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down) y vuelva a encenderlo.
+
+[Figura: Apague el interruptor de alimentación inferior de la caja de control.]
+
+### Si el error no reaparece
+
+Es posible que haya sido una sobrecarga momentánea.
+
+1. Compruebe si hubo tramos con choques o con objetos pesados y redúzcalos.
+
+### Si el error reaparece
+
+Es posible que sea necesario revisar las articulaciones.
+
+Prepare el código de error, el número de la articulación, un vídeo y el registro. No abra usted mismo la cubierta de la articulación. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#joint-stuck-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

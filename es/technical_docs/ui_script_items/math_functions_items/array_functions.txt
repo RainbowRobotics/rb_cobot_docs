@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions_items/array_functions
+
+# Funciones de matrices
+
+## 12.2.27 v = arr_size(a)
+
+Devuelve el tamaño de una variable de tipo matriz
+
+- Entrada:
+
+a: variable de tipo matriz
+
+- Devuelve:
+
+v: devuelve un único número
+
+Ejemplo:
+
+```
+var my_size
+arr my_arr = {1,2,3,4}
+my_size = arr_size(my_arr)    # my_size= 4
+```
+
+## 12.2.28 a = arr_sub(a, v)
+
+Recorta la matriz de origen a la longitud indicada, contando desde el principio.
+
+- Entrada:
+
+a: variable de tipo matriz
+
+v: tamaño deseado
+
+- Devuelve:
+
+a: matriz recortada
+
+## 12.2.29 a = arr_sub(a, v, v)
+
+Recorta la matriz de origen a la longitud indicada, contando desde el punto inicial indicado.
+
+- Entrada:
+
+a: variable de tipo matriz
+
+v: índice del punto inicial
+
+v: tamaño deseado
+
+- Devuelve:
+
+a: matriz recortada

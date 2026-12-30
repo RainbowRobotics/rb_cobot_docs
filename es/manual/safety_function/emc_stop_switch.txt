@@ -1,0 +1,46 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/emc_stop_switch
+
+# Interruptor de parada de emergencia
+
+En los robots colaborativos RB Series, el operario dispone de un botón de parada de emergencia que permite detener el robot en caso de emergencia.
+
+Si se produce una emergencia, pulse el botón de parada de emergencia para detener el robot de inmediato.
+
+El interruptor de parada de emergencia está conectado a la caja de control del robot.
+
+[Figura]
+
+PRECAUCIÓN
+
+- El botón de parada de emergencia está asignado a la categoría de parada 1.
+
+- Gire el botón de parada de emergencia en el sentido de las agujas del reloj para desactivar la parada de emergencia.
+
+- Si se necesitan botones de parada de emergencia adicionales, pueden utilizarse a través de la caja de control.
+
+- La parada de emergencia no debe utilizarse como medio de reducción de riesgos, sino como dispositivo de protección secundario.
+
+## 1. Desactivación de la parada de emergencia
+
+Gire el botón de parada de emergencia en el sentido de las agujas del reloj para desactivar la parada de emergencia.
+
+[Figura]
+
+## 2. Estado de los LED del controlador de mano
+
+1.	Si de L1, L2 y L3  solo L1 está encendido en verde,
+el robot está en modo Real Robot.
+
+2.	Si de L1, L2 y L3  solo L2 está encendido en verde,
+hay un programa en ejecución en modo Simulation.
+
+3.	Si de L1, L2 y L3  L1 y L2 están encendidos en verde,
+
+hay un programa en ejecución en modo Real Robot.
+
+4.	Si de L1, L2 y L3  solo L3 está encendido en rojo,
+
+el arranque de la caja de control no ha finalizado.
+
+5.	Si de L1, L2 y L3  L1 y L2 están encendidos en verde y  L3 está encendido en rojo,
+se ha detectado una colisión.

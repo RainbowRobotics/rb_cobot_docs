@@ -1,0 +1,347 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/check_list_and_period
+14.1 Checkliste und Intervalle
+
+# Checkliste und Intervalle
+
+Damit der Roboter optimal arbeitet, ist eine regelmäßige Wartung erforderlich.
+
+Ein regelmäßiger Wartungsplan wird daher dringend empfohlen. Bei der Wartung müssen die Punkte der folgenden Checkliste geprüft werden.
+
+Wenn Sie bei der Prüfung ein Problem feststellen, das Sie nicht selbst beheben können, wenden Sie sich an den Hersteller.
+
+Dieses Kapitel soll allen Benutzern der kollaborativen Roboter der RB-Serie von Rainbow Robotics ermöglichen, sämtliche Wartungsarbeiten sicher auszuführen und Probleme im Betrieb zu beheben.
+
+Wird der Roboter ohne Genehmigung der Hauptniederlassung repariert oder verändert, kann Rainbow Robotics Funktion und Sicherheit nicht garantieren. Sind solche Arbeiten erforderlich, empfehlen wir, das Vorgehen vorab mit der Hauptniederlassung abzustimmen.
+
+Die Bedeutung der in diesem Kapitel verwendeten Zeichen GEFAHR, WARNUNG und VORSICHT finden Sie unter [Sicherheitshinweise](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_and_precautions/safety_indications).
+
+VORSICHT
+
+- Unterbrechen Sie bei Wartungsarbeiten die Stromversorgung des Systems (Steuerbox und Roboterarm).
+
+- Trennen Sie bei Modellen mit durchgeführten Pneumatik-/Elektroleitungen vor den Arbeiten die angeschlossene Energiequelle (Druckluft/Strom).
+
+## 1. Kontakt
+
+- Hauptniederlassung und Werk von Rainbow Robotics Inc.: 8, Jiphyeonjungang 3-ro, Sejong-si, 30141, Republik Korea
+- Telefon: +82-44-860-9600
+- FAX: +82-44-864-9602
+- E-mail: [rainbow@rainbow-robotics.com](mailto:rainbow@rainbow-robotics.com)
+- Vertrieb: [sales@rainbow-robotics.com](mailto:sales@rainbow-robotics.com)
+- Website: [www.rainbow-robotics.com](https://www.rainbow-robotics.com)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/check_list_and_period_items/collaborative_robot_inspection_items_and
+14.1.1 Prüfpunkte und Intervalle für kollaborative Roboter
+
+# Prüfpunkte und Intervalle für kollaborative Roboter
+
+| Komponente | Prüfkategorie | Prüfpunkt | Prüfinhalt und Kriterien | Prüfintervall |
+| Roboterarm | Äußeres und Hardware | Äußeres und Beschädigungen | Das Äußere des Roboterarms auf Risse, strukturelle Verformungen und tiefe Kratzer prüfen. | Alle 6 Monate |
+| Festsitz der Schrauben | Den Festsitz der Schrauben an Roboterbasis und Basishalterung prüfen. (Bei der Montage Markierungen anbringen.) |
+| Den Festsitz der Verbindungsschrauben zwischen Werkzeugflansch und Endeffektor (Greifer usw.) prüfen. |
+| Reinigung | Prüfen, ob Staub, organische Lösungsmittel, Ölnebel und andere Verunreinigungen von der Oberfläche des Roboterarms entfernt sind. | Jeden Monat |
+| Kabel und Verdrahtung | Kabel und Steckverbinder | Das Verbindungskabel zwischen Roboterarm und Steuerbox auf Verschleiß und beschädigte Isolierung prüfen. Prüfen, ob die Steckverbinder fest verbunden sind. | Alle 6 Monate |
+| Prüfung der Nullstellung und Kalibrierung der Genauigkeit | Den Roboter in die Nullstellung fahren, die Ausrichtung der Referenzbohrungen der Gelenke prüfen und die Encoder einstellen. | Alle 12 Monate |
+| Steuerbox | Kühlung und Umgebung | Lüfterbetrieb | Prüfen, ob der Lüfter der Steuerbox normal arbeitet. | Alle 12 Monate |
+| Prüfung des Lüfterfilters | Den Lüfterfilter der Steuerbox auf Staubablagerungen prüfen. (Bei Bedarf reinigen oder ersetzen.) |
+| Sicherheit und System | Sicherung der Systemdaten | Roboterprogramme, SET-UP-Einstellungen und Daten der Sicherheitskonfiguration sichern. | Alle 6 Monate |
+| Softwareaktualisierung | Vom Hersteller empfohlene Sicherheitspatches und die neueste Firmwareversion prüfen und installieren. | Alle 12 Monate |
+| Installationsumgebung | Prüfen, ob die Steuerbox in einem geschlossenen Raum installiert ist. (Die Installation in geschlossenen Räumen ist verboten.) | Einmal nach der Installation |
+| Prüfen, ob der Ansauglüfter auf der linken Seite (von der Fronttür aus gesehen) zu einer Wand zeigt, und ausreichend Abstand für einen ungehinderten Luftstrom sicherstellen. |
+| Prüfung der Eingangsspannung | Prüfen, ob die Eingangsversorgung einphasig mit 110 oder 220 V AC erfolgt. | Einmal nach der Installation |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/robot_arm_maintenance
+14.2 Wartung des Roboterarms
+
+# Wartung des Roboterarms
+
+- Wartungsintervall
+
+Der Roboterarm muss mindestens einmal pro Jahr geprüft werden. Je nach Verschleiß kann das Wartungsintervall abweichen.
+
+- Wartungsanleitung
+
+1. Fahren Sie den Roboter in die „Home“-Position.
+2. Schalten Sie die Steuerbox aus.
+3. Prüfen Sie die folgenden Punkte.
+
+     ① Kabel zwischen Roboter und Steuerbox: Ist es eingeschnitten oder angestochen?
+
+     ② Schrauben: Sind Schrauben locker?
+
+     ③ Mechanische Teile (Motor, Bremse, Getriebe): Sind Teile lauter als normal?
+4. Entfernen Sie Flecken, Staub und andere Verunreinigungen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/robot_arm_maintenance_items/appearance_check
+14.2.1 Äußere Prüfung des Roboterarms
+
+# Äußere Prüfung des Roboterarms
+
+## 1. Zweck
+
+- Halten Sie den Roboterarm sauber und prüfen Sie, ob seine Umgebung einen normalen Betrieb ermöglicht.
+
+## 2. Prüfverfahren
+
+- Prüfen Sie das Äußere des Roboterarms auf Fremdkörper.
+- Prüfen Sie vorhandene Kunststoffabdeckungen des Roboterarms auf Risse.
+- Prüfen Sie, ob der Roboterarm ordnungsgemäß an der Konstruktion befestigt ist. ([Roboter montieren](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/mounting_the_robot))
+
+[Abbildung: Rot eingekreiste Befestigungsschraube der Basis des Roboterarms]
+
+- Prüfen Sie, ob das übrige Zubehör sauber ist.
+
+## 3. Prüfintervall
+
+- Äußeres und Schraubverbindungen: 6 Monate
+- Sauberkeit (Reinigung): 1 Monat
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Entfernen Sie Fremdkörper mit einem trockenen Handtuch oder Tuch.
+- Hat eine Kunststoffabdeckung einen Riss, dichten Sie ihn mit Silikon oder einem ähnlichen Material ab oder wenden Sie sich an die Hauptniederlassung.
+- Ist der Roboterarm nicht richtig befestigt, ziehen Sie die Schrauben fest.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/robot_arm_maintenance_items/encoder_origin_check
+14.2.2 Prüfung des Encoder-Nullpunkts des Roboterarms
+
+# Prüfung des Encoder-Nullpunkts des Roboterarms
+
+## 1. Zweck
+
+- Prüfen Sie, ob der Nullpunkt des Roboterarms verschoben ist, damit die ursprüngliche Lage wiederhergestellt werden kann.
+
+## 2. Prüfverfahren
+
+- Fahren Sie den Roboter wie in den folgenden Bildern gezeigt in die Nullstellung und prüfen Sie, ob eine Achse nicht richtig ausgerichtet ist.
+
+[Abbildung: UI-Bildschirm in der Nullpose, alle Gelenke auf 0 Grad]
+[Abbildung: Rot eingekreiste Nullpunktmarkierung eines Gelenks]
+
+## 3. Prüfintervall
+
+- 12 Monate / bei Auftreten eines Problems
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Aktivieren Sie „Set-up – Utility – Joint Maintenance/Recovery“, lösen Sie die Bremse der falsch ausgerichteten Achse und richten Sie die Achse auf den Nullpunkt aus. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/log_utility_items/utility))
+
+[Abbildung: Bereich Joint Maintenance/Recovery im Menü Utility von Setup]
+
+- Initialisieren Sie nach dem Ausrichten auf den Nullpunkt den Encoder mit der Funktion Reset. Führen Sie die Initialisierung für jede Achse zweimal durch und starten Sie dann die Steuerbox neu.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/robot_arm_maintenance_items/motor_brake_and_manual_motion_check
+14.2.3 Prüfung der Motorbremsen und der manuellen Bewegung des Roboterarms
+
+# Prüfung der Motorbremsen und der manuellen Bewegung des Roboterarms
+
+## 1. Zweck
+
+- Prüfen Sie, ob sich die Bremse jeder Achse richtig löst.
+- Bewegen Sie jede Achse mit der Hand und achten Sie auf ungewöhnliche Bewegungen.
+
+## 2. Prüfverfahren
+
+- Aktivieren Sie „Set-up – Utility – Joint Maintenance/Recovery“, geben Sie die Achsen der Reihe nach frei und prüfen Sie die Bremsfunktion. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/log_utility_items/utility))
+
+[Abbildung: Punkte 1 (Gelenk wählen) und 2 (Bremse lösen) von Joint Maintenance/Recovery im Menü Utility]
+
+- Lösen Sie die Bremse jeder Achse, bewegen Sie die Achse mit der Hand und achten Sie auf ungewöhnliche Bewegungen. (Prüfen Sie einen möglichst großen Bereich.)
+
+[Abbildung: Bewegen einer Achse mit der Hand bei gelöster Bremse, Bild 1]
+[Abbildung: Bewegen einer Achse mit der Hand bei gelöster Bremse, Bild 2]
+[Abbildung: Bewegen einer Achse mit der Hand bei gelöster Bremse, Bild 3]
+
+VORSICHT
+
+Punkt 3 von „Joint Maintenance/Recovery“ ist die Schaltfläche zum Zurücksetzen des Gelenknullpunkts. Seien Sie hier besonders vorsichtig.
+
+## 3. Prüfintervall
+
+- Monatlich (1/Monat)
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Löst sich die Bremse einer Achse nicht normal, wenden Sie sich an das RB-Serviceteam.
+- Fühlt sich eine Achse beim Bewegen mit gelöster Bremse ungewöhnlich an, wenden Sie sich an das RB-Serviceteam.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/robot_arm_maintenance_items/internal_pneumatic_line_check
+14.2.4 Prüfung der internen Pneumatikleitungen
+
+# Prüfung der internen Pneumatikleitungen
+
+## 1. Zweck
+
+- Prüfen Sie die internen Pneumatikleitungen des Roboterarms auf Fremdkörper und sicheren Anschluss.
+
+## 2. Prüfverfahren
+
+- Prüfen Sie die Pneumatiknippel oben und unten am Roboterarm auf Fremdkörper und Defekte.
+- Legen Sie an einem unteren Nippel Druckluft an und prüfen Sie den oberen Nippel derselben Farbe mit einem Messgerät. (Ohne Messgerät mit der Hand prüfen.)
+
+[Abbildung: Pneumatiknippel oben am Roboterarm]
+[Abbildung: Pneumatiknippel unten am Roboterarm]
+
+## 3. Prüfintervall
+
+- Monatlich (1/Monat)
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Entfernen Sie Fremdkörper aus dem Pneumatiknippel.
+- Ist ein Pneumatiknippel defekt, wenden Sie sich an das RB-Serviceteam oder das RB-Vertriebsteam.
+- Ist der Ausgangsdruck im Vergleich zum Eingangsdruck schwach, wenden Sie sich an das RB-Serviceteam oder das RB-Vertriebsteam.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/control_box_maintenance
+14.3 Wartung der Steuerbox
+
+# Wartung der Steuerbox
+
+Staub in der Steuerbox kann zu Überhitzung oder elektrostatischer Aufladung führen.
+
+Dadurch kann die Steuerbox beschädigt werden. Entfernen Sie den Staub in der Steuerbox regelmäßig.
+
+- Wartungsintervall
+
+Die Steuerbox muss mindestens alle 6 Monate geprüft und gereinigt werden. Je nach Umgebungsbedingungen des Roboters kann das Intervall abweichen.
+
+- Wartungsanleitung
+
+1. Schalten Sie die Steuerbox aus.
+
+2. Entfernen Sie die Abdeckung der Steuerbox.
+
+3. Prüfen Sie, ob sich im Inneren der Steuerbox Staub angesammelt hat.
+
+4. Entfernen Sie vorhandenen Staub vorsichtig mit einem Staubsauger oder einem ähnlichen Gerät.
+
+5. Prüfen Sie, ob alle Kabel richtig angeschlossen sind.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/control_box_maintenance_items/appearance_check
+14.3.1 Äußere Prüfung der Steuerbox
+
+# Äußere Prüfung der Steuerbox
+
+## 1. Zweck
+
+- Halten Sie die Steuerbox sauber und prüfen Sie, ob ihre Umgebung einen normalen Betrieb ermöglicht.
+
+## 2. Prüfverfahren
+
+- Prüfen Sie, ob die linken und rechten Lüftungsöffnungen (Kanäle) der Steuerbox nicht durch Gegenstände in der Umgebung blockiert sind.
+- Prüfen Sie, ob die linken und rechten Lüftungsöffnungen (Kanäle) der Steuerbox nicht durch Staub oder Fremdkörper verstopft sind und ob sich der Lüfter normal dreht.
+- Prüfen Sie, ob die Steuerbox ordnungsgemäß an der Konstruktion befestigt ist.
+- Prüfen Sie, ob das übrige Zubehör sauber ist.
+
+## 3. Prüfintervall
+
+- 12 Monate
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Ist eine Lüftungsöffnung (Kanal) durch ein Gerät oder einen anderen Gegenstand blockiert, machen Sie sie frei.
+- Haben sich in einer Lüftungsöffnung (Kanal) Staub oder Fremdkörper angesammelt, reinigen Sie sie.
+
+[Abbildung: Anordnung der Kühllüfter: blauer Pfeil = Ansauglüfter, grüner Pfeil = natürlicher Luftauslass]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/control_box_maintenance_items/input_power_check
+14.3.2 Elektrische Prüfung der Eingangsversorgung
+
+# Elektrische Prüfung der Eingangsversorgung
+
+## 1. Zweck
+
+- Prüfen Sie, ob für einen normalen Betrieb eine der Spezifikation der Steuerbox entsprechende Versorgung (110V oder 220V AC, einphasig) anliegt.
+
+## 2. Prüfverfahren
+
+- Messen Sie die AC-Spannung der Steckdose mit einem Digitalmultimeter.
+- Wie im folgenden Bild gezeigt, sollte die AC-Spannung zwischen den beiden Kontakten der Steckdose nahe an der Versorgungsspannung (110V oder 220V) liegen. (Die Bilder zeigen eine Versorgung mit 220V.)
+
+[Abbildung: Multimeter mit der Anzeige 231.0V zwischen den beiden Kontakten der Steckdose]
+
+- Wie in den folgenden Bildern gezeigt, sollte die AC-Spannung zwischen einem Kontakt der Steckdose und Erde nahe an der Versorgungsspannung (110V oder 220V) liegen und zwischen dem anderen Kontakt und Erde nahe 0 (0–10 V AC).
+
+[Abbildung: Multimeter mit der Anzeige von etwa 231V zwischen einem Kontakt und Erde]
+[Abbildung: Multimeter mit einem Wert nahe 0 zwischen dem anderen Kontakt und Erde]
+
+## 3. Prüfintervall
+
+- Einmal nach der Installation
+- Nicht periodisch: wenn in der Umgebung zusätzliche Geräte installiert oder die Energieversorgung geändert wurde
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Entspricht die Versorgung nicht 110V oder 220V AC einphasig, unterbrechen Sie die Versorgung der Steuerbox und stellen Sie eine der Spezifikation entsprechende einphasige Versorgung mit 110V oder 220V AC bereit.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/control_box_maintenance_items/software_version_management
+14.3.3 Verwaltung der Softwareversion der Steuerbox
+
+# Verwaltung der Softwareversion der Steuerbox
+
+## 1. Zweck
+
+- Aktualisieren Sie die Software regelmäßig, um die neuesten Funktionen zu nutzen und die Stabilität zu verbessern.
+
+## 2. Prüfverfahren
+
+- Prüfen Sie die aktuelle Softwareversion der Steuerbox oben links auf dem Bildschirm „Home“ der Tablet-UI.
+- System Version: Softwareversion der Steuerbox (Bsp.: 22051203: 2022/05/12 - Version 03)
+- UI Version: Version der Tablet-UI
+
+[Abbildung: System Version und UI Version oben links auf dem Bildschirm Home, rot umrandet]
+
+## 3. Prüfintervall
+
+- 12 Monate
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Prüfen Sie auf der Seite für die RB-Software ([Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download)), ob eine neue Softwareversion verfügbar ist, und führen Sie die Aktualisierung durch. ([Software aktualisieren](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software))
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/fastening_and_wiring_check
+14.4 Weitere Prüfungen von Befestigung und Verdrahtung
+
+# Weitere Prüfungen von Befestigung und Verdrahtung
+
+## 1. Zweck
+
+- Prüfen Sie alle Kabel auf Beschädigungen und die Verbindung der Steckverbinder.
+- Prüfen Sie die Kabel der Peripheriegeräte und den Sitz der Steckverbinder der Steuerbox (Safety, I/O usw.).
+- Prüfen Sie die LEDs der Ausgangssignale und die Funktion von Steuerbox und Werkzeugflansch.
+
+## 2. Prüfverfahren
+
+- Prüfen Sie die Steckverbinder der Kabel auf Beschädigungen und richtigen Anschluss.
+- Prüfen Sie die Steckverbinder der Steuerbox auf Beschädigungen und richtigen Sitz.
+- Prüfen Sie LEDs und Funktion mit „Make – Utility – Box (Tool) Output Test“. ([Unterfunktionen von Utility](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/operation_utilities_items/utility_sub_functions))
+
+## 3. Prüfintervall
+
+- 6 Monate
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Ist ein Kabel oder Steckverbinder schlecht angeschlossen, prüfen Sie den Zustand und schließen Sie ihn erneut an.
+- Ist ein Kabel oder Steckverbinder beschädigt, ersetzen Sie das Teil.
+- Ist die LED eines Ausgangssignals auffällig, wenden Sie sich an das RB-Serviceteam.
+
+[Abbildung: Steckverbinder und LEDs der Steuerbox]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table
+14.5 Systemcode-Tabelle
+
+# Systemcode-Tabelle RB v7.3

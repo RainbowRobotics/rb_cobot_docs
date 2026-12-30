@@ -1,0 +1,125 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet
+
+# Neues Tablet und Programmsicherung
+
+So übertragen und sichern Sie Ihre Programme, wenn ein Tablet defekt ist oder Sie auf ein neues wechseln.
+
+## Prüfung 1. Was Sie tun möchten
+
+Gehen Sie zu dem Teil, der zu Ihrem Vorhaben passt.
+
+### Wenn Sie auf ein anderes Tablet wechseln möchten
+
+Gehen Sie zu Prüfung 2.
+
+### Wenn Sie Programme und Logs sichern möchten
+
+Gehen Sie unten zu [Programme und Logs sichern](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet#backup-logs).
+
+### Wenn Sie statt eines Tablets einen PC verwenden möchten
+
+Gehen Sie unten zu [RB UI auf einem Windows-PC verwenden](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet#use-pc).
+
+## Prüfung 2. Zustand des alten Tablets
+
+Sehen Sie nach, ob sich das bisher verwendete Tablet einschalten lässt.
+
+### Wenn es sich einschalten lässt
+
+Gehen Sie unten zu [Programme vom alten Tablet kopieren](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet#copy-programs).
+
+### Wenn es defekt ist und sich nicht einschalten lässt
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Gesicherte Programmdateien (.wsl)
+
+Prüfen Sie, ob .wsl-Dateien oder ein Sicherungsordner auf einem PC vorhanden sind.
+
+### Wenn eine Sicherung vorhanden ist
+
+Gehen Sie unten zu [Neues Tablet einrichten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/software_items/backup-tablet#new-tablet).
+
+### Wenn keine Sicherung vorhanden ist
+
+Nicht gesicherte Programme können nicht wiederhergestellt werden.
+
+1. Programmdateien (.wsl) sind auf dem Tablet gespeichert. Ohne Sicherung lassen sich Programme eines defekten Tablets nicht auf ein neues übertragen.
+2. Richten Sie das neue Tablet ein und erstellen Sie die Programme neu.
+3. Sichern Sie künftig auf einem PC, wenn Sie ein Programm erstellen oder ändern.
+
+## Programme vom alten Tablet kopieren
+
+1. Verbinden Sie das Tablet mit einem PC, stellen Sie die USB-Konfiguration auf Dateiübertragung und öffnen Sie Android > data.
+
+[Abbildung: Öffnen Sie am PC Tablet > Interner Speicher > Android > data.]
+
+2. Öffnen Sie den Ordner com.rainbow.cobot > files > work.
+
+[Abbildung: Öffnen Sie den Ordner com.rainbow.cobot > files.]
+
+3. Kopieren Sie alle .wsl-Dateien auf den PC.
+
+Zugehörige Handbuchseiten: [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+## Neues Tablet einrichten
+
+1. Halten Sie ein Android-Tablet bereit, laden Sie die Installationsdatei der RB UI (.apk) im Menü „Downloads“ herunter und installieren Sie sie.
+
+2. Tippen Sie unter Tablet-Info > Softwareinformationen mindestens 7-mal auf „Buildnummer“, um die Entwickleroptionen einzuschalten.
+
+[Abbildung: „Buildnummer“ in den Softwareinformationen]
+
+3. Schalten Sie in den Entwickleroptionen das USB-Debugging ein.
+
+[Abbildung: „USB-Debugging“ in den Entwickleroptionen]
+
+4. Ändern Sie die „Standard-USB-Konfiguration“ auf MIDI.
+
+[Abbildung: Wählen Sie MIDI.]
+
+5. Haben Sie gesicherte .wsl-Dateien, legen Sie sie auf dem neuen Tablet im selben Ordner ab (com.rainbow.cobot > files > work).
+
+6. Verbinden Sie das Tablet mit der Steuerbox und wählen Sie im angezeigten Dialog „Immer zulassen“.
+
+[Abbildung: Aktivieren Sie „Immer von diesem Computer zulassen“ und tippen Sie auf „Zulassen“.]
+
+Zugehörige Handbuchseiten: [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download), [Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting)
+
+Kommt keine Verbindung zustande, siehe [USB-Verbindung des Tablets schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/usb-connection).
+
+## Programme und Logs sichern
+
+1. Verbinden Sie das Tablet über USB mit der Steuerbox. Über WLAN oder LAN ist keine Sicherung möglich.
+
+[Abbildung: Verbinden Sie das Tablet mit dem USB-Port in der Steuerbox.]
+
+2. Drücken Sie unter Setup > Log auf „Backup Control-Box files“.
+
+[Abbildung: „Backup Control-Box files“ unter Setup > Log. Nach dem Drücken wird der Speicherort angezeigt.]
+
+3. Verbinden Sie das Tablet mit einem PC, stellen Sie die USB-Konfiguration auf Dateiübertragung und öffnen Sie Android > data.
+
+4. Kopieren Sie unter com.rainbow.cobot > files den Ordner mit dem Sicherungsdatum auf den PC. Er enthält die Logs und die .wsl-Dateien.
+
+Zugehörige Handbuchseiten: [Sicherung der Steuerbox-Dateien](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_control_box_file), [Log-Sicherung](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_log)
+
+Schlägt die Sicherung fehl, siehe [USB-Verbindung des Tablets schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/usb-connection).
+
+## RB UI auf einem Windows-PC verwenden
+
+1. Laden Sie die RB UI für Windows im Menü „Downloads“ herunter und installieren Sie sie.
+
+2. Ein PC kann nicht über USB verbunden werden. Verbinden Sie ihn daher per LAN über einen Router.
+
+[Abbildung: Verbinden Sie den LAN-Port des Routers direkt mit dem LAN-Port der Steuerbox.]
+
+3. Stellen Sie den Verbindungsmodus in der RB UI auf „TCP/IP connection“ und geben Sie die IP der Steuerbox ein.
+
+[Abbildung: Geben Sie die IP der Steuerbox ein und drücken Sie Connect.]
+
+Zugehörige Handbuchseiten: [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download), [UI-Verbindung (WLAN)](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_wifi)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#tablet-backup-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

@@ -1,0 +1,338 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet
+Sustitución de la tablet y copia de seguridad de programas
+
+# Sustitución de la tablet y copia de seguridad de programas
+
+Cómo trasladar los programas y hacer copias de seguridad cuando la tablet se avería o se cambia por una nueva.
+
+## Comprobación 1. Qué desea hacer
+
+Vaya al apartado que corresponda a lo que desea hacer.
+
+### Si desea cambiar a otra tablet
+
+Continúe con la comprobación 2.
+
+### Si desea hacer una copia de seguridad de los programas y registros
+
+Siga el apartado [Copia de seguridad de programas y registros](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet#backup-logs), más abajo.
+
+### Si desea utilizar un PC en lugar de la tablet
+
+Siga el apartado [Uso de la RB UI en un PC con Windows](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet#use-pc), más abajo.
+
+## Comprobación 2. Estado de la tablet anterior
+
+Observe si se enciende la tablet que utilizaba hasta ahora.
+
+### Si se enciende
+
+Siga el apartado [Copia de los programas desde la tablet anterior](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet#copy-programs), más abajo.
+
+### Si está averiada y no se enciende
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Archivos de programa (.wsl) de la copia de seguridad
+
+Compruebe si tiene en el PC archivos .wsl copiados o una carpeta de copia de seguridad.
+
+### Si tiene una copia de seguridad
+
+Siga el apartado [Configuración de la tablet nueva](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet#new-tablet), más abajo.
+
+### Si no tiene una copia de seguridad
+
+No es posible recuperar los programas de los que no se hizo copia de seguridad.
+
+1. Los archivos de programa (.wsl) se guardan en la tablet. Sin una copia de seguridad, los programas de una tablet averiada no pueden trasladarse a la nueva.
+2. Configure la tablet nueva y vuelva a crear los programas.
+3. En adelante, haga una copia de seguridad en el PC cada vez que cree o modifique un programa.
+
+## Copia de los programas desde la tablet anterior
+
+1. Conecte la tablet al PC, cambie la configuración USB a transferencia de archivos y abra Android > data.
+
+[Figura: En el PC, abra tablet > Almacenamiento interno > Android > data.]
+
+2. Abra la carpeta com.rainbow.cobot > files > work.
+
+[Figura: Abra la carpeta com.rainbow.cobot > files.]
+
+3. Copie todos los archivos .wsl en el PC.
+
+Manuales relacionados: [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+## Configuración de la tablet nueva
+
+1. Prepare una tablet Android y descargue e instale el archivo de instalación de la RB UI (.apk) desde el menú Descargas.
+
+2. En Información de la tablet > Información de software, pulse "Número de compilación" 7 veces o más para activar las opciones de desarrollador.
+
+[Figura: "Número de compilación" en la información de software]
+
+3. Active la depuración por USB en las opciones de desarrollador.
+
+[Figura: "Depuración por USB" en las opciones de desarrollador]
+
+4. Cambie la "Configuración USB predeterminada" a MIDI.
+
+[Figura: Seleccione MIDI.]
+
+5. Si tiene archivos .wsl de la copia de seguridad, colóquelos en la misma carpeta de la tablet nueva (com.rainbow.cobot > files > work).
+
+6. Conecte la tablet a la caja de control y, cuando aparezca la ventana, seleccione "Permitir siempre".
+
+[Figura: Seleccione "Permitir siempre desde este ordenador" y pulse Permitir.]
+
+Manuales relacionados: [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download), [Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting)
+
+Si no se conecta, consulte [La tablet no se conecta por USB](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/usb-connection).
+
+## Copia de seguridad de programas y registros
+
+1. Conecte la tablet a la caja de control por USB. No es posible hacer la copia de seguridad con una conexión inalámbrica o LAN.
+
+[Figura: La tablet se conecta al puerto USB del interior de la caja de control.]
+
+2. Pulse "Backup Control-Box files" en Setup > Log.
+
+[Figura: "Backup Control-Box files" en Setup > Log. Al pulsarlo se muestra la ubicación de guardado.]
+
+3. Conecte la tablet al PC, cambie la configuración USB a transferencia de archivos y abra Android > data.
+
+4. En com.rainbow.cobot > files, copie en el PC la carpeta con la fecha de la copia de seguridad. Contiene los registros y los archivos .wsl.
+
+Manuales relacionados: [Copia de seguridad de los archivos internos de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/back_up_control_box_file), [Copia de seguridad de los registros](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/back_up_log)
+
+Si falla la copia de seguridad, consulte [La tablet no se conecta por USB](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/usb-connection).
+
+## Uso de la RB UI en un PC con Windows
+
+1. Descargue la RB UI para Windows desde el menú Descargas e instálela.
+
+2. El PC no puede conectarse por USB; conéctelo por LAN a través del router.
+
+[Figura: Conecte directamente el puerto LAN del router con el puerto LAN de la caja de control.]
+
+3. Cambie el método de conexión de la RB UI a "TCP/IP connection" e introduzca la IP de la caja de control.
+
+[Figura: Introduzca la IP de la caja de control y pulse el botón de conexión.]
+
+Manuales relacionados: [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download), [Cómo conectar por red inalámbrica o LAN](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_wifi)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#tablet-backup-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility
+Versiones del robot y compatibilidad
+
+# Versiones del robot y compatibilidad
+
+Seleccione a continuación el tema que desea consultar.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation
+Identificación de la generación del robot (N, E, U)
+
+# Identificación de la generación del robot (N, E, U)
+
+La generación del robot (N, E, U) se identifica por el periodo de fabricación.
+
+## Cómo comprobarlo
+
+1. Compare la fecha de fabricación del brazo robótico con los periodos de la figura. La fecha de fabricación se comprueba con el número de serie de fabricación de la placa de características.
+
+[Figura: Generaciones del robot según el periodo de fabricación]
+
+2. Compruebe el número de serie de fabricación en la placa de características del brazo robótico.
+
+[Figura: Placa de características del brazo robótico. Incluye el nombre del modelo y el número de serie de fabricación.]
+
+3. En 11/2021 y en 12/2023 coincidieron dos generaciones. Si el producto se fabricó en esos meses o resulta difícil identificarlo, anote el número de serie y solicite servicio técnico al distribuidor donde adquirió el producto.
+
+Manuales relacionados: [Placa de características](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/nameplate)
+
+Para comprobar si el cable es compatible, consulte [Compatibilidad del cable del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/cable-compatibility).
+
+Para comprobar la salida de la brida de herramienta, consulte [Tipo de salida y corriente de la brida de herramienta](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/tool-flange-output).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#robot-version-gen).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/cable-compatibility
+Compatibilidad del cable del robot
+
+# Compatibilidad del cable del robot
+
+El cable que une el brazo robótico y la caja de control solo es compatible entre equipos de la misma generación.
+
+## Cables según la generación
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. N (Non-E) tiene 10 pines, E tiene 12 pines y U tiene 10 pines.
+
+[Figura: Conector del cable principal según la generación. N y U tienen el mismo número de pines, pero su cableado es distinto.]
+
+2. N y U tienen el mismo número de pines, pero su cableado es distinto y no son compatibles. No los intercambie.
+
+3. Aunque el modelo sea distinto, puede utilizarse el mismo cable si la generación es la misma. Antes de comprarlo, compruébelo con el número de serie.
+
+Para identificar la generación del robot, consulte [Identificación de la generación del robot (N, E, U)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#robot-version-cable).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/tool-flange-output
+Tipo de salida y corriente de la brida de herramienta
+
+# Tipo de salida y corriente de la brida de herramienta
+
+El tipo de salida digital de la brida de herramienta depende de la generación del robot.
+
+## Tipo de salida y corriente disponible
+
+1. N (Non-E) es de tipo NPN; E y U son de tipo PNP.
+
+2. La corriente máxima es de 2A.
+
+3. Normalmente se utiliza alrededor de 1A.
+
+4. La tensión de alimentación se elige entre 0V, 12V y 24V.
+
+[Figura: Ajustes de la brida de herramienta en Setup > Cobot (n.º 5). Incluyen la tensión de salida y el sensor de vibración.]
+
+Manuales relacionados: [Conexión del robot y la herramienta](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection)
+
+Para identificar la generación del robot, consulte [Identificación de la generación del robot (N, E, U)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation).
+
+Si el dispositivo no funciona, consulte [Las señales de E/S digitales no funcionan](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/io-signal).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#robot-version-flange).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support
+Consulta de errores y contacto
+
+# Consulta de errores y contacto
+
+Seleccione a continuación el tema que desea consultar.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/error-code-log
+Consulta de códigos de error y envío de registros
+
+# Consulta de códigos de error y envío de registros
+
+Cómo buscar el significado del código de error mostrado en la RB UI y enviar el registro al equipo de soporte técnico.
+
+## Temas de consulta según el código de error
+
+Los códigos A se muestran al activar el brazo robótico y los códigos M, durante el funcionamiento. La descripción detallada de cada código puede consultarse en la [tabla de códigos del sistema](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table).
+
+[Figura: Pantalla del error A2]
+
+- **A2** Interruptor de parada de emergencia o cable: [Errores de parada de emergencia y de comprobación de la alimentación (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-power)
+- **A1, A3, A4** Fallo en la comprobación de la alimentación: [Errores de parada de emergencia y de comprobación de la alimentación (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-power)
+- **A7** Ajuste del peso de la herramienta: [Errores de peso de la herramienta y de comunicación con la brida (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-tool)
+- **A8, A186** Comunicación con la brida de herramienta: [Errores de peso de la herramienta y de comunicación con la brida (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-tool)
+- **A9** Ángulo de instalación: [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A10, A32~A37** Es necesario comprobar el ángulo de las articulaciones (MT/PVL): [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A11** Señal del sensor de la articulación (NONI): [Cómo actuar ante un error NONI (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/noni-a11)
+- **A12, A90~A94** Entradas de seguridad (EMS, PRS, HSS, SSS): [Error de liberación del interruptor de seguridad (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/sss-a94)
+- **A14** Botón de guiado manual durante la activación: [Error de guiado manual durante la activación (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-touch)
+- **A15, A154** Discrepancia en la información del modelo del robot: [Discrepancia en la información del modelo del robot (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Ángulo de articulación fuera del rango admisible: [Ángulo de articulación fuera de rango (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Comunicación con el brazo robótico: [Errores de comunicación con el brazo robótico (A5, A130, etc.)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** La articulación no se mueve con normalidad: [Una articulación no se mueve (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-stuck)
+- **A50, A51** Comunicación interna de la caja de control: [Error de comunicación interna de la caja de control (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/inner-comm)
+- **A52~A55, A132** Alimentación interna o fusible de la caja de control: [Revisión del fusible de 24V (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/fuse-a132)
+- **A72~A77** Comprobación del ángulo de las articulaciones (MUL): [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A97, A127~A129** Historial de anomalías de la fuente de alimentación (SMPS): [Error de la fuente de alimentación (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/smps-error)
+- **HCT** Sobrecalentamiento de la caja de control: [Error de sobrecalentamiento de la caja de control (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/hct-error)
+- **A131** Historial de apagado por sobrecarga de una articulación: [Error por historial de sobrecarga de articulaciones (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/overload-a131)
+- **A156~A161** Accionamiento de la parada de emergencia o de un interruptor de seguridad durante la activación: [Error de liberación del interruptor de seguridad (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/sss-a94)
+- **M0** Brazo robótico sin alimentación: [El equipo se apaga durante el uso](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-off)
+- **M3** Colisión externa: [Alarmas repetidas de detección de colisiones](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/collision-alarm)
+- **M106~M108** Área de trabajo y singularidad: [Alarmas de área de trabajo y de singularidad](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/singularity)
+- **M279** Señal del sensor de la articulación (NONI): [Cómo actuar ante un error NONI (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/noni-a11)
+- **M350~M355** Entrada de control externo: [Error de entrada de control externo (M350~M355)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/input-error)
+- **M362~M367** Sobrecorriente en una articulación (CUR): [Error de sobrecorriente en una articulación (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/cur-error)
+
+## Cómo enviar el registro
+
+1. Pulse Get en Setup > Log/Utility > Log.
+
+[Figura: Pulse Get en Setup > Log/Utility > Log.]
+
+2. Pulse Load y abra el registro de la fecha en que se produjo el problema.
+
+[Figura: Pulse Load y abra el registro de la fecha en que se produjo el problema.]
+
+3. Pulse Mail, escriba el asunto y pulse Send para enviarlo al equipo de soporte técnico. La tablet debe estar conectada a Internet.
+
+[Figura: Pulse Mail, escriba el asunto y pulse Send.]
+
+Por USB pueden verse los registros de unos 10 días como máximo; por TCP/IP, los de un día. Envíelos lo antes posible.
+
+Manuales relacionados: [Copia de seguridad de los registros](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/back_up_log)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#error-code-q1).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact
+Qué preparar antes de contactar
+
+# Qué preparar antes de contactar
+
+Al hacer una consulta o solicitar una reparación, facilitar la información siguiente ayuda a determinar la causa.
+
+## Qué preparar
+
+1. Compruebe el nombre del modelo y el número de serie (número de serie de fabricación) en la placa de características del brazo robótico.
+
+[Figura: Placa de características del brazo robótico. Incluye el nombre del modelo y el número de serie de fabricación.]
+
+2. Compruebe el número de serie (número de serie de fabricación) en la placa de características de la caja de control.
+
+[Figura: Placa de características de la caja de control. Incluye el nombre del modelo y el número de serie de fabricación.]
+
+3. Compruebe System Version y UI Version en la pantalla principal de la RB UI.
+
+[Figura: Indicación de versiones en la pantalla principal. System es la versión de la caja de control y UI, la de la aplicación.]
+
+4. Fotografíe el código de error mostrado en la RB UI y el texto del panel LCD.
+
+5. Grabe un vídeo en el que se vea el síntoma.
+
+6. Prepare el registro. Para ver los pasos detallados, consulte [Cómo enviar el registro](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/error-code-log).
+
+[Figura: Pulse Mail, escriba el asunto y pulse Send.]
+
+7. Anote desde cuándo ocurre, durante qué acción se produjo y si hubo colisiones o cambios recientes.
+
+Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. Puede consultar los distribuidores en [Buscar un distribuidor](https://rainbow-robotics.com/%ea%b3%a0%ea%b0%9d%ec%a7%80%ec%9b%90/%eb%8c%80%eb%a6%ac%ec%a0%90-%ec%b0%be%ea%b8%b0/).
+
+Manuales relacionados: [Placa de características](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/nameplate), [Copia de seguridad de los registros](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/back_up_log)
+
+## Comprobación del número de serie y de la versión
+
+1. Compruebe el nombre del modelo y el número de serie de fabricación en la placa de características del brazo robótico.
+2. Compruebe el nombre del modelo y el número de serie de fabricación en la placa de características de la caja de control.
+3. Compruebe System Version y UI Version en la pantalla principal de la RB UI.
+
+Manuales relacionados: [Placa de características](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/nameplate)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#before-ticket-q1).

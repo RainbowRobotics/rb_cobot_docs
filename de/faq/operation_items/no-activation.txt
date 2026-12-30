@@ -1,0 +1,89 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/no-activation
+
+# Roboterarm lässt sich nicht aktivieren (A-Codes)
+
+Der Roboterarm lässt sich nicht aktivieren. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Not-Halt-Schalter
+
+Sehen Sie nach, ob der Not-Halt-Schalter gedrückt ist.
+
+[Abbildung: Position des Not-Halt-Schalters]
+
+### Wenn er gedrückt ist
+
+Der Roboter befindet sich im Not-Halt.
+
+1. Stellen Sie sicher, dass der Bereich um den Roboter sicher ist.
+
+2. Drehen Sie den Schalter im Uhrzeigersinn, um ihn zu entriegeln.
+
+[Abbildung: Drehen Sie den Not-Halt-Schalter im Uhrzeigersinn, um ihn zu entriegeln.]
+
+3. Aktivieren Sie den Roboter erneut in der RB UI.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+Zugehörige Handbuchseiten: [Not-Halt-Schalter](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/emc_stop_switch)
+
+### Wenn er nicht gedrückt ist
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Code in der RB UI
+
+Suchen Sie den in der RB UI angezeigten A-Code in der folgenden Liste und öffnen Sie das verlinkte Thema. Finden Sie den Code nicht, gehen Sie zu Prüfung 3.
+
+Er wird links im Fehlerfenster angezeigt, zum Beispiel [A2]. Eine Beschreibung der einzelnen Codes finden Sie in der [Systemcodetabelle](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table).
+
+[Abbildung: Fehlerbildschirm A2]
+
+- **A2** Not-Halt-Schalter oder Kabel: [Fehler bei Not-Halt und Spannungsprüfung (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-power)
+- **A1, A3, A4** Spannungsprüfung fehlgeschlagen: [Fehler bei Not-Halt und Spannungsprüfung (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-power)
+- **A7** Einstellung des Werkzeuggewichts: [Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-tool)
+- **A8, A186** Kommunikation des Werkzeugflansches: [Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-tool)
+- **A9** Montagewinkel: [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A10, A32~A37** Prüfung der Gelenkwinkel erforderlich (MT/PVL): [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A11** Signal des Gelenksensors (NONI): [NONI-Fehler (A11) beheben](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/noni-a11)
+- **A12, A90~A94** Sicherheitseingang (EMS, PRS, HSS, SSS): [Fehler beim Entriegeln des Sicherheitsschalters (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/sss-a94)
+- **A14** Direct-Teaching-Taste während der Aktivierung: [Direct-Teaching-Fehler bei der Aktivierung (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-touch)
+- **A15, A154** Robotermodell stimmt nicht überein: [Robotermodell stimmt nicht überein (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Gelenkwinkel außerhalb des Bereichs: [Gelenkwinkel außerhalb des Bereichs (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Kommunikation des Roboterarms: [Kommunikationsfehler des Roboterarms (A5, A130 usw.)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** Ein Gelenk bewegt sich nicht normal: [Gelenk bewegt sich nicht (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/joint-stuck)
+- **A50, A51** Interne Kommunikation der Steuerbox: [Interner Kommunikationsfehler der Steuerbox (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/inner-comm)
+- **A52~A55, A132** Interne Stromversorgung oder Sicherung der Steuerbox: [Prüfung der 24V-Sicherung (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/fuse-a132)
+- **A72~A77** Prüfung der Gelenkwinkel (MUL): [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A97, A127~A129** Fehlerverlauf des Netzteils (SMPS): [Netzteilfehler (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/smps-error)
+- **HCT** Überhitzung der Steuerbox: [Überhitzung der Steuerbox (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/hct-error)
+- **A131** Gespeicherte Abschaltung wegen Gelenküberlast: [Gespeicherte Gelenküberlast (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/overload-a131)
+- **A156~A161** Not-Halt oder Sicherheitsschalter während der Aktivierung ausgelöst: [Fehler beim Entriegeln des Sicherheitsschalters (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/sss-a94)
+
+## Prüfung 3. Nach dem Wiedereinschalten
+
+Prüfen Sie, ob nach vollständigem Aus- und Wiedereinschalten derselbe Code erscheint.
+
+Schalten Sie in der [richtigen Reihenfolge](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down) aus und dann wieder ein.
+
+[Abbildung: Schalten Sie den Netzschalter an der Unterseite der Steuerbox aus.]
+
+### Wenn sich der Roboterarm aktivieren lässt
+
+Möglicherweise war es ein vorübergehender Fehler.
+
+1. Sie können den Roboter weiter verwenden.
+2. Tritt der Fehler häufig auf, [senden Sie die Logs](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/error-code-log) und beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn ein anderer Code erscheint
+
+Gehen Sie zurück zu Prüfung 2 und suchen Sie den neuen Code.
+
+### Wenn derselbe Code erscheint
+
+Möglicherweise muss ein Teil überprüft werden.
+
+Halten Sie ein Foto des RB-UI-Bildschirms mit dem Code und die Logs bereit. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-activation-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

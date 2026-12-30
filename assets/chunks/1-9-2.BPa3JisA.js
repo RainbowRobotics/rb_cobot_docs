@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/technical_docs/common/awelder_setting_basic/1-1.png",c="/rb_cobot_docs/technical_docs/common/awelder_setting_basic/1-9-1.png",_="/rb_cobot_docs/technical_docs/common/awelder_setting_basic/1-9-2.png";export{o as _,c as a,_ as b};

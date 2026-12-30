@@ -1,0 +1,23 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotous_ft_items/hardware_connection
+
+# Hardware Connection
+
+CAUTION
+
+- When configuring the wiring, proceed with the system power off.
+
+- For more information about the sensor, refer to the sensor manufacturer's website.
+
+- [http://www.robotous.com/main](http://www.robotous.com/main)
+
+[Figure]
+
+- The sensor should be powered by a stable DC 5V power supply.
+- The CAN communication line must use a twisted/shielded cable.
+- Before using with RB product, CAN communication of Robotous should be preset as follows.
+
+> CAN baud rate : 1Mbit/s
+
+> Command CAN ID (Robot > Sensor) : 0xF0 (=240)
+
+> Data CAN ID (Sensor > Robot) : 0xF1 (=241) & 0xF2 (=242)

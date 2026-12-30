@@ -1,0 +1,42 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/tool_connection_items/u_version
+
+# U Version
+
+[Figure]
+
+- **[Robot Side]** I/O connector A : Binder / M8 male panel mount connector, **[Cable Side]** 8pin / 76 6319 1111 00008-0200
+- **[Robot Side]** I/O connector B : Binder / M8 female panel mount connector, **[Cable Side]** 8pin / 76 6618 1111 00008-0200
+
+| Port | Layout / (Robot Side) | Pin No. | U Version / A Port | U Version / B Port | Color (A=B) |
+| Tool I/O | [Figure] A: Robot=Male [Figure] B: Robot=Female | 1 | D+(RS485+) | NC | White |
+| 2 | D-(RS485-) | NC | Brown |
+| 3 | Digital Input 1 (PNP) | Digital Input 3 (PNP) | Green |
+| 4 | Digital Input 0 (PNP) | Digital Input 2 (PNP) | Yellow |
+| 5 | Power(+) | Power(+) | Grey |
+| 6 | Digital Output 1 (PNP) | Digital Input 5 (PNP) | Pink |
+| 7 | Digital Output 0 (PNP) | Digital Input 4 (PNP) | Blue |
+| 8 | Ground (-) | Ground (-) | Red |
+
+- Non-E version, E Version, and U Version have different tool flange specifications.
+- [Common Content] Internal power supply can be set to 0V, 12V, and 24V on the I/O tab of the GUI.
+
+| - | Min | Nominal | Max | Unit |
+| Supply voltage in 24V mode | - | 24 | - | V |
+| Supply voltage in 12V mode | - | 12 | - | V |
+| Supply current in both modes | - | - | 2000 | mA |
+
+- [Non-E Version] The tool digital output is applied in the NPN method, when the digital output is enabled, the connection of the port leads to a ground (GND).
+
+When disabled, the output port is open (open-collector/open-drain), the electrical specifications are as follows.
+
+| Non-E Version | Min | Nominal | Max | Unit |
+| Open voltage | 0 | - | 24 | V |
+| Current via GND | 0 | - | 2000 | mA |
+
+- [E, U Version] The tool digital output is applied in the PNP method, when the digital output is enabled, the connection of the port leads to the VCC.
+
+When disabled, the output port is open (open-collector/open-drain), the electrical specifications are as follows.
+
+| E, U Version | Min | Nominal | Max | Unit |
+| Open voltage | 0 | - | 24 | V |
+| Current via VCC | 0 | - | 50 | mA |

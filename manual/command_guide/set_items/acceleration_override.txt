@@ -1,0 +1,88 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/acceleration_override
+
+# Acceleration Override
+
+[Figure]
+
+Allows the user to temporarily to change the base scaled acceleration used by the Move and Point functions. Users can either enter a value between 0 and 2.0, or a predefined variable.
+
+[Figure]
+
+Through the code below, you can see how the speed and acceleration change when Speed Override and Acceleration Override are used.
+
+The initial speed and acceleration are set to 45% and 30%, respectively, and change depending on the setting scale.
+
+## 1. Details
+
+### 1.1 Meaning of the speed and acceleration values
+
+The speed and acceleration set in each [Point] of Move are ratios of the maximum speed/maximum acceleration at which the robot can move.
+
+[Figure: Speed and acceleration items in the Point settings window]
+
+If you set the speed/acceleration to 40%/10% as in the figure above, it means 40% of the maximum speed and 10% of the maximum acceleration of the robot.
+
+At the bottom of the UI program there is a Speed-control Bar as in the figure, called the Speed-Bar for short.
+
+[Figure: Speed-Bar at the bottom of the UI]
+
+The Speed-Bar manages the overall motion/execution speed ratio.
+
+It is a ratio multiplied by the motion speed set in the program.
+
+The example below shows the relationship between the speed set in [Point] and the Speed-Bar setting, and the result.
+
+In both cases below, the speed is set to 73% and the acceleration to 10% in [Point].
+
+The final motion speed depends on the position of the Speed-Bar. Two cases, 50% and 100%, are shown here as examples.
+
+[Figure: Comparison of the final motion speed with the Speed-Bar at 50% and 100%]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Speed and acceleration ratio (Override)
+
+With <Speed-Override> and <Acceleration-Override>, sub-functions of the [Set] function, you can set the speed and acceleration ratio at once for each section of the program.
+
+[Figure: Speed Override window]
+
+[Figure: Acceleration Override window]
+
+[Figure: Change of the speed and acceleration at each Point with the Override settings]
+
+### 1.3 Fixed speed and acceleration (Fixed Vel/Acc)
+
+You can apply (force) the speed/acceleration you want at once, regardless of the values set in each [Point]. Enter the values in physical units, not in percent (%).
+
+The speed/acceleration specified with this function is forced, regardless of the speed/acceleration ratios set in each [Point].
+
+[Figure: Joint type settings window of Fixed Vel/Acc]
+[Figure: Linear type settings window of Fixed Vel/Acc]
+
+The initial 'Speed' and 'Acc.' values are set to 45% and 30%. In each step, the Speed-Bar value can be changed to 10%, 50% and so on. However, the joint speed is set separately, so changing the Speed-Bar value does not affect the joint speed. With this option, you can control the joint speed/acceleration precisely with numbers. In other words, the joint/linear speed and acceleration work independently of the Speed-Bar, which is applied at the last stage of the program.
+
+[Figure: Joint speed at each Point with a fixed joint speed and different Speed-Bar values]
+
+### 1.4 Speed Bar Control
+
+[Figure: Speed Bar Control window]
+
+You can control the Speed-Bar of the UI program by clicking it directly. You can also control it with <Speed Bar Control>, a sub-function of [Set].
+
+[Figure: Program that includes the Speed bar setting]
+
+Example 1006
+
+## 2. Try it: Compare speeds by changing the Speed Bar
+
+Run the same program with only the Speed-Bar value changed, and check how the final speed differs.
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 1]
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 2]
+
+The speed setting in [Point] is the same in both videos, but the final speed differs depending on the Speed-Bar value.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).

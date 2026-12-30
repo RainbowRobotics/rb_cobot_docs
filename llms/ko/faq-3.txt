@@ -1,0 +1,919 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/external-control
+외부 장치(PLC 등)로 제어
+
+# 외부 장치(PLC 등)로 제어
+
+PLC 같은 외부 장치로 로봇을 제어하거나 프로그램을 불러오는 방법입니다.
+
+## 제어 방식 고르기
+
+TCP/IP 소켓 통신이나 Modbus TCP로 외부에서 프로그램 불러오기, 실행, 상태 확인을 할 수 있습니다.
+
+### PLC로 프로그램을 실행하고 상태를 확인하려는 경우
+
+Modbus TCP로 프로그램을 실행할 수 있습니다.
+
+주의
+
+100~109번에는 주소와 같은 값을 써야 합니다. 같은 명령을 다시 보내려면 다른 값을 먼저 쓴 뒤 보내세요. 로봇이 움직일 수 있으니 주변이 안전한지 먼저 확인하세요.
+
+1. PLC를 클라이언트(Master)로 설정합니다. 로봇이 서버(Slave)입니다.
+
+[그림: 아래쪽 그림처럼 로봇이 서버(Slave), PLC가 클라이언트(Master)입니다.]
+
+2. IP는 컨트롤 박스 IP, 포트는 502로 설정합니다.
+
+[그림: 클라이언트 프로그램 설정 예. IP는 컨트롤 박스 IP, 포트는 502를 입력합니다.]
+
+3. 107번에 써서 로봇 팔을 활성화하고, 108번에 써서 리얼 모드로 바꿉니다.
+
+4. 106번은 기본 프로그램 불러오기, 100번은 한 번 실행, 101번은 반복 실행, 103번은 정지입니다.
+
+5. 50번(활성화), 51번(리얼 모드), 58번(실행 중)을 읽어 상태를 확인합니다.
+
+관련 매뉴얼: [Modbus로 프로그램 실행](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/execute_modbus_comm), [모드버스 서버와 주소표](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/modbus_server)
+
+통신이 되지 않으면 [외부 장비 통신 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/external-comm) 항목을 확인합니다.
+
+### 로봇 프로그램과 데이터를 주고받으려는 경우
+
+TCP/IP 소켓으로 데이터를 주고받을 수 있습니다.
+
+1. 로봇은 서버도 클라이언트도 될 수 있습니다. 상대 장비에 맞춰 정합니다.
+
+[그림: 로봇 프로그램이 상대 장비와 데이터를 주고받는 방식]
+
+2. 로봇 프로그램에 Socket 기능을 넣고 IP와 포트를 설정합니다. 1000번 미만과 2000, 2001, 5000, 5001번 포트는 쓸 수 없습니다.
+
+3. 받은 문자열이나 숫자로 다음 동작을 정하도록 프로그램을 만듭니다.
+
+관련 매뉴얼: [소켓 통신 기본](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication)
+
+통신이 되지 않으면 [외부 장비 통신 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/external-comm) 항목을 확인합니다.
+
+### 직접 만든 프로그램으로 로봇을 움직이려는 경우
+
+외부 스크립트로 명령을 보낼 수 있습니다.
+
+1. 내 프로그램에서 컨트롤 박스의 5000번 포트로 명령을 보내고, 5001번 포트에서 로봇 상태를 받습니다.
+
+[그림: 내 프로그램에서 로봇에 명령을 보내는 방식]
+
+2. C++, C#, Python 등 어떤 언어든 문법에 맞는 문자열만 보내면 됩니다.
+
+3. 동작 명령을 이어서 보낼 때는 이전 동작이 끝난 것을 확인한 뒤 다음 명령을 보냅니다. 끝나기 전에 보내면 에러가 나거나 멈출 수 있습니다.
+
+관련 매뉴얼: [외부 스크립트 제어 API](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/ext_script_api), [소켓 통신 기본](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication)
+
+통신이 되지 않으면 [외부 장비 통신 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/external-comm) 항목을 확인합니다.
+
+### 제조사 전용 통신(S7, FINS, MC, XGT)을 쓰려는 경우
+
+제조사 전용 통신은 PLC가 서버입니다.
+
+1. 지멘스는 S7, 오므론은 FINS, 미쓰비시는 MC(1E, 3E Binary), LS ELECTRIC은 XGT 프로토콜을 쓸 수 있습니다.
+2. 이 방식에서는 PLC가 서버, 로봇이 클라이언트입니다.
+3. 모델별 설정은 PLC 통신 연결 가이드에서 확인합니다. 예제 메뉴에도 통신 예제(2000번대)가 있습니다.
+
+관련 매뉴얼: [PLC/HMI 통신 연결](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/plc_connectivity)
+
+통신이 되지 않으면 [외부 장비 통신 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/external-comm) 항목을 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#plc-howto-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/external-comm
+외부 장비 통신 불가
+
+# 외부 장비 통신 불가
+
+PLC, PC 등 외부 장비와 통신이 되지 않는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 통신 선과 LAN 포트 램프
+
+통신 선이 컨트롤 박스와 외부 장비 양쪽에 모두 꽂혀 있는지, LAN 포트 램프가 켜져 있는지 봅니다.
+
+### 램프가 꺼져 있거나 한쪽만 켜져 있는 경우
+
+LAN 선이 제대로 연결되지 않았을 수 있습니다.
+
+1. LAN 케이블을 컨트롤 박스 쪽과 상대 쪽 모두 뺐다가 딸깍 소리가 날 때까지 다시 꽂습니다.
+
+[그림: 공유기의 LAN 포트와 컨트롤 박스의 LAN 포트를 직접 연결합니다.]
+
+2. 양쪽 LAN 포트의 램프가 켜지는지 확인합니다. 한쪽이라도 꺼져 있으면 선이 연결되지 않은 상태일 수 있습니다.
+
+3. 케이블이 꺾이거나 눌린 곳, 걸쇠가 부러진 곳이 없는지 확인합니다.
+
+4. 공유기나 허브의 다른 포트에 꽂아 보고, 그대로면 다른 LAN 케이블로 바꿔 봅니다.
+
+### RS232/485 선으로 연결한 경우
+
+시리얼 통신 선의 배선을 확인해 주세요.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. RS485는 두 신호선(A, B)이, RS232는 송신(TX)과 수신(RX) 선이 서로 바뀌지 않았는지 확인합니다.
+
+3. 단자에서 선이 빠지거나 나사가 풀린 곳이 없는지 확인합니다.
+
+[그림: 컨트롤 박스 단자 배치]
+
+4. 두 장비의 GND가 연결됐는지 확인합니다.
+
+5. 두 장비의 통신 속도(Baud rate) 같은 설정값이 같은지 확인합니다.
+
+### 램프가 켜져 있는 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. Ping 응답
+
+외부 장비에서 컨트롤 박스 IP로 Ping을 보내 응답하는지 확인합니다.
+
+Windows라면 명령 프롬프트에서 "ping 컨트롤 박스 IP"를 입력합니다. Setup > Socket/Serial의 Ping Test로도 확인할 수 있습니다.
+
+### 응답하지 않는 경우
+
+네트워크가 연결되지 않은 상태일 수 있습니다.
+
+1. Setup > Socket/Serial에서 컨트롤 박스 IP를 확인합니다. 초기 IP는 10.0.2.7입니다.
+
+[그림: Setup > Socket/Serial에서 컨트롤 박스 IP를 확인합니다.]
+
+2. 두 장비의 IP 앞 세 자리를 같게 맞춥니다.
+
+[그림: 앞의 세 자리는 공유기와 같게, 마지막 자리는 겹치지 않게 설정합니다.]
+
+3. 다시 Ping을 보내 확인합니다.
+
+### 응답하는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 통신 방식
+
+사용하는 통신 방식에 맞는 조치를 진행합니다.
+
+### Modbus TCP를 쓰는 경우
+
+서버·클라이언트 역할이나 포트, 주소가 맞지 않을 수 있습니다.
+
+1. PLC를 클라이언트(Master)로 설정합니다. 로봇이 서버(Slave)입니다.
+
+[그림: 아래쪽 그림처럼 로봇이 서버(Slave), PLC가 클라이언트(Master)입니다.]
+
+2. IP는 컨트롤 박스 IP, 포트는 502로 설정합니다.
+
+[그림: 클라이언트 프로그램 설정 예. IP는 컨트롤 박스 IP, 포트는 502를 입력합니다.]
+
+3. 읽고 쓰는 주소를 매뉴얼의 주소표와 비교합니다.
+
+관련 매뉴얼: [모드버스 서버와 주소표](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/modbus_server)
+
+### 그 밖의 방식(MC, XGT, S7, ProfiNet 등)을 쓰는 경우
+
+통신 방식별 설정 확인이 필요합니다.
+
+PLC 제조사와 모델, 통신 방식, 연결 구성을 알려 주세요. 매뉴얼의 예제 메뉴에 방식별 예제가 있습니다. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+### 소켓 또는 외부 제어 스크립트를 쓰는 경우
+
+확인 4로 넘어갑니다.
+
+## 확인 4. 태블릿의 프로그램 실행 상태
+
+태블릿에서 프로그램을 실행 중인지 확인합니다.
+
+### 실행 중인 경우
+
+티칭 프로그램과 외부 제어를 동시에 쓸 수 없습니다.
+
+1. 태블릿에서 프로그램을 정지합니다.
+2. 외부에서 명령을 다시 보냅니다.
+
+### 실행 중이 아닌 경우
+
+확인 5로 넘어갑니다.
+
+## 확인 5. 동작하지 않는 명령의 범위
+
+일부 명령만 동작하지 않는지, 모든 명령이 동작하지 않는지 확인합니다.
+
+### 일부 명령만 동작하지 않는 경우
+
+컨트롤 박스 버전이 그 명령을 지원하지 않을 수 있습니다.
+
+1. RB UI 메인 화면에서 소프트웨어 버전을 확인합니다.
+
+[그림: 메인 화면의 버전 표시. System은 컨트롤 박스, UI는 앱 버전입니다.]
+
+2. 소프트웨어를 업데이트한 뒤 다시 확인합니다.
+
+관련 매뉴얼: [소프트웨어 업데이트 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/software_update_items/how_to_update_software)
+
+### 모든 명령이 동작하지 않는 경우
+
+연결 포트나 명령 형식을 확인해야 합니다.
+
+1. 매뉴얼에 있는 예제 명령을 그대로 보내 봅니다.
+2. 예제도 안 되면 보낸 명령과 받은 응답을 복사해 두고 구매하신 대리점에 AS를 접수해 주세요.
+
+관련 매뉴얼: [외부 스크립트 제어 API](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/ext_script_api)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#external-comm-line)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/input-error
+외부 제어 입력 에러 (M350~M355)
+
+# 외부 제어 입력 에러 (M350~M355)
+
+외부 프로그램으로 제어하는 중에 관절 보호 에러인 Input Error(M350~M355)가 뜨는 증상입니다.
+
+## 조치 방법
+
+외부 프로그램에서 보낸 명령 값이 급격하게 변했을 수 있습니다.
+
+1. Servo J, L, T로 보낸 값이 직전 값과 크게 차이 나지 않는지 확인합니다.
+
+2. 명령을 보내는 주기가 일정한지 확인합니다.
+
+3. 컨트롤 박스를 끄고 LAN 케이블을 양쪽 모두 다시 꽂습니다.
+
+[그림: 공유기의 LAN 포트와 컨트롤 박스의 LAN 포트를 직접 연결합니다.]
+
+4. 속도를 낮춘 상태로 다시 실행해 확인합니다.
+
+관련 매뉴얼: [Servo 명령](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#stops-running-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/gripper-rs485
+RS485 그리퍼 동작 불가
+
+# RS485 그리퍼 동작 불가
+
+RS485로 연결한 그리퍼가 동작하지 않는 증상입니다.
+
+## 조치 방법
+
+커넥터 핀 배치나 통신 설정이 맞지 않을 수 있습니다.
+
+1. 로봇 팔 버전(Non-E, E, U)을 확인합니다. 버전에 따라 커넥터가 다릅니다.
+
+2. Non-E, E 버전은 12핀 커넥터입니다.
+
+[그림: Non-E, E 버전 툴 커넥터(12핀)]
+
+3. U 버전은 8핀 커넥터입니다.
+
+[그림: U 버전 툴 커넥터(8핀)]
+
+4. 세대를 모르겠다면 [로봇 세대 구분 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation)을 봐 주세요.
+
+5. 그리퍼 케이블이 로봇 버전에 맞는 제품인지 확인합니다.
+
+6. 통신 선이 양쪽 커넥터에 끝까지 꽂혀 있는지, 핀이 휘거나 선이 끊어진 곳이 없는지 확인합니다. 직접 배선했다면 두 신호선(A, B)이 바뀌지 않았는지도 확인합니다.
+
+7. Setup > Cobot에서 툴 플랜지 출력 전압이 그리퍼에 맞는지 확인합니다.
+
+[그림: Setup > Cobot의 툴 플랜지 설정(5번). 출력 전압과 진동 센서가 있습니다.]
+
+8. RS485 그리퍼는 I/O 화면에 신호가 표시되지 않아도 정상입니다.
+
+관련 매뉴얼: [로봇과 툴 연결하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#io-signal-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/io-signal
+디지털 입출력 신호 동작 불가
+
+# 디지털 입출력 신호 동작 불가
+
+디지털 I/O로 연결한 그리퍼나 장치, 센서, 버튼의 신호가 동작하지 않는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 동작하지 않는 장치
+
+동작하지 않는 장치가 어떤 방식으로 연결되어 있는지 확인합니다.
+
+### RS485로 연결한 그리퍼인 경우
+
+[RS485 그리퍼 동작 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/gripper-rs485) 항목을 확인합니다.
+
+### 디지털 I/O로 연결한 그리퍼나 장치, 센서, 버튼인 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 여러 포트의 동시 이상
+
+여러 포트가 한꺼번에 동작하지 않거나 A53, A132가 떴는지 확인합니다.
+
+[그림: A53 에러 화면과 퓨즈, 외부 전원 단자 위치]
+
+### 여러 포트가 동작하지 않거나 코드가 뜬 경우
+
+[24V 퓨즈 점검 (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/fuse-a132) 항목을 확인합니다.
+
+### 해당하지 않는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. RB UI의 신호 변화
+
+RB UI 화면에서 신호가 바뀌는지 봅니다.
+
+유틸리티의 입력 신호 뷰어와 출력 신호 뷰어에서 볼 수 있습니다.
+
+[그림: 유틸리티 > 출력 신호 뷰어]
+
+### 출력은 바뀌는데 장치가 움직이지 않는 경우
+
+배선, 전압, 전류 용량의 문제일 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. 장치의 한쪽은 DO, 다른 쪽은 GND에 연결됐는지 확인합니다. 컨트롤 박스 출력은 PNP 방식입니다.
+
+[그림: 디지털 출력 배선 예. 장치의 한쪽은 DO, 다른 쪽은 GND에 연결합니다.]
+
+3. 장치가 쓰는 전류를 확인합니다. 한 포트에 1A, 전체 합계 2A까지 쓸 수 있습니다.
+
+4. 툴 플랜지에 연결했다면 Setup > Cobot의 출력 전압(0V, 12V, 24V)을 확인합니다.
+
+[그림: Setup > Cobot의 툴 플랜지 설정(5번). 출력 전압과 진동 센서가 있습니다.]
+
+5. 툴 플랜지 출력은 N(Non-E)이 NPN, E와 U가 PNP입니다. 장치가 같은 방식인지, 쓰는 전류가 2A를 넘지 않는지 확인합니다. 세대는 [로봇 세대 구분 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation)에서 볼 수 있습니다.
+
+관련 매뉴얼: [디지털 출력](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/cbox_digital_output)
+
+### 센서나 버튼을 눌러도 입력이 바뀌지 않는 경우
+
+센서 방식이나 배선이 맞지 않을 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. 스위치는 한쪽을 +24V, 다른 쪽을 DI에 연결합니다.
+
+[그림: 디지털 입력 배선 예. 스위치의 한쪽은 +24V, 다른 쪽은 DI에 연결합니다.]
+
+3. 센서는 PNP 방식인지, 24V와 GND가 연결됐는지 확인합니다. 11V 이상이어야 켜짐으로 인식합니다.
+
+[그림: PNP 센서 배선 예]
+
+4. 전원을 켜고 유틸리티의 입력 신호 뷰어에서 다시 확인합니다.
+
+[그림: 유틸리티 > 입력 신호 뷰어. 초록색이면 신호가 들어온 상태입니다.]
+
+관련 매뉴얼: [디지털 입력](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/cbox_digital_input)
+
+### 출력이 바뀌지 않는 경우
+
+[프로그램 실행 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/program-start) 항목을 확인합니다.
+
+## 확인 4. 다른 포트에서의 동작
+
+위 조치로 해결되지 않으면 같은 배선을 다른 포트로 옮겼을 때 동작하는지 확인합니다.
+
+[전원을 끄고](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down) 옮겨 주세요.
+
+[그림: 컨트롤 박스 단자 배치]
+
+### 다른 포트에서 동작하는 경우
+
+원래 포트가 손상됐을 수 있습니다.
+
+1. 정상으로 동작하는 포트에 연결합니다.
+2. 프로그램의 포트 번호를 바꿉니다.
+3. 수리가 필요하면 구매하신 대리점에 AS를 접수해 주세요.
+
+### 다른 포트에서도 동작하지 않는 경우
+
+연결한 장치나 케이블의 문제일 수 있습니다.
+
+1. 장치 제조사가 안내하는 방법으로 장치만 따로 동작하는지 확인합니다.
+2. 케이블이 끊어지지 않았는지 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#io-signal-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software
+소프트웨어 및 백업
+
+# 소프트웨어 및 백업
+
+아래에서 확인할 항목을 선택해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/software-update
+버전 불일치 알림 및 업데이트
+
+# 버전 불일치 알림 및 업데이트
+
+UI와 컨트롤 박스 버전이 맞지 않는다는 알림이 뜨는 증상입니다. 업데이트하기 전에 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 프로그램 파일 백업
+
+태블릿의 프로그램 파일(.wsl)을 백업해 두었는지 확인합니다.
+
+이 알림은 UI와 컨트롤 박스의 버전이 다를 때 뜨며, 로봇 동작에는 영향을 주지 않습니다. 알림을 없애고 최신 기능을 쓰려면 업데이트를 권장합니다. 업데이트가 로봇 하드웨어에 영향을 주지는 않지만, 로그 같은 정보가 지워질 수 있으니 먼저 백업해 주세요.
+
+[그림: 버전이 다를 때 나오는 알림 창]
+
+### 백업한 경우
+
+확인 2로 넘어갑니다. 컨트롤 박스의 버전(System Version)이 5.x 이하이면 [5.x 이하 버전 업데이트](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/update-5x) 항목을 먼저 확인합니다.
+
+### 백업하지 않은 경우
+
+프로그램 파일부터 백업해 주세요.
+
+1. 태블릿을 PC에 연결하고 태블릿의 USB 구성을 파일 전송으로 바꿉니다.
+
+[그림: PC에서 태블릿 > 내장 저장공간 > Android > data를 엽니다.]
+
+2. com.rainbow.cobot > files > work 폴더를 엽니다.
+
+[그림: com.rainbow.cobot > files 폴더를 엽니다.]
+
+3. .wsl 파일을 모두 PC로 복사합니다.
+
+4. 복사가 끝나면 태블릿의 USB 구성을 다시 MIDI로 바꿉니다.
+
+관련 매뉴얼: [소프트웨어 업데이트 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/software_update_items/how_to_update_software)
+
+백업이 끝나면 확인 2로 넘어갑니다. 컨트롤 박스의 버전(System Version)이 5.x 이하이면 [5.x 이하 버전 업데이트](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/update-5x) 항목을 먼저 확인합니다.
+
+## 확인 2. 태블릿의 UI 버전
+
+태블릿의 UI 버전에 맞는 방법으로 UI를 먼저 업데이트합니다.
+
+RB UI 메인 화면의 UI Version에서 확인할 수 있습니다.
+
+[그림: 메인 화면의 버전 표시. System은 컨트롤 박스, UI는 앱 버전입니다.]
+
+### UI 버전이 5.x인 경우
+
+기존 앱을 지우고 새 UI를 설치합니다.
+
+주의
+
+앱을 삭제하면 태블릿의 프로그램 파일(.wsl)도 함께 지워집니다. 반드시 백업한 뒤에 삭제하세요.
+
+1. 다운로드 메뉴에서 RB UI 설치 파일(.apk)을 받아 태블릿에 복사합니다.
+2. 백업한 .wsl 파일이 PC에 있는지 다시 확인합니다.
+3. 기존 앱을 삭제합니다.
+4. 복사한 .apk 파일을 열어 설치합니다.
+
+관련 매뉴얼: [다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download), [소프트웨어 업데이트 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/software_update_items/how_to_update_software)
+
+### UI 버전이 6.x 이상인 경우
+
+기존 앱을 지우지 않고 UI를 업데이트합니다.
+
+1. 다운로드 메뉴에서 RB UI 설치 파일(.apk)을 받아 태블릿에 복사합니다.
+2. 복사한 .apk 파일을 열어 설치합니다. 기존 앱을 지우지 않고 설치하면 프로그램 파일과 설정이 유지됩니다.
+
+관련 매뉴얼: [다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download), [소프트웨어 업데이트 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/software_update_items/how_to_update_software)
+
+## 컨트롤 박스 업데이트
+
+UI 업데이트가 끝나면 컨트롤 박스를 업데이트합니다.
+
+주의
+
+업데이트는 반드시 USB로 연결해 진행하세요. 무선이나 LAN 연결에서는 진행하지 마세요. 업데이트 중에는 전원을 끄지 마세요.
+
+1. 태블릿을 USB로 연결합니다. 로봇 팔은 활성화하지 않습니다.
+
+[그림: 연결 방법을 "USB 연결"로 선택합니다.]
+
+2. Setup > System의 소프트웨어 업데이트에서 Activate를 선택하고 Update를 누릅니다.
+
+[그림: Setup > System의 소프트웨어 업데이트. Activate를 선택하면 Update 버튼이 나옵니다.]
+
+3. 맨 위의 "소프트웨어 업데이트 이후, 시스템 재부팅"을 누릅니다.
+
+[그림: 맨 위의 "소프트웨어 업데이트 이후, 시스템 재부팅"을 누릅니다.]
+
+4. 버전을 확인하고 OK를 누릅니다.
+
+[그림: 새 버전을 확인하고 OK를 누릅니다.]
+
+5. 컨트롤 박스가 자동으로 다시 시작될 때까지 기다립니다. 재부팅하는 동안 LCD에 "Please Wait"가 표시됩니다.
+
+[그림: 완료되면 잠시 뒤 컨트롤 박스가 다시 시작됩니다.]
+
+6. 다시 연결하고 RB UI 메인 화면에서 두 버전을 확인합니다.
+
+[그림: 업데이트한 뒤의 버전 표시 예]
+
+관련 매뉴얼: [소프트웨어 업데이트 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/software_update_items/how_to_update_software)
+
+"Please Wait"에서 넘어가지 않으면 ["Please Wait" 화면에서 멈춤](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/connection_items/please-wait) 항목을 확인합니다.
+
+태블릿이 연결되지 않으면 [태블릿 USB 연결 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/connection_items/usb-connection) 항목을 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#software-update-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/update-5x
+5.x 이하 버전 업데이트
+
+# 5.x 이하 버전 업데이트
+
+컨트롤 박스 버전이 5.x 이하이면 6.x 이상으로 바로 업데이트하지 못할 수 있으므로 버전을 먼저 확인합니다.
+
+## 먼저 확인할 것: 컨트롤 박스의 버전
+
+컨트롤 박스의 버전(System Version)이 5.x 이하인지 확인합니다.
+
+RB UI 메인 화면의 System Version에서 확인할 수 있습니다.
+
+[그림: 메인 화면의 버전 표시. System은 컨트롤 박스, UI는 앱 버전입니다.]
+
+### 5.x 이하인 경우
+
+5.x 이하에서는 6.x 이상으로 바로 업데이트하지 못할 수 있습니다.
+
+직접 업데이트하지 말고, 지금 버전과 시리얼 번호를 적어 구매하신 대리점에 AS를 접수해 주세요.
+
+### 버전을 확인할 수 없는 경우
+
+업데이트하기 전에 버전 확인이 필요합니다.
+
+컨트롤 박스의 시리얼 번호를 적어 구매하신 대리점에 AS를 접수해 주세요.
+
+### 6.x 이상인 경우
+
+[버전 불일치 알림 및 업데이트](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/software-update) 항목을 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#software-update-q2)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet
+태블릿 교체 및 프로그램 백업
+
+# 태블릿 교체 및 프로그램 백업
+
+태블릿이 고장 나거나 새 태블릿으로 바꿀 때 작업하던 프로그램을 옮기고 백업하는 방법입니다.
+
+## 확인 1. 하려는 작업
+
+하려는 작업에 맞는 곳으로 넘어갑니다.
+
+### 다른 태블릿으로 바꾸려는 경우
+
+확인 2로 넘어갑니다.
+
+### 프로그램과 로그를 백업하려는 경우
+
+아래 [프로그램과 로그 백업](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet#backup-logs)을 진행합니다.
+
+### 태블릿 대신 PC를 쓰려는 경우
+
+아래 [Windows PC에서 RB UI 사용](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet#use-pc)을 진행합니다.
+
+## 확인 2. 쓰던 태블릿의 상태
+
+지금까지 쓰던 태블릿이 켜지는지 봅니다.
+
+### 켜지는 경우
+
+아래 [쓰던 태블릿에서 프로그램 복사](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet#copy-programs)를 진행합니다.
+
+### 고장 나서 켜지지 않는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 백업한 프로그램 파일(.wsl)
+
+PC에 복사해 둔 .wsl 파일이나 백업 폴더가 있는지 확인해 주세요.
+
+### 백업이 있는 경우
+
+아래 [새 태블릿 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet#new-tablet)을 진행합니다.
+
+### 백업이 없는 경우
+
+백업하지 않은 프로그램은 가져올 수 없습니다.
+
+1. 프로그램 파일(.wsl)은 태블릿에 저장됩니다. 백업이 없으면 고장 난 태블릿의 프로그램을 새 태블릿으로 옮길 수 없습니다.
+2. 새 태블릿을 설정한 뒤 프로그램을 다시 만들어야 합니다.
+3. 다음을 위해 프로그램을 만들거나 고칠 때마다 PC에 백업해 두세요.
+
+## 쓰던 태블릿에서 프로그램 복사
+
+1. 태블릿을 PC에 연결하고 USB 구성을 파일 전송으로 바꾼 뒤 Android > data를 엽니다.
+
+[그림: PC에서 태블릿 > 내장 저장공간 > Android > data를 엽니다.]
+
+2. com.rainbow.cobot > files > work 폴더를 엽니다.
+
+[그림: com.rainbow.cobot > files 폴더를 엽니다.]
+
+3. .wsl 파일을 모두 PC로 복사합니다.
+
+관련 매뉴얼: [소프트웨어 업데이트 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/software_update_items/how_to_update_software)
+
+## 새 태블릿 설정
+
+1. 안드로이드 태블릿을 준비하고, 다운로드 메뉴에서 RB UI 설치 파일(.apk)을 받아 설치합니다.
+
+2. 태블릿 정보 > 소프트웨어 정보에서 "빌드 번호"를 7번 이상 눌러 개발자 옵션을 켭니다.
+
+[그림: 소프트웨어 정보의 "빌드 번호"]
+
+3. 개발자 옵션에서 USB 디버깅을 켭니다.
+
+[그림: 개발자 옵션의 "USB 디버깅"]
+
+4. "기본 USB 구성"을 MIDI로 바꿉니다.
+
+[그림: MIDI를 선택합니다.]
+
+5. 백업한 .wsl 파일이 있으면 새 태블릿의 같은 폴더(com.rainbow.cobot > files > work)에 넣습니다.
+
+6. 컨트롤 박스에 연결하고 창이 뜨면 "항상 허용"을 선택합니다.
+
+[그림: "이 컴퓨터에서 항상 허용"을 선택하고 허용을 누릅니다.]
+
+관련 매뉴얼: [다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download), [안드로이드 태블릿 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/android_tablet_setting)
+
+연결되지 않으면 [태블릿 USB 연결 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/connection_items/usb-connection) 항목을 확인합니다.
+
+## 프로그램과 로그 백업
+
+1. 태블릿을 컨트롤 박스에 USB로 연결합니다. 무선이나 LAN 연결에서는 백업할 수 없습니다.
+
+[그림: 태블릿은 컨트롤 박스 안쪽 USB 포트에 연결합니다.]
+
+2. Setup > Log에서 "제어박스 내부 파일 백업"을 누릅니다.
+
+[그림: Setup > Log의 "제어박스 내부 파일 백업". 누르면 저장된 위치가 표시됩니다.]
+
+3. 태블릿을 PC에 연결하고 USB 구성을 파일 전송으로 바꾼 뒤 Android > data를 엽니다.
+
+4. com.rainbow.cobot > files에서 백업한 날짜의 폴더를 PC로 복사합니다. 로그와 .wsl 파일이 들어 있습니다.
+
+관련 매뉴얼: [컨트롤 박스 내부 파일 백업하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/back_up_control_box_file), [로그 백업하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/back_up_log)
+
+백업에 실패하면 [태블릿 USB 연결 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/connection_items/usb-connection) 항목을 확인합니다.
+
+## Windows PC에서 RB UI 사용
+
+1. 다운로드 메뉴에서 Windows용 RB UI를 받아 설치합니다.
+
+2. PC는 USB로 연결할 수 없으므로 공유기를 거쳐 LAN으로 연결합니다.
+
+[그림: 공유기의 LAN 포트와 컨트롤 박스의 LAN 포트를 직접 연결합니다.]
+
+3. RB UI의 연결 방법을 "TCP/IP 연결"로 바꾸고 컨트롤 박스 IP를 입력합니다.
+
+[그림: 컨트롤 박스 IP를 입력하고 연결을 누릅니다.]
+
+관련 매뉴얼: [다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download), [무선, LAN 연결 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_connection_wifi)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#tablet-backup-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility
+로봇 버전 및 호환
+
+# 로봇 버전 및 호환
+
+아래에서 확인할 항목을 선택해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation
+로봇 세대 확인 (N, E, U)
+
+# 로봇 세대 확인 (N, E, U)
+
+사용 중인 로봇의 세대(N, E, U)는 생산 시기로 구분합니다.
+
+## 확인 방법
+
+1. 로봇 팔의 제조일을 그림의 생산 시기와 비교합니다. 제조일은 명판의 제조일련번호로 확인합니다.
+
+[그림: 생산 시기로 구분하는 로봇 세대]
+
+2. 로봇 팔 명판에서 제조일련번호를 확인합니다.
+
+[그림: 로봇 팔 명판. 모델명과 제조일련번호가 있습니다.]
+
+3. 2021년 11월과 2023년 12월은 두 세대가 겹치는 시기입니다. 이때 생산된 제품이거나 구분하기 어려우면 시리얼 번호를 적어 구매하신 대리점에 AS를 접수해 주세요.
+
+관련 매뉴얼: [명판 표기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/nameplate)
+
+케이블이 호환되는지 확인하려면 [로봇 케이블 호환 확인](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/cable-compatibility) 항목을 확인합니다.
+
+툴 플랜지 출력을 확인하려면 [툴 플랜지 출력 방식 및 전류](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/tool-flange-output) 항목을 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#robot-version-gen)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/cable-compatibility
+로봇 케이블 호환 확인
+
+# 로봇 케이블 호환 확인
+
+로봇 팔과 컨트롤 박스를 연결하는 케이블은 같은 세대끼리만 호환됩니다.
+
+## 세대별 케이블
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. N(Non-E)은 10핀, E는 12핀, U는 10핀입니다.
+
+[그림: 세대별 메인 케이블 커넥터. N과 U는 핀 수가 같아도 배선이 다릅니다.]
+
+2. N과 U는 핀 수가 같아도 배선이 달라 호환되지 않습니다. 서로 바꿔 연결하지 마세요.
+
+3. 모델이 달라도 세대가 같으면 같은 케이블을 쓸 수 있습니다. 구매하기 전에 시리얼 번호로 확인해 주세요.
+
+로봇 세대를 확인하려면 [로봇 세대 확인 (N, E, U)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation) 항목을 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#robot-version-cable)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/tool-flange-output
+툴 플랜지 출력 방식 및 전류
+
+# 툴 플랜지 출력 방식 및 전류
+
+툴 플랜지의 디지털 출력 방식은 로봇 세대마다 다릅니다.
+
+## 출력 방식과 사용할 수 있는 전류
+
+1. N(Non-E)은 NPN, E와 U는 PNP 방식입니다.
+
+2. 전류는 최대 2A까지 쓸 수 있습니다.
+
+3. 일반적으로 1A 정도로 사용합니다.
+
+4. 공급 전압은 0V, 12V, 24V 중에서 고릅니다.
+
+[그림: Setup > Cobot의 툴 플랜지 설정(5번). 출력 전압과 진동 센서가 있습니다.]
+
+관련 매뉴얼: [로봇과 툴 연결하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection)
+
+로봇 세대를 확인하려면 [로봇 세대 확인 (N, E, U)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation) 항목을 확인합니다.
+
+장치가 동작하지 않으면 [디지털 입출력 신호 동작 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/io-signal) 항목을 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#robot-version-flange)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support
+에러 확인 및 문의
+
+# 에러 확인 및 문의
+
+아래에서 확인할 항목을 선택해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/error-code-log
+에러 코드 확인 및 로그 전달
+
+# 에러 코드 확인 및 로그 전달
+
+RB UI에 표시된 에러 코드의 뜻을 찾고, 기술지원팀에 로그를 보내는 방법입니다.
+
+## 에러 코드별 확인 항목
+
+A 코드는 로봇 팔을 활성화할 때, M 코드는 동작 중에 표시됩니다. 코드마다의 자세한 설명은 [시스템 코드 테이블](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_code_table)에서 볼 수 있습니다.
+
+[그림: A2 에러 화면]
+
+- **A2** 비상정지 스위치 또는 케이블: [비상정지 및 전원 확인 에러 (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-power)
+- **A1, A3, A4** 전원 확인 실패: [비상정지 및 전원 확인 에러 (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-power)
+- **A7** 툴 무게 설정: [툴 무게 및 툴 플랜지 통신 에러 (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-tool)
+- **A8, A186** 툴 플랜지 통신: [툴 무게 및 툴 플랜지 통신 에러 (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-tool)
+- **A9** 설치 각도: [설치 각도, MT/PVL, MUL 에러](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-error)
+- **A10, A32~A37** 관절 각도 확인 필요 (MT/PVL): [설치 각도, MT/PVL, MUL 에러](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-error)
+- **A11** 관절 센서 신호 (NONI): [NONI 에러 조치 방법 (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/noni-a11)
+- **A12, A90~A94** 안전 입력 (EMS, PRS, HSS, SSS): [안전 스위치 해제 에러 (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/sss-a94)
+- **A14** 활성화 중 직접 교시 버튼: [활성화 중 직접 교시 에러 (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-touch)
+- **A15, A154** 로봇 모델 정보 불일치: [로봇 모델 정보 불일치 (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/model-mismatch)
+- **A17, A20~A31** 관절 각도가 허용 범위를 벗어남: [관절 각도 범위 초과 (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** 로봇 팔 통신: [로봇 팔 통신 에러 (A5, A130 등)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** 관절이 정상으로 움직이지 않음: [관절 움직임 불가 (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/joint-stuck)
+- **A50, A51** 컨트롤 박스 내부 통신: [컨트롤 박스 내부 통신 에러 (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/inner-comm)
+- **A52~A55, A132** 컨트롤 박스 내부 전원 또는 퓨즈: [24V 퓨즈 점검 (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/fuse-a132)
+- **A72~A77** 관절 각도 검사 (MUL): [설치 각도, MT/PVL, MUL 에러](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-error)
+- **A97, A127~A129** 전원 장치(SMPS) 이상 이력: [전원 장치 이상 에러 (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/smps-error)
+- **HCT** 컨트롤 박스 과열: [컨트롤 박스 과열 에러 (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/hct-error)
+- **A131** 관절 과부하로 꺼진 이력: [관절 과부하 이력 에러 (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/overload-a131)
+- **A156~A161** 활성화 중 비상정지나 안전 스위치 작동: [안전 스위치 해제 에러 (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/sss-a94)
+- **M0** 로봇 팔 전원 꺼짐: [사용 중 전원 꺼짐](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-off)
+- **M3** 외부 충돌: [충돌 감지 알람 반복 발생](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/collision-alarm)
+- **M106~M108** 작업 영역, 특이점: [작업 영역 및 특이점 알람](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/singularity)
+- **M279** 관절 센서 신호 (NONI): [NONI 에러 조치 방법 (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/noni-a11)
+- **M350~M355** 외부 제어 입력: [외부 제어 입력 에러 (M350~M355)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/input-error)
+- **M362~M367** 관절 과전류 (CUR): [관절 과전류 에러 (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/cur-error)
+
+## 로그 보내는 방법
+
+1. Setup > Log/Utility > Log에서 Get을 누릅니다.
+
+[그림: Setup > Log/Utility > Log에서 Get을 누릅니다.]
+
+2. Load를 누르고 문제가 생긴 날짜의 로그를 엽니다.
+
+[그림: Load를 누르고 문제가 생긴 날짜의 로그를 엽니다.]
+
+3. Mail을 누르고 제목을 적은 뒤 Send를 누르면 기술지원팀으로 전송됩니다. 태블릿이 인터넷에 연결되어 있어야 합니다.
+
+[그림: Mail을 누르고 제목을 적은 뒤 Send를 누릅니다.]
+
+USB로 연결하면 최대 10일 정도, TCP/IP로 연결하면 하루 분량의 로그를 볼 수 있습니다. 되도록 빨리 보내 주세요.
+
+관련 매뉴얼: [로그 백업하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/back_up_log)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#error-code-q1)를 이용해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact
+문의 전 준비 사항
+
+# 문의 전 준비 사항
+
+문의하거나 수리를 요청할 때 아래 정보를 함께 전달하면 원인을 확인하는 데 도움이 됩니다.
+
+## 준비할 내용
+
+1. 로봇 팔 명판에서 모델명과 시리얼 번호(제조일련번호)를 확인합니다.
+
+[그림: 로봇 팔 명판. 모델명과 제조일련번호가 있습니다.]
+
+2. 컨트롤 박스 명판에서 시리얼 번호(제조일련번호)를 확인합니다.
+
+[그림: 컨트롤 박스 명판. 모델명과 제조일련번호가 있습니다.]
+
+3. RB UI 메인 화면에서 System Version과 UI Version을 확인합니다.
+
+[그림: 메인 화면의 버전 표시. System은 컨트롤 박스, UI는 앱 버전입니다.]
+
+4. RB UI에 표시되는 에러 코드와 LCD 패널 문구를 사진으로 찍습니다.
+
+5. 증상이 보이는 영상을 찍습니다.
+
+6. 로그를 준비합니다. 자세한 순서는 [로그 보내는 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/error-code-log)을 봐 주세요.
+
+[그림: Mail을 누르고 제목을 적은 뒤 Send를 누릅니다.]
+
+7. 언제부터, 어떤 동작 중에 생겼는지, 충돌이나 최근 변경 사항이 있었는지 적습니다.
+
+준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. 대리점은 [대리점 조회하기](https://rainbow-robotics.com/%ea%b3%a0%ea%b0%9d%ec%a7%80%ec%9b%90/%eb%8c%80%eb%a6%ac%ec%a0%90-%ec%b0%be%ea%b8%b0/)에서 확인하실 수 있습니다.
+
+관련 매뉴얼: [명판 표기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/nameplate), [로그 백업하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/back_up_log)
+
+## 시리얼 번호와 버전 확인
+
+1. 로봇 팔 명판에서 모델명과 제조일련번호를 확인합니다.
+2. 컨트롤 박스 명판에서 모델명과 제조일련번호를 확인합니다.
+3. RB UI 메인 화면에서 System Version과 UI Version을 확인합니다.
+
+관련 매뉴얼: [명판 표기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/nameplate)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#before-ticket-q1)를 이용해 주세요.

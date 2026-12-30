@@ -1,0 +1,497 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/installation_precaution
+4.1 설치할 때 유의사항
+
+# 설치할 때 유의사항
+
+로봇 설치자는 ISO 12100 및 ISO 10218-2의 지침에 따라 로봇을 설치하고 운영해야 하며, ISO/TS 15066 와 같은 국제 표준 및 국내 법규의 관련 요건을 따라야 합니다.
+
+국제 표준 및 국내 법규의 관련 요건을 따르지 않거나, 앞 장에서 언급한 위험성 평가를 검토하지 않은 경우에 발생하는 사고는 제조사가 책임지지 않습니다.
+
+당사의 로봇은 “산업안전 보건기준에 관한 규칙” 및 “안전검사 고시”의 검사 기준을 고려하여 설치하여야 합니다. 자세한 내용은 부록 M의 내용을 참조하시기 바랍니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/installation_location
+4.2 설치 장소
+
+# 설치 장소
+
+다음의 조건을 만족하는 장소에 시스템 설치를 권장합니다.
+
+- 내진 설계가 되어있는 건물
+- 누수가 전혀 없는 곳
+- 인화성 및 폭발 물질이 없는 곳
+- 온도와 습도가 일정하게 유지될 수 있는 곳
+- 먼지 유입이 많지 않은 곳
+
+주의
+
+    권장하는 장소에 시스템을 설치하지 않을 경우, 로봇의 성능 및 수명이 감소될 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/examples_of_installation
+4.3 설치 유형
+
+# 설치 유형
+
+로봇 팔은 바닥과 벽면 등 원하는 곳에 설치할 수 있으며, 고정 포스트에도 설치가 가능합니다. 고정 포스트는 제품에 포함되어 있지 않습니다.
+
+이외에도 벽면, 천장, 또는 임의의 각도로 설치 가능합니다. 평면 설치 이외의 설치는 시스템 설정을 통해 설치 각도를 입력해주어야 합니다.
+
+[그림]
+
+[ 바닥 설치의 예 ]
+
+[그림]
+
+[ 고정 포스트 설치의 예 ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/mounting_the_robot
+4.4 로봇 고정하기
+
+# 로봇 고정하기
+
+RB3-730ES Series 로봇 팔은 M6*25 mm 볼트 4개를 이용하여 설치하는 것을 권장하며, 그 외의 로봇 팔은 M8*30 mm 볼트 4개를 이용하여 설치하는 것을 권장합니다.
+
+[그림]
+
+주의
+
+1. 로봇을 고정할 때에는 볼트가 풀리지 않도록 단단히 고정하십시오.
+2. 로봇의 무게와 로봇이 작동할 때 발생하는 하중을 견딜 수 있는 견고한 면에 설치하십시오.
+3. 로봇 팔의 설치면이 베이스면과 완전히 밀착되었는지 확인하십시오.
+4. 로봇에 조립되어 있는 볼트는 절대 임의로 분해하지 마십시오. 로봇 팔을 작동하기 전에 모든 볼트가 잘 고정되어 있는지 확인하십시오.
+5. 볼트가 분해된 상태에서 사용하거나 볼트 조립부를 이용하여 브라켓 등을 설치할 경우 제품이 파손되거나 안전에 심각한 영향을 미칠 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection
+4.5 로봇과 툴 연결하기
+
+# 로봇과 툴 연결하기
+
+M6 볼트 4 개를 이용하여 툴 플랜지에 툴을 고정합니다(규격: ISO 9409-1-50-4-M6).
+
+- 툴과 고정용 M6 볼트는 제품에 포함되지 않습니다.
+- 툴을 결합하는 방법은 툴마다 다를 수 있습니다. 자세한 방법은 툴 제조사에서 제공하는 사용설명서를 참조하십시오.
+
+[그림]
+
+- 툴을 고정한 후 툴 I/O 또는 컨트롤 박스에 있는 I/O 포트에 필요한 케이블을 연결하십시오.
+- 툴 플랜지에 위치한 I/O커넥터의 사양은 로봇 모델에 따라 상이합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection_items/non_e_e_version
+4.5.1 Non-E, E Version
+
+# Non-E, E Version
+
+[그림]
+
+- I/O connector A : **[로봇 측]** Sam Woo Electronics/M12 x P0.5 female circular connector, **[케이블 측]** 12pin/SW-10W-12(P)
+
+| 포트 | 레이아웃 / (로봇 측) | 핀번호 | 시그널 / (Non-E Version) | 시그널 / (E Version) |
+| Tool I/O | [그림] | 1 | Digital Output A | Digital Output A |
+| 2 | Digital Output B | Digital Output B |
+| 3 | 0/12/24 VCC | 0/12/24 VCC |
+| 4 | Ground | Ground |
+| 5 | Digital Input A | Digital Input A |
+| 6 | Digital Input B | Digital Input B |
+| 7 | Analog Input A | Digital Input C |
+| 8 | Analog Input B | Digital Input D |
+| 9 | RS485+ | RS485+ |
+| 10 | RS485- | RS485- |
+| 11 | Common Ground | Digital Input E |
+| 12 | Common Ground | Digital Input F |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection_items/u_version
+4.5.2 U Version
+
+# U Version
+
+[그림]
+
+- **[로봇 측]** I/O connector A : Binder / M8 male panel mount connector, **[케이블 측]** 8pin / 76 6319 1111 00008-0200
+- **[로봇 측]** I/O connector B : Binder / M8 female panel mount connector, **[케이블 측]** 8pin / 76 6618 1111 00008-0200
+
+| 포트 | 레이아웃 / (로봇 측) | 핀번호 | U Version / A Port | U Version / B Port | 색상 (A, B 동일) |
+| Tool I/O | [그림] A: Robot=Male [그림] B: Robot=Female | 1 | D+(RS485+) | NC | 흰색 (White) |
+| 2 | D-(RS485-) | NC | 갈색 (Brown) |
+| 3 | Digital Input 1 (PNP) | Digital Input 3 (PNP) | 녹색 (Green) |
+| 4 | Digital Input 0 (PNP) | Digital Input 2 (PNP) | 노란색 (Yellow) |
+| 5 | Power(+) | Power(+) | 회색 (Grey) |
+| 6 | Digital Output 1 (PNP) | Digital Input 5 (PNP) | 분홍색 (Pink) |
+| 7 | Digital Output 0 (PNP) | Digital Input 4 (PNP) | 파랑색 (Blue) |
+| 8 | Ground (-) | Ground (-) | 빨강색 (Red) |
+
+- Non-E Version 과 E Version, U Version은 서로 툴 플랜지의 사양이 다릅니다.
+- [공통 내용] 내부 전원 공급은 GUI의 I/O 탭에서 0V, 12V, 24V로 설정할 수 있습니다.
+
+| - | 최소 | 형식 | 최대 | 단위 |
+| 24V 모드의 공급전압 | - | 24 | - | V |
+| 12V 모드의 공급전압 | - | 12 | - | V |
+| 두 모드의 공급전류 | - | - | 2000 | mA |
+
+- [Non-E Version] 툴 디지털 출력은 NPN 방식으로 적용되어 있습니다. 디지털 출력을 활성화하면, 해당 포트의 연결은 GND(ground)로 이어집니다.
+
+비활성화 시, 해당 출력 포트는 개방됩니다(오픈-컬렉터/오픈-드레인). 전기 사양은 다음과 같습니다.
+
+| Non-E Version | 최소 | 형식 | 최대 | 단위 |
+| 개방 시 전압 | 0 | - | 24 | V |
+| GND를 통한 전류 | 0 | - | 2000 | mA |
+
+- [E, U Version] 툴 디지털 출력은 PNP 방식으로 적용되어 있습니다. 디지털 출력을 활성화하면, 해당 포트의 연결은 VCC로 이어집니다.
+
+비활성화 시, 해당 출력 포트는 개방됩니다(오픈-컬렉터/오픈-드레인). 전기 사양은 다음과 같습니다.
+
+| E, U Version | 최소 | 형식 | 최대 | 단위 |
+| 개방 시 전압 | 0 | - | 24 | V |
+| VCC를 통한 전류 | 0 | - | 50 | mA |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection_items/non_e_version_usage_examples
+4.5.3 Non-E Version 사용 예시
+
+# Non-E Version 사용 예시
+
+- 툴 디지털 출력을 사용하기 위해서는 아래 그림과 같이 12V 또는 24V 전원 공급을 사용하여 부하를 켜는 것을 보여줍니다. Tool Out 블록에서 출력 전압을 정의할 수 있습니다.
+
+[그림]
+
+[TIP]
+아래 그림에 표시된 대로 유도 부하에 대하여 보호 다이오드를 사용하시길 적극 권장합니다.
+
+[그림]
+
+- 툴 디지털 입력은 PNP 및 풀 다운저항이 적용되어 있습니다. 따라서 입력 단자에 연결이 없을 경우(floating), 해당 입력 포트는 로우(Low, 0)로 읽힙니다. 전기 사양은 다음과 같습니다.
+
+| - | 최소 | 형식 | 최대 | 단위 |
+| 입력전압 | 0 | - | 24 | V |
+| 논리적 저 전압 | - | - | 9 | V |
+| 논리적 고 전압 | 10 | - | - | V |
+
+- 툴 디지털 입력을 사용하기 위하여 아래의 그림은 간단한 버튼을 연결하는 방법을 보여줍니다.
+
+[그림]
+
+- 툴 아날로그 입력은 비차등(non-differential) 방식으로 전압을 측정하며, 측정 범주는 아래와 같습니다.
+
+| - | 최소 | 형식 | 최대 | 단위 |
+| 전압모드의 입력전압 | 0 | - | 10 | V |
+| 분해능 | - | 12 | - | bit |
+
+- 아래의 그림은 비차등(non-differential) 전압 출력 특성을 가진 아날로그 센서를 툴 플랜지에 연결하는 방법을 보여줍니다. (비차등 방식)
+
+[그림]
+
+- 아래의 그림은 차등(differential) 전압 출력 특성을 가진 아날로그 센서를 툴 플랜지에 연결하는 방법을 보여줍니다.
+
+센서의 음출력부(negative output part)를 GND(ground)에 연결하면 비차등 센서와 동일하게 작동됩니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection_items/e_version_u_version_usage_examples
+4.5.4 E Version, U Version 사용 예시
+
+# E Version, U Version 사용 예시
+
+- 툴 디지털 출력을 사용하기 위해서는 아래 그림과 같이 12V 또는 24V 전원 공급을 사용하여 부하를 켜는 것을 보여줍니다.
+
+Tool Out 블록에서 출력 전압을 정의할 수 있습니다.
+
+[그림]
+
+[TIP]
+아래 그림에 표시된 대로 유도 부하에 대하여 보호 다이오드를 사용하시길 적극 권장합니다.
+
+[그림]
+
+- 툴 디지털 입력은 PNP 방식으로 적용되어 있습니다. 따라서 입력 단자에 연결이 없을 경우(floating) 해당 입력 포트는 로우(Low, 0)로 읽힙니다. 전기 사양은 다음과 같습니다.
+
+| - | 최소 | 형식 | 최대 | 단위 |
+| 입력전압 | 0 | - | 24 | V |
+| 논리적 저 전압 | - | - | 3 | V |
+| 논리적 고 전압 | 4 | - | - | V |
+
+- 툴 디지털 입력을 사용하기 위하여 아래의 그림은 간단한 버튼을 연결하는 방법을 보여줍니다.
+
+[그림]
+
+- E Version, U Version 에서는 툴 아날로그 입력을 지원하지 않습니다.
+
+주의
+
+- 자세한 기술 사양과 결선 예시는 부록 D에 표기되어 있습니다.
+
+- 툴 플랜지의 단면도에 관한 사항은 부록 C를 참조하시기 바랍니다.
+
+툴 플랜지에서는 RS485 시리얼 통신을 지원하며, 아래와 같은 시리얼 통신 규격을 지원합니다.
+
+| 전송속도 | 9600, 19200, 38400, 57600, 115200, 1M |
+| 정지비트 | 1,2 |
+| 패리티 | 없음, 홀수, 짝수 |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/cable_connection
+4.6 케이블 커넥션
+
+# 케이블 커넥션
+
+컨트롤 박스의 케이블 커넥션은 다음과 같습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/cable_connection_items/connecting_the_robot_arm_to_the_robot_control
+4.6.1 로봇 컨트롤 박스와 로봇 팔 케이블 연결하기
+
+# 로봇 컨트롤 박스와 로봇 팔 케이블 연결하기
+
+로봇 팔에는 암 커넥터를, 로봇 컨트롤 박스와 수 커넥터를 연결합니다. 커넥터 연결 시 Pin휨에 주의합니다.
+
+[그림]
+
+[ 로봇 팔 케이블 연결 부분 ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/cable_connection_items/connecting_the_power_cable_to_robot_control_box
+4.6.2 로봇 컨트롤 박스에 전원 연결하기
+
+# 로봇 컨트롤 박스에 전원 연결하기
+
+전원 단자에 해당하는 전원 케이블을 연결합니다.
+
+[그림]
+
+[ AC 전원단자 연결 부분 ]
+
+[그림]
+
+[ DC 전원단자 연결 부분 ]
+
+전원부의 전기사양은 다음과 같습니다.
+
+- AC 전원
+
+| 입력 전원 | 100 ~ 240 VAC |
+| 입력 주파수 | 50 ~ 60 Hz |
+
+- DC 전원
+
+| 입력 전원 | 48 VDC |
+
+주의
+
+- 로봇이 켜져 있는 상태에서는 로봇 커넥터, 전원 커넥터, 태블릿 PC 커넥터 등을 뽑지 마십시오.
+
+- AC/DC 전원은 주변부와 접점 (Ground)이 잡혀 있어야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/overview_cbox_io
+4.7 로봇 컨트롤 박스 I/O 개요
+
+# 로봇 컨트롤 박스 I/O 개요
+
+외부의 다른 장비를 로봇 컨트롤 박스와 연결하려면 로봇 컨트롤 박스 안에 있는 I/O와 해당 장비를 연결합니다.
+
+로봇 컨트롤 박스의 I/O는 매우 유연하므로 릴레이, PLC, 비상 정지 버튼 등 다양한 장비와 연결하여 사용할 수 있습니다.
+
+로봇 컨트롤 박스 내부의 전기 인터페이스 레이아웃은 다음과 같습니다.
+
+[그림]
+
+컨트롤 박스에서 제공하는 전원과 디지털 I/O의 사양은 다음과 같습니다.
+
+모든 디지털 I/O는 IEC 61131-2 규격에 호환됩니다.
+
+- IEC 61131-2: 프로그래머블 컨트롤러를 위한 IEC 표준
+
+| 터미널 | 매개변수 | 최소 | 형식 | 최대 | 단위 |
+| 디지털 출력 |
+| [ DOx ] | 전류 | 0 | - | 1 | A |
+| [ DOx ] | 전압 강하 | 0 | - | 0.5 | V |
+| [ DOx ] | 누설 전류 | 0 | - | 0.1 | mA |
+| [ DOx ] | 장치 형태 | - | PNP | - | Type |
+| [ DOx ] | IEC 61131-2 | - | 1A | - | Type |
+| 디지털 입력 |
+| [ DIx ] | 전압 | -3 | - | 30 | V |
+| [ DIx ] | OFF 범위 | -3 | - | 5 | V |
+| [ DIx ] | ON 범위 | 11 | - | 30 | V |
+| [ DIx ] | 전류 (11-30V) | 2 | - | 15 | mA |
+| [ DIx ] | 장치 형태 | - | PNP+ | - | Type |
+| [ DIx ] | IEC 61131-2 | - | 1 | - | Type |
+
+주의
+
+- I/O 배선 체결 시, 컨트롤 박스 전원을 끄고 I/O 커넥터에 미리 작업하도록 합니다.
+
+- 사용자의 부주의(24V 전원 쇼트 및 잘못된 배선 등)로 인한 제품 손상은 제품의 무상 보증을 받으실 수 없습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_safety_input
+4.8 안전 입력 구성
+
+# 안전 입력 구성
+
+사용시 안전을 위해, 안전과 관련된 모든 I/O는 중복으로 구성해야 합니다. 안전 장치 및 장비는 2장 안전 및 4장 설치의 지시 사항을 준수하여 설치해야 합니다. 안전 입력에는 안전 보호 정지가 있습니다. 비상 정지 입력은 로봇의 비상 정지를 위한 것이며, 안전 보호 정지 입력은 로봇의 모든 안전 등급 보호를 위한 것입니다.
+
+경고
+
+- 안전 PLC 가 아닌 PLC 에는 절대로 안전 신호를 연결하지 않습니다.
+
+- 해당 경고를 따르지 않으면, 안전 정지 기능이 정상적으로 작동되지 않을 수 있으므로 심각한 부상 또는 사망에 이를 수 있습니다.
+
+- 안전 신호와 일반 I/O 신호는 분리되어야 합니다.
+
+주의
+
+- 모든 안전 등급의 입출력은 이중화 되어 있습니다.
+
+- 해당 채널을 분리하여 신호 장애로 안전 기능이 작동되지 않도록 하여야 합니다.
+
+- 안전 기능은 로봇을 설치하기 전, 반드시 확인을 해야 합니다. 또한 해당 기능은 정기적으로 이상유무를 점검해야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_safety_input_items/initial_safety_configuration
+4.8.1 초기 안전 구성
+
+# 초기 안전 구성
+
+로봇은 초기 안전 구성이 기본 값으로 설정이 되어 배송이 되므로 추가 설정 없이 구성할 수 있습니다. 초기 안전 구성은 다음과 같습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_safety_input_items/safety_protection_stop_and_automatic_restart
+4.8.2 안전 보호 정지 및 자동 재시작
+
+# 안전 보호 정지 및 자동 재시작
+
+기본적인 안전 보호 정지 장치의 예로 도어가 열릴 경우 로봇을 정지하는 도어 스위치가 있습니다. 해당 기능을 구성하는 방법은 다음과 같습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_safety_input_items/enabling_device_input_option
+4.8.3 Enabling Device 입력(Option)
+
+# Enabling Device 입력(Option)
+
+사용자는 3위치 활성화 스위치를 사용하여 활성화 장치 입력 인터페이스를 연결할 수 있습니다.
+
+3 위치 활성화 스위치가 작동 위치(중간 위치)에 있을 때 로봇이 움직이기 시작하며, 사용자가 3 위치 활성화 스위치를 놓거나 누를 때 3 위치 활성화 스위치는 비작동 위치에 있고 로봇 팔은 움직이지 않습니다.
+
+제조사는 Enabling Device를 제공하지 않으며, 사용자가 Enabling Device를 사용하고자 하는 경우에 옵션으로 사용할 수 있습니다. 해당 기능을 구성하는 방법은 다음과 같습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_dio
+4.9 범용 디지털 I/O구성
+
+# 범용 디지털 I/O구성
+
+모든 Digital I/O는 범용 디지털 I/O로 사용할 수 있습니다. 외부 다른 장비를 로봇과 함께 사용하기 원한다면 로봇 컨트롤 박스에 있는 I/O와 해당 장비를 연결해야 합니다.
+
+범용 디지털 I/O는 릴레이와 같은 장비 또는 PLC 시스템을 구성하는데 사용할 수 있습니다.
+
+이와 같은 구성에서는 프로그램이 구동 중이 아니라면, 출력을 항상 LOW로 유지합니다. 다음 하위 항목들은 예를 보여주고 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_dio_items/electric_load_control_with_digital_output
+4.9.1 디지털 출력으로 부하 제어
+
+# 디지털 출력으로 부하 제어
+
+디지털 출력으로 부하를 제어할 수 있는 방법입니다. 구성 방법은 다음과 같습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_dio_items/control_of_digital_input_with_a_button
+4.9.2 버튼을 이용한 디지털 입력 제어
+
+# 버튼을 이용한 디지털 입력 제어
+
+디지털 입력에 간단한 버튼을 연결하는 방법입니다. 구성 방법은 다음과 같습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_dio_items/communication_with_other_system_or_plc
+4.9.3 다른 장비 또는 PLC와 통신
+
+# 다른 장비 또는 PLC와 통신
+
+공통 GND를 사용하고, 장비가 PNP를 지원하면, 디지털 I/O를 다른 장비와 통신하도록 구성할 수 있습니다. 구성 방법은 다음과 같습니다.
+
+[그림]
+
+[TIP]
+자세한 기술 사양과 결선 예시는 부록 D에 표기 되어 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_aio
+4.10 범용 아날로그 I/O구성
+
+# 범용 아날로그 I/O구성
+
+높은 신뢰성을 위하여 다음과 같은 방법을 권장합니다.
+
+- I/O에 가장 가까운 아날로그 GND를 사용합니다.
+- 장비 및 로봇 컨트롤 박스는 동일한 GND를 사용합니다. 아날로그 I/O는 로봇 컨트롤 박스에서 절연되지 않습니다.
+- 쉴드 또는 트위스트 페어 처리된 케이블을 사용합니다. Power(J12) 터미널의 GND 쉴드에 연결합니다.
+
+| 터미널 | 매개변수 | 최소 | 형식 | 최대 | 단위 |
+| 전압모드 입력 |
+| AIx - AG | 전압 | 0 | - | 10 | V |
+| AIx - AG | 분해능 | - | 16 | - | 비트 |
+| 전압모드 출력 |
+| AOx – AG | 전압 | 0 | - | 10 | V |
+| AOx – AG | 분해능 | - | 16 | - | 비트 |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_aio_items/analog_output
+4.10.1 아날로그 출력
+
+# 아날로그 출력
+
+아날로그 출력을 컨베이어 벨트의 속도 컨트롤 입력으로 사용할 수 있습니다. 구성 방법은 다음과 같습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_aio_items/analog_input
+4.10.2 아날로그 입력
+
+# 아날로그 입력
+
+아날로그 센서의 출력 값을 아날로그 입력으로 사용할 수 있습니다. 구성 방법은 다음과 같습니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_aio_items/lcd_status_display
+4.10.3 LCD 상태 표시창 설명
+
+# LCD 상태 표시창 설명
+
+[그림]
+
+1. 알림 박스(1): 시스템 상태에 관한 알림 박스입니다.
+
+- Please Wait: 컨트롤 박스 내부 PC가 준비가 되지 않았음을 나타냅니다.
+
+- default: 컨트롤 박스 내부 PC가 준비가 끝났음을 나타냅니다.
+2. 알림 박스(2): 로봇 동작 및 상태에 관한 알림 박스입니다.
+3. 동작 아이콘:
+브레이크 잠김( [그림] ) 또는
+해제( [그림] ) 상태,
+재생( [그림] ) 또는
+정지( [그림] ) 상태,
+충돌( [그림] ) 또는
+안전( [그림] )
+상태를 나타냅니다.
+
+4. 전력 사용량: 와트(W) 단위의 총 전력 사용량을 나타냅니다.
+5. 시스템 버전 정보: 시스템 버전 정보입니다.

@@ -1,0 +1,659 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/thread_function
+8.3.12 Función Thread
+
+# Función Thread
+
+[Figura]
+
+Función Thread. Los elementos subordinados de Thread se ejecutan en paralelo con el programa principal. No obstante, no pueden incluirse en él comandos de movimiento del robot.
+
+[Figura]
+
+Como en la figura anterior, la función Thread se dispone en paralelo con el programa principal.
+
+- Los Thread no se repiten automáticamente. Para que se repitan, debe utilizarse la función Repeat dentro del Thread.
+
+Por ejemplo, para que un Thread se repita cada 1 segundo, incluya en él una sentencia Repeat (opción infinita) y, dentro de ella, wait(1 sec).
+- Se admiten hasta 4 Thread.
+- La función Thread solo funciona en el programa de nivel superior. Si un subprograma llamado mediante Sub.P utiliza Thread, no funcionará correctamente.
+
+Los tipos de Thread son los siguientes.
+
+- Thread normal : se detiene también con las pausas intencionadas del usuario, las alarmas, la detección de colisiones, etc.
+- Thread sin parada : solo se detiene al detectarse una colisión.
+- Thread sin parada 2 : no se detiene hasta que finaliza el programa.
+- Thread normal de evento : Thread normal que se ejecuta mediante la función de llamada a un Thread de evento desde el programa principal.
+- Thread sin parada de evento : Thread sin parada que se ejecuta mediante la función de llamada a un Thread de evento desde el programa principal.
+
+[Figura]
+
+Como en la figura anterior, los Thread de evento empiezan a ejecutarse cuando se utiliza en el programa principal la función de llamada a un Thread de evento.
+
+A continuación se muestra la función Thread insertada en un proyecto real. En este ejemplo se han insertado 2 Thread.
+
+[Figura]
+
+PRECAUCIÓN
+
+- Para garantizar la estabilidad del programa, no se recomienda utilizar Thread en los programas llamados mediante Sub.P, sino solo en el proyecto principal.
+
+- Los comandos de movimiento del robot, como Move o Circle, no pueden incluirse dentro de un Thread.
+
+- Al utilizar las funciones Pause (pausa) o Alarm, se ponen en pausa tanto el programa principal como los Thread. Al finalizar el programa principal, finalizan también los Thread.
+
+## 1. Descripción detallada
+
+### 1.1 Thread y Event Thread Call
+
+[Figura: Función Thread]
+
+[Figura: Función Thread]
+
+Hay dos formas de implementar un Thread en un programa:
+
+Thread y Event Thread Call.
+
+Ambas funcionan en paralelo con el programa principal, comprendido entre Begin y End.
+
+Thread empieza a funcionar en cuanto se ejecuta el programa principal, y Event Thread Call, cuando se le llama desde el programa principal.
+
+En un programa pueden utilizarse hasta 4 Thread.
+
+Los modos de uso se clasifican de la siguiente manera.
+
+### 1.2 Tipos según el modo de parada
+
+1. Primero, el Thread que se detiene cuando se detecta una colisión o se pone en pausa el programa (General Thread).
+2. Segundo, el Thread que solo se detiene cuando se detecta una colisión (Non-Stop Thread).
+3. Tercero, el Thread que sigue funcionando independientemente de la detección de colisiones o de la pausa del programa (Non-Stop Thread2).
+
+[Figura: Función Thread]
+
+### 1.3 Llamada a Event Thread
+
+Event General Thread funciona cuando se le llama.
+
+Cada Call Event Thread tiene un número, que corresponde al orden de los Event General Thread.
+
+### 1.4 Comandos que no pueden utilizarse en un Thread
+
+PRECAUCIÓN
+
+- En un Thread no pueden utilizarse comandos Move.
+Esto se debe a que no es lógicamente válido ordenar un Move desde un Thread mientras se ejecuta un Move en el programa principal.
+
+[Figura: Función Thread]
+
+Ejemplo 1018
+
+## 2. Paso a paso: ejecutar tareas a la vez que el programa principal
+
+Se ejecutan los distintos tipos de Thread descritos anteriormente y se comprueba cómo funcionan junto con el programa principal.
+
+### 2.1 Thread
+
+[Figura: Vídeo de Thread]
+
+### 2.2 General Thread
+
+[Figura: Vídeo de General Thread]
+
+### 2.3 Event Thread / Call Event Thread
+
+[Figura: Vídeo de Event Thread/Call Event Thread]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_thread).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/sub_p_sub_program_function
+8.3.13 Función Sub.P (subrutina)
+
+# Función Sub.P (subrutina)
+
+[Figura]
+
+Función que inserta en el documento actual, en forma editable, otro archivo de programa (archivo de enseñanza) creado previamente.
+
+‘Llamar a un subprograma’ se limita a llamar a otro programa, mientras que ‘Copiar el contenido de los comandos’ copia los comandos de otro programa y los añade al programa principal.
+
+‘Llamar cambiando de programa’ hace que, en el momento de la llamada, la ventana cambie al subprograma y este se ejecute.
+
+[Figura]
+
+Cree un archivo con el nombre “sample_prog”, como se muestra a continuación.
+
+[Figura]
+
+Ejemplo 1) Cargar sample_prog en un programa nuevo con la función de llamar a un subprograma.
+
+[Figura]
+
+Ejemplo 2) Cargar sample_prog en un programa nuevo con la función de copiar el contenido de los comandos.
+
+[Figura]
+
+Ejemplo 3) Cargar sample_prog en un programa nuevo con la función de llamar cambiando de programa.
+
+[Figura]
+
+Si se carga con la función de llamar a un subprograma, como en el ejemplo 1), el proyecto se ejecuta, pero no puede modificarse desde el programa superior.
+
+Además, si se modifica el subproyecto cargado, cambia también el funcionamiento del programa superior.
+
+Si se carga con la función de copiar el contenido de los comandos, como en el ejemplo 2), el contenido puede modificarse en el programa superior.
+
+Una vez copiado, el contenido no cambia aunque se modifique el subprograma original.
+
+Si se carga con la función de llamar **cambiando de programa**, como en el ejemplo 3), puede especificarse si se ejecuta el subprograma y el número de repeticiones; la UI entra en el subprograma y muestra el código que se está ejecutando.
+
+PRECAUCIÓN
+
+- Los subproyectos a los que se llama con la función Sub.P desde el proyecto actual pueden verse, pero no modificarse. Para modificarlos, hay que abrir ese proyecto por separado.
+
+- La función Sub.P admite llamadas de hasta 10 niveles de profundidad; no se recomienda crear árboles de enseñanza con llamadas recursivas.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control
+8.4 Funciones de control de E/S
+
+# Funciones de control de E/S
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function
+8.4.1 Función D.Out (salida digital)
+
+# Función D.Out (salida digital)
+
+[Figura]
+
+Comando que controla las salidas digitales (Digital output) de la caja de control. Emite la señal seleccionada por el puerto elegido de entre los 16 disponibles (n.º 0~15). Cada puerto puede configurarse de 3 formas: señal High, señal Low o Bypass.
+
+Al añadir la función D.Out al programa y hacer clic en ella, aparece la siguiente ventana emergente.
+
+[Figura]
+
+① Selecciona la función específica de D.Out.
+
+② Muestra el estado actual de los Digital Out de la caja de control.
+
+③ Permite seleccionar la configuración deseada. Con el botón de alternancia de 3 posiciones puede seleccionarse Bypass, Low o High.
+
+- Bypass : mantiene el estado anterior de la señal de salida (gris).
+- Low : configura la señal de salida en Low level (rojo).
+- High : configura la señal de salida en High level (verde).
+
+④ Emite una vista previa de la configuración seleccionada en el n.º 3.
+
+⑤ Configura la función D.Out con los valores seleccionados en el n.º 3.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/concept
+Concepto
+
+# Concepto
+
+La combinación de bits (Bit Combination) se utiliza para aumentar el número de bifurcaciones de las señales.
+
+Si las señales digitales se utilizan en modo 1:1, el número de señales que puede intercambiar el sistema está limitado por el número de puertos digitales.
+
+En cambio, con la combinación de bits, basada en el sistema binario, pueden intercambiarse muchas más señales.
+
+Por ejemplo, con 4 puertos de salida, la correspondencia de señales 1:1 solo permite intercambiar 4 señales en total. Con la combinación de bits pueden intercambiarse 16 (= 2⁴).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/read_bit_combination_signal
+Lectura de una digital Bit-Combination signal
+
+# Lectura de una digital Bit-Combination signal
+
+Supongamos, por ejemplo, que se utilizan 4 puertos de entrada, de la entrada digital 0 a la 3.
+
+Con señales en modo 1:1 solo pueden crearse 4 bifurcaciones del programa en total.
+
+[Figura: Lectura de una digital Bit-Combination signal]
+
+Para crear más bifurcaciones con 4 puertos de entrada, puede utilizarse la combinación de bits.
+
+En este caso, la sentencia [if] puede escribirse de la siguiente manera.
+
+[Figura: Lectura de una digital Bit-Combination signal]
+
+Sin embargo, al escribir así la sentencia if, hay que introducir mucho contenido.
+
+Además, pueden producirse errores al introducirlo, y modificar después el programa puede resultar poco eficiente.
+
+Para reducir estos inconvenientes, se ofrecen variables del sistema con el formato **SD_BIT_#_#**.
+
+El primer número es la entrada digital en la que empieza la lectura de la combinación de bits, y el segundo, la última entrada digital que se lee.
+
+Por ejemplo, **SD_BIT_0_3** es una variable que lee las entradas digitales 0 a 3 y guarda el resultado de la combinación de bits.
+
+Los nombres de variable disponibles son los siguientes.
+
+| Variable | Range |
+| SD_BIT_0_3 | 0 ~ 15 |
+| SD_BIT_0_7 | 0 ~ 255 |
+| SD_BIT_0_11 | 0 ~ 4095 |
+| SD_BIT_0_15 | 0 ~ 65535 |
+| SD_BIT_4_7 | 0 ~ 15 |
+| SD_BIT_8_11 | 0 ~ 15 |
+| SD_BIT_12_15 | 0 ~ 15 |
+
+En el siguiente ejemplo se combinan los bits de los puertos de entrada digital 0 a 3 y, si el resultado es 6, se genera una alarma.
+
+[Figura: Lectura de una digital Bit-Combination signal]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/write_bit_combination_signal
+Escritura de una digital Bit-Combination signal
+
+# Escritura de una digital Bit-Combination signal
+
+Al igual que las entradas digitales, las salidas digitales permiten tratar diversos casos mediante la combinación de bits.
+
+[Figura: Escritura de una digital Bit-Combination signal]
+
+Si se utiliza la salida individual, hay que hacer clic una a una en las salidas de la combinación deseada, como en la figura anterior.
+
+[Bit Combination] es una función subordinada de [D.out] que permite utilizar con eficiencia las salidas digitales por combinación de bits.
+
+[Figura: Escritura de una digital Bit-Combination signal]
+
+Con esta función es fácil crear salidas por combinación de bits.
+
+[Figura: Escritura de una digital Bit-Combination signal]
+
+Ejemplo 1008
+
+## 1. Paso a paso: emitir una señal por combinación de bits
+
+Ejecute el programa creado con la configuración anterior y compruebe que el valor introducido se emite como combinación de bits.
+
+[Figura: Vídeo de escritura de una digital Bit-Combination signal]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_bit_combination).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/general_output
+Salida individual
+
+# Salida individual
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas, configure la señal de destino como en la figura anterior y pulse el botón de vista previa; la caja de control emite la señal de salida Digital, como se muestra a continuación.
+
+Puede verse que ha cambiado la señal actual, en la parte derecha de la siguiente figura.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/bit_combination
+Salida por combinación de bits
+
+# Salida por combinación de bits
+
+Seleccione el puerto inicial y el final e introduzca el valor de destino para emitir salidas Digital como combinación de bits.
+
+El puerto inicial y el final representan las posiciones de los bits. Por ejemplo, si el puerto inicial es el 0 y el final es el 3, equivale a una señal de 4 bits.
+
+Al introducir un número decimal como valor de destino, este se convierte en binario y se activan los puertos correspondientes.
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas, configure la señal de destino como en la siguiente figura y pulse el botón de vista previa; la caja de control emite la señal de salida Digital, como se muestra a continuación.
+
+[Figura]
+
+Si en las opciones se elige el sentido directo, como en la figura anterior, el puerto 0 es el LSB y el puerto 7 es el MSB; 100 en binario es 0110 0100, por lo que los puertos 2, 5 y 6 pasan a HIGH.
+
+Si, por el contrario, se elige el sentido inverso, el puerto 0 es el MSB y el puerto 7 es el LSB, por lo que los puertos 1, 2 y 5 pasan a HIGH.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/signal_toggle
+Conmutación de señal
+
+# Conmutación de señal
+
+Invierte el valor de salida: las señales High pasan a Low y las señales Low pasan a High.
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas, configure la señal de destino como en la figura anterior (las señales de conmutación se muestran en azul) y pulse el botón de vista previa; la caja de control emite la señal de salida Digital en modo Toggle, como en la siguiente figura.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/whole_port_control
+Salida de todas las señales
+
+# Salida de todas las señales
+
+Permite cambiar a High/Low las señales de todos los puertos de salida a la vez.
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas, configure la señal de destino como en la figura anterior y pulse el botón de vista previa; la caja de control emite la señal de salida Digital, como se muestra a continuación.
+
+Puede comprobarse que la señal actual ha cambiado, como en la siguiente figura.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/unit_pulse_shot
+Salida de pulso unitario
+
+# Salida de pulso unitario
+
+Seleccione el puerto que desea utilizar e introduzca en T1~T3 un tiempo de entre 0~3 segundos; se emite una señal de pulso unitario según los tiempos introducidos.
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas, configure la señal de destino como en la figura anterior y pulse el botón de vista previa; la caja de control emite la señal de salida Digital, como se muestra a continuación.
+
+[Figura]
+
+Si se configuran T1 en 2 segundos, T2 en 3 segundos y T3 en 2 segundos y se pulsa la vista previa, se genera un pulso con esos tiempos.
+
+Con el modo de pulso normal se configuran sucesivamente los periodos de las señales LOW-HIGH-LOW, como en la forma de pulso de la derecha de la figura anterior; con el modo invertido, la señal se invierte y se configuran como HIGH-LOW-HIGH.
+
+Tanto el pulso normal como el invertido tienen su propio modo Non-Block, que ejecuta la siguiente sentencia en paralelo.
+
+Es decir, si no se utiliza el modo Non-Block, el programa permanece en la sentencia de salida de pulso unitario durante el periodo configurado; con el modo Non-Block, se ejecuta la siguiente sentencia mientras se emite el pulso.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/pulse_width_modulation_pwm
+Modulación por ancho de pulso (PWM)
+
+# Modulación por ancho de pulso (PWM)
+
+Función de salida PWM (Pulse Width Modulation). Al introducir la frecuencia y el ciclo de trabajo del pulso PWM, se emite una señal PWM por el puerto de salida digital.
+
+Ejemplo 1) de PWM
+
+[Figura]
+
+[Figura]
+
+Ejemplo 2) de PWM
+
+[Figura]
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/condition_based_out
+Salida basada en condiciones
+
+# Salida basada en condiciones
+
+Además de la función D.Out, también puede crearse un comando de salida Digital con la función Script, como se muestra a continuación.
+
+[Figura]
+
+※ Función Script: manual_digital_out(número de puerto, nivel de salida)
+
+[Figura]
+
+PRECAUCIÓN
+
+- Si se ha asignado una función especial a un puerto de salida Digital en Setup-I/O, ese puerto no puede utilizarse con la función D.Out.
+
+- Los puertos asignados a funciones especiales se muestran en amarillo en la ventana D.Out.
+
+- Con la función Memo, en la parte superior derecha de la ventana D.Out, puede añadirse una nota sobre la configuración.
+
+- Antes de utilizar las salidas Digital, se recomienda informarse bien de las características eléctricas de los puertos de salida digital indicadas por el fabricante.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/example_5001_bit_comb_program_op
+Ejemplo 5001. Bit Comb. Program Op.
+
+# Ejemplo 5001. Bit Comb. Program Op.
+
+## 1. Descripción detallada
+
+### 1.1 Concepto de la tarea
+
+- La tarea consiste en recoger el vaso indicado de entre tres y colocarlo en la posición de descarga.
+- La pinza está conectada a [salida digital 4].
+- El PLC transmite el número del vaso que debe recogerse mediante [combinación de bits de las entradas digitales 0~3].
+- Cuando el PLC envía una señal a la entrada digital 4 del robot, este combina los bits de las entradas digitales 0~3 para reconocer el número del vaso.
+- A continuación, devuelve al PLC el número recibido por las salidas digitales 0~3 y realiza la tarea.
+- Al terminar la tarea, vuelve a poner en 0 las salidas digitales 0~3 para comunicar al PLC que ha finalizado.
+
+[Figura: Ejemplo 5001. Bit Comb. Program Op.]
+
+### 1.2 Secuencia de señales entre el PLC y el robot
+
+| Orden | PLC | ROBOT |
+|---|---|---|
+| 1 | Enviar el número del vaso (combinación de bits) | |
+| 2 | Activar la señal de número de vaso preparado (D.In 4 del robot) | |
+| 3 | | Esperar la señal D.In 4 |
+| 4 | | Leer la combinación de bits (D.In 0~3) |
+| 5 | | Devolver el valor de la combinación de bits por D.Out 0~3 |
+| 6 | Inicializar la señal D.In 4 del robot | |
+| 7 | Inicializar las señales D.In 0~3 del robot | Movimiento del robot |
+| 8 | | Inicializar D.Out 0~3 |
+| 9 | Volver al principio | Volver al principio |
+
+Ejemplo 5001
+
+## 2. Paso a paso: mover el vaso cuyo número indica el PLC
+
+La secuencia de señales anterior, trasladada a un programa, es la siguiente.
+
+[Figura: Ejemplo 5001. Bit Comb. Program Op.]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/bit_comb_program_operation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/an_out_analog_out_function
+8.4.2 Función An.Out (salida analógica)
+
+# Función An.Out (salida analógica)
+
+[Figura]
+
+Comando que controla las salidas analógicas (Analog output) de la caja de control. Emite la tensión seleccionada por el puerto elegido de entre los 4 puertos analógicos (n.º 0~3).
+
+Cada puerto puede emitir una tensión de 0~10 V. Al añadir la función An.Out al programa y hacer clic en ella, aparece la siguiente ventana emergente.
+
+[Figura]
+
+① Permite configurar las funciones de An.Out.
+
+② Muestra el estado actual de los Analog Out de la caja de control.
+
+③ Configura si se mantiene la tensión de salida anterior. Marque la casilla e introduzca la tensión deseada, de 0~10V, para configurarla.
+
+④ Emite una vista previa de la configuración seleccionada en el n.º 3.
+
+⑤ Configura la función An.Out con los valores seleccionados en el n.º 3.
+
+## 1. Salida analógica individual
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas, configure Target Signal (señal de destino) como en la figura anterior y pulse el botón Preview (vista previa); la caja de control emite la señal de salida Analog, como se muestra a continuación. Puede verse que ha cambiado Current Signal, en la parte izquierda de la siguiente figura.
+
+## 2. Salida analógica basada en la velocidad
+
+[Figura]
+
+Configura una salida analógica basada en la velocidad en el canal de salida analógica correspondiente al número de canal.
+
+Si On/Off se configura en On, cuando la velocidad del TCP es inferior a la configurada en Speed Low se emite la tensión configurada en Voltage_1; cuando la velocidad del TCP es superior a Speed Low e inferior a Speed High, la tensión de salida aumenta en proporción a la velocidad del TCP hasta la tensión configurada en Voltage_2.
+
+La tensión de salida, que aumenta en proporción a la velocidad del TCP, está limitada a la tensión configurada en Voltage_2.
+
+Además de la función An.Out, también puede crearse un comando de salida Analog con la función Script, como se muestra a continuación.
+
+※ Función Script: manual_analog_out(número de puerto, tensión de salida)
+
+[Figura]
+
+PRECAUCIÓN
+
+- Con la función Memo, en la parte superior derecha de la ventana An.Out, puede añadirse una nota sobre la configuración.
+
+- Antes de utilizar las salidas Analog, infórmese bien de las características eléctricas de los puertos de salida analógica indicadas por el fabricante.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/tool_out_function
+8.4.3 Función Tool.Out (salida de la herramienta)
+
+# Función Tool.Out (salida de la herramienta)
+
+[Figura]
+
+La brida de herramienta dispone de 2 salidas digitales. Permite especificar la señal de las 2 salidas digitales.
+
+También permite ajustar el nivel de tensión de salida de la brida de herramienta (0V, 12V o 24V).
+
+Al añadir la función Tool al programa y hacer clic en ella, aparece la siguiente ventana emergente.
+
+[Figura]
+
+① Muestra el estado actual de las salidas de la brida de herramienta, en el extremo del robot.
+
+② Configura la tensión de salida y las salidas digitales deseadas. La tensión de salida se selecciona entre Bypass, 0V, 12V y 24V. Las salidas digitales se seleccionan entre Bypass, Low y High con el botón de alternancia de 3 posiciones.
+
+③ Emite una vista previa de la configuración seleccionada en el n.º 2.
+
+④ Configura la función Tool con los valores seleccionados en el n.º 2.
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas y el robot activado, configure Target Signal (señal de destino) como en la figura anterior y pulse el botón Preview (vista previa); se emite la señal de salida de la brida de herramienta, como se muestra a continuación. Puede verse que ha cambiado Current Signal, en la parte izquierda de la siguiente figura.
+
+[Figura]
+
+PRECAUCIÓN
+
+- Con la función Memo, en la parte superior izquierda de la ventana de salida de la herramienta, puede añadirse una nota sobre la configuración.
+
+- Antes de utilizar las salidas de la brida de herramienta, infórmese bien de las características eléctricas de los puertos indicadas por el fabricante.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/extension_board_i_o_extend_function
+8.4.4 Función I/O Extend (expansión de E/S)
+
+# Función I/O Extend (expansión de E/S)
+
+[Figura]
+
+[Figura]
+[Figura]
+
+Función que controla las salidas digitales/analógicas cuando se utiliza un módulo de expansión de E/S adquirido por separado. Se utiliza igual que D.Out y An.Out.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication
+8.5 Funciones de comunicación
+
+# Funciones de comunicación
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/rs485_function
+8.5.1 Función de comunicación serie (RS485)
+
+# Función de comunicación serie (RS485)
+
+[Figura]
+
+Función para la salida RS485 a través de la brida de herramienta. La salida puede ser en modo ASCII (Ascii) o en modo hexadecimal (hex).
+
+Desde la tablet de la UI solo se admite RS485 Tx. La comunicación configurada puede enviarse a modo de prueba con el botón Preview, a la derecha de la ventana emergente.
+
+     [Figura]
+
+    [ ASCII mode ]
+
+     [Figura]
+
+    [ HEX mode ]
+
+La velocidad de comunicación (Baud Rate) y los demás parámetros (Parity bit, Stop bit) de RS485 se configuran en el menú Setup-serial.
+
+También pueden configurarse con la opción Set-Serial_Configuration en la parte superior del proyecto.
+
+Para utilizar la comunicación serie en la caja (Box side), conecte al puerto USB un dispositivo USB-Serial (RS232/422/485) comercial.
+
+## 1. Descripción detallada
+
+**Funciones utilizadas:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Funciones para intercambiar datos
+
+[Figura: Función de comunicación serie (RS485)]
+
+El usuario puede enviar y recibir datos con UI Script.
+
+La función "get_box_serial_str()" recibe datos ASCII por el puerto serie de la caja.
+
+Los datos ASCII deben tener el siguiente formato.
+
+:RBS(**data**)@
+
+Ej.) Si los datos son "**1234**"
+
+Datos ASCII enviados : ":RBS**1234**@"
+
+Datos ASCII recibidos : "**1234**"
+
+La función "box_serial_write()" envía datos ASCII por el puerto serie de la caja.
+
+### 1.2 Comprobación de la configuración serie
+
+[Figura: Función de comunicación serie (RS485)]
+
+El usuario puede comprobar y modificar la configuración serie en Setup › Socket/Serial › Control Box.
+
+Ejemplo 3011
+
+## 2. Paso a paso: intercambiar cadenas por el puerto serie
+
+Se realizan 2 ejemplos que utilizan las dos funciones anteriores.
+
+### 2.1 Ejemplo 1: recibir una cadena y enviar un número
+
+En este programa, la caja de control recibe la cadena enviada por un dispositivo externo y envía cada segundo un número que aumenta de uno en uno.
+
+[Figura: Función de comunicación serie (RS485)]
+
+1. Con Assign, cree la variable received_data, para guardar la cadena recibida, y cnt, el número que se enviará (valor inicial 0).
+2. Añada un Wait de 1 segundo dentro de Repeat.
+3. Con Script, guarde en received_data el valor recibido con get_box_serial_str().
+4. Con Script, envíe cnt mediante box_serial_write(). El número se convierte en cadena con to_str().
+5. Con Script, aumente cnt en 1.
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 Ejemplo 2: mover el robot con los valores recibidos
+
+[Figura: Función de comunicación serie (RS485)]
+
+El usuario puede enviar y recibir datos con UI Script.
+
+La función "get_box_serial_str()" recibe datos ASCII por el puerto serie de la caja.
+
+Los datos ASCII deben tener el siguiente formato.
+
+:RBS(**data**)@
+
+Ej.) Si los datos son "**1234**"
+
+Datos ASCII enviados : ":RBS**1234**@"
+
+Datos ASCII recibidos : "**1234**"
+
+La función "box_serial_write()" envía datos ASCII por el puerto serie de la caja.
+
+El siguiente vídeo muestra un programa que, con las mismas funciones, recibe 6 valores de articulación y mueve el robot con Move J. Si no se reciben 6 valores, se muestra una alarma.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).

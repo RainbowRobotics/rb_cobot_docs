@@ -1,0 +1,22 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_security_items/communication_security
+
+# Communication Security
+
+In Chapter 1, the ports required for security are ports **5000 and 5001.**
+
+This is because the rest of the data ports are used only if the user has to explicitly use that function.
+
+Since ports 5000 and 5001 are always open ports, user can configure network security in the following two ways.
+
+## 1. Block ports 5000/5001 from router/hub level to robot system
+
+- This is the simplest and surest way.
+- This is a method of blocking ports at the router level that relays the internal network and external network of the automation system. (Block port forwarding)
+- This is a method that blocks the 5000/5001 ports coming from the outside.
+
+[Figure]
+
+## 2. Block access through software key/grammar
+
+- Even if the port is not blocked in the same way as in 1) above, a prescribed key and grammar are required to receive control/data through the 5000/5001 port.
+- Through this, if an unauthorized key or unspecified grammar is accessed from the outside, the robot stops working and the communication does not affect the system.

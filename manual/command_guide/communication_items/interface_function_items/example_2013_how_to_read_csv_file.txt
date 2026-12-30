@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/example_2013_how_to_read_csv_file
+
+# Example 2013. How to read CSV FILE
+
+**Features used:** Make › Interface › Device Type(CSV File)
+
+## 1. Details
+
+### 1.1 Where to put the CSV file
+
+CSV file location: Galaxy › Android › data › com.rainbow.cobot › files › work
+
+[Figure: Settings screen]
+
+CAUTION
+
+The CSV file must be in the work folder.
+
+### 1.2 Read numbers: Read Variable
+
+Make › Interface › Device Type(CSV File) › Function(Read Variable)
+
+[Figure: CSV File – Read Variable screen]
+
+- Enter the name of the CSV file in File Name. (Ex: "csv_file")
+- Specify the cell to read with Row and Column. Row and column numbers start at 0.
+- In Variable name to store, specify the variable (var_csv) that saves the value.
+
+[Figure: CSV File – Read Variable screen]
+
+### 1.3 Read strings: Read String
+
+Make › Interface › Device Type(CSV File) › Function(String Variable)
+
+[Figure: CSV File – Read String screen]
+
+[Figure: CSV File – Read String screen]
+
+Example 2013
+
+## 2. Try it: Move the robot with values read from a CSV file
+
+Split the string you read above into 6 joint values and use them to move the robot.
+
+[Figure: Example screen]
+
+Read the string saved in one cell of the CSV file into str_csv, then split it into the array arr_csv with the script str_parse(str_csv, "S", "E", ",") and use it as the joint values of Move J.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_read_csv_file).

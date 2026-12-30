@@ -1,0 +1,171 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server_items/example_modbus_tcp_using_q_series
+
+# Beispiel: Modbus TCP mit der Q-Serie
+
+**Verwendete Funktionen:** Modbus TCP (CPU der Mitsubishi-Q-Serie mit integriertem Ethernet-Anschluss – Q03UDVCPU)
+
+Diese Seite erklärt, wie Sie über die Funktion Predefined Protocol einer CPU mit integriertem Ethernet-Anschluss (Q03UDVCPU) per MODBUS/TCP mit dem RB-System kommunizieren. Für SPS-Einstellungen und Kontaktplan wird GX Works2 verwendet.
+
+Beispiel
+
+## 1. Schritt für Schritt: Über Modbus TCP mit einer SPS der Q-Serie kommunizieren
+
+Stellen Sie in der SPS Kommunikationsprotokoll und Ethernet-Anschluss ein, erstellen Sie den Kontaktplan und lesen und schreiben Sie dann Daten im RB-System.
+
+### 1.1 Predefined Protocol erstellen (GX Works2)
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+1. Klicken Sie auf 'Tool'.
+2. Klicken Sie auf 'Predefined Protocol Support Function' > 'Built-in Ethernet'.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+3. Klicken Sie auf 'New'.
+4. Klicken Sie auf 'Add'.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+5. Wählen Sie unter Model 'MODBUS/TCP'.
+6. Wählen Sie unter Protocol Name die gewünschte Function.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+7. Fügen Sie so viele Functions wie benötigt hinzu und klicken Sie dann auf 'Variable Unset'.
+8. Klicken Sie auf 'Variable Unset error'.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+9. Geben Sie den zu verwendenden Operanden ein.
+10. Wiederholen Sie die obige Einstellung für jedes Variable Unset.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+11. Klicken Sie auf Tool > Setting Device List, um die eingestellten Operanden wie unten gezeigt zu prüfen.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+12. Klicken Sie auf 'Write to Module'.
+13. Klicken Sie auf 'Execute'.
+
+### 1.2 Integrierten Ethernet-Anschluss einstellen (GX Works2)
+
+[Abbildung: Bildschirm Integrierten Ethernet-Anschluss einstellen (GX Works2)]
+
+1. Doppelklicken Sie auf Project > Parameter > PLC Parameter.
+2. Stellen Sie die zu verwendende IP-Adresse ein. (Die ersten drei Zahlen müssen mit denen des RB-Systems übereinstimmen.)
+3. Klicken Sie auf 'Open Setting'.
+
+[Abbildung: Bildschirm Integrierten Ethernet-Anschluss einstellen (GX Works2)]
+
+4. Stellen Sie Protocol auf TCP, Open System auf Predefined Protocol und TCP Connection auf Active.
+5. Geben Sie den gewünschten Port, die IP des RB-Systems, den Port 502 (MODBUS/TCP-Standard) und die zu verwendende Adresse ein.
+
+### 1.3 Kontaktplan erstellen (GX Works2)
+
+**1) Socket öffnen**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Startschalter M0 zum Öffnen
+- M1, das über M0 ein High-Pulssignal ausgibt
+- M2 → High, wenn der Socket geöffnet ist, M3 → High bei einem Problem
+- Nach dem Öffnen: M2 High und M3 Low bedeutet normalen Abschluss, M2 und M3 beide High bedeutet fehlerhaften Abschluss
+
+**2) Befehl zum Lesen und Schreiben von Daten**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Befehlsschalter M6 zum Senden/Empfangen des Protokolls, SM412 (1-Sekunden-Takt)
+- Speichern Sie die in Predefined Protocol erstellten Protokollnummern in D2990 bis D2992. Ist s der Operand des Sende-/Empfangsbefehlsblocks, müssen die Protokollnummern in den Operanden s+2 bis s+9 gespeichert werden.
+- Operandenwerte der Function zum Lesen von Coil-Daten. Geben Sie in D160 die erste zu lesende Adresse und in D161 die Anzahl der zu lesenden Bits ein. (→ Liest 32 Bit ab Adresse 0.)
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Operandenwerte der Function zum Lesen von Registerdaten. Geben Sie in D180 die erste zu lesende Adresse und in D181 die Anzahl der zu lesenden Wörter (je 2 Byte) ein. (→ Liest 2 Wörter ab Adresse 0, also 32 Bit.)
+- Operandenwerte der Function zum Schreiben von Daten in ein einzelnes Register. Geben Sie in D190 die eine Zieladresse und in D191 die zu schreibenden Daten innerhalb eines Worts (2 Byte) ein. (→ Da es sich um ein Wort handelt, wird der Wert 5 in die Adressen 16 bis 31 eingetragen.)
+- Sendet und empfängt Daten auf Basis der in den Request-Operanden eingetragenen Werte. M8 → High bei Abschluss, M9 → High bei einem Problem
+- Speichert den Fehlerwert in D167.
+
+**3) Gelesene und geschriebene Daten bestätigen**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Nach dem Senden und Empfangen: M8 High und M9 Low bedeutet normalen Abschluss, M8 und M9 beide High bedeutet fehlerhaften Abschluss
+
+**4) Schließen bei Verbindungsverlust vorbereiten**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Wechselt M18 von High auf Low, wird M19 → High.
+- Ist M19 High und M4 wegen des normal geöffneten Sockets High, wird M20 → High.
+
+**5) Socket schließen**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Wird der Schalter M12 zum Schließen des Sockets auf High gesetzt, gibt M13 ein High-Pulssignal aus.
+- Wird M12 auf High gesetzt, wird der Schließbefehl ausgeführt. M14 → High bei Abschluss, M15 → High bei fehlerhaftem Abschluss
+- Wird M20 High, wird der Schließbefehl ausgeführt. M14 → High bei Abschluss, M15 → High bei fehlerhaftem Abschluss
+- Nach dem Schließen: M14 High und M15 Low bedeutet normalen Abschluss, M14 und M15 beide High bedeutet fehlerhaften Abschluss
+- Wird M14 High und ist der Schließbefehl beendet, wird M21 zurückgesetzt.
+
+### 1.4 Über MODBUS/TCP mit dem RB-System kommunizieren
+
+- Read: Liest Daten aus dem RB-System.
+- Write: Ändert Daten im RB-System auf den gewünschten Wert.
+
+Bei Bit- und Word-Werten sind die Funktionen den folgenden Adressen zugeordnet.
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+**Read Coils**
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+Liest die Bits an den Adressen 0 bis 32. (D160 = K0, D161 = K32)
+
+**TCP reference lesen**
+
+[Abbildung: Adressen von TCP reference X, Y und Z und der Kontaktplan zum Lesen]
+
+Prüfen Sie die Adressen von TCP reference X, Y und Z (330 bis 332) und lesen Sie sie mit D180 = K330 und D181 = K3.
+
+**In das User General Purpose Register schreiben**
+
+[Abbildung: Adressen des User General Purpose Register, die Variablen SD_MOD_USER_ und der Kontaktplan zum Schreiben von Werten]
+
+In die Adressen 128 bis 255 (User General Purpose Register) können Sie beliebige Werte eintragen. Wählen Sie Script > Global Variable > SD_MOD_USER_ und geben Sie eine Zahl von 0 bis 127 ein.
+
+### 1.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+**Warum D1000 und D2000 geprüft werden**
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+- Einstellung der normalen Antwort von RD Coils: Operandendaten → D2000 (D2001 bis D3000)
+- Einstellung der normalen Antwort von RD Holding Registers: Operandendaten → D1000 (D1001 bis D1125)
+
+[Abbildung: Video]
+
+**Zuordnung der Digitalausgänge zu den Operandenbits**
+
+Wenn die Digitalausgänge 12 und 15 des RB-Systems High sind
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+Wie oben gezeigt werden die Bits 4 und 7 High. Digitalausgang 15 des RB-Systems ist D2002.7 zugeordnet und 12 ist D2002.4 zugeordnet.
+
+Wenn die Digitalausgänge 4 und 7 des RB-Systems High sind
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+Wie oben gezeigt werden die Bits E und C High. Digitalausgang 4 des RB-Systems ist D2002.C zugeordnet und 7 ist D2002.F zugeordnet.
+
+Dies gilt bei Verwendung von RD Coils. Bei Verwendung von RD Holding Register ist Digitalausgang 15 des RB-Systems address.0 und 0 address.F zugeordnet.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_q_series).

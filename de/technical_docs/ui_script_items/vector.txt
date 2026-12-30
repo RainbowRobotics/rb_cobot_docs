@@ -1,0 +1,79 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/vector
+
+# Vektor
+
+Ein Vektor ist ein dynamisch zugewiesener Variablentyp, also ein Array ohne festgelegte Länge.
+
+In Sprachen wie C++ werden Vektoren häufig in der Form vector<float> oder vector<string> deklariert.
+
+Das Skriptsystem von Rainbow Robotics unterstützt Zahlenvektoren und String-Vektoren; nach C++-Standard entsprechen sie vector<float> und vector<string>.
+
+## 1. Zahlenvektor
+
+```
+# Zur Deklaration wird der Deklarator vec verwendet.
+vec hello_world
+
+# Die Initialisierung ist gleichzeitig mit der Deklaration möglich.
+vec hello_world = {10, 20, 30}
+
+# Die Länge des Vektors erhalten Sie mit der Funktion vec_length (oder vec_leng).
+# Eingabeargument der Funktion ist dabei der Name des Vektors.
+var num = vec_length( hello_world)
+
+# Um einem Vektor ein Element hinzuzufügen, verwenden Sie die Funktion vec_push (oder vec_push_back, vec_add).
+# Eingabeargumente der Funktion sind dabei der Name des Vektors und die hinzuzufügende Zahl.
+vec_push( hello_world, 40)
+vec_push( hello_world, 50)
+
+# Mit der Funktion vec_clear (oder vec_clr) kann der Vektor geleert werden.
+# Eingabeargument der Funktion ist dabei der Name des Vektors.
+vec_clear(hello_world)
+
+# Um auf den im Vektor gespeicherten Wert zuzugreifen, verwenden Sie die Funktion vec_at.
+# Eingabeparameter der Funktion sind dabei der Name des Vektors und der gewünschte Index.
+# Der Zugriff über den Index ist auch mit dem Operator [] möglich.
+var value = vec_at(hello_world, 2)
+var value = hello_world[2]
+```
+
+Beispiel:
+
+```
+vec mung = {10, 20}             # Vektor deklarieren. Name = mung, Anfangswerte sind 10 und 20
+var my_num = vec_length(mung)   # my_num = 2 (Länge des Vektors)
+vec_push( mung, 30)             # Die Zahl 30 am Ende des Vektors mung hinzufügen
+vec_push( mung, 40)             # Die Zahl 40 am Ende des Vektors mung hinzufügen
+var my_num = vec_length(mung)   # my_num = 4 (Länge des Vektors)
+var a = vec_at(mung, 1)         # a = 20 (Wert an Index 1 des Vektors mung)
+var b = mung[3]                 # b = 40 (Wert an Index 3 des Vektors mung)
+vec_clear(mung)                 # den Vektor mung leeren
+var my_num = vec_length(mung)   # my_num = 0 (Länge des Vektors)
+```
+
+## 2. String-Vektor
+
+Bei String-Vektoren werden die Funktionen genauso verwendet wie bei Zahlenvektoren.
+
+Wegen des begrenzten Systemspeichers können für String-Vektoren jedoch nur vordefinierte Namen verwendet werden.
+
+Im System sind wie unten gezeigt 10 String-Vektoren definiert. Sie können die String-Vektoren mit den folgenden Namen ohne eigene Deklaration direkt verwenden.
+
+Vordefinierte String-Vektoren : **str_vec_0, str_vec_1, … , str_vec_9**
+
+Für die Vektoren werden dieselben Funktionen verwendet wie für die im vorherigen Kapitel vorgestellten Zahlenvektoren.
+
+Beispiel:
+
+```
+vec_push(str_vec_3, “hello”)        # „hello“ zum String-Vektor „str_vec_3“ hinzufügen
+vec_push(str_vec_3, “world”)        # „world“ zum String-Vektor „str_vec_3“ hinzufügen
+var my_num = vec_length(str_vec_3)  # my_num = 2 (Länge des Vektors)
+vec_push(str_vec_3, “aa”)           # „aa“ zum String-Vektor „str_vec_3“ hinzufügen
+vec_push(str_vec_3, “bb”)           # „bb“ zum String-Vektor „str_vec_3“ hinzufügen
+var my_num = vec_length(str_vec_3)  # my_num = 4 (Länge des Vektors)
+str sa = vec_at(str_vec_3, 1)       # „world“ (Index 1 des Vektors str_vec_3) wird in „sa“ gespeichert.
+str sb = str_vec_3[3]               # „bb“ (Index 3 des Vektors str_vec_3) wird in „sb“ gespeichert.
+vec_clear(str_vec_3)                # den String-Vektor „str_vec_3“ leeren
+var my_num = vec_length(str_vec_3)  # my_num = 0 (Länge des Vektors)
+```

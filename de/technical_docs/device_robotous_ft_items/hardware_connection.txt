@@ -1,0 +1,23 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/device_robotous_ft_items/hardware_connection
+
+# Hardware-Anschluss
+
+VORSICHT
+
+- Führen Sie die Verdrahtung bei ausgeschaltetem System durch.
+
+- Weitere Informationen zum Sensor finden Sie auf der Website des Sensorherstellers.
+
+- [http://www.robotous.com/main](http://www.robotous.com/main)
+
+[Abbildung]
+
+- Der Sensor muss mit einer stabilen DC-5V-Spannungsversorgung betrieben werden.
+- Für die CAN-Kommunikationsleitung ist ein verdrilltes, geschirmtes Kabel zu verwenden.
+- Vor der Verwendung mit einem RB-Produkt muss die CAN-Kommunikation von Robotous wie folgt voreingestellt werden.
+
+> CAN-Baudrate: 1Mbit/s
+
+> CAN-ID für Befehle (Roboter > Sensor): 0xF0 (=240)
+
+> CAN-ID für Daten (Sensor > Roboter): 0xF1 (=241) und 0xF2 (=242)

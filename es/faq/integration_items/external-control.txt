@@ -1,0 +1,83 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-control
+
+# Control desde un dispositivo externo (PLC, etc.)
+
+Cómo controlar el robot o cargar programas desde un dispositivo externo, como un PLC.
+
+## Elección del método de control
+
+Mediante comunicación por socket TCP/IP o Modbus TCP es posible cargar y ejecutar programas y comprobar el estado desde el exterior.
+
+### Si desea ejecutar programas y comprobar el estado con un PLC
+
+Los programas pueden ejecutarse mediante Modbus TCP.
+
+PRECAUCIÓN
+
+En las direcciones 100~109 debe escribirse un valor igual a la propia dirección. Para volver a enviar el mismo comando, escriba antes un valor distinto. El robot puede moverse; compruebe primero que la zona circundante sea segura.
+
+1. Configure el PLC como cliente (Master). El robot es el servidor (Slave).
+
+[Figura: Como en la figura inferior, el robot es el servidor (Slave) y el PLC es el cliente (Master).]
+
+2. Configure la IP de la caja de control como IP y 502 como puerto.
+
+[Figura: Ejemplo de configuración del programa cliente. Introduzca la IP de la caja de control como IP y 502 como puerto.]
+
+3. Escriba en la dirección 107 para activar el brazo robótico y en la 108 para cambiar al modo real.
+
+4. La dirección 106 carga el programa predeterminado, la 100 lo ejecuta una vez, la 101 lo ejecuta de forma repetida y la 103 lo detiene.
+
+5. Lea las direcciones 50 (activación), 51 (modo real) y 58 (en ejecución) para comprobar el estado.
+
+Manuales relacionados: [Ejecución de programas por Modbus](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/execute_modbus_comm), [Servidor Modbus y tabla de direcciones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server)
+
+Si no hay comunicación, consulte [Sin comunicación con equipos externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm).
+
+### Si desea intercambiar datos con el programa del robot
+
+Los datos pueden intercambiarse mediante un socket TCP/IP.
+
+1. El robot puede ser tanto servidor como cliente. Decídalo en función del otro equipo.
+
+[Figura: Intercambio de datos entre el programa del robot y el otro equipo]
+
+2. Añada la función Socket al programa del robot y configure la IP y el puerto. No pueden utilizarse los puertos inferiores a 1000 ni los puertos 2000, 2001, 5000 y 5001.
+
+3. Cree el programa de modo que la siguiente acción se decida según la cadena o el número recibido.
+
+Manuales relacionados: [Conceptos básicos de la comunicación por socket](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/socket_communication)
+
+Si no hay comunicación, consulte [Sin comunicación con equipos externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm).
+
+### Si desea mover el robot con un programa propio
+
+Los comandos pueden enviarse mediante scripts externos.
+
+1. Envíe los comandos desde su programa al puerto 5000 de la caja de control y reciba el estado del robot por el puerto 5001.
+
+[Figura: Envío de comandos al robot desde un programa propio]
+
+2. Puede utilizar cualquier lenguaje, como C++, C# o Python; basta con enviar cadenas que cumplan la sintaxis.
+
+3. Al enviar comandos de movimiento consecutivos, compruebe que el movimiento anterior haya terminado antes de enviar el siguiente. Si lo envía antes, puede producirse un error o detenerse el robot.
+
+Manuales relacionados: [API de control por script externo](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/ext_script_api), [Conceptos básicos de la comunicación por socket](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/socket_communication)
+
+Si no hay comunicación, consulte [Sin comunicación con equipos externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm).
+
+### Si desea utilizar una comunicación propia del fabricante (S7, FINS, MC, XGT)
+
+En la comunicación propia del fabricante, el servidor es el PLC.
+
+1. Pueden utilizarse los protocolos S7 de Siemens, FINS de Omron, MC (1E, 3E Binary) de Mitsubishi y XGT de LS ELECTRIC.
+2. En este método, el PLC es el servidor y el robot es el cliente.
+3. La configuración de cada modelo se consulta en la guía de conexión de comunicación con PLC. El menú de ejemplos también contiene ejemplos de comunicación (serie 2000).
+
+Manuales relacionados: [Conexión de comunicación con PLC/HMI](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/plc_connectivity)
+
+Si no hay comunicación, consulte [Sin comunicación con equipos externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#plc-howto-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

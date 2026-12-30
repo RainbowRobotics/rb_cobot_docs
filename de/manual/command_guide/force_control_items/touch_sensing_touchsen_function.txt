@@ -1,0 +1,98 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/force_control_items/touch_sensing_touchsen_function
+
+# Funktion Touch Sensing (TouchSen.)
+
+[Abbildung]
+
+Touch Sensing ist für Schweißanwendungen vorgesehen. Die Funktion erkennt eine Verschiebung des Grundwerkstoffs und berücksichtigt deren Richtung beim Schweißen.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Was ist Touch Sensing?
+
+**Verwendete Funktionen:** Make › Script
+
+Diese Funktion ermittelt mit Finish at die geänderte Position des Werkstücks und korrigiert die geteachten Positionen, sodass sie auch bei veränderter Lage zum Werkstück passen. Touch Sensing gibt es in drei Varianten: 1 Punkt, 2 Punkte und 4 Punkte.
+
+- Das 1-Punkt-Verfahren korrigiert die Verschiebung in einer Richtung.
+- Das 2-Punkt-Verfahren korrigiert die Verschiebung und die Neigung in einer Richtung.
+- Das 4-Punkt-Verfahren korrigiert die Verschiebung und die Neigung in zwei Richtungen.
+
+### 1.2 Skripte für Touch Sensing
+
+touch_sensing_on(Referenzpunkt(r), Messpunkt(c)): Referenzpunkt und Messpunkt sind Punktvariablen
+
+touch_sensing_off()
+
+- 1-Punkt-Verfahren: touch_sensing_on(r1,c1)
+- 2-Punkt-Verfahren: touch_sensing_on(r1,c1,r2,c2)
+- 4-Punkt-Verfahren: touch_sensing_on(r1,c1,r2,c2,r3,c3,r4,c4)
+
+### 1.3 Reihenfolge der Skripte
+
+1. touch_sensing_on(Referenzpunkt(r), Messpunkt(c))
+2. Teachen (durch Touch Sensing korrigierter Abschnitt)
+3. touch_sensing_off()
+
+[Abbildung: Bildschirm Was ist Touch Sensing?]
+
+Beispiel 3014
+
+## 2. Schritt für Schritt: Verschobenen Grundwerkstoff korrigieren
+
+Verwenden Sie die obigen Skripte mit dem 1-Punkt-, 2-Punkt- und 4-Punkt-Verfahren. Je mehr Punkte gemessen werden, desto mehr Richtungen und Neigungen lassen sich korrigieren.
+
+### 2.1 1-Punkt-Touch-Sensing
+
+[Abbildung: Bildschirm 1-Punkt-Touch-Sensing]
+
+1. Deklarieren Sie den Referenzpunkt (ref_pnt_1) und den Messpunkt (teach_pnt_1). (Der Referenzpunkt ist die Messposition, wenn sich das Werkstück in seiner Referenzlage befindet.)
+2. Fahren Sie bei Find_p_1 -300mm in Z-Richtung. Wird der Digitaleingang 1 eingeschaltet, ist die Bedingung Finish at erfüllt und der Roboter hält an. (Bei einem Schweißsystem entsteht beim Berühren des Werkstücks mit dem Schweißbrenner nur ein Funke und ein bestimmter Digitaleingang wird eingeschaltet)
+3. Speichern Sie die aktuelle Position, an der der Roboter durch Finish at angehalten hat, in teach_pnt_1. (Speicherung im Messpunkt)
+4. touch_sensing_on(ref_pnt_1, teach_pnt_1): Dieses Skript startet Touch Sensing. Da ein Referenzpunkt und ein Messpunkt eingegeben sind, arbeitet es als 1-Punkt-Touch-Sensing. (Da der Messpunkt in Z-Richtung gespeichert wurde, korrigiert dieses Touch Sensing die Verschiebung in Z)
+
+touch_sensing_off(): Dieses Skript beendet die Korrektur durch Touch Sensing.
+
+[Abbildung: Bildschirm 1-Punkt-Touch-Sensing]
+
+- Das 1-Punkt-Verfahren korrigiert die Verschiebung in einer Richtung.
+- Wird Touch Sensing wie in der obigen Abbildung an einem in Z-Richtung verschobenen Werkstück ausgeführt, werden Referenzpunkt und Messpunkt verglichen und es entsteht eine Bewegung mit korrigierter Z-Verschiebung.
+- Die Richtung der korrigierten Verschiebung hängt davon ab, in welcher Richtung der Messpunkt gemessen wird.
+
+### 2.2 2-Punkt-Touch-Sensing
+
+[Abbildung: Bildschirm 2-Punkt-Touch-Sensing]
+
+1. Deklarieren Sie die Referenzpunkte und die Messpunkte. (Ein Referenzpunkt ist die Messposition, wenn sich das Werkstück in seiner Referenzlage befindet.)
+2. Fahren Sie bei Find_p_1 und Find_p_2 -300mm in Y-Richtung. Wird der Digitaleingang 1 eingeschaltet, ist die Bedingung Finish at erfüllt und der Roboter hält an. Speichern Sie die aktuellen Positionen, an denen der Roboter durch Finish at angehalten hat, in teach_pnt_1 und teach_pnt_2. (Speicherung in den Messpunkten)
+3. touch_sensing_on(ref_pnt_1, teach_pnt_1, ref_pnt_2, teach_pnt_2): Dieses Skript startet Touch Sensing. Da zwei Referenzpunkte und zwei Messpunkte eingegeben sind, arbeitet es als 2-Punkt-Touch-Sensing. Referenzpunkte und Messpunkte werden verglichen und es entsteht eine Bewegung mit korrigierter Verschiebung und Neigung in Y-Richtung.
+
+touch_sensing_off(): Dieses Skript beendet die Korrektur durch Touch Sensing.
+
+[Abbildung: Bildschirm 2-Punkt-Touch-Sensing]
+
+- Das 2-Punkt-Verfahren korrigiert die Verschiebung und die Neigung in einer Richtung.
+- Wird Touch Sensing wie in der obigen Abbildung an einem Werkstück ausgeführt, dessen Lage und Neigung sich in Y-Richtung geändert haben, werden Referenzpunkte und Messpunkte verglichen und es entsteht eine Bewegung mit korrigierter Verschiebung und Neigung in Y.
+
+### 2.3 4-Punkt-Touch-Sensing
+
+[Abbildung: Bildschirm 4-Punkt-Touch-Sensing]
+
+1. Deklarieren Sie die Referenzpunkte und die Messpunkte. (Ein Referenzpunkt ist die Messposition, wenn sich das Werkstück in seiner Referenzlage befindet.)
+2. Fahren Sie bei Find_p_1 und Find_p_2 -300mm in Z-Richtung und bei Find_p_3 und Find_p_4 -300mm in Y-Richtung. Wird der Digitaleingang 1 eingeschaltet, ist die Bedingung Finish at erfüllt und der Roboter hält an. Speichern Sie die aktuellen Positionen, an denen der Roboter durch Finish at angehalten hat, in temp_t_p_1 ~ temp_t_p_4. (Speicherung in den Messpunkten)
+3. touch_sensing_on(r_p_1, temp_t_p_1, r_p_2, temp_t_p_2, r_p_3, temp_t_p_3, r_p_4, temp_t_p_4): Dieses Skript startet Touch Sensing. Da vier Referenzpunkte und vier Messpunkte eingegeben sind, arbeitet es als 4-Punkt-Touch-Sensing. Referenzpunkte und Messpunkte werden verglichen und es entsteht eine Bewegung mit korrigierter Verschiebung und Neigung in Z- und Y-Richtung.
+
+[Abbildung: Bildschirm 4-Punkt-Touch-Sensing]
+
+- Das 4-Punkt-Verfahren korrigiert die Verschiebung und die Neigung in zwei Richtungen.
+- Wird Touch Sensing wie in der obigen Abbildung an einem Werkstück ausgeführt, dessen Lage und Neigung sich in X- und Z-Richtung geändert haben, werden Referenzpunkte und Messpunkte verglichen und es entsteht eine Bewegung mit korrigierter Verschiebung und Neigung in X- und Z-Richtung.
+
+### 2.4 Ausführen und prüfen
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_touch_sensing).

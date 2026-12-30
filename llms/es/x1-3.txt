@@ -1,0 +1,617 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server_items/word_16_bit_address_map
+I.4 Word(16 bit) Address Map
+
+# Word(16 bit) Address Map
+
+| Word Address |
+| Address | Function | Read | Write | Comments |
+| 0 | Box digital input 0 ~ 15 | O | X | [BBBB BBBB BBBB BBBB] |
+| 1 | Box digital output 0 ~ 15 | O | O | [BBBB BBBB BBBB BBBB] |
+| 2 | Box analog input 0 | O | X | 1mV unit |
+| 3 | Box analog input 1 | O | X | 1mV unit |
+| 4 | Box analog input 2 | O | X | 1mV unit |
+| 5 | Box analog input 3 | O | X | 1mV unit |
+| 6 | Box analog output 0 | O | O | 1mV unit |
+| 7 | Box analog output 1 | O | O | 1mV unit |
+| 8 | Box analog output 2 | O | O | 1mV unit |
+| 9 | Box analog output 3 | O | O | 1mV unit |
+| 10 | Extend digital input 0 ~ 15 | O | X | [BBBB BBBB BBBB BBBB] |
+| 11 | Extend digital output 0 ~ 15 | O | O | [BBBB BBBB BBBB BBBB] |
+| 12 | Extend analog input 0 | O | X | 1mV unit |
+| 13 | Extend analog input 1 | O | X | 1mV unit |
+| 14 | Extend analog input 2 | O | X | 1mV unit |
+| 15 | Extend analog input 3 | O | X | 1mV unit |
+| 16 | Extend analog output 0 | O | O | 1mV unit |
+| 17 | Extend analog output 1 | O | O | 1mV unit |
+| 18 | Extend analog output 2 | O | O | 1mV unit |
+| 19 | Extend analog output 3 | O | O | 1mV unit |
+| 20 | Reserved (Box I/O) | X | X |  |
+| 21 | Reserved (Box I/O) | X | X |  |
+| 22 | Reserved (Box I/O) | X | X |  |
+| 23 | Reserved (Box I/O) | X | X |  |
+| 24 | Reserved (Box I/O) | X | X |  |
+| 25 | Reserved (Box I/O) | X | X |  |
+| 26 | Reserved (Box I/O) | X | X |  |
+| 27 | Reserved (Box I/O) | X | X |  |
+| 28 | Reserved (Box I/O) | X | X |  |
+| 29 | Reserved (Box I/O) | X | X |  |
+| 30 | Tool output voltage | O | O | 0, 12, 24 |
+| 31 | Tool digital input 0~1 (or 0~5) | O | X | [TTEE EExx xxxx xxxx] |
+| 32 | Tool digital output 0~1 | O | O | [TTxx xxxx xxxx xxxx] |
+| 33 | Tool analog input 0 | O | X | 1mV unit |
+| 34 | Tool analog input 1 | O | X | 1mV unit |
+| 35 | Reserved (Tool I/O) | X | X |  |
+| 36 | Reserved (Tool I/O) | X | X |  |
+| 37 | Reserved (Tool I/O) | X | X |  |
+| 38 | Reserved (Tool I/O) | X | X |  |
+| 39 | Reserved (Tool I/O) | X | X |  |
+| 40 | Reserved (Tool I/O) | X | X |  |
+| 41 | Reserved (Tool I/O) | X | X |  |
+| 42 | Reserved (Tool I/O) | X | X |  |
+| 43 | Reserved (Tool I/O) | X | X |  |
+| 44 | Reserved (Tool I/O) | X | X |  |
+| 45 | Reserved (Tool I/O) | X | X |  |
+| 46 | Reserved (Tool I/O) | X | X |  |
+| 47 | Reserved (Tool I/O) | X | X |  |
+| 48 | Reserved (Tool I/O) | X | X |  |
+| 49 | Reserved (Tool I/O) | X | X |  |
+| 50 | Is Robot Activated | O | X | 0 or 1 |
+| 51 | Is Real-mode | O | X | 0 or 1 |
+| 52 | Is Collision Detected | O | X | 0 or 1 |
+| 53 | Is Robot arm power engaged | O | X | 0 or 1 |
+| 54 | Is Direct teaching mode | O | X | 0 or 1 |
+| 55 | Is Robot moving | O | X | 0 or 1 |
+| 56 | Is Pause state | O | X | 0 or 1 |
+| 57 | Is Teaching pendant is connected | O | X | 0 or 1 |
+| 58 | Is Program Run | O | X | 0 or 1 |
+| 59 | Is No-Arc mode is on | O | X | 0 or 1 |
+| 60 | Is EMG button released | O | X | 0 or 1 |
+| 61 | Is First Program Run | O | X | 0 or 1 |
+| 62 | Is Last Program Load Done | O | X | 0 or 1 |
+| 63 | Control Box Amphere | O | X | 0.02A unit |
+| 64 | Is Under Activation | O | X | 0 or 1 |
+| 65 | Collision On/Off State | O | X | 0 or 1 |
+| 66 | Collision Threshold | O | X | % unit |
+| 67 | TCP Px | O | X | 0.1mm unit / Signed |
+| 68 | TCP Py | O | X | 0.1mm unit / Signed |
+| 69 | TCP Pz | O | X | 0.1mm unit / Signed |
+| 70 | TCP Rx | O | X | 0.02deg unit / Signed |
+| 71 | TCP Ry | O | X | 0.02deg unit / Signed |
+| 72 | TCP Rz | O | X | 0.02deg unit / Signed |
+| 73 | Mass m | O | X | 0.1kg unit / Signed |
+| 74 | Is System SOS | O | X | Arm SOS Flag |
+| 75 | Is Home Is Begin | O | X | 0 or 1 |
+| 76 | Control Box Heart Beat (0 or 1) | O | X | 0 or 1 (Every 1 second) |
+| 77 | Speed Bar Value | O | X | % unit |
+| 78 | N/A | O | X |  |
+| 79 | N/A | O | X |  |
+| 80 | RB->MBUS Welder Weld Start Cmd | O | X | 0 or 1 |
+| 81 | RB->MBUS Welder Gas on off | O | X | 0 or 1 |
+| 82 | RB->MBUS Welder Inching | O | X | 0 or 1 |
+| 83 | RB->MBUS Welder Re Inching | O | X | 0 or 1 |
+| 84 | RB->MBUS Welder Touch Start Cmd | O | X | 0 or 1 |
+| 85 | RB->MBUS Welder Control parameter 1 | O | X | - |
+| 86 | RB->MBUS Welder Control parameter 2 | O | X | - |
+| 87 | RB->MBUS Welder Control parameter 3 | O | X | - |
+| 88 | RB->MBUS Welder Control parameter 4 | O | X | - |
+| 89 | RB->MBUS Welder Control parameter 5 | O | X | - |
+| 90 | Reserved (Future System) | X | X |  |
+| 91 | Reserved (Future System) | X | X |  |
+| 92 | Reserved (Future System) | X | X |  |
+| 93 | Reserved (Future System) | X | X |  |
+| 94 | Reserved (Future System) | X | X |  |
+| 95 | Reserved (Future System) | X | X |  |
+| 96 | Reserved (Future System) | X | X |  |
+| 97 | Reserved (Future System) | X | X |  |
+| 98 | Reserved (Future System) | X | X |  |
+| 99 | Reserved (Future System) | X | X |  |
+| 100 | Command: Start Program Once | O | O | Rising Edge is command |
+| 101 | Command: Start Program Repeat | O | O | Rising Edge is command |
+| 102 | Command: Pause Program | O | O | Rising Edge is command |
+| 103 | Command: Stop Program | O | O | Rising Edge is command |
+| 104 | Command: Resume from pause | O | O | Rising Edge is command |
+| 105 | Command: Resume from collision | O | O | Rising Edge is command |
+| 106 | Command: Load default Program | O | O | Rising Edge is command |
+| 107 | Command: Robot Arm activation | O | O | Rising Edge is command |
+| 108 | Command: Change to Real-mode | O | O | Rising Edge is command |
+| 109 | Command: Power off the robot arm | O | O | Rising Edge is command |
+| 110 | Command: Load Program Table | O | O | # |
+| 111 | Command: Reset SOS Flag | O | O |  |
+| 112 | Command: Speed Bar Change | O | O | % unit |
+| 113 | N/A | O | O |  |
+| 114 | N/A | O | O |  |
+| 115 | N/A | O | O |  |
+| 116 | N/A | O | O |  |
+| 117 | N/A | O | O |  |
+| 118 | MBUS Welder->RB Info Arc ON | O | O | 0 or 1 |
+| 119 | MBUS Welder->RB Welder ERROR | O | O | 0 or 1 |
+| 120 | MBUS Welder->RB Touch Sensed | O | O | 0 or 1 |
+| 121 | MBUS Welder->RB INFO parameter 1 | O | O | - |
+| 122 | MBUS Welder->RB INFO parameter 2 | O | O | - |
+| 123 | MBUS Welder->RB INFO parameter 3 | O | O | - |
+| 124 | MBUS Welder->RB INFO parameter 4 | O | O | - |
+| 125 | MBUS Welder->RB INFO parameter 5 | O | O | - |
+| 126 | N/A | O | O |  |
+| 127 | N/A | O | O |  |
+| 128 ~ 255 | User General Purpose Register / (User can read/write this area for program) / SD_MOD_USER_# | O | O | User Define Area |
+| 256 | Joint reference 0 | O | X | 0.02deg unit / Signed |
+| 257 | Joint reference 1 | O | X | 0.02deg unit / Signed |
+| 258 | Joint reference 2 | O | X | 0.02deg unit / Signed |
+| 259 | Joint reference 3 | O | X | 0.02deg unit / Signed |
+| 260 | Joint reference 4 | O | X | 0.02deg unit / Signed |
+| 261 | Joint reference 5 | O | X | 0.02deg unit / Signed |
+| 262 | Joint angle 0 | O | X | 0.02deg unit / Signed |
+| 263 | Joint angle 1 | O | X | 0.02deg unit / Signed |
+| 264 | Joint angle 2 | O | X | 0.02deg unit / Signed |
+| 265 | Joint angle 3 | O | X | 0.02deg unit / Signed |
+| 266 | Joint angle 4 | O | X | 0.02deg unit / Signed |
+| 267 | Joint angle 5 | O | X | 0.02deg unit / Signed |
+| 268 | Joint current 0 | O | X | 10mA unit / Signed |
+| 269 | Joint current 1 | O | X | 10mA unit / Signed |
+| 270 | Joint current 2 | O | X | 10mA unit / Signed |
+| 271 | Joint current 3 | O | X | 10mA unit / Signed |
+| 272 | Joint current 4 | O | X | 10mA unit / Signed |
+| 273 | Joint current 5 | O | X | 10mA unit / Signed |
+| 274 | Joint information 0 | O | X |  |
+| 275 | Joint information 1 | O | X |  |
+| 276 | Joint information 2 | O | X |  |
+| 277 | Joint information 3 | O | X |  |
+| 278 | Joint information 4 | O | X |  |
+| 279 | Joint information 5 | O | X |  |
+| 280 | Joint temperature 0 | O | X | Celsius unit |
+| 281 | Joint temperature 1 | O | X | Celsius unit |
+| 282 | Joint temperature 2 | O | X | Celsius unit |
+| 283 | Joint temperature 3 | O | X | Celsius unit |
+| 284 | Joint temperature 4 | O | X | Celsius unit |
+| 285 | Joint temperature 5 | O | X | Celsius unit |
+| 286 | Joint 0 Estimated Current | O | X | 10mA unit / Signed |
+| 287 | Joint 1 Estimated Current | O | X | 10mA unit / Signed |
+| 288 | Joint 2 Estimated Current | O | X | 10mA unit / Signed |
+| 289 | Joint 3 Estimated Current | O | X | 10mA unit / Signed |
+| 290 | Joint 4 Estimated Current | O | X | 10mA unit / Signed |
+| 291 | Joint 5 Estimated Current | O | X | 10mA unit / Signed |
+| 292 | Joint 0 Gap(Esti.-Meas.) Current | O | X | 10mA unit / Signed |
+| 293 | Joint 1 Gap(Esti.-Meas.) Current | O | X | 10mA unit / Signed |
+| 294 | Joint 2 Gap(Esti.-Meas.) Current | O | X | 10mA unit / Signed |
+| 295 | Joint 3 Gap(Esti.-Meas.) Current | O | X | 10mA unit / Signed |
+| 296 | Joint 4 Gap(Esti.-Meas.) Current | O | X | 10mA unit / Signed |
+| 297 | Joint 5 Gap(Esti.-Meas.) Current | O | X | 10mA unit / Signed |
+| 298 | Joint 0 Gap(Esti.-Meas.) Curr+LPF | O | X | 10mA unit / Signed |
+| 299 | Joint 1 Gap(Esti.-Meas.) Curr+LPF | O | X | 10mA unit / Signed |
+| 300 | Joint 2 Gap(Esti.-Meas.) Curr+LPF | O | X | 10mA unit / Signed |
+| 301 | Joint 3 Gap(Esti.-Meas.) Curr+LPF | O | X | 10mA unit / Signed |
+| 302 | Joint 4 Gap(Esti.-Meas.) Curr+LPF | O | X | 10mA unit / Signed |
+| 303 | Joint 5 Gap(Esti.-Meas.) Curr+LPF | O | X | 10mA unit / Signed |
+| 304 | External FT Sensor Data FX | O | X | 0.02 unit / Signed |
+| 305 | External FT Sensor Data FY | O | X | 0.02 unit / Signed |
+| 306 | External FT Sensor Data FZ | O | X | 0.02 unit / Signed |
+| 307 | External FT Sensor Data MX | O | X | 0.02 unit / Signed |
+| 308 | External FT Sensor Data MY | O | X | 0.02 unit / Signed |
+| 309 | External FT Sensor Data MZ | O | X | 0.02 unit / Signed |
+| 310 | External Axis Reference 0 | O | X | 0.5 unit / Signed |
+| 311 | External Axis Reference 1 | O | X | 0.5 unit / Signed |
+| 312 | External Axis Reference 2 | O | X | 0.5 unit / Signed |
+| 313 | External Axis Reference 3 | O | X | 0.5 unit / Signed |
+| 314 | External Axis Reference 4 | O | X | 0.5 unit / Signed |
+| 315 | External Axis Reference 5 | O | X | 0.5 unit / Signed |
+| 316 | External Axis Encoder 0 | O | X | 0.5 unit / Signed |
+| 317 | External Axis Encoder 1 | O | X | 0.5 unit / Signed |
+| 318 | External Axis Encoder 2 | O | X | 0.5 unit / Signed |
+| 319 | External Axis Encoder 3 | O | X | 0.5 unit / Signed |
+| 320 | External Axis Encoder 4 | O | X | 0.5 unit / Signed |
+| 321 | External Axis Encoder 5 | O | X | 0.5 unit / Signed |
+| 322 | Reserved (Future System) | X | X |  |
+| 323 | Reserved (Future System) | X | X |  |
+| 324 | Reserved (Future System) | X | X |  |
+| 325 | Reserved (Future System) | X | X |  |
+| 326 | Reserved (Future System) | X | X |  |
+| 327 | Reserved (Future System) | X | X |  |
+| 328 | Reserved (Future System) | X | X |  |
+| 329 | Reserved (Future System) | X | X |  |
+| 330 | TCP reference X | O | X | 0.1mm unit / Signed |
+| 331 | TCP reference Y | O | X | 0.1mm unit / Signed |
+| 332 | TCP reference Z | O | X | 0.1mm unit / Signed |
+| 333 | TCP reference RX | O | X | 0.02deg unit / Signed |
+| 334 | TCP reference RY | O | X | 0.02deg unit / Signed |
+| 335 | TCP reference RZ | O | X | 0.02deg unit / Signed |
+| 336 | TCP position X | O | X | 0.1mm unit / Signed |
+| 337 | TCP position Y | O | X | 0.1mm unit / Signed |
+| 338 | TCP position Z | O | X | 0.1mm unit / Signed |
+| 339 | TCP position RX | O | X | 0.02deg unit / Signed |
+| 340 | TCP position RY | O | X | 0.02deg unit / Signed |
+| 341 | TCP position RZ | O | X | 0.02deg unit / Signed |
+| 342 | TCP Speed X | O | X | 0.5 unit / Signed |
+| 343 | TCP Speed Y | O | X | 0.5 unit / Signed |
+| 344 | TCP Speed Z | O | X | 0.5 unit / Signed |
+| 345 | TCP Speed Norm | O | X | 0.5 unit / Signed |
+| 346 | Reserved (Future System) | X | X |  |
+| 347 | Reserved (Future System) | X | X |  |
+| 348 | Reserved (Future System) | X | X |  |
+| 349 | Reserved (Future System) | X | X |  |
+| 350 | Reserved (Future System) | X | X |  |
+| 351 | Reserved (Future System) | X | X |  |
+| 352 | Reserved (Future System) | X | X |  |
+| 353 | Reserved (Future System) | X | X |  |
+| 354 | Reserved (Future System) | X | X |  |
+| 355 | Reserved (Future System) | X | X |  |
+| 356 | Reserved (Future System) | X | X |  |
+| 357 | Reserved (Future System) | X | X |  |
+| 358 | Reserved (Future System) | X | X |  |
+| 359 | Reserved (Future System) | X | X |  |
+| 360 | Reserved (Future System) | X | X |  |
+| 361 | Reserved (Future System) | X | X |  |
+| 362 | Reserved (Future System) | X | X |  |
+| 363 | Reserved (Future System) | X | X |  |
+| 364 | Reserved (Future System) | X | X |  |
+| 365 | Reserved (Future System) | X | X |  |
+| 366 | Reserved (Future System) | X | X |  |
+| 367 | Reserved (Future System) | X | X |  |
+| 368 | Reserved (Future System) | X | X |  |
+| 369 | Reserved (Future System) | X | X |  |
+| 370 | Reserved (Future System) | X | X |  |
+| 371 | Reserved (Future System) | X | X |  |
+| 372 | Reserved (Future System) | X | X |  |
+| 373 | Reserved (Future System) | X | X |  |
+| 374 | Reserved (Future System) | X | X |  |
+| 375 | Motion Generator: Parameter 0 | O | O |  |
+| 376 | Motion Generator: Parameter 1 | O | O |  |
+| 377 | Motion Generator: Parameter 2 | O | O |  |
+| 378 | Motion Generator: Parameter 3 | O | O |  |
+| 379 | Motion Generator: Parameter 4 | O | O |  |
+| 380 | Motion Generator: Parameter 5 | O | O |  |
+| 381 | Motion Generator: Parameter Speed | O | O |  |
+| 382 | Motion Generator: Parameter Accel. | O | O |  |
+| 383 | Motion Generator: - | O | O |  |
+| 384 | Motion Generator: - | O | O |  |
+| 385 | Motion Generator: - | O | O |  |
+| 386 | Motion Generator: - | O | O |  |
+| 387 | Motion Generator: - | O | O |  |
+| 388 | Motion Generator: Motion Command | O | O |  |
+| 389 | Motion Generator: Error Report | O | O |  |
+| EOT |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server_items/example_2005_modbus_server
+I.5 Ejemplo 2005. Modbus Server
+
+# Ejemplo 2005. Modbus Server
+
+**Función utilizada:** Kimons-M (Modbus Client simulation)
+
+MODBUS TCP/IP es una variante de MODBUS, una familia de protocolos industriales sencilla e independiente del proveedor, destinada a la supervisión y el control de equipos de automatización.
+
+El sistema RB admite tanto el modo servidor Modbus (=slave mode) como el modo cliente (=master mode).
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+**Este documento trata el caso en que el sistema RB funciona como servidor Modbus.** Corresponde al recuadro de línea discontinua de la figura anterior.
+
+## 1. Descripción detallada
+
+### 1.1 Códigos de función y de error del servidor
+
+El servidor Modbus de RB está siempre activo mientras el sistema funciona y utiliza el puerto estándar de Modbus, el 502. Admite la conexión de varios clientes y ejecuta los siguientes comandos.
+
+|  | Function Code | Function Name |
+|---|---|---|
+| Bit
+Address | 2 | Read Discrete Inputs |
+|  | 1 | Read Coils |
+|  | 5 | Write Single Coil |
+|  | 15 | Write Multiple Coils |
+| 16-bit (Word)
+Address | 4 | Read Input Registers |
+|  | 3 | Read Multiple Holding Registers |
+|  | 6 | Write Single Holding Register |
+|  | 16 | Write Multiple Holding Registers |
+
+Si se accede a una dirección incorrecta, si el rango de valores no es correcto o si se envía un comando no válido, se devuelve uno de los siguientes mensajes de error.
+
+| Exception Code | Exception Name |
+|---|---|
+| 1 | Illegal Function |
+| 2 | Illegal Data Address |
+| 3 | Illegal Value |
+
+### 1.2 Mapa de direcciones
+
+El mapa de direcciones del modo servidor Modbus de RB se encuentra en el [apéndice I](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server) del manual del producto.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+El usuario puede leer o escribir datos del sistema RB con los códigos de función Modbus adecuados.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+Ejemplo 2005
+
+## 2. Paso a paso: leer y escribir datos con un simulador
+
+Utilizaremos en la práctica los códigos de función y las direcciones descritos anteriormente. En este ejemplo se utiliza un simulador de cliente Modbus llamado Kimons-M. Tras conectar el PC a la caja de control, se leen y escriben datos de bit y de palabra.
+
+### 2.1 Conexión a la caja de control
+
+Para conectarse al servidor Modbus de RB, introduzca la dirección IP de la caja de control del robot.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+### 2.2 Funciones de escritura y lectura
+
+Con la función ‘write’ del programa de ejemplo, el usuario puede escribir datos por bits o por palabras.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+Con la función ‘Read definition’ del programa de ejemplo, el usuario puede leer datos por bits o por palabras.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+### 2.3 Lectura del estado de las salidas digitales
+
+Por ejemplo, para leer las salidas digitales de la caja de control (datos de bit), configure la dirección adecuada como se muestra a continuación.
+
+Ex) La dirección de ‘salida digital 0’ es 16.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+[Figura: Vídeo del movimiento]
+
+Como se ve en el vídeo anterior, el programa cliente puede leer el estado de las salidas digitales de la caja de control.
+
+### 2.4 Cambio de las salidas digitales
+
+Otro ejemplo: para cambiar las salidas digitales de la caja de control, puede utilizarse la función write del cliente, como se muestra a continuación.
+
+Ex) La dirección de ‘salida digital 0’ es 16.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+[Figura: Vídeo del movimiento]
+
+Como se ve en el vídeo anterior, el estado de las salidas digitales de la caja de control cambia según lo que envía el cliente Modbus.
+
+### 2.5 Lectura de la posición del TCP
+
+Otro ejemplo: para leer la posición del TCP, que son datos de palabra, utilice la siguiente configuración.
+
+La dirección de ‘valor X del TCP’ es 330.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+[Figura: Vídeo del movimiento]
+
+Como se ve en el vídeo anterior, el programa cliente puede leer los valores de postura del TCP (datos de palabra).
+
+### 2.6 Escritura en el área de variables del usuario
+
+En el siguiente ejemplo se escriben datos de palabra en el área de variables del usuario (128~255) del mapa de direcciones Modbus.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+[Figura: Vídeo del movimiento]
+
+El usuario puede utilizar esta área para escribir en el sistema robótico los datos de palabra que desee; estos datos pueden utilizarse para diversos fines en el programa del robot.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_server).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server_items/example_modbus_tcp_using_q_series
+I.6 Ejemplo Modbus TCP using Q series
+
+# Ejemplo Modbus TCP using Q series
+
+**Función utilizada:** Modbus TCP (CPU de la serie Q de Mitsubishi con puerto Ethernet integrado – Q03UDVCPU)
+
+Este método permite la comunicación MODBUS/TCP con el sistema RB mediante la función Predefined Protocol de la CPU con puerto Ethernet integrado (Q03UDVCPU). Para la configuración del PLC y el programa ladder se utiliza GX Works2.
+
+Ejemplo
+
+## 1. Paso a paso: comunicarse con un PLC de la serie Q mediante Modbus TCP
+
+Primero se configuran el protocolo de comunicación y el puerto Ethernet en el PLC, después se crea el programa ladder y, por último, se leen y escriben datos del sistema RB.
+
+### 1.1 Creación del Predefined Protocol (GX Works2)
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+1. Haga clic en 'Tool'.
+2. Haga clic en 'Predefined Protocol Support Function' > 'Built-in Ethernet'.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+3. Haga clic en 'New'.
+4. Haga clic en 'Add'.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+5. Seleccione 'MODBUS/TCP' en Model.
+6. Seleccione la Function deseada en Protocol Name.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+7. Añada todas las Function que necesite y haga clic en 'Variable Unset'.
+8. Haga clic en 'Variable Unset error'.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+9. Introduzca el dispositivo que se utilizará.
+10. Realice la configuración anterior para todos los Variable Unset.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+11. Haga clic en Tool > Setting Device List para comprobar los dispositivos configurados, como se muestra a continuación.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+12. Haga clic en 'Write to Module'.
+13. Haga clic en 'Execute'.
+
+### 1.2 Configuración del puerto Ethernet integrado (GX Works2)
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+1. Haga doble clic en Project > Parameter > PLC Parameter.
+2. Configure la dirección IP que desea utilizar. (Los tres primeros números deben coincidir con los de la dirección del sistema RB.)
+3. Haga clic en 'Open Setting'.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+4. Configure Protocol como TCP, Open System como Predefined Protocol y TCP Connection como Active.
+5. Introduzca el puerto deseado, la IP del RB System, el puerto 502 (estándar MODBUS/TCP) y la dirección que desea utilizar.
+
+### 1.3 Creación del programa ladder (GX Works2)
+
+**1) Apertura del socket**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Interruptor de inicio de apertura M0
+- M1, que emite una señal de pulso High mediante M0
+- Al completarse la apertura del socket, M2 → High; si hay alguna anomalía, M3 → High
+- Tras la apertura, si M2 está en High y M3 en Low, ha finalizado correctamente; si M2 y M3 están ambos en High, ha finalizado con anomalías
+
+**2) Command Read and Write Data**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Interruptor del comando de protocolo de transmisión/recepción M6, SM412 (1sec clock)
+- Guarde en D2990~D2992 los números de los protocolos creados anteriormente en Predefined Protocol. Si s es el dispositivo ficticio del comando de transmisión/recepción, los números de protocolo deben guardarse en los dispositivos s+2~9.
+- Valores de dispositivo de la Function que lee datos de Coil. En D160 se introduce la dirección inicial de lectura, y en D161, el número de datos que se leerán en unidades de Bit. (→ Se leen 32 bit a partir de la dirección 0.)
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Valores de dispositivo de la Function que lee datos de Register. En D180 se introduce la dirección inicial de lectura, y en D181, el número de datos que se leerán en unidades de Word (2Bytes). (→ Como se leen 2 Word a partir de la dirección 0, se leen 32bits.)
+- Valores de dispositivo de la Function que escribe datos en un único Register. En D190 se introduce la dirección (1 valor) en la que se escribirán los datos, y en D191, los datos que se escribirán, con un valor dentro de la unidad Word (2Bytes). (→ Como se trata de una unidad Word, se introduce el valor 5 en las address 16~31.)
+- Se transmiten y reciben datos a partir de los valores introducidos anteriormente en los dispositivos de Request. Al completarse, M8 → High; si hay alguna anomalía, M9 → High
+- El valor de Error se guarda en D167.
+
+**3) Confirm Read and Write Data**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Tras la transmisión/recepción, si M8 está en High y M9 en Low, ha finalizado correctamente; si M8 y M9 están ambos en High, ha finalizado con anomalías
+
+**4) Preparación del cierre si se interrumpe la conexión**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Cuando M18 pasa de High → Low, M19 → High.
+- Si M19 está en High y el socket se ha abierto correctamente, de modo que M4 está en High, M20 → High.
+
+**5) Cierre del socket**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Al poner en High el interruptor de cierre del socket M12, M13 emite una señal de pulso High.
+- Al poner M12 en High, se ejecuta el comando de cierre. Al completarse, M14 → High; si finaliza con anomalías, M15 → High
+- Al ponerse M20 en High, se ejecuta el comando de cierre. Al completarse, M14 → High; si finaliza con anomalías, M15 → High
+- Tras el cierre, si M14 está en High y M15 en Low, ha finalizado correctamente; si M14 y M15 están ambos en High, ha finalizado con anomalías
+- Cuando M14 se pone en High y finaliza el comando de cierre, se restablece M21.
+
+### 1.4 Comunicación MODBUS/TCP con el sistema RB
+
+- Read : lee los datos del sistema RB.
+- Write : cambia los datos del sistema RB al valor deseado.
+
+Cuando se utilizan valores Bit y Word, cada función corresponde a las siguientes direcciones.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+**Lectura de Coil**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+Lee los Bits de las direcciones 0~32. (D160 = K0, D161 = K32)
+
+**Lectura de TCP reference**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+Compruebe las direcciones de TCP reference X, Y, Z (330~332) y léalas con D180 = K330, D181 = K3.
+
+**Escritura en User General Purpose Register**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+El usuario puede especificar libremente los valores de las direcciones 128~255 (User General Purpose Register). Seleccione Script > Global Variable > SD_MOD_USER_ y añada un número del 0 al 127.
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+**Por qué se comprueban D1000 y D2000**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Configuración de Normal response de RD Coils: Device data → D2000 (D2001~D3000)
+- Configuración de Normal response de RD Holding Registers: Device data → D1000 (D1001~D1125)
+
+[Figura: Vídeo del movimiento]
+
+**Correspondencia entre Digital Output y los bits del dispositivo**
+
+Cuando los Digital Output 12 y 15 del sistema RB están en High
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+Los números 4 y 7 se ponen en High, como se muestra arriba. El Digital Output 15 del sistema RB corresponde a D2002.7, y el 12, a D2002.4.
+
+Asimismo, cuando los Digital Output 4 y 7 del sistema RB están en High
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+Los números E y C se ponen en High, como se muestra arriba. El Digital Output 4 del sistema RB corresponde a D2002.C, y el 7, a D2002.F.
+
+Esto ocurre cuando se utiliza RD Coils. Si se utiliza RD Holding Register, el Digital Output 15 del sistema RB corresponde a dirección.0, y el 0, a dirección.F.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_q_series).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/brake_system
+L. Dispositivo de parada mecánica (Brake System)
+
+# Dispositivo de parada mecánica (Brake System)
+
+El dispositivo de parada mecánica (Brake System) instalado en cada eje del brazo robótico consta de un bastidor de soporte, un solenoide, un anillo de freno, un eje de freno, un muelle de freno y un ala de freno, y está montado en las articulaciones del robot como se muestra en la siguiente figura.
+
+[Figura]
+
+Cuando el solenoide está en ON, se elimina la interferencia física entre el radio de giro del anillo de freno y el ala de freno. Cuando el solenoide está en OFF, se produce una interferencia física entre el extremo del anillo de freno y el ala de freno, y se detiene la rotación del eje de accionamiento.
+
+Cuando el anillo de freno gira y empuja el ala de freno al pasar, el ala vuelve a su posición por la fuerza del muelle. A continuación, la interferencia física produce un frenado bidireccional que mantiene detenida la rotación del eje de accionamiento en ambos sentidos.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/rules
+M. Reglamento sobre normas de seguridad y salud en el trabajo y Aviso oficial sobre inspecciones de seguridad (Corea)
+
+# Reglamento sobre normas de seguridad y salud en el trabajo y Aviso oficial sobre inspecciones de seguridad (Corea)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/rules_items/item_1_13
+M.1 Reglamento sobre normas de seguridad y salud en el trabajo, sección 13: Robots industriales
+
+# Reglamento sobre normas de seguridad y salud en el trabajo, sección 13: Robots industriales
+
+Artículo 222 (Enseñanza, etc.) Cuando el empresario haga realizar trabajos de enseñanza, etc. [configurar o modificar la secuencia de funcionamiento, la posición o la velocidad del manipulador (manipulator), o comprobar sus resultados; en adelante, con el mismo significado] dentro del rango de operación de un robot industrial (en adelante, "robot"), deberá adoptar las medidas indicadas en los siguientes apartados para prevenir los riesgos derivados de un funcionamiento inesperado o de un manejo erróneo de dicho robot. No obstante, cuando el trabajo se realice con la fuente de accionamiento del robot desconectada, podrán omitirse las medidas de los apartados 2 y 3.
+
+1. Establecer instrucciones sobre los siguientes puntos y hacer que el trabajo se realice conforme a ellas
+
+a. Método y secuencia de manejo del robot
+
+b. Velocidad del manipulador durante el trabajo
+
+c. Método de señalización cuando el trabajo lo realicen 2 o más trabajadores
+
+d. Medidas que deben adoptarse al detectar una anomalía
+
+e. Medidas que deben adoptarse para volver a poner en marcha el robot después de detenerlo por una anomalía
+
+f. Otras medidas necesarias para prevenir los riesgos derivados de un funcionamiento inesperado o de un manejo erróneo del robot
+2. Los trabajadores que realicen el trabajo, o las personas que los supervisen, deberán adoptar medidas para detener de inmediato el robot al detectar una anomalía
+3. Durante el trabajo, adoptar las medidas necesarias para que las personas ajenas a él no puedan accionar el interruptor de arranque del robot u otros mandos, por ejemplo, indicando en ellos que se está trabajando
+
+Artículo 223 (Prevención de riesgos durante el funcionamiento) Para prevenir los riesgos de lesiones u otros daños que el funcionamiento del robot (excepto el funcionamiento para la enseñanza, etc., conforme al artículo 222 y el funcionamiento conforme a la salvedad del artículo 224) pueda causar a los trabajadores, el empresario deberá instalar una valla de al menos 1.8 metros de altura (si, teniendo en cuenta el rango de movimiento del robot, etc., no existe riesgo debido a la altura, esta podrá reducirse). En los tramos en los que no sea posible instalar una valla, por ejemplo, por la existencia de un sistema transportador, deberán instalarse dispositivos de protección sensibles, como alfombras de seguridad o dispositivos de protección optoelectrónicos. No obstante, si el Ministro de Empleo y Trabajo reconoce que las normas de seguridad del robot se ajustan a las establecidas en las Normas Industriales de Corea conforme al artículo 12 de la «Ley de Normalización Industrial», o a normas de seguridad reconocidas internacionalmente, podrán omitirse las medidas del texto principal.
+
+Artículo 224 (Medidas durante trabajos de reparación, etc.) Cuando el empresario haga realizar trabajos de reparación, inspección, ajuste (excepto los que correspondan a la enseñanza, etc.), limpieza, lubricación o comprobación de resultados dentro del rango de operación de un robot, deberá detener el funcionamiento del robot y, mientras dure el trabajo, adoptar las medidas necesarias para que las personas ajenas a él no puedan accionar el interruptor de arranque, como bloquearlo con llave y custodiar esta por separado, o colocar en él un cartel que indique que se está trabajando. No obstante, esto no se aplicará cuando el trabajo deba realizarse necesariamente con el robot en funcionamiento y se hayan adoptado las medidas de los apartados del artículo 222 para prevenir los riesgos derivados de un funcionamiento inesperado o de un manejo erróneo del robot.

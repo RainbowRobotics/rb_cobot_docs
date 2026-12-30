@@ -1,0 +1,306 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/pattern_function
+
+# Pattern Function
+
+[Figure]
+
+This function allows the user to define repetitive behavior.
+
+By defining information about the operation space, and by defining which actions to be performed at each location, the user can set the robot to perform the same action at every point in space.
+
+The user can implement palletizing through this function. There are three sub settings.
+
+- Pattern Property:
+Define the target space for the repetitive motion.
+The property supports various shapes such as straight line, plane, 3D cube, and arbitrary point.
+- Pattern Anchor:
+The Reference point of the action defined in the Pattern Action.
+- Pattern Action:
+This setting defines the motion relative to the reference point set in the Pattern Anchor. The defined relative behavior is repeated at every pattern point set in the Pattern Property.
+
+1. **[Step 1]** Set the Pattern Property as shown below.
+
+[Figure]
+
+With the above settings, the following repeat points are formed in space.
+
+[Figure]
+
+2. **[Step 2]** Using the Pattern Anchor and the Pattern Action, define the relative movement as below.
+
+[Figure]
+
+3. **[Step 3]** Finally, the relative movement set in Step-2 is reflected in all of the pattern points set in Step-1, completing the action of repeating the same action.
+
+[Figure]
+
+## 1. Details
+
+### 1.1 Icon and sub-options
+
+The [Pattern] function is used for repetitive tasks such as palletizing. Define the workspace and set the action for each position, and the robot performs the same task at every point in the space.
+
+The [Pattern] icon is shown below.
+
+Click the icon to add [Pattern] to the program tree as shown below.
+
+[Pattern] has the following sub-options.
+
+- Pattern Property
+- Pattern Anchor
+- Pattern Action
+
+[Figure: Pattern icon]
+
+[Figure: Pattern added to the program tree]
+
+### 1.2 Roles of Property, Anchor and Action
+
+[Pattern] has the following sub-options.
+
+**Pattern Property:**
+
+Defines the space where the action is repeated.
+
+Supports various shapes such as lines, planes, 3D cubes and random points.
+
+**Pattern Anchor:**
+
+The reference point of the action defined in Pattern Action.
+
+**Pattern Action:**
+
+Defines the action (motion) to perform relative to the reference point set in Pattern Anchor.
+
+The relative motion defined here is repeated at every pattern point set in Pattern Property.
+
+[Figure: Program tree with Pattern Property, Anchor and Action]
+
+**[Pattern Property]**
+
+Defines the space where the action is repeated.
+
+This function supports various shapes such as lines, planes, 3D cubes and random points.
+
+[Figure: Pattern Property window]
+
+Sets the shape of the pattern and the number of points placed in that shape.
+
+With the settings in the picture above, the points to repeat on the plane are formed as shown below.
+
+[Figure: Point layout of a 3×4 plane pattern]
+
+**[Pattern Anchor]**
+
+The reference point of the action defined in Pattern Action.
+
+[Figure: Pattern Anchor point window]
+
+**[Pattern Action]**
+
+The action defined in the 'Pattern Action' section is a motion relative to the reference point set in Pattern Anchor.
+
+This relative motion is repeated at every pattern point set in Pattern Property.
+
+Define the relative motion with Pattern Anchor and Pattern Action as shown below.
+
+[Figure: Relationship between the Anchor Point and Pattern Action]
+
+[Figure: Relative motion applied to all pattern points]
+
+Finally, the relative motion set in Pattern Anchor and Pattern Action is applied to every pattern point set in Pattern Property.
+
+As a result, the same task is repeated at every point.
+
+Example 1011
+
+## 2. Try it: Repeat a motion on a 3×4 plane
+
+Use all three options described above to create a program that repeats the same action at 12 points on a plane.
+
+### 2.1 Create the program
+
+[Figure: Plane pattern example program with a description of each item]
+
+- **Repeat**: The plane pattern is set to 3×4 points, so 12 repetitions are needed to complete one cycle.
+- **Pattern**: Set the 4 corner points that define the plane pattern.
+- **Pattern Anchor**: Set the Pattern Anchor Point. (This point is normally set to the same position as one of the corner points.)
+- **MoveJ**: Set any motion other than the action performed in the pattern.
+
+### 2.2 Run and check
+
+[Figure: Pattern example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_pattern).
+
+Example 5003
+
+## 3. Try it: Palletize in an irregular layout
+
+If the layout differs from layer to layer, it is hard to build with the pattern function alone. This example calculates the positions of odd and even layers separately and stacks them. Compare it with the next examples and choose the method that suits your task.
+
+### 3.1 Concept
+
+- This is the most basic palletizing program sequence.
+- This program is written for a PLC with physical wiring.
+- There are two concepts each for Pick and Place.
+
+[Figure: Concept screen]
+
+- (Pick-Concept1) Uses a mechanical stopper
+- (Pick-Concept2) Uses vision to get the product position
+- (Place-Concept1) Teaches odd and even layers individually (10 points in total)
+- (Place-Concept2) No teaching (all teaching points are calculated)
+
+Uses a User coordinate system. It is set in the same direction as the base frame to make teaching easy and to respond easily when the pallet position changes.
+
+### 3.2 Concept 1: Teach all positions
+
+- Pick : Uses a mechanical stopper
+- Place : Teaches every point individually
+
+**Main**
+
+[Figure: Example program : Concept 1 screen]
+
+- PreProgram : Runs only once at the start of the program (teaching points, variable values, initialization : digital I/O signals)
+- Repeat : Pick & Place
+- PostProgram : Runs only once at the end of the program
+
+**PreProgram – Teaching Points**
+
+[Figure: Example program : Concept 1 screen]
+
+**Repeat – Pick & Place**
+
+[Figure: Example program : Concept 1 screen]
+
+- Pick folder : Waits for the pick-ready signal, moves to the Pick Point (Type: Relative, pPick), then runs the Vacuum On folder.
+- Place folder : The Calc_count folder calculates the position and layer to put the product down, and the Calc_Offset folder calculates offset values to avoid collisions.
+- Place point : Type-Relative, reference point Place, reference coordinate system User0
+- Runs the Vacuum Off folder, then updates Count.
+
+**Repeat – Calculate**
+
+[Figure: Example program : Concept 1 screen]
+
+- Calc_count folder : Calculates the position and layer, and determines the height of the calculated layer.
+- Odd layer : Temporarily saves the odd teaching point to pPlace / Even layer : Temporarily saves the even teaching point to pPlace
+- If the product is put down right away, it may hit the products already there, so a certain offset is applied. If a user coordinate system is set, the offset values are easier to calculate.
+
+### 3.3 Concept 2: Use vision and calculation
+
+- Pick : Uses vision to get the product position
+- Place : Odd/even layers, teaches only 1 point (the other teaching points are calculated)
+
+**Main**
+
+[Figure: Example program : Concept 2 screen]
+
+**PreProgram – Teaching Points**
+
+[Figure: Example program : Concept 2 screen]
+
+**Repeat – Pick & Place**
+
+[Figure: Example program : Concept 2 screen]
+
+**Repeat – Receive vision data & Calculate**
+
+[Figure: Example program : Concept 2 screen]
+
+- Get_Vision_Data : Receives the vision data as an array and saves it in each variable.
+- Calc_count folder : Calculates the position and layer to put the product down.
+
+**Repeat – Calculate**
+
+[Figure: Example program : Concept 2 screen]
+
+- Odd layer and even layer : Calculates each teaching point based on user-coordinate0.
+- If the product is put down right away, it may hit other products, so a certain offset is applied.
+
+### 3.4 Run and check
+
+[Figure: Video]
+
+The left video shows the odd layer, and the right video shows the even layer.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/palletizing_irregular).
+
+Example 5002
+
+## 4. Try it: Palletize with Pattern
+
+For regular stacking, one Pattern is enough. Use the Property, Anchor and Action you learned above to create a program that stacks boxes.
+
+### 4.1 Concept
+
+- This is a palletizing program that uses the pattern command.
+- This program is written for a PLC with physical wiring.
+
+[Figure: Concept screen]
+
+The left picture is the Lay-out (Top view), and the right picture is the Lay-out (Side view).
+
+### 4.2 Create the program
+
+[Figure: Example program screen]
+
+- **PreProgram** : Runs only once at the start of the program (teaching points, variable values, initialization : digital I/O signals)
+- **Repeat** : Pick & Place
+- **PostProgram** : Runs only once at the end of the program
+
+[Figure: Example program screen]
+
+- **Pin-Point** : Saves the teaching points
+- **Assign** : Declares variables
+- **Initialize** : Sets the robot speed and initializes the I/O signals
+
+[Figure: Example program screen]
+
+- **Pick folder** : Moves to the pick position, turns on the vacuum (Vaccum_On) and checks the suction.
+- **Place folder** : Moves to the place position and stacks with the Pattern command.
+
+[Figure: Example program screen]
+
+- **Pattern Property** : Sets the pattern shape and the number of points (Cube, Point Num p1–p2 = 3, p2–p3 = 3, p1–p5 = 4)
+- **PatternAnchor** : Sets the reference point of the pattern
+- **PatternAction** : Runs actions and commands based on the reference point
+
+### 4.3 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/palletizing_pattern).
+
+Example 5010
+
+## 5. Try it: Skip selected points in a pattern
+
+Use this method when only some of the pattern points need an action. The pattern counter is used to skip the odd points.
+
+### 5.1 Concept
+
+- This manual explains how to teach the points of the following layout using only 'Pattern'.
+- It does not use many variables, so the program is very simple.
+- It is a good reference when you want to skip certain points in the pattern area.
+
+[Figure: Concept screen]
+
+(Layout)
+
+### 5.2 Create the program and check it
+
+[Figure: Example program screen]
+
+- Teaching points: Uses only 4 points.
+- Set the Pattern / Pattern Property: Plane, Point Num p1–p2 = 7, Point Num = 9
+- Reference point of the pattern: We recommend using PatternPoint1.
+- Set the action to repeat for each point.
+① Save the pattern counter in p_cnt.
+② Repeat the action only when the remainder of p_cnt is even. If the result of p_cnt % is 1, the remainder of p_cnt is odd.
+- The red points are odd, so there is no action at them.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/pattern_advanced).

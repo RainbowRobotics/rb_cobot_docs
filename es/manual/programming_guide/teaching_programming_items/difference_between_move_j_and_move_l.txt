@@ -1,0 +1,13 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/difference_between_move_j_and_move_l
+
+# Diferencias entre Move J y Move L
+
+[Figura]
+
+Move J es un modo de movimiento que no tiene en cuenta la trayectoria del extremo (TCP) y solo utiliza los ángulos de las articulaciones en el punto de partida y en el de destino.
+
+La velocidad de las demás articulaciones se ajusta a la articulación que más tiempo necesita. Por ello, como valor de destino se introducen los ángulos de las 6 articulaciones.
+
+Move L es un modo de movimiento que utiliza la cinemática inversa (inverse kinematics) para que el extremo (TCP) siga una trayectoria lineal desde el punto de partida hasta el de destino.
+
+Por ello, como valor de destino se introducen 6 valores de coordenadas cartesianas (x, y, z, Rx, Ry, Rz).

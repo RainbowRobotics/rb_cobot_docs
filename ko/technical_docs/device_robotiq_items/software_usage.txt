@@ -1,0 +1,105 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotiq_items/software_usage
+
+# 소프트웨어 사용
+
+주의
+
+- 결선 재구성 시, 시스템 전원이 꺼진 상태에서 진행하세요.
+
+- 소프트웨어 버전에 따라 UI 화면 구성은 상이할 수 있습니다.
+
+## 1. Robotiq Hand-E
+
+Make 페이지 > Command Actions > Gripper
+
+[그림]
+
+## 2. Robotiq 2F-85
+
+Make 페이지 > Command Actions > Gripper
+
+[그림]
+
+## 3. Robotiq 2F-140
+
+Make 페이지 > Command Actions > Gripper
+
+[그림]
+
+## 4. Robotiq EPick
+
+Make 페이지 > Command Actions > Gripper
+
+[그림]
+
+## 5. FT300 캘리브레이션
+
+Make 페이지 > 오른쪽 사이드 바 > Setting
+
+[그림]
+
+## 6. FT300 을 활용한 자동 COM (COG) 찾기
+
+Make 페이지 > 오른쪽 사이드 바 > Setting
+
+[그림]
+
+## 7. FT300 을 활용한 힘 제어
+
+Make 페이지 > Command Actions > Force
+
+[그림]
+
+예제 5008
+
+## 8. 따라 하기: Robotiq 그리퍼로 잡고 놓기
+
+그리퍼를 연결하고, Gripper 기능을 초기화, 리셋, 움직임 순서로 넣어 프로그램을 만듭니다.
+
+### 8.1 개념
+
+- 로봇과 그리퍼를 연결하는 방법은 두 가지가 있습니다.
+1) 툴 플랜지에 연결
+2) RB 컨트롤러에 연결
+- Robotiq 그리퍼 제어가 용이한 툴 플랜지 연결 방식을 권장합니다.
+- 툴 플랜지를 사용할 경우 연결 케이블을 제작해야 합니다.
+- RB 컨트롤러에 연결할 경우 USB 포트를 통해 로봇과 통신해야 합니다.
+
+[그림: 개념 화면]
+
+(Robotiq Hand-E)
+
+### 8.2 하드웨어 연결 – Tool Flange
+
+[그림: 하드웨어 연결 – Tool Flange 화면]
+
+Robotiq's tool changer(왼쪽)와 RB 12Pin Connector(오른쪽)의 연결입니다. 오른쪽 커넥터 그림은 로봇 쪽에 장착되는 커넥터 모습입니다.
+
+주의
+
+제작 시 쇼트(단락)가 발생하지 않도록 주의하십시오.
+
+### 8.3 하드웨어 연결 – Control box
+
+[그림: 하드웨어 연결 – Control box 화면]
+
+### 8.4 로봇 프로그램 만들기
+
+[그림: 로봇 프로그램 화면]
+
+- Gripper (Initialization): Gripper 초기화
+- Gripper (Reset): Gripper 리셋
+- Gripper (Movement): Gripper 구동
+
+[그림: 로봇 프로그램 화면]
+
+왼쪽부터 Grip 초기화, Grip 리셋, Grip 구동 화면입니다.
+
+[참고]
+듀얼 그리퍼를 사용하는 경우, 2번째 그리퍼의 ID를 10으로 변경하고 "Gripper Connection Point"를 "Tool Flange (second, ID=10)"로 설정합니다.
+
+### 8.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/robotiq_gripper)에서 볼 수 있습니다.

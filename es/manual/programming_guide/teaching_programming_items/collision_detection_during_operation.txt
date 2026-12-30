@@ -1,0 +1,209 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/collision_detection_during_operation
+
+# Detección de colisiones durante el movimiento
+
+Este producto incorpora dos funciones de detección de colisiones.
+
+- Función de detección de colisiones externas (Out-Collision Detection)
+- Función de detección de autocolisiones (Self-Collision Detection)
+
+[Figura]
+
+[ (Izq.) Colisión externa: External Collision / (Der.) Autocolisión: Self Collision ]
+
+## 1. Descripción detallada
+
+### 1.1 Función de detección de colisiones externas (Out Collision Detection)
+
+- Detecta impactos/colisiones externos no definidos previamente.
+- Detecta colisiones inesperadas con personas o con el entorno.
+- La sensibilidad de colisión puede modificarse en Setup.
+- Durante la ejecución del programa, la sensibilidad de colisión puede modificarse en tiempo real con la función Set.
+- Para que la detección de colisiones sea precisa, deben configurarse con exactitud la carga, el centro de gravedad, etc., de la Tool.
+- Si se trabaja con una detección de colisiones muy sensible, los movimientos con aceleraciones o deceleraciones bruscas pueden interpretarse como colisiones.
+
+Si se detecta una colisión externa mientras el brazo robótico se mueve realmente en modo Real, aparece la siguiente ventana emergente.
+
+[Figura]
+
+- Botón Continuar (Resume): continúa el movimiento después de comprobar la situación.
+- Botón Detener (Halt): finaliza el programa.
+
+En esta ventana emergente, pulse el botón Continuar (Resume) para proseguir con el movimiento del robot o el botón Detener (Halt) para finalizar el programa.
+
+También puede golpear suavemente el robot dos veces con la mano (‘toc, toc’) para que el movimiento continúe, igual que al pulsar el botón Continuar (Resume).
+
+[Figura]
+
+### 1.2 Función de detección de autocolisiones (Self-Collision Detection)
+
+- Cuando el usuario ordena un movimiento, el robot predice si va a chocar consigo mismo y se detiene.
+- El robot también se detiene por sí mismo si va a salir del área de trabajo (Workspace) configurada previamente. El área de trabajo se configura en la pantalla Setup.
+- Además, puede configurarse en la herramienta una caja virtual de detección de colisiones; el robot se detiene si se prevé que esta caja vaya a chocar con el propio robot o a salir del área del entorno.
+
+La caja virtual de la herramienta se configura en Setup-Tool.
+
+La siguiente figura muestra una situación en la que el usuario ha provocado una autocolisión del robot por un uso erróneo del jog. Justo antes de la colisión, el robot la predice, se detiene y muestra una advertencia en rojo en la UI.
+
+[Figura]
+
+La siguiente figura muestra un caso en el que el usuario intenta salir del área de trabajo configurada durante el accionamiento o la enseñanza del robot. Este se detiene justo antes de salir del área y muestra una advertencia en rojo en la UI.
+
+[Figura]
+
+La siguiente figura muestra un caso en el que se ha configurado en la herramienta una caja virtual para evitar colisiones y, durante el movimiento, dicha caja está a punto de chocar con el robot.
+
+El robot predice la colisión, se detiene y muestra una advertencia en rojo en la UI.
+
+[Figura]
+
+Si el robot se detiene por la detección de una autocolisión mientras funciona en modo Real Robot, llévelo a una posición segura con el guiado manual antes de seguir utilizándolo.
+
+### 1.3 Tres modos de parada tras una colisión
+
+Permite elegir cómo actúa el robot después de detectar una colisión externa. Hay tres opciones.
+
+1. **General Stop**: el robot se pone en pausa al detectar una colisión.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: tras detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+#### General Stop
+
+El robot se pone en pausa al detectar una colisión.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Al detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+[Figura: Detección de colisiones durante el movimiento]
+
+Es imprescindible configurar el peso; de lo contrario, es muy probable que el robot caiga en la dirección de la gravedad.
+
+### 1.4 Modo de protección tras detectar una colisión
+
+Función que configura cómo se detiene el robot al detectar una colisión.
+
+Según el entorno de uso, puede configurarse para que el robot **se detenga inmediatamente**, se aleje una distancia determinada en la **dirección contraria** a la colisión y se detenga, o **cambie al modo de guiado manual**.
+
+- **Ruta de configuración**: Set-up → Cobot → modo de protección de la detección de colisiones
+- **Tipos**: parada normal, parada con evasión, parada con guiado manual
+
+### 1.5 Guía para elegir el modo de protección
+
+| Modo | Características | Entorno recomendado |
+|---|---|---|
+| Parada normal | Parada inmediata | Tareas de automatización generales |
+| Parada con evasión | Se detiene después de moverse en la dirección contraria | Espacios no estrechos en los que deba eliminarse la interferencia tras la colisión |
+| Parada con guiado manual | Cambio a Free Drive | Cuando el operario debe ajustar la posición manualmente |
+
+Ejemplo 1017
+
+## 2. Paso a paso: cambiar el modo de parada tras una colisión
+
+Los tres modos anteriores pueden elegirse en dos lugares: en Setup y en el programa. En Setup se define el valor predeterminado; en el programa, el cambio solo se aplica durante la ejecución.
+
+### 2.1 Configuración en Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figura: Detección de colisiones durante el movimiento]
+
+### 2.2 Configuración en el programa
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figura: Detección de colisiones durante el movimiento]
+
+[CONSEJO]
+Al finalizar el programa, se restablece la configuración predeterminada.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Ejemplo 5016
+
+## 3. Paso a paso: comprobar la reacción del robot en cada modo de protección
+
+**Función utilizada:** Set-up › Cobot
+
+En la pantalla Cobot de Set-up, cambie el modo de protección de la detección de colisiones y compruebe cómo se detiene el robot en caso de colisión.
+
+### 3.1 Parada normal (General Stop)
+
+Al detectar una colisión, el robot se detiene en la posición actual.
+
+- Es el modo de protección más básico
+
+[Figura: Vídeo del movimiento]
+
+### 3.2 Parada con evasión (Evasion Stop)
+
+Al detectar una colisión, el robot se mueve una distancia determinada en la **dirección contraria** a la colisión y se detiene.
+
+- Smallest: evasión mínima
+- Small: evasión pequeña
+- Normal: evasión predeterminada
+- Big: evasión grande
+- Biggest: evasión máxima
+
+※ Cuanto mayor es la distancia de evasión, más se aleja el robot del punto de colisión antes de detenerse.
+
+[Figura: Vídeo del movimiento]
+
+### 3.3 Parada con guiado manual (Free Drive Stop)
+
+Al detectar una colisión, transcurrido un tiempo determinado, el robot cambia al modo de guiado manual.
+
+En este modo, el operario puede mover el robot con la mano para cambiar su posición.
+
+- Parada con guiado manual (0.8 sec)
+- Parada con guiado manual (1.6 sec)
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+Ejemplo 1009
+
+## 4. Paso a paso: reanudar el movimiento con dos golpes en el robot (Hand TokTok)
+
+La función de los dos golpes descrita anteriormente sirve no solo para reanudar un robot detenido por una colisión, sino también para recibir la confirmación del operario.
+
+### 4.1 Activación del sensor de vibración
+
+Debe configurarse 'TFB Vibration Sensor' en On, como se muestra a continuación.
+
+De lo contrario, la función TokTok no funciona. Este ajuste puede modificarse en el menú 'Setup'.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+### 4.2 Reanudación de un programa detenido por una colisión externa
+
+Cuando el robot RB detecta una colisión externa, se ponen en pausa el movimiento y el flujo del programa.
+
+En ese momento, al golpear dos veces la última articulación del robot, se reanudan el movimiento y el programa.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+### 4.3 Espera de la confirmación del operario
+
+La variable del sistema **SD_HAND_TOKTOK** guarda si el usuario ha golpeado dos veces el robot.
+
+Puede utilizarse cuando se necesite la confirmación del usuario o la interacción con el robot.
+
+Si el usuario golpea suavemente dos veces el extremo del robot, el valor de **SD_HAND_TOKTOK** cambia a **True**.
+
+En el siguiente ejemplo, el comando [Wait] pone en pausa el flujo del programa y espera; al recibirse la señal Hand TokTok, el flujo se reanuda.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_hand_toktok).

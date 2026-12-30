@@ -1,0 +1,50 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_variables_items/robot_state_and_initialization
+
+# Robot State and Initialization
+
+## 12.6.9 SD_ROBOT_STATE
+
+Indicates whether the robot motion command is being executed.
+
+- 1 = Idle
+- 3 = Moving
+
+## 12.6.10 SD_POWER_STATE
+
+Power information of the control box.
+
+- SD_POWER_STATE >> 0 & 0x01 : 48V SMPS State
+- SD_POWER_STATE >> 1 & 0x01 : Power switching information
+- SD_POWER_STATE >> 2 & 0x01 : 24V SMPS State
+- SD_POWER_STATE >> 3 & 0x01 : 48V switching information
+- SD_POWER_STATE >> 4 & 0x01 : User (PC) power selection information
+- SD_POWER_STATE >> 5 & 0x01 : Estop switch state
+
+## 12.6.11 SD_COLLISION_DETECT_STATE
+
+Whether the external collision detection function is on/off
+
+- 0 = Collision detection mode off
+- 1 = Collision detection mode on
+
+## 12.6.12 SD_IS_FREE_DRIVE_MODE
+
+Whether to use direct teaching
+
+- 0 = Free-drive (Direct teaching) off
+- 1 = Free-drive (Direct teaching) on
+
+## 12.6.13 SD_PG_MODE
+
+Indicates the robot's operation mode.
+
+- 0 = Real mode
+- 1 = Simulation mode
+
+## 12.6.14 SD_INIT_STATE_INFO
+
+This is a system variable representing the activation phase information of the robot.
+
+## 12.6.15 SD_INIT_ERR
+
+This is a system variable that indicates the robot activation error information.

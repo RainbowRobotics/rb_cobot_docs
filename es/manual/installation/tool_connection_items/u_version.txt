@@ -1,0 +1,42 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection_items/u_version
+
+# U Version
+
+[Figura]
+
+- **[Lado del robot]** I/O connector A : Binder / M8 male panel mount connector, **[Lado del cable]** 8pin / 76 6319 1111 00008-0200
+- **[Lado del robot]** I/O connector B : Binder / M8 female panel mount connector, **[Lado del cable]** 8pin / 76 6618 1111 00008-0200
+
+| Puerto | Disposición / (lado del robot) | N.º de pin | U Version / A Port | U Version / B Port | Color (igual en A y B) |
+| Tool I/O | [Figura] A: Robot=Male [Figura] B: Robot=Female | 1 | D+(RS485+) | NC | Blanco (White) |
+| 2 | D-(RS485-) | NC | Marrón (Brown) |
+| 3 | Digital Input 1 (PNP) | Digital Input 3 (PNP) | Verde (Green) |
+| 4 | Digital Input 0 (PNP) | Digital Input 2 (PNP) | Amarillo (Yellow) |
+| 5 | Power(+) | Power(+) | Gris (Grey) |
+| 6 | Digital Output 1 (PNP) | Digital Input 5 (PNP) | Rosa (Pink) |
+| 7 | Digital Output 0 (PNP) | Digital Input 4 (PNP) | Azul (Blue) |
+| 8 | Ground (-) | Ground (-) | Rojo (Red) |
+
+- Las especificaciones de la brida de herramienta de Non-E Version son distintas de las de E Version y U Version.
+- [Común] La alimentación interna puede ajustarse a 0V, 12V o 24V en la pestaña I/O de la GUI.
+
+| - | Mínimo | Típico | Máximo | Unidad |
+| Tensión de alimentación en modo 24V | - | 24 | - | V |
+| Tensión de alimentación en modo 12V | - | 12 | - | V |
+| Corriente de alimentación en ambos modos | - | - | 2000 | mA |
+
+- [Non-E Version] La salida digital de la herramienta es de tipo NPN. Al activar la salida digital, el puerto correspondiente se conecta a GND (ground).
+
+Al desactivarla, el puerto de salida queda abierto (colector abierto/drenador abierto). Las especificaciones eléctricas son las siguientes.
+
+| Non-E Version | Mínimo | Típico | Máximo | Unidad |
+| Tensión en estado abierto | 0 | - | 24 | V |
+| Corriente a través de GND | 0 | - | 2000 | mA |
+
+[E, U Version] La salida digital de la herramienta es de tipo PNP. Al activar la salida digital, el puerto correspondiente se conecta a VCC.
+
+Al desactivarla, el puerto de salida queda abierto (colector abierto/drenador abierto). Las especificaciones eléctricas son las siguientes.
+
+| E, U Version | Mínimo | Típico | Máximo | Unidad |
+| Tensión en estado abierto | 0 | - | 24 | V |
+| Corriente a través de VCC | 0 | - | 50 | mA |

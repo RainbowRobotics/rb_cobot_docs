@@ -1,0 +1,81 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/socket_serial_items/example_3011_rs232
+
+# Beispiel 3011. RS232
+
+**Verwendete Funktionen:** get_box_serial_str(), box_serial_write(), to_str()
+
+## 1. Einzelheiten
+
+**Verwendete Funktionen:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Funktionen zum Senden und Empfangen von Daten
+
+[Abbildung: Programm, das eine Zeichenkette empfängt und eine Zahl sendet]
+
+Mit UI Script können Sie Daten senden und empfangen.
+
+Die Funktion „get_box_serial_str()“ empfängt ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Die ASCII-Daten müssen dem folgenden Format entsprechen.
+
+:RBS(**Daten**)@
+
+Bsp.: Bei den Daten „**1234**“
+
+Zu sendende ASCII-Daten: „:RBS**1234**@“
+
+Empfangene ASCII-Daten: „**1234**“
+
+Die Funktion „box_serial_write()“ sendet ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+### 1.2 Serielle Einstellungen prüfen
+
+[Abbildung: Serielle Einstellungen auf dem Bildschirm Socket/Serial von Setup]
+
+Unter Setup › Socket/Serial › Control Box können Sie die seriellen Einstellungen prüfen und ändern.
+
+Beispiel 3011
+
+## 2. Schritt für Schritt: Zeichenketten über eine serielle Verbindung austauschen
+
+Führen Sie zwei Beispiele mit den beiden oben genannten Funktionen durch.
+
+### 2.1 Beispiel 1: Zeichenkette empfangen und Zahl senden
+
+In diesem Programm empfängt die Steuerbox eine von einem externen Gerät gesendete Zeichenkette und sendet eine Zahl, die sich jede Sekunde um eins erhöht.
+
+[Abbildung: Beispielprogramm, das eine Zeichenkette empfängt und eine Zahl sendet]
+
+1. Erstellen Sie mit Assign die Variable received_data für die empfangene Zeichenkette und die zu sendende Zahl cnt (Anfangswert 0).
+2. Fügen Sie in Repeat ein Wait von 1 Sekunde ein.
+3. Übernehmen Sie mit Script den von get_box_serial_str() empfangenen Wert in received_data.
+4. Senden Sie cnt mit Script und box_serial_write(). Die Zahl wird mit to_str() in eine Zeichenkette umgewandelt.
+5. Erhöhen Sie cnt mit Script um 1.
+
+[Abbildung: Video]
+
+### 2.2 Beispiel 2: Roboter mit empfangenen Werten bewegen
+
+[Abbildung: In Beispiel 2 erklärtes Programm zum Senden/Empfangen von Daten]
+
+Mit UI Script können Sie Daten senden und empfangen.
+
+Die Funktion „get_box_serial_str()“ empfängt ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Die ASCII-Daten müssen dem folgenden Format entsprechen.
+
+:RBS(**Daten**)@
+
+Bsp.: Bei den Daten „**1234**“
+
+Zu sendende ASCII-Daten: „:RBS**1234**@“
+
+Empfangene ASCII-Daten: „**1234**“
+
+Die Funktion „box_serial_write()“ sendet ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Das folgende Video zeigt ein Programm, das mit derselben Funktion sechs Gelenkwerte empfängt und mit Move J verfährt. Sind es nicht sechs empfangene Werte, erscheint ein Alarm.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).

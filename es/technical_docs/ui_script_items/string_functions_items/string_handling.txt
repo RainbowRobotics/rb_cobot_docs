@@ -1,0 +1,160 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/string_functions_items/string_handling
+
+# Tratamiento de cadenas
+
+## 12.3.1 v = str_empty(s)
+
+Función que indica si una cadena contiene datos.
+
+- Entrada:
+
+Una variable de tipo cadena o una cadena constante.
+
+s: variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+v : devuelve un único número, 0 o 1 **(si la cadena está vacía, 1; si no está vacía, 0)**
+
+Ejemplo:
+
+```
+string my_str1 = “rainbow”
+string my_str2
+
+var my_result1 = str_empty(my_str1)    # my_result1= 0
+var my_result2 = str_empty(my_str2)    # my_result2= 1
+```
+
+## 12.3.2 v = str_find(s, s)
+
+Función que devuelve el índice de la posición de una cadena dentro de otra.
+
+- Entrada:
+
+Dos variables de tipo cadena o cadenas constantes.
+
+s: cadena de referencia
+
+s: cadena que se busca (objetivo)
+
+- Devuelve:
+
+v: devuelve un único número correspondiente al índice.
+
+: si no existe, devuelve -1.
+
+Ejemplo:
+
+```
+string my_str1 = “rainbow_robotics”
+string my_str2 = “robotics”
+
+var my_result = str_find(my_str1, my_str2)  # my_result= 8
+```
+
+## 12.3.3 v = str_len(s)
+
+Función que devuelve la longitud de una cadena.
+
+- Entrada:
+
+Una variable de tipo cadena o una cadena constante.
+
+s: variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+v: devuelve un único número (longitud de la cadena)
+
+Ejemplo:
+
+```
+string my_str = “rainbow_robotics”
+var my_result = str_len(my_str)    # my_result= 16
+```
+
+## 12.3.4 s = str_sub(s, v, v)
+
+Función que recorta una cadena y devuelve una parte de ella.
+
+- Entrada:
+
+Una variable de tipo cadena o cadena constante y dos variables.
+
+s: cadena de referencia
+
+v: índice inicial del recorte (variable o número)
+
+v: longitud del recorte (variable o número)
+
+- Devuelve:
+
+s: cadena recortada devuelta
+
+Ejemplo:
+
+```
+string my_str = “rainbow_robotics”
+string my_result = str_sub(my_str, 3, 7)    # my_result= “nbow_ro”
+```
+
+## 12.3.5 s = str_cat(s, s)
+
+Función que une cadenas.
+
+- Entrada:
+
+Dos variables de tipo cadena o cadenas constantes.
+
+s: primera cadena
+
+s: segunda cadena
+
+- Devuelve:
+
+s: cadena unida devuelta
+
+Ejemplo:
+
+```
+string my_str1 = “hi”
+string my_str2 = “rainbow”
+
+string my_res = str_cat(my_str1, my_str2)     # my_res= “hirainbow”
+string my_res2 = my_str1 + my_str2            # ’+’ operator returns same result
+string my_res3 = “My name” + “ is “ + “RB!”   # my_res3= “My name is RB!”
+```
+
+## 12.3.6 v = str_cmp(s, s)
+
+Función que compara cadenas entre sí.
+
+- Entrada:
+
+Dos variables de tipo cadena o cadenas constantes.
+
+s: cadena de referencia
+
+s: cadena que se compara
+
+- Devuelve:
+
+v: devuelve 0 si las cadenas son iguales, o un número distinto de cero si son diferentes.
+
+Si las cadenas no son iguales, compara el primer carácter diferente y devuelve un número mayor
+que cero si la cadena de referencia es mayor que la comparada, y menor que cero si es menor.
+
+Ejemplo:
+
+```
+string my_str1 = “hello”
+string my_str2 = “hello”
+string my_str3 = “hgello”
+string my_str4 = “Hello”
+
+var my_result1 = str_cmp(my_str1, my_str2)  # my_result1= 0
+var my_result2 = str_cmp(my_str2, my_str3)  # my_result2= -2  … compare e(101) and g(103)
+var my_result3 = str_cmp(my_str3, my_str2)  # my_result3= 2   … compare g(103) and e(101)
+var my_result4 = str_cmp(my_str1, my_str4)  # my_result4= 32  … compare h(104) and (72)
+```

@@ -1,0 +1,35 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/plc_mc_protocol
+
+# PLC(MC Protocol)
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion stellt die Kommunikation zwischen der Mitsubishi-SPS und dem RB-System her. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Write Single variable (einzelne Variable schreiben)
+
+[Abbildung]
+
+Schreibt einen Wert in eine Adresse der SPS. Geben Sie als Übertragungswert eine Zahl oder einen Variablennamen ein.
+
+## 3. Read Single variable (einzelne Variable lesen)
+
+[Abbildung]
+
+Liest den Wert einer Adresse der SPS. Der gelesene Wert wird in der angegebenen Variablen (Variable) gespeichert.
+
+## 4. Write Array (Array schreiben)
+
+[Abbildung]
+
+Schreibt Zahlen ab der Startadresse der SPS in die angegebene Anzahl von Adressen. Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+## 5. Read Array (Array lesen)
+
+[Abbildung]
+
+Liest Daten ab der Startadresse der SPS aus der angegebenen Anzahl von Adressen. Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.

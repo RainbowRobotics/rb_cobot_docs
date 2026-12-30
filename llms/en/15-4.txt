@@ -1,0 +1,568 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/plc_connectivity_items/communication_with_plc_hmi
+15.6.1 Communication with PLC/HMI (continued 2)
+
+5. Reads the value of MW2 of the PLC and saves it in the variable 'mw_read'.
+6. Reads the value of DB2 offset 2 of the PLC and saves it in the variable 'dbw_read'.
+7. Changes the data values written to the PLC.
+
+[Figure: Example 1: Read/write single data screen]
+
+Write the value of 'dbw_send' to DB2 offset 0 of the PLC. Select the Word data type (DB_W). The Offset is 0, so the address is 2000 + 0 = 2000. Because it is DB2, the address 2 × 1000 = 2000 is used.
+
+[Figure: Video]
+
+[Figure: Video]
+
+### 7.5 Example 2: Read/write array data
+
+[Figure: Example 2: Read/write array data screen]
+
+1. Connects to the PLC.
+2. Declares the arrays for reading/writing.
+3. Writes the values of 'mw_send' to MW0 and MW2 of the PLC.
+4. Writes the values of 'dbw_send' to DB2 offset 0 ~ 2 of the PLC.
+5. Reads the values of MW4 and MW6 of the PLC and saves them in the array 'mw_read'.
+6. Reads the values of DB2 offset 4 ~ 6 of the PLC and saves them in the array 'dbw_read'.
+7. Changes the data values written to the PLC.
+
+[Figure: Video]
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_siemens_s7).
+
+Example 2014
+
+## 8. Try it: Build logic without an external PLC (Software PLC)
+
+**Features used:** Set-up › Software PLC
+
+You can make simple PLC logic inside the robot without connecting an external PLC. See how to set it up first, then check that the values and outputs change with the inputs.
+
+### 8.1 Set up the Software PLC
+
+- With this function, you can easily make a PLC in the UI even without an external PLC.
+- It is in Set-up > System > Software PLC.
+
+[Figure: Set-up menu (left) and the Software PLC tab on the System screen (right)]
+
+1. Register the state you want to use.
+- On (Always): Always works, whether or not a program is running.
+- On (Idle): Works when no program is running.
+- On (Non-Idle): Works while a program is running.
+
+[Figure: Screen for selecting a state from On (Always), On (Idle) and On (Non-Idle)]
+
+2. Put the logic you want in Input1, Operator and Input2.
+3. When Input1 and Input2 meet the Operator condition, the Output runs.
+
+[Figure: List of Input 1 (left) and list of Operator (right)]
+
+4. For example, when Digital input 0 becomes High (True), Digital output 0 becomes High, whether or not a program is running.
+
+[Figure: Settings that make DIGITAL_OUT_0 High when DIGITAL_IN_0 is High]
+
+### 8.2 Run and check
+
+This example changes the value of a user variable (MOD_USER) when a digital input comes in.
+
+[Figure: Video]
+
+[Figure: Video]
+
+### 8.3 Combine two inputs with a Dummy
+
+A Dummy is a signal that holds an intermediate result for a moment.
+
+[Figure: Settings that output DO 12 when Dummy 0 or Dummy 1 turns on]
+
+- DI 13 = High → Dummy 0
+- DI 14 = High → Dummy 1
+- Dummy 0 or Dummy 1 → DO 12
+
+When Dummy0 or Dummy1 becomes high, output 12 turns on.
+
+[Figure: Video]
+
+### 8.4 Send several outputs with a Dummy
+
+[Figure: Settings that turn on Dummy 0 with DI 15 to output DO 12 and DO 13 together]
+
+With Dummy 0, Digital_Out_12 and Digital_Out_13 become High when Digital_In_15 becomes High.
+
+In other words, with a Dummy you can get several output signals from one input signal.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_sw_plc).
+
+Example 3012
+
+## 9. Try it: Communicate with an Allen-Bradley PLC (EtherNet/IP)
+
+Set up the PLC in Studio5000 and add the EDS file of the RB. Then read the robot state and send commands.
+
+**Features used:** Set-up › Interface › EtherNet/IP
+
+### 9.1 Connect Studio5000 (PC – PLC, USB connection)
+
+1. Communications → Who Active
+2. Select the port to use, then click Go online.
+
+[Figure: Connect Studio5000 (PC – PLC, USB connection) screen]
+
+3. Download → Download → Downloading (Online Mode)
+
+[Figure: Connect Studio5000 (PC – PLC, USB connection) screen]
+
+### 9.2 Set the PLC IP
+
+1. Ethernet → module properties
+2. Enter the IP address, then click Apply.
+
+[Figure: Set the PLC IP screen]
+
+### 9.3 Add the EDS (RB)
+
+1. Run the EDS Hardware Installation Tool → Click Add → Browse... (add the RainbowRobotics_EDS file)
+
+[Figure: Add the EDS (RB) screen]
+
+2. Next → Next → Next → Finish
+
+[Figure: Add the EDS (RB) screen]
+
+3. Ethernet → New Module
+4. Rainbow-Robotics click → Create
+
+[Figure: Add the EDS (RB) screen]
+
+5. IP Set → OK
+
+[Figure: Add the EDS (RB) screen]
+
+### 9.4 Check the Tags Data
+
+1. Logic → Monitor Tags
+2. Tag – Expand All "Data" Members
+
+[Figure: Tags Data screen]
+
+3. Monitor Tags
+
+[Figure: Tags Data screen]
+
+### 9.5 Set up the RB Ethernet IP
+
+1. Set up → Socket/Serial → Control-Box Address
+
+[Figure: Set up the RB Ethernet IP screen]
+
+2. Set up → Interface → EtherNet/IP, ProfiNet, OPC-UA → EtherNet/IP On
+
+[Figure: Set up the RB Ethernet IP screen]
+
+### 9.6 Run and check
+
+**Robot → PLC, I.Data** (2~3 : BOX_DIGITAL_OUT_0~15)
+
+[Figure: Video]
+
+**Robot → PLC, I.Data** (50 : STATE_IS_TP_CONNECTED, 51 : STATE_IS_PROGRAM_RUN)
+
+[Figure: Video]
+
+**PLC → Robot, O.Data** (1 : BOX_DIGITAL_OUT_MASK_0~15, 2 : BOX_DIGITAL_OUT_0~15)
+
+[Figure: Video]
+
+**PLC → Robot, O.Data** (40 : CTRL_START_PROG_ONCE, 41 : CTRL_START_PROG_REPEAT, 42 : CTRL_PAUSE_PROG, 43 : CTRL_STOP_PROG)
+
+[Figure: Video]
+
+CAUTION
+
+You must enter 100~109 in the values of Data 40~49.
+
+### 9.7 RB EDS Tags Map
+
+**I.Data**
+
+[Figure: RB EDS Tags Map screen]
+
+[Figure: RB EDS Tags Map screen]
+
+**O.Data**
+
+[Figure: RB EDS Tags Map screen]
+
+[Figure: RB EDS Tags Map screen]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_allen_bradley).
+
+Example 3013
+
+## 10. Try it: Communicate with a KEYENCE PLC (MC Protocol)
+
+Set up the PLC in KV STUDIO, then create a program that reads and writes the values of the DM area.
+
+**Features used:** Interface (Mitsubishi PLC (MC Protocol))
+
+### 10.1 Set up the KEYENCE PLC (KV STUDIO)
+
+1. Create a new project. (Create New Project)
+2. Create New Project → OK. Enter the project name and select the target device model.
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+3. setting → Yes
+4. Confirm unit setting information → Read unit setting(U)
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+5. Unit editor
+6. Leading DM No. set
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+7. IP address, MC protocol(Enable, Binary, port) set
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+8. Online edit mode
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+9. Online edit mode : Device default – Set, Set – Setup device – OK
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+10. Device value window set : Monitor/Simulator – Device value batch edit/read window, Add device – Batch insert
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+11. Device value window set : Batch insert Set(Select device : DM) – OK
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+### 10.2 Set up the RB
+
+[Figure: Set up the RB screen]
+
+- Set up – Socket/Serial
+- Control box IP address : Set it to match the IP of the PLC
+
+### 10.3 Read DM values (Read)
+
+**DM Read Program**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+- Assign – Variable, Array
+- Interface – Function : Connection Configure
+- Interface – Function : Read Single variable (D305 -> var1)
+- Interface – Function : Read Array (D300 ~ D319 -> arr1)
+- Debug : var1, arr1
+
+**Interface – Function : Connection Configure**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+- Device Type : Mitsubishi PLC(MC Protocol)
+- Function : Connection Configure
+This function connects to the PLC server for MC Protocol communication.
+- Enter the IP address and port number of the PLC.
+- Protocol Type : MC3-E Binary
+
+**Interface – Function : Read Single variable**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+- Function : Read Single variable
+This function reads the data saved at a specific address of the PLC and saves it in a variable of the robot system.
+- RB Variable Name : var1
+- PLC D Address : D305
+- D305 → var1
+
+**Interface – Function : Read Array**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+- Function : Read Array
+This function reads the data saved at specific addresses of the PLC and saves it in an array variable of the robot system.
+- RB Array Name : arr1
+- PLC Start Address(DM) : D300, Length : 20
+- D300 ~ D319 → arr1
+
+**DM Read value**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+### 10.4 Write DM values (Write)
+
+**DM Write Program**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+- Assign – Variable : var1 = 317
+- Assign – Array : arr1 = {0,1,2,3,4,5,6,7,8,9}
+- Interface – Function : Connection Configure
+- Interface – Function : Write Single variable (var1 : 317 -> D317)
+- Interface – Function : Write Array (arr1 = {0,1,2,3,4,5,6,7,8,9} -> D300 ~ D309)
+
+**Interface – Function : Connection Configure**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+- Device Type : Mitsubishi PLC(MC Protocol)
+- Function : Connection Configure
+This function connects to the PLC server for MC Protocol communication.
+- Enter the IP address and port number of the PLC.
+- Protocol Type : MC3-E Binary
+
+**Interface – Function : Write Single variable**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+- Function : Write Single variable
+This function sends the number you want to a specific address of the PLC.
+- RB Trans. Value Name : var1
+- PLC D Address : D317
+- var1 → D317
+
+**Interface – Function : Write Array**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+- Function : Write Array
+This function sends the array of numbers you want to specific addresses of the PLC.
+- RB Array Name : arr1, Length : 10
+- PLC Start Address : D300
+- arr1 = {0,1,2,3,4,5,6,7,8,9} → D300 ~ D309
+
+**DM Read value**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_keyence_mc_protocol).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/virtual_controlbox
+15.7 Virtual Control Box (OLP)
+
+# Virtual Control Box Installation v7.2
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/virtual_controlbox_items/installing_the_virtualbox_platform
+15.7.1 Installing the VirtualBox Platform
+
+# Installing the VirtualBox Platform
+
+**Installing VirtualBox on the User’s PC**
+
+(1)	Click the Window hosts button from the following link (https://www.virtualbox.org/wiki/Downloads) to downloads the installation file. In order to operate the virtual robot control box program, a virtual Linux system is required, so the above program is required to install.
+
+[Figure]
+
+(2)	Install this program through the Next/Yes button without any additional setting.
+
+[Figure]
+
+(3)	When this installation is complete, run the program.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/virtual_controlbox_items/installing_and_running_the_simulator_program
+15.7.2 Installing and Running the Virtual Control Box Program
+
+# Installing and Running the Virtual Control Box Program
+
+**Running the Virtual Control Box via VirtualBox**
+
+(1)	Navigate to **Tools->Network** Setting.
+
+[Figure]
+
+(2)	Go to Tools → Network, then navigate to the Adapter section and set the network address as follows. For example, enter '_10.0.2.100_'.
+If you are already using an IP address in the _10.0.2.100_ range, you can assign a different IP address that does not overlap.
+After entering the IP address, click the "OK" button to confirm.
+
+[Figure]
+
+(3)	Visit the official Rainbow Robotics website and navigate to Tech Support → Cobot Resources.
+
+[Figure]
+
+(4)	Click on the "Download" tab at the top of the Rainbow Robotics Cobot Technical Documents page.
+
+[Figure]
+
+(5)	On the [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download#software-simulator) page, find "Virtual control box 8.4.4" under "Software > Virtual control box" and click "OVA" to download it.
+
+(6)	Return to VirtualBox, then go to File → Import Appliance.
+
+[Figure]
+
+(7)	Import the RBVirtualSimulator.ova file that was downloaded in step (5).
+
+[Figure]
+
+(8)	In the settings section at the bottom, verify that the configurations match the reference image. Then, click "Finish" to complete the process.
+
+[Figure]
+
+(9) Once the virtual system has been successfully added on the right side, the RBVirtualSimulator will be registered on the left side.
+
+[Figure]
+
+(10) If an error occurs during execution, click the "Change Network Settings" button.
+
+[Figure]
+
+(11) Click on RBVirtualSimulator on the left side, then click "Settings" at the top. Navigate to the "Network" section. For Adapter 1, set "Attached to:" as "Host-Only Adapter". In the "Name:" field, select "VirtualBox Host-Only Ethernet Adapter". Finally, click "OK" to save the settings.
+
+[Figure]
+
+(12) After completing the settings, restart RBVirtualSimulator.
+You should see the virtual control box booting up successfully. Wait until the message " ***daemon started successfully"** appears on the screen.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/virtual_controlbox_items/running_and_connecting_rb_virtual_control_box_rb
+15.7.3 Running and Connecting RB Virtual Control Box – RB WindowUI
+
+# Running and Connecting RB Virtual Control Box – RB WindowUI
+
+**Running and Connecting RB Virtual Control Box – RB Window UI Program**
+
+(1)	Extract the Windows file downloaded from ‘Latest software’ on the [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download) page and run RB_window.exe.
+
+    (2)	aunch the RB Window UI and click the "Network (
+     [Figure]
+    )button.
+
+In the Tablet Connection Settings, set the Mode to TCP/IP Connection and enter the IP address as 10.0.2.7. (Since the VirtualBox IP range is 10.0.2.100, we use 10.0.2.7. You can adjust this address according to the IP range you have set.)
+
+[Figure]
+
+(3)	If the connection is successful, a green light will appear next to "Network Connected."
+
+[Figure]
+
+(4)	In simulation mode, you can test the desired robot poses.
+
+(Since this is a virtual control box, the Real Robot mode is not available.)
+
+[Figure]
+
+(5)	If the RB Window UI fails to connect to the virtual control box, check the static IP address assigned to the "VirtualBox-Host-Only Ethernet Adapter" on your personal PC.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/robodk_setup_basic
+15.8 RoboDK (OLP) Basic
+
+# How to setup RoboDK basics v1.5
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/robodk_setup_basic_items/how_to_setup_robodk_olp
+15.8.1 How to setup RoboDK OLP
+
+# How to setup RoboDK OLP
+
+RoboDK is a commercial/free robot offline programming tool.
+
+## 1. RoboDK Download
+
+Access the RoboDK website. (https://robodk.com)
+
+After logging in/registering, download the appropriate version for the operating system of your PC.
+
+## 2. RoboDK Install & Run
+
+Install RoboDK through the downloaded RoboDK installation file and run RoboDK.
+
+## 3. Insert/Import background/work environment 3D file
+
+[Figure]
+[Figure]
+
+## 4. Download and load the robot model you want to use.
+
+[Figure]
+
+(Search Rainbow)
+[Figure]
+
+[Figure]
+[Figure]
+[Figure]
+
+## 5. Load the tool/gripper model you want to use.
+
+After loading the file, set the tool modeling file as a sub-item of the robot arm in the tree view on the left.
+
+[Figure]
+[Figure]
+
+## 6. Align the position and orientation of the background 3D file
+
+Double-click the background (frame). Change the X, Y, Z, Rx, Ry, Rz to adjust the position and rotation of the workspace 3D file.
+
+[Figure]
+[Figure]
+[Figure]
+
+## 7. Positioning and Orienting the Robot Arm
+
+Double-click the robot arm object to set the attachment position of the robot arm to the desired position and rotation.
+
+[Figure]
+[Figure]
+
+## 8. Position and Orient the Tool
+
+Double-click the 3D file of the inserted tool.
+
+[Figure]
+
+As shown in the figure below, the setting window is displayed on the right, and click [More Options].
+
+[Figure]
+
+In the figure below, in the setting screen on the right, the upper area is the place to set the TCP coordinate system, and the lower area is the column to set the attachment location and direction of the tool.
+
+[Figure]
+
+Adjust the lower area to set the position and orientation of the tool to the desired shape.
+
+[Figure]
+
+Adjust the upper area to set the desired TCP position and direction.
+
+[Figure]
+
+## 9. Robot Jog
+
+After completing steps 1 to 8 above, double-click the robot model.
+
+[Figure]
+
+The jog window is displayed on the right as shown below, and TCP-based or joint-based jogs are possible.
+
+[Figure]
+[Figure]
+
+## 10. Testing using various functions of RoboDK
+
+The basic setting is complete.
+
+RoboDK has various built-in functions, such as creating a virtual target point, testing Move J / Move L motions, etc.
+
+For detailed instructions on how to use RoboDK, refer to RoboDK's website.
+
+[Figure]
+[Figure]
+[Figure]

@@ -1,0 +1,60 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/onrobot_sd_1
+
+# OnRobot SD (1)
+
+## 8.11.109 OR_SD_STATUS
+
+Esta variable indica el estado del modelo OnRobot Sander.
+
+## 8.11.110 OR_SD_WARNING
+
+Esta variable indica el estado del indicador de advertencia del modelo OnRobot Sander.
+
+Se compone de una combinación de bits; los números son los offsets de los bits.
+
+- 0: desviación de RPM
+- 1: tensión del motor
+- 2: corriente del motor
+- 3: temperatura
+- 4: vibración
+- 5: nivel de 30V
+- 6: nivel de 24V
+- 7: nivel de 12V
+- 8: nivel de 5V
+- 9: error de rampa del motor
+- 10: error de rango de RPM del motor
+- 11: error de cruce por cero del motor
+- 12: error de cambio de RPM del motor
+- 13: motor detenido por un error de comunicación
+
+## 8.11.111 OR_SD_RPM
+
+Esta variable indica la velocidad de rotación actual en RPM (revoluciones por minuto) del modelo OnRobot Sander.
+
+## 8.11.112 OR_SD_RPM_DEV
+
+Esta variable indica la desviación de RPM durante el funcionamiento del modelo OnRobot Sander.
+
+## 8.11.113 OR_SD_VIBRATION
+
+Esta variable mide la magnitud de la vibración en unidades de fuerza G del modelo OnRobot Sander.
+
+## 8.11.114 OR_SD_ERROR
+
+Esta variable indica el error que ha causado la parada del motor en el modelo OnRobot Sander.
+
+Se restablece con un nuevo comando de inicio y se compone de una combinación de bits; los números son los offsets de los bits.
+
+- 0: error de 30V
+- 1: error de 24V
+- 2: error de 12V
+- 3: error de 5V
+- 4: error de corriente
+- 5: error de vibración
+- 6: error de temperatura
+- 7: error de tiempo de espera de Modbus
+- 8: error de rampa del motor
+- 9: error de rango de RPM del motor
+- 10: error de cruce por cero del motor
+- 11: error de cambio de RPM del motor
+- 12: actualización de firmware iniciada con el motor en marcha

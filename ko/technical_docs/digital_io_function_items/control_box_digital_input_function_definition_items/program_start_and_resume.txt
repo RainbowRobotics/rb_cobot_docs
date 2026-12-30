@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/program_start_and_resume
+
+# 프로그램 실행·재개
+
+## 10.16.1.11 R=Point Add
+
+로봇 팔의 현재 자세/위치 정보를 Move 기능 하위에 포인트로 추가합니다.
+
+(Rising Edge)
+
+## 10.16.1.12 R=Start Program (Repeat)
+
+Idle 상황: 현재 컨트롤 박스에 로드되어 있는 프로그램을 반복 실행합니다.
+
+일시 정지 상황: 프로그램을 재시작 합니다.
+
+(Rising Edge)
+
+## 10.16.1.13 R=Approach to Begin
+
+현재 컨트롤 박스에 로드된 프로젝트에서 정의된 시작 위치 (홈 위치)로 이동합니다.
+
+(Rising Edge)
+
+## 10.16.1.14 R=Program Resume
+
+일시 정지되어 있는 프로그램을 재시작 합니다.
+
+(Rising Edge)
+
+## 10.16.1.15 H=Quick Freedrive Change
+
+직접 교시 모드를 종료할 때 빠르게 Servo 락을 잡는 기능입니다.
+
+(High State)
+
+## 10.16.1.16 R=Pause / F=Resume Program
+
+R=프로그램 일시 정지 합니다.
+
+F=프로그램 재시작 합니다.
+
+## 10.16.1.17 F=Pause / R=Resume Program
+
+F=프로그램 일시 정지 합니다.
+
+R=프로그램 재시작 합니다.
+
+## 10.16.1.18 H=Speed 100% / F=0%
+
+H=속도 바를 100% 로 설정합니다.
+
+F=속도 바를 0%로 설정합니다.
+
+## 10.16.1.19 R=Load Default Program
+
+컨트롤 박스에 기본 프로그램으로 설정된 프로그램을 로드합니다.
+
+(Rising Edge)
+
+## 10.16.1.20 F=Robot Arm Power Down
+
+로봇 팔에 인가되는 DC전원을 Off 합니다.
+
+(Falling Edge)

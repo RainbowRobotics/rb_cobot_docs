@@ -1,0 +1,1439 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/variables_items/assign_function
+8.9.1 변수선언(Assign) 기능
+
+# 변수선언(Assign) 기능
+
+[그림]
+
+변수화 기능을 사용하기 위해, 초기 변수 선언을 위한 Assign 기능입니다. 변수 형태는 4타입으로 선언할 수 있습니다.
+
+단일 숫자를 저장하는 variable 타입, 배열 숫자를 저장하는 array 타입, 자세 정보(x, y, z, rx, ry, rz)를 저장하는 Point 타입, 관절 각도 정보를 저장하는 Joint 타입, 그리고 문자열을 저장하는 string 타입이 있습니다.
+
+- Variable 타입: 단일 숫자 형태입니다.
+- Array 타입: 배열을 저장합니다(배열의 최대 길이는 10개입니다).
+- Point 타입: 자세 정보를 저장합니다(x, y, z, Rx, Ry, Rz를 저장합니다).
+- Joint 타입: 관절 각도 정보를 저장합니다(J0, J1, J2, J3, J4, J5를 저장합니다).
+- String 타입: 문자열을 저장합니다.
+
+변수선언(Assign) 기능을 프로그램 Tree에 추가하면 아래와 같이 추가됩니다.
+
+[그림]
+
+추가된 Assign을 클릭하면 아래와 같은 팝업이 뜹니다. 여기서 선언하고 싶은 변수를 선언할 수 있습니다.
+
+한 번에 여러 변수를 선언하고 싶을 경우(추가, Add) 버튼을 클릭하여 한 번에 여러 개 / 여러 타입의 변수를 선언할 수 있습니다.
+
+변수 선언이 끝나면 Tree 상에 어떤 형태의 변수를 몇 개씩 선언했는지 나타납니다.
+
+만약 선언을 하나만 하면, Tree 상에 아래와 같이 변수 이름과 초기값이 같이 뜹니다.
+
+[그림]
+
+변수선언 (Assign) 기능의 팝업 창 구성은 아래와 같습니다.
+
+[그림]
+
+1. 변수의 형태를 선택합니다(Variable, Array, Point, Joint, String 중 택 1).
+2. 변수의 이름을 정합니다.
+3. 선언 시 초기값을 설정하는 부분입니다.
+
+- Variable 형태의 경우 단일 숫자로 초기값을 넣습니다(예: 1).
+- Array 형태의 경우 배열 형태로, 중괄호를 사용하여 초기값을 넣습니다(예: {100, 200, 300}).
+- Point, Joint 형태의 경우 중괄호를 사용하여 6개 길이의 배열 형태로 초기값을 넣습니다(예: {300, 300, 300, 0, 90, 0}).
+- String 형태의 경우 따옴표를 사용하여 문자열을 초기값으로 넣습니다(예: “hello_rb5”).
+
+4. Point, Joint 형태에만 있는 버튼입니다.
+
+현재 로봇의 6개 자세 값(Point : x,y,z,Rx,Ry,Rz / Joint : J0, J1, J2, J3, J4, J5)를 자동으로 초기값에 넣어줍니다.
+
+## 1. 세부 설명
+
+### 1.1 아이콘과 변수 타입
+
+[Assign] 함수는 변수를 생성(선언)하거나 값을 할당할 때 사용됩니다.
+
+[Assign] 아이콘은 아래와 같습니다.
+
+아이콘을 클릭하면, 아래와 같이 프로그램 트리에 [Assign] 함수가 추가됩니다.
+
+[Assign] 함수를 통해 새로운 변수를 생성하거나 값을 할당할 수 있습니다. 생성된 변수는 다음과 같은 타입으로 선언할 수 있습니다.
+
+- Variable
+- Array
+- Point
+- Joint
+- String
+
+[그림: Assign 아이콘]
+
+[그림: 프로그램 트리에 추가된 Assign 함수]
+
+각 변수 타입은 다음과 같이 정의됩니다.
+
+**Variable**
+
+단일 숫자 요소 (ex. my_var = 8.15)
+
+**Array**
+
+다중 숫자 요소 (ex. my_arr = {0, 1, 2, 3})
+
+**Point**
+
+6개의 숫자로 구성된 요소 형식입니다.
+
+TCP 자세(Posture) 정보를 저장하기 위한 객체입니다. (ex. my_pnt = {100,200,300,0,90,0})
+
+**Joint**
+
+6개의 숫자로 구성된 요소 형식입니다.
+
+조인트 각도 자세 정보를 저장하기 위한 객체입니다.(ex. my_jnt = {10,20,30,40,0,90}
+
+**String**
+
+ASCII 문자로 구성된 문자열 (ex. my_str = “hello RB”)
+
+[그림: Assign 설정 창의 변수 타입, 이름, 초기 값, 추가 버튼]
+
+1. 생성/선언/할당할 변수의 타입을 선택합니다.
+2. 변수 이름을 입력합니다.
+3. 초기 값을 입력합니다. (필수 아님)
+4. Assign 명령에서 여러 개의 변수를 생성할 수 있습니다..
+
+[그림: 여러 타입의 변수를 선언한 Assign 설정 창]
+
+[Assign]를 통해 생성된 변수는 [Script] 명령 등에서 사용할 수 있습니다.
+
+[Script] 명령 아이콘은 다음과 같으며, Script 창에서 수식이나 함수를 호출하여 다양한 용도로 활용할 수 있습니다.
+
+[그림: Script 아이콘]
+
+Script 입력 창에 변수 이름을 입력할 때, 키보드를 통해 직접 입력할 수 있으며, 키보드 좌측의 입력 도우미를 통해서도 간편하게 입력할 수 있습니다.
+
+[그림: Script 입력 창과 키보드 좌측의 입력 도우미]
+
+### 1.2 변수의 종류
+
+변수는 크게 로컬 변수(Local Variables), 글로벌 변수(Global Variables), ROM 변수, 시스템 변수(System Variables)로 구분됩니다.
+
+**Local variable**
+
+선언된 프로그램(프로젝트) 내에서만 사용하는 변수입니다.
+
+**Global variable**
+
+선언된 프로그램뿐만 아니라 호출된 서브프로그램에서도 사용할 수 있는 공용 변수입니다.
+
+사용자가 직접 선언할 수 있으며, 제조사에서 미리 선언해둔 글로벌 변수를 사용할 수도 있습니다.
+
+**ROM variable**
+
+프로그램이 종료되거나 컨트롤 박스가 재부팅 되더라도 값이 유지되는 변수를 의미합니다.
+
+제조사에서 총 10개의 ROM 변수가 미리 선언되어 있습니다.
+
+**System variable**
+
+시스템의 상태 또는 정보를 나타내는 변수입니다.
+
+조인트 정보, 모션 정보, 시스템 상태 등 다양한 항목이 있으며, 제조사에서 미리 선언되어 있습니다.
+
+### 1.3 ROM 변수
+
+**General variable:**
+
+프로그램이 종료되거나 시스템 전원이 꺼지면, 일반 변수에 저장된 데이터는 삭제됩니다.
+
+**ROM variable:**
+
+프로그램이 종료되거나 시스템 전원이 꺼지더라도 시스템에 데이터가 계속 저장되는 변수입니다.
+
+ROM 변수의 이름은 _ROM_# 형식으로 미리 정의되어 있습니다.
+
+[그림: 입력 도우미에서 글로벌 변수를 선택하는 Script 창]
+
+### 1.4 글로벌 변수의 이름 규칙
+
+- 글로벌 변수는 다른 변수와 마찬가지로 다음과 같은 5가지 타입을 가집니다.
+
+Variable, Array, Point, Point, String.
+- 변수 이름은 정해진 형식에 따라 선언해야 합니다.
+
+“_V_” + “Variable name”
+
+```text
+_V_Global_Variable
+_A_Global_Array
+_P_Global_Point
+_J_Global_Joint
+_S_Global_String
+```
+
+- 글로벌 변수는 휘발성 변수이므로, 프로그램이 중지되면 모든 데이터가 삭제됩니다.
+- 서브 프로그램을 사용하면 데이터를 잃지 않고 지속적으로 사용할 수 있습니다.
+
+[그림: 글로벌 변수를 선언하는 Assign 설정 창]
+
+### 1.5 DB 변수
+
+[그림: Assign 아이콘]
+
+[그림: Script 아이콘]
+
+- 이 기능을 사용하면 컨트롤 박스를 재시작하더라도 변수 값이 유지됩니다. 또한 메인 프로그램에서 선언된 변수는 서브프로그램에서도 접근할 수 있어 프로그램 구조 전반에서 일관된 데이터 공유가 가능합니다.
+
+[그림: db_write와 db_read를 사용하는 Script 예시]
+
+예제 1002
+
+## 2. 따라 하기: 변수를 만들고 값 바꾸기
+
+변수를 만드는 것부터 시작해, 로컬 변수와 글로벌 변수를 각각 사용해 봅니다.
+
+### 2.1 변수 만들고 사용하기
+
+[그림: 아이콘 및 특징 영상]
+
+변수 생성 및 사용 예제
+
+### 2.2 로컬 변수로 계산하기
+
+[그림: 로컬 변수 a, b, c를 사용하는 프로그램]
+
+1. a, b, c를 각각 초기값 3, 7, 0으로 선언합니다.
+2. `c = 0`
+3. `c = a + b = 3 + 7`
+4. `c = 10`
+5. `b = a – c = 3 – 10`
+6. `b = -7`
+
+[TIP]
+[Debug] 함수는 입력한 변수 이름에 어떤 값이 저장되어 있는지 확인하고자 할 때 사용하는 기능입니다.
+
+[그림: Local variable 영상]
+
+### 2.3 반복할 때마다 1씩 늘리기
+
+[그림: 반복마다 cnt가 1씩 증가하는 프로그램]
+
+'cnt'를 초기값 0으로 선언합니다.
+
+반복(Repeat)이 진행될 때마다 'cnt' 값이 1씩 증가합니다.
+
+[TIP]
+[Debug] 함수는 입력한 변수 이름에 저장된 값을 확인하고자 할 때 사용하는 기능입니다.
+
+[그림: Local variable 영상]
+
+### 2.4 미리 정의된 글로벌 변수 쓰기
+
+아래는 시스템에 미리 정의되어 있는 글로벌 변수를 사용하는 예제입니다.
+
+미리 정의된 변수 이름은 **_GDATA_#** 형식입니다.
+
+[그림: _GDATA_0을 사용하는 메인 프로그램과 서브 프로그램]
+
+- **Main Program**: 변수를 별도로 선언하지 않고 **_GDATA_0**을 직접 사용합니다. (이미 사전에 선언되어 있기 때문입니다.)
+- **Sub Program**: 메인 프로그램에서 값이 변경된 글로벌 변수를 사용합니다.
+
+[그림: Global variable 영상]
+
+### 2.5 글로벌 변수 직접 선언하기
+
+사용자가 정의한 글로벌 변수는 다음과 같이 선언할 수 있습니다.
+
+변수를 할당할 때, 변수 이름을 특정 규칙에 맞게 입력하면 해당 변수는 글로벌 변수로 선언됩니다.
+
+- **Variable**: 변수 이름 앞에_V_ 를 붙이면, 전역 변수로 선언됩니다.
+- **Array**: 변수 이름 앞에_A_ 를 붙이면, 전역 배열로 선언됩니다.
+- **Point**: 변수 이름 앞에_P_ 를 붙이면, 전역 포인트 변수로 선언됩니다.
+- **Joint**: 변수 이름 앞에_J_ 를 붙이면, 전역 조인트 변수로 선언됩니다.
+- **String**: 변수 이름 앞에_S_ 를 붙이면, 전역 문자열로 선언됩니다.
+
+[그림: 이름 규칙에 따른 로컬 변수와 글로벌 변수 구분 예시]
+
+아래는 사용자가 선언한 글로벌 변수를 사용하는 예제입니다.
+
+[그림: _V_mydata를 사용하는 메인 프로그램과 서브 프로그램]
+
+- **Main Program**: 글로벌 변수 '_V_mydata'를 선언합니다.
+- **Sub Program**: 메인 프로그램에서 선언하거나 사용한 글로벌 변수는 서브프로그램에서도 사용할 수 있습니다.
+
+[그림: Global variable 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_assign)에서 볼 수 있습니다.
+
+예제 1012
+
+## 3. 따라 하기: 서브 프로그램과 변수 함께 쓰기
+
+위의 이름 규칙으로 선언한 글로벌 변수를 메인 프로그램과 서브 프로그램에서 같이 사용해 봅니다.
+
+### 3.1 데이터 변수 (Variable, Array, String)
+
+[그림: 예제 1 : 데이터 변수 (Variable, Array, String) 영상]
+
+[그림: 글로벌 변수를 사용하는 메인 프로그램과 서브 프로그램]
+
+### 3.2 포인트 변수 (Point & Joint)
+
+[그림: 예제 2 : 포인트 변수 (Point & Joint) 영상]
+
+[그림: 글로벌 포인트 변수를 사용하는 메인 프로그램과 서브 프로그램]
+
+[그림: Relative 타입과 Not in List를 선택한 Point 설정 창]
+
+- **Type**: Relative
+- **Reference Point**: Not In List
+
+글로벌 변수는 서브 프로그램의 참조 지점에 표시되지 않습니다. 따라서 직접 입력해야 합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/global_variable)에서 볼 수 있습니다.
+
+예제 1026
+
+## 4. 따라 하기: 전원을 꺼도 남는 변수 만들기
+
+ROM 변수는 개수와 이름이 정해져 있지만, DB 변수는 원하는 이름으로 저장할 수 있습니다. 값을 DB에 저장하고 다시 불러와 봅니다.
+
+### 4.1 DB 명령
+
+**DB 명령 설명**
+
+db_write: 변수 값을 데이터베이스(DB)에 저장할 때 사용하는 명령입니다.
+
+db_read: DB에 이전에 저장된 변수 값을 읽어올 때 사용하는 명령입니다.
+
+[그림: db_write와 db_read를 사용하는 Script 예시]
+
+### 4.2 프로그램 만들기
+
+1. 사용할 변수를 선언합니다.
+2. db_write 명령을 사용하여 선언된 변수를 DB에 저장합니다.
+3. db_read 명령을 사용하여 저장된 변수를 불러옵니다.
+4. debug 기능을 통해 불러온 변수를 확인합니다.
+
+(DB 사용 시 Variable과 String 타입만 지원됩니다.)
+
+[그림: 1단계 변수를 선언하는 Assign 설정 창]
+
+[그림: 2단계 db_write를 입력하는 Script 창]
+
+1. [Assign] 기능을 사용하여 변수를 선업합니다.
+2. [Script] 기능에서 db_write 명령을 사용하여 변수 값을 DB에 저장합니다.
+
+[ ex: db_write(“사용자 정의 이름”, 사용자 정의 값) ]
+
+[그림: 3단계 db_read를 입력하는 Script 창]
+
+[그림: 4단계 변수를 확인하는 Debug 설정 창]
+
+3. [Script] 기능에서 db_read 명령을 DB에 저장된 값을 1단계에서 선언한 변수에 할당합니다.
+4. [Debug] 기능을 사용하여 변수 값이 정상적으로 업데이트되었는지 확인합니다.
+
+[그림: Debug 알람에 표시된 변수 값]
+
+[그림: 메인 프로그램과 서브프로그램에서 DB 변수를 사용하는 예시]
+
+예시에서 보듯이 변수 값은 서브프로그램에서도 접근할 수 있습니다.
+
+### 4.3 실행해서 확인하기
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_db_variable)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/variables_items/user_input_function
+8.9.2 유저 입력(User Input) 기능
+
+# 유저 입력(User Input) 기능
+
+[그림]
+
+유저입력은 선언한 변수의 값을 프로그램 진행 도중 변경하는 용도로 사용합니다.
+
+아래 그림과 같이 유저입력 위에 변수선언을 하고, 유저입력이 실행되면 적용 값에 값을 입력합니다.
+
+이 때 건너뛰기를 선택하면 값을 입력하지 않고 진행하게 되고, 반영 후 계속을 선택하면 적용 값에 입력한 값을 해당 변수에 반영하고 진행하게 됩니다.
+
+[그림]
+
+## 1. 세부 설명
+
+### 1.1 아이콘과 옵션
+
+[그림: User Input 아이콘의 위치]
+[그림: User Input 설정 창]
+
+- 이 기능은 별도의 외부 버튼 없이, 레인보우 UI 내에서 간편하게 버튼을 선택할 수 있도록 제공되는 기능입니다.
+- 해당 기능의 아이콘은 상단의 빨간 사각형 안에 표시되어 있습니다.
+
+[그림: User Input 설정 창]
+
+[그림: Option 목록]
+
+[그림: Variable Form 목록]
+
+- 선택 가능한 옵션으로는 User Input과 User Select가 있습니다.
+- 사용할 수 있는 변수 형태는 Variable 부터 ROM 형식까지 다양하게 제공됩니다.
+
+예제 1027
+
+## 2. 따라 하기: 작업자가 고른 값에 따라 동작하기
+
+위의 두 가지 옵션으로 과일을 고르는 프로그램을 만들어 봅니다. 입력한 숫자에 따라 다른 알림창이 나타납니다.
+
+### 2.1 숫자를 직접 입력받기: User Input
+
+[그림: 변수 fruit를 선언하는 Assign 설정 창]
+
+1. User Input에 사용할 변수를 먼저 선언해줍니다.
+
+[그림: User Input 아이콘]
+
+[그림: Variable Form과 Variable Selection을 설정한 User Input 창]
+
+2. 옵션을 User Input으로 설정한 후, 앞서 선언한 변수의 형태와 변수명을 선택합니다.
+
+[그림: If 조건 설정 창]
+[그림: Alarm 설정 창]
+
+3. 조건문을 활용하여, 사용자가 입력한 숫자에 따라 해당 동작이 실행되도록 프로그램을 구성합니다.
+4. 예시)선언한 변수 fruit에 사용자가 0을 입력하면 apple, 1을 입력하면 banana, 2 -> orange, 3 -> strawberry, 4 -> tomato, 5 -> watermelon 로 동작하도록 프로그램을 작성하였습니다.
+
+[그림: 숫자를 입력하는 알림창]
+
+5. 프로그램을 실행하면, 사용자가 숫자를 입력할 수 있는 알람창이 표시됩니다.
+6. 사용자가 원하는 숫자를 입력하면, 해당 조건문에 따라 조건문이 실행됩니다.
+
+[그림: 입력값 2에 대응하는 orange 알림창]
+
+7. 사용자가 2번을 입력하면, 해당 값에 대응하는 orange 알림창이 표시됩니다.
+
+### 2.2 목록에서 고르게 하기: User Select
+
+[그림: 변수 fruit를 선언하는 Assign 설정 창]
+
+1. User Select에서 사용할 변수를 먼저 선언해줍니다.
+
+[그림: User Input 아이콘]
+
+[그림: User Select의 제목, 변수명, Comment 설정 창]
+
+2. 옵션을 User Select로 설정한 후, 알림창의 제목을 입력하고 앞서 선언한 변수명을 선택합니다.
+
+그리고 각 Select Number에 해당하는 원하는 Comment를 입력합니다.
+
+[그림: If 조건 설정 창]
+[그림: Alarm 설정 창]
+
+3. 조건문을 활용하여, 사용자가 입력한 숫자에 따라 해당 동작이 실행되도록 프로그램을 구성합니다.
+4. 예시)선언한 변수 fruit에 사용자가 0을 입력하면 apple, 1을 입력하면 banana, 2 -> orange, 3 -> strawberry, 4 -> tomato, 5 -> watermelon 로 동작하도록 프로그램을 작성하였습니다.
+
+[그림: 항목을 선택하는 알림창]
+
+5. 프로그램을 실행하면, 사용자가 선택할 수 있는 알람창이 표시됩니다.
+6. 사용자가 원하는 숫자를 입력하면, 해당 조건문에 따라 조건문이 실행됩니다.
+
+[그림: 선택값 2에 대응하는 orange 알림창]
+
+7. 2번을 입력했더니, 2번에 해당하는 orange 알람창이 띄워집니다.
+
+### 2.3 실행해서 확인하기 (User Input)
+
+[그림: Example 영상]
+
+### 2.4 실행해서 확인하기 (User Select)
+
+[그림: Example 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_user_input)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/variables_items/monitor_function
+8.9.3 모니터(Monitor) 기능
+
+# 모니터(Monitor) 기능
+
+[그림]
+
+프로그램 구동 중, 실시간으로 관찰하고 싶은 변수 (단일 변수, 배열, 포인트 변수 등)를 선언하는 기능입니다.
+
+모니터 기능에 선언된 변수들은 Make/Play 페이지 우측의 모니터 아이콘을 클릭하면, 프로그램 구동 중 실시간으로 변수 값을 관찰 가능합니다.
+
+[그림]
+
+위의 프로그램 예시에서는 my_count라는 이름의 변수를 하나 선언하고, 반복문(Repeat)을 통하여 초당 1씩 my_count를 증가시키는 기능을 구현합니다.
+
+그리고 모니터 기능을 사용하여 관찰할 대상으로 my_count를 지정합니다. 모니터 기능에는 관찰하고자 하는 변수의 이름을 넣으면 됩니다.
+
+프로그램 구동 중, 모니터에 지정한 변수의 값을 실시간으로 관찰하고 싶을 경우 화면 우측의 모니터링 아이콘을 클릭하면 됩니다.
+
+[그림]
+
+이후, 프로그램을 재생 (Run, ▷)하면, 아래 그림과 같이 1초마다 my_count의 값이 증가되는 모습을 실시간으로 관찰할 수 있습니다.
+
+[그림]
+
+예제 1028
+
+## 1. 따라 하기: 변수와 신호 값 지켜보기
+
+위에서 설명한 Monitor를 프로그램에 넣고, 화면에서 값을 확인해 봅니다.
+
+[그림: Monitor 아이콘]
+
+[그림: 모니터링 버튼의 위치]
+[그림: 활성화된 모니터링 화면]
+
+- 본 기능은 디지털 신호 및 변수를 모니터링하기 위한 기능입니다.
+- 우측 하단의 “모니터링” 버튼을 클릭하면 해당 화면이 활성화 됩니다.
+
+[그림: 변수 이름을 입력하는 Monitoring 창]
+[그림: 추가 버튼으로 여러 변수를 등록한 Monitoring 창]
+
+- 변수 모니터링 기능을 사용하려면 [Monitor] 아이콘을 클릭합니다. 모니터링할 변수를 불러옵니다.
+- 한 줄에는 하나의 변수만 추가할 수 있으므로, 여러 변수를 추가하려면 상단의 “추가” 버튼을 사용합니다.
+
+[그림: 변수 모니터에 표시된 변수 값]
+
+[그림: 디지털 입출력 신호 상태]
+
+- [Monitor] 아이콘에 등록된 변수를 모니터링합니다.
+- 또한, 디지털 입출력 신호의 상태도 함께 모니터링할 수 있습니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_monitor)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/welding
+8.10 용접 기능
+
+# 용접 기능
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/welding_items/arcsensing_function
+8.10.1 아크센싱(ArcSensing) 기능
+
+# 아크센싱(ArcSensing) 기능
+
+[그림]
+
+[그림]
+
+아크 센싱은 용접을 하는 중 모재의 틀어짐 또는 티칭의 틀어짐으로 인해 생기는 문제를 용접기의 전류를 이용하여 용접의 품질을 유지시키기 위한 기능입니다.
+
+아크 센싱은 단방향 아크 센싱과 다방향 아크 센싱으로 나뉘며, 위빙과 같이 사용하기 위해선 다방향 아크 센싱을 사용해야 합니다.
+
+[그림]
+
+단방향 아크 센싱의 경우 아날로그 입력에 들어오는 값의 특정 시간 동안의 평균 또는 목표 값을 설정할 수 있습니다.
+
+입력 값에 따라 어느 방향으로 얼마만큼 보정을 진행할 것인 것 파라미터를 통해 세팅할 수 있습니다.
+
+[그림]
+
+다방향 아크 센싱의 경우 아날로그 입력에 들어오는 값의 특정 시간 동안의 평균으로 목표 값을 지정하게 되며 로봇의 진행 방향과 위빙 방향에 대해 각각 얼마만큼 목표 값을 따라가기 위해 보정할지 설정할 수 있습니다.
+
+고급 기능의 경우 아크 센싱의 반응성 및 임의로 편심을 주고 싶을 경우 해당 기능을 세팅해주면 됩니다.
+
+## 1. 세부 설명
+
+### 1.1 아크 센싱의 동작 원리
+
+아크 센싱은 용접기에서 입력되는 아크 신호(전류/전압)의 변화를 기반으로, 위빙 모션의 중심점 높이와 방향을 자동으로 보정하는 기능입니다.
+
+[그림: ArcSensing 아이콘과 설정 창]
+
+전류/전압 측정 센서값과 RB 파라미터 값을 종합적으로 적용하여, 용접 경로를 자동으로 추적하도록 동작합니다.
+
+### 1.2 사용 조건
+
+[그림: ① Weaving2의 Trapezoidal 설정과 ② 모재에 45도로 세운 토치]
+
+1. 아크센싱 기능은 “Weaving2 → Trapezoidal” 모드에서만 사용할 수 있습니다.
+2. 본 기능은 Weaving Direction의 좌·우 대칭을 보정하는 과정이므로, 용접기의 각도(TCP 각도)는 모재에 대해 45도로 설정해야 합니다.
+
+[그림: 각도가 틀어진 토치(왼쪽)와 보정에 쓰는 Advanced 항목(오른쪽)]
+
+티칭 과정에서 큰 각도 오차 또는 틀어짐이 발생한 경우, 아크 센싱 데이터 획득 구간에서도 해당 오차를 기준으로 보정이 이루어지므로, 정확한 아크 센싱이 수행되지 않을 수 있습니다. 이러한 경우에는 Advanced 기능을 사용하여 보정해주시기 바랍니다.
+
+### 1.3 기본 설정과 필터
+
+[그림: 아크 센싱 설정 창의 ① On/Off와 ② Analog Input CH, T1, T2, Filter]
+
+**① On (Multi Direction)**
+
+와이어 전진 방향 (Feeding Direction) + 위빙 좌우 방향 (Weaving Direction) 모두 보정 합니다.
+
+**② Analog Input CH, T1, T2, Filter**
+
+- **Analog Input CH**: 용접기로부터 전달되는 Arc Voltage 또는 Arc Current 신호를 입력 받는 아날로그 채널을 지정합니다.
+- **T1(sec)**: 와이어 전진 방향 (Feeding Direction)의 목표 값 지정을 위한 구간 시작 시점입니다.
+- 아크 발생 직후는 전류 변화에 노이즈가 많기 때문에, 일반적으로 0.5~1.0 sec 정도 뒤를 추천합니다.
+- **T2(sec)**: 와이어 전진 방향 (Feeding Direction)의 목표 값 지정을 위한 구간 종료 시점입니다.
+- T1 시점부터 T2 시점까지 획득된 전류 평균을 통하여 와이어 전진 방향 (Feeding Direction)에 대한 목표 값이 지정됩니다.
+- 이 시점 이후로 Arc-Sensing이 작동 합니다.
+- T1 값 보다 큰 값을 넣어야 하며, 일반적으로 T1 보다 위빙 한 주기 이후 의 시간으로 지정합니다. 만약 와이어 전진 방향 (Feeding Direction)에 대한 아크 센싱이 필요하지 않을 경우, T1과 T2는 매우 작은 값을 넣어도 상관 없습니다.
+- **Filter(Hz)**: 아날로그 신호의 노이즈 제거 필터 값 입니다.
+- 값을 크게 하면: 반응성 빠르지만 민감하게 반응합니다.
+- 값을 작게 하면: 반응성 느리지만 안정적이며, 부드러워집니다.
+
+### 1.4 전진 방향 보정 (Feeding Direction)
+
+전진 방향에서 와이어의 높낮이를 보정하기 위한 값입니다.
+
+[그림: 아크 센싱 설정 창의 ③ Feeding Direction]
+
+- **P gain**: 아크 전압의 순간 오차(목표 Arc 값 – 실제 Arc 값)에 비례해서 보정하는 값 입니다. (일반적으로 0.1부터 점진적으로 증가시키며 설정합니다.)
+- 값이 높을 경우: 반응이 빠르지만 불안정한 합니다.
+- 값이 낮을 경우: 안정적이지만 반응 속도가 느립니다.
+- P 값을 높이면 비드가 좌우로 흔들릴 수 있으니, 천천히 증가시키면서 적정점을 찾아가도록 하는 것이 좋습니다.
+- **I gain**: 누적 오차 보정하는 파라미터입니다. (P gain 튜닝 이후, I gain을 조금 씩 조정하여 성능을 검사하는 것을 추천하며, 일반적인 경우 P gain 만으로도 충분합니다.)
+- **Anti Wind Rate**: I gain에 의한 보정 영향치를 제한하는 기능입니다.
+- **Max Deviation**: 한 주기 또는 한 사이클 내에서 Feeding 방향으로 로봇이 최대 이동할 수 있는 보정량 입니다.
+
+### 1.5 좌우 방향 보정 (Weaving Direction)
+
+위빙 궤적 양 끝점에서 Arc 값을 비교하여 중심 위치를 계산하기 위한 파라미터입니다.
+
+[그림: 아크 센싱 설정 창의 ④ Weaving Direction]
+
+- **P gain**: Feeding Direction과 동일 원리입니다.
+- **I gain**: Feeding Direction과 동일 원리입니다.
+- **Anti Wind Rate**: Feeding Direction과 동일 원리입니다.
+- **Max Deviation**: 위빙 좌우 방향에서 1회 보정 시 로봇이 이동할 수 있는 최대 보정량입니다.
+
+### 1.6 고급 옵션 (Advanced)
+
+[그림: 아크 센싱 설정 창의 ⑤ Advanced]
+
+- **Average Window**: Arc 센싱 값을 어떤 방식으로 평균을 정할지 선택합니다.
+- Full Period: 위빙 전체 주기를 평균으로 선택합니다. (권장)
+- Half Period: 위빙 전체 주기의 반만 평균으로 선택합니다.
+- **Weaving Direction Rate**: 위빙 주기 대칭 대비 방향 보정량을 제어합니다. (0.01 부터 적절하게 수치 입력해보기)
+- 위빙 주기에서 대칭 구간의 전압 값을 증가시켜 보정하는 기능입니다. 예를 들어, 대칭 구간의 기준 전압이 5A인 경우, 보정이 필요한 정도에 따라 6A와 같이 상향된 전압 값을 입력하여 보정을 수행합니다.
+- **Weaving Direction Ref(A)**: 아크 센싱의 기준 Arc 값 입니다. (보통 사용하지 않음)
+- **Weighting Mode**: 위빙 경로에서 측정된 전류 값에 대한 가중치를 적용하는 기능입니다. 위빙의 끝 지점(방향이 변하는 구간)은 전류 노이즈가 크게 발생하므로, 이 영역의 전류를 얼마나 반영할지를 결정하는 모드입니다.
+- Curve: 변곡점의 노이즈를 최소화하기 위해 끝 지점일수록 가중치를 낮게 부여하고, 안정적인 중앙 구간의 데이터를 우선적으로 반영합니다.
+- Linear: 전류 값을 선형적으로 반영하여 변곡점의 노이즈도 동일하게 포함합니다.
+- None: 모든 측정값을 동일하게 반영합니다.
+
+예제 5012
+
+## 2. 따라 하기: 용접하면서 아크 센싱 값 맞추기
+
+**사용 기능:** Make › ArcSensing
+
+위에서 설명한 항목을 실제 용접에 적용합니다. 장비를 준비하고, 값을 하나씩 바꿔 가며 용접 결과를 비교합니다.
+
+### 2.1 장비 준비하기
+
+본 매뉴얼은 아래와 같은 시스템 환경에서 작성되었습니다.
+
+[그림: 일체형 용접 장비(왼쪽), 토치에 단 홀 센서(가운데), 홀 센서 확대(오른쪽)]
+
+위 그림의 왼쪽 사진과 같이, 파워서플라이와 용접기 피더기가 일체형으로 구성된 용접 장비를 사용하였습니다. 또한, 본 작업은 용접 토치가 양극(+), 모재가 음극(–)인 MIG 용접 방식을 기준으로 하므로, 홀 센서의 방향을 가운데 사진과 같이 배치하였습니다.
+
+[그림: 홀 센서의 배선(왼쪽, 가운데)과 컨트롤 박스의 아날로그 입력 단자(오른쪽)]
+
+레인보우 협동로봇의 컨트롤 박스의 아날로그 입력은 0~10V 범위를 사용하므로, 홀 센서를 통해 0~500A의 DC 용접 전류를 0~10V DC 아날로그 전압으로 변환하여 입력합니다.
+
+[그림: System 화면의 High Resolution ADC Mode 항목]
+
+MIG 용접은 전압을 일정하게 유지하고, 전류가 와이어 송급 속도에 따라 자동으로 변화하는 정전압 제어 방식을 사용합니다. 따라서 실제 용접 상태를 정확하게 모니터링하기 위해서는 전류 값을 신속하고 정밀하게 측정해야 하므로, 고해상도 ADC 모드를 활성화하여 사용해야 합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: 동작 영상]
+
+[그림: 아크센싱 OFF(왼쪽)와 아크센싱 ON(오른쪽)의 용접 결과]
+
+아크센싱 On / Off 비교
+
+### 2.3 필터와 파라미터 조정하기
+
+**Filter(Hz)만 변경한 경우**
+
+[그림: Filter(Hz) 50(왼쪽)과 30(오른쪽)의 용접 결과]
+
+**파라미터 조정하기**
+
+용접기 성능 및 특성에 따라 아크 센싱 파라미터를 적절히 조정하여 사용해주세요.
+
+[그림: 조정한 아크 센싱 파라미터(왼쪽)와 용접 결과(오른쪽)]
+
+### 2.4 Weaving Direction Rate 비교하기
+
+Weaving Direction Rate: 위빙 폭 대비 방향 보정량을 제어합니다. (0.01 부터 적절한 값을 입력하는 것을 권장합니다.)
+
+**0.1 (왼쪽 사진) / -0.01 (오른쪽 사진)**
+
+[그림: Weaving Direction Rate 0.1과 -0.01의 용접 결과]
+
+**0.01 (왼쪽 사진) / 0.02 (오른쪽 사진)**
+
+[그림: Weaving Direction Rate 0.01과 0.02의 용접 결과]
+
+**용접 결과 비교하기**
+
+아크센싱 적용하지 않고, “Weaving2 → Trapezoidal”만 사용하였습니다.
+
+[그림: 아크 센싱 없이 용접한 결과]
+
+Weaving Direction Rate가 0일 때(왼쪽)와 0.02일 때(오른쪽)의 토치 위치입니다.
+
+[그림: Weaving Direction Rate 0(왼쪽)과 0.02(오른쪽)의 토치 위치]
+
+Weaving Direction Rate가 0일 때의 용접 결과입니다.
+
+[그림: Weaving Direction Rate 0의 토치 위치(왼쪽)와 용접 결과(오른쪽)]
+
+Weaving Direction Rate가 0.02일 때의 용접 결과입니다.
+
+[그림: Weaving Direction Rate 0.02의 토치 위치(왼쪽)와 용접 결과(오른쪽)]
+
+아크 센싱 미적용 사진 / Weaving Direction Rate: 0 / Weaving Direction Rate: 0.02 (왼쪽부터)
+
+[그림: 세 가지 조건의 용접 결과를 나란히 놓은 사진]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/arc_sensing)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/welding_items/arcweld_function
+8.10.2 아크용접(ArcWeld) 기능
+
+# 아크용접(ArcWeld) 기능
+
+[그림]
+
+[그림]
+
+아크 용접을 위한 특수 기능입니다. Wait / D.출력 등을 이용하여 구현 가능한 기능을 빠르게 사용 가능하도록 만들어진 특수 매크로 기능입니다.
+
+이 기능을 사용하기 위해서는 Setup 페이지의 Device란에서 용접기에 관한 파라미터 및 연결 정보 설정이 선행 되어야 합니다.
+
+위의 그림처럼, 이 기능을 사용하면 용접 시 사용할 용접 속도/용접 전류/전압 설정/안전 신호 처리 옵션 등을 빠르고 쉽게 프로그램에 삽입 가능합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/welding_items/d_weld_function
+8.10.3 용접기(D.Weld) 기능
+
+# 용접기(D.Weld) 기능
+
+[그림]
+
+[그림]
+
+디지털 용접기를 사용할 수 있는 기능입니다. 사용하는 용접기를 선택한 후 용접 시작 조건, 용접 종료 조건, 용접 세팅 등을 진행할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/welding_items/weaving_function
+8.10.4 위빙(Weaving) 기능
+
+# 위빙(Weaving) 기능
+
+[그림]
+
+용접 위빙을 위한 특수 기능입니다. 위빙 기능 하위에 포함된 동작들은 설정된 위빙을 하도록 TCP 궤적이 자동으로 변경됩니다.
+
+원하는 위빙의 형상과, 위빙 옵션을 선택 및 입력하면 됩니다.
+
+[그림]
+
+아래 그림의 좌측은 일반적인 동작만 할 경우입니다. 이 동작을 그대로 위빙의 하위 항목으로 넣으면, 위빙 궤적이 반영된 TCP 궤적이 그려집니다(우측 그림 예시는 삼각파 위빙의 경우).
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/welding_items/weaving2_function
+8.10.5 위빙2(Weaving2) 기능
+
+# 위빙2(Weaving2) 기능
+
+[그림]
+
+[그림]
+
+위빙과 위빙2의 차이점은 위빙의 경우 용접할 면과 면을 set point로 설정하여 기준을 정하는 것이라면, 위빙2는 TCP의 프레임을 기준으로 위빙하는 모션을 구현합니다.
+
+## 1. 세부 설명
+
+### 1.1 Weaving과 Weaving2의 차이
+
+위빙(Weaving)과 위빙2(Weaving2)의 차이점은 위빙 경로를 생성하는 기준에 있습니다.
+
+- 위빙(Weaving)은 용접 대상물의 면을 기준점(Set Point)으로 설정하여 위빙 경로를 생성합니다.
+- 위빙2(Weaving2)는 TCP의 좌표계를 기준으로 위빙 경로를 생성합니다.
+
+따라서 위빙2 기능을 사용하기 전에 TCP를 올바르게 설정해야 합니다.
+
+### 1.2 위빙 폭과 속도
+
+[그림: Weaving2 설정 창의 L1, L2, Vel 1, Vel 2]
+
+- **Trapezoidal**: 사다리꼴 형태의 위빙 궤적을 생성합니다. (일반적인 용접 비드 형상 구현 시 가장 많이 사용됩니다.)
+- **L1(mm)**: 위빙 중심선으로부터 위쪽 방향 진폭입니다. 값이 증가할수록 위빙 폭이 커집니다.
+- **L2(mm)**: 위빙 중심선으로부터 아래쪽 방향 진폭입니다. 값이 증가할수록 위빙 폭이 커집니다.
+L1과 L2를 다르게 설정하면 비대칭 위빙이 생성됩니다.
+- **Vel 1(mm/s)**: 상향 구간 이동 속도입니다. 값이 커질수록 위빙 주파수가 증가합니다.
+- **Vel 2(mm/s)**: 하향 구간 이동 속도입니다. 값이 커질수록 위빙 주파수가 증가합니다.
+Vel1과 Vel2를 다르게 설정하면 비대칭 위빙이 생성됩니다.
+
+### 1.3 위빙 시간
+
+[그림: Weaving2 설정 창의 ΔT1 ~ ΔT4]
+
+- **△T1(sec)**: 상단 체류시간 입니다. (토치가 상단에 머무르는 시간입니다.)
+- **△T2(sec)**: 상단에서 하단으로 이동하는 전환 시간입니다.
+- **△T3(sec)**: 하단 체류 시간 입니다.
+- **△T4(sec)**: 하단에서 상단으로 이동하는 전환 시간입니다.
+
+[그림: 시간을 +0.1s로 넣은 경우(왼쪽)와 -0.1s로 넣은 경우(오른쪽)의 위빙 모양]
+
+ΔT1 ~ ΔT4에 음수를 입력하면 해당 구간에서 전진 동작이 수행되지 않으며, 지정된 시간만큼 정지 상태를 유지합니다.
+
+### 1.4 위빙 크기와 모양
+
+[그림: Weaving2 설정 창의 Scale, Offset, Bending, Swing]
+
+- **Scale**: 전체 위빙 크기 배율입니다.
+100 = 원본 크기 / 50 = 절반 크기 / 200 = 2배 크기
+- **Offset(mm)**: 위빙 중심선 자체를 이동합니다. 용접 비드 위치를 미세 조정할 때 사용합니다. (최대 진폭(L1, L2) 크기 이상으로 사용할 수 없습니다.)
+- **Bending**: 위빙 궤적을 용접면 안쪽 방향으로 휘어지도록 설정하는 기능입니다.
+- **Swing**: 토치의 위빙 각도를 회전시키는 기능입니다.
+
+[그림: Swing 적용 전 후(왼쪽)와 Bending 적용 전 후(오른쪽)]
+
+### 1.5 축과 각도
+
+[그림: Weaving2 설정 창의 Torch Axis부터 Distortion까지]
+
+- **Torch Axis**: 토치 방향으로 사용할 TCP 축을 지정합니다.
+- **Weaving Axis**: 실제 위빙이 발생하는 축입니다.
+- **Tilt(deg)**: 토치 축 기준으로 기울기 각도를 추가합니다.
+- **Rotation(deg)**: 진행 방향 기준 회전각입니다.
+- **Distortion(deg)**: 위빙 축을 비틀어 비대칭 위빙을 생성합니다.
+
+### 1.6 위빙 평면
+
+[그림: Weaving2 설정 창의 Weaving Plane, Drag Rate, User Euler Ang]
+
+- **Weaving Plane**
+- Real time TCP based: 현재 TCP의 자세를 기준으로 위빙 평면을 생성합니다. 주로 용접 토치의 방향을 기준으로 위빙을 수행해야 하는 경우 사용합니다.
+- Trajectory based: 로봇의 이동 궤적을 기준으로 평면을 생성합니다. 주로 직선 또는 곡선 경로를 따라 일정한 위빙 폭을 유지해야 하는 경우 사용합니다.
+- **Drag Rate(%)**: 로봇 진행 방향 속도로 인해 발생하는 위빙 궤적의 왜곡을 보정하는 기능입니다.
+- **User Euler Ang: 입력된 Euler Angled은 내부적으로 Rotation Matrix로 변환되어 위빙 평면 계산에 사용됩니다.
+해당 기능을 사용할 경우 Tilt, Rotation, Distortion은 모두 0 이어야 합니다.**
+
+예제 5014
+
+## 2. 따라 하기: TCP를 맞추고 Weaving2로 용접 경로 만들기
+
+**사용 기능:** Make › 설정 › 자동 TCP 설정, TCP 회전 설정, Weaving2
+
+위에서 설명한 것처럼 Weaving2는 TCP의 좌표계를 기준으로 움직입니다. 그래서 TCP를 먼저 맞춘 다음 프로그램을 만듭니다.
+
+### 2.1 TCP 설정 순서
+
+[그림: ① 자동 TCP 설정 창과 ② TCP 회전 설정 (프레임) 창]
+
+1. 토치 끝단을 기준으로 TCP의 위치를 설정합니다.
+2. TCP의 자세(Orientation)를 Base 좌표계와 동일한 방향으로 설정합니다.
+
+주의
+
+TCP의 위치 또는 자세가 올바르게 설정되지 않은 경우 의도한 방향과 다른 위빙 경로가 생성될 수 있습니다.
+
+### 2.2 TCP 위치 설정하기
+
+1. [Make] 화면 우측의 [설정] → [자동 TCP 설정]을 선택합니다.
+
+[그림: 자동 TCP 설정 창]
+
+2. TCP 기준점으로 사용할 뾰족한 물체를 움직이지 않도록 고정합니다.
+3. 로봇을 이동하여 동일한 지점을 서로 다른 자세로 총 4회 접촉시켜 자세를 가져옵니다.
+
+[그림: 토치 끝을 뾰족한 물체에 서로 다른 자세로 맞댄 모습]
+
+4. 4개의 포인트 측정이 완료되면 자동 TCP 위치가 계산되어 작용됩니다.
+
+### 2.3 TCP 방향 설정하기
+
+[그림: TCP 회전 설정 (프레임) 창(왼쪽)과 토치를 똑바로 세운 모습(오른쪽)]
+
+TCP 회전 설정을 변경하기 전에 TCP의 자세를 토치 방향이 Base 좌표계의 Z축 방향과 일치하도록 정렬합니다.
+
+[그림: TCP 회전 설정 창(왼쪽), 적용 전(가운데)과 적용 후(오른쪽)의 TCP 좌표계]
+
+위 그림의 오른쪽은 TCP 좌표계의 방향을 Base 좌표계와 동일하게 설정하게 적용한 예시입니다.
+
+### 2.4 프로그램 만들기
+
+[그림: 속도를 낮추는 Set 명령(왼쪽)과 예시 Weaving2 파라미터 값(오른쪽)]
+
+- 용접 기능을 실행하기 전에 로봇 속도를 충분히 낮춘 후 작업을 진행하십시오. (위 그림의 왼쪽)
+- 위 그림의 오른쪽은 예시 Weaving2 파라미터 값입니다.
+
+### 2.5 실행해서 확인하기
+
+[그림: 용접 대상과 위빙 진행 방향]
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/weaving2)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables
+8.11 시스템 변수
+
+# 시스템 변수 v220801
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/global_variables_modbus_and_timer
+8.11.1~8.11.7 전역 변수·모드버스·타이머
+
+# 전역 변수·모드버스·타이머
+
+## 8.11.1 GLOB_PIN_0 ~ GLOB_PIN_39
+
+시스템에 저장되는 글로벌 Point의 자세 값(위치 및 회전)을 저장하고 있는 변수입니다.
+
+(타입: Point)
+
+## 8.11.2 GLOB_PIN_0_J ~ GLOB_PIN_39_J
+
+시스템에 저장되는 글로벌 Point의 관절 각도 값 (단위: 도)을 저장하고 있는 변수입니다.
+
+(타입: Joint)
+
+## 8.11.3 _ROM_0~9
+
+시스템에 저장되는 비휘발성 데이터로써, 프로그램이 종료되거나 컨트롤러 전원이 Off 되더라도 값을 기억하는 변수입니다.
+
+## 8.11.4 _GDATA_0~19 (_GLOBAL_0~19)
+
+시스템에 설정된 기본 전역변수로써 모든 프로그램에서 사용 가능한 변수입니다.
+
+_GDATA_0~19와 _GLOBAL_0~19는 동일한 변수로써 같은 영역에 저장됩니다.
+
+## 8.11.5 SD_MOD_USER_0~127 (SD_MOD_ADDR_128~255)
+
+로봇이 ModbusTCP 서버로 역할 시 유저가 사용 가능한 영역입니다.
+
+해당 변수는 Word(16bit) 영역이며 65,536(216)까지 표현 가능합니다.
+
+SD_MOD_USER_0~127와 SD_MOD_ADDR_128~255는 동일한 변수로써 같은 영역에 저장됩니다.
+
+예를 들어 128번 주소의 값은 SD_MOD_USER_0 또는 SD_MOD_ADDR_128에 해당합니다.
+
+## 8.11.6 SD_MODBUS_CLIENT_NUM
+
+로봇이 ModbusTCP 서버로 역할 시 연결된 Client이 수를 나태나는 변수입니다.
+
+## 8.11.7 SD_TIMER_0~9
+
+시간을 나타내는 변수로, 총 9개의 별도 시간제어를 할 수 있습니다.
+
+Make창의 Set-Timer Setting을 통하여 타이머 선택 및 초기값 설정이 가능합니다.
+
+프로그램 Run시 자동으로 시간이 증가하며, 주로 타이머 기능으로 사용됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/ethernet_ip_eip
+8.11.8~8.11.11 이더넷/IP (EIP)
+
+# 이더넷/IP (EIP)
+
+## 8.11.8 EIP_INT_R2P_0~19 (EIP_R2P_INT_0~19)
+
+Ethernet/IP 통신을 이용하여 PLC에게 정수(Integer) 데이터를 전송할 때 사용하는 변수입니다.
+
+EIP_INT_R2P_0~19와 EIP_R2P_INT_0~19는 동일한 변수로써 같은 영역에 저장됩니다.
+
+## 8.11.9 EIP_INT_P2R_0~19 (EIP_P2R_INT_0~19)
+
+Ethernet/IP 통신을 이용하여 PLC에서 정수(Integer) 데이터를 받을 때 사용하는 변수입니다.
+
+EIP_INT_P2R_0~19와 EIP_P2R_INT_0~19는 동일한 변수로써 같은 영역에 저장됩니다.
+
+## 8.11.10 EIP_REAL_R2P_0~19 (EIP_R2P_REAL_0~19)
+
+Ethernet/IP 통신을 이용하여 PLC에게 부동소수점 데이터를 전송할 때 사용하는 변수입니다.
+
+EIP_REAL_R2P_0~19와 EIP_R2P_REAL_0~19는 동일한 변수로써 같은 영역에 저장됩니다.
+
+## 8.11.11 EIP_REAL_P2R_0~19 (EIP_P2R_REAL_0~19)
+
+Ethernet/IP 통신을 이용하여 PLC에서 부동소수점 데이터를 받을 때 사용하는 변수입니다.
+
+EIP_REAL_P2R_0~19와 EIP_P2R_REAL_0~19는 동일한 변수로써 같은 영역에 저장됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/joint_tcp_and_external_force_sensor
+8.11.12~8.11.21 관절·TCP·외부 힘 센서
+
+# 관절·TCP·외부 힘 센서
+
+## 8.11.12 SD_J#_ANG
+
+SD_J0_ANG
+
+SD_J1_ANG
+
+SD_J2_ANG
+
+SD_J3_ANG
+
+SD_J4_ANG
+
+SD_J5_ANG
+
+로봇 팔의 관절 엔코더 각도 값을 나타내는 변수입니다.
+
+(단위: degree)
+
+## 8.11.13 SD_J#_CUR
+
+SD_J0_CUR
+
+SD_J1_CUR
+
+SD_J2_CUR
+
+SD_J3_CUR
+
+SD_J4_CUR
+
+SD_J5_CUR
+
+로봇 팔의 관절 전류 값을 나타내는 변수입니다.
+
+(단위: A)
+
+## 8.11.14 SD_EXT_AXIS_#
+
+SD_EXT_AXIS_0
+
+SD_EXT_AXIS_1
+
+SD_EXT_AXIS_2
+
+SD_EXT_AXIS_3
+
+SD_EXT_AXIS_4
+
+SD_EXT_AXIS_5
+
+부가축의 관절 지령 값을 나타내는 변수입니다.
+
+(단위: degree)
+
+## 8.11.15 SD_EXJ#_ANG
+
+SD_EXJ0_ANG
+
+SD_EXJ1_ANG
+
+SD_EXJ2_ANG
+
+SD_EXJ3_ANG
+
+SD_EXJ4_ANG
+
+SD_EXJ5_ANG
+
+부가축의 관절 엔코더 각도 값을 나타내는 변수입니다.
+
+(단위: degree)
+
+## 8.11.16 SD_BEGIN_J#
+
+SD_BEGIN_J0
+
+SD_BEGIN_J1
+
+SD_BEGIN_J2
+
+SD_BEGIN_J3
+
+SD_BEGIN_J4
+
+SD_BEGIN_J5
+
+Begin 위치에 설정된 각 관절 각도 값을 나타내는 변수입니다.
+
+(단위: degree)
+
+## 8.11.17 SD_TCP_X
+
+SD_TCP_X
+
+SD_TCP_Y
+
+SD_TCP_Z
+
+SD_TCP_RX
+
+SD_TCP_RY
+
+SD_TCP_RZ
+
+베이스 (글로벌) 좌표계를 기준으로 TCP의 위치/회전 값을 나타냅니다.
+
+(단위: mm & degree)
+
+## 8.11.18 SD_TCP_X_REF
+
+SD_TCP_X_REF
+
+SD_TCP_Y_REF
+
+SD_TCP_Z_REF
+
+SD_TCP_RX_REF
+
+SD_TCP_RY_REF
+
+SD_TCP_RZ_REF
+
+베이스 (글로벌) 좌표계를 기준으로 TCP의 위치/회전 값을 나타냅니다.
+
+(단위: mm & degree)
+
+## 8.11.19 SD_EFT_FX
+
+SD_EFT_FX
+
+SD_EFT_FY
+
+SD_EFT_FZ
+
+SD_EFT_MX
+
+SD_EFT_MY
+
+SD_EFT_MZ
+
+외부 힘 센서(External Force Torque sensor)에서 전달받은 센서 값을 나타내는 변수입니다.
+
+FX, FY, FZ는 힘 (N)을 나타내며, MX, MY, MZ는 토크 (Nm)를 의미합니다.
+
+각 X, Y, Z 값들의 기준 축은 센서 제조사의 좌표계를 기준으로 합니다.
+
+(단위: N, Nm)
+
+## 8.11.20 SD_EFT_F_SIZE
+
+외부 힘 센서(External Force Transducer)에서 힘의 크기 (3축의 합)를 나타내는 변수입니다. (N)
+
+## 8.11.21 SD_EFT_M_SIZE
+
+외부 힘 센서(External Force Transducer)에서 모멘트 토크의 크기 (3축의 합)를 나타내는 변수입니다. (Nm)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/robot_state_and_operating_mode
+8.11.22~8.11.31 로봇 상태·운전 모드
+
+# 로봇 상태·운전 모드
+
+## 8.11.22 SD_TEMPERATURE_MC#
+
+SD_TEMPERATURE_MC0
+
+SD_TEMPERATURE_MC1
+
+SD_TEMPERATURE_MC2
+
+SD_TEMPERATURE_MC3
+
+SD_TEMPERATURE_MC4
+
+SD_TEMPERATURE_MC5
+
+현재 로봇 각 관절 온도 값을 나타내는 변수입니다.
+
+(단위: Celsius)
+
+## 8.11.23 SD_POWER_STATE
+
+컨트롤러의 전원 관리 정보를 비트 단위로 관리합니다.
+
+- SD_POWER_STATE >> 0 & 0x01 : 48V SMPS 작동여부
+- SD_POWER_STATE >> 1 & 0x01 : Power switching 회로 작동정보
+- SD_POWER_STATE >> 2 & 0x01 : 24V SMPS 작동여부
+- SD_POWER_STATE >> 3 & 0x01 : 48V switching-line 여부
+- SD_POWER_STATE >> 4 & 0x01 : PC Power switching 작동여부
+- SD_POWER_STATE >> 5 & 0x01 : E-stop switching 작동여부
+
+## 8.11.24 SD_DEFAULT_SPEED
+
+기본 속도배율을 나타내는 변수입니다. UI 속도 조절바 값이 0~1 사이로 표기됩니다.
+
+## 8.11.25 SD_ROBOT_STATE
+
+로봇 동작명령 수행여부를 나타냅니다.
+
+- 1 = Idle
+- Others = Moving
+
+## 8.11.26 SD_TASK_RUN_STATE
+
+프로그램 실행 시의 기본 상태
+
+- 1 = Program not run / Idle
+- 2 = Program is running
+- 3 = Program I running + but ‘Paused’ state
+
+## 8.11.27 SD_COLLISION_DETECT_STATE
+
+외부충돌감지기능 On / Off 설정 상태를 나타냅니다.
+
+- 0 = 외부충돌감지 Off 설정 상태
+- 1 = 외부충돌감지 On 설정 상태
+
+## 8.11.28 SD_COLL_DURING_MOVE
+
+동작 중에 충돌 발생 여부를 나타내는 변수입니다.
+
+동작 중 충돌이 발생했던 이력이 있을 경우 이 변수 값은 1이 됩니다.
+
+## 8.11.29 SD_IS_FREE_DRIVE_MODE
+
+직접 교시 사용 여부 상태를 나타냅니다.
+
+- 0 = 직접 교시 Off 설정 상태
+- 1 = 직접 교시 On 설정 상태
+
+## 8.11.30 SD_TFB_BUTTON
+
+툴 플랜지의 직접 교시 버튼 상태를 나타냅니다.
+
+## 8.11.31 SD_PG_MODE
+
+로봇 동작 모드 상태를 나타냅니다.
+
+- 0 = 리얼 모드
+- 1 = 시뮬레이션 모드
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/initialization_stop_state_and_inbox
+8.11.32~8.11.41 초기화·정지 상태·인박스
+
+# 초기화·정지 상태·인박스
+
+## 8.11.32 SD_INIT_STATE_INFO
+
+로봇의 활성화 단계 정보를 나타내는 시스템 변수입니다.
+
+- 0 = default
+- 1 = Power check
+- 2 = Device check
+- 3 = Servo Initialization check
+- 4 = Parameter check
+- 5 = Payload check
+- 6 = Activation done
+
+## 8.11.33 SD_INIT_ERR
+
+로봇의 활성화 에러 정보를 나타내는 시스템 변수입니다.
+
+## 8.11.34 SD_OP_STAT_COLLISION_OCCUR
+
+로봇 충돌 여부를 나태내는 변수입니다.
+
+- 0 = Idle
+- 1 = 외부 충돌 발생
+
+## 8.11.35 SD_OP_STAT_SOS_FLAG
+
+컨트롤러 전원 / 로봇관절 제어기 / 기타 문제 발생 여부를 나타내는 변수입니다.
+
+- 0 = None
+- 1 = Encoder err (PVL)
+- 2 = CPU err
+- 3 = Big err
+- 4 = Input err
+- 5 = Jam eerr
+- 6 = Over current err
+- 7 = Position bound err
+- 8 = Mode err
+- 9 = Match err
+- 10 = Over current/Low Voltage err
+- 11 = Temperature err
+- 12 = Speed over err
+
+## 8.11.36 SD_OP_STAT_SELF_COLLISION
+
+로봇동작 중 자가충돌 범위 진입 여부를 나타내는 변수입니다.
+
+- 0 = Idle
+- 1 = 자가 충돌 범위 진입
+
+## 8.11.37 SD_OP_STAT_SOFT_ESTOP_OCCUR
+
+로봇(프로그램)의 일시정지 상태여부를 나타내는 변수입니다.
+
+- 0 = Idle
+- 1 = 일시 정지 상태
+
+## 8.11.38 SD_OP_STAT_EMS_FLAG
+
+로봇 위치 연산 알고리즘으로 답이 없거나, 관절 제한 범위에 도달했을 경우를 표시하는 변수입니다.
+
+- 0 = None
+- 1 = Arm Stretch
+- 2 = Cartesian Limit
+- 3 = Joint Limit
+- 4 = Un-solvable
+
+## 8.11.39 SD_DIGITAL_IN_CONFIG_0, SD_DIGITAL_IN_CONFIG_1
+
+2개의 보호정지 단자(Din 16 & 17)의 정보를 나타냅니다.
+
+## 8.11.40 SD_INBOX_TRAP_FLAG_0~1
+
+Inbox 모드로 설정된 사건이 발생했는지 여부를 나타내는 변수입니다.
+
+## 8.11.41 SD_INBOX_CHECK_MODE_0~1
+
+Inbox 기능 사용시, 설정된 Inbox 모드를 나타내는 변수입니다.
+
+- 0: No checking
+- 1: Check Tool Flange Center (툴 플랜지의 중심 특정영역 진입여부 감시)
+- 2: Check Tool Center Point (설정된 TCP 특정영역 진입여부 감시)
+- 3: Check Tool Box (가상으로 설정한 Box 특정영역 진입여부 감시)
+- 4: Check All (위 3개의 로봇 설정 값이 특정영역 진입여부 감시)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/control_box_i_o
+8.11.42~8.11.49 컨트롤 박스 I/O
+
+# 컨트롤 박스 I/O
+
+## 8.11.42 SD_ANALOG_IN_0~3
+
+4개의 컨트롤러 BOX 아날로그 입력포트 값(0~10V)을 나타내는 변수입니다.
+
+## 8.11.43 SD_ANALOG_OUT_0~3
+
+4개의 컨트롤러 BOX 아날로그 출력포트 값(0~10V)을 나타내는 변수입니다.
+
+## 8.11.44 SD_DIGITAL_IN_0~15
+
+16개의 컨트롤러 BOX 디지털 입력포트 값(0 또는 1)을 나타내는 변수입니다.
+
+## 8.11.45 SD_DIGITAL_OUT_0~15
+
+16개의 컨트롤러 BOX 디지털 출력포트 값(0 또는 1)을 나타내는 변수입니다.
+
+## 8.11.46 SD_DIGITAL_IN_0_LOW_TIME ~ SD_DIGITAL_IN_15_LOW_TIME
+
+## 8.11.47 DIN_0_LOW_TIME ~ DIN_15_LOW_TIME
+
+해당 신호(Digital IN 0~15)가 0(Low)이 지속된 시간을 기록하는 변수입니다.
+
+1(High)에서 0(Low)가 된 순간 초기화되며 타이머 기능으로 사용 가능합니다.
+
+- SD_DIGITAL_IN_0_LOW_TIME 와 DIN_0_LOW_TIME는 동일한 변수로써 같은 영역에 저장됩니다.
+
+## 8.11.48 SD_DIGITAL_IN_0_HIGH_TIME ~ SD_DIGITAL_IN_15_HIGH_TIME
+
+## 8.11.49 DIN_0_HIGH_TIME ~ DIN_15_HIGH_TIME
+
+해당 신호(Digital IN 0~15)가 1(High)이 지속된 시간을 기록하는 변수입니다.
+
+0(Low)에서 1(High)가 된 순간 초기화되며 타이머 기능으로 사용 가능합니다.
+
+- SD_DIGITAL_IN_0_HIGH_TIME 와 DIN_0_HIGH_TIME는 동일한 변수로써 같은 영역에 저장됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/extended_i_o_and_tool_flange_i_o
+8.11.50~8.11.57 확장 I/O·툴 플랜지 I/O
+
+# 확장 I/O·툴 플랜지 I/O
+
+## 8.11.50 SD_EX_ANALOG_IN_0~3
+
+4개의 확장 IO보드 아날로그 입력포트 값(0~10V)을 나타내는 변수입니다.
+
+## 8.11.51 SD_EX_ANALOG_OUT_0~3
+
+4개의 확장 IO보드 아날로그 출력포트 값(0~10V)을 나타내는 변수입니다.
+
+## 8.11.52 SD_EX_DIGITAL_IN_0~15
+
+16개의 확장 IO보드 디지털 입력포트 값(0 또는 1)을 나타내는 변수입니다.
+
+## 8.11.53 SD_EX_DIGITAL_OUT_0~15
+
+16개의 확장 IO보드 디지털 출력포트 값(0 또는 1)을 나타내는 변수입니다.
+
+## 8.11.54 SD_TFB_ANALOG_IN_0~1
+
+2개의 툴 플랜지보드(TFB) 아날로그 입력포트 값(0~10V)을 나타내는 변수입니다.
+
+## 8.11.55 SD_TFB_DIGITAL_IN_0~1
+
+2개의 툴 플랜지보드(TFB) 디지털 입력포트 값(0 또는 1)을 나타내는 변수입니다.
+
+## 8.11.56 SD_TFB_DIGITAL_OUT_0~1
+
+2개의 툴 플랜지보드(TFB) 디지털 출력포트 값(0 또는 1)을 나타내는 변수입니다.
+
+## 8.11.57 SD_TFB_VOLTAGE_OUT
+
+툴플랜지보드(TFB)의 전압 출력정보를 나타내는 변수입니다.
+
+- 3개의 출력전압 값 제어: 0V, 12V, 24V
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/motion_info_socket_and_power
+8.11.58~8.11.66 동작 정보·소켓·전원
+
+# 동작 정보·소켓·전원
+
+## 8.11.58 SD_HAND_TOKTOK
+
+로봇 외부로부터 톡톡 치는 행위가 발생되었는지 여부를 나타내는 변수입니다.
+
+## 8.11.59 SD_FINISH_AT_EVENT
+
+동작 탈출 조건방식 (Finish At 기능)으로, 로봇 동작이 종료되었는지를 나타내는 변수입니다.
+
+새로운 동작에 진입하면, 이 변수는 자동으로 리셋 (0) 됩니다.
+
+- 0: 목표 지점까지 완전히 도달하여 동작 종료 시
+- 1: FinishAt 조건이 만족되어 동작 종료 시
+
+## 8.11.60 SD_TCP_VEL_REF
+
+현 TCP의 지령 선형 속도를 나타내는 변수입니다. (mm/s)
+
+## 8.11.61 SD_MOTION_TIME
+
+동작이 수행된 이후 경과된 시간을 저장하는 변수입니다. 다음 동작이 실행되면 초기화 됩니다. (초)
+
+## 8.11.62 SD_SOCK_IS_OPEN_0~4
+
+로봇 시스템을 클라이언트로 사용시, 해당 번호 (0 ~ 4) 소켓이 정상적으로 오픈(서버와 연결) 되었는지 나타내는 변수입니다.
+
+로봇 시스템을 서버로 사용시, 해당 서버로 클라이언트가 접속하였는지를 나타내는 변수입니다.
+
+## 8.11.63 SD_SOCK_LAST_READ_0~4
+
+해당 번호(0~4) 소켓으로 읽기 기능을 수행한 것에 대한 성공 여부를 나타내는 변수입니다.
+
+## 8.11.64 SD_ARM_POWER
+
+로봇 팔이 사용하고 있는 전력 값을 나타내는 변수입니다.
+
+## 8.11.65 SD_ARM_POWER_AMP
+
+로봇 팔이 사용하고 있는 전류 값을 나타내는 변수입니다.
+
+## 8.11.66 SD_IS_TPU_CONNECT
+
+티칭 팬던트 유닛(TPU) / 태블릿과 컨트롤러 BOX의 연결 상태를 나타내는 변수입니다.

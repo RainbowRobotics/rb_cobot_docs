@@ -1,0 +1,50 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/jogging
+
+# Uso del jog
+
+[Figura]
+
+El jog dispone de 4 modos, como se muestra en la figura anterior.
+
+| Mode 1 [Figura] | Movimiento en coordenadas cartesianas (respecto al sistema de coordenadas de la base) |
+| Mode 2 [Figura] | Movimiento en coordenadas cartesianas (respecto al sistema de coordenadas local de la herramienta) |
+| Mode 3 [Figura] | Movimiento en coordenadas cartesianas (respecto al sistema de coordenadas especificado por el usuario) |
+| Mode 4 [Figura] | Movimiento de articulaciones individuales |
+
+[Figura]
+
+El jog puede funcionar de 2 formas.
+
+- Smooth: se mueve de forma continua mientras se mantienen pulsados los botones + -.
+- Tick: se mueve por pasos según la distancia o el ángulo especificados.
+
+[CONSEJO]
+
+- La forma de funcionamiento se selecciona con el botón de alternancia de la parte superior derecha de la pantalla Make.
+
+- Al utilizar el jog con Tick, la distancia o el ángulo de desplazamiento pueden configurarse en Setup-Interface.
+
+También pueden especificarse en tiempo real en la siguiente ventana emergente.
+
+[Figura]
+
+[ADVERTENCIA]
+1. Antes de mover el robot con el jog, compruebe que no haya obstáculos ni personas alrededor.
+2. Se recomienda utilizar el deslizador de seguridad de Setup-Interface para manejar el jog en un entorno más seguro. El deslizador de seguridad viene desactivado de fábrica; actívelo antes de utilizarlo.
+:::
+
+[Figura]
+
+[ Jog tipo 1: jog del TCP respecto al sistema de coordenadas de la base ]
+
+[Figura]
+
+[ Jog tipo 2: jog del TCP respecto al sistema de coordenadas local/de la herramienta ]
+
+[Figura]
+
+[ Jog tipo 3: jog del TCP respecto al sistema de coordenadas del usuario ]
+
+[Figura]
+
+[ Jog tipo 4: jog respecto al sistema de coordenadas de cada articulación ]

@@ -1,0 +1,89 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/movement_functions_items/circular_moves
+
+# Circular Moves
+
+## 12.7.26 move_c_points(P, P, v, v, v, v=1)
+
+This function performs a movement that draws an arc through via & target points.
+
+- Input :
+
+P: via Point TCP posture
+
+P: target Point TCP posture
+
+v: Speed (Unit: 𝒎𝒎/𝒔)
+
+v: Acceleration (Unit: 𝒎𝒎/𝒔𝟐)
+
+v: Orientation options
+
+- 0 = Intended (Follows the rotation value taught by the user)
+- 1 = Constant (Keep the rotation value of the starting position)
+- 2 = Radial (Rotate the TCP according to the rotation of the circle)
+- 3 = Smooth (Similar to Intended, but with a smooth rate of rotation change)
+
+v: Wait flag **(default: 1)**
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,100,300,0,90,0}
+point my_point2 = {200,200,200,0,90,45}
+
+move_c_points(my_point, my_point2, 50, 10, 2)
+# Using ‘my_point1’ as a via-waypoint, it moves in an arc to ‘my_point2’.
+# Based on the center point of the rotation, the orientation of the TCP is changed together.
+```
+
+## 12.7.27 move_c_axis(P, v, v, v, v, v, v, v, v=1)
+
+This function performs an arc movement using the rotation center and rotation axis information.
+
+- Input :
+
+P: Center of the rotation **(Unit: mm)**
+
+v: rotation axis’s x axis vector
+
+v: rotation axis’s y axis vector
+
+v: rotation axis’s z axis vector
+
+v: rotation angle **(Unit: deg)**
+
+v: Speed **(Unit: 𝒎𝒎/𝒔)**
+
+v: Acceleration **(Unit: 𝒎𝒎/𝒔𝟐)**
+
+v: Rotation options
+
+- 0 = Intended **(rotate the same way as the Constant below.)**
+- 1 = Constant (Keep the rotation value of the starting position)
+- 2 = Radial (Rotate the TCP according to the rotation of the circle)
+
+v: Wait flag **(default: 1)**
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point = {200,200,200,0,0,0}
+
+move_c_axis(my_point, 1, 0, 0, 180, 50, 10, 2)
+# Rotate 180 degrees around the x-axis. Center of rotation is ‘my_point’.
+# Based on the center point of the rotation, the orientation of the TCP is changed together.
+```

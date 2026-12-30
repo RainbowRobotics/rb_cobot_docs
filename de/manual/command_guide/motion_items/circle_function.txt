@@ -1,0 +1,158 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/motion_items/circle_function
+
+# Funktion Circle (Kreisbewegung)
+
+[Abbildung]
+
+Die Funktion Circle dient zum Ausführen von Kreisbewegungen.
+
+Es gibt eine Art, die aus dem Startpunkt und zwei weiteren Punkten einen Bogen durch drei Punkte zeichnet, und eine Art, die anhand von Mittelpunkt und Drehachse einen Kreis zeichnet.
+
+[Abbildung]
+
+1. Kreisbewegung 3-Point: zeichnet anhand von drei Punkten einen Bogen
+2. Kreisbewegung Axis: zeichnet anhand von Mittelpunkt und Drehachse einen Bogen/Kreis
+
+Unabhängig von der Art des Kreises bietet die Funktion Circle die folgenden vier Optionen für die Ausrichtung.
+
+[Abbildung]
+
+- Constant: Behält die anfängliche TCP-Ausrichtung (Rx, Ry, Rz) während der Bewegung bei.
+- Intended: Folgt der vom Benutzer festgelegten TCP-Ausrichtung.
+- Radial: Dreht die TCP-Ausrichtung bezogen auf den Drehmittelpunkt.
+- Smooth: Die Ausrichtung ändert sich direkt vom Startpunkt zum Zielpunkt. Die Ausrichtung des Zwischenpunkts wird ignoriert.
+
+## 1. Einzelheiten
+
+Im Folgenden wird erklärt, wie ein Kreis erstellt und wie die Werkzeugausrichtung festgelegt wird.
+
+### 1.1 Zwei Möglichkeiten, einen Kreis zu erstellen
+
+[Abbildung: Symbol Circle]
+
+[Abbildung: Liste der Eigenschaften im Einstellungsfenster von Circle]
+
+Diese Funktion führt eine Kreisbewegung des TCP aus.
+
+Die Bewegung kann auf zwei Arten definiert werden.
+
+1. Mit 3 Punkten
+2. Mit Drehachse und Drehwinkel
+
+### 1.2 Methode 3-Point
+
+Diese Art zeichnet einen Bogen durch drei Punkte: Startpunkt, Zwischenpunkt und Zielpunkt.
+
+[Abbildung]
+[Abbildung]
+
+1. Art der Kreisbewegung (Festlegung über 3 Punkte)
+2. Eigenschaft der Punkte (Absolute / Variable / Relative / UserCoord.)
+3. Option für die Ausrichtung (Constant / Radial / Intended / Smooth)
+4. Daten des Zwischenpunkts
+5. Daten des Zielpunkts
+
+[Abbildung: Bahn der Methode 3-Point und Einstellungsfenster für den Typ Absolute]
+
+Bei Verwendung von 3 Punkten startet der TCP an der aktuellen Position und bewegt sich auf einer Kreisbahn.
+
+Der Kreis wird durch Current Pose, Via Pose und Destination Pose definiert.
+
+Via Pose und Destination Pose legen Sie mit der Schaltfläche Get fest.
+
+Klicken Sie auf die Schaltfläche Set, um die Änderungen zu speichern.
+
+[Abbildung: Einstellungsfenster für den Typ Variable der Methode 3-Point]
+
+Wenn Sie Type auf Variable setzen, können Sie Via Pose und Destination Pose manuell festlegen.
+
+[Abbildung: Einstellungsfenster für den Typ Relative der Methode 3-Point]
+
+Wenn Sie Type auf Relative setzen, können Sie Via Pose und Destination Pose mit Delta-Werten festlegen.
+
+Die Delta-Werte werden im Referenzkoordinatensystem des Referenzpunkts angewendet.
+
+[Abbildung: Einstellungsfenster für den Typ User Coor. der Methode 3-Point]
+
+Wenn Sie Type auf User Coor. setzen, können Sie Via Pose und Destination Pose im Referenzkoordinatensystem festlegen.
+
+### 1.3 Methode Axis
+
+Diese Art führt eine Kreisbewegung aus, wenn Sie Mittelpunkt, Drehachse und Drehwinkel festlegen.
+
+[Abbildung]
+[Abbildung]
+
+1. Art der Kreisbewegung (Festlegung über Achse/Mittelpunkt)
+2. Eigenschaft der Punkte (Absolute / Variable / Relative / UserCoord)
+3. Option für die Ausrichtung (Constant / Radial / Intended / Smooth)
+4. Daten des Mittelpunkts
+5. Daten der Drehachse
+6. Drehwinkel (Grad)
+
+[Abbildung: Bahn der Methode Axis und Einstellungsfenster für den Typ Absolute]
+
+Auch bei Verwendung von Drehachse und Drehwinkel startet der TCP an der aktuellen Position und bewegt sich auf einer Kreisbahn.
+
+Der Kreis wird durch Current Pose, Center Point und Axial Direction definiert.
+
+Den Mittelpunkt legen Sie mit der Schaltfläche Get oder durch direkte Eingabe der Punktwerte fest.
+
+Die Achsrichtung legen Sie durch Eingabe der Richtungswerte fest.
+
+Den Drehwinkel legen Sie durch Eingabe eines Werts fest.
+
+Klicken Sie auf die Schaltfläche Set, um die Änderungen zu speichern.
+
+[Abbildung: Einstellungsfenster für den Typ Variable der Methode Axis]
+
+Wenn Sie Type auf Variable setzen, können Sie Center Point und Axial Direction manuell festlegen.
+
+[Abbildung: Einstellungsfenster für den Typ Relative der Methode Axis]
+
+Wenn Sie Type auf Relative setzen, können Sie Center Point und Axial Direction mit Delta-Werten festlegen.
+
+Die Delta-Werte werden im Referenzkoordinatensystem des Referenzpunkts angewendet.
+
+[Abbildung: Einstellungsfenster für den Typ User Coor. der Methode Axis]
+
+Wenn Sie Type auf User Coor. setzen, können Sie Center Point und Axial Direction im Referenzkoordinatensystem festlegen.
+
+Die Delta-Werte werden im Referenzkoordinatensystem des Referenzpunkts angewendet.
+
+### 1.4 Optionen für die Werkzeugausrichtung
+
+[Abbildung: Liste Ori. Type und Änderung der Werkzeugausrichtung bei jedem Typ]
+
+Die Werkzeugausrichtung kann auf vier Arten festgelegt werden.
+
+Constant behält die aktuelle Ausrichtung während der Bewegung bei.
+
+Radial hält die Z-Achse des TCP parallel zur Bewegungsrichtung.
+
+Intended folgt während der Bewegung der Ausrichtung von Via Pose und Destination Pose.
+
+Smooth ignoriert die Ausrichtung der Via Pose und folgt nur der Ausrichtung der Destination Pose.
+
+Beispiel 1024
+
+## 2. Schritt für Schritt: Einen Kreis auf zwei Arten zeichnen
+
+Vergleichen Sie in den Videos die Kreisbewegungen der beiden oben erklärten Methoden.
+
+### 2.1 Mit 3 Punkten zeichnen
+
+- Grüner Punkt : Zwischenpunkt
+- Roter Punkt : Zielpunkt
+
+[Abbildung: Beispielvideo]
+
+### 2.2 Mit Axis zeichnen
+
+- Grüner Punkt : Mittelpunkt
+- Roter Pfeil : Achse
+- Winkel : 360
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_circle).

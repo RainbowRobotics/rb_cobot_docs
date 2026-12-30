@@ -1,0 +1,179 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_functions_items/output_serial_power_and_freedrive
+
+# Ausgang, Seriell, Stromversorgung und Freedrive
+
+## 12.5.42 set_box_dout(v, v)
+
+Setzt den Digitalausgang der Steuerbox.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen.
+
+v: Portnummer des Digitalausgangs **(0 ~ 15)**
+
+v: Auswahl des Ausgabemodus **(-1 = Bypass, 0 = Low, 1 = High)**
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_box_dout(0, 0)     # Low an Port 0 ausgeben
+set_box_dout(0, -1)    # Low an Port 0 beibehalten
+set_box_dout(0, 1)     # High an Port 0 ausgeben
+set_box_dout(0, -1)    # High an Port 0 beibehalten
+```
+
+## 12.5.43 set_box_aout(v, v)
+
+Setzt den Analogausgang der Steuerbox.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Portnummer des Analogausgangs **(0 ~ 3)**
+
+v: Gewünschte Ausgangsspannung **(0 ~ 10V)**
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_box_aout(3, 7)  # 7V am Analogausgang 3 einstellen.
+```
+
+## 12.5.44 set_box_dout_toggle(v)
+
+Schaltet den aktuellen Digitalausgang der Steuerbox um.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Portnummer des Digitalausgangs **(0 ~ 15)**
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_box_dout (1, 1)         # High an Port 1 ausgeben
+set_box_dout_toggle (1)     # Ausgang 1 umschalten (Low-Signal wird ausgegeben)
+repeat (1 times){           # Port 3 blinkt im Sekundentakt
+    set_box_dout_toggle(3)
+    wait (1 sec)
+}
+```
+
+## 12.5.45 set_serial_tool(v, v, v)
+
+Stellt die serielle Kommunikation (RS232/485) am Werkzeugflansch des Roboterarms ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Wird diese Funktion im Programmablauf nicht aufgerufen, gilt der auf der Seite Setup eingestellte Wert.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Drei Variablentypen oder konstante Zahlen.
+
+v: Kommunikationsgeschwindigkeit (Baudrate)
+
+v: Stoppbit, (0 oder 1, **Standard 1**)
+
+v: Paritätsbit, (0 : none, 1 : odd, 2 : even, **Standard 0**)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_serial_tool(115200, 1, 0)
+# Serielle Kommunikation am Werkzeugflansch einstellen: Baudrate = 115200 / Stoppbit = 1 / Parität = keine
+```
+
+## 12.5.46 set_serial_box(v, v, v)
+
+Stellt die serielle Kommunikation (RS232/485) der Steuerbox ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Wird diese Funktion im Programmablauf nicht aufgerufen, gilt der auf der Seite Setup eingestellte Wert.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Drei Variablentypen oder konstante Zahlen.
+
+v: Kommunikationsgeschwindigkeit (Baudrate)
+
+v: Stoppbit, (0 oder 1, **Standard 1**)
+
+v: Paritätsbit, (0 : none, 1 : odd, 2 : even, **Standard 0**)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_serial_box(9600, 1, 0)
+# Serielle Kommunikation der Steuerbox einstellen: Baudrate = 9600 / Stoppbit = 1 / Parität = keine
+```
+
+## 12.5.47 arm_powerdown()
+
+Schaltet die Stromversorgung des Roboterarms aus.
+
+VORSICHT
+
+- Der Roboterarm wird ausgeschaltet. Mit Vorsicht verwenden. Die Steuerbox wird nicht ausgeschaltet.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+arm_powerdown()
+```
+
+## 12.5.48 freedrive_teach_on()
+
+Schaltet das Direct Teaching (Free drive mode) ein.
+
+VORSICHT
+
+- Beim Ausführen dieser Funktion ändert sich der Regelmodus des Roboterarms. Mit Vorsicht verwenden.
+
+## 12.5.49 freedrive_teach_off()
+
+Schaltet das Direct Teaching (Free drive mode) aus.
+
+VORSICHT
+
+- Beim Ausführen dieser Funktion ändert sich der Regelmodus des Roboterarms. Mit Vorsicht verwenden.

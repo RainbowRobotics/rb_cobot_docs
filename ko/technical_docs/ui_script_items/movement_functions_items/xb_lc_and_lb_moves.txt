@@ -1,0 +1,283 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/movement_functions_items/xb_lc_and_lb_moves
+
+# XB·LC·LB 이동
+
+## 12.7.16 move_xb_clear()
+
+MoveXB(L타입과 J타입 블랜드)에 사용되는 포인트 리스트를 초기화 하는 함수입니다.
+
+- Input :
+
+없음.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+# MoveXB에 사용되기 위한 포인트들을 초기화 합니다.
+move_xb_clear()
+```
+
+## 12.7.17 move_xb_add(P, v, v, v, v)
+
+MoveXB에 사용되는 포인트를 리스트에 추가하는 함수입니다. (L-타입 동작 추가)
+
+- Input :
+
+P: 목표 TCP 자세
+
+v: 속도 (단위: 𝒎𝒎/𝒔)
+
+v: 가속도 (단위: 𝒎𝒎/𝒔𝟐)
+
+v: 블랜드 타입 (0 = % 기반 블랜드, 1 = mm거리 기반 블랜드)
+
+v: 블랜드 값 (블랜드 타입에 따라 % 혹은 mm)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+```
+
+## 12.7.18 move_xb_add(J, v, v, v, v)
+
+MoveXB에 사용되는 포인트를 리스트에 추가하는 함수입니다. (J-타입 동작 추가)
+
+- Input :
+
+J: 목표 관절각도 자세
+
+v: 속도 (단위: %)
+
+v: 가속도 (단위: %)
+
+v: 블랜드 타입 (0 = % 기반 블랜드, 1 = mm거리 기반 블랜드)
+
+v: 블랜드 값 (블랜드 타입에 따라 % 혹은 mm)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+```
+
+## 12.7.19 move_xb_run(v, v=1)
+
+move_xb_add 에서 추가된 포인트를 이용하여 MoveXB를 실행하는 함수입니다.
+
+- Input :
+
+v: 궤적 블랜딩 옵션
+
+- 0 = 속도 기반 블랜딩
+- 1 = 위치 기반 블랜딩
+
+v: Wait flag (기본값: 1)
+
+- 0 = 기다리지 않음.
+- 1 = 동작 완료를 기다림.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+move_xb_clear()
+
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+
+move_xb_run(0, 0)
+```
+
+## 12.7.20 move_lc_clear()
+
+Move LC 에 사용되는 포인트 리스트를 초기화 하는 함수입니다.
+
+- Input :
+
+없음.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+move_lc_clear()   # Move LC 에 사용되기 위한 포인트들을 초기화 합니다.
+```
+
+## 12.7.21 move_lc_add(P, v, v)
+
+Move LC 에 사용되는 포인트를 리스트에 추가하는 함수입니다.
+
+- Input :
+
+하나의 point, 두 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+P: 목표 TCP 자세
+
+v: 속도 (단위: 𝒎𝒎/𝒔)
+
+v: 해당 포인트의 속성 (0 또는 1)
+
+- 0 = 직선 통과
+- 1 = 원형으로 통과
+
+- Return :
+
+없음.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_add(my_point1, 50, 1)   # Move LC 포인트로 my_point1 을 속도 50𝑚𝑚/𝑠로 추가합니다.
+move_lc_add(my_point2, 100, 0)  # Move LC 포인트로 my_point2 를 속도 100𝑚𝑚/𝑠로 추가합니다.
+```
+
+## 12.7.22 move_lc_run(v, v, v=1)
+
+move_lc_add 에서 추가된 포인트를 이용하여 Move LC 을 실행하는 함수입니다.
+
+- Input :
+
+세 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 가속도
+
+v: 회전옵션
+
+- 0 = Intended (사용자가 티칭한 회전 값을 추종함)
+- 1 = Constant (시작 위치의 회전 값을 유지함)
+- 2 = Reserved (사용하지 않음)
+- 3 = Smooth (Intended 와 유사하지만, 회전 변화율이 부드럽게 변함)
+- 4 = Reserved (사용하지 않음)
+
+v: Wait flag **(기본값: 1)**
+
+- 0 = 기다리지 않음.
+- 1 = 동작 완료를 기다림.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_clear()  # Move LC 에 사용되기 위한 포인트들을 초기화 합니다.
+
+move_lc_add(my_point1, 50, 1)   # Move LC 포인트로 my_point1 을 속도 50𝑚𝑚/𝑠로 추가합니다.
+move_lc_add(my_point2, 100, 0)  # Move LC 포인트로 my_point2 을 속도 100𝑚𝑚/𝑠로 추가합니다.
+
+move_lc_run(200, 1)   # Linear & Circle 동작을 사용하여 my_point2 까지 이동합니다.
+                      # 이 때 회전 값은 사용자가 티칭한 회전 값을 사용합니다.
+```
+
+## 12.7.23 move_lb_clear()
+
+Move LB 에 사용되는 포인트 리스트를 초기화 하는 함수입니다.
+
+- Input :
+
+없음.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+move_lb_clear()   # Move LB 에 사용되기 위한 포인트들을 초기화 합니다.
+```
+
+## 12.7.24 move_lb_add(P, v)
+
+Move LB 에 사용되는 포인트를 리스트에 추가하는 함수입니다.
+
+- Input :
+
+하나의 point, 하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+P: 목표 TCP 자세
+
+v: 블랜딩 양(거리 (mm))
+
+**※ Move PB 와 달리 비율 블랜딩은 지원하지 않습니다.**
+
+- Return :
+
+없음.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_add(my_point1, 20)  # Move LB 포인트로 my_point1 을 거리 20 mm 블랜딩으로 추가합니다.
+move_lb_add(my_point2, 20)  # Move LB 포인트로 my_point2 를 거리 20 mm 블랜딩으로 추가합니다.
+```
+
+## 12.7.25 move_lb_run(v, v, v, v=1)
+
+move_lb_add 에서 추가된 포인트를 이용하여 Move LB 를 실행하는 함수입니다.
+
+- Input :
+
+네 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: 속도 (단위: 𝒎𝒎/𝒔)
+
+v: 가속도 (단위: 𝒎𝒎/𝒔𝟐)
+
+v: 회전옵션
+
+- 0 = Intended (사용자가 티칭한 회전 값을 추종함)
+- 1 = Constant (시작 위치의 회전 값을 유지함)
+
+v: Wait flag **(기본값: 1)**
+
+- 0 = 기다리지 않음.
+- 1 = 동작 완료를 기다림.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_clear()  # Move LB 에 사용되기 위한 포인트들을 초기화 합니다.
+
+move_lb_add(my_point1, 20)   # Move LB 포인트로 my_point1을 거리 20 mm 블랜딩으로 추가합니다.
+move_lb_add(my_point2, 20)   # Move LB 포인트로 my_point2를 거리 20 mm 블랜딩으로 추가합니다.
+
+move_lb_run(50, 20, 1)  # 앞서 설정된 거리 20mm 블랜딩 옵션을 이용하여 my_point2 까지 이동합니다.
+                        # 이 때 회전 값은 시작위치와 같은 값을 유지합니다.
+```

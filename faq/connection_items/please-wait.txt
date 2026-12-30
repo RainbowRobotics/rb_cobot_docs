@@ -1,0 +1,96 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/please-wait
+
+# Stuck at "Please Wait"
+
+The control box LCD keeps showing "Please Wait" and does not move on. Go through the checks below in order.
+
+## Check 1. Light on the main power switch
+
+Look at whether the main power switch on the top of the control box is lit.
+
+### If the switch is not lit
+
+The internal PC may not be on.
+
+1. Press the main power switch on the top to turn it on. On some models you need to press this switch separately after turning on the power at the bottom.
+
+[Figure: Main power switch on the top. Booting is complete when the LCD changes from "Please Wait" to "default".]
+
+2. Wait until the LCD changes to "default" or the name of the work file.
+
+### If the switch is lit
+
+Go to Check 2.
+
+## Check 2. Boot time
+
+Wait about 10 minutes and see whether the LCD changes to "default" or the name of the work file.
+
+When you turn on the power, the LCD shows "Please Wait" while the internal PC boots, and changes to "default" or the name of the work file when it is ready. This can take a few minutes.
+
+### If it changes after a while
+
+It boots, but it takes a long time.
+
+1. You can keep using it.
+2. If it has become clearly slower than before, the internal battery or storage device may need to be inspected.
+
+### If it stays at "Please Wait"
+
+Go to Check 3.
+
+## Check 3. Booting without USB and LAN cables
+
+See whether it boots when you unplug all USB and LAN cables and turn it on again.
+
+[Turn off the power](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down), unplug the cables, wait a moment, and turn it on again.
+
+### If it boots
+
+A connected peripheral or cable may be the cause.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+2. Connect just one cable and turn it on again.
+3. Add the cables one at a time in the same way to find the device or cable that causes the problem, and remove it.
+
+### If nothing changes
+
+See [Checking the boot screen on a monitor](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/boot-monitor). If you do not have a monitor, go to Check 4.
+
+## Check 4. What happened just before
+
+Follow the steps that match what happened just before the problem started.
+
+### If it was off for a long time or there was a power outage
+
+The battery that keeps the internal PC settings may be empty.
+
+CAUTION
+
+This can happen on older control boxes (CB02, CB03).
+
+1. Connect a keyboard to a USB port on the control box.
+2. Press F1 and check whether the LCD changes.
+3. If the LCD does not change, press F10 to save and exit. Do not change any other settings.
+4. Check that the LCD changes to "default" or the name of the work file.
+5. Even after it boots, the same problem can happen each time you turn on the power. If the internal battery needs to be replaced, request service from your distributor.
+
+### If you updated the software
+
+The update may not have finished normally.
+
+Do not turn the power off and on repeatedly. Tell us which version you updated to. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If nothing in particular happened
+
+The internal storage device, board, and communication cables need to be inspected.
+
+Send a photo of the LCD, and tell us whether the switch lamp was on and the fan could be heard. Include the serial numbers of the robot arm and the control box. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-boot-q2).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

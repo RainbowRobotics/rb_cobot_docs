@@ -1,0 +1,109 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/position-shift
+
+# Geteachte Positionen haben sich verschoben
+
+Der Roboter fährt nicht mehr zu den geteachten Positionen. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Position beim Programmstart
+
+Prüfen Sie, ob er nur beim Programmstart zur falschen Position fährt.
+
+### Wenn die Position nur beim Start falsch ist
+
+Die Position von Begin enthält möglicherweise noch einen alten Wert.
+
+1. Bewegen Sie den Roboter an die gewünschte Startposition.
+
+2. Öffnen Sie Begin, drücken Sie „Get“ und dann Set.
+
+[Abbildung: Fenster Begin am Anfang des Programms]
+
+3. Verringern Sie die Geschwindigkeit und führen Sie das Programm zur Prüfung erneut aus.
+
+### Wenn die Position auch nach dem Start abweicht
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Vergleich von Move J und Move L
+
+Prüfen Sie, ob Move J stimmt und nur Move L abweicht.
+
+### Wenn nur Move L abweicht
+
+Die TCP-Einstellungen weichen möglicherweise von denen beim Teachen der Punkte ab.
+
+1. Stellen Sie unter Setup > Tool/TCP die TCP-Position wieder auf die beim Teachen verwendeten Werte ein.
+
+[Abbildung: TCP-Position unter Setup > Tool/TCP]
+
+2. Ändert sich der TCP, erreicht Move L auch bei demselben Punkt eine andere Position.
+
+3. Verringern Sie die Geschwindigkeit und führen Sie das Programm zur Prüfung erneut aus.
+
+Zugehörige Handbuchseiten: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp)
+
+### Wenn auch Move J abweicht
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Kürzliche Reparatur, Austausch oder Neuinstallation
+
+Prüfen Sie, ob der Roboter kürzlich repariert, ausgetauscht oder neu installiert wurde.
+
+### Wenn er repariert, ausgetauscht oder neu installiert wurde
+
+Referenzposition oder Montageposition des Roboters haben sich möglicherweise geändert.
+
+1. Teachen Sie die Punkte im Programm neu.
+
+### Wenn nichts davon zutrifft
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Nullpunktmarkierungen an den Gelenken
+
+Bewegen Sie alle Gelenke in den Nullpunkt und sehen Sie nach, ob die Markierungen an den einzelnen Gelenken fluchten.
+
+Stellen Sie sicher, dass der Roboter nirgends anstoßen kann, und prüfen Sie dann mit „Move Joint to Origin“ unter Utility.
+
+[Abbildung: Utility > Move Joint to Origin. Die Pfeile in der Abbildung zeigen die Nullpunktmarkierungen.]
+
+### Wenn einzelne Gelenke abweichen
+
+Der Gelenk-Referenzpunkt (Nullpunkt) hat sich möglicherweise verschoben.
+
+Dies kann nach einer starken Kollision oder bei leerer Batterie vorkommen. Fotografieren Sie die abweichenden Gelenke. Der Referenzpunkt wird zusammen mit dem technischen Support neu eingestellt. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn alle Markierungen fluchten
+
+Gehen Sie zu Prüfung 5.
+
+## Prüfung 5. Spiel im Arm
+
+Schalten Sie die Stromversorgung des Roboterarms aus, halten Sie den Arm fest und rütteln Sie leicht daran, um zu prüfen, ob er Spiel hat.
+
+Fassen Sie dabei den Roboterarm an, nicht das Werkzeug.
+
+### Wenn er Spiel hat
+
+Das Getriebe oder ein anderes Teil im Gelenk ist möglicherweise verschlissen oder beschädigt.
+
+Nehmen Sie ein Video auf, in dem das Spiel zu sehen ist. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn er kein Spiel hat
+
+Die Befestigung von Roboter, Werkzeug oder Werkstück hat sich möglicherweise geändert.
+
+1. Prüfen Sie, dass die Schrauben der Roboterbasis nicht locker sind.
+
+[Abbildung: Position der Befestigungsschrauben der Roboterbasis]
+
+2. Prüfen Sie die Befestigungsschrauben des Werkzeugs und die Position des Werkstücks.
+
+3. Teachen Sie nur die Punkte neu, bei denen es nötig ist.
+
+Zugehörige Handbuchseiten: [Roboter befestigen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/mounting_the_robot)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#position-shift-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

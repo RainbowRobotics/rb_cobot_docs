@@ -1,0 +1,73 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/data_structure_items/force_sensor_extended_i_o_and_safety_board
+
+# Kraftsensor, erweiterte E/A und Sicherheitsplatine
+
+## 11.2.42 float eft_fx, eft_fy, eft_fz, eft_mx, eft_my, eft_mz
+
+Wert des externen F/T-Sensors (Kraft/Drehmoment)
+
+> Fx, Fy, Fz (Einheit: N)
+
+> Mx, My, Mz (Einheit: Nm)
+
+## 11.2.43 int information_chunk_4
+
+Informationsblock zur Übermittlung verschiedener Statusinformationen.
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(information_chunk_4 >> 0) & 0b11 = No-Arc Function On/Off (0 or 1)
+(information_chunk_4 >> 2) & 0b111111 = Selected Tool List number
+(information_chunk_4 >> 8) & 0b11 = External Joint (External axis) Jog On/Off (0 or 1)
+(information_chunk_4 >> 10) & 0b01 = Tool Flange Digital Input 2
+(information_chunk_4 >> 11) & 0b01 = Tool Flange Digital Input 3
+(information_chunk_4 >> 12) & 0b01 = Tool Flange Digital Input 4
+(information_chunk_4 >> 13) & 0b01 = Tool Flange Digital Input 5
+(information_chunk_4 >> 14) & 0b01 = Arc Light On state (Not for user)
+(information_chunk_4 >> 15) & 0b1111111111111 = Target welding current * 10
+(information_chunk_4 >> 28) & 0b11 = Target welding voltage option (0 or 1)
+(information_chunk_4 >> 30) & 0b01 = Is Program intended stop
+(information_chunk_4 >> 31) & 0b01 = Is Home Posture
+```
+
+## 11.2.44 float extend_io1_analog_in[4]
+
+Messwerte der Analogeingänge der E/A-Erweiterungsplatine je Kanal (Einheit: Volt)
+
+> Kanalnummer: 0 ~ 3
+
+## 11.2.45 float extend_io1_analog_out[4]
+
+Ausgabewerte der Analogausgänge der E/A-Erweiterungsplatine je Kanal (Einheit: Volt)
+
+> Kanalnummer: 0 ~ 3
+
+## 11.2.46 unsigned int extend_io1_digital_info
+
+Informationen zu den Digitaleingängen/-ausgängen der E/A-Erweiterungsplatine
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(extend_io1_digital_info >> 0) & 0b01 = Extend I/O digital input # 0
+(extend_io1_digital_info >> 1) & 0b01 = Extend I/O digital input # 1
+.
+.
+(extend_io1_digital_info >> 15) & 0b01 = Extend I/O digital input # 15
+(extend_io1_digital_info >> 16) & 0b01 = Extend I/O digital output # 0
+(extend_io1_digital_info >> 17) & 0b01 = Extend I/O digital output # 1
+.
+.
+(extend_io1_digital_info >> 31) & 0b01 = Extend I/O digital input # 15
+```
+
+## 11.2.47 float aa_joint_ref[6]
+
+Sollwinkel der einzelnen externen Gelenke (Zusatzachsen). (Einheit: Grad)
+
+> Kanalnummer: 0 ~ 5
+
+## 11.2.48 unsigned int safety_board_stat_info **(Nicht für Benutzer)**
+
+Datenblock zur Sicherheitsplatine der Steuerbox

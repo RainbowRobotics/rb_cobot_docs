@@ -1,0 +1,767 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/cobot
+10.1 Cobot
+
+# Set-up (Cobot)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/cobot_items/general
+10.1.1 General (allgemein)
+
+# General (Allgemein)
+
+Hier richten Sie die Grundumgebung des Roboterarms ein.
+
+[Abbildung]
+
+1. Stellt die Kollisionsempfindlichkeit ein. Je niedriger der Wert, desto eher stoppt der Roboter schon bei schwachen Stößen.
+
+Die Kollisionserkennung kann ein- oder ausgeschaltet werden.
+2. Stellt den Arbeitsbereich des Roboters ein. Bei aktiviertem Workspace werden die Bereichsgrenzen in 3D angezeigt.
+
+Überschreitet der Roboter den Arbeitsbereich, wird dies als Selbstkollision erkannt und der Roboter stoppt.
+
+Auch diese Funktion kann ein- oder ausgeschaltet werden.
+3. - **Collision Detection Protection Mode**: Nach einer erkannten Kollision kann der Roboter sofort anhalten (General Stop) oder sich vor dem Anhalten entgegen der vorherigen Bewegung bewegen (Evasion Stop, in Stufen einstellbar). Der Roboter kann nach einer Kollision auch für eine bestimmte Zeit in den Modus der Handführung (Direct Teaching) wechseln (Free Drive Stop).
+
+- **Pause Deceleration Amount**: Bei einer Pause während der Programmausführung hält der Roboter nach einer bestimmten Zeit an. Diese Zeit kann in Stufen eingestellt werden.
+
+- **Droop Compensation**: Ist am Werkzeugflansch ein Objekt angebracht und sinkt der Positionswert nach unten ab, gleicht diese Funktion das Absinken aus.
+
+- **Control Box Robot Model**: Zeigt das aktuell in der Steuerbox gespeicherte Robotermodell an.
+
+4. Stellt den Montagewinkel des Roboters ein. Geben Sie bei manueller Eingabe den Richtungsvektor der Erdbeschleunigung bezogen auf das globale Koordinatensystem ein.
+5. - **Tool Flange Default Output Voltage**: Legt die Standard-Ausgangsspannung am Werkzeugflansch fest (0V, 12V oder 24V).
+
+- **Tool Flange Direct Teaching Button**: Legt fest, ob die Taste für die Handführung am Werkzeugflansch verwendet wird.
+
+- **Tool Flange Vibration Sensor**: Schaltet die Vibrationserkennung ein oder aus.
+
+6. Speichert die geänderten Einstellungen.
+
+## 1. Einzelheiten
+
+### 1.1 Drei Arten, nach einer Kollision anzuhalten
+
+Wählen Sie, wie sich der Roboter nach Erkennung einer externen Kollision verhält. Es gibt drei Optionen.
+
+1. **General Stop**: Der Roboter pausiert, wenn eine Kollision erkannt wird.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: Nach Erkennung einer Kollision bewegt sich der Roboter in die Richtung, in der die äußere Kraft abnimmt.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: Nach Erkennung einer Kollision wechselt der Roboterarm für eine bestimmte Zeit in den Modus Free Drive, um den Stoß abzumildern.
+
+#### General Stop
+
+Der Roboter pausiert, wenn eine Kollision erkannt wird.
+
+[Abbildung: Halteposition und Einstellung von General Stop]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Nach Erkennung einer Kollision bewegt sich der Roboter in die Richtung, in der die äußere Kraft abnimmt.
+
+[Abbildung: Haltepunkt und Einstellungen von Evasion Stop]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Wird eine Kollision erkannt, wechselt der Roboterarm für eine bestimmte Zeit in den Modus Free Drive, um den Stoß abzumildern.
+
+[Abbildung: Bewegung bei Free Drive Stop]
+
+[Abbildung: Einstellungen von Free Drive Stop]
+
+Ist das Gewicht nicht eingestellt, sackt der Roboter wahrscheinlich in Richtung der Schwerkraft ab. Stellen Sie das Gewicht daher unbedingt ein.
+
+### 1.2 Schutzmodus bei Kollisionserkennung (Action after Collision)
+
+Diese Funktion legt fest, wie der Roboter anhält, wenn eine Kollision erkannt wird.
+
+Je nach Umgebung können Sie einstellen, dass der Roboter bei einer Kollision **sofort anhält**, sich ein Stück in die **entgegengesetzte Richtung** bewegt und dann anhält oder **in den Handführungsmodus wechselt**.
+
+- **Einstellungspfad**: Set-up → Cobot → Action after Collision
+- **Arten**: General Stop, Evasion Stop, Free Drive Stop
+
+### 1.3 Auswahlhilfe für den Schutzmodus
+
+| Modus | Funktion | Empfohlene Umgebung |
+|---|---|---|
+| General Stop | Hält sofort an | Allgemeine Automatisierungsaufgaben |
+| Evasion Stop | Bewegt sich in die Gegenrichtung und hält dann an | Wenn genug Platz vorhanden ist und die Störung nach einer Kollision aufgehoben werden muss |
+| Free Drive Stop | Wechselt zu Free Drive | Wenn eine Person die Position direkt anpassen muss |
+
+Beispiel 1017
+
+## 2. Schritt für Schritt: Anhalten nach einer Kollision ändern
+
+Eine der drei obigen Methoden können Sie an zwei Stellen wählen: im Setup und im Programm. Im Setup legen Sie den Standard fest, das Programm ändert ihn nur während seiner Laufzeit.
+
+### 2.1 Im Setup einstellen
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Abbildung: Einstellung Action after Collision im Setup]
+
+### 2.2 In einem Programm einstellen
+
+**Make –> Set –> Collision Stop Mode**
+
+[Abbildung: Einstellungsfenster Collision Stop Mode von Set]
+
+[TIPP]
+Nach dem Programmende wird die Standardeinstellung wiederhergestellt.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Beispiel 5016
+
+## 3. Schritt für Schritt: Reaktion des Roboters in jedem Schutzmodus prüfen
+
+**Verwendete Funktionen:** Set-up › Cobot
+
+Ändern Sie Action after Collision auf dem Bildschirm Cobot im Set-up und prüfen Sie, wie der Roboter bei einer Kollision anhält.
+
+### 3.1 General Stop
+
+Wird eine Kollision erkannt, hält der Roboter an der aktuellen Position an.
+
+- Die grundlegendste Schutzmethode
+
+[Abbildung: Video]
+
+### 3.2 Evasion Stop
+
+Wird eine Kollision erkannt, bewegt sich der Roboter ein Stück in die der Kollision **entgegengesetzte** Richtung und hält dann an.
+
+- Smallest: Weicht am wenigsten aus
+- Small: Weicht wenig aus
+- Normal: Standard
+- Big: Weicht weit aus
+- Biggest: Weicht am weitesten aus
+
+※ Je größer der Ausweichabstand, desto weiter entfernt sich der Roboter vom Kollisionspunkt, bevor er anhält.
+
+[Abbildung: Video]
+
+### 3.3 Free Drive Stop
+
+Wird eine Kollision erkannt, wechselt der Roboter nach einer bestimmten Zeit in den Handführungsmodus.
+
+Im Handführungsmodus kann eine Person den Roboter von Hand bewegen und seine Position ändern.
+
+- Free Drive Stop (0.8 sec)
+- Free Drive Stop (1.6 sec)
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/cobot_items/joint_limit
+10.1.2 Joint Limit (Gelenkbegrenzung)
+
+# Joint Limit (Gelenkbegrenzung)
+
+Für jedes Gelenk des Roboterarms können Winkelgrenzen eingestellt werden.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Was ist die Drehmomentbegrenzung der Gelenke?
+
+**Verwendete Funktionen:** Set-up › Cobot › Joint Limitation
+
+[Abbildung: Bildschirm Was ist die Drehmomentbegrenzung der Gelenke?]
+
+Sie finden diese Funktion unter Set-up › Cobot › Joint Limitation.
+
+Diese Funktion begrenzt das Drehmoment an jedem Gelenk des Roboterarms, um den Roboter bei einer unerwarteten Kollision zu schützen.
+
+Die voreingestellten Drehmomentgrenzen verhindern also, dass der Roboterarm durch übermäßige Krafteinwirkung beschädigt wird.
+
+Grundlage ist die Differenz zwischen dem vorhergesagten und dem gemessenen Strom jedes Gelenks. Gewicht und Schwerpunkt des Werkzeugs müssen daher so genau wie möglich eingestellt sein.
+
+Ist zum Beispiel in der UI ein Werkzeuggewicht von 0kg eingestellt, tatsächlich aber ein 3kg schweres Werkzeug montiert, kann die Drehmomentgrenze überschritten werden und der Roboter nach unten absinken.
+
+[Abbildung: Bildschirm Was ist die Drehmomentbegrenzung der Gelenke?]
+
+Wird die Grenze zum Beispiel auf etwa 5A eingestellt, reagiert der Roboterarm bei einer gleich großen äußeren Kraft (etwa 5A) am Gelenk nachgiebig und nimmt den Stoß auf.
+
+Benötigt der Prozess selbst mehr als eine bestimmte Kraft des Roboterarms, ist diese Funktion daher nur eingeschränkt nutzbar.
+
+Weicht ein Gelenk des Roboterarms durch einen Stoß um etwa 7° oder mehr ab, zeigt diese Funktion eine Fehlermeldung an.
+
+Beispiel 2020
+
+## 2. Schritt für Schritt: Drehmomentbegrenzung eines Gelenks einstellen und prüfen
+
+Stellen Sie die Drehmomentgrenze ein und prüfen Sie, wie sich die Gelenke bei einer größeren Kraft als der Grenze bewegen.
+
+### 2.1 Grenzwerte einstellen
+
+[Abbildung: Bildschirm Verwendung der Drehmomentbegrenzung]
+
+1. Stellen Sie die Drehmomentgrenze für jedes Gelenk ein.
+2. Klicken Sie nach dem Einstellen aller 6 Gelenke unten auf die Schaltfläche [Change].
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+In diesem Video ist die Drehmomentgrenze der unteren 3 Gelenke auf 2A eingestellt und auf diese Gelenke wirkt eine Kraft von 2A oder mehr.
+
+[Abbildung: Video]
+
+In diesem Video ist die Drehmomentgrenze der oberen 3 Gelenke auf 2A eingestellt und auf diese Gelenke wirkt eine Kraft von 2A oder mehr.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_joint_torque_bound).
+
+Beispiel 3018
+
+## 3. Schritt für Schritt: Arbeitsbereich mit einer Safety Plane begrenzen
+
+**Verwendete Funktionen:** Make › Setting › Safety Plane
+
+Neben der Begrenzung über den Gelenkwinkel können Sie auch eine Ebene erstellen, die der Roboter nicht überschreiten soll.
+
+### 3.1 Was ist eine Safety Plane?
+
+Safety Plane begrenzt den Arbeitsbereich anhand einer festgelegten Ebene.
+
+Der Roboter wird daran gehindert, den durch die Ebene festgelegten Bereich zu verlassen. Das trägt dazu bei, Kollisionen mit Personen und Geräten in der Umgebung zu vermeiden.
+
+[Abbildung: Aus dem Menü Setting geöffnetes Einstellungsfenster Safety Plane]
+
+VORSICHT
+
+Die eingestellte Safety Plane wird erst nach einem Neustart der Steuerbox wirksam.
+
+### 3.2 Elemente im Einstellungsfenster
+
+[Abbildung: Elemente 1 bis 7 im Einstellungsfenster Safety Plane]
+
+| Nr. | Punkt | Beschreibung |
+|---|---|---|
+| 1 | View Safety Planes in 3D (in 3D anzeigen) | Zeigt die eingestellte Safety Plane in RB UI an. |
+| 2 | Erase Safety Planes in 3D (3D-Anzeige ausblenden) | Blendet die in RB UI angezeigte Safety Plane aus. |
+| 3 | Select Plane (Ebene wählen) | Insgesamt können 4 Ebenen von Plane 0 bis Plane 3 erstellt werden. |
+| 4 | Change Safety Plane Setting (Einstellung ändern) | Speichert mit der Schaltfläche [Get] die 3 Koordinaten, die die Ebene definieren. |
+| 5 | Prüfbereich | No Check: Die Safety Plane wird nicht geprüft.
+Check TCP: Prüft, ob der TCP die Grenzen der Safety Plane überschreitet.
+Check Elbow: Prüft, ob das Gelenk Elbow die Grenzen der Safety Plane überschreitet.
+Check TCP + Elbow: Prüft, ob der TCP oder das Gelenk Elbow die Grenzen der Safety Plane überschreitet. |
+| 6 | Set Safety Plane (registrieren) | Registriert die aus den 3 angegebenen Punkten gebildete Ebene. |
+| 7 | Safety Plane Initialization (zurücksetzen) | Setzt die erstellte Ebene zurück. |
+
+### 3.3 Safety Plane einstellen
+
+1. **Schritt 1**: Wählen Sie die Nummer der einzustellenden Ebene.
+2. **Schritt 2**: Teachen Sie die 3 Punkte (P1, P2, P3), die die Ebene bilden. Die Punkte dürfen nicht auf einer Geraden liegen.
+3. **Schritt 3**: Drücken Sie an jeder Position die Schaltfläche **[Get]**, um die aktuelle Position zu speichern.
+4. **Schritt 4**: Stellen Sie den Prüfbereich ein, für den die Safety Plane gilt.
+5. **Schritt 5**: Klicken Sie auf die Schaltfläche **[Set Safety Plane]**, um die Ebene zu registrieren.
+6. **Schritt 6**: Schalten Sie die Steuerbox vollständig aus und wieder ein.
+7. **Schritt 7**: Klicken Sie auf [View Safety Planes in 3D], um die angewendete Safety Plane zu prüfen.
+
+[Abbildung: Einstellungsfenster Safety Plane vor der Eingabe von Werten]
+
+**Hinweise zur Einstellung**
+
+- P1, P2 und P3 müssen **unterschiedliche Positionen** sein.
+- Liegen die drei Punkte auf einer Geraden, wird die Ebene nicht erstellt.
+- Nach dem Ändern der Einstellungen der Ebene muss die Steuerbox neu gestartet werden, damit sie wirksam werden.
+- Wir empfehlen, vor der Arbeit die Lage der Ebene mit [View Safety Planes in 3D] zu prüfen.
+
+[Abbildung: Einstellungsfenster mit gespeicherten Werten P1~P3 (links) und Hinweisfenster nach abgeschlossener Einstellung der Safety Plane (rechts)]
+
+### 3.4 Ausführen und prüfen
+
+Wird der Roboterarm über die Grenzen der eingestellten Safety Plane hinaus bewegt, erscheint ein Warnalarm.
+
+[Abbildung: Angewendete Einstellung der Safety Plane. Der Kreis links ist der Bereich, in dem sich der Roboter bewegen kann, das X ist der gesperrte Bereich]
+
+In der obigen Abbildung darf sich der Roboterarm im Bereich **O** bewegen, im Bereich **X** ist seine Bewegung eingeschränkt.
+
+Überschreitet der Roboterarm die Grenzen der eingestellten Safety Plane, erscheint das folgende Warnfenster.
+
+[Abbildung: Warnfenster mit der Meldung, dass der Roboter den Bereich der Safety Plane verlassen hat]
+
+[Abbildung: Innerhalb des Bereichs der Safety Plane (links) und außerhalb mit rot dargestellter Ebene (rechts)]
+
+Mit [View Safety Planes in 3D] können Sie auch den Mittelpunkt und den Vektor der Ebene prüfen.
+
+[Abbildung: Schaltfläche View Safety Planes in 3D (links) und Fenster mit Mittelpunkt und Vektor der Ebene (rechts)]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_safety_plane).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/system
+10.2 System
+
+# Set-up (System)
+
+Hier können Sie unter anderem Anzeigeeinheiten, Datum und Uhrzeit sowie die Systemaktualisierung einstellen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/system_items/general
+10.2.1 General (allgemein)
+
+# General (Allgemein)
+
+[Abbildung]
+
+1. - **UI Robot Model**: Ändert das in der UI angezeigte Robotermodell.
+
+- **Time Format**: Stellt das Zeitformat auf 12 oder 24 Stunden ein.
+
+- **Language**: Stellt die Sprache der UI ein.
+
+- **Command Icon Language**: Stellt die Sprache der Befehlssymbole ein.
+
+- **Advanced Program Operation Mode**: Legt die Startposition des Programms fest, wenn es von Anfang an ausgeführt wird.
+
+- **Software Update**: Installiert die Software vom Tablet auf der Steuerbox. Mit dieser Funktion kann die Softwareversion der Steuerbox aktualisiert oder herabgestuft werden.
+
+2. - **Robot Auto Activation Feature**: Legt fest, wie der Roboter aktiviert wird.
+
+Bei „Disable“ muss zum Aktivieren jedes Mal die Schaltfläche „Activate“ gedrückt werden.
+
+Bei „Auto Activate with Key“ erfolgt die Aktivierung über einen beliebigen Digitaleingang.
+
+Bei „Auto Activate without Key“ wird der Roboter ohne weitere Bedienung aktiviert, sobald die Stromversorgung der Steuerbox eingeschaltet wird.
+
+- **Default Work File**: Legt die Datei fest, die beim Hochfahren der Steuerbox geladen wird. Ist keine andere Datei eingestellt, wird „default“ geladen.
+
+- **System ID(0~3000)**: Weist dem System eine ID zu.
+
+- **Robot Arm LED Indicator**: Aktiviert oder deaktiviert die LED am Glied des Roboterarms.
+
+- **SOS Mode**: Simple SOS und SF SOS
+
+- **Default Joint-Jog Speed**: Stellt die Standard-Gelenkgeschwindigkeit ein.
+
+- **Default Linear-Jog Speed**: Stellt die Standard-Lineargeschwindigkeit ein.
+
+- **External F/T Sensor**: Stellt das Modell des externen F/T-Sensors ein.
+
+- **High-Resolution ADC Mode**: Aktiviert oder deaktiviert den hochauflösenden ADC-Modus.
+
+3. Speichert die geänderten Einstellungen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/system_items/software_plc
+10.2.2 Software PLC (Software-SPS)
+
+# Software PLC (Software-SPS)
+
+[Abbildung]
+
+1. Stellt ein, wie die Software-SPS verwendet wird.
+
+Sie können wählen, ob die Einstellungen unabhängig vom Programmlauf **(On(Always))**, nur bei nicht laufendem Programm **(On(Idle))** oder nur bei laufendem Programm **(On(Non-Idle))** gelten.
+2. Die Logik kann aus verschiedenen Parametern wie Eingangssignalen, Informationen zum Systemzustand, Systemparametern und Kommunikationsdaten aufgebaut werden.
+3. Mit Eingangssignalen können Sie die Logik der Ausgangssignale konfigurieren.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/system_items/system_configuration
+10.2.3 System Configuration (Systemkonfiguration)
+
+# Systemaufbau
+
+[Abbildung]
+
+1. Control Box Time Zone: Stellt die aktuelle Uhrzeit der Steuerbox ein.
+2. Inversion of Digital Input Signals / Output Signal Inversion: Invertiert die Signale einzelner Anschlüsse.
+3. System Elements: Legt die Verwendung von Werkzeugflansch und E/A-Platine fest.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/system_items/user_script_command
+10.2.4 User Script Command
+
+# User Script Command
+
+[Abbildung]
+
+1. Hier können Sie die gewünschten Funktionen als UI_Script eintragen.
+2. Mit der Schaltfläche 'Save' werden die Einstellungen gespeichert, mit der Schaltfläche 'Test' werden die Werte an die Steuerbox gesendet.
+3. Auch wenn die eingegebenen Werte gelöscht wurden, können sie mit der Schaltfläche 'Load Settings' wieder geladen werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp
+10.3 Tool/TCP
+
+# Set-up (Tool/TCP)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp_items/default_tool
+10.3.1 Default Tool (Standardwerkzeug)
+
+# Default Tool (Standardwerkzeug)
+
+Hier nehmen Sie die Einstellungen zum montierten Werkzeug vor.
+
+[Abbildung]
+
+1. Zeigt das TCP-Koordinatensystem (Tool Center Point) des jeweiligen Robotermodells an.
+
+Geben Sie die Werte rechts bezogen auf dieses Koordinatensystem ein.
+2. Stellt die auf den Roboter wirkende Last ein.
+
+Geben Sie die Masse im Feld 'Mass' ein (Einheit: kg). Der Eingabebereich hängt von der Nenntraglast des Robotermodells ab.
+
+Geben Sie den Abstand zum Schwerpunkt im Feld 'Center of gravity' ein (Einheit: mm).
+3. Stellt das TCP-Koordinatensystem ein. Sie können lineare Position (X, Y, Z) und Drehwinkel (RX, RY, RZ) festlegen.
+4. Legt den Werkzeugbereich bezogen auf das TCP-Koordinatensystem fest. Dieser Bereich wird als Selbstkollisionszone behandelt.
+5. Speichert die geänderten Einstellungen.
+
+## 1. Einzelheiten
+
+### 1.1 Werkzeugliste
+
+Wenn Sie mehrere Werkzeuge verwenden, können Sie auf dieser Seite die Informationen jedes Werkzeugs getrennt speichern.
+
+Die Einstellung erfolgt im Menü Set-up → Tool/TCP → Tool List.
+
+[Abbildung: Liste der gespeicherten Werkzeuge auf dem Bildschirm Tool List]
+
+Für jedes Werkzeug können Name, TCP und Payload getrennt eingestellt werden.
+
+[Abbildung: Bildschirme zum Einstellen von Name, TCP und Payload von Werkzeug 1 (links) und Werkzeug 2 (rechts)]
+
+### 1.2 Wann Auto TCP benötigt wird
+
+**Verwendete Funktionen:** Setting › Auto TCP
+
+- Wenn die Arbeit einen genauen TCP erfordert
+- Wenn die mechanischen Konstruktionswerte des Werkzeugs nicht bekannt sind, der TCP aber eingestellt werden muss
+
+### 1.3 Wie der TCP automatisch ermittelt wird
+
+RB bietet zwei Verfahren: das 4-Punkt- und das 8-Punkt-Verfahren. Der TCP wird eingestellt, indem dem Roboter die Position der Werkzeugspitze aus mehreren Stellungen gezeigt wird. Bereiten Sie dafür ein Objekt mit einer Spitze vor.
+
+[Abbildung: Bildschirm der Funktionsbeschreibung]
+
+Beispiel 2016
+
+## 2. Schritt für Schritt: Dasselbe Quadrat mit zwei Werkzeugen zeichnen
+
+**Verwendete Funktionen:** Set-up › Tool/TCP › ToolList
+
+Verwenden Sie die beiden oben gespeicherten Werkzeuge in einem Programm. Sie lernen, wie Sie teachen, damit der Roboter auch nach einem Werkzeugwechsel dieselbe Position anfährt.
+
+### 2.1 Werkzeug zum Teachen wählen
+
+[Abbildung: Move-L-Programm, das ein Quadrat zeichnet]
+
+Teachen Sie die Bewegung, die ein Quadrat zeichnet. Sollen in einem Programm mehrere Werkzeuge verwendet werden, dürfen sich die geteachten Positionen nicht ändern, unabhängig vom verwendeten Werkzeug.
+
+[Abbildung: Bildschirm zur Werkzeugauswahl in Tool List Select von Setting]
+
+Stellen Sie rechts auf dem Bildschirm in Setting den TCP ein, den Sie zum Teachen verwenden.
+
+### 2.2 Punkte für jedes Werkzeug teachen
+
+Teachen Sie mit dem ersten Werkzeug.
+
+[Abbildung: Bildschirm zum Prüfen des Wechsels zu Tool_1 und zum Teachen der Punkte]
+
+1. Prüfen Sie, ob auf den aktuellen TCP gewechselt wurde.
+2. Teachen Sie nach dem Wechsel zum gewünschten Werkzeug die anzufahrenden Punkte.
+
+Teachen Sie auf dieselbe Weise mit dem zweiten Werkzeug.
+
+[Abbildung: Bildschirm zum Prüfen des Wechsels zu tool_2 und zum Teachen der Punkte]
+
+1. Prüfen Sie, ob auf den aktuellen TCP gewechselt wurde.
+2. Teachen Sie nach dem Wechsel zum gewünschten Werkzeug die anzufahrenden Punkte.
+
+[Abbildung: Bildschirm mit dem Vergleich der mit beiden Werkzeugen geteachten Punktwerte]
+
+Auch bei Punkten an derselben Stelle unterscheiden sich die Werte je nach TCP-Einstellung.
+
+### 2.3 Werkzeug im Programm wechseln
+
+Klicken Sie auf der Seite Make auf das Symbol TCP Set.
+
+[Abbildung: Symbol TCP Set]
+
+[Abbildung: ① List und ② Option im Fenster Tool Changer]
+
+1. Wählen Sie unter List das zu verwendende Werkzeug.
+2. Wählen Sie die Option für die Verwendung des Werkzeugs.
+- Nur TCP ändern
+- Nur Payload ändern
+- TCP und Payload ändern
+
+### 2.4 Fertiges Programm prüfen
+
+[Abbildung: Programm mit getrennten Move-L-Befehlen für jedes Werkzeug]
+
+- Das Move L im **roten Rahmen** wird mit TCP und Payload des als Tool_test_1 gespeicherten Werkzeugs ausgeführt.
+- Das Move L im **blauen Rahmen** wird mit TCP und Payload des als Tool_test_2 gespeicherten Werkzeugs ausgeführt.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_tool_tcp).
+
+Beispiel 3005
+
+## 3. Schritt für Schritt: TCP mit vier Posen automatisch ermitteln
+
+Der TCP kann auch ohne Kenntnis der Konstruktionswerte des Werkzeugs ermittelt werden. Bereiten Sie ein Objekt mit einer Spitze vor und speichern Sie vier Posen, in denen die Werkzeugspitze dieses Objekt berührt.
+
+1. Klicken Sie auf die Einstellungen.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+2. Wählen Sie Auto TCP oder High Precision Auto TCP.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+3. Klicken Sie auf Activate. Danach erscheint der Einstellungsbildschirm.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+4. Passen Sie die Pose so an, dass sich die beiden Spitzen berühren.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+5. Klicken Sie bei Posture1 auf Get.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+6. Nehmen Sie eine zweite Pose ein, in der sich die beiden Spitzen berühren.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+7. Klicken Sie bei Posture2 auf Get.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+8. Nehmen Sie eine dritte Pose ein, in der sich die beiden Spitzen berühren.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+9. Klicken Sie bei Posture3 auf Get.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+10. Nehmen Sie eine vierte Pose ein, in der sich die beiden Spitzen berühren.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+11. Klicken Sie bei Posture4 auf Get.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+12. Klicken Sie auf Change TCP Info.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+13. Klicken Sie auf OK.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+14. Klicken Sie auf OK.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+15. Ergebnis prüfen.
+Nach Abschluss der Einstellung können Sie Bewegungen in RX, RY und RZ testen. Der Roboter dreht sich sichtbar um die Werkzeugspitze.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_auto_tcp).
+
+Beispiel 3009
+
+## 4. Schritt für Schritt: TCP-Richtung an ein Koordinatensystem anpassen
+
+Behalten Sie die Position des TCP bei und passen Sie nur seine Orientierung an das gewählte Koordinatensystem an.
+
+### 4.1 Einstellung vornehmen
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+1. Öffnen Sie Make › Setting.
+2. Wählen Sie TCP Orientation Change (Frame).
+3. Aktivieren Sie das Kontrollkästchen Activate.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+4. Wählen Sie das Zielkoordinatensystem.
+5. Klicken Sie unten auf die grüne Schaltfläche.
+Die aktuelle TCP-Orientierung wird an das gewählte Koordinatensystem angepasst.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+6. Die geänderte TCP-Orientierung können Sie unter **Setup › Tool/TCP** prüfen.
+
+### 4.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_tcp_orientation_change).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp_items/tool_list
+10.3.2 Tool List (Werkzeugliste)
+
+# Tool List (Werkzeugliste)
+
+Bis zu fünf Werkzeugkonfigurationen (TCP, Schwerpunkt und Traglast) können gespeichert werden.
+
+[Abbildung]
+
+- **Saved Tool List**: Zeigt die aktuellen Einstellungen des TCP an.
+- **Tool List modification**: Wählen Sie die zu ändernde TCP-Nummer. Stellen Sie Name, TCP-Position und Schwerpunkt ein und speichern Sie die Änderungen.
+- **Save**: Speichert die geänderten Einstellungen.
+
+## 1. Einzelheiten
+
+### 1.1 Werkzeugliste erstellen und auswählen
+
+[Abbildung: Bildschirm Tool/TCP von Setup]
+
+TCP und Traglast stellen Sie unter Setup > Tool/TCP ein.
+
+Wenn Sie mehrere Werkzeuge verwenden, können Sie Tool List nutzen.
+
+Es können bis zu 5 TCPs und Payloads eingestellt werden.
+
+[Abbildung: Bildschirm Tool List von Setup]
+
+1. Öffnen Sie Setup > Tool List.
+2. Wählen Sie eine Werkzeugnummer und geben Sie ihr einen Namen.
+3. Stellen Sie die Werte für TCP und Payload ein.
+4. Klicken Sie zum Speichern auf Save und prüfen Sie dann die Einstellungen.
+
+[Abbildung: Bildschirm Tool List Select von Setting]
+
+5. Öffnen Sie Make > Setting.
+6. Stellen Sie Function list auf Tool List Select.
+7. Wählen Sie unter Tool List das zu verwendende Werkzeug.
+8. Klicken Sie auf die Schaltfläche Select, um die Einstellungen für TCP und Payload anzuwenden.
+
+(Diese Einstellung wird nur einmal angewendet.)
+
+(Nach der Auswahl ändert sich der Name des aktuellen TCP.)
+
+(Alle Teach-Punkte müssen mit der richtigen TCP-Einstellung erstellt werden.)
+
+[Abbildung: Symbol TCP Set auf dem Bildschirm Make]
+
+9. Öffnen Sie Make > TCP Set.
+
+[Abbildung: List und Option im Einstellungsfenster Tool Changer]
+
+10. Wählen Sie in der Liste das zu verwendende Werkzeug.
+11. Wählen Sie eine Option und klicken Sie auf die Schaltfläche Set.
+
+(Mit den gespeicherten Werkzeuginformationen können Sie die Werkzeugeinstellungen im Code ändern.)
+
+Beispiel 1025
+
+## 2. Schritt für Schritt: Werkzeug wechseln und dieselbe Position anfahren
+
+Wechseln Sie in einem Programm zwischen den oben gespeicherten Werkzeugen.
+
+### 2.1 Programm ansehen
+
+[Abbildung: Beispielprogramm mit Standard-TCP und Tool_1]
+
+Dieses Beispiel zeigt den Unterschied zwischen zwei Werkzeugeinstellungen.
+
+Die Bewegungen 2 und 5 fahren denselben Punkt an.
+
+Auch die Bewegungen 3 und 6 fahren denselben Punkt an.
+
+Die Bewegungen 2 und 3 verwenden jedoch den Standard-TCP und die Bewegungen 5 und 6 verwenden Tool_1.
+
+Die Bewegungen 2 und 3 wurden also mit der Standard-TCP-Einstellung und die Bewegungen 5 und 6 mit der TCP-Einstellung von Tool_1 geteacht.
+
+Dies sind die im Beispiel verwendeten Einstellungen von Tool_1.
+
+[Abbildung: Einstellungen von Tool_1]
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_list).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp_items/extra_link_payload
+10.3.3 Extra Link-Payload (zusätzliche Last am Glied)
+
+# Extra Link-Payload (zusätzliche Last am Glied)
+
+An Shoulder und Elbow können Zusatzgeräte wie ein Drahtvorschub zum Schweißen montiert werden.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+Traglast, TCP-Position und Selbstkollisionsbox müssen bei jedem Werkzeugwechsel gemeinsam geprüft werden.
+
+### 1.1 Traglast (Payload)
+
+Geben Sie Masse und Schwerpunktposition des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Traglasteinstellungen auf dem Bildschirm Tool/TCP]
+
+- **Mass**: Geben Sie das tatsächliche Gewicht des montierten Werkzeugs ein.
+- **Center of mass**: Geben Sie die Position des Werkzeugschwerpunkts ein.
+
+Weicht der Traglastwert des Werkzeugs vom tatsächlichen Wert ab, ist die Schwerkraftkompensation des Roboters möglicherweise ungenau. Der Roboter kann sich dann bei der **Handführung (Direct Teaching)** schwer oder leicht anfühlen und sich in eine unbeabsichtigte Richtung bewegen.
+
+| Beispiel | Tatsächliche Werkzeugmasse | Eingestellte Werkzeugmasse | Ergebnis |
+| EX1 | 10kg | 0kg | Beim Start der Handführung wird das Gewicht des Werkzeugs nicht ausgeglichen. Der Roboter kann daher nach unten absinken. |
+| EX2 | 1kg | 10kg | Beim Start der Handführung kann der Roboter wegen zu starker Schwerkraftkompensation nach oben steigen. |
+
+### 1.2 Mittenposition des Roboterendes (TCP-Position)
+
+Geben Sie TCP-Position und Orientierung des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Felder der TCP-Position auf dem Bildschirm Tool/TCP]
+
+- **X, Y, Z**: Position des TCP bezogen auf den Werkzeugflansch
+- **RX, RY, RZ**: Drehung des TCP-Koordinatensystems
+
+Der TCP (Tool Center Point) ist der Bezugspunkt, an dem die eigentliche Arbeit ausgeführt wird, zum Beispiel das Ende eines Greifers oder die Spitze eines Schweißbrenners.
+
+Wenn Sie die TCP-Werte ändern, ändert sich der vom Roboter erkannte Arbeitsbezugspunkt. Werden zuvor geteachte Punkte mit Befehlen vom Typ Move L ausgeführt, können tatsächliche Position und Bahn daher von den bisherigen abweichen.
+
+**Stellen Sie für genaues Arbeiten zuerst die TCP-Position des Werkzeugs ein und teachen Sie danach.**
+
+### 1.3 Größe der Selbstkollisionsbox
+
+Legen Sie um das am Roboterende montierte Werkzeug einen virtuellen quaderförmigen Kollisionsbereich fest.
+
+[Abbildung: Größeneinstellungen der Selbstkollisionsbox auf dem Bildschirm Tool/TCP]
+
+- **Position**: Position der Mitte der Kollisionsbox
+- **X-width, Y-width, Z-width**: Größe der Box in Richtung der jeweiligen Achse
+
+Auf Basis der eingegebenen Position und Größe wird eine virtuelle Kollisionsbox um das Werkzeug erzeugt. Wird während der Bewegung eine Berührung der Box mit dem Roboterkörper festgestellt, wird eine Selbstkollision erkannt und die Roboterbewegung eingeschränkt oder gestoppt.
+
+[TIPP]
+
+- Ist die Selbstkollisionsbox kleiner als das tatsächliche Werkzeug, werden Kollisionen zwischen Werkzeug und Roboterkörper möglicherweise nicht vollständig erkannt.
+- Ist die Selbstkollisionsbox viel größer als das tatsächliche Werkzeug, kann eine Selbstkollision auch dort erkannt werden, wo keine tatsächliche Kollision auftritt.
+- Geben Sie nach einem Werkzeugwechsel die Einstellungen für Traglast, TCP-Position und Selbstkollisionsbox passend zum neuen Werkzeug erneut ein.
+
+Beispiel 1030
+
+## 2. Schritt für Schritt: Kollisionsbox des Werkzeugs anwenden und prüfen
+
+Nach Eingabe der oben erklärten Position und Größe erscheint die Kollisionsbox um das Werkzeug. Berührt die Box den Roboterkörper, wird eine Selbstkollision erkannt.
+
+[Abbildung: Bildschirm mit angewendeter Position und Größe der Selbstkollisionsbox]
+
+[Abbildung: Bildschirm bei erkannter Selbstkollision]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/log_utility
+10.4 Log/Utility
+
+# Set-up (Log/Utility)

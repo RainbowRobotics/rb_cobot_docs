@@ -1,0 +1,171 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/modbus_server_items/example_modbus_tcp_using_q_series
+
+# Example Modbus TCP using Q series
+
+**Features used:** Modbus TCP (Mitsubishi Q series CPU with a built-in Ethernet port – Q03UDVCPU)
+
+This page explains how to communicate with the RB system over MODBUS/TCP using the Predefined Protocol function of a CPU with a built-in Ethernet port (Q03UDVCPU). GX Works2 is used for the PLC settings and the ladder program.
+
+Example
+
+## 1. Try it: Communicate with a Q series PLC over Modbus TCP
+
+Set the communication protocol and Ethernet port in the PLC, create the ladder program, then read and write data in the RB system.
+
+### 1.1 Create the Predefined Protocol (GX Works2)
+
+[Figure: Create the Predefined Protocol (GX Works2) screen]
+
+1. Click 'Tool'.
+2. Click 'Predefined Protocol Support Function' > 'Built-in Ethernet'.
+
+[Figure: Create the Predefined Protocol (GX Works2) screen]
+
+3. Click 'New'.
+4. Click 'Add'.
+
+[Figure: Create the Predefined Protocol (GX Works2) screen]
+
+5. Select 'MODBUS/TCP' in Model.
+6. Select the Function you want in Protocol Name.
+
+[Figure: Create the Predefined Protocol (GX Works2) screen]
+
+7. Add as many Functions as you need, then click 'Variable Unset'.
+8. Click 'Variable Unset error'.
+
+[Figure: Create the Predefined Protocol (GX Works2) screen]
+
+9. Enter the device to use.
+10. Repeat the setting above for every Variable Unset.
+
+[Figure: Create the Predefined Protocol (GX Works2) screen]
+
+11. Click Tool > Setting Device List to check the devices you set, as shown below.
+
+[Figure: Create the Predefined Protocol (GX Works2) screen]
+
+12. Click 'Write to Module'.
+13. Click 'Execute'.
+
+### 1.2 Set the built-in Ethernet port (GX Works2)
+
+[Figure: Set the built-in Ethernet port (GX Works2) screen]
+
+1. Double-click Project > Parameter > PLC Parameter.
+2. Set the IP address to use. (The first three numbers must be the same as those of the RB system.)
+3. Click 'Open Setting'.
+
+[Figure: Set the built-in Ethernet port (GX Works2) screen]
+
+4. Set Protocol to TCP, Open System to Predefined Protocol, and TCP Connection to Active.
+5. Enter the port you want, the IP of the RB system, port 502 (MODBUS/TCP standard) and the address to use.
+
+### 1.3 Create the ladder program (GX Works2)
+
+**1) Open the socket**
+
+[Figure: Create the ladder program (GX Works2) screen]
+
+- Open start switch M0
+- M1, which outputs a High pulse signal through M0
+- M2 → High when the socket is opened, M3 → High if there is a problem
+- After opening: M2 High and M3 Low means normal completion, M2 and M3 both High means abnormal completion
+
+**2) Command Read and Write Data**
+
+[Figure: Create the ladder program (GX Works2) screen]
+
+- Send/receive protocol command switch M6, SM412 (1 sec clock)
+- Save the protocol numbers created in Predefined Protocol to D2990 to D2992. If the device of the send/receive command block is s, the protocol numbers must be saved in devices s+2 to s+9.
+- Device values of the Function that reads Coil data. Enter the first address to read in D160 and the number of bits to read in D161. (→ Reads 32 bits starting from address 0.)
+
+[Figure: Create the ladder program (GX Works2) screen]
+
+- Device values of the Function that reads Register data. Enter the first address to read in D180 and the number of words (2 bytes each) to read in D181. (→ Reads 2 words starting from address 0, that is, 32 bits.)
+- Device values of the Function that writes data to a single Register. Enter the one address to write to in D190 and the data to write, within one word (2 bytes), in D191. (→ Because it is one word, the value 5 is entered in addresses 16 to 31.)
+- Sends and receives data based on the values entered in the Request devices. M8 → High when completed, M9 → High if there is a problem
+- Saves the error value to D167.
+
+**3) Confirm Read and Write Data**
+
+[Figure: Create the ladder program (GX Works2) screen]
+
+- After sending and receiving: M8 High and M9 Low means normal completion, M8 and M9 both High means abnormal completion
+
+**4) Prepare to close when the connection is lost**
+
+[Figure: Create the ladder program (GX Works2) screen]
+
+- When M18 changes from High to Low, M19 → High.
+- When M19 is High and M4 is High because the socket was opened normally, M20 → High.
+
+**5) Close the socket**
+
+[Figure: Create the ladder program (GX Works2) screen]
+
+- When the socket close switch M12 is set to High, M13 outputs a High pulse signal.
+- Setting M12 to High executes the close command. M14 → High when completed, M15 → High on abnormal completion
+- When M20 becomes High, the close command is executed. M14 → High when completed, M15 → High on abnormal completion
+- After closing: M14 High and M15 Low means normal completion, M14 and M15 both High means abnormal completion
+- When M14 becomes High and the close command has ended, M21 is reset.
+
+### 1.4 Communicate with the RB system over MODBUS/TCP
+
+- Read : Reads data from the RB system.
+- Write : Changes data in the RB system to the value you want.
+
+When you use Bit and Word values, each function is matched to the following addresses.
+
+[Figure: Communicate with the RB system over MODBUS/TCP screen]
+
+[Figure: Communicate with the RB system over MODBUS/TCP screen]
+
+**Read Coils**
+
+[Figure: Communicate with the RB system over MODBUS/TCP screen]
+
+Reads the bits at addresses 0 to 32. (D160 = K0, D161 = K32)
+
+**Read the TCP reference**
+
+[Figure: Addresses of TCP reference X, Y and Z and the ladder program that reads them]
+
+Check the addresses of TCP reference X, Y and Z (330 to 332) and read them with D180 = K330 and D181 = K3.
+
+**Write to the User General Purpose Register**
+
+[Figure: Addresses of the User General Purpose Register, the SD_MOD_USER_ variables and the ladder program that writes values]
+
+You can set any value at addresses 128 to 255 (User General Purpose Register). Select Script > Global Variable > SD_MOD_USER_, then enter a number from 0 to 127.
+
+### 1.5 Run and check
+
+[Figure: Video]
+
+**Why D1000 and D2000 are checked**
+
+[Figure: Communicate with the RB system over MODBUS/TCP screen]
+
+- Normal response setting of RD Coils: Device data → D2000 (D2001 to D3000)
+- Normal response setting of RD Holding Registers: Device data → D1000 (D1001 to D1125)
+
+[Figure: Video]
+
+**Matching Digital Outputs to device bits**
+
+When Digital Outputs 12 and 15 of the RB system are High
+
+[Figure: Communicate with the RB system over MODBUS/TCP screen]
+
+Bits 4 and 7 become High as shown above. Digital Output 15 of the RB system is matched to D2002.7, and 12 to D2002.4.
+
+When Digital Outputs 4 and 7 of the RB system are High
+
+[Figure: Communicate with the RB system over MODBUS/TCP screen]
+
+Bits E and C become High as shown above. Digital Output 4 of the RB system is matched to D2002.C, and 7 to D2002.F.
+
+This applies when RD Coils is used. When RD Holding Register is used, Digital Output 15 of the RB system is matched to address.0, and 0 to address.F.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_q_series).

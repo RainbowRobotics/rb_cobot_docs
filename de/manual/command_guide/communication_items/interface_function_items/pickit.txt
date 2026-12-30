@@ -1,0 +1,141 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/pickit
+
+# Pickit
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Stellt die Kommunikation zwischen Pickit und dem RB-System her. Geben Sie Socketnummer und IP-Adresse ein.
+
+Außerdem können Sie wählen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder das Problem ignoriert wird.
+
+## 2. Send Command (Befehl senden)
+
+[Abbildung]
+
+Legt den an Pickit zu sendenden Befehl und die zugehörigen Daten fest.
+
+Beispiel 5006
+
+## 3. Schritt für Schritt: Teile mit Pickit finden und greifen
+
+Verwenden Sie die oben beschriebenen Optionen Connection Configure und Send Command in der tatsächlichen Arbeitsreihenfolge. Schließen Sie die Hardware an und führen Sie die Kalibrierung durch. Danach greift der Roboter das vom Bildverarbeitungssystem gefundene Produkt.
+
+### 3.1 Konzept
+
+- Dieses System greift Produkte mit PICK-IT (3D-Bildverarbeitungssystem).
+- Der Datenaustausch mit dem Bildverarbeitungssystem erfolgt über TCP-Kommunikation.
+- Die Kamera ist fest montiert. Die Koordinatensysteme von Bildverarbeitung und Roboter lassen sich mit einer Kalibrierplatte einfach abgleichen.
+
+[Abbildung: Bildschirm Konzept]
+
+### 3.2 Hardwareaufbau und Anschluss
+
+[Abbildung: Bildschirm zu Hardwareaufbau und Anschluss]
+
+[Abbildung: Bildschirm zu Hardwareaufbau und Anschluss]
+
+| Punkt | Einstellung |
+|---|---|
+| IP-Adresse des PCs | IP: 169.254.5.182 / Subnetzmaske: 255.255.255.0 |
+| IP-Adresse des Roboters | IP: 169.254.5.182 (Port 5001) / Subnetzmaske: 255.255.255.0 / Gateway: 169.254.5.1 |
+
+※ Die IP-Adresse kann je nach Kameraversion oder Spezifikation abweichen. Einzelheiten finden Sie in den entsprechenden Unterlagen oder erfahren Sie von PICK-IT.
+
+### 3.3 Kalibrierung der Bildverarbeitung
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+1. Klicken Sie auf die Schaltfläche Calibration.
+2. Klicken Sie auf die Schaltfläche Start calibration.
+3. Wählen Sie die Montageart der Kamera und den Robotertyp.
+4. Klicken Sie auf die Schaltfläche Next.
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+5. Kalibrierplatte montieren und Calib-pos teachen
+- Beim Teachen jeder Calib-pos muss die Kamera mindestens 3 Seiten der Kalibrierplatte erkennen können.
+6. Klicken Sie auf die Schaltfläche Next.
+7. Automatische Kalibrierung durch Ausführen des Roboterprogramms
+8. Klicken Sie auf die Schaltfläche Next.
+
+※ Das Kalibrierverfahren kann je nach Version des PICK-IT-Systems abweichen. Einzelheiten finden Sie in den entsprechenden Unterlagen oder erfahren Sie von PICK-IT.
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+- Teach-Punkte: Calib_Pos 1 bis 5
+- Mit dem Vision-PC verbinden
+- Automatische Kalibrierung der Bildverarbeitung
+- Kalibrieranforderung senden
+- Verbindung zwischen Vision-PC und Roboter prüfen (optional, nicht zwingend erforderlich)
+
+**Roboterprogramm**
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+Von links: Einstellungsbildschirme für das Verbinden mit dem Vision-PC und das Senden der Kalibrieranforderung.
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+### 3.4 Einstellungen des Bildverarbeitungsprogramms
+
+**Setup: ROI- und Bildverarbeitungseinstellungen**
+
+[Abbildung: Einstellungsbildschirm des Bildverarbeitungsprogramms]
+
+1. Ursprung der ROI-Box festlegen
+2. Größe der ROI-Box festlegen
+
+**Detection: Produkteinstellungen und Registrierung**
+
+[Abbildung: Einstellungsbildschirm des Bildverarbeitungsprogramms]
+
+3. Toleranz der Produkterkennung und Matching Score festlegen
+
+**Picking: Einstellungen für Werkzeug und Greifen**
+
+[Abbildung: Einstellungsbildschirm des Bildverarbeitungsprogramms]
+
+[Abbildung: Einstellungsbildschirm des Bildverarbeitungsprogramms]
+
+1. Einstellungen für Werkzeugform und TCP
+2. Einstellung des Greifpunkts
+- PICK-IT kann Produkte auf verschiedene Arten greifen. (Bsp.: horizontal, vertikal usw.)
+3. Prioritäten und weitere Einstellungen für das Greifen
+
+※ Einzelheiten finden Sie in den entsprechenden Unterlagen oder erfahren Sie von PICK-IT.
+
+### 3.5 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm des Roboterprogramms]
+
+Das PICK-IT-System berechnet die Korrekturwerte bezogen auf das Basiskoordinatensystem des Roboters. Wir empfehlen daher, die TCP-Orientierung gleich wie das Basiskoordinatensystem einzustellen.
+
+- TCP-Orientierung ändern
+1) Richten Sie den Roboter in der Richtung, in der er das Produkt greift, horizontal zum Basiskoordinatensystem aus.
+2) Setting – TCP Orientation Change – Frame Global (Base) – Change TCP Orientation Info
+
+[Abbildung: Bildschirm des Roboterprogramms]
+
+- Stellt die Verbindung zum Vision-PC her.
+- Prüft den Modus von PICK-IT. Ist er nicht „Enable robot mode“, ändern Sie ihn in der Weboberfläche.
+- Senden des Bildverarbeitungs- und Produkt-Jobmodells
+- Wiederholung: Pick(Vision) & Place
+- Empfang von Status und Daten der Bilderkennung
+- Schlägt die Produkterkennung fehl oder tritt ein Fehler auf, fährt der Roboter in die Home-Position und das Programm stoppt.
+- Greifbewegung: Offset der Warteposition vor dem Greifen einstellen – die Warteposition wird auf Basis des TCP-Zielkoordinatensystems in senkrechter Richtung zum Produkt festgelegt
+
+[Abbildung: Bildschirm des Roboterprogramms]
+
+Von links: Einstellungsbildschirme für das Verbinden mit dem Vision-PC, das Prüfen des PICK-IT-Modus und das Senden des Bildverarbeitungs- und Produkt-Jobmodells.
+
+[Abbildung: Bildschirm des Roboterprogramms]
+
+Von links: Einstellungsbildschirme für den Empfang von Status und Daten der Bilderkennung und für das Einstellen des Offsets der Warteposition vor dem Greifen.
+
+### 3.6 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/3d_vision_pickit).

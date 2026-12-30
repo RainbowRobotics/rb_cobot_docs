@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_variables_items/program_run_and_move_state
+
+# Programmausführung und Bewegungsstatus
+
+## 8.11.67 SD_IS_RUN_IN_MAKE
+
+Diese Variable zeigt an, ob die aktuelle Programmausführung im Fenster „Make“ gestartet wurde.
+
+- 1: Programmausführung im Fenster Make.
+
+## 8.11.68 SD_IS_RUN_IN_PLAY
+
+Diese Variable zeigt an, ob die aktuelle Programmausführung im Fenster „Play“ gestartet wurde.
+
+- 1: Programmausführung im Fenster Play.
+
+## 8.11.69 SD_IS_INTENDED_STOP
+
+Diese Variable zeigt an, ob der Programmstopp beabsichtigt war.
+
+## 8.11.70 SD_MOVE_INDEX
+
+Diese Variable gibt bei fortlaufenden Bewegungsbefehlen wie Move PB, ITPL oder PRO die Nummer des gerade durchfahrenen Wegpunkts an. (Ganzzahl)
+
+## 8.11.71 SD_MOVE_INDEX_F
+
+Diese Variable gibt bei fortlaufenden Bewegungsbefehlen wie Move PB, ITPL oder PRO die Nummer des gerade durchfahrenen Wegpunkts einschließlich Nachkommastellen für den Fortschritt an.
+
+## 8.11.72 SD_MOVE_PROPERTY
+
+Diese Variable gibt den gerade ausgeführten Bewegungstyp an (z. B. J, L, PB, PRO usw.).
+
+## 8.11.73 SD_CURRENT_DELTA
+
+Diese Variable gibt die Differenz zwischen vorhergesagtem und tatsächlich gemessenem Strom der einzelnen Gelenke des Roboterarms an. (mA)
+
+## 8.11.74 SD_FORCE_TRAVEL_DIS
+
+Bei Verwendung der Kraftregelung gibt diese Variable die durch den Kraftregelalgorithmus verursachte Bahnabweichung an. (mm)
+
+## 8.11.75 SD_EMG_BUTTON_STATE
+
+Diese Variable zeigt den Status der Not-Halt-Taste an.
+
+## 8.11.76 SD_IS_IN_MAIN
+
+Diese Variable zeigt an, ob das Hauptprogramm (= 1) oder ein Unterprogramm (= 0) läuft.

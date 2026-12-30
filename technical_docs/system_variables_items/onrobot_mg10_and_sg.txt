@@ -1,0 +1,52 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_mg10_and_sg
+
+# OnRobot MG10 and SG
+
+## 8.11.137 OR_MG10_STATUS
+
+This variable indicates the current status of the gripper for the OnRobot MG10 model. It is a bit combination, and the numbers below refer to the bit combination offsets.
+
+- 0: Part gripped
+- 1: Near part
+- 2: Busy
+- 3: Magnet strength not reached
+- 4: Smart grip available
+- 5: Smart grip failed
+- 6: Part dropped
+- 7: Internal temperature warning
+
+## 8.11.138 OR_MG10_ERROR
+
+This variable represents the current error state of the gripper for the OnRobot MG10 model. It is a bit combination, and the numbers below refer to the bit combination offsets.
+
+- 0: Over-heating
+- 1: Sensor target mismatch
+- 2: No motor calibration
+- 3: No magnet calibration
+- 4: No hall calibration
+- 5: Over current
+- 6: Position error
+
+## 8.11.139 OR_MG10_STRENGTH
+
+This variable represents the magnet strength of the current gripper for the OnRobot MG10 model, expressed as a percentage.
+
+## 8.11.140 OR_SG_WIDTH
+
+This variable represents the width of the current gripper for the OnRobot Soft-gripper model.
+
+## 8.11.141 OR_SG_MAX_WIDTH
+
+This variable represents the maximum width of the current gripper for the OnRobot Soft-gripper model.
+
+## 8.11.142 OR_SG_MIN_WIDTH
+
+This variable represents the minimum width of the current gripper for the OnRobot Soft-gripper model.
+
+## 8.11.143 OR_SG_STATUS
+
+This variable indicates the current status of the gripper for the OnRobot MG10 model. It is a bit combination variable.
+
+- 0: Busy
+- 1: Initialized
+- 4-6: Error

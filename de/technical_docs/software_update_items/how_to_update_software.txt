@@ -1,0 +1,97 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software
+
+# Durchführen des Softwareupdates
+
+WARNUNG
+
+- Systemupdates müssen immer über eine USB-Verbindung durchgeführt werden.
+
+- Es wird empfohlen, vor dem Systemupdate die Programmdateien (.wsl) in der Tablet-UI zu sichern.
+
+## 1. Das Systemupdate von Rainbow Robotics besteht aus zwei Schritten.
+
+UI-Update durch APK-Installation → Update der Systemsoftware (Steuerbox)
+
+## 2. Programmdateien sichern
+
+Verbinden Sie das Tablet mit einem privaten oder geschäftlichen PC und sichern Sie die Programmdateien (.wsl) aus dem folgenden Pfad.
+
+- Es wird empfohlen, die Dateien zu sichern, bevor Sie mit dem nächsten Schritt fortfahren.
+
+Tablet > Android > data > com.rainbow.cobot > files > work > .wsl-Dateien kopieren
+
+## 3. UI-Programm aktualisieren
+
+Das Tablet-UI-Programm von Rainbow Robotics wird als APK bereitgestellt.
+
+Dies ist die gleiche Installationsdatei wie bei einer normalen Android-Anwendung. Das UI-Programm wird daher aktualisiert, indem Sie die APK-Installationsdatei auf das Tablet kopieren und installieren.
+
+[WARNUNG]
+
+- Rainbow Robotics empfiehlt, die vorhandene Anwendung vor der Installation zu löschen.
+- Beim Löschen der vorhandenen Anwendung werden auch die Programmdateien (.wsl) gelöscht. Sichern Sie daher zuerst die Programmdateien wie in Schritt 2 oben.
+- Wird ohne Löschen der vorhandenen Anwendung aktualisiert, bleiben Programmdateien (wsl) und andere Einstellungen erhalten. Dennoch wird die Sicherung in Schritt 2 empfohlen.
+:::
+
+Bereitgestellte APK-Datei auf das Tablet kopieren → APK installieren
+
+## 4. Verbindung zwischen Tablet-PC und Steuerbox
+
+Verbinden Sie das Tablet über ein USB-Kabel mit der Steuerbox und starten Sie das UI-Programm. Stellen Sie danach die Kommunikation zwischen Tablet und Steuerbox her.
+
+- Ist die Kommunikation zwischen Tablet und Steuerbox normal, leuchtet das erste Feld blau. Aus Sicherheitsgründen wird empfohlen, den Roboterarm nicht zu initialisieren
+
+    UI Home → Make oder Setup → Oben rechts auf die Schaltfläche „State“ klicken
+     [Abbildung]
+    → Connect
+
+## 5. Systemsoftware-Update öffnen und aktivieren
+
+Öffnen Sie wie unten gezeigt den Pfad zum Systemsoftware-Update.
+
+UI Home → Setup → Registerkarte System
+
+[Abbildung]
+
+Klicken Sie links im Bereich [Software Update] auf das Kontrollkästchen Activate.
+
+[Abbildung]
+
+## 6. Systemsoftware der Steuerbox aktualisieren
+
+Die Schaltfläche Update erscheint. Klicken Sie darauf, um ein Popup-Fenster zu öffnen.
+
+Klicken Sie oben auf dem Bildschirm auf **System reboot after software update.**
+
+[Abbildung]
+
+Drücken Sie die Schaltfläche „OK“, um die Software der Steuerbox zu aktualisieren.
+
+[Abbildung]
+
+Wird das Update nach dem Klick auf OK normal abgeschlossen, startet der PC der Steuerbox (Steuerung) innerhalb von 5 ~ 15 Sekunden automatisch neu.
+
+[Abbildung]
+
+- Während des Neustarts wird auf dem LCD der Steuerbox „Please Wait…“ angezeigt. Dies bedeutet, dass die Steuerbox neu startet.
+- Nach Abschluss des Neustarts wird auf dem LCD der Steuerbox „Normal Operation“ (oder eine andere Meldung wie „USB CONNECTED“) angezeigt.
+
+## 7. Softwareupdate prüfen
+
+Verbinden Sie UI-Tablet und Steuerbox erneut.
+
+    UI Home → Make → Auf die Schaltfläche „State“ klicken
+     [Abbildung]
+    → Connect
+
+Wenn Sie zum Startbildschirm der UI zurückkehren, wird die Softwareversion oben links (je nach UI-Version oben rechts oder unten links) angezeigt. Prüfen Sie, ob die richtige Version installiert wurde.
+
+„System Version“ ist die Softwareversion der Steuerbox, „UI Version“ die Softwareversion des Tablet-PCs.
+
+[Abbildung]
+
+[Abbildung]
+
+Nach normalem Abschluss dieses Updates muss
+
+System Version: 25122404 [8.0.4], Ui Version: 8.0.4 angezeigt werden

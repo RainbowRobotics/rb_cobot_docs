@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/pinjoint_function
+
+# PinJoint Function
+
+[Figure]
+
+[Figure]
+
+This is a function to save information of a specific posture/position as a Joint variable.
+
+If you create a PinJoint while teaching a specific posture and give it a PinJoint name, the posture information is converted into a Joint variable.
+
+The information saved as Joint variable can be used in other operation commands/settings.
+
+## 1. Details
+
+### 1.1 Why use Pin Joint
+
+- When you use the 'Move' function, the 'Joint' for each position must be included in the 'Move'.
+- The more complex the work, the more 'Joints' you need.
+- This increases the number of lines in the program.
+- If you save a work position as a 'Pin Joint', you can use the position like a variable, which makes the program easier to manage.
+- Unlike 'Pin Point', 'Pin Joint' can be used only in 'MoveJ'.
+
+Also, a 'Pin Joint' can remember the information of the 'Joint' jog.
+
+Example 1020
+
+## 2. Try it: Create a Pin Joint and use it in Move J
+
+Save a work position as a Pin Joint, then put it in Move J like a variable.
+
+### 2.1 Declare
+
+[Figure: Window for setting the name and position of a Pin Joint]
+
+[Figure: Pin Joint declared in the program tree]
+
+1. After you name a 'Pin Joint', you can use it like a variable.
+2. You can add a Joint with 'Get'. The robot can move to that position with 'MoveJ' or 'MoveL'.
+3. The 'Joint' can be used like a variable.
+
+### 2.2 Use
+
+[Figure: Window that uses a Pin Joint with the Variable method]
+
+- **4**: The 'Joint' can be used in 'MoveJ' with the 'Variable' method.
+
+### 2.3 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/pin_joint).

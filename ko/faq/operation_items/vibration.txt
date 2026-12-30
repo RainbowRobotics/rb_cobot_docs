@@ -1,0 +1,63 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/vibration
+
+# 떨림 및 이상 소음
+
+로봇이 떨리거나 이상한 소리가 나는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 팔을 길게 뻗은 자세
+
+팔을 길게 뻗은 자세에서만 떨리는지 확인합니다.
+
+### 긴 자세에서만 떨리는 경우
+
+긴 자세에서 진동이 커지는 공진 현상일 수 있습니다.
+
+1. 팔을 덜 뻗는 자세로 바꿉니다.
+
+2. 속도와 가속도를 낮춥니다.
+
+3. 툴과 물체의 무게가 가반 하중 안인지 확인합니다.
+
+[그림: 모델별 가반 하중. 무게중심이 멀수록 들 수 있는 무게가 줄어듭니다.]
+
+관련 매뉴얼: [최대 가반 하중](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/product_introduction/robot_arm_max_payload)
+
+### 다른 자세에서도 떨리는 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 외부 프로그램 제어
+
+외부 프로그램으로 제어할 때만 떨리는지 확인합니다.
+
+### 외부 프로그램으로 제어할 때만 떨리는 경우
+
+외부에서 보내는 명령의 주기나 값이 고르지 않을 수 있습니다.
+
+1. RB UI로 같은 동작을 실행해 비교합니다.
+2. UI에서 괜찮다면 외부 프로그램의 명령 주기와 서보 명령 설정값을 조정합니다.
+
+### RB UI로 움직일 때도 떨리는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 툴과 지그를 뗀 상태
+
+툴이나 지그를 떼어 내도 소리나 떨림이 있는지 확인합니다.
+
+### 떼면 괜찮은 경우
+
+툴, 지그, 케이블이 간섭하거나 헐거워진 상태일 수 있습니다.
+
+1. 툴과 지그의 고정 볼트를 다시 조입니다.
+2. 케이블이 팔에 걸리거나 당겨지지 않게 정리합니다.
+
+### 떼어 내도 그대로인 경우
+
+관절 내부 점검이 필요할 수 있습니다.
+
+관절을 하나씩 움직여 소리가 나는 관절을 찾고, 소리가 들리는 영상을 찍어 주세요. 강한 충돌이 있었다면 함께 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#vibration-noise-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

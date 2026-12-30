@@ -1,0 +1,131 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_icevan_items/function_description
+
+# Descripción de las funciones
+
+## 1. icevan_update_start(#)
+
+- icevan_update_start(#)
+
+Inicia la solicitud de información de estado y configuración a la máquina de hielo
+
+Entrada:
+
+> 1: iniciar la solicitud de datos
+
+> 0: finalizar la solicitud de datos
+
+Ejemplo:
+
+  ```
+  icevan_update_start(1)
+  ```
+
+## 2. icevan_set_mode(#, #)
+
+- icevan_set_mode(#, #)
+
+Selecciona el modo de funcionamiento de la máquina de hielo (ref. manual de Icevan, cap.1)
+
+Entrada:
+
+> Primer valor:
+
+> 1: modo de comunicación (mediante RS232)
+
+> 0: modo normal
+
+> Segundo valor:
+
+> 1: ignorar la retirada del vaso (el hielo sale aunque se retire el vaso)
+
+> 0: detener la salida de hielo al retirar el vaso
+
+Ejemplo:
+
+  ```
+  icevan_set_mode(1, 1) # Set the operation mode of the ice machine to communication mode
+  ```
+
+## 3. icevan_set_timeout(#)
+
+- icevan_set_timeout(#)
+
+Configura el tiempo de espera de la dispensación de hielo (tiempo de espera cuando no se retira el hielo) (ref. manual de Icevan, cap.6)
+
+Entrada:
+
+> Tiempo (unidad: segundos)
+
+Ejemplo:
+
+  ```
+  icevan_set_timeout(600)
+  ```
+
+## 4. icevan_set_airtemp(#, #)
+
+- icevan_set_airtemp(#, #)
+
+Configura los límites de temperatura ambiente (inferior/superior) (ref. manual de Icevan, cap.8)
+
+Entrada:
+
+> Primer valor: temperatura inferior: (0~10)
+
+> Segundo valor: temperatura superior: (40~70)
+
+Ejemplo:
+
+  ```
+  icevan_set_airtemp(5, 65)
+  ```
+
+## 5. icevan_out(#, #)
+
+- icevan_out(#, #)
+
+Función principal. Salida de hielo/agua (ref. manual de Icevan, cap.2)
+
+Entrada:
+
+> Primer valor: tiempo de salida de hielo (unidad: segundos)
+
+> Segundo valor: tiempo de salida de agua (unidad: segundos)
+
+Ejemplo:
+
+  ```
+  icevan_out(5.7, 0) # Make Ice during 5.7 second and water during 0 second
+  ```
+
+## 6. icevan_reset()
+
+- icevan_reset()
+
+Restablece la máquina (ref. manual de Icevan, cap.7)
+
+Entrada:
+
+> Ninguna
+
+Ejemplo:
+
+  ```
+  icevan_reset()
+  ```
+
+## 7. icevan_clear()
+
+- icevan_clear()
+
+Borra toda la información (como se explica en el manual de Icevan, esta función existe, pero no funciona).
+
+Entrada:
+
+> Ninguna
+
+Ejemplo:
+
+  ```
+  icevan_clear()
+  ```

@@ -1,0 +1,44 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/fuse-a132
+
+# Prüfung der 24V-Sicherung (A132)
+
+So prüfen Sie die 24V-Sicherung in der Steuerbox, wenn der Fehler A132 erscheint.
+
+## A52~A55, A132: Interne Stromversorgung oder Sicherung der Steuerbox
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A52** 48-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **A53** 24-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **A54** 12-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **A55** 5-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **A132** Die Statusdaten der E/A-Platine konnten nicht abgerufen werden. Prüfen Sie den Kabelanschluss der E/A-Platine. Die 24V-E/A-Sicherung ist möglicherweise unterbrochen oder defekt. Das 24V-SMPS der Steuerbox ist möglicherweise beschädigt.
+- **M68** 48-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **M69** 24-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **M70** 12-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+- **M71** 5-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen.
+
+Möglicherweise liegt in der 24V-Verdrahtung ein Kurzschluss vor oder die Sicherung ist durchgebrannt.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist. Verwenden Sie keine Sicherung mit anderem Nennwert.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Suchen und beheben Sie Kurzschlüsse in der an die 24V-Klemmen angeschlossenen Verdrahtung. Beginnen Sie mit der zuletzt hinzugefügten oder geänderten Verdrahtung.
+
+3. Prüfen Sie, dass sich die Kurzschlussbrücken an FUSE und an den Klemmen für die externe Stromversorgung nicht gelöst haben.
+
+[Abbildung: Fehlerbildschirm A53 und Position der Sicherung und der Klemmen für die externe Stromversorgung]
+
+4. Prüfen Sie bei ausgeschalteter Stromversorgung, ob die 3A-Sicherung im Halter FUSE durchgebrannt ist.
+
+[Abbildung: FUSE (24V, 3A) und Klemmen für die externe Stromversorgung]
+
+5. Ist sie durchgebrannt, beheben Sie zuerst den Kurzschluss in der Verdrahtung und ersetzen Sie sie dann durch die gleiche 3A-Sicherung. Bleibt der Kurzschluss bestehen, kann auch die neue Sicherung durchbrennen.
+
+6. Schalten Sie die Stromversorgung ein und prüfen Sie erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a132).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

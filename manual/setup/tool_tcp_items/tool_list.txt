@@ -1,0 +1,84 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/tool_tcp_items/tool_list
+
+# Tool List
+
+Up to five tool configurations (TCP, CoG, and payload) can be saved.
+
+[Figure]
+
+- **Saved Tool List** : This shows the current settings for the TCP.
+- **Tool List modification** : Select the TCP number you want to modify. You can configure the name, TCP position, and center of mass, then save the changes.
+- **Save** : Save the modified settings.
+
+## 1. Details
+
+### 1.1 Make and select a tool list
+
+[Figure: Tool/TCP screen of Setup]
+
+You can set the TCP and payload in Setup > Tool/TCP.
+
+If you use several tools, you can use Tool List.
+
+You can set up to 5 TCPs and Payloads.
+
+[Figure: Tool List screen of Setup]
+
+1. Go to Setup > Tool List.
+2. Select a tool number and give it a name.
+3. Set the TCP and Payload values.
+4. Click Save to save the settings, then check them.
+
+[Figure: Tool List Select screen of Setting]
+
+5. Go to Make > Setting.
+6. Set the Function list to Tool List Select.
+7. Select the tool to use in the Tool List.
+8. Click the Select button to apply the TCP and Payload settings.
+
+(This setting is applied only once.)
+
+(After selecting, the current TCP name changes.)
+
+(All teaching points must be created with the correct TCP setting.)
+
+[Figure: TCP Set icon on the Make screen]
+
+9. Go to Make > TCP Set.
+
+[Figure: List and Option in the Tool Changer settings window]
+
+10. Select the tool to use in the list.
+11. Select an option, then click the Set button.
+
+(You can change the tool settings in the code using the saved tool information.)
+
+Example 1025
+
+## 2. Try it: Switch tools and move to the same position
+
+Change between the tools saved above in a program.
+
+### 2.1 Look at the program
+
+[Figure: Example program that uses the default TCP and Tool_1]
+
+This example shows the difference between two tool settings.
+
+Motions 2 and 5 aim at the same point.
+
+Motions 3 and 6 also aim at the same point.
+
+However, motions 2 and 3 use the default TCP, and motions 5 and 6 use Tool_1.
+
+In other words, motions 2 and 3 were taught with the default TCP setting, and motions 5 and 6 were taught with the Tool_1 TCP setting.
+
+These are the Tool_1 settings used in the example.
+
+[Figure: Settings of Tool_1]
+
+### 2.2 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_list).

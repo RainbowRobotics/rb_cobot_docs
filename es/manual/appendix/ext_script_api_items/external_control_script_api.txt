@@ -1,0 +1,126 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/ext_script_api_items/external_control_script_api
+
+# API de scripts de control externo
+
+Los scripts descritos en este documento son específicos para el control externo. Se parecen a los de los archivos de trabajo “.wsl” creados con la tablet, pero son **distintos.**
+
+Los archivos de trabajo contienen sentencias de control de flujo como “repeat”, “if-else” o “break”; por eso, completar una sola sentencia (statement) no produce directamente un movimiento, sino que también debe completarse la sentencia superior.
+
+Por ejemplo, si un comando de movimiento contiene varios point, puede expresarse de la siguiente manera.
+
+1 :
+
+```
+move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+    point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+}
+```
+
+2 :
+
+```
+move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+```
+
+La diferencia entre 1 y 2 es la presencia o ausencia de “}” al final.
+
+En ambos casos, las sentencias point están completas. Sin embargo, a diferencia de 1, en 2 no está completa la sentencia move, superior a point, por lo que no puede ejecutarse, y el analizador (parser) esperará a que se complete.
+
+3 :
+
+```
+folder( ) {
+    move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+    }
+```
+
+Por la misma razón, en el caso 3 el analizador espera a que se complete la sentencia folder y no se produce ningún movimiento.
+
+Este método, que requiere completar varias líneas de sentencias para que se produzca el movimiento, no es adecuado para el control externo.
+El usuario espera que el comando se analice (parsing) y se ejecute en el momento de enviarlo mediante control externo.
+No desea enviar varios comandos que vayan completando sentencias de varias líneas, como en el caso 3.
+
+Por ello, el control externo está diseñado de forma concisa, para que cada comando se complete en una sola sentencia.
+
+A cambio, no ofrece sentencias de control de flujo ni otras funciones innecesarias.
+
+Es más adecuado y conciso, tanto estructural como lógicamente, que el propio software de control externo resuelva sentencias como “repeat”, “if-else”, “break” o “wait” de los archivos de trabajo.
+
+Los primeros scripts que se describen son los de inicialización, finalización y cambio del modo de funcionamiento.
+
+1.  mc :
+
+| Script | mc jall init |
+| Descripción | Este comando inicializa el hardware del robot. |
+| Ejemplo | “mc jall init” |
+
+2.  shutdown :
+
+| Script | shutdown |
+| Descripción | Este comando finaliza el movimiento del robot y corta la alimentación. |
+| Ejemplo | “shutdown” |
+
+3.  pgmode :
+
+| Script | pgmode mode_type |
+| Descripción | Este comando cambia el modo de funcionamiento del robot. / El modo de funcionamiento se selecciona con mode_type. / Los modos de funcionamiento son “real” y “simulation”. / En “real”, el robot se mueve realmente al enviar comandos de movimiento. / En “simulation”, al enviar comandos de movimiento solo cambia la referencia interna / y el robot no se mueve. / Al inicializar el robot por primera vez, el modo predeterminado es “simulation”. |
+| Ejemplo | “pgmode real” / “pgmode simulation” |
+
+Los últimos scripts que se describen son los de task.
+
+## 1. task
+
+| Script | task load work_file_name |
+| Descripción | Este comando carga un archivo de trabajo creado previamente. / En work_file_name se utiliza el nombre del archivo “.wsl”. / Se omite “.wsl” y se introducen solo la ruta relativa y el nombre del archivo. / No se trata de un archivo que esté en la consola, / sino de un archivo que se haya cargado o guardado al menos una vez conectando la consola a la caja de control. / Por eso, el archivo puede cargarse aunque la consola no esté conectada. |
+| Ejemplo | “task load test_file” |
+
+| Script | task play option |
+| Descripción | Este comando ejecuta el archivo de trabajo cargado. / En option puede no introducirse ningún valor o introducirse “once”. / Si no se introduce ningún valor en option, el archivo de trabajo se ejecuta el número de veces configurado. / Si se introduce “once” en option, el archivo de trabajo se ejecuta una sola vez. |
+| Ejemplo | “task play” / “task play once” |
+
+| Script | task repeat num |
+| Descripción | Este comando especifica el número de repeticiones al ejecutar un archivo de trabajo. / En num se introduce el número de repeticiones como número entero. / Si se introduce -1 en num, significa infinito. / El número de repeticiones configurado con este comando se mantiene hasta que se reinicia la caja de control. / Después, vuelve a sustituirse por el valor configurado con la consola. |
+| Ejemplo | “task repeat 5” / “task repeat -1” |
+
+| Script | task pause |
+| Descripción | Este comando pone en pausa el movimiento en ejecución del robot. / Puede utilizarse tanto con los comandos de movimiento enviados mediante control externo / como con los archivos de trabajo ejecutados con el comando “task play”. / En estado de pausa, el movimiento puede reanudarse con el comando “task resume_a”. / Mientras el robot está en pausa, no se considera que el movimiento haya finalizado, / por lo que se ignoran otros comandos de movimiento enviados mediante control externo. |
+| Ejemplo | “task pause” |
+
+| Script | task stop |
+| Descripción | Este comando detiene el movimiento en ejecución del robot. / Puede utilizarse tanto con los comandos de movimiento enviados mediante control externo / como con los archivos de trabajo ejecutados con el comando “task play”. / Una vez detenido, el movimiento no puede reanudarse con “task resume_a”. / El movimiento ha finalizado por completo. / Al enviar el comando de parada, el robot puede detenerse bruscamente mientras se mueve a gran velocidad. / Se recomienda ejecutar “task stop” después de “task pause”. |
+| Ejemplo | “task pause” |
+
+| Script | task resume_a |
+| Descripción | Este comando reanuda el movimiento del robot puesto en pausa con “task pause” / o con los comandos alarm o debug del archivo de trabajo. |
+| Ejemplo | “task resume_a” |
+
+| Script | task resume_b |
+| Descripción | Este comando reanuda el movimiento del robot puesto en pausa por la detección de una colisión externa. |
+| Ejemplo | “task resume_b” |
+
+Para utilizar el control externo, es necesario conectarse al programa de la caja de control.
+
+La conexión utiliza la comunicación TCP/IP, y la dirección IP correspondiente puede configurarse en la consola. El resultado se muestra en la pantalla LCD de la caja de control.
+
+Para el control externo se abren los puertos 5000 y 5001.
+
+El puerto 5000 sirve para recibir comandos, y el 5001, para recibir solicitudes de datos sobre el estado del robot y enviarlos.
+
+Para simplificar, el puerto 5000 se denominará puerto de comandos, y el 5001, puerto de datos.
+
+Por el puerto de comandos se envían los comandos de script descritos anteriormente.
+
+Este puerto filtra el primer comando: si no empieza por uno de los comandos de script descritos, como “mc” o “pgmode”, responde con el mensaje “The command is not allowed”.
+
+Si empieza con un comando correcto y la sentencia se transfiere al analizador, responde con el mensaje “The command was executed”.
+
+Para consultar más comandos de script, vea Documentos técnicos > Script RB/Ui.
+
+Al enviar el comando “reqdata” por el puerto de datos, se recibe como respuesta por ese mismo puerto la información del estado actual del robot.
+
+Consulte Documentos técnicos > Estructura de datos Request, en lugar de este manual.

@@ -1,0 +1,832 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/example_holding_condition_for_digital_input
+Wait (Holding Condition(for Digital Input))
+
+# Wait (Holding Condition(for Digital Input))
+
+Select the 'Wait (Holding Condition for Digital Input)' mode.
+
+In this mode, it keeps waiting while the condition is True and stops waiting when it becomes False.
+
+[Figure: Holding Condition(for Digital Input) window]
+
+Press the button next to the number of 'Digital Input' to change it to 'Low' or 'High'.
+
+With 'And Condition' or 'Or Condition' in 'Logical Operator', you can easily make various conditions.
+
+If you set 'Time Out' to 'Use', the next step runs when the set time is reached, even if the condition is not met.
+
+## Video
+
+[Figure: Wait (Holding Condition(for Digital Input)) video]
+
+You can make various conditions with 'Logical Operator' and 'Time Out'.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/example_exit_condition_for_digital_input
+Wait (Exit Condition(for Digital Input))
+
+# Wait (Exit Condition(for Digital Input))
+
+Select the 'Wait (Exit Condition for Digital Input)' mode.
+
+In this mode, it stops waiting when the condition becomes True and keeps waiting while it is False.
+
+[Figure: Exit Condition(for Digital Input) window]
+
+Press the button next to the number of 'Digital Input' to change it to 'Low' or 'High'.
+
+With 'And Condition' or 'Or Condition' in 'Logical Operator', you can easily make various conditions.
+
+If you set 'Time Out' to 'Use', the next step runs when the set time is reached, even if the condition is not met.
+
+## Video
+
+[Figure: Wait (Exit Condition(for Digital Input)) video]
+
+You can set various conditions with 'Logical Operator' and 'Time Out'.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/sync_with_speed_bar
+Sync with Speed-bar
+
+# Sync with Speed-bar
+
+Select the 'Wait (Time Condition)' mode.
+
+[Figure: Sync setting in Time Condition mode]
+
+Enter the time to wait in the second red box.
+
+The time (unit: seconds) can also be set in steps of 0.01 seconds.
+
+When you use Sync mode, the waiting time is synchronized with the speed bar.
+
+```text
+Wait time 3 sec + Speed bar 100% => Wait 3 seconds
+Wait time 1.5 sec + Speed bar 30% => Wait 4.5 seconds
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/time_out
+Time out
+
+# Time out
+
+Select the 'Wait (Exit Condition)' or 'Wait (Holding Condition)' mode.
+
+[Figure: Time Out window]
+
+If you enable Timeout, you can limit the maximum waiting time regardless of whether the condition is true or false.
+
+[Figure: Example Wait program with Time Out applied]
+
+Waits until digital input 3 becomes High.
+
+If the signal does not change to High, it stops waiting after 5 seconds.
+
+Example 1001
+
+## 1. Try it: Show an alarm after 5 seconds
+
+Set the Time out explained above to 5 seconds, and check what happens when the time passes without the condition being met.
+
+[Figure: Time out video]
+
+You can see that the waiting ends when the set waiting time (5 seconds) is exceeded, and an alarm window pops up.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_wait).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/time_condition
+Wait for a specified amount of time (Time Condition)
+
+# Wait for a specified amount of time (Time Condition)
+
+[Figure]
+
+- Ex) waits for specified amount of time (i.e. 3.0 seconds), then executes the next command
+
+When using ‘sync speed control bar’ function in Sync, the waiting time is adjusted in inverse proportion to the speed control bar value.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/holding_condition
+Wait while a condition is true (Holding Condition)
+
+# Wait while a condition is true (Holding Condition)
+
+[Figure]
+
+- Ex) if the condition is true, the function waits indefinitely
+
+The Time Out function is a function to prevent the condition from continuing to wait until it becomes False in a situation where it cannot be False.
+
+Escape the wait after the written time has elapsed.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/exit_condition
+Wait until the condition evaluates to true (Exit Condition)
+
+# Wait until the condition evaluates to true (Exit Condition)
+
+[Figure]
+
+- Ex) If the condition is true, the process exits the wait function and then executes the next task.
+
+The Time Out function is a function to prevent the condition from continuing to wait until it becomes True in a situation where it cannot be True.
+
+Escape the wait after the written time has elapsed.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/holding_condition_for_digital_input
+Ability to wait while input conditions are true (Holding Condition(for Digital Input))
+
+# Ability to wait while input conditions are true (Holding Condition(for Digital Input))
+
+[Figure]
+
+- Ex) Continues waiting while the digital input conditions in the digital input window are true.
+
+The Time Out function is used to prevent an indefinite wait if the input conditions can never become false.
+
+Once the specified time has elapsed, the wait is exited.
+
+In the logical operator function, you can use both And and Or conditions.
+
+(In the situation shown in the image above, since it is an And condition, the system waits only when digital input 0 is in a High state and digital input 1 is in a Low state.)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/exit_condition_for_digital_input
+The ability to end the wait if the input conditions are true (Exit Condition(for Digital Input))
+
+# The ability to end the wait if the input conditions are true (Exit Condition(for Digital Input))
+
+[Figure]
+
+- Ex) Stops waiting and proceeds to the next command when the digital input conditions in the digital input window become true.
+
+The Time Out function is used to prevent an indefinite wait if the condition can never become true.
+
+Once the specified time has elapsed, the wait is exited.
+
+In the logical operator function, you can use both And and Or conditions.
+
+(In the situation shown in the image above, since it is an And condition, the system stops waiting and executes the next command when digital input 0 is in a High state and digital input 1 is in a Low state.)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/text_function
+8.3.6 Text Function
+
+# Text Function
+
+[Figure]
+
+The Text Function allows users to make notes/comments in the program list tree.
+
+The text function is displayed as green text in the program tree and does not affect the functionality of the program.
+
+Click the Text icon to add it to the Program Tree.
+
+[Figure]
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/alarm_halt_function
+8.3.7 Alarm/Halt Function
+
+# Alarm/Halt Function
+
+[Figure]
+
+## 1. Alarm
+
+The Alarm function allows you to display a popup message. You can insert an alarm message at specific conditions or sections of the program to prompt the user for confirmation.
+
+When you insert the alarm function into the program and click on it, a setup window like the one below will appear.
+
+[Figure]
+
+You can enter the title and content of the alarm message.
+
+After setting it up as shown above and running the program, a popup like the one below will appear the moment the alarm command is executed.
+
+[Figure]
+
+- Resume: Continues with the next command.
+- Halt: Stops the program at this point.
+
+While the alarm function is active, the program flow is paused.
+
+If you click the Resume button in the popup window, the next command will be executed, and if you click Halt, the program will stop running at that point.
+
+When the alarm function is used, the main program is temporarily paused, and any threads that are running are also paused at the same time.
+
+## 2. Halt
+
+The Halt function is used to stop the program.
+
+You can use this function when you need to terminate the program under specific conditions.
+
+The Halt function is divided into Halt, Sub.P Halt (Sub Program Halt), and Folder Halt.
+
+- Halt: Terminates the main program, regardless of whether it is executed from the main or sub-program.
+- Sub.P Halt: Must be used within a sub-program. It terminates the sub-program and returns to the main program.
+- Folder Halt: Must be used within a folder. It terminates the folder and then executes the commands below the folder.
+
+Please refer to the diagram below for clarification.
+
+[Figure]
+
+In the example below, an If condition checks whether a certain condition is true. If the condition is met, the program is set to call the Halt function.
+
+If the condition is true, the program will stop at that point, and the following commands will not be executed.
+
+[Figure]
+
+WARNING
+
+- When the Halt function is executed, the main program will terminate – this includes any additional Thread functions.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/switch_function
+8.3.8 Switch Function
+
+# Switch Function
+
+[Figure]
+
+Switch statement. Depending on the conditions, branches can be set up so that the robot can perform different commands. Switch / case statements are available.
+
+The following popup window appears by clicking the added switch function in the program tree. Users than can enter the criteria arguments for the Switch statement to work.
+
+[Figure]
+
+When first creating a Switch statement, ‘default’ will automatically be created. Additional case statements can then be added using the (+ Add case) button.
+
+After clicking the (+ Add case) button, the following window will appear. Enter the conditional argument in the field, then press the Set button to save.
+
+[Figure]
+
+## 1. Details
+
+### 1.1 How to use Switch, in order
+
+[Figure: Switch icon]
+
+This function branches according to the value of a certain variable.
+
+When the value of the Switch variable matches the number of a Case, that Case runs.
+
+The steps for using the Switch function are as follows.
+
+1. Declare the variable. (Ex: switch_var = 0)
+2. Select the Switch variable. (Ex: switch_var)
+3. Add a Case.
+4. Set the Case number.
+
+[Figure: Switch added to the program tree]
+
+[Figure: Switch Variable input box and Add case button]
+
+[Figure: Case Number window]
+
+When you add a Case, a Case folder is created.
+
+Double-tap the Case folder to set the Case number.
+
+When the program reaches the Switch statement, the Case that matches the value of the Switch variable runs.
+
+[Figure: Switch program that runs an alarm for each Case]
+
+If the value of the Switch variable is 1, Case 1 runs.
+
+If the value is 2, Case 2 runs.
+
+Otherwise, Case Default runs.
+
+Example 1021
+
+## 2. Try it: Run the Case that matches a variable
+
+Run the program made in the order above and check that the Case matching the variable value runs.
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_switch).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/pre_post_program_function
+8.3.9 Pre/Post Program Function
+
+# Pre/Post Program Function
+
+[Figure]
+
+You can define functions that are executed only once before starting the program (Pre-Program) and functions for wrap-up tasks after the program ends (Post-Program).
+
+When a program continuously runs, like in Play mode, the content declared under the Pre-Program function is executed only once at the beginning.
+
+One-time commands, such as variable declarations or communication connections, can be managed under the Pre-Program section.
+
+The diagram below shows the normal flow of command execution when the Pre-Program function is not used:
+
+[Figure]
+
+[ (L) Make screen / (R) Play screen ]
+
+The left side shows the program execution in the Make screen, while the right side shows it in the Play screen.
+
+In the Make screen, the program between Begin and End is executed once. In the Play screen, the program between Begin and End is repeated.
+
+The next diagram shows the flow of command execution when the Pre-Program function is used:
+
+[Figure]
+
+[ (L) Make screen / (R) Play screen ]
+
+In the Make screen, the commands between Begin and End are executed sequentially, regardless of whether the Pre-Program function is used.
+
+In the Play screen, the program between Begin and End is repeated, but the commands declared under the Pre-Program section are executed only once.
+
+Operations that need to be performed only once, such as variable declarations or communication connections, can be configured using the Pre-Program function.
+
+Below is an example of how the Pre-Program function is inserted into an actual project.
+
+Due to its nature, the Pre-Program function is only inserted below Begin and cannot be copied and pasted elsewhere.
+
+[Figure]
+
+WARNING
+
+- If a sub-program called through the Sub.P function uses the Pre-Program function, the Pre-Program commands will only be applied in the main program.
+
+- The Post-Program function allows you to define commands that will be executed after the program ends. It is intended for wrap-up tasks after the program finishes.
+
+      - The commands declared under the Post-Program section are executed sequentially after the program ends.
+
+      - The execution of the Post-Program follows the diagram below:
+
+       [Figure]
+
+- Post-Program Execution Example 1:
+
+The following example shows the use of the Post-Program function. As soon as the program starts (below Begin), a High signal is sent to port 1 using the D.Output function.
+
+Even though the D.Output for port 1 to turn off was not added before the end of the program, port 1 automatically sends a Low signal when the program ends, thanks to the use of D.Output 1=L in the Post-Program section.
+
+[Figure]
+
+As shown in the example, the Post-Program function can be used for safety features.
+
+- Post-Program Execution Example 2:
+
+This example shows how the Post-Program function is used. When the program ends normally, the beacon light (connected to D.Output 0) does not turn on. However, if the program ends abnormally, the beacon light is turned on.
+
+[Figure]
+
+In this example, the variable SD_IS_INTENDED_STOP is a system internal variable that is always initialized to 0 (false) when the program starts.
+
+When the program is stopped intentionally by the user, this variable is set to 1 (true).
+
+If the program stops abnormally for any reason, this variable remains false.
+
+Normal terminations include clicking the UI stop button, I/O stop signals, or other user-triggered stop signals (SD_IS_INTENDED_STOP = true).
+
+Abnormal terminations include stopping due to approaching a singularity or syntax errors (SD_IS_INTENDED_STOP = false).
+
+- Even if the program ends abnormally (e.g., by pressing Halt in an Alarm), the Post-Program functions will still be executed.
+- Commands related to robot arm movement, such as Move J or Move L, cannot be used under the Post-Program section.
+- The Post-Program function only works in the top-level program. If used in a subroutine, it will not be executed.
+
+## 1. Details
+
+### 1.1 Icon and features
+
+[Post.P] sets up a special section for commands that must run at the end of the program flow.
+
+In this section you can define the digital outputs, communication, gripper settings and so on that must be done when the program ends.
+
+The [Post.P] icon is shown below.
+
+Click the icon to add the [Post.P] section at the end of the main program area as shown below.
+
+[Figure: Pre/Post icon]
+
+[Figure: PostProgram section added to the program tree]
+
+In the diagram below, the red arrows show the order of the commands the robot runs.
+
+When the program ends normally or is ended on purpose, the commands defined in the [Post.P] area also run after all the functions defined in the main program.
+
+Even if the program ends abnormally partway through, the commands defined in the [Post.P] section run.
+
+[Figure: Comparison of the command order for a normal end and a stop partway (Halt)]
+
+Example 1005
+
+## 2. Try it: Run closing tasks when the program ends
+
+Put commands in the PostProgram section explained above, and check with three examples how they run when the program ends.
+
+### 2.1 Turn off the digital output
+
+If you build the program as shown below, digital output 0 always changes to Low when the program ends.
+
+[Figure: Program that changes digital output 0 to Low at the end]
+
+[Figure: Post.P example video]
+
+### 2.2 Tell a normal end from an abnormal end
+
+In the [Post.P] section, the system variable SD_IS_INTENDED_STOP tells you whether Post.P is running because the program ended on purpose/normally or because it ended unexpectedly/abnormally.
+
+[Figure: Program that tells the type of end with SD_IS_INTENDED_STOP]
+
+[Figure: Post.P example video]
+
+### 2.3 Send an end message
+
+This example uses socket communication (client mode) to send an end message to the other side (server) when the program ends.
+
+[Figure: Program that sends a message through a socket at the end]
+
+[Figure: Post.P example video 1]
+
+[Figure: Post.P example video 2]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_postp).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/repeat_function
+8.3.10 Repeat Function
+
+# Repeat Function
+
+[Figure]
+
+Repetition statement. Repeat the program below the specified condition or number of times. There are four modes.
+
+1. Repeat a specified number of times
+2. Do While functionality that repeats the specified condition for a true period of time, but runs the first time, even if the condition is not true
+3. Repeat while the specified condition is true
+4. End repeat if the condition is true
+
+After clicking the Repeat button, a popup menu containing the four modes will appear. Once it opens, select and use the desired function.
+
+## 1. Details
+
+The four modes are explained one by one. For each mode, see how to set it up first, then check in the video that follows how it actually repeats.
+
+### 1.1 Icon and sub-options
+
+The [Repeat] function is used to run a certain part of the program (program area) repeatedly.
+
+The [Repeat] icon is shown below.
+
+Click the icon to add the [Repeat] function to the program tree as shown below.
+
+The [Repeat] function has the following sub-options.
+
+- Time Condition
+- Do While Method
+- Holding Condition
+- Exit Condition
+
+[Figure: Repeat icon]
+
+[Figure: Repeat function added to the program tree]
+
+### 1.2 Repeat a set number of times (repeat count, Time Condition)
+
+[Figure]
+
+Ex) Repeats once.
+
+Select the 'Repeat (Time Condition)' mode.
+
+[Figure: Repeat count input box in Time Condition mode]
+
+Enter the number of repeats in the red area.
+
+Only integers can be entered.
+
+If you enter -1, it repeats endlessly (infinite loop).
+
+### 1.3 Repeat while the condition is true, at least once (Do While)
+
+[Figure]
+
+Ex) Repeats while the condition entered in Condition is true, but repeats at least once even if it is not true.
+
+Select the 'Repeat (Do While Method)' mode.
+
+[Figure: Condition input box in Do While Method mode]
+
+In this mode, it keeps repeating while the condition is True and stops repeating when it becomes False.
+
+**(The first repeat always runs, whatever the condition is.)**
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.4 Repeat while the condition is true (Holding Condition)
+
+[Figure]
+
+Ex) Keeps repeating while the condition entered in Condition is true.
+
+Select the 'Repeat (Holding Condition)' mode.
+
+[Figure: Condition input box in Holding Condition mode]
+
+In this mode, it keeps repeating while the condition is True and stops repeating when it becomes False.
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.5 Stop repeating when the condition is true (Exit Condition)
+
+[Figure]
+
+Ex) Stops repeating when the condition entered in Condition is true and runs the next command.
+
+Select the 'Repeat (Exit Condition)' mode.
+
+[Figure: Condition input box in Exit Condition mode]
+
+In this mode, it stops repeating when the condition becomes True and keeps repeating while it is False.
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+Example 1004
+
+## 2. Try it: Repeat in four modes
+
+Run the four modes explained above in turn and compare when the repeating ends.
+
+### 2.1 Repeat 3 times (Time Condition)
+
+[Figure: Repeat (Time Condition) video]
+
+Repeats [Wait] and [Alarm] 3 times in total.
+
+### 2.2 Repeat until 3 seconds (Do While Method)
+
+[Figure: Repeat (Do While Method) video]
+
+While SD_TIME is less than 3, the condition is 'True', so it keeps repeating. It stops repeating the moment SD_TIME exceeds 3.
+
+### 2.3 Repeat until 3 seconds (Holding Condition)
+
+[Figure: Repeat (Holding Condition) video]
+
+While SD_TIME is less than 3, the condition is 'True', so it keeps repeating. It stops repeating the moment SD_TIME exceeds 3.
+
+### 2.4 Stop after 2 seconds (Exit Condition)
+
+[Figure: Repeat (Exit Condition) video]
+
+While SD_TIME is less than 2, the condition is 'False', so it keeps repeating. It stops repeating the moment SD_TIME becomes greater than 2.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_repeat).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/break_function
+8.3.11 Break Function
+
+# Break Function
+
+[Figure]
+
+This is a function to forcibly terminate the Repeat (break) or move to the top of the Repeat (continue).
+
+Even if the Repeat condition determines that the subprogram should continue, the Break function can be used to escape the Repeat.
+
+The Continue function is used into the Repeat function, and when used, it moves to the top of the Repeat without executing the subprogram.
+
+In addition to the break function, there are other features for controlling program flow, such as the Continue function, which moves the program flow back to the top of a loop; the Program Logic Jump To function, which allows you to jump to a specific point marked by Program Logic Jump Here; and the Program Logic Jump to Folder function, which allows you to jump to a folder in the program.
+
+It can only be used as a subitem of the Repeat function – it cannot affect any other part of the program.
+
+[Figure]
+
+[Figure]
+
+If a repeat break and continue are used, it will behave as shown in the figure above.
+
+- Example of break function
+
+In the example below, there is an infinite loop, and the program is set to execute the break function based on an If condition.
+
+If the condition is not met, the loop will continue indefinitely. However, once the condition is met, the loop will exit, and the next command will be executed.
+
+[Figure]
+
+- Example of continue function
+
+In the example below, there is an infinite loop, and the program is set to execute the continue function based on an If condition.
+
+If the condition is not met, the loop will repeat all its contents. However, once the condition is met, the program will skip the instructions below the continue function and jump to the instructions above it.
+
+[Figure]
+
+- Example of Program Logic Jump To and Here
+
+In the example below, there is an infinite loop, and the program is set to execute the Program Logic Jump To function based on an If condition.
+
+If the condition is not met, the loop will repeat all its contents. However, once the condition is met, the program will skip the instructions below the Program Logic Jump To function and execute the commands after the Program Logic Jump Here function.
+
+[Figure]
+
+- Example of Program Logic Jump To Folder
+
+In the example below, there is an infinite loop, and the program is set to execute the Program Logic Jump To Folder function based on an If condition.
+
+If the condition is not met, the loop will repeat all its contents. However, once the condition is met, the program will skip the instructions below the Program Logic Jump To Folder function and execute the commands inside the folder.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/thread_function
+8.3.12 Thread Function
+
+# Thread Function
+
+[Figure]
+
+Will create a separate program tree called “Thread.”
+
+This program will run in parallel (at the same time) with the main program. However, the thread program tree is limited to using functions that do NOT control robot operation.
+
+In other words, the user cannot put a Move, Point, or Circle function in the thread program tree.
+
+[Figure]
+
+As shown above, the Thread Function is configured in parallel with the main program
+
+- Threads do not repeat automatically and will end when the main program ends – even if the thread has not completed. To implement a Repeat Function, highlight a command within the Thread program tree and press the Repeat icon.
+
+To implement a thread that repeats every second, use the Thread icon, use the Repeat Function within that thread, then place a one second Wait Function within the Repeat.
+- The Thread Function will support only up to 4 different threads.
+- Thread functionality works only in the current running program. If a subprogram called through a Sub.P function uses a thread, it will not work properly.
+
+Thread types are as follows:
+
+- General Thread : It stops with the user's intentional pause, alarm, collision detection, etc.
+- Non-Stop Thread : It does not stop except for collision detection.
+- Non-Stop Thread2 : It doesn't stop until the program Halt.
+- Event General Thread : This is a General thread executed by the event thread call function in the main program.
+- Event Non-Stop Thread : It is a non-stop thread that is executed by the event thread call function in the main program.
+
+[Figure]
+
+As shown in the figure above, the event thread starts running when the event thread call function is used in the main program.
+
+The figure below is an example of how the Thread function can be inserted into an actual project. In the example below, two threads are inserted.
+
+[Figure]
+
+WARNING
+
+- For the stability of the program, the use of threads is not recommended within any program called by Sub.P.
+
+- Commands such as Move or Circle Functions cannot be placed within a thread.
+
+- When using Pause or Alarm function, both main program and thread are paused. When the main program exits, the thread will also exit – even if the thread has not yet finished executing.
+
+## 1. Details
+
+### 1.1 Thread and Event Thread Call
+
+[Figure: Location of the Thread icon]
+
+[Figure: Window for selecting Thread or Event Thread Call]
+
+There are two ways to use a Thread in a program.
+
+One is Thread, and the other is Event Thread Call.
+
+Both functions run in parallel with the main program between Begin and End.
+
+A Thread runs as soon as the main program runs, and an Event Thread Call runs when the main program calls it.
+
+You can use up to 4 Threads in a program.
+
+They are divided by usage as follows.
+
+### 1.2 Types by how they stop
+
+1. First, the type that stops together with the program when a collision is detected and the program pauses (General Thread).
+2. Second, the type that stops only when a collision is detected (Non-Stop Thread).
+3. Third, the type that keeps running regardless of collision detection or a program pause (Non-Stop Thread2).
+
+[Figure: Type list of Thread]
+
+### 1.3 Call an Event Thread
+
+An Event General Thread runs when it is called.
+
+Each Call Event Thread has a number, and this number means the order of the Event General Threads.
+
+### 1.4 Commands you cannot use in a Thread
+
+CAUTION
+
+- You cannot use Move commands in a Thread.
+This is because it is not logically valid to command a Move in a Thread while a Move is being performed in the main program.
+
+[Figure: Error window shown when a Move is put in a Thread]
+
+Example 1018
+
+## 2. Try it: Run a thread alongside the main program
+
+Run each type of Thread explained above and check how it runs together with the main program.
+
+### 2.1 Thread
+
+[Figure: Thread video]
+
+### 2.2 General Thread
+
+[Figure: General Thread video]
+
+### 2.3 Event Thread / Call Event Thread
+
+[Figure: Event Thread/Call Event Thread video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_thread).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/sub_p_sub_program_function
+8.3.13 Sub.P (Sub Program) Function
+
+# Sub.P (Sub Program) Function
+
+[Figure]
+
+This function allows you to insert a pre-made program file (teaching file) into the current document in an editable format.
+
+The "Call as Sub-Program" simply calls another program, while "Copy Command Content" copies the commands from another program and adds them to the main program.
+
+The "Call by program switching method" allows the sub-program to switch to the sub-program's window at the moment it is called and execute it.
+
+[Figure]
+
+For example, you create a file named "sample_prog" as shown below.
+
+[Figure]
+
+Example 1: Calling sample_prog as a sub-program in a new program.
+
+[Figure]
+
+Example 2: Calling sample_prog using the "Copy Command Content" function in a new program.
+
+[Figure]
+
+Example 3: Calling sample_prog using the "Call as Program Switch" function in a new program.
+
+[Figure]
+
+In Example 1, when sample_prog is called as a sub-program, it will be executed, but it will not be editable in the main program.
+
+Additionally, if the called sub-program is modified, the execution of the main program will also be affected.
+
+In Example 2, when using the "Copy Command Content" function, the sub-program is called in an editable format within the main program.
+
+Once copied, any changes made to the original sub-program will not affect the copied content in the main program.
+
+In Example 3, using the "Call as Program Switch" function, you can specify the number of repetitions for the sub-program's execution, and the UI will switch to the sub-program and display the code being executed.
+
+WARNING
+
+- The contents of a subprogram called by the Sub.P function can be seen by the user, but they cannot be modified. If modifications are required, the project must be opened separately.
+
+- The Sub.P function can be called up to 10 levels deep. It is not recommended to use recursion with the Sub.P function.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control
+8.4 I/O Control Functions
+
+# I/O Control Functions

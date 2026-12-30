@@ -1,0 +1,105 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/device_robotiq_items/software_usage
+
+# Verwendung der Software
+
+VORSICHT
+
+- Schließen Sie das Gerät nur bei ausgeschalteter Stromversorgung an.
+
+- Der Aufbau des UI-Bildschirms kann je nach Softwareversion abweichen.
+
+## 1. Robotiq Hand-E
+
+Seite Make > Command Actions > Gripper
+
+[Abbildung]
+
+## 2. Robotiq 2F-85
+
+Seite Make > Command Actions > Gripper
+
+[Abbildung]
+
+## 3. Robotiq 2F-140
+
+Seite Make > Command Actions > Gripper
+
+[Abbildung]
+
+## 4. Robotiq EPick
+
+Seite Make > Command Actions > Gripper
+
+[Abbildung]
+
+## 5. Kalibrierung des FT300
+
+Seite Make > rechte Seitenleiste > Setting
+
+[Abbildung]
+
+## 6. Automatische Ermittlung des Schwerpunkts (COM/COG) mit dem FT300
+
+Seite Make > rechte Seitenleiste > Setting
+
+[Abbildung]
+
+## 7. Kraftregelung mit dem FT300
+
+Seite Make > Command Actions > Force
+
+[Abbildung]
+
+Beispiel 5008
+
+## 8. Schritt für Schritt: Pick and Place mit einem Robotiq-Greifer
+
+Schließen Sie den Greifer an und erstellen Sie dann mit der Funktion Gripper ein Programm in der Reihenfolge Initialisierung, Reset, Bewegung.
+
+### 8.1 Konzept
+
+- Roboter und Greifer können auf zwei Arten verbunden werden.
+1) Anschluss am Werkzeugflansch
+2) Anschluss an der RB-Steuerung
+- Empfohlen wird der Anschluss am Werkzeugflansch, da sich der Robotiq-Greifer so einfach steuern lässt.
+- Bei Verwendung des Werkzeugflansches müssen Sie ein Verbindungskabel anfertigen.
+- Beim Anschluss an der RB-Steuerung muss die Kommunikation mit dem Roboter über den USB-Anschluss erfolgen.
+
+[Abbildung: Bildschirm Konzept]
+
+(Robotiq Hand-E)
+
+### 8.2 Hardwareanschluss – Werkzeugflansch
+
+[Abbildung: Hardwareanschluss – Bildschirm Werkzeugflansch]
+
+Verbindung zwischen dem Werkzeugwechsler von Robotiq (links) und dem 12-poligen Stecker von RB (rechts). Das rechte Bild zeigt den Steckverbinder auf der Roboterseite.
+
+VORSICHT
+
+Achten Sie beim Anfertigen des Kabels darauf, keinen Kurzschluss zu verursachen.
+
+### 8.3 Hardwareanschluss – Steuerbox
+
+[Abbildung: Hardwareanschluss – Bildschirm Steuerbox]
+
+### 8.4 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- Gripper (Initialization): Greifer initialisieren
+- Gripper (Reset): Greifer zurücksetzen
+- Gripper (Movement): Greifer bewegen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+Von links: Bildschirme Grip initialization, Grip reset und Grip movement.
+
+[HINWEIS]
+Wenn Sie zwei Greifer verwenden, ändern Sie die ID des zweiten Greifers auf 10 und stellen Sie „Gripper Connection Point“ auf „Tool Flange (second, ID=10)“ ein.
+
+### 8.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).

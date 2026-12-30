@@ -1,0 +1,139 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/pre_post_program_function
+
+# Funktion Pre/Post Program
+
+[Abbildung]
+
+Sie können Funktionen festlegen, die nur einmal vor dem Programmstart ausgeführt werden (Pre-Program), und Funktionen für Abschlussarbeiten nach dem Programmende (Post-Program).
+
+Läuft ein Programm wiederholt, etwa im Modus Play, wird der Inhalt von Pre-Program nur einmal am Anfang ausgeführt.
+
+Einmalige Befehle wie Variablendeklarationen oder Kommunikationsverbindungen können Sie unter Pre-Program verwalten.
+
+Die folgende Abbildung zeigt den normalen Befehlsablauf ohne Pre-Program:
+
+[Abbildung]
+
+[ (L) Bildschirm Make / (R) Bildschirm Play ]
+
+Links ist die Programmausführung auf dem Bildschirm Make zu sehen, rechts auf dem Bildschirm Play.
+
+Auf dem Bildschirm Make wird das Programm zwischen Begin und End einmal ausgeführt. Auf dem Bildschirm Play wird es wiederholt.
+
+Die nächste Abbildung zeigt den Befehlsablauf mit Pre-Program:
+
+[Abbildung]
+
+[ (L) Bildschirm Make / (R) Bildschirm Play ]
+
+Auf dem Bildschirm Make werden die Befehle zwischen Begin und End der Reihe nach ausgeführt, unabhängig davon, ob Pre-Program verwendet wird.
+
+Auf dem Bildschirm Play wird das Programm zwischen Begin und End wiederholt, die Befehle unter Pre-Program werden jedoch nur einmal ausgeführt.
+
+Vorgänge, die nur einmal nötig sind, wie Variablendeklarationen oder Kommunikationsverbindungen, können mit Pre-Program eingerichtet werden.
+
+Das folgende Beispiel zeigt, wie Pre-Program in ein Projekt eingefügt wird.
+
+Pre-Program wird grundsätzlich nur unter Begin eingefügt und kann nicht an andere Stellen kopiert werden.
+
+[Abbildung]
+
+WARNUNG
+
+- Verwendet ein mit Sub.P aufgerufenes Unterprogramm Pre-Program, gelten nur die Pre-Program-Befehle des Hauptprogramms.
+
+- Mit Post-Program legen Sie Befehle fest, die nach dem Programmende ausgeführt werden. Die Funktion ist für Abschlussarbeiten gedacht.
+
+      - Die Befehle unter Post-Program werden nach dem Programmende der Reihe nach ausgeführt.
+
+      - Post-Program wird wie in der folgenden Abbildung ausgeführt:
+
+       [Abbildung]
+
+- Beispiel 1 für Post-Program:
+
+Das folgende Beispiel zeigt die Verwendung von Post-Program. Direkt nach dem Programmstart (unter Begin) wird mit D.Output ein High-Signal an Anschluss 1 gesendet.
+
+Obwohl vor dem Programmende kein D.Output zum Ausschalten von Anschluss 1 eingefügt wurde, sendet Anschluss 1 am Programmende automatisch ein Low-Signal, weil unter Post-Program D.Output 1=L steht.
+
+[Abbildung]
+
+Wie das Beispiel zeigt, kann Post-Program auch für Schutzmaßnahmen genutzt werden.
+
+- Beispiel 2 für Post-Program:
+
+Dieses Beispiel zeigt die Verwendung von Post-Program. Endet das Programm normal, leuchtet die Signalleuchte (an D.Output 0) nicht. Endet das Programm abnormal, wird die Signalleuchte eingeschaltet.
+
+[Abbildung]
+
+Die Variable SD_IS_INTENDED_STOP in diesem Beispiel ist eine interne Systemvariable, die beim Programmstart immer auf 0 (false) gesetzt wird.
+
+Wird das Programm vom Benutzer absichtlich beendet, wird diese Variable auf 1 (true) gesetzt.
+
+Endet das Programm aus irgendeinem Grund abnormal, bleibt diese Variable false.
+
+Als normales Ende gelten die Stopp-Schaltfläche der Benutzeroberfläche, E/A-Stoppsignale und andere vom Benutzer ausgelöste Stoppsignale (SD_IS_INTENDED_STOP = true).
+
+Als abnormales Ende gelten zum Beispiel ein Stopp wegen Annäherung an eine Singularität oder Syntaxfehler (SD_IS_INTENDED_STOP = false).
+
+- Auch wenn das Programm abnormal endet (z. B. durch Drücken von Halt bei einem Alarm), werden die Funktionen unter Post-Program ausgeführt.
+- Befehle zur Bewegung des Roboterarms wie Move J oder Move L können unter Post-Program nicht verwendet werden.
+- Post-Program funktioniert nur im obersten Programm. In einem Unterprogramm wird es nicht ausgeführt.
+
+## 1. Einzelheiten
+
+### 1.1 Symbol und Funktionen
+
+[Post.P] richtet einen besonderen Abschnitt für Befehle ein, die am Ende des Programmablaufs ausgeführt werden müssen.
+
+In diesem Abschnitt legen Sie die am Programmende nötigen Digitalausgaben, Kommunikationsvorgänge, Greifereinstellungen usw. fest.
+
+Das Symbol [Post.P] ist unten abgebildet.
+
+Klicken Sie auf das Symbol, um den Abschnitt [Post.P] wie unten gezeigt am Ende des Hauptprogramms einzufügen.
+
+[Abbildung: Symbol Pre/Post]
+
+[Abbildung: In den Programmbaum eingefügter Abschnitt PostProgram]
+
+In der folgenden Abbildung zeigen die roten Pfeile die Reihenfolge, in der der Roboter die Befehle ausführt.
+
+Endet das Programm normal oder wird es absichtlich beendet, werden nach allen Funktionen des Hauptprogramms auch die Befehle im Bereich [Post.P] ausgeführt.
+
+Auch wenn das Programm unterwegs abnormal endet, werden die Befehle im Abschnitt [Post.P] ausgeführt.
+
+[Abbildung: Vergleich der Befehlsreihenfolge bei normalem Ende und bei vorzeitigem Stopp (Halt)]
+
+Beispiel 1005
+
+## 2. Schritt für Schritt: Abschlussarbeiten beim Programmende ausführen
+
+Fügen Sie Befehle in den oben erklärten Abschnitt PostProgram ein und prüfen Sie anhand von drei Beispielen, wie sie beim Programmende ausgeführt werden.
+
+### 2.1 Digitalausgang ausschalten
+
+Bei dem folgenden Programm wechselt Digitalausgang 0 beim Programmende immer auf Low.
+
+[Abbildung: Programm, das Digitalausgang 0 am Ende auf Low setzt]
+
+[Abbildung: Beispielvideo Post.P]
+
+### 2.2 Normales und abnormales Ende unterscheiden
+
+Im Abschnitt [Post.P] zeigt die Systemvariable SD_IS_INTENDED_STOP an, ob Post.P wegen eines absichtlichen/normalen oder eines unerwarteten/abnormalen Programmendes ausgeführt wird.
+
+[Abbildung: Programm, das die Art des Endes mit SD_IS_INTENDED_STOP unterscheidet]
+
+[Abbildung: Beispielvideo Post.P]
+
+### 2.3 Meldung am Programmende senden
+
+In diesem Beispiel wird beim Programmende per Socket-Kommunikation (Client-Modus) eine Endmeldung an die Gegenstelle (Server) gesendet.
+
+[Abbildung: Programm, das am Ende eine Meldung über einen Socket sendet]
+
+[Abbildung: Beispielvideo Post.P 1]
+
+[Abbildung: Beispielvideo Post.P 2]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_postp).

@@ -1,0 +1,90 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/motion_items/pinpoint_function
+
+# Función Pin Point
+
+[Figura]
+
+[Figura]
+
+Función que guarda la información de una postura/posición determinada como variable de punto.
+
+Si se crea un Pin Point con una postura ya enseñada y se le asigna un nombre, la información de la postura se convierte en una variable de punto.
+
+La información guardada en la variable de punto puede utilizarse en otros comandos de movimiento, configuraciones, etc.
+
+## 1. Descripción detallada
+
+### 1.1 Por qué utilizar Pin Point
+
+- Al utilizar la función 'Move', el 'Point' de cada posición debe incluirse dentro de 'Move'.
+- Cuanto más compleja es la tarea, mayor es el número de 'Point' necesarios.
+- Esto aumenta el número de líneas del programa.
+- Si las posiciones de trabajo se especifican como Pin Point, pueden utilizarse como variables, lo que facilita la gestión del programa.
+- A diferencia de 'Pin Joint', 'Pin Point' solo puede utilizarse en 'MoveL'. Además, 'Pin Point' puede guardar la información del jog 'Global'.
+
+### 1.2 Qué es Global Pin Point
+
+- Los puntos globales (Point) no son volátiles, por lo que los datos Point se conservan aunque se detenga el programa.
+- Los Global Pin-Points pueden utilizarse en todos los programas del controlador sin necesidad de declararlos.
+- Los datos Point pueden modificarse y guardarse en el menú “Make” → “Setting” → “Global Pin Point”.
+    - Los datos no volátiles solo pueden modificarse en la ruta anterior.
+    - Durante la ejecución del programa, los datos Point pueden modificarse temporalmente mediante Script.
+- Los Global Pin Point no aparecen en la lista. Por ello, deben introducirse manualmente.
+- Los Global Pin Point pueden utilizarse con dos formas de nombre de variable.
+    - Nombre predeterminado: `Global_Pin_0~39`
+    - Nombre personalizado: `G_Pin_0~39` (modificable)
+
+Ejemplo 1019
+
+## 2. Paso a paso: crear un Pin Point y utilizarlo en Move L
+
+Guarde la posición de trabajo como Pin Point e insértela después en Move L como si fuera una variable.
+
+### 2.1 Declaración
+
+[Figura: Función Pin Point]
+
+[Figura: Función Pin Point]
+
+1. El usuario puede asignar un nombre al 'Pin Point' y utilizarlo después como una variable.
+2. Con 'Get' puede enseñarse un Point. El robot puede moverse a ese Point con 'MoveJ' o 'MoveL'.
+3. 'Point' puede utilizarse como una variable.
+
+### 2.2 Uso
+
+[Figura: Función Pin Point]
+
+[Figura: Función Pin Point]
+
+- **4, 5**: 'Point' puede utilizarse en 'MoveL' con los tipos 'Variable' y 'Relative'.
+
+### 2.3 Ejecución y comprobación
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/pin_point).
+
+Ejemplo 1013
+
+## 3. Paso a paso: guardar y utilizar un Global Pin Point
+
+Si la misma posición debe utilizarse en varios programas, guárdela en Global Pin Point. La posición guardada se utiliza aquí como punto de referencia del tipo Relative.
+
+[Figura: Función Pin Point]
+
+- **1, 2**: Setting - Global Pin Point
+- **3**: permite comprobar el estado de la declaración y actualizar la información.
+- **4**:
+    - Cambio de nombre: cambia el nombre personalizado
+    - Cambio de postura: guarda la posición actual del robot.
+    - [Move]: mueve el robot a la posición guardada.
+    - [Info]: muestra los datos de la posición guardada.
+
+[Figura: Función Pin Point]
+
+- **1**: Type : Relative
+- **2**: Reference Point : Not In List
+
+Los Global Pin Point no aparecen en la lista. Por ello, deben introducirse manualmente.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/global_pin_point).

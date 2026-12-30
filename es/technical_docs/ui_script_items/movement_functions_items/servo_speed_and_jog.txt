@@ -1,0 +1,113 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog
+
+# Servo, Speed y Jog
+
+## 12.7.34 Servo J
+
+move_servo_j(jnt[j0, j1, j2, j3, j4, j5], t1, t2, gain, alpha)
+
+- j0 ~ j5 : ángulo deseado de las articulaciones en grados (-360 ~ 360)
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.2)
+- gain : ganancia de seguimiento de la velocidad (gain > 0)
+- alpha : ganancia del filtro paso bajo. Cuanto menor es, más suave es el movimiento (0 < alpha < 1)
+
+## 12.7.35 Servo L
+
+move_servo_l(pnt[x, y, z, rx, ry, rz], t1, t2, gain, alpha)
+
+- x,y,z,rx,ry,rz : postura cartesiana deseada en mm, deg (Euler ZY'X'')
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.2)
+- gain : ganancia de seguimiento de la velocidad (gain > 0)
+- alpha : ganancia del filtro paso bajo. Cuanto menor es, más suave es el movimiento (0 < alpha < 1)
+
+## 12.7.36 Servo T
+
+move_servo_t(jnt[jt0, jt1, jt2, jt3, jt4, jt5], t1, t2, mode)
+
+- jt0 ~ jt5 : valores de par en Nm
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.3)
+- mode :
+
+0 = modo absoluto: par de control = par de entrada
+
+1 = modo relativo 1: par de control = par de entrada + peso del brazo robótico
+
+2 = modo relativo 2: par de control = par de entrada + compensación de fricción 30%
+
+3 = modo relativo 3: par de control = par de entrada + peso del brazo robótico + compensación de fricción 30%
+
+## 12.7.37 Speed J
+
+move_speed_j(jnt[dj0, dj1, dj2, dj3, dj4, dj5], t1, t2, gain, alpha)
+
+- dj0 ~ dj5 : velocidad angular deseada de las articulaciones en grados/segundo (deg/s)
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.2)
+- gain : ganancia de seguimiento de la velocidad (gain = 1)
+- alpha : ganancia del filtro paso bajo. Cuanto menor es, más suave es el movimiento (0 < alpha < 1)
+
+## 12.7.38 Speed L
+
+move_speed_l(pnt[dx, dy, dz, drx, dry, drz], t1, t2, gain, alpha)
+
+- dx,dy,dz,drx,dry,drz : velocidad cartesiana deseada en mm/s, deg/s (Euler ZY'X'')
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.2)
+- gain : ganancia de seguimiento de la velocidad (gain > 0)
+- alpha : ganancia del filtro paso bajo. Cuanto menor es, más suave es el movimiento (0 < alpha < 1)
+
+## 12.7.39 Jog-L
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed)
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed, acc_rate, dec_rate)
+
+- Modo
+
+0: parada
+
+1: sistema de coordenadas global
+
+2: sistema de coordenadas de la herramienta
+
+3 ~ 5: sistema de coordenadas del usuario 0~2
+- Velocidad x,y,z
+
+Unidad: mm/s (-250 ~ 250)
+- Velocidad rx,ry,rz
+
+Unidad: deg/s (-45 ~ 45)
+- Tasa de aceleración/deceleración
+
+Valor predeterminado: 1.0
+
+Rango: 0~10.0
+
+Un valor mayor acelera/decelera más rápido, y un valor menor, más lentamente
+
+## 12.7.40 Jog-J
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed)
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed, acc_rate, dec_rate)
+
+- Modo
+
+0: parada
+
+1: articulaciones del brazo robótico
+
+2: ejes adicionales
+- Velocidad 0~5
+
+Unidad: deg/s (según el límite de velocidad de cada eje)
+- Tasa de aceleración/deceleración
+
+Predeterminado: 1.0
+
+Rango: 0~10.0
+
+Cuanto mayor es, más rápido acelera/decelera; cuanto menor, más lentamente

@@ -1,0 +1,162 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/motion_macro_m_macro_function
+
+# 모션 매크로(M.Macro) 기능
+
+[그림]
+
+[그림]
+
+매크로 타입(Flat plane, Rounded Plane(R), Rounded Plane(H), Triangle Plane, 3D Round Plane, Expanding Spiral(M), Expanding Spiral(P), Shrinking Spiral)에 따른 동작을 자동으로 생성 해줍니다.
+
+이때, 각 매크로에 맞게 티칭을 진행해야 하며 사용자가 원하는 형상에 맞게 각각의 파라미터를 설정하게 되면 원하는 동작을 개별 포인트에 대한 티칭 없이 자동으로 생성할 수 있습니다.
+
+## 1. 세부 설명
+
+### 1.1 아이콘과 특징
+
+[M.Macro]는 Motion Macro의 약자입니다.
+
+M.Macro를 사용하려면 각 리스트의 기능에 필요한 포인트를 미리 할당하고 세부 설정을 적용하면, 로봇이 설정에 따라 움직입니다.
+
+로봇 팔은 삼각형, 사각형, 원형 또는 경사면 등 다양한 형태의 동작을 수행할 수 있습니다.
+
+[그림: M.Macro 아이콘]
+
+[그림: 프로그램 트리에 추가된 Motion Macro]
+
+### 1.2 Flat Plane
+
+[그림: Flat Plane 설정 창]
+
+[그림: Flat Plane의 포인트와 경로]
+
+평면상의 각 코너 포인트 P1, P2, P3, P4를 할당해야 하며, 이 포인트들은 사각형을 정의합니다. 'Rotation options'에는 Constant, Intended, Smooth의 세 가지 옵션이 있습니다.
+
+Constant는 첫 번째 포인트의 자세를 유지하며, Intended는 각 포인트의 자세를 반영합니다. Smooth에서는 로봇 팔이 시작점과 끝점에 가까워질수록 속도가 감소합니다.
+
+'Margin' 값은 사각형으로부터 일정 거리를 두도록 설정하는 값입니다.
+
+각 옵션은 위 그림을 참고하여 설정해야 합니다.
+
+사용자는 'Number of intervals'에서 라인의 개수를 설정할 수 있으며, 'Speed Mag.'에서 코너 라인의 속도를 조정할 수 있습니다.
+
+[그림: Flat Plane 영상]
+
+### 1.3 Rounded Plane (R)
+
+[그림: Rounded Plane (R) 설정 창]
+
+[그림: Rounded Plane (R)의 포인트와 경로]
+
+[Rounded Plane (R)]은 곡면 위에 6개의 포인트를 사용합니다.
+
+서로 다른 높이의 2개 포인트가 추가되며, 이 포인트들이 표면의 곡률을 형성합니다. Margin, Number of Interval, Speed, Acceleration은 Flat Plane과 동일한 방식으로 설정할 수 있습니다.
+
+[그림: Rounded Plane (R) 영상]
+
+### 1.4 Rounded Plane (H)
+
+[그림: Rounded Plane (H) 설정 창]
+
+[그림: Rounded Plane (H)의 포인트와 경로]
+
+[Rounded Plane (H)]는 6개의 포인트를 가집니다.
+
+이전과 마찬가지로 곡면을 가지지만, 가장 큰 차이점은 오목한 형태라는 점입니다.
+
+[그림: Rounded Plane (H) 영상]
+
+[TIP]
+포인트 구성은 '1.3 Rounded Plane (R)'을 참고하세요.
+
+### 1.5 Triangle Plane
+
+[그림: Triangle Plane 설정 창]
+
+[그림: Triangle Plane의 포인트와 경로]
+
+[Triangle Plane]은 3개의 포인트를 할당해야 합니다.
+
+시작 포인트는 프로그램의 Begin 포인트와 동일합니다. 'C.Margin'은 위 그림과 같이 꼭짓점에 곡률을 형성하도록 설정하는 값입니다.
+
+[그림: Triangle Plane 영상]
+
+### 1.6 3D Round Plane
+
+[그림: 3D Round Plane 설정 창]
+
+[그림: 3D Round Plane의 포인트와 경로]
+
+[3D Round Plane]은 평면 위에 9개의 포인트를 할당해야 합니다.
+
+각 포인트는 구형의 곡면을 형성합니다.
+
+Number of intervals, Margin 등의 의미는 이전과 동일합니다.
+
+초기 위치는 P1과 동일하게 설정해야 합니다.
+
+[그림: 3D Round Plane 영상]
+
+### 1.7 Expanding Spiral (M)
+
+[그림: Expanding Spiral (M) 설정 창]
+
+[그림: Expanding Spiral (M)의 포인트와 경로]
+
+[Expanding Spiral (M)]은 포인트가 필요하지 않습니다.
+
+나선형 동작의 기준이 되는 시작점만 필요합니다. 'Number of pinning wheels (N)'은 나선형 층의 개수를 의미합니다.
+
+[그림: Expanding Spiral (M) 영상]
+
+### 1.8 Expanding Spiral (P)
+
+[그림: Expanding Spiral (P) 설정 창]
+
+[그림: Expanding Spiral (P)의 포인트와 경로]
+
+[Expanding Spiral (P)]은 하나의 포인트 [TP]가 필요합니다.
+
+이 포인트는 동작의 마지막 위치를 의미합니다.
+
+이 옵션에는 높이 설정과 자세 변경 기능이 없습니다.
+
+'Number of pinning wheels(N)'은 나선의 층 수를 의미합니다.
+
+[그림: Expanding Spiral (P) 영상]
+
+### 1.9 Shrinking Spiral (P)
+
+[그림: Shrinking Spiral (P) 설정 창]
+
+[그림: Shrinking Spiral (P)의 포인트와 경로]
+
+[Shrinking Spiral (P)]은 하나의 포인트 [TP]가 필요합니다.
+
+이 포인트는 나선의 중심에 위치한 마지막 포인트를 의미합니다.
+
+이 옵션에는 높이 설정과 자세 변경 기능이 없습니다.
+
+'Number of pinning wheels(N)'은 나선의 층 수를 의미합니다.
+
+[그림: Shrinking Spiral (P) 영상]
+
+예제 1023
+
+## 2. 따라 하기: 조건이 되면 매크로 동작 멈추기 (Finish at)
+
+위의 매크로는 모두 정해진 경로를 끝까지 움직입니다. Finish at을 함께 쓰면 원하는 조건이 되었을 때 동작을 멈출 수 있습니다.
+
+[그림: Finish at과 Stopping Time이 입력된 Motion Macro 설정 창]
+
+[M.Macro]는 Finish at 기능을 지원합니다.
+
+Finish at에는 다양한 논리 조건을 입력할 수 있습니다.
+
+조건이 True가 되면, 설정한 Stopping Time 내에 로봇 팔이 정지합니다.
+
+[그림: Finish at with M.Macro 영상]
+
+[그림: 영상에 사용된 Finish at과 Stopping Time 값]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_motion_macro)에서 볼 수 있습니다.

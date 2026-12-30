@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/an_out_analog_out_function
+
+# An.out (Analog out) Function
+
+[Figure]
+
+The Analog Out Function controls the analog output of the control box. Outputs the selected voltage through the target (0~3) analog ports. Each port can output a voltage range of 0~10V.
+
+After adding An.Out to the program, click on An.out in the program tree to open the following popup window.
+
+[Figure]
+
+① You can configure the features provided in An.Out.
+
+② Displays the current status of the Analog Out being output by the control box.
+
+③ This setting maintains the existing voltage output. Check the checkbox and input the desired voltage (0-10V) to set the voltage.
+
+④ This function allows you to preview the settings selected in item 3.
+
+⑤ This configures the An. Output function with the settings selected in item 3.
+
+## 1. General Analog output
+
+[Figure]
+
+When the control box is connected to the tablet PC, set the Target Signal field as shown in the figure above, and press the Preview button. The control box will output the analog signal, as shown below. You can see that the Current Signal field on the left side of the image has changed.
+
+## 2. Speed based Analog output
+
+[Figure]
+
+Sets speed-based analog output for the analog output channel corresponding to the channel number.
+
+When you set On in the On/Off setting, the output voltage is based on the TCP speed. If the TCP speed is lower than the speed set in Speed Low, the output voltage is set to the value in Voltage_1. If the TCP speed is between Speed Low and Speed High, the output voltage increases proportionally to the TCP speed, up to the value set in Voltage_2.
+
+The output voltage, increasing proportionally with TCP speed, is limited by the voltage set in Voltage_2.
+
+In addition to using the An.Out function, you can also create commands to send analog output using the script function, as shown below.
+
+※ Script function: manual_analog_out(port number, output voltage)
+
+[Figure]
+
+CAUTION
+
+- If you want to leave a comment about the A.out function you set, you can use the memo function at the top right of the popup window.
+
+- Before using the analog output, please fully understand the electrical properties of the analog output port provided by the manufacturer.

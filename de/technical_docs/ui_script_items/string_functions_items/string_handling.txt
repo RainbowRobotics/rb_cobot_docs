@@ -1,0 +1,160 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/string_functions_items/string_handling
+
+# String-Verarbeitung
+
+## 12.3.1 v = str_empty(s)
+
+Diese Funktion gibt zurück, ob ein String Daten enthält.
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String.
+
+s: String-Variable oder konstanter String
+
+- Rückgabewert:
+
+v : gibt die Zahl 0 oder 1 zurück **(1, wenn der String leer ist, 0, wenn er nicht leer ist)**
+
+Beispiel:
+
+```
+string my_str1 = “rainbow”
+string my_str2
+
+var my_result1 = str_empty(my_str1)    # my_result1= 0
+var my_result2 = str_empty(my_str2)    # my_result2= 1
+```
+
+## 12.3.2 v = str_find(s, s)
+
+Funktion, die die Position eines Strings innerhalb eines anderen Strings als Index zurückgibt.
+
+- Eingabe:
+
+Zwei String-Variablen oder konstante Strings.
+
+s: Referenz-String
+
+s: gesuchter String (Ziel)
+
+- Rückgabewert:
+
+v: Gibt den Index als einzelne Zahl zurück.
+
+: Ist er nicht vorhanden, wird -1 zurückgegeben.
+
+Beispiel:
+
+```
+string my_str1 = “rainbow_robotics”
+string my_str2 = “robotics”
+
+var my_result = str_find(my_str1, my_str2)  # my_result= 8
+```
+
+## 12.3.3 v = str_len(s)
+
+Funktion, die die Länge eines Strings zurückgibt.
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String.
+
+s: String-Variable oder konstanter String
+
+- Rückgabewert:
+
+v: gibt eine einzelne Zahl zurück (Länge des Strings)
+
+Beispiel:
+
+```
+string my_str = “rainbow_robotics”
+var my_result = str_len(my_str)    # my_result= 16
+```
+
+## 12.3.4 s = str_sub(s, v, v)
+
+Funktion, die einen String kürzt und einen Teil davon zurückgibt.
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String und zwei Variablentypen.
+
+s: Referenz-String
+
+v: Startindex für das Kürzen (Variablentyp oder Zahl)
+
+v: Länge für das Kürzen (Variablentyp oder Zahl)
+
+- Rückgabewert:
+
+s: gibt den gekürzten String zurück
+
+Beispiel:
+
+```
+string my_str = “rainbow_robotics”
+string my_result = str_sub(my_str, 3, 7)    # my_result= “nbow_ro”
+```
+
+## 12.3.5 s = str_cat(s, s)
+
+Funktion, die Strings aneinanderfügt.
+
+- Eingabe:
+
+Zwei String-Variablen oder konstante Strings.
+
+s: Erster String
+
+s: Zweiter String
+
+- Rückgabewert:
+
+s: gibt den zusammengefügten String zurück
+
+Beispiel:
+
+```
+string my_str1 = “hi”
+string my_str2 = “rainbow”
+
+string my_res = str_cat(my_str1, my_str2)     # my_res= “hirainbow”
+string my_res2 = my_str1 + my_str2            # Der Operator „+“ liefert dasselbe Ergebnis
+string my_res3 = “My name” + “ is “ + “RB!”   # my_res3= „My name is RB!“
+```
+
+## 12.3.6 v = str_cmp(s, s)
+
+Funktion, die Strings miteinander vergleicht.
+
+- Eingabe:
+
+Zwei String-Variablen oder konstante Strings.
+
+s: einzelner String als Referenz
+
+s: einzelner String als Vergleichsziel
+
+- Rückgabewert:
+
+v: Gibt 0 zurück, wenn die Strings gleich sind, bzw. eine von 0 verschiedene Zahl, wenn sie unterschiedlich sind.
+
+Sind die Strings nicht gleich, wird das erste unterschiedliche Zeichen verglichen. Ist der Referenz-String größer
+als der Vergleichs-String, wird ein Wert größer als null zurückgegeben, ist er kleiner, ein Wert kleiner als null.
+
+Beispiel:
+
+```
+string my_str1 = “hello”
+string my_str2 = “hello”
+string my_str3 = “hgello”
+string my_str4 = “Hello”
+
+var my_result1 = str_cmp(my_str1, my_str2)  # my_result1= 0
+var my_result2 = str_cmp(my_str2, my_str3)  # my_result2= -2  … Vergleich von e(101) und g(103)
+var my_result3 = str_cmp(my_str3, my_str2)  # my_result3= 2   … Vergleich von g(103) und e(101)
+var my_result4 = str_cmp(my_str1, my_str4)  # my_result4= 32  … Vergleich von h(104) und (72)
+```

@@ -1,0 +1,44 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/script
+
+# Script Function
+
+[Figure]
+
+Allows the user to write custom scripts.
+
+These scripts allow for custom operations/calculations. The Script Function also allows for functions such as variable substitution and assignment. There are two modes: single-input mode and multi-input mode.
+
+Add the script function to the program tree and click the added script function. The following popup window will appear.
+
+[Figure]
+
+You can freely input the desired script here. Functions such as variable operations, variable replacement, and variable assignment can be freely entered using the keyboard.
+
+If you want to use multiple lines of the script function at the same time, you can use the Add button at the bottom of the popup window.
+
+When you select the mode as Multiple Input, a popup window like the one below will appear.
+
+[Figure]
+
+You can use multiple scripts without needing an additional button.
+
+The example below shows a program that creates a loop (Repeat) that runs every 1 second. During each repetition, a variable called counter is incremented by 1 using the Assign function within the script.
+
+[Figure]
+
+In the example below, the robot moves to a specific pose using the Move J function, and the name start_point is assigned to this pose (using the function to name points).
+
+Then, a loop (Repeat) is used to move with the Move L function four times.
+
+- Here, the Move L function uses the Relative Point feature to move by delta_z in the z-direction relative to the previously declared start_point (refer to the relative point function of the linear movement family in the point functions).
+- At the end of the loop, the delta_z value is increased by 50 using the Script function (the delta_z variable is declared earlier in the program using the Assign function).
+
+In conclusion, the robot moves to the initial position with Move J, saves that position as start_point, and then moves down by 50mm four times using Move L in the loop.
+
+[Figure]
+
+CAUTION
+
+- The script function is an area where the user can freely write and execute a script.
+
+- If the users write a script that doesn't match the syntax, the program may malfunction or stop. Be mindful and use the proper syntax when using this feature.

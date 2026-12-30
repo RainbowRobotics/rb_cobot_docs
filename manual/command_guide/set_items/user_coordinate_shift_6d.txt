@@ -1,0 +1,57 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/user_coordinate_shift_6d
+
+# User Coordinate Shift 6D
+
+[Figure]
+
+The user can temporarily shift the user coordinate. This function allows the user to temporarily change the position, rotation of the user's coordinate.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+## 1. Details
+
+### 1.1 Features of Shift 6D
+
+- The **User Coordinate Shift 6D** function **temporarily changes** the position and orientation of an existing user coordinate system while the program is running.
+- You can change the X, Y and Z position and the Rx, Ry and Rz rotation of the user coordinate system relative to the reference coordinate system you select.
+- The shift value applies only while the program is running. When the program ends, the user coordinate system is **restored** to its saved values.
+
+[Figure: User Coordinate 0 shifted along the Z axis]
+
+Example) Shift User Coordinate 0 by **50 mm along the Z axis** of the Base coordinate system.
+
+### 1.2 How to set Shift 6D
+
+**Features used:** set-User Coordinate Shift 6D
+
+[Figure: Set icon]
+
+Click the [Set] icon on the [Make] page.
+
+Select [User Coordinate Shift 6D] as the type.
+
+[Figure: Items 1 to 3 in the User Coordinate Shift 6D window]
+
+1. Select the user coordinate system to shift while the program is running.
+2. Select the reference coordinate system for the shift.
+3. Enter the shift values you want, then press the [Set] button to apply them.
+
+Example 2024
+
+## 2. Try it: Shift -100 mm along Z and draw the same square
+
+When you shift the user coordinate system with the settings above, you can repeat the same motion at another position without teaching the points again. Check this with one square path.
+
+### 2.1 Create the program
+
+Create a square path relative to User Coordinate 0.
+
+Then copy and paste the same Move L commands and apply **User Coordinate Shift 6D**. A square of the same size is drawn at a position **shifted by -100 mm along the Z axis** of the user coordinate system.
+
+[Figure: Program with the square path (left) and the Shift 6D window with -100 entered in ΔZ (right)]
+
+### 2.2 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d).

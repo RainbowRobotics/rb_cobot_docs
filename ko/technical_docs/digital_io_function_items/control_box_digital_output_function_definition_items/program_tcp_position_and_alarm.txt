@@ -1,0 +1,67 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/program_tcp_position_and_alarm
+
+# 프로그램·TCP 위치·알람
+
+## 10.16.2.27 H=Last Program Load Success
+
+마지막 수행한 ‘프로그램 로드’ (프로그램 불러오기)에 성공했음을 나타냅니다.
+
+만약 작성된 프로그램에 문법적 오류가 있을 경우, 로드에 실패합니다.
+
+(High State)
+
+## 10.16.2.28 H=TCP is in Inbox 0
+
+인-박스 0번 영역에 TCP가 진입하였음을 나타냅니다.
+
+(High State)
+
+## 10.16.2.29 H=TCP is in Inbox 1
+
+인-박스 1번 영역에 TCP가 진입하였음을 나타냅니다.
+
+(High State)
+
+## 10.16.2.30 H=Is Alarm
+
+프로그램 상의 알람 기능이 실행되어 일시정지 중임을 나타냅니다.
+
+프로그램 상의 유저가 입력한 알람 아이콘이 실행되어 프로그램이 일시정지 중임을 나타냅니다.
+
+(High State)
+
+## 10.16.2.31 H=Robot posture is Begin posture
+
+현재 로봇 팔이 시작 위치 (홈 위치)에 있음을 나타냅니다.
+
+시작 위치 (홈 위치)는 현재 로드된 프로그램에 따라 정의됩니다.
+
+(High State)
+
+## 10.16.2.32 H=Emergency Teaching Enable
+
+비상 직접 교시 모드가 사용 가능한 상태임을 나타냅니다.
+
+(High State)
+
+## 10.16.2.33 H=Prog. Run in Sub.P area
+
+현재 실행 중인 프로그램 구간이 서브-프로그램 (Sub.P) 영역일 경우 High 신호가 출력됩니다.
+
+(High State)
+
+## 10.16.2.34 H=Normal Program Run / L=Others
+
+H=정상적인 프로그램 재생 상태 / L=그 외의 경우
+
+(일시 정지 혹은 외부 충돌 감지로 인한 일시 멈춤이 아닌 경우를 ‘정상’으로 정의합니다)
+
+(High State)
+
+## 10.16.2.35 L=Normal Program Run / H=Others
+
+L=정상적인 프로그램 재생 상태 / H=그 외의 경우
+
+(일시 정지 혹은 외부 충돌 감지로 인한 일시 멈춤이 아닌 경우를 ‘정상’으로 정의합니다)
+
+(Low State)

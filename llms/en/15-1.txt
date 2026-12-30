@@ -1,0 +1,806 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/awelder_setting_basic
+15.1 Analog Welder Basic Guide
+
+# Basic Guide to use Analog Welder v2.0
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/awelder_setting_basic_items/connections_and_settings
+15.1.1 Connections and Settings
+
+# Connections and Settings
+
+When connecting the robot product of Rainbow Robotics and the analog welding machine, the following items should be set first in the [Devices] section of the [Setup] page.
+
+[Figure]
+
+## 1. ① Arc Welding start signal
+
+- It is the output signal setting to turn on/off welding. Set the digital output port that sends the welding start/end signal from the robot control box to the welding machine.
+
+## 2. ② Arc generation feedback signal
+
+- Set the input port to receive from the welding machine whether welding has started and arc has normally occurred (generated).
+- Through the signal coming into the set input port, the robot can check whether welding started and welding-arc is normally generated.
+- Depending on the welding machine, the corresponding signal may not exist. In this case, choose None option.
+
+## 3. ③ Wire forward signal (Inching)
+
+- This is a setting for moving the welding wire forward during the teaching and setting process. If the setting is set, the wire can be moved forward through the robot Ui during the teaching process.
+- Depending on the welding machine, the corresponding signal may not exist. In this case, choose None option.
+
+## 4. ④ Wire reverse signal (Back/Re-Inching)
+
+- This is a setting for moving the welding wire backward during the teaching and setting process. If the setting is set, the wire can be moved backward through the robot Ui during the teaching process.
+- Depending on the welding machine, the corresponding signal may not exist. In this case, choose None option.
+
+## 5. ⑤ Welding current setting analog port
+
+- The robot control box has 4 analog outputs (A.Out 0 ~ A.Out 3). Select which port to use for welding current setting among them.
+- If the welding conditions (current, etc.) are manually operated by the welding machine (i.e. hand dial), this setting is not necessary.
+
+## 6. ⑥ Welding voltage setting analog port
+
+- The robot control box has 4 analog outputs (A.Out 0 ~ A.Out 3). Select which port to use for welding voltage setting among them.
+- If the welding conditions (current strength) etc. are manually operated by the welding machine, this setting is not necessary.
+
+## 7. ⑦ Welding current characteristic graph setting
+
+- The analog output of the robot control box is 0~10V level. This is a function to map how many volts the analog output is output when the user inputs the desired welding current.
+- The value entered here depends on the characteristics and specifications of the welding machine.
+- If the welding conditions (current strength) etc. are manually operated by the welding machine, this setting is not necessary.
+
+## 8. ⑧ Welding voltage characteristic graph setting
+
+- The analog output of the robot control box is 0~10V level. This is a function to map how many volts the analog output will be output when the user inputs the desired welding voltage.
+- The value entered here depends on the characteristics and specifications of the welding machine.
+- If the welding conditions (current strength) etc. are manually operated by the welding machine, this setting is not necessary.
+
+## 9. ⑨ User Input Assistant
+
+- When using the welding function during teaching, it is a setting to put default values in the welding function Ui.
+
+For example, if the robot and the welding machine are connected as shown below, the settings are as follows.
+
+[Figure]
+[Figure]
+
+- In the example above, it is set to output 10V at a welding current of 350A.
+- For example, when the user sets welding to 200A, about 5.7V is output from the analog output of the robot. (10V x 200 / 350 = 5.7V)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/awelder_setting_basic_items/simple_example
+15.1.2 Simple Example
+
+# Simple Example
+
+After setting the basic settings for the welding machine as in Chapter 1, let's look at a simple straight line welding example.
+
+A simple robot movement was created as shown in the figure below.
+
+- Move from the starting point to the {500, 100, 0} point using [Move J]
+
+- From then on, move in a straight line using [Move L] until {500, 400, 0}.
+
+- Finally, return to the starting position using [Move J] or [Home]
+
+[Figure]
+
+If user write the program as above, the TCP trajectory of the robot will move as follows.
+
+[Figure]
+
+In the above program, put the welding on/off command before and after the desired welding section (straight section) as follows.
+
+[Figure]
+
+At this time, the welding start (Arc On) command is set as follows.
+
+[Figure]
+
+In this case, the result is as follows.
+
+[Figure]
+
+1. Since the Arc On command is entered just before the straight line welding section [Move L], welding starts just before the straight line motion.
+2. Since the Arc Off command was entered immediately after the straight welding section [Move L], the welding ends immediately after the straight line motion.
+3. Therefore, in the figure above, welding is performed in the section with the red dotted line.
+
+- In the welding section, since the welding current is set to 100A, 2.85V (10V * 100 / 350) is output in the analog output.
+- Since the robot speed is set to 10mm/s in the [Arc On] setting, the TCP of the robot moves at a speed of 10mm/s in the welding section.
+
+Example 3003
+
+## 1. Try it: Connect and use a KOLARC welder
+
+This example connects an actual digital welding machine. Finish the connection and basic settings, then check that the welding machine works from the robot.
+
+**Features used:** D.Welder
+
+This document was written with the support of J-System and KOLARC Korea.
+
+### 1.1 Connection & basic settings
+
+The robot and the KOLARC welding machine exchange data over Modbus TCP communication.
+
+One LAN cable (RJ45) is connected between the robot and the welding machine.
+
+The IP address of KOLARC is fixed at 192.168.1.11. (Fixed by the welding machine manufacturer, KOLARC)
+
+Therefore, the IP address of the robot must be set in the 192.168.1.xxx range.
+
+- KOLARC : Operates as the Modbus TCP Server (Slave)
+- Robot : Operates as the Modbus TCP Client (Master)
+
+[Figure: Connection & basic settings screen]
+
+You can change the IP address of the control box in [Setup] > [System].
+
+Set the IP address as follows.
+
+| Item | Value |
+|---|---|
+| IP | 192.168.1.100 (the last number can be different) |
+| NetMask | 255.255.255.0 |
+| Gateway | 192.168.1.1 |
+
+[Figure: Connection & basic settings screen]
+
+**Select KOLARC as the welding machine** connected to the robot control box.
+
+[Setup] > [Devices] > [Digital Welder] > Select KOLARC
+
+After setting it, **reboot the whole system.**
+
+[Figure: Connection & basic settings screen]
+
+Turn on the welding machine first, then **turn on the robot control box so that they connect automatically.**
+
+If the robot control box is turned off, or the welding machine stays off for a certain time, the connection between the two devices is lost. In this case, **turn on the welding machine first, then turn on the robot control box.**
+
+CAUTION
+
+The KOLARC welding machine operates as a Modbus Server, so the robot control box must be turned on while the welding machine is on.
+
+This is the **error message shown when the communication between the welding machine and the robot is lost**.
+
+[Figure: Connection & basic settings screen]
+
+### 1.2 Basic operation test
+
+The following steps check that the connection made above was completed normally.
+
+1. Change [Ui Mode] to [Welding mode Digital].
+2. Go to the [Etc] tab of [Monitor] and press the [Wire Inching] or [GAS] button.
+
+If the function works normally, the welding machine and the robot are communicating normally.
+
+[Figure: Basic operation test screen]
+
+In [Digital welding Ui mode], only the basic menus needed for welding are shown as below, so the UI is simple to read.
+
+[Figure: Basic operation test screen]
+
+You can insert the welding start and end commands with the [D. Welding ON] and [D. Welding OFF] commands.
+
+In the detailed settings of each command, you can set the welding conditions or the condition memory number.
+
+To set the welding conditions manually on the welding machine panel instead of the robot, enter -1 in the memory address value.
+
+[Figure: Basic operation test screen]
+
+With the following variables, you can use the data of the welding machine in a robot program. These state values are received from the welding machine over Modbus communication. The variables are declared beforehand in the robot system, and you can use them for many purposes.
+
+| Variable | Description |
+|---|---|
+| SD_DWELD_A | Welding current (A) |
+| SD_DWELD_V | Welding voltage (V) |
+| SD_DWELD_TOUCH | Touch sensing |
+| SD_DWELD_F | Wire feeder speed |
+| SD_DWELD_SET_A | Set current |
+| SD_DWELD_SET_T | Set thickness |
+| SD_DWELD_ARC | Whether an arc is present (0 or 1) |
+
+### 1.3 KOLARC welding machine settings
+
+Set the JOB number in the welding machine memory.
+
+1. Use the up/down buttons to select the memory number you want.
+2. Press and hold the 'P' button for 3 seconds or more to show the saved JOB number on the LCD above the 'P' button.
+3. Turn the dial to set the JOB number you want.
+4. Wait a moment. The LCD of No.1 blinks once, and the JOB number you set is saved in the memory.
+
+[Figure: KOLARC welding machine settings screen]
+
+### 1.4 Job list and error codes
+
+**Job List of KOLARC**
+
+[Figure: KOLARC job list / error code screen]
+
+[Figure: KOLARC job list / error code screen]
+
+[Figure: KOLARC job list / error code screen]
+
+[Figure: KOLARC job list / error code screen]
+
+**Error code of KOLARC**
+
+[Figure: KOLARC job list / error code screen]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_kolarc_with_rb).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/awelder_setting_basic_items/example_5009_analog_welding
+15.1.3 Example 5009. Analog Welding
+
+# Example 5009. Analog Welding
+
+Example 5009
+
+## 1. Try it: Set up an analog welder and learn the welding commands
+
+Set the tool end point (TCP), set up the welding machine, then teach the welding path and insert the welding commands, in this order.
+
+### 1.1 Set the TCP
+
+**Set the TCP offset values**
+
+[Figure: TCP settings screen]
+
+1. Check Setting › Auto TCP › Change TCP: Activate.
+2. With direct teaching, teach postures 1 to 4 so that the end of the wire is exactly at the TCP setting device. (Move in a circle as much as possible to get various postures) After teaching, click 'Change TCP Info' to save.
+
+[Tip]
+- Set the wire so that it sticks out about 15~20mm from the end of the tool.
+- If you do not have a dedicated TCP setting device, attach a piece of wire to a fixed jig (magnet) and teach with it.
+
+**TCP Orientation Change (Frame)**
+
+[Figure: TCP settings screen]
+
+1. Check Setting › TCP Orientation Change (Frame) › Activate.
+2. With direct teaching, teach so that the direction in which the wire comes out matches the Base coordinate system, then click 'Change TCP Orientation Info' to save.
+
+[Tip]
+If you know the angle values from a drawing, you can enter them directly.
+
+CAUTION
+
+If you skip the work above, the difference between the default tool data and the actual welding tool may make it hard to get the weaving control you want, depending on the shape of the Tool.
+
+### 1.2 Set up the analog welding machine
+
+**Set the arc signals and control range**
+
+[Figure: Analog welding machine settings screen]
+
+1. Check SETUP › Devices › A.Weld Machine Setting › Using Welding Machine Settings.
+2. Select the signals to use for welding.
+3. Enter the analog signal and the actual welding current range for the welding machine of each manufacturer.
+4. Set the initial values used when an Arc-weld command is created.
+5. Check the No Arc button to check the trajectory without generating an Arc.
+
+[Tip]
+Check the welding current range of your welding machine model before entering it.
+
+**Welding monitoring : wire forward & backward, and adjustment of the current & voltage**
+
+[Figure: Analog welding machine settings screen]
+
+1. Wire forward & backward
+2. The welding current & voltage can be adjusted in real time during welding
+
+CAUTION
+
+You must switch from UI mode to welding (analog) mode to use this window.
+
+### 1.3 Teach the welding path
+
+**MovePro**
+
+[Figure: Welding teaching screen]
+
+- Constant option : The orientation is ignored when the position changes
+- Intended option : Moves with the ratio of position change to orientation change fixed at 1:1
+- Smooth option : Adjusts the position and orientation change so that the robot is not strained
+- Normal point : Used for straight sections and inflection points
+- Corner point : Used for curved and rotating sections
+
+**How to teach curved welding** (Red : normal point, blue : corner point)
+
+[Figure: Welding teaching screen]
+
+When you draw a circle, set the angle between points to 180° or less.
+
+### 1.4 Turn the arc on and off
+
+**Arc-On**
+
+[Figure: Welding command screen]
+
+Select Arc On in Arc-weld : The items are placed so that you can set Arc On in the order it runs.
+
+1. Early waiting : Sets whether to wait after reaching the start position
+2. Condition Setting : Sets welding conditions such as speed, acceleration and welding machine current
+3. Arc Start Signal Generation : Turns on the signal set in the welding machine settings when the arc starts
+4. Time to Wait for Arcing to Occur : If no arc occurs after Arc On, raises an alarm after the set time
+5. Waiting for Follow-up : Sets the time to wait in place after the arc occurs (the robot moves after the set time)
+
+- Option 1) Pause status operation : Normal pause (pauses with the arc On) / Arc signal control (turns the arc Off, then pauses)
+- Option 2) Speed Bar control : Default / Auto 100%
+- Option 3) Arc-On Retry : Sets the number of Arc On retries and the time between retries when no arc occurs
+
+**Arc-Off**
+
+[Figure: Welding command screen]
+
+Select Arc Off in Arc-weld : The items are placed so that you can set Arc Off in the order it runs.
+
+1. Early waiting : Sets whether to wait after reaching the end position
+2. Condition Setting : Sets welding conditions such as the welding machine current
+3. Waiting in the Middle : Sets the time to wait at the welding end position before the arc ends
+4. Arc Signal Off
+5. Waiting for Follow-up : Sets the time to wait in place after the arc ends (the robot moves after the set time)
+
+**Arc Set & Arc Condition**
+
+[Figure: Welding command screen]
+
+- Select Arc Set in Arc-weld : Used to change the welding conditions during welding.
+- Select Arc Condition in Arc-weld : This command saves welding work so that you can use it when needed. If there are many welding sections, setting conditions lets you change all sections with a certain condition at the same time.
+
+### 1.5 Weaving commands
+
+**Weaving – straight welding (weaving based on the welding surface) / Trapezoidal**
+
+[Figure: Welding command screen]
+
+- L1 : Upward weaving distance
+- L2 : Downward weaving distance
+- Vel1 : Upward weaving speed
+- Vel2 : Downward weaving speed
+- ΔT1~4 : Controls the movement time of the sections between weaves
+- Bending(%) : Controls, in %, how much margin is used when moving
+- Scale : Weaving width (%)
+
+If you save a point on each of the two surfaces to weld, the weaving section is calculated and set automatically.
+
+- Set-point1 : Get the point on welding surface 1 with direct teaching, then save it
+- Set-point2 : Get the point on welding surface 2 with direct teaching, then save it
+
+**Weaving – Others**
+
+[Figure: Welding command screen]
+
+Settings screens for the SineWave, Triangle, C-Wave and Circle weaving shapes.
+
+**Weaving2 – various welding surfaces such as curves (weaving based on the TCP) / Trapezoidal**
+
+[Figure: Welding command screen]
+
+- L1, L2, Vel1, Vel2, ΔT1~4, Scale : Same as Weaving.
+- Torch Axis : Direction in which the wire comes out
+- Weaving Axis : Direction in which the weaving moves
+- Tilt(deg) : Wire angle compensation value
+- Rotation(deg) : Applies a rotation based on the Torch Axis
+- Distortion(deg) : Applies a rotation based on the Weaving Axis
+
+**Weaving2 – Others**
+
+[Figure: Welding command screen]
+
+### 1.6 Arc sensing
+
+**Arc Sensing – corrects the TCP (1 axis) with the analog voltage value sent from the welding machine**
+
+[Figure: Welding command screen]
+
+Precautions for use
+
+You must insert [Arc-Sensing On] after the [Arc-On] function.
+
+We recommend inserting [Arc-sensing Off] before the [Arc-Off] function.
+
+- Sensing Input Channel : Selects the analog signal that receives the arc sensor signal
+- Tracking Target Value : Time based setting (time-based control : controlled by the average voltage during ΔT2 after ΔT1) / Constant Target (tracks a constant value (specified voltage) after ΔT1)
+- ΔT1 : Transient time after the arc occurs / ΔT2 : Section in which the voltage is stable after the transient time
+- Frame : Reference coordinate system
+- Axis : Reference axis (the vertical direction is usually set as the Z axis)
+- Tracking Gain (Speed / error) : Tracking sensitivity (speed/error). The higher the value, the more sensitive the response
+- Variation Limit (mm) : Maximum correction value
+- Low Pass Filter (Hz) : Low-pass filter. Responds sensitively to frequencies above the set value
+- Variation Speed Limit(mm/s) : Limit of the correction speed
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/analog_welding_machine).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotiq
+15.2 Robotiq Devices
+
+# Rainbow x Robotiq Gripper/Sensor v1.2
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotiq_items/hardware_connection
+15.2.1 Hardware Connection
+
+# Hardware Connection
+
+CAUTION
+
+- Before connecting the device, proceed with the connection process with the power off state.
+
+## 1. Connection with Control Box
+
+[Figure]
+
+- Plug the Robotiq product's power cable into 24V on the Control-box I/O terminal block.
+- Plug the Robotiq product's ground cable into GND on the Control-box I/O terminal block.
+- Plug the Robotiq product's communication USB cable into the USB port of the Control-box.
+
+[TIP]
+Supporting Devices : 2F-85 / 2F-140 / Hand-E / FT300 / EPick
+
+## 2. Connection with End Tool Flange
+
+[Figure]
+
+- Plug the Robotiq product's power cable into 24V on the Tool-Flange I/O terminal.
+- Plug the Robotiq product's ground cable into GND on the Tool-Flange I/O terminal.
+- Plug the Robotiq product's RS485 D+, D- (A/B) cables into RS485 on the Tool-Flange I/O terminals.
+
+[TIP]
+Supporting Devices : 2F-85 / 2F-140 / Hand-E / EPick
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotiq_items/software_usage
+15.2.2 Software Usage
+
+# Software Usage
+
+CAUTION
+
+- Before connecting the device, proceed with the connection process with the power off state.
+
+- The UI screen configuration may differ depending on the software version.
+
+## 1. Robotiq Hand-E
+
+Make page > Command Actions > Gripper
+
+[Figure]
+
+## 2. Robotiq 2F-85
+
+Make page > Command Actions > Gripper
+
+[Figure]
+
+## 3. Robotiq 2F-140
+
+Make page > Command Actions > Gripper
+
+[Figure]
+
+## 4. Robotiq EPick
+
+Make page > Command Actions > Gripper
+
+[Figure]
+
+## 5. FT300 calibration
+
+Make page > Right side bar > Setting
+
+[Figure]
+
+## 6. Auto COM (COG) finding with the FT300
+
+Make page > Right side bar > Setting
+
+[Figure]
+
+## 7. Force control with the FT300
+
+Make page > Command Actions > Force
+
+[Figure]
+
+Example 5008
+
+## 8. Try it: Pick and place with a Robotiq gripper
+
+Connect the gripper, then create a program with the Gripper function in the order initialization, reset, movement.
+
+### 8.1 Concept
+
+- There are two ways to connect the robot and the gripper.
+1) Connect to the tool flange
+2) Connect to the RB controller
+- We recommend the tool flange connection because it makes the Robotiq gripper easy to control.
+- If you use the tool flange, you must make a connection cable.
+- If you connect to the RB controller, you must communicate with the robot through the USB port.
+
+[Figure: Concept screen]
+
+(Robotiq Hand-E)
+
+### 8.2 Hardware connection – Tool Flange
+
+[Figure: Hardware connection – Tool Flange screen]
+
+Connection between Robotiq's tool changer (left) and the RB 12Pin Connector (right). The connector picture on the right shows the connector mounted on the robot side.
+
+CAUTION
+
+Be careful not to cause a short circuit when making the cable.
+
+### 8.3 Hardware connection – Control box
+
+[Figure: Hardware connection – Control box screen]
+
+### 8.4 Create the robot program
+
+[Figure: Robot program screen]
+
+- Gripper (Initialization): Gripper initialization
+- Gripper (Reset): Gripper reset
+- Gripper (Movement): Gripper movement
+
+[Figure: Robot program screen]
+
+From left, the Grip initialization, Grip reset and Grip movement screens.
+
+[Note]
+If you use dual grippers, change the ID of the second gripper to 10 and set "Gripper Connection Point" to "Tool Flange (second, ID=10)".
+
+### 8.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotiq_ft
+15.3 Robotiq F/T Sensor
+
+# Rainbow x Robotiq FT-Sensor v1.4
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotiq_ft_items/hardware_connection
+15.3.1 Hardware Connection
+
+# Hardware Connection
+
+CAUTION
+
+- When configuring the wiring, proceed with the system power off.
+
+- For more information about the sensor, refer to the sensor manufacturer's website.
+
+- [https://robotiq.com/products/ft-300-force-torque-sensor](https://robotiq.com/products/ft-300-force-torque-sensor)
+
+[Figure]
+
+- Plug the Robotiq product's power cable into 24V on the Control-box I/O terminal block.
+- Plug the Robotiq product's ground cable into GND on the Control-box I/O terminal block.
+- Plug the Robotiq product's communication USB cable into the USB port of the Control-box.
+- As shown in the example installation picture below, note the relative mounting-direction between the sensor cable and the robot's direct-teaching-button.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotiq_ft_items/software_usage
+15.3.2 Software Usage
+
+# Software Usage
+
+CAUTION
+
+- When configuring the wiring, proceed with the system power off.
+
+After connecting the device, set the external F/T sensor to Robotiq F/T300 in Setup > Interface through the Ui program.
+
+[Figure]
+
+After completing the setting, reboot the system. If the hardware wiring and software settings are well done, you can check the sensor value at the bottom of the Make page.
+
+[Figure]
+
+The received sensor value can be used for various judgments or used for Force control, etc.
+
+The screenshot below is part of the Force Control screen.
+
+[Figure]
+
+Example 5015
+
+## 1. Try it: Connect an FT sensor and check its values
+
+**Features used:** Set-up, FT Sensor
+
+To use force control, you first need an external FT sensor. Connect the sensor and check that the force values appear on the robot screen.
+
+### 1.1 Connect and select the sensor
+
+1. Check the pin map of your sensor and wire it, then connect it to the port shown in the figure below.
+
+[Figure: Port for connecting the FT sensor]
+
+2. Select the sensor you are using, then click the [Save] button at the bottom.
+
+[Figure: External F/T sensor list and Save button on the System screen]
+
+3. When the settings are saved, turn off the power of the robot arm first, then turn off the power of the control box. After that, reboot the system to apply the changed settings.
+
+### 1.2 Additional settings for ROBOTOUS and AIDIN products
+
+If your FT sensor is a **ROBOTOUS** or **AIDIN** product, you must enter a user command in the path below.
+
+Path: [Make] → [Utility] > [Function list: Status] → [User Manual Command]
+
+[Figure: Utility icon]
+
+[Figure: ① Function list, ② User Manual Command and ③ Send button in the Utility window]
+
+Enter the command below for your product, then send it.
+
+- ROBOTOUS products: **ROBOTOUS_ID_SETTING()**
+- AIDIN products: **AIDIN_ID_SETTING()**
+
+When the command has been sent, reboot the whole system.
+
+### 1.3 Check the force and torque values
+
+When the product settings are complete, you can check the Fx, Fy, Fz, Mx, My and Mz values shown at the bottom.
+
+[Figure: Fx, Fy, Fz, Mx, My and Mz values at the lower right of the screen]
+
+- **Fx, Fy, Fz** : Force in each axis direction
+- **Mx, My, Mz** : Torque (moment) in each axis direction
+
+The unit of force is **N**, and the unit of torque is **Nm**.
+
+### 1.4 Initialize the sensor
+
+You can initialize the external FT sensor and make advanced settings through [Setting] on the right of the screen.
+
+[Figure: Setting icon]
+
+[Figure: Settings window showing the current signal of the external F/T sensor]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotous_ft
+15.4 Robotous F/T Sensor
+
+# Rainbow x Robotous FT-Sensor v1.3
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotous_ft_items/hardware_connection
+15.4.1 Hardware Connection
+
+# Hardware Connection
+
+CAUTION
+
+- When configuring the wiring, proceed with the system power off.
+
+- For more information about the sensor, refer to the sensor manufacturer's website.
+
+- [http://www.robotous.com/main](http://www.robotous.com/main)
+
+[Figure]
+
+- The sensor should be powered by a stable DC 5V power supply.
+- The CAN communication line must use a twisted/shielded cable.
+- Before using with RB product, CAN communication of Robotous should be preset as follows.
+
+> CAN baud rate : 1Mbit/s
+
+> Command CAN ID (Robot > Sensor) : 0xF0 (=240)
+
+> Data CAN ID (Sensor > Robot) : 0xF1 (=241) & 0xF2 (=242)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotous_ft_items/software_usage
+15.4.2 Software Usage
+
+# Software Usage
+
+CAUTION
+
+- When configuring the wiring, proceed with the system power off.
+
+After connecting the device, set the external F/T sensor to Robotous RFT806A in Setup > Interface through the Ui program.
+
+[Figure]
+
+After completing the setting, reboot the system. If the hardware wiring and software settings are well done, you can check the sensor value at the bottom of the Make page.
+
+[Figure]
+
+The received sensor value can be used for various judgments or used for Force control, etc.
+
+The screenshot below is part of the Force Control screen.
+
+[Figure]
+
+Example 5015
+
+## 1. Try it: Connect an FT sensor and check its values
+
+**Features used:** Set-up, FT Sensor
+
+To use force control, you first need an external FT sensor. Connect the sensor and check that the force values appear on the robot screen.
+
+### 1.1 Connect and select the sensor
+
+1. Check the pin map of your sensor and wire it, then connect it to the port shown in the figure below.
+
+[Figure: Port for connecting the FT sensor]
+
+2. Select the sensor you are using, then click the [Save] button at the bottom.
+
+[Figure: External F/T sensor list and Save button on the System screen]
+
+3. When the settings are saved, turn off the power of the robot arm first, then turn off the power of the control box. After that, reboot the system to apply the changed settings.
+
+### 1.2 Additional settings for ROBOTOUS and AIDIN products
+
+If your FT sensor is a **ROBOTOUS** or **AIDIN** product, you must enter a user command in the path below.
+
+Path: [Make] → [Utility] > [Function list: Status] → [User Manual Command]
+
+[Figure: Utility icon]
+
+[Figure: ① Function list, ② User Manual Command and ③ Send button in the Utility window]
+
+Enter the command below for your product, then send it.
+
+- ROBOTOUS products: **ROBOTOUS_ID_SETTING()**
+- AIDIN products: **AIDIN_ID_SETTING()**
+
+When the command has been sent, reboot the whole system.
+
+### 1.3 Check the force and torque values
+
+When the product settings are complete, you can check the Fx, Fy, Fz, Mx, My and Mz values shown at the bottom.
+
+[Figure: Fx, Fy, Fz, Mx, My and Mz values at the lower right of the screen]
+
+- **Fx, Fy, Fz** : Force in each axis direction
+- **Mx, My, Mz** : Torque (moment) in each axis direction
+
+The unit of force is **N**, and the unit of torque is **Nm**.
+
+### 1.4 Initialize the sensor
+
+You can initialize the external FT sensor and make advanced settings through [Setting] on the right of the screen.
+
+[Figure: Setting icon]
+
+[Figure: Settings window showing the current signal of the external F/T sensor]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_icevan
+15.5 Icevan
+
+# Rainbow x Icevan v1.1
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_icevan_items/configuration_and_setting
+15.5.1 Configuration & Setting
+
+# Configuration & Setting
+
+[Figure]
+
+- Connect a commercial USB-RS232 (USB-serial) device to the control box of Rainbow Robot
+- Communication lines between devices should be cross-connected / Connect the GND (ground) wires on both sides. (Common ground)
+- Icevan equipment uses serial communication speed/Baud rate as 9600 bps, so set the rainbow control box accordingly.
+
+[Figure]

@@ -1,0 +1,125 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet
+
+# Sustitución de la tablet y copia de seguridad de programas
+
+Cómo trasladar los programas y hacer copias de seguridad cuando la tablet se avería o se cambia por una nueva.
+
+## Comprobación 1. Qué desea hacer
+
+Vaya al apartado que corresponda a lo que desea hacer.
+
+### Si desea cambiar a otra tablet
+
+Continúe con la comprobación 2.
+
+### Si desea hacer una copia de seguridad de los programas y registros
+
+Siga el apartado [Copia de seguridad de programas y registros](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet#backup-logs), más abajo.
+
+### Si desea utilizar un PC en lugar de la tablet
+
+Siga el apartado [Uso de la RB UI en un PC con Windows](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet#use-pc), más abajo.
+
+## Comprobación 2. Estado de la tablet anterior
+
+Observe si se enciende la tablet que utilizaba hasta ahora.
+
+### Si se enciende
+
+Siga el apartado [Copia de los programas desde la tablet anterior](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet#copy-programs), más abajo.
+
+### Si está averiada y no se enciende
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Archivos de programa (.wsl) de la copia de seguridad
+
+Compruebe si tiene en el PC archivos .wsl copiados o una carpeta de copia de seguridad.
+
+### Si tiene una copia de seguridad
+
+Siga el apartado [Configuración de la tablet nueva](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/backup-tablet#new-tablet), más abajo.
+
+### Si no tiene una copia de seguridad
+
+No es posible recuperar los programas de los que no se hizo copia de seguridad.
+
+1. Los archivos de programa (.wsl) se guardan en la tablet. Sin una copia de seguridad, los programas de una tablet averiada no pueden trasladarse a la nueva.
+2. Configure la tablet nueva y vuelva a crear los programas.
+3. En adelante, haga una copia de seguridad en el PC cada vez que cree o modifique un programa.
+
+## Copia de los programas desde la tablet anterior
+
+1. Conecte la tablet al PC, cambie la configuración USB a transferencia de archivos y abra Android > data.
+
+[Figura: En el PC, abra tablet > Almacenamiento interno > Android > data.]
+
+2. Abra la carpeta com.rainbow.cobot > files > work.
+
+[Figura: Abra la carpeta com.rainbow.cobot > files.]
+
+3. Copie todos los archivos .wsl en el PC.
+
+Manuales relacionados: [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+## Configuración de la tablet nueva
+
+1. Prepare una tablet Android y descargue e instale el archivo de instalación de la RB UI (.apk) desde el menú Descargas.
+
+2. En Información de la tablet > Información de software, pulse "Número de compilación" 7 veces o más para activar las opciones de desarrollador.
+
+[Figura: "Número de compilación" en la información de software]
+
+3. Active la depuración por USB en las opciones de desarrollador.
+
+[Figura: "Depuración por USB" en las opciones de desarrollador]
+
+4. Cambie la "Configuración USB predeterminada" a MIDI.
+
+[Figura: Seleccione MIDI.]
+
+5. Si tiene archivos .wsl de la copia de seguridad, colóquelos en la misma carpeta de la tablet nueva (com.rainbow.cobot > files > work).
+
+6. Conecte la tablet a la caja de control y, cuando aparezca la ventana, seleccione "Permitir siempre".
+
+[Figura: Seleccione "Permitir siempre desde este ordenador" y pulse Permitir.]
+
+Manuales relacionados: [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download), [Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting)
+
+Si no se conecta, consulte [La tablet no se conecta por USB](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/usb-connection).
+
+## Copia de seguridad de programas y registros
+
+1. Conecte la tablet a la caja de control por USB. No es posible hacer la copia de seguridad con una conexión inalámbrica o LAN.
+
+[Figura: La tablet se conecta al puerto USB del interior de la caja de control.]
+
+2. Pulse "Backup Control-Box files" en Setup > Log.
+
+[Figura: "Backup Control-Box files" en Setup > Log. Al pulsarlo se muestra la ubicación de guardado.]
+
+3. Conecte la tablet al PC, cambie la configuración USB a transferencia de archivos y abra Android > data.
+
+4. En com.rainbow.cobot > files, copie en el PC la carpeta con la fecha de la copia de seguridad. Contiene los registros y los archivos .wsl.
+
+Manuales relacionados: [Copia de seguridad de los archivos internos de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/back_up_control_box_file), [Copia de seguridad de los registros](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/back_up_log)
+
+Si falla la copia de seguridad, consulte [La tablet no se conecta por USB](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/usb-connection).
+
+## Uso de la RB UI en un PC con Windows
+
+1. Descargue la RB UI para Windows desde el menú Descargas e instálela.
+
+2. El PC no puede conectarse por USB; conéctelo por LAN a través del router.
+
+[Figura: Conecte directamente el puerto LAN del router con el puerto LAN de la caja de control.]
+
+3. Cambie el método de conexión de la RB UI a "TCP/IP connection" e introduzca la IP de la caja de control.
+
+[Figura: Introduzca la IP de la caja de control y pulse el botón de conexión.]
+
+Manuales relacionados: [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download), [Cómo conectar por red inalámbrica o LAN](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_wifi)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#tablet-backup-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

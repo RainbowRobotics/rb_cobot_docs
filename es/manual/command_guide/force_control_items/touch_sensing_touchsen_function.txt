@@ -1,0 +1,98 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/force_control_items/touch_sensing_touchsen_function
+
+# Función TouchSen. (detección táctil)
+
+[Figura]
+
+Función para aplicaciones de soldadura. Detecta el desplazamiento del material base y se utiliza para soldar teniendo en cuenta la dirección de dicho desplazamiento.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Qué es Touch Sensing
+
+**Función utilizada:** Make › Script
+
+Cuando cambia la posición del material base, esta función estima la nueva posición mediante la función finish at y corrige las posiciones enseñadas según la posición desviada del material. Existen tres métodos de Touch Sensing: de 1 punto, de 2 puntos y de 4 puntos.
+
+- El método de 1 punto corrige el desplazamiento en 1 dirección.
+- El método de 2 puntos corrige el desplazamiento y la inclinación en 1 dirección.
+- El método de 4 puntos corrige el desplazamiento y la inclinación en 2 direcciones.
+
+### 1.2 Scripts de detección táctil
+
+touch_sensing_on(punto de referencia (r), punto de detección (c)) : el punto de referencia y el de detección son variables de punto
+
+touch_sensing_off()
+
+- Método de 1 punto : touch_sensing_on(r1,c1)
+- Método de 2 puntos : touch_sensing_on(r1,c1,r2,c2)
+- Método de 4 puntos : touch_sensing_on(r1,c1,r2,c2,r3,c3,r4,c4)
+
+### 1.3 Orden de uso de los scripts
+
+1. touch_sensing_on(punto de referencia (r), punto de detección (c))
+2. Enseñanza (tramo de corrección por detección táctil)
+3. touch_sensing_off()
+
+[Figura: Función TouchSen. (detección táctil)]
+
+Ejemplo 3014
+
+## 2. Paso a paso: corregir según la posición desviada del material base
+
+Se utilizan los scripts anteriores con los métodos de 1, 2 y 4 puntos. Cuantos más puntos se detecten, más direcciones e inclinaciones pueden corregirse.
+
+### 2.1 Touch Sensing de 1 punto
+
+[Figura: Función TouchSen. (detección táctil)]
+
+1. Declare el punto de referencia (ref_pnt_1) y el punto de detección (teach_pnt_1). (El punto de referencia es la posición de detección cuando el material base está en su posición de referencia.)
+2. Desde Find_p_1, el robot se mueve -300mm en la dirección Z. Cuando la entrada digital 1 pasa a on, se cumple la condición de Finish at y el robot se detiene. (En un sistema de soldadura, cuando la antorcha toca el material base solo se genera una chispa, que pone en on una entrada digital determinada)
+3. La posición actual en la que se ha detenido el robot mediante Finish at se guarda en teach_pnt_1. (Se guarda como punto de detección)
+4. touch_sensing_on(ref_pnt_1, teach_pnt_1) : script que inicia la detección táctil; contiene 1 punto de referencia y 1 punto de detección, por lo que funciona como detección táctil de 1 punto. (Función touch sensing que guarda el punto de detección en la dirección Z para corregir el desplazamiento en Z)
+
+touch_sensing_off() : script que finaliza la corrección de touch sensing.
+
+[Figura: Función TouchSen. (detección táctil)]
+
+- El método de 1 punto corrige el desplazamiento en 1 dirección.
+- Al realizar la detección táctil en un material base cuya posición ha cambiado en la dirección Z, como en la figura anterior, se comparan el punto de referencia y el de detección y se genera un movimiento con el desplazamiento en Z corregido.
+- La dirección del desplazamiento que se corrige depende de la dirección en la que se mide el punto de detección.
+
+### 2.2 Touch Sensing de 2 puntos
+
+[Figura: Función TouchSen. (detección táctil)]
+
+1. Declare los puntos de referencia y de detección. (Los puntos de referencia son las posiciones de detección cuando el material base está en su posición de referencia.)
+2. Desde Find_p_1 y Find_p_2, el robot se mueve -300mm en la dirección Y. Cuando la entrada digital 1 pasa a on, se cumple la condición de Finish at y el robot se detiene. Las posiciones en las que se ha detenido mediante Finish at se guardan en teach_pnt_1 y teach_pnt_2, respectivamente. (Se guardan como puntos de detección)
+3. touch_sensing_on(ref_pnt_1, teach_pnt_1, ref_pnt_2, teach_pnt_2) : script que inicia la detección táctil; contiene 2 puntos de referencia y 2 puntos de detección, por lo que funciona como detección táctil de 2 puntos. Se comparan los puntos de referencia y de detección y se genera un movimiento con el desplazamiento y la inclinación en la dirección Y corregidos.
+
+touch_sensing_off() : script que finaliza la corrección de touch sensing.
+
+[Figura: Función TouchSen. (detección táctil)]
+
+- El método de 2 puntos corrige el desplazamiento y la inclinación en 1 dirección.
+- Al realizar la detección táctil en un material base cuya posición e inclinación han cambiado en la dirección Y, como en la figura anterior, se comparan los puntos de referencia y de detección y se genera un movimiento con el desplazamiento y la inclinación en Y corregidos.
+
+### 2.3 Touch Sensing de 4 puntos
+
+[Figura: Función TouchSen. (detección táctil)]
+
+1. Declare los puntos de referencia y de detección. (Los puntos de referencia son las posiciones de detección cuando el material base está en su posición de referencia.)
+2. Desde Find_p_1 y Find_p_2, el robot se mueve -300mm en la dirección Z, y desde Find_p_3 y Find_p_4, -300mm en la dirección Y. Cuando la entrada digital 1 pasa a on, se cumple la condición de Finish at y el robot se detiene. Las posiciones en las que se ha detenido mediante Finish at se guardan en temp_t_p_1 ~ temp_t_p_4, respectivamente. (Se guardan como puntos de detección)
+3. touch_sensing_on(r_p_1, temp_t_p_1, r_p_2, temp_t_p_2, r_p_3, temp_t_p_3, r_p_4, temp_t_p_4) : script que inicia la detección táctil; contiene 4 puntos de referencia y 4 puntos de detección, por lo que funciona como detección táctil de 4 puntos. Se comparan los puntos de referencia y de detección y se genera un movimiento con el desplazamiento y la inclinación en las direcciones Z e Y corregidos.
+
+[Figura: Función TouchSen. (detección táctil)]
+
+- El método de 4 puntos corrige el desplazamiento y la inclinación en 2 direcciones.
+- Al realizar la detección táctil en un material base cuya posición e inclinación han cambiado en las direcciones X y Z, como en la figura anterior, se comparan los puntos de referencia y de detección y se genera un movimiento con el desplazamiento y la inclinación en las direcciones X y Z corregidos.
+
+### 2.4 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_touch_sensing).

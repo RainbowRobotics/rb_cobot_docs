@@ -1,0 +1,922 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_vg_and_vgp20_1
+8.11.121~8.11.126 OnRobot VG and VGP20 (1)
+
+# OnRobot VG and VGP20 (1)
+
+## 8.11.121 OR_VG_A
+
+This variable represents the pressure value of channel A for the OnRobot VG10/VGC10 model.
+
+## 8.11.122 OR_VG_B
+
+This variable represents the pressure value of channel B for the OnRobot VG10/VGC10 model.
+
+## 8.11.123 OR_VGP20_A
+
+This variable represents the pressure value of channel A for the OnRobot VGP20 model.
+
+## 8.11.124 OR_VGP20_B
+
+This variable represents the pressure value of channel B for the OnRobot VGP20 model.
+
+## 8.11.125 OR_VGP20_C
+
+This variable represents the pressure value of channel C for the OnRobot VGP20 model.
+
+## 8.11.126 OR_VGP20_D
+
+This variable represents the pressure value of channel D for the OnRobot VGP20 model.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_vgp20_2
+8.11.127~8.11.136 OnRobot VGP20 (2)
+
+# OnRobot VGP20 (2)
+
+## 8.11.127 OR_VGP20_A_GRIP
+
+This variable indicates the grip state of channel A for the OnRobot VGP20 model.
+
+## 8.11.128 OR_VGP20_A_RELEASE
+
+This variable indicates the release state of channel A for the OnRobot VGP20 model.
+
+## 8.11.129 OR_VGP20_B_GRIP
+
+This variable indicates the grip state of channel B for the OnRobot VGP20 model.
+
+## 8.11.130 OR_VGP20_B_RELEASE
+
+This variable indicates the release state of channel B for the OnRobot VGP20 model.
+
+## 8.11.131 OR_VGP20_C_GRIP
+
+This variable indicates the grip state of channel C for the OnRobot VGP20 model.
+
+## 8.11.132 OR_VGP20_C_RELEASE
+
+This variable indicates the release state of channel C for the OnRobot VGP20 model.
+
+## 8.11.133 OR_VGP20_D_GRIP
+
+This variable indicates the grip state of channel D for the OnRobot VGP20 model.
+
+## 8.11.134 OR_VGP20_D_RELEASE
+
+This variable indicates the release state of channel D for the OnRobot VGP20 model.
+
+## 8.11.135 OR_VGP20_BUSY
+
+This variable indicates whether the gripper is in operation for the OnRobot VGP20 model.
+
+## 8.11.136 OR_VGP20_ERROR
+
+This variable represents the error state of the gripper for the OnRobot VGP20 model.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_mg10_and_sg
+8.11.137~8.11.143 OnRobot MG10 and SG
+
+# OnRobot MG10 and SG
+
+## 8.11.137 OR_MG10_STATUS
+
+This variable indicates the current status of the gripper for the OnRobot MG10 model. It is a bit combination, and the numbers below refer to the bit combination offsets.
+
+- 0: Part gripped
+- 1: Near part
+- 2: Busy
+- 3: Magnet strength not reached
+- 4: Smart grip available
+- 5: Smart grip failed
+- 6: Part dropped
+- 7: Internal temperature warning
+
+## 8.11.138 OR_MG10_ERROR
+
+This variable represents the current error state of the gripper for the OnRobot MG10 model. It is a bit combination, and the numbers below refer to the bit combination offsets.
+
+- 0: Over-heating
+- 1: Sensor target mismatch
+- 2: No motor calibration
+- 3: No magnet calibration
+- 4: No hall calibration
+- 5: Over current
+- 6: Position error
+
+## 8.11.139 OR_MG10_STRENGTH
+
+This variable represents the magnet strength of the current gripper for the OnRobot MG10 model, expressed as a percentage.
+
+## 8.11.140 OR_SG_WIDTH
+
+This variable represents the width of the current gripper for the OnRobot Soft-gripper model.
+
+## 8.11.141 OR_SG_MAX_WIDTH
+
+This variable represents the maximum width of the current gripper for the OnRobot Soft-gripper model.
+
+## 8.11.142 OR_SG_MIN_WIDTH
+
+This variable represents the minimum width of the current gripper for the OnRobot Soft-gripper model.
+
+## 8.11.143 OR_SG_STATUS
+
+This variable indicates the current status of the gripper for the OnRobot MG10 model. It is a bit combination variable.
+
+- 0: Busy
+- 1: Initialized
+- 4-6: Error
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_eye_status_and_inspection
+8.11.144~8.11.148 OnRobot Eye Status and Inspection
+
+# OnRobot Eye Status and Inspection
+
+## 8.11.144 OR_EYE_POS
+
+This variable stores the object position value received from the OnRobot Eye vision camera.
+
+(Type: Point)
+
+## 8.11.145 OR_EYE_ERROR
+
+This variable represents the error state of the vision system for the OnRobot Eye model.
+
+## 8.11.146 OR_EYE_COUNT
+
+This variable indicates the number of objects found by the vision system for the OnRobot Eye model.
+
+## 8.11.147 OR_EYE_INSPECT_RESULT
+
+This variable represents the inspection results of the vision system for the OnRobot Eye model.
+
+## 8.11.148 OR_EYE_INSPECT_MATCH
+
+This variable indicates the percentage match between the object found by the vision system and the actual object data registered in the vision system for the OnRobot Eye model.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_eye_coordinates
+8.11.149~8.11.154 OnRobot Eye Coordinates
+
+# OnRobot Eye Coordinates
+
+## 8.11.149 OR_EYE_X
+
+This variable represents the X-axis data value of the object found by the vision system for the OnRobot Eye model.
+
+(Unit: mm)
+
+## 8.11.150 OR_EYE_Y
+
+This variable represents the Y-axis data value of the object found by the vision system for the OnRobot Eye model.
+
+(Unit: mm)
+
+## 8.11.151 OR_EYE_Z
+
+This variable represents the Z-axis data value of the object found by the vision system for the OnRobot Eye model.
+
+(Unit: mm)
+
+## 8.11.152 OR_EYE_RX
+
+This variable represents the RX-axis data value of the object found by the vision system for the OnRobot Eye model.
+
+(Unit: degree)
+
+## 8.11.153 OR_EYE_RY
+
+This variable represents the RY-axis data value of the object found by the vision system for the OnRobot Eye model.
+
+(Unit: degree)
+
+## 8.11.154 OR_EYE_RZ
+
+This variable represents the RZ-axis data value of the object found by the vision system for the OnRobot Eye model.
+
+(Unit: degree)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/jrt_gripper
+8.11.155~8.11.157 JRT Gripper
+
+# JRT Gripper
+
+## 8.11.155 JRT_ENCODER
+
+This variable represents the encoder value of the current gripper for all models of JuGwang Robotec, expressed in pulse units.
+
+## 8.11.156 JRT_JEGB
+
+This variable represents the position value of the current gripper for the JuGwang Robotec JEGB model, expressed as a percentage.
+
+## 8.11.157 JRT_JEGG
+
+This variable represents the position value of the current gripper for the JuGwang Robotec JEGG model, expressed as a percentage.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/pickit_commands_1
+8.11.158~8.11.166 Pickit Commands (1)
+
+# Pickit Commands (1)
+
+## 8.11.158 PICKIT_POS
+
+This variable stores the object position value received from the PICK-IT vision camera.
+
+(Type: Point)
+
+## 8.11.159 RC_PICKIT_NO_COMMAND
+
+This variable sends the position value of the current robot flange to the PICK-IT vision system.
+
+It is used to check the connection status of the robot and update the 3D view on the web interface.
+
+## 8.11.160 RC_PICKIT_CHECK_MODE
+
+This variable indicates the mode of the vision system for the PICK-IT command Robot>PickIt.
+
+## 8.11.161 RC_PICKIT_CAPTURE_IMAGE
+
+Using this variable will capture the current camera image for the PICK-IT command Robot>PickIt.
+
+## 8.11.162 RC_PICKIT_PROCESS_IMAGE
+
+This variable triggers object detection using the camera image captured via **RC_PICKIT_CAPTURE_IMAGE** for the PICK-IT command Robot>PickIt.
+
+## 8.11.163 RC_PICKIT_LOOK_FOR_OBJECTS
+
+This command requests the current screen to look for objects in the PICK-IT command Robot>PickIt.
+
+## 8.11.164 RC_PICKIT_LOOK_FOR_OBJECTS_WITH_RETRIES
+
+This command requests the current screen to look for objects in the PICK-IT command Robot>PickIt.
+
+It is similar to the RC_PICKIT_LOOK_FOR_OBJECTS command but retries after a certain time if no object is found.
+
+## 8.11.165 RC_PICKIT_NEXT_OBJECT
+
+This command requests to return the next detected object to the object table in the PICK-IT command Robot>PickIt.
+
+It is used when multiple objects are detected during a single object search execution.
+
+## 8.11.166 RC_PICKIT_GET_PICK_POINT_DATA
+
+This command requests the pick point ID and offset values of the last requested object in the PICK-IT command Robot>PickIt.
+
+Through this command, the robot can obtain flexible and diverse pick points.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/pickit_commands_2
+8.11.167~8.11.173 Pickit Commands (2)
+
+# Pickit Commands (2)
+
+## 8.11.167 RC_PICKIT_CONFIGURE
+
+This command is used to load specific setup information and product configuration information in the PICK-IT command Robot>PickIt.
+
+## 8.11.168 RC_PICKIT_SET_CYLINDER_DIM
+
+This command is used to request cylinder dimensions when using the teach cylinder model in the PICK-IT command Robot>PickIt.
+
+## 8.11.169 RC_SAVE_ACTIVE_PRODUCT
+
+This command is used to save the currently loaded product data in the PICK-IT command Robot>PickIt.
+
+## 8.11.170 RC_SAVE_ACTIVE_SETUP
+
+This command is used to save the currently loaded setup data in the PICK-IT command Robot>PickIt.
+
+## 8.11.171 RC_SAVE_BUILD_BACKGROUND
+
+This command requests to capture the current scene as a background for background removal in the PICK-IT command Robot>PickIt.
+
+## 8.11.172 RC_PICKIT_FIND_CALIB_PLATE
+
+This is a trigger command to localize the calibration plate in the PICK-IT command Robot>PickIt.
+
+## 8.11.173 RC_PICKIT_SAVE_SCENE
+
+This command is used to save the current scene in the PICK-IT command Robot>PickIt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/pickit_status
+8.11.174~8.11.183 Pickit Status
+
+# Pickit Status
+
+## 8.11.174 PICKIT_STATUS
+
+This variable indicates the status of the vision system for PICK-IT.
+
+## 8.11.175 PICKIT_VERSION
+
+This variable indicates the version of the PICK-IT protocol being used. (=11)
+
+## 8.11.176 PICKIT_ROBOTTYPE
+
+This variable indicates the type of robot connected to the vision system for PICK-IT. (=Type 5)
+
+## 8.11.177 PICKIT_ROBOT_MODE
+
+This variable indicates that the vision system is in robot mode for the PICK-IT command return value.
+
+(Constant value: 0)
+
+## 8.11.178 PICKIT_IDLE_MODE
+
+This variable indicates that the vision system is in idle mode for the PICK-IT return value.
+
+(Constant value: 1)
+
+## 8.11.179 PICKIT_OBJECT_FOUND
+
+This variable indicates that the vision system has detected one or more objects for the PICK-IT return value.
+
+(Constant value: 20)
+
+## 8.11.180 PICKIT_NO_OBJECTS
+
+This variable indicates that the vision system has not detected any objects for the PICK-IT return value.
+
+(Constant value: 21)
+
+## 8.11.181 PICKIT_IMAGE_CAPTURED
+
+This variable indicates that the vision system has captured a camera image for the PICK-IT return value.
+
+(Constant value: 26)
+
+## 8.11.182 PICKIT_NO_IMAGE_CAPTURED
+
+This variable indicates that the vision system has not captured any camera image for the PICK-IT return value.
+
+(Constant value: 22)
+
+## 8.11.183 PICKIT_EMPTY_ROI
+
+This variable indicates that the vision system has detected an empty ROI (Region of Interest) for the PICK-IT return value.
+
+(Constant value: 23)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/pickit_results_1
+8.11.184~8.11.189 Pickit Results (1)
+
+# Pickit Results (1)
+
+## 8.11.184 PICKIT_GET_PICK_POINT_DATA_OK
+
+This variable indicates that the vision system has successfully retrieved pick point data for the PICK-IT return value.
+
+(Constant value: 70)
+
+## 8.11.185 PICKIT_GET_PICK_POINT_DATA_FAILED
+
+This variable indicates that the vision system has failed to retrieve the selected pick point data for the PICK-IT return value.
+
+(Constant value: 71)
+
+## 8.11.186 PICKIT_CONFIG_OK
+
+This variable indicates that the specified configuration has been successfully loaded for the PICK-IT return value.
+
+(Constant value: 40)
+
+## 8.11.187 PICKIT_CONFIG_FAILED
+
+This variable indicates that the specified configuration could not be successfully loaded for the PICK-IT return value.
+
+(Constant value: 41)
+
+## 8.11.188 PICKIT_BUILD_BKG_CLOUD_OK
+
+This variable indicates that the background scene has been successfully constructed for the PICK-IT return value.
+
+(Constant value: 60)
+
+## 8.11.189 PICKIT_BUILD_BKG_CLOUD_FAILED
+
+This variable indicates that the background scene could not be successfully constructed for the PICK-IT return value.
+
+(Constant value: 61)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/pickit_results_2
+8.11.190~8.11.194 Pickit Results (2)
+
+# Pickit Results (2)
+
+## 8.11.190 PICKIT_FIND_CALIB_PLATE_OK
+
+This variable indicates that the calibration plate has been successfully localized for the PICK-IT return value.
+
+(Constant value: 10)
+
+## 8.11.191 PICKIT_FIND_CALIB_PLATE_FAILED
+
+This variable indicates that the calibration plate could not be successfully localized for the PICK-IT return value.
+
+(Constant value: 11)
+
+## 8.11.192 PICKIT_SAVE_SNAPSHOT_OK
+
+This variable indicates that the snapshot has been successfully saved for the PICK-IT return value.
+
+(Constant value: 50)
+
+## 8.11.193 PICKIT_SAVE_SNAPSHOT_FAILED
+
+This variable indicates that the snapshot could not be successfully saved for the PICK-IT return value.
+
+(Constant value: 51)
+
+## 8.11.194 PICKIT_UNKNOWN_COMMAND
+
+This variable means that the robot has sent an incorrect command to the vision system for the PICK-IT return value.
+
+(Constant value: -99)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/pickit_object_types
+8.11.195~8.11.202 Pickit Object Types
+
+# Pickit Object Types
+
+## 8.11.195 PICKIT_TYPE_SQUARE
+
+This variable indicates the square information of the detected object for the PICK-IT return value.
+
+(Constant value: 21)
+
+## 8.11.196 PICKIT_TYPE_RECTANGLE
+
+This variable indicates the rectangle information of the detected object for the PICK-IT return value.
+
+(Constant value: 22)
+
+## 8.11.197 PICKIT_TYPE_CIRCLE
+
+This variable indicates the circle information of the detected object for the PICK-IT return value.
+
+(Constant value: 23)
+
+## 8.11.198 PICKIT_TYPE_ELLIPSE
+
+This variable indicates the ellipse information of the detected object for the PICK-IT return value.
+
+(Constant value: 24)
+
+## 8.11.199 PICKIT_TYPE_CYLINDER
+
+This variable indicates the cylinder information of the detected object for the PICK-IT return value.
+
+(Constant value: 32)
+
+## 8.11.200 PICKIT_TYPE_SPHERE
+
+This variable indicates the sphere information of the detected object for the PICK-IT return value.
+
+(Constant value: 33)
+
+## 8.11.201 PICKIT_TYPE_POINTCLOUD
+
+This variable indicates the point cloud information of the detected object for the PICK-IT return value.
+
+(Constant value: 35)
+
+## 8.11.202 PICKIT_TYPE_BLOB
+
+This variable indicates the blob information of the detected object for the PICK-IT return value.
+
+(Constant value: 50)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/pickit_coordinates_and_points
+8.11.203~8.11.212 Pickit Coordinates and Points
+
+# Pickit Coordinates and Points
+
+## 8.11.203 PICKIT_X
+
+This variable indicates the X-axis value of the detected object for the PICK-IT return value.
+
+## 8.11.204 PICKIT_Y
+
+This variable indicates the Y-axis value of the detected object for the PICK-IT return value.
+
+## 8.11.205 PICKIT_Z
+
+This variable indicates the Z-axis value of the detected object for the PICK-IT return value.
+
+## 8.11.206 PICKIT_RX
+
+This variable indicates the RX-axis value of the detected object for the PICK-IT return value.
+
+## 8.11.207 PICKIT_RY
+
+This variable indicates the RY-axis value of the detected object for the PICK-IT return value.
+
+## 8.11.208 PICKIT_RZ
+
+This variable indicates the RZ-axis value of the detected object for the PICK-IT return value.
+
+## 8.11.209 PICKIT_P#
+
+PICKIT_P0
+
+PICKIT_P1
+
+PICKIT_P2
+
+PICKIT_P3
+
+PICKIT_P4
+
+PICKIT_P5
+
+This variable represents the integer data of Payload # (0 to 5) received from the PickIt system for the PICK-IT return value.
+
+## 8.11.210 PICKIT_P#F
+
+PICKIT_P0F
+
+PICKIT_P1F
+
+PICKIT_P2F
+
+PICKIT_P3F
+
+PICKIT_P4F
+
+PICKIT_P5F
+
+This variable represents the float data of Payload # (0 to 5) received from the PickIt system for the PICK-IT return value.
+
+## 8.11.211 PICKIT_M0
+
+This variable represents the metadata 0 received from the PickIt system for the PICK-IT return value.
+
+## 8.11.212 PICKIT_M1
+
+This variable represents the metadata 1 received from the PickIt system for the PICK-IT return value.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/icevan_connection_and_mode
+8.11.213~8.11.218 Icevan Connection and Mode
+
+# Icevan Connection and Mode
+
+## 8.11.213 ICE_INFO_CONNECTED
+
+This variable is used to check whether communication with the ice maker is active.
+
+## 8.11.214 ICE_INFO_REQUESTING
+
+This variable is for internal developer use in RB.
+
+## 8.11.215 ICE_INFO_USING
+
+This variable is for internal developer use in RB.
+
+## 8.11.216 ICE_INFO_VECSIZE
+
+This variable is for internal developer use in RB.
+
+## 8.11.217 ICE_INFO_MODE_COMM
+
+This variable is used to check the communication mode with the ice maker.
+
+- 0: Normal mode
+- 1: Communication mode
+
+## 8.11.218 ICE_INFO_MODE_CUP
+
+This variable is used to respond to cup dislodgement.
+
+- 0: Prevent ice dispensing when cup is dislodged
+- 1: Ignore cup dislodgement
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/icevan_time_and_temperature
+8.11.219~8.11.225 Icevan Time and Temperature
+
+# Icevan Time and Temperature
+
+## 8.11.219 ICE_INFO_TIME_ICE
+
+This variable indicates the last ice dispensing time.
+
+## 8.11.220 ICE_INFO_TIME_WATER
+
+This variable indicates the last water dispensing time.
+
+## 8.11.221 ICE_INFO_AMBI_LOW
+
+This variable is used to check the lower limit of ambient temperature.
+
+## 8.11.222 ICE_INFO_AMBI_HIGH
+
+This variable is used to check the upper limit of ambient temperature.
+
+## 8.11.223 ICE_INFO_TMEP_AMBI
+
+This variable is used to check the current ambient temperature.
+
+## 8.11.224 ICE_INFO_TMEP_EVAPO
+
+This variable is used to check the current evaporator temperature.
+
+## 8.11.225 ICE_INFO_TMEP_CONDEN
+
+This variable is used to check the current condenser temperature.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/icevan_state_1
+8.11.226~8.11.231 Icevan State (1)
+
+# Icevan State (1)
+
+## 8.11.226 ICE_STATE_LAST_ICE_NO
+
+This variable indicates that no ice was detected during the last dispensing.
+
+## 8.11.227 ICE_STATE_LAST_ICE_YES
+
+This variable indicates that ice was detected during the last dispensing.
+
+## 8.11.228 ICE_STATE_COMP_WORK
+
+This variable indicates that the compressor is operating normally.
+
+## 8.11.229 ICE_STATE_MOTOR_WORK
+
+This variable indicates that the gear motor is operating normally.
+
+## 8.11.230 ICE_STATE_OUT_SOL
+
+This variable indicates that the dispensing solenoid is detected normally.
+
+## 8.11.231 ICE_STATE_CUP_LEVEL
+
+This variable indicates that the cup level is detected normally.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/icevan_state_2
+8.11.232~8.11.236 Icevan State (2)
+
+# Icevan State (2)
+
+## 8.11.232 ICE_STATE_COMM_MODE
+
+This variable indicates that the system is in communication mode.
+
+## 8.11.233 ICE_STATE_FULL_ICE
+
+This variable indicates that the ice bin is full.
+
+## 8.11.234 ICE_STATE_ERR_1~4
+
+This variable is for internal developer use in RB.
+
+## 8.11.235 ICE_STATE_ERR_CODE
+
+This variable represents the error code, where 0 indicates normal operation.
+
+## 8.11.236 ICE_STATE_RD
+
+This variable indicates the state of the ice maker.
+
+- 0: Dispensing complete & timeout
+- 1: Waiting for dispensing command
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/setech_status
+8.11.237~8.11.241 SETECH Status
+
+# SETECH Status
+
+## 8.11.237 SETECH_RDY
+
+This variable indicates the readiness state of the nut runner.
+
+## 8.11.238 SETECH_ALM
+
+This variable indicates the presence of an alarm in the nut runner.
+
+## 8.11.239 SETECH_BUSY
+
+This variable indicates that the nut runner is currently fastening.
+
+## 8.11.240 SETECH_COMP
+
+This variable indicates that fastening by the nut runner has been completed.
+
+## 8.11.241 SETECH_OK
+
+This variable indicates that the fastening has been completed successfully.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/setech_ng_1
+8.11.242~8.11.247 SETECH NG (1)
+
+# SETECH NG (1)
+
+## 8.11.242 SETECH_NG_TRQH
+
+This variable indicates a NG (No Good) condition if the fastening torque exceeds the upper limit after completion.
+
+## 8.11.243 SETECH_NG_TRQL
+
+This variable indicates a NG condition if the fastening torque is below the lower limit after completion.
+
+## 8.11.244 SETECH_NG_ANGH
+
+This variable indicates a NG condition if the angle judgment result does not meet the upper range requirement after completion.
+
+## 8.11.245 SETECH_NG_ANGL
+
+This variable indicates a NG condition if the angle judgment result does not meet the lower range requirement after completion.
+
+## 8.11.246 SETECH_NG_TIME
+
+This variable indicates a NG condition if the fastening time does not meet the upper or lower range requirement after completion.
+
+## 8.11.247 SETECH_NG_MONI
+
+This variable indicates a NG condition if the monitored torque judgment result does not meet the upper range requirement after completion.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/setech_ng_2
+8.11.248~8.11.252 SETECH NG (2)
+
+# SETECH NG (2)
+
+## 8.11.248 SETECH_NG_CH1
+
+This variable indicates a NG condition when the channel selection input signal matches the current state.
+
+## 8.11.249 SETECH_NG_CH2
+
+This variable indicates a NG condition when the channel selection input signal matches the current state.
+
+## 8.11.250 SETECH_NG_CH4
+
+This variable indicates a NG condition when the channel selection input signal matches the current state.
+
+## 8.11.251 SETECH_NG_CH8
+
+This variable indicates a NG condition when the channel selection input signal matches the current state.
+
+## 8.11.252 SETECH_NG_CH16
+
+This variable indicates a NG condition when the channel selection input signal matches the current state.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/arc_welding_and_conveyor
+8.11.253~8.11.261 Arc Welding and Conveyor
+
+# Arc Welding and Conveyor
+
+## 8.11.253 SD_NO_ARC_STATE
+
+This variable indicates whether the NO_ARC function is enabled during welding operations.
+
+## 8.11.254 SD_DWELD_ARC
+
+This variable indicates the state of arc generation in the digital welder.
+
+## 8.11.255 SD_DWELD_TOUCH
+
+This variable indicates the touch state of the digital welder.
+
+## 8.11.256 SD_DWELD_A
+
+This variable indicates the current value of the digital welder.
+
+## 8.11.257 SD_DWELD_V
+
+This variable indicates the voltage value of the digital welder.
+
+## 8.11.258 SD_DWELD_F
+
+This variable indicates the feeder speed value of the digital welder.
+
+## 8.11.259 SD_DWELD_SET_A
+
+This variable indicates the set current value of the digital welder.
+
+## 8.11.260 SD_CONV_POS_TICK
+
+This variable indicates the position tick of the conveyor.
+
+## 8.11.261 SD_CONV_VEL_TICK
+
+This variable indicates the speed tick of the conveyor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/script
+8.12 Script Function
+
+# Script Function
+
+[Figure]
+
+Allows the user to write custom scripts.
+
+These scripts allow for custom operations/calculations. The Script Function also allows for functions such as variable substitution and assignment. There are two modes: single-input mode and multi-input mode.
+
+Add the script function to the program tree and click the added script function. The following popup window will appear.
+
+[Figure]
+
+You can freely input the desired script here. Functions such as variable operations, variable replacement, and variable assignment can be freely entered using the keyboard.
+
+If you want to use multiple lines of the script function at the same time, you can use the Add button at the bottom of the popup window.
+
+When you select the mode as Multiple Input, a popup window like the one below will appear.
+
+[Figure]
+
+You can use multiple scripts without needing an additional button.
+
+The example below shows a program that creates a loop (Repeat) that runs every 1 second. During each repetition, a variable called counter is incremented by 1 using the Assign function within the script.
+
+[Figure]
+
+In the example below, the robot moves to a specific pose using the Move J function, and the name start_point is assigned to this pose (using the function to name points).
+
+Then, a loop (Repeat) is used to move with the Move L function four times.
+
+- Here, the Move L function uses the Relative Point feature to move by delta_z in the z-direction relative to the previously declared start_point (refer to the relative point function of the linear movement family in the point functions).
+- At the end of the loop, the delta_z value is increased by 50 using the Script function (the delta_z variable is declared earlier in the program using the Assign function).
+
+In conclusion, the robot moves to the initial position with Move J, saves that position as start_point, and then moves down by 50mm four times using Move L in the loop.
+
+[Figure]
+
+CAUTION
+
+- The script function is an area where the user can freely write and execute a script.
+
+- If the users write a script that doesn't match the syntax, the program may malfunction or stop. Be mindful and use the proper syntax when using this feature.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/script_items/example_2019_how_to_use_dword
+8.12.1 Example 2019. How to Use DWORD
+
+# Example 2019. How to Use DWORD
+
+**Features used:** words_to_float(), float_to_word1() / float_to_word2(), DWORD_ADDR() / DWORD_USER()
+
+## 1. Details
+
+### 1.1 float_to_word / words_to_float (LS PLC XGT example)
+
+[Figure: float_to_word / words_to_float (LS PLC XGT example) screen]
+
+This function is mainly used to exchange floating-point values (float) with external devices (mostly PLCs).
+
+PLCs generally use the Big Endian byte order and RB uses Little Endian, so the byte order of the variables a and b must be swapped in the Read example above.
+
+**Read** : Puts the values of D0 and D1 in a and b, then reads them as a float with the words_to_float(b,a) script.
+
+**Write** : Splits the variable c, which has the value -88888.88, into 2 words with the float_to_word1(c) and float_to_word2(c) scripts, then puts them in D4 and D5.
+
+### 1.2 DWORD_ADDR / DWORD_USER (Modbus only)
+
+[Figure: DWORD_ADDR / DWORD_USER (Modbus only) screen]
+
+This function is mainly used to exchange floating-point values (float) with external devices (mostly PLCs) over Modbus. (It can be used only when the RB system is the Modbus Server.)
+
+**Script** : DWORD_ADDR(128,-12345.43)
+
+Puts -12345.43 in address DWORD_ADDR_128. (SD_MOD_ADDR_128~129 are used.)
+
+**Script** : a = DWORD_USER(2)
+
+Puts DWORD_USER(2) in the variable a. (USER_2 is the same variable as ADDR_130, and SD_MOD_USER_2~3 are used.)
+
+In the DWORD_ADDR / DWORD_USER scripts, ADDR and USER use 2 words out of SD_MOD_ADDR_128~255 and SD_MOD_USER_0~127.
+
+Ex) DWORD_ADDR_128 automatically uses SD_MOD_USER_128~129.
+
+Example 2019
+
+## 2. Try it: Exchange values with decimals
+
+Run the two kinds of scripts above and check how float values are exchanged with an external device.
+
+### 2.1 float_to_word / words_to_float
+
+[Figure: Video]
+
+### 2.2 DWORD_ADDR / DWORD_USER
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_dword).

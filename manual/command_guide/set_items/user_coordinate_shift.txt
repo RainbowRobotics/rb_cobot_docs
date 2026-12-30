@@ -1,0 +1,57 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/user_coordinate_shift
+
+# User Coordinate Shift
+
+[Figure]
+
+This function is to move the origin of user coordinate system temporarily.
+
+can set the user coordinate system number and shift distance you want to shift and choose which coordinate system to shift the shift distance.
+
+Example 2018
+
+## 1. Try it: Shift the origin of a user coordinate system
+
+There are two ways to shift a user coordinate system. Try each in turn: shifting it temporarily, only while the program runs, and changing it permanently by entering values in Setup.
+
+**Features used:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 1.1 Shift temporarily: User Coordinate Shift
+
+[Figure: User Coordinate Shift (temporary) screen]
+
+This function temporarily shifts the origin of a user coordinate system.
+
+1. Select the number of the user coordinate system to shift.
+2. Select the coordinate system that the shift distance is based on.
+3. Set the shift distance.
+
+[Figure: User Coordinate Shift (temporary) screen]
+
+In the program on the left of the picture above, "my_project_250917", the first and second Move L use the same point. However, after passing the red box (User Coordinate Shift), User Coordinate 0 of the second Move L is shifted by +100 along the Z axis of the Base coordinate system.
+
+[Figure: Video]
+
+### 1.2 Shift permanently: enter coordinate values
+
+[Figure: User Coordinate Shift (permanent) screen]
+
+This function lets you enter the values of a user coordinate system directly.
+
+In other words, you can specify the values you want without teaching the user coordinate system.
+
+For example, to move the existing User Coordinate 0 only along the Y axis, enter the Y offset you want.
+
+You can find this function in Set-up › Inbox/Frame › User Coordinate.
+
+[Figure: User Coordinate Shift (permanent) screen]
+
+1. Select Method 2.
+2. Select the user coordinate system to change.
+3. Enter the values to set for the user coordinate system.
+
+With these steps, you can enter the coordinate values directly without teaching the user coordinate system.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift).

@@ -1,0 +1,137 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/usb-connection
+
+# La tablet no se conecta por USB
+
+La tablet y la caja de control no se conectan por USB. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Indicación de la LCD de la caja de control
+
+Compruebe en la LCD si la caja de control ha terminado de arrancar.
+
+[Figura: Interruptor de alimentación principal superior. El arranque ha terminado cuando la LCD cambia de "Please Wait" a "default".]
+
+### Si aparece un mensaje relacionado con "USB Permission"
+
+Es posible que la tablet no haya autorizado la depuración por USB.
+
+1. Desconecte el cable USB de la tablet y pulse "Revocar autorizaciones de depuración por USB" en las opciones de desarrollador.
+
+[Figura: "Revocar autorizaciones de depuración por USB"]
+
+2. Desactive la depuración por USB y vuelva a activarla.
+
+[Figura: "Depuración por USB" en las opciones de desarrollador]
+
+3. Vuelva a conectar el cable y, cuando aparezca la ventana, seleccione "Permitir siempre desde este ordenador" y pulse Permitir.
+
+[Figura: Seleccione "Permitir siempre desde este ordenador" y pulse Permitir.]
+
+Manuales relacionados: [Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting)
+
+### Si aparece "Please Wait"
+
+Consulte [Bloqueo en la pantalla "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/please-wait).
+
+### Si aparece "default" o el nombre del archivo de trabajo
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Síntoma de conexión
+
+Compruebe si no se conecta desde el principio o si se conecta y se interrumpe durante el uso.
+
+### Si no se conecta desde el principio
+
+Continúe con la comprobación 3.
+
+### Si se conecta, pero se interrumpe durante el uso
+
+Consulte [La conexión se interrumpe durante el uso](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/connection-drop).
+
+## Comprobación 3. Estado de la conexión del cable USB
+
+Compruebe que el cable USB esté insertado hasta el fondo en ambos extremos y que no quede flojo al moverlo.
+
+### Si está flojo o no está seguro
+
+Compruebe primero la conexión del cable USB.
+
+1. Desconecte el cable USB tanto del lado de la tablet como del lado de la caja de control y vuelva a insertarlo hasta el fondo.
+
+[Figura: La tablet se conecta al puerto USB del interior de la caja de control.]
+
+2. Compruebe que el cable no esté doblado, aplastado ni flojo.
+
+3. Si utiliza un cable alargador o un concentrador USB, retírelo y conecte directamente.
+
+4. Algunos cables solo sirven para cargar; pruebe con otro cable que permita la transmisión de datos.
+
+### Si está bien insertado
+
+Continúe con la comprobación 4.
+
+## Comprobación 4. Configuración USB de la tablet
+
+En las opciones de desarrollador, la "Configuración USB predeterminada" debe ser MIDI y la "Depuración por USB" debe estar activada.
+
+### Si la configuración es distinta o no está seguro
+
+Compruebe la configuración USB de la tablet.
+
+1. Compruebe que el método de conexión de la RB UI sea "USB connection".
+
+[Figura: Seleccione "USB connection" como método de conexión.]
+
+2. Si las opciones de desarrollador no aparecen en los ajustes de la tablet, pulse "Número de compilación" 7 veces o más en Información de la tablet > Información de software.
+
+[Figura: "Número de compilación" en la información de software]
+
+3. Abra Ajustes de la tablet > Opciones de desarrollador > "Configuración USB predeterminada".
+
+[Figura: "Configuración USB predeterminada" en las opciones de desarrollador]
+
+4. Seleccione MIDI. Si ya está en MIDI, elija otra opción y vuelva a cambiar a MIDI.
+
+[Figura: Seleccione MIDI.]
+
+5. Desactive la depuración por USB y vuelva a activarla.
+
+6. Desconecte y vuelva a conectar el cable USB y, cuando aparezca la ventana, seleccione "Permitir siempre". Esta ventana solo aparece una vez, en la primera conexión.
+
+7. Si no se conecta de inmediato, repita el proceso anterior 2~3 veces.
+
+Manuales relacionados: [Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting), [Conexión de la UI (USB)](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_usb)
+
+### Si la configuración es la misma
+
+Continúe con la comprobación 5.
+
+## Comprobación 5. Otro cable u otra tablet
+
+Compruebe si se conecta con otro cable o con otra tablet.
+
+### Si se conecta
+
+El problema puede estar en el cable o en la tablet que utilizaba.
+
+1. Sustitúyalos por el cable o la tablet que sí se conecta.
+
+### Si tampoco se conecta
+
+El problema puede estar en la configuración de la tablet o en el puerto USB de la caja de control.
+
+1. Pruebe con otro puerto USB de la caja de control.
+
+2. [Apague el equipo](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down), vuelva a encenderlo y, cuando la LCD cambie a "default", intente conectar.
+
+3. Vuelva a comprobar la configuración de la tablet desde el principio.
+
+4. Si la versión de la UI y la de la caja de control son muy distintas, la conexión puede ser inestable. Si dispone de una tablet que se conecte, compare ambas versiones.
+
+[Figura: Indicación de versiones en la pantalla principal. System es la versión de la caja de control y UI, la de la aplicación.]
+
+Manuales relacionados: [Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting), [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#no-connection-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

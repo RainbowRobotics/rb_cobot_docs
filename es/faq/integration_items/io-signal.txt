@@ -1,0 +1,118 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/io-signal
+
+# Las señales de E/S digitales no funcionan
+
+No funciona la señal de una pinza, un dispositivo, un sensor o un botón conectado por I/O digital. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Dispositivo que no funciona
+
+Compruebe de qué modo está conectado el dispositivo que no funciona.
+
+### Si es una pinza conectada por RS485
+
+Consulte [La pinza RS485 no funciona](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/gripper-rs485).
+
+### Si es una pinza, un dispositivo, un sensor o un botón conectado por I/O digital
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Fallo simultáneo de varios puertos
+
+Compruebe si han dejado de funcionar varios puertos a la vez o si ha aparecido A53 o A132.
+
+[Figura: Pantalla del error A53 y posición del fusible y de los terminales de alimentación externa]
+
+### Si fallan varios puertos o ha aparecido un código
+
+Consulte [Revisión del fusible de 24V (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/fuse-a132).
+
+### Si no es el caso
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Cambio de la señal en la RB UI
+
+Observe si la señal cambia en la pantalla de la RB UI.
+
+Puede verlo en Input Signal View y Output Signal View, dentro de Utility.
+
+[Figura: Utility > Output Signal View]
+
+### Si la salida cambia, pero el dispositivo no se mueve
+
+El problema puede estar en el cableado, la tensión o la capacidad de corriente.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Compruebe que un lado del dispositivo esté conectado a DO y el otro a GND. La salida de la caja de control es de tipo PNP.
+
+[Figura: Ejemplo de cableado de salida digital. Conecte un lado del dispositivo a DO y el otro a GND.]
+
+3. Compruebe la corriente que consume el dispositivo. El límite es de 1A por puerto y 2A en total.
+
+4. Si está conectado a la brida de herramienta, compruebe la tensión de salida (0V, 12V, 24V) en Setup > Cobot.
+
+[Figura: Ajustes de la brida de herramienta en Setup > Cobot (n.º 5). Incluyen la tensión de salida y el sensor de vibración.]
+
+5. La salida de la brida de herramienta es NPN en N (Non-E) y PNP en E y U. Compruebe que el dispositivo sea del mismo tipo y que no consuma más de 2A. La generación puede consultarse en [Cómo identificar la generación del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation).
+
+Manuales relacionados: [Salidas digitales](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/cbox_digital_output)
+
+### Si la entrada no cambia al accionar el sensor o el botón
+
+Es posible que el tipo de sensor o el cableado no sean correctos.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Conecte un lado del interruptor a +24V y el otro a DI.
+
+[Figura: Ejemplo de cableado de entrada digital. Conecte un lado del interruptor a +24V y el otro a DI.]
+
+3. Compruebe que el sensor sea de tipo PNP y que estén conectados 24V y GND. La señal se reconoce como activada a partir de 11V.
+
+[Figura: Ejemplo de cableado de un sensor PNP]
+
+4. Encienda el equipo y vuelva a comprobarlo en Input Signal View, dentro de Utility.
+
+[Figura: Utility > Input Signal View. El color verde indica que la señal está activa.]
+
+Manuales relacionados: [Entradas digitales](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/cbox_digital_input)
+
+### Si la salida no cambia
+
+Consulte [El programa no se ejecuta](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program_items/program-start).
+
+## Comprobación 4. Funcionamiento en otro puerto
+
+Si lo anterior no resuelve el problema, traslade el mismo cableado a otro puerto y compruebe si funciona.
+
+[Apague el equipo](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down) antes de cambiarlo.
+
+[Figura: Disposición de los terminales de la caja de control]
+
+### Si funciona en otro puerto
+
+Es posible que el puerto original esté dañado.
+
+1. Conéctelo a un puerto que funcione correctamente.
+2. Cambie el número de puerto en el programa.
+3. Si es necesaria una reparación, solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si tampoco funciona en otro puerto
+
+El problema puede estar en el dispositivo o en el cable conectado.
+
+1. Compruebe si el dispositivo funciona por sí solo, siguiendo las indicaciones de su fabricante.
+2. Compruebe que el cable no esté roto.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#io-signal-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

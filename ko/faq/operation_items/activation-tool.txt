@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-tool
+
+# 툴 무게 및 툴 플랜지 통신 에러 (A7, A8)
+
+RB UI에 A7이나 A8 에러가 뜨는 증상입니다.
+
+## A7: 툴 무게 설정
+
+- **A7** 로봇 팔 관절에 인가되는 부하를 검사하는 과정에서 실패하였습니다. Setup 페이지의 Tool 메뉴에서 부하 설정이 실제 상황과 비슷하게 세팅되어 있는지 확인하세요. 로봇 팔이 외부 환경과 낑김 상황이 발생하였는지 검사하세요. 낑김 상황 발생 시, 관절 브레이크 수동 해제를 통하여 해당 상황을 해소해줘야 합니다.
+
+툴 무게 설정이 맞지 않거나 팔이 끼어 있을 수 있습니다.
+
+1. Setup > Tool/TCP에 실제 툴의 질량과 무게중심을 입력하고 저장합니다.
+
+[그림: Setup > Tool/TCP의 질량과 무게중심]
+
+2. 팔이 주변 물체에 끼어 있지 않은지 확인합니다. 끼어 있다면 [비상 이동 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/emergency-move)으로 뺍니다.
+
+3. 다시 활성화합니다.
+
+[그림: 활성화(Control) 버튼]
+
+관련 매뉴얼: [툴 무게와 TCP 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/tool_tcp)
+
+## A8, A186: 툴 플랜지 통신
+
+- **A8** 툴 플랜지 장치 확인 실패! 로봇 연결을 확인하세요.
+- **A186** 로봇 팔 활성화 과정 진행 중, 툴 플랜지와의 통신이 불안정 합니다.
+- **M66** 로봇 툴 플랜지 보드 연결 검사 오류
+- **M67** 로봇 툴 플랜지 데이터 연결 시간 초과
+
+툴 플랜지와 통신이 되지 않는 상태일 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. 메인 케이블의 컨트롤 박스 쪽을 뺐다가 다시 끝까지 꽂습니다. 핀이 휘지 않았는지도 확인합니다.
+
+[그림: 메인 케이블의 컨트롤 박스 쪽. 핀이 있는 커넥터입니다.]
+
+3. 로봇 팔 쪽도 같은 방법으로 다시 꽂습니다.
+
+[그림: 메인 케이블의 로봇 팔 쪽. 구멍이 있는 커넥터입니다.]
+
+4. 툴 플랜지에 연결한 장치를 뺍니다.
+
+5. 전원을 켜고 다시 활성화합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a7)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

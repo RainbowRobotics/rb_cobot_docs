@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/alarm_halt_function
+
+# Funktion Alarm/Halt
+
+[Abbildung]
+
+## 1. Alarm
+
+Mit der Funktion Alarm zeigen Sie eine Popup-Meldung an. Bei bestimmten Bedingungen oder an bestimmten Programmstellen können Sie so eine Bestätigung des Benutzers einholen.
+
+Wenn Sie die Funktion Alarm in das Programm einfügen und darauf klicken, erscheint das folgende Einstellungsfenster.
+
+[Abbildung]
+
+Hier geben Sie Titel und Inhalt der Alarmmeldung ein.
+
+Nach der obigen Einstellung erscheint beim Ausführen des Programms das folgende Popup, sobald der Befehl Alarm ausgeführt wird.
+
+[Abbildung]
+
+- Resume: Fährt mit dem nächsten Befehl fort.
+- Halt: Beendet das Programm an dieser Stelle.
+
+Solange der Alarm aktiv ist, ist der Programmablauf angehalten.
+
+Mit der Schaltfläche Resume im Popup-Fenster wird der nächste Befehl ausgeführt, mit Halt endet das Programm an dieser Stelle.
+
+Bei der Funktion Alarm wird das Hauptprogramm vorübergehend angehalten. Laufende Threads werden gleichzeitig ebenfalls angehalten.
+
+## 2. Halt
+
+Mit der Funktion Halt wird das Programm beendet.
+
+Verwenden Sie diese Funktion, wenn das Programm unter bestimmten Bedingungen beendet werden soll.
+
+Die Funktion Halt ist unterteilt in Halt, Sub.P Halt (Sub Program Halt) und Folder Halt.
+
+- Halt: Beendet das Hauptprogramm, unabhängig davon, ob der Befehl im Haupt- oder Unterprogramm ausgeführt wird.
+- Sub.P Halt: Muss in einem Unterprogramm verwendet werden. Beendet das Unterprogramm und kehrt zum Hauptprogramm zurück.
+- Folder Halt: Muss in einem Ordner verwendet werden. Beendet den Ordner und führt dann die Befehle nach dem Ordner aus.
+
+Die folgende Abbildung verdeutlicht den Ablauf.
+
+[Abbildung]
+
+Im folgenden Beispiel prüft If eine Bedingung. Ist sie erfüllt, wird die Funktion Halt aufgerufen.
+
+Ist die Bedingung wahr, endet das Programm an dieser Stelle und die folgenden Befehle werden nicht ausgeführt.
+
+[Abbildung]
+
+WARNUNG
+
+- Wird Halt ausgeführt, endet das Hauptprogramm einschließlich aller zusätzlichen Threads.

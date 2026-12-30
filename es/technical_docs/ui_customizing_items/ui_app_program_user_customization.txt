@@ -1,0 +1,70 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_customizing_items/ui_app_program_user_customization
+
+# Personalización de la aplicación de UI por el usuario
+
+PRECAUCIÓN
+
+- Este procedimiento sirve para personalizar y decorar la aplicación de UI de los robots colaborativos de Rainbow Robotics.
+
+- Esta función está disponible a partir de la versión de actualización oficial publicada después de junio de 2020.
+
+1. Instale o actualice la aplicación de UI.
+
+Para conocer el método de instalación o actualización, consulte el manual del procedimiento de actualización, que se facilita por separado.
+
+2. Tras la instalación, las pantallas de carga, inicio y Make tienen el siguiente aspecto.
+
+[Figura]
+
+[ Pantalla de carga: aspecto básico ]
+
+[Figura]
+
+[ Pantalla de inicio: aspecto básico ]
+
+[Figura]
+
+[ Pantalla Make: aspecto básico ]
+
+3. A continuación, personalice la pantalla.
+
+- Para la personalización se necesitan 3 archivos.
+- Solo se reconocen los nombres de archivo que se definen a continuación.
+- Si la imagen es demasiado grande, la UI tardará más en cargarse.
+- Para una carga rápida, se recomienda un tamaño inferior al recomendado.
+- Se recomienda el formato "png" con fondo transparente.
+
+| Nombre del archivo | Uso | Formato / tamaño recomendado |
+| Intro.png | Imagen de la pantalla de carga | png (altura de 120 px, p. ej., 450x120 píxeles) |
+| Home.png | Logotipo de la esquina superior izquierda | png (altura de 70 px, p. ej., 70x70 píxeles) |
+| HomeTitle.txt | Mensaje de la pantalla de inicio | txt |
+
+4. Conecte la tablet al PC de trabajo y acceda a la siguiente ruta.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. Por el momento, no hay ningún archivo en esa ruta.
+
+- Si no hay ningún archivo, se aplican los valores predeterminados de Rainbow Robotics (logotipo y mensaje).
+
+[Figura]
+
+6. Copie en esta ruta los 3 archivos preparados en el paso 3.
+
+[Figura]
+
+7. La personalización ha finalizado. Al volver a abrir la aplicación de UI, verá una pantalla como la siguiente.
+
+[Figura]
+
+[ "Intro.png" aplicado a la pantalla de carga ]
+
+[Figura]
+
+[ "HomeTitle.txt" aplicado a la pantalla de inicio ]
+
+[Figura]
+
+[ "Home.png" aplicado al icono superior izquierdo ]

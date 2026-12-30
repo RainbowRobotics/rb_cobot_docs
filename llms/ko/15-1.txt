@@ -1,0 +1,984 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/awelder_setting_basic
+15.1 아날로그 용접 기초
+
+# 아날로그 용접기 기초 안내 v2.0
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/awelder_setting_basic_items/connections_and_settings
+15.1.1 연결과 설정
+
+# 연결과 설정
+
+Rainbow Robotics (레인보우 로보틱스) 의 로봇 제품과 아날로그 용접기 연동 시, Setup 페이지의 Devices 항목에서 아래와 같은 항목들이 먼저 설정되어야 합니다.
+
+[그림]
+
+## 1. 용접 시작 신호
+
+- 로봇 컨트롤 박스에서 용접기로 용접 시작/종료 신호를 내보내는 디지털 출력 포트를 설정합니다. 즉, 용접을 On/Off 하기 위한 출력 신호 설정입니다.
+
+## 2. 아크 발생 신호 피드백
+
+- 용접이 시작되고 정상적으로 아크가 발생하였는지를 용접기로부터 수신하기 위한 입력 포트를 설정합니다.
+- 설정된 입력 포트로 들어온 신호를 통하여, 로봇은 용접 시작 및 아크 발생이 정상적으로 되었는지 판단이 가능합니다.
+- 용접기에 따라 해당 신호가 존재하지 않을 수 있습니다. 이 경우 None을 선택합니다.
+
+## 3. 와이어 전진 신호
+
+- 티칭 및 세팅 과정에서 용접 와이어 전진을 위한 기능입니다. 해당 설정이 되어있을 경우, 티칭 과정에서 로봇 UI를 통하여 와이어를 전진 시킬 수 있습니다.
+- 용접기에 따라 해당 신호가 존재하지 않을 수 있습니다. 이 경우 None을 선택합니다.
+
+## 4. 와이어 후진 신호
+
+- 티칭 및 세팅 과정에서 용접 와이어 후진을 위한 기능입니다. 해당 설정이 되어있을 경우, 티칭 과정에서 로봇 UI를 통하여 와이어를 후진 시킬 수 있습니다.
+- 용접기에 따라 해당 신호가 존재하지 않을 수 있습니다. 이 경우 None을 선택합니다.
+
+## 5. 용접 전류 세팅 포트 설정
+
+- 로봇 컨트롤 박스에는 4개의 아날로그 출력이 있습니다 (A.Out 0 ~ A.Out 3). 이들 중 용접 전류 설정을 위하여 어떤 포트를 사용할지를 선택합니다.
+- 용접 조건 (전류 세기) 등을 용접기에서 수동으로 조작할 경우, 이 세팅은 하지 않아도 됩니다.
+
+## 6. 용접 전압 세팅 포트 설정
+
+- 로봇 컨트롤 박스에는 4개의 아날로그 출력이 있습니다 (A.Out 0 ~ A.Out 3). 이들 중 용접 전압 설정을 위하여 어떤 포트를 사용할지를 선택합니다.
+- 용접 조건 (전류 세기) 등을 용접기에서 수동으로 조작할 경우, 이 세팅은 하지 않아도 됩니다.
+
+## 7. 용접 전류 특성 그래프 설정
+
+- 로봇 컨트롤 박스의 아날로그 출력은 0~ 10V 레벨입니다. 사용자가 원하는 용접 전류를 입력했을 때 이를 아날로그 출력 몇 볼트로 출력할지 매핑하기 위한 기능입니다.
+- 이곳에 입력되는 값은 용접기의 특성 및 스펙에 따라 다릅니다.
+- 용접 조건 (전류 세기) 등을 용접기에서 수동으로 조작할 경우, 이 세팅은 하지 않아도 됩니다.
+
+## 8. 용접 전압 특성 그래프 설정
+
+- 로봇 컨트롤 박스의 아날로그 출력은 0~ 10V 레벨입니다. 사용자가 원하는 용접 전압을 입력했을 때 이를 아날로그 출력 몇 볼트로 출력할지 매핑하기 위한 기능입니다.
+- 이곳에 입력되는 값은 용접기의 특성 및 스펙에 따라 다릅니다.
+- 용접 조건 (전류 세기) 등을 용접기에서 수동으로 조작할 경우, 이 세팅은 하지 않아도 됩니다.
+
+## 9. 사용자 입력 도우미
+
+- 티칭 중 용접 기능 사용시, 용접 기능 UI에 기본 값을 넣기 위한 설정입니다.
+
+예를 들어, 아래와 같이 로봇과 용접기가 결선되어 있다고 하면, 설정은 아래와 같습니다.
+
+[그림]
+[그림]
+
+- 위의 예시에서는 용접 전류 350 A에서 10V를 출력한다고 설정하였습니다.
+- 예를 들어, 사용자가 용접을 200 A로 설정 시, 로봇의 아날로그 출력에서는 약 5.7V가 나가게 됩니다. (10V x 200 / 350 = 5.7V)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/awelder_setting_basic_items/simple_example
+15.1.2 간단 사용 예
+
+# 간단 사용 예
+
+용접기에 관한 기본 세팅을 1장과 같이 설정 후, 간단한 직선 용접 예시를 알아보겠습니다.
+아래의 그림과 같이 간단한 동작을 작성하였습니다.
+
+- 시작 지점에서 {500, 100, 0} 지점까지 Move J를 이용하여 동작
+- 이후, {500, 400, 0}까지 Move L을 이용하여 직선 동작
+- 마지막으로 시작 자세로 Move J를 이용하여 회귀
+
+[그림]
+
+위와 같이 프로그램을 작성하면, 로봇의 TCP 궤적은 아래와 같이 움직일 것 입니다.
+
+[그림]
+
+위의 프로그램에서 용접 구간 (직선 구간) 앞 뒤에 용접 on/off 명령어를 아래와 같이 넣습니다.
+
+[그림]
+
+이때, 용접 시작 (Arc On) 명령어 설정은 아래와 같이 설정 하였습니다.
+
+[그림]
+
+이때, 결과는 아래와 같습니다.
+
+[그림]
+
+1. 직선 용접 구간 (Move L) 직전에 Arc On 명령이 들어갔기 때문에, 직선 동작 직전에 용접이 시작됩니다.
+2. 직선 용접 구간 (Move L) 직후에 Arc Off 명령이 들어갔기 때문에, 직선 동작 직후에 용접이 종료됩니다.
+3. 따라서 위의 그림 상, 붉은 점선 구간에서 용접이 수행됩니다.
+
+- 용접 구간에서, 용접 전류를 100A로 설정하였기 때문에, 아날로그 출력에서는 2.85V (10V * 100 / 350)가 출력 됩니다.
+- Arc On 설정에서 로봇 속도를 10mm/s로 설정하였기 때문에, 용접 구간에서 로봇의 TCP는 10mm/s의 속도로 움직입니다.
+
+예제 3003
+
+## 1. 따라 하기: KOLARC 용접기 연결하고 사용하기
+
+실제 디지털 용접기를 연결하는 예제입니다. 연결과 기본 설정을 마치고, 로봇에서 용접기가 동작하는지 확인합니다.
+
+**사용 기능:** D.Welder
+
+본 문서는 J-System과 KOLARC Korea의 지원을 받아 작성되었습니다.
+
+### 1.1 연결 & 기본 설정
+
+로봇과 KOLARC 용접기는 Modbus TCP 통신을 사용하여 데이터를 주고받습니다.
+
+로봇과 용접기 사이에는 LAN 케이블(RJ45) 한 가닥이 연결됩니다.
+
+KOLARC의 IP 주소는 192.168.1.11로 고정되어 있습니다. (용접기 제조사 KOLARC에서 고정 설정)
+
+따라서 로봇의 IP 주소는 192.168.1.xxx 대역으로 설정해야 합니다.
+
+- KOLARC : Modbus TCP Server (Slave) 로 동작
+- Robot : Modbus TCP Client (Master) 로 동작
+
+[그림: 연결 & 기본 설정 화면]
+
+컨트롤 박스의 IP 주소는 [Setup] > [System]에서 변경할 수 있습니다.
+
+IP 주소를 다음과 같이 설정합니다.
+
+| 항목 | 값 |
+|---|---|
+| IP | 192.168.1.100 (마지막 숫자는 다르게 설정 가능) |
+| NetMask | 255.255.255.0 |
+| Gateway | 192.168.1.1 |
+
+[그림: 연결 & 기본 설정 화면]
+
+로봇 컨트롤 박스에 연결된 **용접기를 KOLARC로 선택합니다.**
+
+[Setup] > [Devices] > [Digital Welder] > KOLARC 선택
+
+설정 후 **전체 시스템을 재부팅합니다.**
+
+[그림: 연결 & 기본 설정 화면]
+
+용접기의 전원을 먼저 켠 후, **자동 연결을 위해 로봇 컨트롤 박스의 전원을 켭니다.**
+
+로봇 컨트롤 박스의 전원이 꺼지거나 용접기의 전원이 일정 시간 동안 꺼지면 두 장비 간의 연결이 끊어집니다. 이 경우 **용접기의 전원을 먼저 켠 후, 로봇 컨트롤 박스의 전원을 켜야 합니다.**
+
+주의
+
+KOLARC 용접기는 Modbus Server로 동작하기 때문에, 용접기가 켜진 상태에서 로봇 컨트롤 박스의 전원을 켜야 합니다.
+
+다음은 **용접기와 로봇 간 통신이 끊어졌을 때 표시되는 오류 메시지**입니다.
+
+[그림: 연결 & 기본 설정 화면]
+
+### 1.2 기본 동작 테스트
+
+다음 과정은 이전에 수행한 연결 과정이 정상적으로 완료되었는지 확인하기 위한 절차입니다.
+
+1. [Ui Mode]를 [Welding mode Digital]로 변경합니다.
+2. [Monitor]의 [Etc] 탭으로 이동하여 [Wire Inching] 또는 [GAS] 버튼을 누릅니다.
+
+해당 기능이 정상적으로 작동하면 용접기와 로봇 간 통신이 정상적으로 이루어지고 있음을 의미합니다.
+
+[그림: 기본 동작 테스트 화면]
+
+[Digital welding Ui mode]에서는 아래와 같이 용접에 필요한 기본 메뉴만 표시되므로, 사용자가 UI를 간결하게 확인할 수 있습니다.
+
+[그림: 기본 동작 테스트 화면]
+
+[D. Welding ON] 명령과 [D. Welding OFF] 명령을 통해 용접 시작 명령과 용접 종료 명령을 삽입할 수 있습니다.
+
+각 명령의 상세 설정에서 용접 조건 또는 조건 메모리 번호를 설정할 수 있습니다.
+
+로봇이 아닌 용접기 패널에서 용접 조건을 수동으로 설정하려면, 메모리 주소 값에 -1을 입력하면 됩니다.
+
+[그림: 기본 동작 테스트 화면]
+
+다음 변수들을 사용하여 용접기의 데이터를 로봇 프로그램에서 사용할 수 있습니다. 이 상태 값들은 Modbus 통신을 통해 용접기로부터 수신된 값입니다. 이 변수들은 로봇 시스템에 미리 선언되어 있으며, 사용자는 다양한 용도로 해당 변수들을 사용할 수 있습니다.
+
+| 변수 | 설명 |
+|---|---|
+| SD_DWELD_A | 용접 전류 (A) |
+| SD_DWELD_V | 용접 전압 (V) |
+| SD_DWELD_TOUCH | 터치 센싱 |
+| SD_DWELD_F | 와이어 피더 속도 |
+| SD_DWELD_SET_A | 설정 전류 |
+| SD_DWELD_SET_T | 설정 두께 |
+| SD_DWELD_ARC | 아크 발생 여부 (0 또는 1) |
+
+### 1.3 KOLARC 용접기 설정
+
+용접기 메모리에서 JOB 번호를 설정합니다.
+
+1. 상/하 버튼을 사용하여 원하는 메모리 번호를 선택합니다.
+2. 'P' 버튼을 3초 이상 누르면 'P' 버튼 위의 LCD에 저장된 JOB 번호가 표시됩니다.
+3. 다이얼을 돌려 원하는 JOB 번호를 설정합니다.
+4. 잠시 기다리면 No.1의 LCD가 한 번 깜빡이며 메모리에 설정한 JOB 번호가 저장됩니다.
+
+[그림: KOLARC 용접기 설정 화면]
+
+### 1.4 작업 목록과 오류 코드
+
+**Job List of KOLARC**
+
+[그림: KOLARC 작업 목록 / 오류 코드 화면]
+
+[그림: KOLARC 작업 목록 / 오류 코드 화면]
+
+[그림: KOLARC 작업 목록 / 오류 코드 화면]
+
+[그림: KOLARC 작업 목록 / 오류 코드 화면]
+
+**Error code of KOLARC**
+
+[그림: KOLARC 작업 목록 / 오류 코드 화면]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_kolarc_with_rb)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/awelder_setting_basic_items/example_5009_analog_welding
+15.1.3 예제 5009. Analog Welding
+
+# 예제 5009. Analog Welding
+
+예제 5009
+
+## 1. 따라 하기: 아날로그 용접기 준비하고 용접 명령어 익히기
+
+툴 끝점(TCP)을 맞추고 용접기를 설정한 다음, 용접 경로를 티칭하고 용접 명령어를 넣는 순서로 진행합니다.
+
+### 1.1 TCP 설정하기
+
+**TCP 오프셋값 설정**
+
+[그림: TCP 설정 화면]
+
+1. 설정 › 자동 TCP › TCP 변경 활성화를 체크합니다.
+2. 직접 교시를 이용하여 와이어의 끝이 TCP 셋팅기에 정확히 오도록 자세 1~4를 티칭합니다. (최대한 원을 그리며 다양한 자세가 나오도록) 티칭 후 'TCP 정보 변경'을 클릭하여 저장합니다.
+
+[Tip]
+- 와이어는 툴 끝에서 15~20mm 정도를 나오도록 셋팅합니다.
+- 전용 TCP 셋팅기가 없을 경우 와이어 조각을 고정 지그(자석)에 붙여서 티칭합니다.
+
+**TCP 회전 설정 (프레임)**
+
+[그림: TCP 설정 화면]
+
+1. 설정 › TCP 회전 설정(프레임) › TCP 회전 변경 활성화를 체크합니다.
+2. 와이어가 나오는 방향을 Base 좌표계의 일치하게 직접 교시를 이용하여 티칭 후 'TCP 회전 정보 변경'을 클릭하여 저장합니다.
+
+[Tip]
+도면을 통해 각도 값을 알고 있다면 직접 입력하여 적용할 수 있습니다.
+
+주의
+
+위 작업을 실행하지 않으면 Tool의 모형에 따라 기본 툴데이터와 실제 용접 툴 사이의 차에 의해 원하는 위빙제어가 힘들 수 있습니다.
+
+### 1.2 아날로그 용접기 설정하기
+
+**아크 신호 및 제어 범위 설정**
+
+[그림: 아날로그 용접기 셋팅 화면]
+
+1. SETUP › Devices › 아날로그 용접기 › 용접기 설정 사용을 체크합니다.
+2. 용접에 사용할 신호를 선택합니다.
+3. 각 제조사별 용접기에 맞는 아날로그 신호와 실제 용접 전류 범위값을 입력합니다.
+4. Arc-weld 명령어 생성 시 초기 셋팅값을 설정합니다.
+5. Arc를 발생하지 않고 궤적을 확인할 때 No Arc 버튼을 체크합니다.
+
+[Tip]
+각 용접기 제조사 모델의 용접 전류 범위를 확인 후 입력합니다.
+
+**용접 모니터링 : 와이어 전&후진 및 전류&전압 값 조절**
+
+[그림: 아날로그 용접기 셋팅 화면]
+
+1. 와이어 전진 & 후진
+2. 용접 중에 실시간으로 용접 전류&전압 조정 가능
+
+주의
+
+UI모드에서 용접(아날로그)모드로 변환해주어야 해당 창을 사용할 수 있습니다.
+
+### 1.3 용접 경로 티칭하기
+
+**MovePro**
+
+[그림: 용접 티칭 화면]
+
+- 옵션 Constant : 위치값 변경 시 자세를 신경쓰지 않음
+- 옵션 Intended : 위치값과 자세변경값의 변경 비율을 1:1로 고정하여 이동
+- 옵션 Smooth : 위치값과 자세변경값을 로봇에 무리가 가지 않도록 조절
+- 일반 포인트 : 직선 및 변곡점 부분에 사용
+- 코너 포인트 : 곡선부 및 회전부에 사용
+
+**곡선 용접 티칭 방법** (빨간색 : 일반 포인트, 파란색 : 코너 포인트)
+
+[그림: 용접 티칭 화면]
+
+원을 그릴 때는 포인트 사이의 각도를 180° 이하로 설정합니다.
+
+### 1.4 아크 켜고 끄기
+
+**Arc-On**
+
+[그림: 용접 명령어 화면]
+
+Arc-weld 중 Arc On 선택 : Arc On을 진행순서대로 설정할 수 있도록 배치합니다.
+
+1. 초기 대기 : 시작 위치에 도착 후 대기시간 부여 여부 설정
+2. 조건 설정 : 속도, 가속도, 용접기 전류 등의 용접 조건 설정
+3. 아크 시작 신호 발생 : 아크 발생 시 용접기 셋팅에서 설정한 신호 On
+4. 아크 발생 대기초과 시간 : Arc On을 했으나 아크가 발생하지 않으면 설정 시간 후 알람 처리
+5. 후속대기 : 아크 발생 후 제자리 대기 시간 설정 (해당 설정 시간 후 로봇 무빙)
+
+- 옵션1) 용접 중 일시정지 상황 : 일반 일시정지(아크는 On 상태로 일시 정지) / 용접신호 제어(아크를 Off 후 일시정지)
+- 옵션2) 용접구간 속도 슬라이드바 : 기본값 / 자동 100%
+- 옵션3) 아크 미발생 시 Arc On 재시도 횟수 및 재시도 간격 시간 설정
+
+**Arc-Off**
+
+[그림: 용접 명령어 화면]
+
+Arc-weld 중 Arc Off 선택 : Arc Off를 진행순서대로 설정할 수 있도록 배치합니다.
+
+1. 초기 대기 : 종료 위치에 도착 후 대기시간 부여 여부 설정
+2. 조건 설정 : 용접기 전류 등 용접 조건 설정
+3. 중간 대기 : 용접 종료 위치에서 아크 종료 전 대기 시간 설정
+4. 아크 신호 끄기
+5. 후속대기 : 아크 종료 후 제자리 대기 시간 설정 (해당 설정 시간 후 로봇 무빙)
+
+**Arc Set & Arc Condition**
+
+[그림: 용접 명령어 화면]
+
+- Arc-weld 중 Arc Set 선택 : 용접작업 진행 중 용접 조건을 변경할 때 사용합니다.
+- Arc-weld 중 Arc Condition 선택 : 용접 작업을 저장하여 필요시 사용하기 위한 명령어입니다. 용접부위가 많다면 조건을 설정하면 특정 조건 부분들을 동시에 변경할 수 있습니다.
+
+### 1.5 위빙 명령어
+
+**Weaving – 직선용접 (용접면을 기준으로 위빙 진행) / Trapezoidal (사다리 모형)**
+
+[그림: 용접 명령어 화면]
+
+- L1 : 위 방향 위빙 거리
+- L2 : 아래 방향 위빙 거리
+- Vel1 : 위 방향 위빙 속도
+- Vel2 : 아래 방향 위빙 속도
+- ΔT1~4 : 위빙 사이구간 이동 시간 제어
+- Bending(%) : 이동 시 어느정도 여유율을 가지고 이동하는지 %로 제어
+- Scale : 위빙 폭 (%)
+
+용접을 진행할 두 면의 각 포인트를 저장하면 자동 계산하여 위빙 구간을 설정합니다.
+
+- Set-point1 : 용접 1면의 포인트를 직접교시를 이용하여 가져오기 진행 후 저장
+- Set-point2 : 용접 2면의 포인트를 직접교시를 이용하여 가져오기 진행 후 저장
+
+**Weaving – Others**
+
+[그림: 용접 명령어 화면]
+
+SineWave, Triangle, C-Wave, Circle 위빙 형상의 설정 화면입니다.
+
+**Weaving2 – 곡선 등 다채로운 용접면 (TCP 기준으로 위빙 진행) / Trapezoidal (사다리 모형)**
+
+[그림: 용접 명령어 화면]
+
+- L1, L2, Vel1, Vel2, ΔT1~4, Scale : Weaving과 같습니다.
+- Torch Axis : 와이어가 나오는 방향
+- Weaving Axis : 위빙이 진행되는 방향
+- Tilt(deg) : 와이어 각도 보상값
+- Rotation(deg) : Torch Axis를 기준으로 회전값 적용
+- Distortion(deg) : Weaving Axis를 기준으로 회전값 적용
+
+**Weaving2 – Others**
+
+[그림: 용접 명령어 화면]
+
+### 1.6 아크 센싱
+
+**Arc Sensing – 용접기에서 보내온 전압 아날로그 값으로 TCP(1축) 값 보정**
+
+[그림: 용접 명령어 화면]
+
+사용 시 주의 사항
+
+[Arc-On] 기능 뒤에 [Arc-Sensing On]을 삽입해야 합니다.
+
+[Arc-Off] 기능 전에 [Arc-sensing Off]를 삽입하는 것을 권장합니다.
+
+- Sensing Input Channel : 아크 센서 신호를 받을 아날로그 신호 선택
+- Tracking Target Value : Time based setting(시간 베이스 제어 : ΔT1 후 ΔT2의 평균 전압값에 의해 제어) / Constant Target(ΔT1 후에 일정값(지정 전압)으로 트래킹)
+- ΔT1 : 아크 발생 후 과도기 시간 / ΔT2 : 과도기가 지난 후 전압이 안정되었을 때 구간
+- Frame : 기준 좌표계
+- Axis : 기준 축 (주로 수직방향을 Z축으로 설정)
+- Tracking Gain (Speed / error) : 트랙킹 민감도(속도/에러)로써 값이 높을수록 민감하게 반응
+- Variation Limit (mm) : 최대 보정치 값
+- Low Pass Filter (Hz) : 저주파 패스 필터로써 설정 값 초과 주파수에 민감하게 반응
+- Variation Speed Limit(mm/s) : 보정 속도 제한
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/analog_welding_machine)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotiq
+15.2 Robotiq Devices
+
+# Rainbow x Robotiq Gripper/Sensor v1.2
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotiq_items/hardware_connection
+15.2.1 하드웨어 결선
+
+# 하드웨어 결선
+
+주의
+
+- 결선 재구성 시, 시스템 전원이 꺼진 상태에서 진행하세요.
+
+## 1. 컨트롤 박스와 연결할 경우
+
+[그림]
+
+- Robotiq 제품의 전원 케이블을 컨트롤 박스 I/O 터미널 블록의 24V에 연결하세요.
+- Robotiq 제품의 접지 케이블을 컨트롤 박스 I/O 터미널 블록의 GND에 연결하세요.
+- Robotiq 제품의 통신 USB 케이블을 컨트롤 박스의 USB 포트에 연결하세요.
+
+[TIP]
+지원 장치 유형 : 2F-85 / 2F-140 / Hand-E / FT300 / EPick
+
+## 2. 로봇 툴 플랜지에 연결할 경우
+
+[그림]
+
+- Robotiq 제품의 전원 케이블을 Tool-Flange I/O 단자의 24V에 연결하세요.
+- Robotiq 제품의 접지 케이블을 Tool-Flange I/O 단자의 GND에 연결하세요.
+- Robotiq 제품의 RS485 D+, D-(A/B) 케이블을 Tool-Flange I/O 단자의 RS485에 연결하세요.
+
+[TIP]
+지원 장치 유형 : 2F-85 / 2F-140 / Hand-E / EPick
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotiq_items/software_usage
+15.2.2 소프트웨어 사용
+
+# 소프트웨어 사용
+
+주의
+
+- 결선 재구성 시, 시스템 전원이 꺼진 상태에서 진행하세요.
+
+- 소프트웨어 버전에 따라 UI 화면 구성은 상이할 수 있습니다.
+
+## 1. Robotiq Hand-E
+
+Make 페이지 > Command Actions > Gripper
+
+[그림]
+
+## 2. Robotiq 2F-85
+
+Make 페이지 > Command Actions > Gripper
+
+[그림]
+
+## 3. Robotiq 2F-140
+
+Make 페이지 > Command Actions > Gripper
+
+[그림]
+
+## 4. Robotiq EPick
+
+Make 페이지 > Command Actions > Gripper
+
+[그림]
+
+## 5. FT300 캘리브레이션
+
+Make 페이지 > 오른쪽 사이드 바 > Setting
+
+[그림]
+
+## 6. FT300 을 활용한 자동 COM (COG) 찾기
+
+Make 페이지 > 오른쪽 사이드 바 > Setting
+
+[그림]
+
+## 7. FT300 을 활용한 힘 제어
+
+Make 페이지 > Command Actions > Force
+
+[그림]
+
+예제 5008
+
+## 8. 따라 하기: Robotiq 그리퍼로 잡고 놓기
+
+그리퍼를 연결하고, Gripper 기능을 초기화, 리셋, 움직임 순서로 넣어 프로그램을 만듭니다.
+
+### 8.1 개념
+
+- 로봇과 그리퍼를 연결하는 방법은 두 가지가 있습니다.
+1) 툴 플랜지에 연결
+2) RB 컨트롤러에 연결
+- Robotiq 그리퍼 제어가 용이한 툴 플랜지 연결 방식을 권장합니다.
+- 툴 플랜지를 사용할 경우 연결 케이블을 제작해야 합니다.
+- RB 컨트롤러에 연결할 경우 USB 포트를 통해 로봇과 통신해야 합니다.
+
+[그림: 개념 화면]
+
+(Robotiq Hand-E)
+
+### 8.2 하드웨어 연결 – Tool Flange
+
+[그림: 하드웨어 연결 – Tool Flange 화면]
+
+Robotiq's tool changer(왼쪽)와 RB 12Pin Connector(오른쪽)의 연결입니다. 오른쪽 커넥터 그림은 로봇 쪽에 장착되는 커넥터 모습입니다.
+
+주의
+
+제작 시 쇼트(단락)가 발생하지 않도록 주의하십시오.
+
+### 8.3 하드웨어 연결 – Control box
+
+[그림: 하드웨어 연결 – Control box 화면]
+
+### 8.4 로봇 프로그램 만들기
+
+[그림: 로봇 프로그램 화면]
+
+- Gripper (Initialization): Gripper 초기화
+- Gripper (Reset): Gripper 리셋
+- Gripper (Movement): Gripper 구동
+
+[그림: 로봇 프로그램 화면]
+
+왼쪽부터 Grip 초기화, Grip 리셋, Grip 구동 화면입니다.
+
+[참고]
+듀얼 그리퍼를 사용하는 경우, 2번째 그리퍼의 ID를 10으로 변경하고 "Gripper Connection Point"를 "Tool Flange (second, ID=10)"로 설정합니다.
+
+### 8.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/robotiq_gripper)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotiq_ft
+15.3 Robotiq F/T 센서
+
+# Rainbow x Robotiq FT-Sensor v1.4
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotiq_ft_items/hardware_connection
+15.3.1 하드웨어 결선
+
+# 하드웨어 결선
+
+주의
+
+- 결선 재구성 시, 시스템 전원이 꺼진 상태에서 진행하세요.
+
+- 센서에 관한 자세한 정보는 센서 제조사 홈페이지를 참고하세요.
+
+- [https://robotiq.com/products/ft-300-force-torque-sensor](https://robotiq.com/products/ft-300-force-torque-sensor)
+
+[그림]
+
+- 센서의 +전원 케이블을 컨트롤 박스 I/O 단자의 +24V 단자에 연결합니다.
+- 센서의 –전원 (그라운드) 케이블을 컨트롤 박스 I/O 단자의 GND 단자에 연결합니다.
+- Robotiq 사에서 제공하는 USB-RS485 장치의 USB 를 컨트롤 박스에 연결합니다.
+- 아래의 예시 사진처럼, Robotiq F/T 센서의 마운팅 방향을 주의해야 합니다. 아래의 사진에서 직접 교시 버튼 (검정 버튼)과 센서 케이블 사이의 상대 방향을 유의하세요.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotiq_ft_items/software_usage
+15.3.2 소프트웨어 사용
+
+# 소프트웨어 사용
+
+주의
+
+- 결선 재구성 시, 시스템 전원이 꺼진 상태에서 진행하세요.
+
+장치 연결 이후, UI 프로그램을 통하여 Setup > Interface 에서 외부 F/T 센서를 Robotiq F/T 300으로 설정합니다.
+
+[그림]
+
+설정 완료 후, 시스템을 재부팅 합니다. 하드웨어 결선과 소프트웨어 설정이 잘 되어 있다면, Make 페이지 하단에서 센서 값 확인이 가능합니다.
+
+[그림]
+
+수신된 센서 값을 이용하여 각종 판단에 사용하거나, 힘 제어 등에서 사용할 수 있습니다.
+아래의 스크린샷은 힘 제어 화면의 일부 입니다.
+
+[그림]
+
+예제 5015
+
+## 1. 따라 하기: FT 센서 연결하고 값 확인하기
+
+**사용 기능:** Set-up, FT Sensor
+
+힘 제어를 사용하려면 먼저 외부 FT 센서가 필요합니다. 센서를 연결하고, 로봇 화면에서 힘 값이 보이는지 확인합니다.
+
+### 1.1 센서 연결하고 선택하기
+
+1. 사용할 센서의 핀맵을 확인하여 배선하신 후, 아래 그림에 표시된 포트에 연결합니다.
+
+[그림: FT 센서를 연결하는 포트]
+
+2. 사용중인 센서를 선택한 후, 하단의 [저장] 버튼을 클릭합니다.
+
+[그림: System 화면의 외부 F/T 센서 목록과 저장 버튼]
+
+3. 설정이 저장되면 로봇 팔의 전원을 먼저 차단한 후, 컨트롤 박스의 전원을 차단합니다. 이후 시스템을 재부팅하여 변경된 설정을 적용합니다.
+
+### 1.2 ROBOTOUS, AIDIN 제품의 추가 설정
+
+사용 중인 FT 센서가 **ROBOTOUS** 또는 **AIDIN** 제품인 경우, 아래 경로에서 사용자 명령을 입력해야 합니다.
+
+경로: [Make] → [유틸리티] > [기능 목록: 관절 정보] → [사용자 명령 입력]
+
+[그림: 유틸리티 아이콘]
+
+[그림: 유틸리티 창의 ① 기능 목록, ② 사용자 명령 입력, ③ 전송 버튼]
+
+제품에 따라 아래 명령어를 입력한 후 전송합니다.
+
+- ROBOTOUS 제품 : **ROBOTOUS_ID_SETTING()**
+- AIDIN제품: **AIDIN_ID_SETTING()**
+
+명령어 전송이 완료되면 전체 시스템을 재부팅합니다.
+
+### 1.3 힘과 토크 값 확인하기
+
+제품 설정이 완료되면 하단에 표시되는 Fx, Fy, Fz, Mx, My, Mz 값을 확인할 수 있습니다.
+
+[그림: 화면 오른쪽 아래의 Fx, Fy, Fz, Mx, My, Mz 값]
+
+- **Fx, Fy, Fz** : 각 축 방향의 힘(Force) 값
+- **Mx, My, Mz** : 각 축 방향의 토크(Moment) 값
+
+힘의 단위는 **N**, 토크의 단위는 **Nm**입니다.
+
+### 1.4 센서 초기화하기
+
+화면 우측의 [설정]을 통해 외부 FT 센서 초기화 및 고급 설정을 수행할 수 있습니다.
+
+[그림: 설정 아이콘]
+
+[그림: 외부 F/T 센서의 현재 신호를 보여 주는 설정 창]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/ft_sensor)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotous_ft
+15.4 Robotous F/T 센서
+
+# Rainbow x Robotous FT-Sensor v1.3
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotous_ft_items/hardware_connection
+15.4.1 하드웨어 결선
+
+# 하드웨어 결선
+
+주의
+
+- 결선 재구성 시, 시스템 전원이 꺼진 상태에서 진행하세요.
+
+- 센서에 관한 자세한 정보는 센서 제조사 홈페이지를 참고하세요.
+
+- [http://www.robotous.com/main](http://www.robotous.com/main)
+
+[그림]
+
+- 센서의 전원은 안정적인 DC 5V 전원이 공급되어야 합니다.
+- CAN 통신 선은 트위스트/쉴드 캐이블을 사용해야 합니다.
+- RB 제품과 사용 전, Robotous의 CAN 통신은 아래와 같이 사전 설정되어야 합니다.
+
+> CAN baud rate : 1Mbit/s
+
+> Command CAN ID (Robot > Sensor) : 0xF0 (=240)
+
+> Data CAN ID (Sensor > Robot) : 0xF1 (=241) & 0xF2 (=242)
+
+위의 세 가지 CAN ID 설정은, 센서 사용 전에 센서에 세팅 되어야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotous_ft_items/software_usage
+15.4.2 소프트웨어 사용
+
+# 소프트웨어 사용
+
+주의
+
+- 결선 재구성 시, 시스템 전원이 꺼진 상태에서 진행하세요.
+
+장치 연결 이후, UI 프로그램을 통하여 Setup > Interface 에서 외부 F/T 센서를 Robotous RFT806A 로 설정합니다.
+
+[그림]
+
+설정 완료 후, 시스템을 재부팅 합니다. 하드웨어 결선과 소프트웨어 설정이 잘 되어 있다면, Make 페이지 하단에서 센서 값 확인이 가능합니다.
+
+[그림]
+
+수신된 센서 값을 이용하여 각종 판단에 사용하거나, 힘 제어 등에서 사용할 수 있습니다.
+
+아래의 스크린샷은 힘 제어 화면의 일부 입니다.
+
+[그림]
+
+예제 5015
+
+## 1. 따라 하기: FT 센서 연결하고 값 확인하기
+
+**사용 기능:** Set-up, FT Sensor
+
+힘 제어를 사용하려면 먼저 외부 FT 센서가 필요합니다. 센서를 연결하고, 로봇 화면에서 힘 값이 보이는지 확인합니다.
+
+### 1.1 센서 연결하고 선택하기
+
+1. 사용할 센서의 핀맵을 확인하여 배선하신 후, 아래 그림에 표시된 포트에 연결합니다.
+
+[그림: FT 센서를 연결하는 포트]
+
+2. 사용중인 센서를 선택한 후, 하단의 [저장] 버튼을 클릭합니다.
+
+[그림: System 화면의 외부 F/T 센서 목록과 저장 버튼]
+
+3. 설정이 저장되면 로봇 팔의 전원을 먼저 차단한 후, 컨트롤 박스의 전원을 차단합니다. 이후 시스템을 재부팅하여 변경된 설정을 적용합니다.
+
+### 1.2 ROBOTOUS, AIDIN 제품의 추가 설정
+
+사용 중인 FT 센서가 **ROBOTOUS** 또는 **AIDIN** 제품인 경우, 아래 경로에서 사용자 명령을 입력해야 합니다.
+
+경로: [Make] → [유틸리티] > [기능 목록: 관절 정보] → [사용자 명령 입력]
+
+[그림: 유틸리티 아이콘]
+
+[그림: 유틸리티 창의 ① 기능 목록, ② 사용자 명령 입력, ③ 전송 버튼]
+
+제품에 따라 아래 명령어를 입력한 후 전송합니다.
+
+- ROBOTOUS 제품 : **ROBOTOUS_ID_SETTING()**
+- AIDIN제품: **AIDIN_ID_SETTING()**
+
+명령어 전송이 완료되면 전체 시스템을 재부팅합니다.
+
+### 1.3 힘과 토크 값 확인하기
+
+제품 설정이 완료되면 하단에 표시되는 Fx, Fy, Fz, Mx, My, Mz 값을 확인할 수 있습니다.
+
+[그림: 화면 오른쪽 아래의 Fx, Fy, Fz, Mx, My, Mz 값]
+
+- **Fx, Fy, Fz** : 각 축 방향의 힘(Force) 값
+- **Mx, My, Mz** : 각 축 방향의 토크(Moment) 값
+
+힘의 단위는 **N**, 토크의 단위는 **Nm**입니다.
+
+### 1.4 센서 초기화하기
+
+화면 우측의 [설정]을 통해 외부 FT 센서 초기화 및 고급 설정을 수행할 수 있습니다.
+
+[그림: 설정 아이콘]
+
+[그림: 외부 F/T 센서의 현재 신호를 보여 주는 설정 창]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/ft_sensor)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_icevan
+15.5 Icevan
+
+# Rainbow x Icevan v1.1
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_icevan_items/configuration_and_setting
+15.5.1 구성 기초
+
+# 구성 기초
+
+[그림]
+
+- 상용 USB-RS232 (USB-serial) 장치를 RB 의 컨트롤 박스에 연결
+- Icevan 장비와 통신 선은 cross 연결 / Gnd (그라운드)는 통일
+- Icevan 장비는 Serial 통신 속도로, Baud rate 9600 bps 를 사용하기 때문에, 레인보우 컨트롤 박스도 이에 맞게 설정.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_icevan_items/variable_description
+15.5.2 변수 설명
+
+# 변수 설명
+
+[경고]
+- 아래 표에서 노란색 영역의 정보는 Icevan (제빙기)가 전송하는 정보입니다.
+- 노란색 영역 변수에 저장된 값들은 제빙기가 통신을 통해 레인보우로 전송하는 정보를 변수에 담아두는 것이며, 레인보우 시스템에서는 별도의 조작을 하지 않는 변수들 입니다.
+:::
+
+| 변수 명 | 설명 | Icevan 매뉴얼 참조 |
+| ICE_INFO_CONNECTED | 제빙기와 통신 중인지 여부 |  |
+| ICE_INFO_REQUESTING | *RB 개발자용 |  |
+| ICE_INFO_USING | *RB 개발자용 |  |
+| ICE_INFO_VECSIZE | *RB 개발자용 |  |
+| ICE_INFO_MODE_COMM | 1:통신모드 / 0:일반모드 | 1장 |
+| ICE_INFO_MODE_CUP | 1:컵 이탈 무시 / 0:컵 이탈시 출빙 중지 | 1장 |
+| ICE_INFO_TIME_ICE | 마지막 출빙 시간 |  |
+| ICE_INFO_TIME_WATER | 마지막 출수 시간 |  |
+| ICE_INFO_AMBI_LOW | 주변온도 설정 값 하단 | 4장 |
+| ICE_INFO_AMBI_HIGH | 주변온도 설정 값 상단 | 4장 |
+| ICE_INFO_TEMP_AMBI | 온도 정보 : 주변 | 5장 |
+| ICE_INFO_TEMP_EVAPO | 온도 정보 : Evaporator | 5-1장 |
+| ICE_INFO_TEMP_CONDEN | 온도 정보 : Condensor | 5-1 장 |
+| ICE_STATE_LAST_ICE_NO | 직전출빙에서 얼음 미감지된 경우 | 무시하라 되어 있음 |
+| ICE_STATE_LAST_ICE_YES | 직전출빙에서 얼음 감지된 경우 | 무시하라 되어 있음 |
+| ICE_STATE_COMP_WORK | 콤프레서 작동 여부 (작동 중이면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_MOTOR_WORK | 기어모터 작동 여부 (작동 중이면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_OUT_SOL | 출빙 SOL 감지 (감지되면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_CUP_LEVEL | 컵 레버 감지 (감지되면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_COMM_MODE | 통신 모드 면 1 | 페이지 3 위쪽 표 |
+| ICE_STATE_FULL_ICE | 얼음이 만빙 (가득이면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_ERR_1 | *RB 개발자용 |  |
+| ICE_STATE_ERR_2 | *RB 개발자용 |  |
+| ICE_STATE_ERR_3 | *RB 개발자용 |  |
+| ICE_STATE_ERR_4 | *RB 개발자용 |  |
+| ICE_STATE_ERR_CODE | 에러코드 (0 이 정상) | 페이지 3 아래 표 |
+| ICE_STATE_RD | "1" 출빙명령대기 / "0" 출빙완료 or 타임아웃 | 페이지 3 중간 표 |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_icevan_items/function_description
+15.5.3 함수 설명
+
+# 함수 설명
+
+## 1. icevan_update_start(#)
+
+- icevan_update_start(#)
+
+제빙기에게 상태/설정 정보 요청 시작
+
+Input : 1 또는 0
+
+> 1: 데이터 요청 시작
+
+> 0: 데이터 요청 종료
+
+Example :
+
+  ```
+  icevan_update_start(1)
+  ```
+
+## 2. icevan_set_mode(#, #)
+
+- icevan_set_mode(#, #)
+
+제빙기의 동작 모드를 선택 (제빙기 매뉴얼 1장 참조)
+
+Input :
+
+> 첫번 째 인자:
+
+> 1: 통신 모드 (RS232 통신에 의한 제어)
+
+> 0: 일반 모드 (일반 모드로 동작)
+
+> 두번째 인자:
+
+> 1: 컵 이탈 무시 (컵 이탈시에도 설정시간 동안 출빙)
+
+> 0: 컵 이탈시 출빙 중지
+
+Example :
+
+  ```
+  icevan_set_mode(1, 1) # 제빙기의 동작 모드를 통신 모드로 설정
+  ```
+
+## 3. icevan_set_timeout(#)
+
+- icevan_set_timeout(#)
+
+얼음 투출 타임아웃 설정(얼음을 빼가지 않았을 때 타임아웃) (제빙기 매뉴얼 6장 참조)
+
+Input :
+
+> 초 단위 시간
+
+Example :
+
+  ```
+  icevan_set_timeout(600)
+  ```
+
+## 4. icevan_set_airtemp(#, #)
+
+- icevan_set_airtemp(#, #)
+
+분위기 설정값 쓰기, 저온&고온 (제빙기 매뉴얼 8장 참조)
+
+Input :
+
+> 첫번째 인자 : 저온 값 (0~10)
+
+> 두번째 인자 : 고온 값 (40~70)
+
+Example :
+
+  ```
+  icevan_set_airtemp(5, 65)
+  ```
+
+## 5. icevan_out(#, #)
+
+- icevan_out(#, #)
+
+가장 핵심 함수. 얼음 / 물 뽑기 함수(제빙기 매뉴얼 2장 참조)
+
+Input :
+
+> 첫번째 인자 : 얼음을 뽑을 시간 (초)
+
+> 두번째 인자 : 물을 뽑을 시간 (초)
+
+Example :
+
+  ```
+  icevan_out(5.7, 0) # 얼음은 5.7 초 물은 0 초 뽑기
+  ```
+
+## 6. icevan_reset()
+
+- icevan_reset()
+
+제빙기 리셋(제빙기 매뉴얼 7장 참조)
+
+Input :
+
+> 없음
+
+Example :
+
+  ```
+  icevan_reset()
+  ```
+
+## 7. icevan_clear()
+
+- icevan_clear()
+
+정보 클리어 (아이스 반 측 설명으로, 이 함수는 존재 하지만 작동하지 않는다고 함.)
+
+Input :
+
+> 없음
+
+Example :
+
+  ```
+  icevan_clear()
+  ```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/plc_connectivity
+15.6 PLC/HMI 통신 연결
+
+# PLC/HMI 통신 연결 가이드 v3.2

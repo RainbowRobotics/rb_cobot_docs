@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/arm-sag
+
+# 전원 차단 시 로봇 팔 처짐
+
+전원을 끄면 로봇 팔(관절)이 아래로 처지는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 전원을 끈 방법
+
+전원을 어떤 방법으로 껐는지 확인합니다.
+
+각 관절에는 전원이 차단되면 축을 잡아 주는 기계식 브레이크가 있습니다.
+
+### 컨트롤 박스를 바로 끄거나 비상정지를 누른 경우
+
+브레이크가 잠기기 전까지 팔이 조금 움직일 수 있습니다.
+
+1. RB UI 오른쪽 위의 연결 아이콘을 누릅니다.
+
+[그림: 오른쪽 위 연결 아이콘을 누릅니다.]
+
+2. Powerdown을 눌러 로봇 팔 전원을 먼저 끕니다. 브레이크가 잠기는 소리가 차례로 납니다.
+
+[그림: Powerdown을 누르면 관절 브레이크가 잠깁니다.]
+
+3. 컨트롤 박스 위쪽 전원 버튼을 3초 이상 길게 누릅니다.
+
+[그림: 컨트롤 박스 위쪽 전원 버튼을 3초 이상 누릅니다.]
+
+4. 컨트롤 박스 아래쪽 전원 스위치를 끕니다.
+
+[그림: 컨트롤 박스 아래쪽 전원 스위치를 끕니다.]
+
+관련 매뉴얼: [로봇 운용하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/start_user_guide_items/operating_the_robot), [기계식 브레이크](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/brake_system)
+
+### 외부 프로그램의 명령으로 끈 경우
+
+전원을 끄는 순서가 원인일 수 있습니다.
+
+1. RB UI에서 Powerdown으로 꺼 봅니다.
+2. UI로 껐을 때 처지지 않으면 외부 프로그램이 전원을 끄는 순서를 확인합니다.
+
+### RB UI에서 로봇 팔 전원을 먼저 끈 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 팔이 처진 뒤의 움직임
+
+팔이 처진 뒤 그 자리에 멈춰 있는지 봅니다.
+
+### 조금 움직이고 바로 멈추는 경우
+
+브레이크가 잠기는 동안의 움직임일 수 있습니다.
+
+1. 위치가 틀어지지 않는다면 그대로 사용할 수 있습니다.
+2. 처지는 폭이 점점 커지면 구매하신 대리점에 AS를 접수해 주세요.
+
+### 크게 내려가거나 계속 밀리는 경우
+
+브레이크 점검이 필요할 수 있습니다.
+
+사용을 멈추고 팔 아래에 사람이 들어가지 않게 해 주세요. 영상은 팔에서 떨어져서, 처지는 모습과 소리가 함께 담기도록 찍어 주세요. 티칭한 위치가 틀어졌다면 함께 알려 주세요. 시리얼 번호도 함께 적어 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#arm-drop-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

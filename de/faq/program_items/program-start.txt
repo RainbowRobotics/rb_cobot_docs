@@ -1,0 +1,76 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-start
+
+# Programm läuft nicht
+
+Ein Programm läuft nicht. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Meldung „Parsing Error“
+
+Sehen Sie nach, ob in der RB UI die Meldung „Parsing Error“ erscheint.
+
+### Wenn die Meldung erscheint
+
+Möglicherweise liegt ein Problem in der Programmdatei oder in ihrer Syntax vor.
+
+1. Prüfen Sie, dass keine vom Programm aufgerufene Unterprogrammdatei fehlt.
+2. Prüfen Sie bei Befehlen, die eine Datei lesen, ob der Dateiname in doppelten Anführungszeichen steht.
+3. Prüfen Sie, dass kein Variablenname mit einer Zahl beginnt.
+4. Wurde die Datei auf einem anderen Tablet erstellt, prüfen Sie, ob die UI-Versionen gleich sind.
+
+### Wenn die Meldung nicht erscheint
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. LEDs am Roboterarm
+
+Sehen Sie nach, ob alle drei LEDs am Roboterarm leuchten oder blinken.
+
+### Wenn nur zwei leuchten
+
+Der Roboter ist möglicherweise im Simulationsmodus, sodass sich der reale Roboter nicht bewegt.
+
+1. Stellen Sie sicher, dass sich niemand in der Nähe des Roboters befindet.
+
+2. Drücken Sie oben auf dem Bildschirm der RB UI auf Real Robot und bestätigen Sie.
+
+[Abbildung: Wechseln Sie oben auf dem Bildschirm zwischen Simulation und Real Robot.]
+
+3. Prüfen Sie, ob alle drei LEDs leuchten.
+
+[Abbildung: Drei LEDs am Roboterarm]
+
+Zugehörige Handbuchseiten: [LED-Status des Roboterarms](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/product_introduction/robot_arm_items/robot_arm_led_status)
+
+### Wenn nur eine oder keine leuchtet
+
+Siehe [Roboterarm lässt sich nicht aktivieren (A-Codes)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/no-activation).
+
+### Wenn alle drei leuchten oder blinken
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Speed-Bar
+
+Sehen Sie nach, ob die Speed-Bar unten auf dem Bildschirm der RB UI auf 0 steht.
+
+### Wenn sie auf 0 steht
+
+Der Roboter bewegt sich nicht, weil die Geschwindigkeit 0 ist.
+
+1. Erhöhen Sie die Speed-Bar langsam.
+
+[Abbildung: Bildschirm Make. Die Speed-Bar befindet sich unten rechts.]
+
+2. Springt sie beim Loslassen auf 0 zurück, schalten Sie „Activate Safety Slider“ unter Setup > Interface aus.
+
+[Abbildung: Sicherheitsschieberegler unter Setup > Interface (Nr. 2)]
+
+Zugehörige Handbuchseiten: [Einstellungen von Interface](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface_items/general_setting)
+
+### Wenn sie nicht auf 0 steht
+
+Siehe [Programm stoppt während der Ausführung](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-stop).
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#program-not-running-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

@@ -1,0 +1,73 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/execute_modbus_comm
+
+# Cómo ejecutar un programa mediante comunicación Modbus v6.5
+
+| Dirección de Word |
+| Dirección | Función | Lectura | Escritura | Comentarios |
+| 50 | Robot activado (Is Robot Activated) | O | X | 0 or 1 |
+| 51 | Modo Real (Is Real-mode) | O | X | 0 or 1 |
+| 52 | Colisión detectada (Is Collision Detected) | O | X | 0 or 1 |
+| 53 | Alimentación del brazo robótico conectada | O | X | 0 or 1 |
+| 54 | Modo de guiado manual | O | X | 0 or 1 |
+| 55 | Robot en movimiento | O | X | 0 or 1 |
+| 56 | Estado de pausa | O | X | 0 or 1 |
+| 57 | Consola de enseñanza conectada | O | X | 0 or 1 |
+| 58 | Programa en ejecución (Is Program Run) | O | X | 0 or 1 |
+| 59 | Modo No-Arc activado | O | X | 0 or 1 |
+| 60 | Botón de parada de emergencia liberado | O | X | 0 or 1 |
+| 61 | Primera ejecución del programa | O | X | 0 or 1 |
+
+[ Estado del brazo robótico ]
+
+| Dirección de Word |
+| Dirección | Función | Lectura | Escritura | Comentarios |
+| 100 | Comando: iniciar el programa una vez | O | O | El comando se ejecuta en el flanco ascendente |
+| 101 | Comando: iniciar el programa en repetición | O | O | El comando se ejecuta en el flanco ascendente |
+| 102 | Comando: poner en pausa el programa | O | O | El comando se ejecuta en el flanco ascendente |
+| 103 | Comando: detener el programa | O | O | El comando se ejecuta en el flanco ascendente |
+| 104 | Comando: reanudar tras una pausa | O | O | El comando se ejecuta en el flanco ascendente |
+| 105 | Comando: reanudar tras una colisión | O | O | El comando se ejecuta en el flanco ascendente |
+| 106 | Comando: cargar el programa predeterminado | O | O | El comando se ejecuta en el flanco ascendente |
+| 107 | Comando: activar el brazo robótico | O | O | El comando se ejecuta en el flanco ascendente |
+| 108 | Comando: cambiar al modo Real | O | O | El comando se ejecuta en el flanco ascendente |
+| 109 | Comando: apagar el brazo robótico | O | O | El comando se ejecuta en el flanco ascendente |
+
+[ Comandos básicos para el manejo del brazo robótico ]
+
+1. Activación del brazo robótico
+
+- Dirección Modbus 107 (activar el brazo robótico) Escritura
+
+     ⇒ Dirección Modbus 50 (robot activado) Lectura
+
+2. Cambio al modo Real
+
+- Dirección Modbus 108 (cambiar al modo Real) Escritura
+
+     ⇒ Dirección Modbus 51 (modo Real) Lectura
+
+3. Inicio del programa
+
+- Dirección Modbus 100 (iniciar el programa una vez) Escritura (si se ejecuta el programa una sola vez)
+
+     ⇒ Dirección Modbus 58 (programa en ejecución) Lectura
+- Dirección Modbus 101 (iniciar el programa en repetición) Escritura (si se ejecuta el programa repetidamente)
+
+     ⇒ Dirección Modbus 58 (programa en ejecución) Lectura
+
+4. Parada del programa
+
+- Dirección Modbus 103 (detener el programa) Escritura
+
+     ⇒ Dirección Modbus 58 (programa en ejecución) Lectura
+
+5. Apagado del brazo robótico
+
+- Dirección Modbus 109 (apagar el brazo robótico) Escritura
+
+     ⇒ Dirección Modbus 50 (robot activado) Lectura
+
+[PELIGRO]
+Para escribir en las direcciones 100 a 109, debe escribirse el mismo valor que la dirección.
+
+Para volver a escribir un comando que ya se ha escrito, primero debe sobrescribirse con un valor diferente antes de enviarlo.

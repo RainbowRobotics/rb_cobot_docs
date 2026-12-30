@@ -1,0 +1,135 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/welding_items/weaving2_function
+
+# Weaving2 Function
+
+[Figure]
+
+[Figure]
+
+The difference between weaving and weaving 2 is that in the case of weaving, the surface to be welded and the surface to be welded are set as set points, and weaving 2 implements weaving motion based on the frame of the TCP.
+
+## 1. Details
+
+### 1.1 Difference between Weaving and Weaving2
+
+The difference between Weaving and Weaving2 is the reference used to create the weaving path.
+
+- Weaving creates the weaving path with the surface of the welding object set as the reference point (Set Point).
+- Weaving2 creates the weaving path based on the TCP coordinate system.
+
+Therefore, you must set the TCP correctly before using Weaving2.
+
+### 1.2 Weaving width and speed
+
+[Figure: L1, L2, Vel 1 and Vel 2 in the Weaving2 settings window]
+
+- **Trapezoidal**: Creates a trapezoidal weaving trajectory. (It is used most often to make general weld bead shapes.)
+- **L1(mm)**: Amplitude upward from the weaving center line. The larger the value, the wider the weaving.
+- **L2(mm)**: Amplitude downward from the weaving center line. The larger the value, the wider the weaving.
+If L1 and L2 are different, asymmetric weaving is created.
+- **Vel 1(mm/s)**: Speed of the upward section. The larger the value, the higher the weaving frequency.
+- **Vel 2(mm/s)**: Speed of the downward section. The larger the value, the higher the weaving frequency.
+If Vel1 and Vel2 are different, asymmetric weaving is created.
+
+### 1.3 Weaving time
+
+[Figure: ΔT1 ~ ΔT4 in the Weaving2 settings window]
+
+- **△T1(sec)**: Dwell time at the top. (The time the torch stays at the top.)
+- **△T2(sec)**: Transition time from the top to the bottom.
+- **△T3(sec)**: Dwell time at the bottom.
+- **△T4(sec)**: Transition time from the bottom to the top.
+
+[Figure: Weaving shapes with the time set to +0.1s (left) and -0.1s (right)]
+
+If you enter a negative value in ΔT1 ~ ΔT4, the robot does not move forward in that section and stays stopped for the set time.
+
+### 1.4 Weaving size and shape
+
+[Figure: Scale, Offset, Bending and Swing in the Weaving2 settings window]
+
+- **Scale**: Ratio of the whole weaving size.
+100 = original size / 50 = half size / 200 = double size
+- **Offset(mm)**: Moves the weaving center line itself. Use it to fine-tune the position of the weld bead. (It cannot exceed the maximum amplitude (L1, L2).)
+- **Bending**: Bends the weaving trajectory toward the inside of the welding surface.
+- **Swing**: Rotates the weaving angle of the torch.
+
+[Figure: Before and after applying Swing (left) and before and after applying Bending (right)]
+
+### 1.5 Axes and angles
+
+[Figure: From Torch Axis to Distortion in the Weaving2 settings window]
+
+- **Torch Axis**: Specifies the TCP axis used as the torch direction.
+- **Weaving Axis**: The axis on which the actual weaving occurs.
+- **Tilt(deg)**: Adds a tilt angle based on the torch axis.
+- **Rotation(deg)**: Rotation angle based on the direction of travel.
+- **Distortion(deg)**: Twists the weaving axis to create asymmetric weaving.
+
+### 1.6 Weaving plane
+
+[Figure: Weaving Plane, Drag Rate and User Euler Ang in the Weaving2 settings window]
+
+- **Weaving Plane**
+- Real time TCP based: Creates the weaving plane based on the current TCP orientation. It is mainly used when weaving must follow the direction of the welding torch.
+- Trajectory based: Creates the plane based on the trajectory of the robot. It is mainly used when a constant weaving width must be kept along a straight or curved path.
+- **Drag Rate(%)**: Corrects the distortion of the weaving trajectory caused by the travel speed of the robot.
+- **User Euler Ang**: The Euler angles entered are converted internally to a Rotation Matrix and used to calculate the weaving plane.
+**When you use this function, Tilt, Rotation and Distortion must all be 0.**
+
+Example 5014
+
+## 2. Try it: Set the TCP and create a weld path with Weaving2
+
+**Features used:** Make › Setting › Auto TCP, TCP Orientation Change (Frame), Weaving2
+
+As explained above, Weaving2 moves based on the TCP coordinate system. So set the TCP first, then create the program.
+
+### 2.1 TCP setting order
+
+[Figure: ① Auto TCP window and ② TCP Orientation Change (Frame) window]
+
+1. Set the TCP position based on the tip of the torch.
+2. Set the TCP orientation to the same direction as the Base coordinate system.
+
+CAUTION
+
+If the position or orientation of the TCP is not set correctly, a weaving path different from the intended direction may be created.
+
+### 2.2 Set the TCP position
+
+1. Select [Setting] → [Auto TCP] on the right of the [Make] screen.
+
+[Figure: Auto TCP window]
+
+2. Fix the pointed object used as the TCP reference point so that it does not move.
+3. Move the robot to touch the same point 4 times in total, each time in a different posture, and get the postures.
+
+[Figure: Torch tip touching the pointed object in different postures]
+
+4. When the 4 points have been measured, the auto TCP position is calculated and applied.
+
+### 2.3 Set the TCP orientation
+
+[Figure: TCP Orientation Change (Frame) window (left) and the torch standing straight (right)]
+
+Before changing the TCP orientation, align the TCP posture so that the torch direction matches the Z-axis direction of the Base coordinate system.
+
+[Figure: TCP Orientation Change (Frame) window (left), and the TCP coordinate system before (center) and after (right) applying it]
+
+The right side of the figure above is an example with the direction of the TCP coordinate system set the same as the Base coordinate system.
+
+### 2.4 Create the program
+
+[Figure: Set command that lowers the speed (left) and example Weaving2 parameter values (right)]
+
+- Lower the robot speed sufficiently before running the welding function. (Left of the figure above)
+- The right side of the figure above shows example Weaving2 parameter values.
+
+### 2.5 Run and check
+
+[Figure: Welding object and weaving direction]
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/weaving2).

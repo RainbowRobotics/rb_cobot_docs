@@ -1,0 +1,1325 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/conveyor_function
+8.2.6 컨베이어(Conveyor) 기능
+
+# 컨베이어(Conveyor) 기능
+
+[그림]
+
+컨베이어 추적 기능입니다. 컨베이어 속도와 방향에 관한 설정을 하면 컨베이어 기능의 하위 동작 (동작L, 동작PB, 원 동작 등)은 컨베이어 흐름에 더해집니다.
+
+동작J, 동작JB등 동작J계열의 동작은 컨베이어의 하위 동작에 넣지 못합니다. 동작L, 동작PB(구 동작LB), 동작JL, 동작ITPL, 원 동작만 지원됩니다.
+
+컨베이어 기능을 프로그램 Tree에 추가하고, 이 기능을 클릭하여 옵션을 보면 아래와 같습니다.
+
+[그림]
+
+1. 컨베이어의 형태와 속도, 트래킹 대상 등을 설정합니다.
+2. 컨베이어 진행 방향에 대한 벡터입니다(x,y,z 값은 로봇 팔 베이스 좌표계 기준).
+
+이를 바탕으로 프로그램을 구성하면 아래와 같습니다.
+
+[그림]
+
+## 1. 세부 설명
+
+### 1.1 아이콘과 배선
+
+[Conveyor]는 산업 현장에서 흔히 사용되는 기능으로, 컨베이어 벨트의 이동에 맞추어 로봇 팔이 동기화되어 동작하는 기능입니다.
+
+본 매뉴얼은 컨베이어 기능을 사용할 때의 기본적인 위치 동기화 방법에 대해 설명합니다.
+
+[그림: Conveyor 아이콘]
+
+[그림: 프로그램 트리에 추가된 Conveyor]
+
+[그림: 전원, 엔코더, 풀업 저항의 배선 위치]
+
+- 입력 전압 : 24V
+- 엔코더 전압 : 5V
+- EA, EB(TTL) : 엔코더가 오픈 컬렉터 타입인 경우, 풀업 저항 약 4.7kΩ(5V-EA, 5V-EB)을 구성해야 합니다.
+
+### 1.2 이동 거리와 엔코더 값 확인하기
+
+[그림: 양 끝에 위치를 표시한 컨베이어]
+
+컨베이어를 사용하기 위한 초기 설정은 위 그림과 같습니다. 임의의 위치를 표시합니다.
+
+[그림: 자로 측정한 컨베이어 벨트의 길이]
+
+당사에서 보유한 컨베이어 벨트의 길이는 그림과 같이 약 480mm입니다.
+
+[그림: 컨베이어 이동 전후의 SD_CONV_POS_TICK 값]
+
+위 그림의 왼쪽과 같이 컨베이어 벨트의 위치(약 480mm)를 맞추면,  'SD_CONV_POS_TICK' 변수를 통해 이동한 거리와 대응되는 엔코더 펄스 값을 확인할 수 있습니다.
+
+컨베이어 벨트를 480mm 이동시키면 약 162284.0 펄스가 측정됩니다.
+
+### 1.3 Conveyor 설정 창
+
+[그림: Conveyor 설정 창의 Type, Resolution, Direction 항목]
+
+- 'Type'을 Linear로, 'Tracking Type'을 Encoder Pos로 설정합니다.
+
+'Resolution'을 480mm / 162284tick으로 나누면 0.00295777777mm/tick이 됩니다.
+- 해당 값을 입력합니다. 마지막으로 'Direction'은 로봇 Base 좌표계를 기준으로 설정합니다.
+- 그림과 같이 X에 1을 입력하면, 컨베이어가 이동할 때 로봇 팔이 X축 방향으로 이동합니다.
+- X와 Y 축에 각각 1을 입력하면, 로봇은 대각선 방향으로 이동합니다.
+- 'Resolution'의 의미는 컨베이어 벨트가 이동할 때 발생하는 펄스 수 대비 이동 거리입니다.
+
+예제 1022
+
+## 2. 따라 하기: 컨베이어를 따라 움직이기
+
+위에서 구한 Resolution과 Direction 값을 넣고, 로봇이 컨베이어와 함께 움직이는 프로그램을 만들어 봅니다.
+
+### 2.1 프로그램 만들기
+
+[그림: Repeat 안에 Conveyor를 넣고 모니터링을 추가한 프로그램]
+
+Conveyor를 무한 'Repeat' 안에 삽입하고, 'Wait'을 10초로 입력합니다.
+
+모니터링 기능에 'SD_CONV_POS_TICK'을 입력하여 엔코더 값을 실시간으로 확인합니다.
+
+[NOTE]
+Conveyor에서는 MoveL만 사용해야 합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: Conveyor 사용법 영상 1]
+
+[그림: Conveyor 사용법 영상 2]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/conveyor)에서 볼 수 있습니다.
+
+예제 3001
+
+## 3. 따라 하기: 용접 중 TCP 위치 실시간으로 보정하기 (Imaginary Conveyor)
+
+실제 컨베이어가 없어도, 컨베이어처럼 로봇의 동작에 변위를 더할 수 있습니다. 단순 이동에서 시작해 아크 용접, 실시간 보정을 하나씩 더해 갑니다.
+
+**사용 기능:** Socket Communication / Script / Move L
+
+### 3.1 예제 1: 단순 이동
+
+아래의 예제 프로그램은 세 가지 동작으로 구성되어 있습니다.
+
+Home 위치에서 MoveJ를 사용하여 {500, 100, 0} 위치로 이동한 후, MoveL을 사용하여 {500, 400, 0} 위치로 이동합니다.
+
+마지막으로 MoveJ를 사용하여 Home 위치로 다시 이동합니다.
+
+이 프로그램을 실행하면 아래의 두 번째 그림과 같은 궤적이 생성됩니다.
+
+[그림: 예제 1: 단순 이동 화면]
+
+[그림: 예제 1: 단순 이동 화면]
+
+### 3.2 예제 2: 이동 + 아크 용접
+
+이전 예제 1의 직선 이동(MoveL) 구간이 용접 구간이라고 가정합니다.
+
+다음과 같이 [MoveL] 명령 앞뒤에 [Arc Welding] 명령을 배치합니다.
+
+이 구간에서 용접이 수행되며, 로봇은 {500,100,0}에서 {500,400,0}까지 10 mm/s 속도로 이동합니다.
+
+[그림: 예제 2: 이동 + 아크 용접 화면]
+
+[그림: 예제 2: 이동 + 아크 용접 화면]
+
+### 3.3 예제 3: 이동 + 아크 용접 + Imaginary Conveyor
+
+아래 개념도와 같이 외부 비전 센서나 전류 센서를 통해 로봇 TCP 위치를 실시간으로 보정하는 예를 가정해 보겠습니다.
+
+예를 들어 레이저 측정 시스템을 이용하여 TCP 위치를 보정하거나, Arc-sensing을 통해 TCP 위치를 보정하는 경우가 있습니다.
+
+[그림: 예제 3: 이동 + 아크 용접 + Imaginary Conveyor 화면]
+
+이 기능을 구현하기 위해서는 다음 세 가지 스크립트 명령이 필요합니다.
+
+- **icv_on()** : Imaginary Conveyor 모드를 시작합니다.
+- **icv_off()** : Imaginary Conveyor 모드를 중지/종료합니다.
+- **icv_set(#0, #1, #2, #3, #4)** : 현재 TCP 위치 기준으로 변위를 설정합니다.
+#0 = 목표 변위를 반영하는 시간 (단위: 초, 0~20)
+#1 = Frame (0~4, 0=Global Frame, 1=Tool Frame, 2~4: User Coordinate)
+#2 = X value (mm)
+#3 = Y value (mm)
+#4 = Z value (mm)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7)** : #5~#7 : RxRyRz Euler 각도 (deg)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7, #8)** : #8 : Relative Mode 또는 Absolute Mode
+
+Imaginary-Conveyor 모드는 icv_on() 함수가 호출되는 순간부터 icv_off()가 호출될 때까지 동작합니다.
+
+이 구간 동안 icv_set(~) 함수를 통해 TCP 위치 값을 실시간으로 변경할 수 있습니다.
+
+[그림: 예제 3: 이동 + 아크 용접 + Imaginary Conveyor 화면]
+
+위 예제 2에 Imaginary Conveyor 관련 기능을 추가하면 다음과 같습니다.
+
+[그림: 예제 3: 이동 + 아크 용접 + Imaginary Conveyor 화면]
+
+[MoveL] 구간의 동작을 YZ 평면에서 보면 다음과 같습니다.
+
+[그림: 예제 3: 이동 + 아크 용접 + Imaginary Conveyor 화면]
+
+icv_set (1.5, 0, 0, 0, 5) 명령은 Global Frame 기준으로 X, Y, Z 방향에서 (0, 0, 5) mm 만큼 TCP 궤적을 기존 궤적에서 변경하는 명령입니다. 이때 변경에 적용되는 시간은 1.5초로 설정되어 있습니다.
+
+Imaginary-Conveyor 구간에서 icv_set(~) 함수가 추가로 호출되지 않으면 동작은 원래 목표 위치(Original Target Z = 0mm)에서 종료됩니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_imaginary_conveyor)에서 볼 수 있습니다.
+
+예제 5005
+
+## 4. 따라 하기: 움직이는 컨베이어에서 제품 집기
+
+앞에서 확인한 컨베이어 추적을 실제 작업에 적용합니다. 센서로 제품을 감지한 뒤, 컨베이어를 멈추지 않고 제품을 집는 프로그램입니다.
+
+### 4.1 시스템 구성
+
+- 컨베이어 트래킹 시스템을 이용하여 제품을 픽업하는 시스템입니다.
+- 비전 없이 일정하게 제품을 픽업하기 위해 기계식 가이드가 필요합니다.
+- 컨베이어 및 기계식 스토퍼를 정지하지 않고 연속 운전이 가능합니다.
+
+[그림: 로봇, 컨베이어, 센서, 제품을 정렬하는 가이드의 배치]
+
+[그림: Conveyor 설정 창에서 컨베이어 속도와 방향을 입력하는 화면]
+
+- **Tracking Type**: Constant Vel, Encoder Pos, Encoder Vel 중에서 선택합니다. 이 예제는 Encoder Pos를 사용합니다.
+- **Resolution**: 컨베이어 속도 설정
+- **Direction**: 컨베이어 방향을 로봇 좌표계 방향과 동기화합니다.
+
+### 4.2 예제 프로그램
+
+[그림: 컨베이어 추적으로 제품을 집어 옮기는 프로그램]
+
+- **Wait → Exit (And) 0=H**: 센서에 의해 제품이 감지될 때까지 대기합니다.
+- **Wait → 2.0 sec**: 제품이 작업 가능 영역에 도달할 때까지 대기합니다.
+- **Conveyor → linear EncPos**: 컨베이어 트래킹 시스템을 활성화합니다.
+- **Move L**: 제품을 픽업하기 위해 하강합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/conveyor_tracking)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/replay_function
+8.2.7 리플레이(Replay) 기능
+
+# 리플레이(Replay) 기능
+
+[그림]
+
+[그림]
+
+녹화된 티칭 모션을 재생하기 위한 기능입니다. 동작 녹화는 Make 페이지의 설정에서 수행합니다. 녹화된 모션의 이름과 동작 속도/속성을 선택하면, 녹화된 모션을 다시 재생합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/manual_direct_teaching_manual_d_function
+8.2.8 수동조작(Manual.D) 기능
+
+# 수동조작(Manual.D) 기능
+
+[그림]
+
+[그림]
+
+프로그램 실행 도중 직접 교시 기능을 사용할 가능하게 하는 기능입니다.
+
+구간 직접 교시 켜기를 할 경우 수동 조작 명령 실행 시 프로그램은 일시 정지되며, 아래 그림과 같은 팝업 창이 화면에 나오게 됩니다.
+
+[그림]
+
+팝업 창에서 4개의 기능을 선택할 수 있습니다.
+
+1. 프로그램이 일시 정지된 상태에서 직접 교시 기능을 사용.
+2. ①에서 직접 교시 기능을 사용했을 경우, 직접 교시 기능을 끄고 프로그램을 재개.
+3. 수동 조작 기능을 무시하고 프로그램을 재개.
+4. 프로그램을 종료.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control
+8.3 흐름제어 기능
+
+# 흐름제어 기능
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/folder_function
+8.3.1 폴더(Folder) 기능
+
+# 폴더(Folder) 기능
+
+[그림]
+
+작성된 프로그램 명령들을 폴더의 하위항목으로 묶어서 모듈로 관리할 수 있도록 도와주는 폴더 기능입니다.
+
+폴더 기능 마다 이름을 다르게 부여하여 관리를 도와주는 도구입니다.
+
+프로그램 Tree에 Folder 기능을 추가하고, 하위 항목에 다양한 기능을 아래와 같이 넣을 수 있습니다.
+
+[그림]
+
+여기서 Folder의 이름을 변경하고 싶다면 Folder 아이콘을 클릭하여 이름을 변경합니다.
+
+[그림]
+
+이름 변경 후, Tree 상에서 변경된 이름의 폴더를 볼 수 있습니다.
+
+[그림]
+
+Finish at 기능을 사용할 수 있습니다. Finish at 기능은 필수 입력 항목이 아니며, Finish at 기능을 사용하지 않는다면 Text 기능과 같이 프로그램의 기능에는 영향을 미치지 않습니다.
+
+티칭 시 기능의 모듈 별 관리, 묶음 관리 등을 도와주는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/debug_function
+8.3.2 디버그(Debug) 기능
+
+# 디버그(Debug) 기능
+
+[그림]
+
+내부 값 디버깅을 위한 디버그 기능입니다. 원하는 변수 값이나 내부 파라미터를 요청하면 팝업 형식으로 해당 값을 확인할 수 있습니다.
+
+디버그 기능은 내부의 변수를 관찰하기 위한 기능입니다. 주로 프로그램 티칭/개발시에 프로그램에서 사용중인 변수 값을 확인하는 용도로 사용됩니다.
+
+[그림]
+
+디버그 기능을 프로그램 Tree에 추가한 후, 디버그를 클릭하여 보면 위와 같은 팝업 창이 뜹니다.
+
+변수 이름(Name) 항목에 원하는 변수명을 넣으면 됩니다. 만약 여러 변수를 동시에 관찰하고 싶을 경우(추가, Add) 버튼을 눌러서 항목을 추가합니다.
+
+예시를 통해 디버그 기능을 알아보겠습니다.
+
+아래와 같이 변수 기능을 통해 하나의 variable 타입 변수(my_var = 3.14)와 하나의 array 타입 변수(my_arr = {100,200,300})를 선언합니다.
+
+[그림]
+
+그 아래에 디버그 기능을 추가합니다.
+
+디버그 속성창에서 아래와 같이 앞서 선언된 두 변수를 관찰한다고 설정합니다.
+
+[그림]
+
+설정을 완료 후 프로그램을 실행(실행 전 태블릿 PC와 컨트롤 박스는 연결되어야 합니다)하면,
+
+디버그 명령어가 실행되는 순간 아래와 같은 팝업창이 뜨면서 지정한 변수 값들을 관찰할 수 있습니다.
+
+[그림]
+
+- 계속(Resume): 다음 명령어를 계속 수행합니다.
+- 정지(Halt): 이 시점에서 프로그램을 종료합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/if_function
+8.3.3 조건문(If) 기능
+
+# 조건문(If) 기능
+
+[그림]
+
+조건문입니다. 조건에 따라 로봇이 다른 명령을 수행할 수 있도록 분기를 설정할 수 있습니다. If/else if /else 문을 사용할 수 있습니다.
+
+조건문 기능을 프로그램 트리에 추가 후, 추가된 조건문 기능을 클릭해보면 아래와 같은 팝업 창이 뜹니다. 여기서 조건문에서 사용할 조건문을 직접 입력합니다.
+
+[그림]
+
+Else if 또는 Else 기능이 필요한 경우 추가 버튼을 눌러서 조건문의 분기를 만들 수 있습니다.
+
+## 1. 아이콘 및 특징
+
+[If] 함수는 특정 조건에 따라 프로그램을 분기하고자 할 때 사용하는 기능입니다.
+
+[If] 아이콘은 아래와 같습니다.
+
+아이콘을 클릭하면, 아래와 같이 프로그램 트리에 [If] 함수가 추가됩니다.
+
+[If]의 하위 기능으로 [else if]와 [else] 함수가 있습니다.
+
+[그림: If 아이콘]
+
+[그림: 프로그램 트리에 추가된 If 함수]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/if_else_if_else
+8.3.4 If / else if / else
+
+# If / else if / else
+
+'Condition' 항목에 [If]에서 판단할 조건을 입력합니다.
+
+조건문의 예시는 다음과 같습니다.
+
+[그림: If 설정 창의 Condition 입력란과 else if, else 추가 버튼]
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+추가적인 조건과 분기가 필요한 경우, [else if] 또는 [else]를 추가하여 설정할 수 있습니다.
+
+[그림: If, Else If, Else가 추가된 프로그램 트리]
+
+예제 1003
+
+## 1. 따라 하기: 변수 값에 따라 다르게 동작하기
+
+변수 cnt의 값에 따라 알람, 디버그, 디지털 출력 중 하나를 실행하는 프로그램입니다. 위에서 설명한 If, Else if, Else를 모두 사용합니다.
+
+[그림: If / else if / else 영상]
+
+cnt 값이 3일 때는 [Alarm]이 실행되고, cnt 값이 8일 때는 [Debug]가 실행됩니다.
+
+그 외의 경우에는 디지털 출력 신호를 전송합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_if)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function
+8.3.5 대기(Wait) 기능
+
+# 대기(Wait) 기능
+
+[그림]
+
+지정된 조건이나 시간만큼 기다리는 기능입니다.
+
+5가지 모드가 존재합니다.
+
+1. 지정된 시간만큼 기다리는 기능
+2. 조건이 참일 동안 기다리는 기능
+3. 조건이 참이면 기다림을 종료하는 기능
+4. 입력조건이 참일 동안 기다리는 기능
+5. 입력 조건이 참이면 기다림을 종료하는 기능
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/icon_and_features
+아이콘 및 특징
+
+# 아이콘 및 특징
+
+[Wait] 함수는 사용자가 일정 시간 또는 특정 조건이 만족될 때까지 프로그램의 흐름을 일시 정지하고자 할 때 사용됩니다.
+
+[Wait] 아이콘은 아래와 같습니다.
+
+아이콘을 클릭하면, 아래와 같이 프로그램 트리에 [Wait] 함수가 추가됩니다.
+
+[Wait] 함수에는 다음과 같은 하위 옵션이 있습니다.
+
+- Time Condition
+- Holding Condition
+- Exit Condition
+- Holding Condition(for Digital Input)
+- Exit Condition(for Digital Input)
+
+[그림: Wait 아이콘]
+
+[그림: 프로그램 트리에 추가된 Wait 함수]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/example_time_condition
+Wait (Time Condition)
+
+# Wait (Time Condition)
+
+'Wait (Time Condition)' 모드를 선택합니다.
+
+[그림: Time Condition 모드의 대기 시간 입력란]
+
+두 번째 빨간 박스에 대기할 시간을 입력합니다.
+
+시간 값(단위: 초)은 0.01초 단위로도 설정할 수 있습니다.
+
+## 동작 영상
+
+[그림: Wait (Time Condition) 영상]
+
+프로그램은 [Wait] 구간에서 10초 동안 대기합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/example_holding_condition
+Wait (Holding Condition)
+
+# Wait (Holding Condition)
+
+'Wait (Holding Condition)' 모드를 선택합니다.
+
+[그림: Holding Condition 모드의 조건식 입력란]
+
+이 모드에서는 조건식이 참(True) 인 동안 계속 대기하며, 거짓(False) 이 되면 대기를 종료합니다.
+
+두 번째 빨간 박스에 조건식을 입력합니다.
+
+디지털 입력/출력, 변수 등 다양한 요소를 활용한 조건식을 설정할 수 있습니다.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## 동작 영상
+
+[그림: Wait (Holding Condition) 영상]
+
+변수 SD_TIME가 5보다 작으면 조건은 “True”가 됩니다.
+
+프로그램은 [Wait] 구간에서 5초 동안 대기합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/example_exit_condition
+Wait (Exit Condition)
+
+# Wait (Exit Condition)
+
+'Wait (Exit Condition)' 모드를 선택합니다.
+
+[그림: Exit Condition 모드의 조건식 입력란]
+
+이 모드에서는 조건식이 참(True) 이 되면 대기를 종료하고, 거짓(False) 인 동안에는 계속 대기합니다.
+
+두 번째 빨간 박스에 조건식을 입력합니다.
+
+디지털 입력/출력, 변수 등 다양한 요소를 활용한 조건식을 설정할 수 있습니다.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## 동작 영상
+
+[그림: Wait (Exit Condition) 영상]
+
+변수 SD_TIME가 2보다 작으면 조건이 'False'이므로 계속 대기합니다.
+
+SD_TIME가 2보다 커지는 순간(= 조건이 True가 되는 순간), 대기가 종료됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/example_holding_condition_for_digital_input
+Wait (Holding Condition(for Digital Input))
+
+# Wait (Holding Condition(for Digital Input))
+
+'Wait (Holding Condition for Digital Input)' 모드를 선택합니다.
+
+이 모드에서는 조건이 참(True) 인 동안 계속 대기하며, 거짓(False) 이 되면 대기를 종료합니다.
+
+[그림: Holding Condition(for Digital Input) 설정 창]
+
+Digital Input'의 번호 측 버튼을 눌러 'Low' 또는 'High'로 변경합니다.
+
+'Logical Operator'에서 'And Condition' 또는 'Or Condition'을 사용하여 다양한 조건을 손쉽게 구성할 수 있습니다.
+
+'Time Out'을 'Use'로 설정하면, 조건이 만족되지 않더라도 설정된 시간이 도달했을 때 다음 단계를 수행합니다.
+
+## 동작 영상
+
+[그림: Wait (Holding Condition(for Digital Input)) 영상]
+
+'Logical Operator'와 'Time Out'을 활용하여 다양한 조건을 구성할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/example_exit_condition_for_digital_input
+Wait (Exit Condition(for Digital Input))
+
+# Wait (Exit Condition(for Digital Input))
+
+'Wait (Exit Condition for Digital Input)' 모드를 선택합니다.
+
+이 모드에서는 조건이 참(True) 이 되면 대기를 종료하고, 거짓(False) 인 동안에는 계속 대기합니다.
+
+[그림: Exit Condition(for Digital Input) 설정 창]
+
+'Digital Input'의 번호 측 버튼을 눌러 'Low' 또는 'High' 로 변경합니다.
+
+'Logical Operator'에서 'And Condition' 또는 'Or Condition'을 사용하여 다양한 조건을 손쉽게 구성할 수 있습니다.
+
+'Time Out'을 'Use'로 설정하면, 조건이 충족되지 않더라도 설정된 시간이 도달했을 때 다음 단계를 수행합니다.
+
+## 동작 영상
+
+[그림: Wait (Exit Condition(for Digital Input)) 영상]
+
+'Logical Operator'와 'Time Out'을 활용하여 다양한 조건을 설정할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/sync_with_speed_bar
+Sync with Speed-bar
+
+# Sync with Speed-bar
+
+'Wait (Time Condition)' 모드를 선택합니다.
+
+[그림: Time Condition 모드의 Sync 설정]
+
+두 번째 빨간 박스에 대기할 시간을 입력합니다.
+
+시간 값(단위: 초)은 0.01초 단위로도 설정할 수 있습니다.
+
+Sync 모드를 사용할 경우, 대기 시간은 속도 조절 바(speed bar) 와 동기화됩니다.
+
+```text
+Wait time 3 sec + Speed bar 100% => Wait 3 seconds
+Wait time 1.5 sec + Speed bar 30% => Wait 4.5 seconds
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/time_out
+Time out
+
+# Time out
+
+'Wait (Exit Condition)' 또는 'Wait (Holding Condition)' 모드를 선택합니다.
+
+[그림: Time Out 설정 창]
+
+Timeout을 활성화하면, 조건의 참/거짓 여부와 관계없이 최대 대기 시간을 제한할 수 있습니다.
+
+[그림: Time Out이 적용된 Wait 프로그램 예시]
+
+디지털 입력 3번이 High가 될 때까지 대기합니다.
+
+신호가 High로 전환되지 않을 경우, 5초 후 대기를 종료합니다.
+
+예제 1001
+
+## 1. 따라 하기: 5초가 지나면 알람 띄우기
+
+위에서 설명한 Time out을 5초로 설정하고, 조건이 만족되지 않은 채 시간이 지나면 어떻게 되는지 확인합니다.
+
+[그림: Time out 영상]
+
+사용자는 설정된 대기 시간(5초)이 초과되면 대기가 종료되고, 알람 창이 팝업되는 것을 확인할 수 있습니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_wait)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/time_condition
+지정된 시간만큼 기다리는 기능(Time Condition)
+
+# 지정된 시간만큼 기다리는 기능(Time Condition)
+
+[그림]
+
+- 예) 지정된 시간(3초) 만큼 기다리고 다음 명령어 실행
+
+Sync에서 속도 조절바 동기화 기능을 사용할 경우, 속도 조절바 값에 반비례하게 대기 시간이 조절됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/holding_condition
+지정된 조건이 참일 동안 기다리는 기능(Holding Condition)
+
+# 지정된 조건이 참일 동안 기다리는 기능(Holding Condition)
+
+[그림]
+
+- 예) 조건(Condition)에 입력한 조건문이 참이면 계속 기다림.
+
+Time Out 기능은 조건문이 거짓이 될 수 없는 상황에서 거짓이 될 때까지 계속 기다리는 것을 방지하기 위한 기능입니다.
+
+작성한 시간이 지나면 대기를 탈출합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/exit_condition
+지정된 조건이 참이면 기다림을 종료하는 기능(Exit Condition)
+
+# 지정된 조건이 참이면 기다림을 종료하는 기능(Exit Condition)
+
+[그림]
+
+- 예) Condition에 입력한 조건문이 참일 때 기다림을 멈추고 다음 명령어 수행.
+
+Time Out 기능은 조건문이 참이 될 수 없는 상황에서 참이 될 때까지 계속 기다리는 것을 방지하기 위한 기능입니다.
+
+작성한 시간이 지나면 대기를 탈출합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/holding_condition_for_digital_input
+입력조건이 참일 동안 기다리는 기능(Holding Condition(for Digital Input))
+
+# 입력조건이 참일 동안 기다리는 기능(Holding Condition(for Digital Input))
+
+[그림]
+
+- 예) 디지털 입력 창의 디지털 입력 조건들이 참이면 계속 기다림
+
+Time Out 기능은 입력조건이 거짓이 될 수 없는 상황에서 거짓이 될 때까지 계속 기다리는 것을 방지하기 위한 기능입니다.
+
+작성한 시간이 지나면 대기를 탈출합니다.
+
+논리 연산자 기능에서 And 조건과 Or 조건을 사용할 수 있습니다.
+
+(위의 그림 상황에서는 And 조건이므로, 디지털 입력 0번이 High 상태 이면서 디지털 입력 1번이 Low 상태 일 때만 기다립니다.)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/exit_condition_for_digital_input
+입력조건이 참이면 기다림을 종료하는 기능(Exit Condition(for Digital Input))
+
+# 입력조건이 참이면 기다림을 종료하는 기능(Exit Condition(for Digital Input))
+
+[그림]
+
+- 예) 디지털 입력 창의 디지털 입력 조건들이 참일 때 기다림을 멈추고 다음 명령어 수행.
+
+Time Out 기능은 조건문이 참이 될 수 없는 상황에서 참이 될 때까지 계속 기다리는 것을 방지 하기 위한 기능입니다.
+
+작성한 시간이 지나면 대기를 탈출합니다.
+
+논리 연산자 기능에서 And 조건과 Or 조건을 사용할 수 있습니다.
+
+(위의 그림 상황에서는 And 조건이므로, 디지털 입력 0번이 High 상태 이면서 디지털 입력 1번이 Low 상태 일 때 기다림을 멈추고 다음 명령어를 수행합니다.)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/text_function
+8.3.6 메모(Text) 기능
+
+# 메모(Text) 기능
+
+[그림]
+
+프로그램 리스트 트리에 주석과 같이 필요한 부분에 간단한 메모를 할 수 있습니다.
+
+메모(Text) 기능은 프로그램 Tree 안에서 초록색으로 표기되며, 프로그램의 기능에 어떠한 영향을 주지 않습니다.
+
+프로그램 Tree에 메모(Text) 아이콘을 클릭하여 메모(Text) 기능을 삽입하면 아래와 같이 추가됩니다.
+
+[그림]
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/alarm_halt_function
+8.3.7 알람(Alarm/Halt) 기능
+
+# 알람(Alarm/Halt) 기능
+
+[그림]
+
+## 1. Alarm
+
+알람 (Alarm) 팝업 메시지를 띄울 수 있는 기능입니다. 특정 조건이나 구간에 알람 메시지를 넣어서 사용자의 확인을 요청할 수 있습니다.
+
+알람 기능을 프로그램에 삽입 후, 클릭해보면 아래와 같은 설정 창이 나타납니다.
+
+[그림]
+
+알람 창의 제목과 내용을 사용자가 직접 입력할 수 있습니다.
+
+위와 같이 설정 후, 프로그램을 실행하여 보면, Alarm 명령어가 실행되는 순간 아래와 같은 팝업이 나타납니다.
+
+[그림]
+
+- 계속(Resume): 다음 명령어를 계속 수행합니다.
+- 정지(Halt): 이 시점에서 프로그램을 종료합니다.
+
+Alarm 기능이 수행되는 동안 프로그램 흐름은 일시 정지됩니다.
+
+팝업 창에서 계속(Resume) 버튼을 누르면 다음 명령어를 수행하고, 정지(Halt) 버튼을 누르면 이 시점에서 프로그램 구동이 정지됩니다.
+
+Alarm 기능 사용시 메인 프로그램이 일시정지 되고, 동시에 쓰레드에서 사용중인 흐름도 동시에 일시정지 됩니다.
+
+## 2. Halt
+
+프로그램을 종료하는 종료(Halt) 기능입니다.
+
+특정 조건이 발생했을 때 프로그램을 종료해야 한다면 이 기능을 사용하면 됩니다.
+
+종료(Halt)는 종료(Halt), 서브 프로그램 종료(Sub.P Halt), 폴더 종료(Folder Halt)로 나뉘게 됩니다.
+
+종료(Halt)는 메인 프로그램, 서브 프로그램 어디에서 실행되든 메인 프로그램을 종료하는 기능입니다.
+
+서브 프로그램 종료(Sub.P Halt)는 서브 프로그램 내에서 사용해야 하며, 실행되는 순간 서브 프로그램을 종료하고 메인 프로그램으로 돌아가게 됩니다.
+
+폴더 종료(Folder Halt)는 폴더 내에서 사용해야 하며, 실행되는 순간 폴더 기능을 종료하고 폴더 기능 하위의 명령어를 실행하게 됩니다.
+
+아래의 다이어그램을 참고 바랍니다.
+
+[그림]
+
+아래의 예시에서는 If 조건문을 검사하여 해당 조건문이 참일 경우 Halt 기능을 호출하도록 프로그램을 구성하였습니다.
+
+해당 조건 문이 참일 경우, 프로그램은 해당 위치에서 종료되고, 다음 명령어들을 수행하지 않습니다.
+
+[그림]
+
+주의
+
+- 정지(Halt) 기능이 수행되면, 메인 프로그램 뿐만 아니라 쓰레드(Thread) 기능도 함께 종료됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/switch_function
+8.3.8 스위치(Switch) 기능
+
+# 스위치(Switch) 기능
+
+[그림]
+
+스위치문입니다. 조건에 따라 로봇이 다른 명령을 수행할 수 있도록 분기를 설정할 수 있습니다. Switch/case 문을 이용할 수 있습니다.
+
+스위치문 기능을 프로그램 Tree에 추가 후, 추가된 Switch 기능을 클릭해보면 아래와 같은 팝업 창이 뜹니다. 여기서 Switch 문이 동작할 기준 인자를 입력합니다.
+
+[그림]
+
+최초로 스위치문 생성시 default는 자동으로 생성됩니다. Case 문이 추가로 필요한 경우(Case 추가) 버튼을 이용하여 Case 문을 추가할 수 있습니다.
+
+추가된 Case 문을 클릭해 보면 아래와 같은 창이 뜨게 되고, Switch 문에 넣은 기준 인자를 판별하여 들어갈 Case 문 인자를 이 창에 입력하면 됩니다.
+
+[그림]
+
+## 1. 세부 설명
+
+### 1.1 Switch 사용 순서
+
+[그림: Switch 아이콘]
+
+특정 변수의 값에 따라 분기하는 기능입니다.
+
+Switch 변수의 값이 Case의 번호와 일치하면 해당 Case가 실행됩니다.
+
+Switch 기능을 사용하는 과정은 다음과 같습니다.
+
+1. 변수를 선언합니다. (예: switch_var = 0)
+2. Switch 변수를 선택합니다. (예: switch_var)
+3. Case를 추가합니다.
+4. Case 번호를 설정합니다.
+
+[그림: 프로그램 트리에 추가된 Switch]
+
+[그림: Switch Variable 입력란과 Add case 버튼]
+
+[그림: Case Number 설정 창]
+
+Case를 추가하면 Case 폴더가 생성됩니다.
+
+Case 폴더를 더블 탭하여 Case 번호를 설정합니다.
+
+프로그램이 Switch 구문에 도달하면, Switch 변수의 값과 일치하는 Case가 실행됩니다.
+
+[그림: Case별로 알람을 실행하는 Switch 프로그램]
+
+Switch 변수의 값이 1이면 Case 1이 실행됩니다.
+
+변수의 값이 2이면 Case 2가 실행됩니다.
+
+그 외의 경우에는 Case Default가 실행됩니다.
+
+예제 1021
+
+## 2. 따라 하기: 변수 값에 맞는 Case 실행하기
+
+위의 순서대로 만든 프로그램을 실행해, 변수 값에 맞는 Case가 실행되는지 확인합니다.
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_switch)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/pre_post_program_function
+8.3.9 구동 전/후(Pre/Post Program) 기능
+
+# 구동 전/후(Pre/Post Program) 기능
+
+[그림]
+
+하위의 내용을 최초 한 번만 실행하는 시작 전 기능과 프로그램 종료 후 마무리 작업으로 수행할 기능을 정의하는 종료 후 기능입니다.
+
+Play 모드와 같이, 프로그램이 계속 돌아가는 경우, 시작전의 하위에 선언된 내용은 최초 한 번만 실행됩니다.
+
+변수 선언이나 통신 연결과 같이, 단발성 명령어의 경우 시작 전 하위에서 관리하면 됩니다.
+
+아래의 그림은 시작 전 기능을 사용하지 않은 경우의 일반적인 명령어 실행 흐름을 보여줍니다.
+
+[그림]
+
+[ (좌) Make 화면 / (우) Play 화면 ]
+
+좌측은 Make 화면에서 프로그램을 실행한 경우이고, 우측은 Play 화면에서 프로그램을 실행한 경우입니다.
+
+Make에서는 Begin과 End 사이의 프로그램을 1회 실행합니다. Play에서는 Begin과 End 사이의 프로그램을 반복합니다.
+
+아래의 그림은 시작 전 기능을 사용한 경우의 프로그램 명령어 실행 흐름을 보여줍니다.
+
+[그림]
+
+[ (좌) Make 화면 / (우) Play 화면 ]
+
+Make 화면에서는 시작전의 유무와 상관없이 Begin과 End 사이의 명령어를 순차적으로 수행합니다.
+
+Play 화면에서는 Begin과 End 사이의 프로그램을 반복하지만, 시작 전(Pre Program) 하위에 선언된 명령어는 1회성으로 한 번만 수행합니다.
+
+최초로 한 번만 수행하면 되는 동작이나, 변수 선언, 통신 연결과 같은 기능 및 흐름은 시작 전 기능을 활용하여 구성하면 됩니다.
+
+아래의 그림은 실제 프로젝트에 시작 전 기능이 삽입된 모습입니다.
+
+시작 전 기능은 기능의 특성상 시작(Begin) 아래에만 삽입되며, 시작 전을 통째로 복사해서 다른 곳에 붙여넣기 할 수 없습니다.
+
+[그림]
+
+주의
+
+- 메인 프로그램에서 Sub.P 기능을 통해 호출된 프로젝트에 시작 전 기능이 사용되는 경우, 시작 전 기능은 메인 프로그램에서만 적용됩니다.
+
+- 종료 후 기능은 프로그램 종료 후 실행되는 명령어를 넣는 기능입니다. 프로그램 종료 후 마무리 작업으로 수행할 기능을 정의합니다.
+
+      - 종료 후 하위에 선언된 명령어는 프로그램 종료 후 순차적으로 수행됩니다.
+
+      - 종료 후의 실행은 아래 다이어그램과 같이 진행됩니다.
+
+       [그림]
+
+- 종료 후 수행(Post Program) 예시 1)
+
+아래의 예시는 종료 후 수행을 사용한 예시입니다. 프로그램 시작과 동시에 (Begin 하단에) D.출력 기능을 통하여 1번 포트에 High 신호를 송출합니다.
+
+프로그램 종료 전에 (End 이전에) D.출력 1번을 끄는 것을 넣지 않았지만, 프로그램이 종료되면 1번 포트는 자동으로 Low 신호를 송출하게 됩니다.
+
+이는 종료 후 수행기능에 D.출력 1=L를 사용했기 때문입니다.
+
+[그림]
+
+위의 예시와 같이, 종료 후 수행 기능은 안전 기능 등에 활용할 수 있습니다.
+
+- 종료 후 수행(Post Program) 예시 2)
+
+아래의 예시는 종료 후 수행을 사용한 예시입니다. 프로그램이 정상 종료되면 경광등 (D.출력 0번에 연결)을 켜지 않고, 비정상 종료되면 경광 등을 키는 예시입니다.
+
+[그림]
+
+본 예시에서 사용된 SD_IS_INTENDED_STOP은 시스템 내부 변수로써, 프로그램 시작 시 항상 0 (거짓, false)으로 초기화 됩니다.
+
+사용자 의도에 의해 정상적으로 프로그램이 멈출 경우 이 변수는 1 (참, true)이 됩니다.
+
+만약, 여러 이유에 의해서 프로그램이 비정상으로 멈출 경우 이 변수는 거짓으로 남아 있습니다.
+
+UI 종료 버튼 클릭에 의한 종료, I/O Stop 신호에 의한 종료, 기타 통신을 통한 종료 신호, 등 사용자 선택에 의한 종료 신호는 정상 종료로 판별합니다(SD_IS_INTENDED_STOP = 참).
+
+만약 특이점 접근으로 인한 프로그램 종료, 명령어 문법 문제로 인한 종료 등, 사용자 의도가 아닌 종료는 비정상 종료로 판별합니다(SD_IS_INTENDED_STOP = 거짓).
+
+- 프로그램이 정상 종료되지 않은 경우(예: Alarm에서 정지(Halt)를 누른 경우)에도 종료 후 수행에 정의된 기능은 수행됩니다.
+- 동작J, 동작L 등 로봇 팔의 동작에 관한 명령어는 종료 후 수행의 하위에서 사용하지 못합니다.
+- 종료 후 수행 기능은 최상위 프로그램에서만 작동합니다. 서브루틴 기능을 통하여 호출된 하위 프로그램에서 종료 후 수행 기능을 사용할 경우 해당 부분은 실행되지 않습니다.
+
+## 1. 세부 설명
+
+### 1.1 아이콘과 특징
+
+[Post.P]는 프로그램 흐름의 마지막에 반드시 실행되어야 하는 명령을 추가하기 위한 특수 구간을 설정하는 기능입니다.
+
+이 구간을 통해 프로그램 종료 시 반드시 수행되어야 하는 디지털 출력, 통신, 그리퍼 설정 등을 정의할 수 있습니다.
+
+[Post.P] 아이콘은 아래와 같습니다.
+
+아이콘을 클릭하면, 아래와 같이 메인 프로그램 영역의 끝에 [Post.P] 구간이 추가됩니다.
+
+[그림: Pre/Post 아이콘]
+
+[그림: 프로그램 트리에 추가된 PostProgram 구간]
+
+아래 개념도에서 빨간 화살표는 로봇이 수행하는 명령의 순서를 나타냅니다.
+
+프로그램이 정상적으로 종료되거나 의도적으로 종료될 경우, 메인 프로그램에 정의된 모든 기능을 실행한 후 [Post.P] 영역에 정의된 명령도 함께 실행됩니다.
+
+프로그램이 중간에 비정상적으로 종료되더라도, [Post.P] 구간에 정의된 명령은 실행됩니다.
+
+[그림: 정상 종료와 중간 정지(Halt) 시 명령 실행 순서 비교]
+
+예제 1005
+
+## 2. 따라 하기: 프로그램이 끝날 때 마무리 작업하기
+
+위에서 설명한 PostProgram 구간에 명령을 넣고, 프로그램이 끝날 때 어떻게 실행되는지 세 가지 예로 확인합니다.
+
+### 2.1 디지털 출력 끄기
+
+아래와 같이 프로그램을 구성하면, 프로그램이 종료될 때 디지털 출력 0은 항상 Low로 변경됩니다.
+
+[그림: 종료 시 디지털 출력 0을 Low로 바꾸는 프로그램]
+
+[그림: Post.P의 예제 영상]
+
+### 2.2 정상 종료와 비정상 종료 구분하기
+
+[Post.P] 구간에서는 SD_IS_INTENDED_STOP 시스템 변수를 통해, Post.P가 프로그램의 의도적/정상 종료로 인해 실행된 것인지, 또는 예기치 않은/비정상 종료로 인해 실행된 것인지 구분할 수 있습니다.
+
+[그림: SD_IS_INTENDED_STOP으로 종료 유형을 구분하는 프로그램]
+
+[그림: Post.P의 예제 영상]
+
+### 2.3 종료 메시지 보내기
+
+아래는 소켓 통신(클라이언트 모드)을 사용하여 프로그램 종료 시 상대방(서버)에게 종료 메시지를 전송하는 예제입니다.
+
+[그림: 종료 시 소켓으로 메시지를 보내는 프로그램]
+
+[그림: Post.P의 예제 영상 1]
+
+[그림: Post.P의 예제 영상 2]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_postp)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/repeat_function
+8.3.10 반복(Repeat) 기능
+
+# 반복(Repeat) 기능
+
+[그림]
+
+반복문 입니다. 지정된 조건이나 횟수만큼 하위의 프로그램을 반복합니다. 4가지 모드가 존재합니다.
+
+1. 지정된 횟수만큼 반복 기능
+2. 지정된 조건이 참일 동안 반복하지만, 조건이 참이 아니어도 최초 1회는 실행하는 Do While 기능
+3. 지정된 조건이 참일 동안 반복하는 기능
+4. 조건이 참이면 반복을 끝내는 기능
+
+반복(Repeat) 기능을 프로그램에 추가하고, 반복(Repeat)을 클릭해보면 아래와 같이 4가지 옵션이 존재합니다. 원하는 기능을 선택하여 사용합니다.
+
+## 1. 세부 설명
+
+네 가지 모드를 하나씩 설명합니다. 모드마다 설정하는 방법을 먼저 보고, 이어지는 영상에서 실제로 반복되는 모습을 확인하세요.
+
+### 1.1 아이콘과 하위 옵션
+
+[Repeat] 함수는 특정 프로그램 내용(프로그램 영역)을 반복 실행하고자 할 때 사용하는 기능입니다.
+
+[Repeat] 아이콘은 아래와 같습니다.
+
+아이콘을 클릭하면, 아래와 같이 프로그램 트리에 [Repeat] 함수가 추가됩니다.
+
+[Repeat] 함수에는 다음과 같은 하위 옵션이 있습니다.
+
+- Time Condition
+- Do While Method
+- Holding Condition
+- Exit Condition
+
+[그림: Repeat 아이콘]
+
+[그림: 프로그램 트리에 추가된 Repeat 함수]
+
+### 1.2 지정된 횟수만큼 반복하는 기능(반복 횟수, Time Condition)
+
+[그림]
+
+예) 1번 반복합니다.
+
+'Repeat (Time Condition)' 모드를 선택합니다.
+
+[그림: Time Condition 모드의 반복 횟수 입력란]
+
+빨간 영역에 반복하고자 하는 횟수를 입력합니다.
+
+정수만 입력할 수 있습니다.
+
+-1을 입력하면 무한 루프(무한 반복)로 동작합니다.
+
+### 1.3 지정된 조건이 참일 동안 반복하지만, 참이 아니어도 최초 1회는 반복하는 기능(Do While)
+
+[그림]
+
+예) Condition에 입력한 조건문이 참일 동안 반복하지만, 참이 아니어도 최초 1회는 반복합니다.
+
+'Repeat (Do While Method)' 모드를 선택합니다.
+
+[그림: Do While Method 모드의 조건식 입력란]
+
+이 모드에서는 조건식이 참(True) 인 동안 반복을 계속하며, 거짓(False) 이 되면 반복을 종료합니다.
+
+**(첫 번째 반복은 조건과 관계없이 무조건 실행됩니다.)**
+
+두 번째 빨간 박스에 조건식을 입력합니다.
+
+디지털 입력/출력, 변수 등 다양한 요소를 활용한 조건식을 설정할 수 있습니다.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.4 지정된 조건이 참일 동안 반복하는 기능(Holding Condition)
+
+[그림]
+
+예) Condition에 입력한 조건문이 참이면 계속 반복합니다.
+
+'Repeat (Holding Condition)' 모드를 선택합니다.
+
+[그림: Holding Condition 모드의 조건식 입력란]
+
+이 모드에서는 조건식이 참(True) 인 동안 반복을 계속하며, 거짓(False) 이 되면 반복을 종료합니다.
+
+두 번째 빨간 박스에 조건식을 입력합니다.
+
+디지털 입력/출력, 변수 등 다양한 요소를 활용한 조건식을 설정할 수 있습니다.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.5 지정된 조건이 참이면 반복을 끝내는 기능(Exit Condition)
+
+[그림]
+
+예) Condition에 입력한 조건문이 참일 때 반복을 멈추고 다음 명령어를 수행합니다.
+
+'Repeat (Exit Condition)' 모드를 선택합니다.
+
+[그림: Exit Condition 모드의 조건식 입력란]
+
+이 모드에서는 조건식이 참(True) 이 되면 반복을 종료하고, 거짓(False) 인 동안에는 계속 반복합니다.
+
+두 번째 빨간 박스에 조건식을 입력합니다.
+
+디지털 입력/출력, 변수 등 다양한 요소를 활용한 조건식을 설정할 수 있습니다.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+예제 1004
+
+## 2. 따라 하기: 네 가지 모드로 반복하기
+
+위에서 설명한 네 가지 모드를 차례로 실행해 보고, 언제 반복이 끝나는지 비교합니다.
+
+### 2.1 3회 반복하기 (Time Condition)
+
+[그림: Repeat (Time Condition) 영상]
+
+[Wait]와 [Alarm]을 총 3회 반복합니다.
+
+### 2.2 3초가 될 때까지 반복하기 (Do While Method)
+
+[그림: Repeat (Do While Method) 영상]
+
+SD_TIME가 3보다 작으면 조건이 'True'이므로 계속 반복되며, 3을 초과하는 순간 반복이 종료됩니다.
+
+### 2.3 3초가 될 때까지 반복하기 (Holding Condition)
+
+[그림: Repeat (Holding Condition) 영상]
+
+SD_TIME가 3보다 작으면 조건이 'True'이므로 계속 반복되며, 3을 초과하는 순간 반복이 종료됩니다.
+
+### 2.4 2초가 넘으면 끝내기 (Exit Condition)
+
+[그림: Repeat (Exit Condition) 영상]
+
+SD_TIME가 2보다 작으면 조건이 'False'이므로 계속 반복되며, 2보다 커지는 순간 반복이 종료됩니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_repeat)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/break_function
+8.3.11 반복중단(Break) 기능
+
+# 반복중단(Break) 기능
+
+[그림]
+
+반복문을 강제로 종료(반복 중단) 또는 반복문의 상단으로 이동(계속)하는 기능입니다.
+
+반복문(repeat) 기능 하위에서 사용되며, break 기능은 반복문에 특정 조건이 선언되어 있더라도 사용되면 선행적으로 반복문을 탈출합니다.
+
+Continue 기능 또한 반복문 기능 하위에서 사용되며, 사용되면 하위 기능을 실행하지 않고 반복문의 상단으로 이동합니다.
+
+반복중단 외에도 프로그램 흐름이 반복문 최상단으로 이동하는 계속 기능, 프로그램 로직 점프Here로 점프할 수 있는 프로그램 로직 점프 To기능, 프로그램 점프 To의 목적지가 되는 프로그램 로직 점프 Here, 그리고 폴더로 점프할 수 있는 프로그램 로직 점프 기능이 있습니다.
+
+반복문(Repeat) 기능의 하위에서만 작동합니다. 다른 구문에서는 프로그램에 영향을 주지 않습니다.
+
+[그림]
+
+[그림]
+
+반복 중단(break)와 계속(continue)를 사용할 경우 위 그림과 같이 동작하게 됩니다.
+
+- 반복 중단(break) 예시
+
+아래의 예시에서는 무한대의 반복문이 있습니다. 그리고 하위에 If 조건에 따라 반복중단(Break) 기능이 실행되도록 프로그램을 구성하였습니다.
+
+조건이 발생하지 않는다면 반복문은 계속해서 반복하게 됩니다. 하지만 조건이 발생하는 순간 반복문을 탈출하고 다음 명령어를 실행합니다.
+
+[그림]
+
+- 계속(continue) 예시
+
+아래의 예시에는 무한대의 반복문이 있습니다. 그리고 하위에 If 조건에 따라 계속(Continue) 기능이 실행되도록 프로그램을 구성하였습니다.
+
+조건이 발생하지 않는다면 반복문은 전체 내용을 반복하게 됩니다. 하지만 조건이 발생하는 계속(Continue) 기능 하단의 내용은 실행하지 않고 계속(Continue) 기능 상단의 명령어를 실행합니다.
+
+[그림]
+
+- 프로그램 로직 점프 To, Here 예시
+
+아래의 예시에는 무한대의 반복문이 있습니다. 그리고 하위에 If 조건에 따라 프로그램 로직 점프 To 기능이 실행되도록 프로그램을 구성하였습니다.
+
+조건이 발생하지 않는다면 반복문은 전체 내용을 반복하게 됩니다. 하지만 조건이 발생하는 프로그램 로직 점프 To 기능 하단의 내용은 실행하지 않고 프로그램 로직 점프 Here기능 하단의 명령어를 실행합니다.
+
+[그림]
+
+- 프로그램 로직 점프 To Folder 예시
+
+아래의 예시에는 무한대의 반복문이 있습니다. 그리고 하위에 If 조건에 따라 프로그램 로직 점프 To Folder 기능이 실행되도록 프로그램을 구성하였습니다.
+
+조건이 발생하지 않는다면 반복문은 전체 내용을 반복하게 됩니다. 하지만 조건이 발생하는 프로그램 로직 점프 To Folder 기능 하단의 내용은 실행하지 않고 Folder기능 내에 있는 명령어를 실행합니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/thread_function
+8.3.12 쓰레드(Thread) 기능
+
+# 쓰레드(Thread) 기능
+
+[그림]
+
+쓰레드 기능입니다. 쓰레드 기능의 하위 항목은 메인 프로그램과 병렬로 실행됩니다. 단, 로봇 동작에 관한 명령어는 쓰레드 하위에 넣지 못합니다.
+
+[그림]
+
+위의 그림과 같이 쓰레드 기능은 메인 프로그램과 병렬로 구성됩니다.
+
+- 쓰레드는 자동으로 반복되지 않습니다. 반복하는 기능을 구현하고자 한다면, 쓰레드 하위에 반복문(Repeat) 기능을 사용하여야 합니다.
+
+만약 1초 마다 반복되는 쓰레드를 구현하고 싶을 경우, 쓰레드 하위에 반복문(무한대 옵션)을 넣고, 그 반복문 하위에 wait(1 sec)를 넣어서 구현합니다.
+- 쓰레드 기능은 최대 4개까지 지원합니다.
+- 쓰레드 기능은 최상위 프로그램에서만 작동됩니다. Sub.P 기능을 통해 호출된 하위 프로그램이 쓰레드를 사용할 경우, 정상적으로 작동하지 않습니다.
+
+쓰레드의 종류는 다음 설명과 같습니다.
+
+- 일반 쓰레드 : 사용자의 의도적인 일시 정지, 알람, 충돌 감지 등에 의해 같이 정지합니다.
+- 비정지 쓰레드 : 충돌 감지 이외에는 정지하지 않습니다.
+- 비정지 쓰레드2 : 프로그램이 종료되기 전까지 정지하지 않습니다.
+- 이벤트 일반 쓰레드 : 메인 프로그램에서 이벤트 쓰레드 호출 기능에 의해 실행되는 일반 쓰레드입니다.
+- 이벤트 비정지 쓰레드 : 메인 프로그램에서 이벤트 쓰레드 호출 기능에 의해 실행되는 비정지 쓰레드입니다.
+
+[그림]
+
+위의 그림과 같이 이벤트 쓰레드는 메인 프로그램에서 이벤트 쓰레드 호출 기능을 사용하였을 경우 실행되기 시작합니다.
+
+아래의 모습은 실제 프로젝트에 Thread(쓰레드) 기능을 삽입한 모습을 보여줍니다. 아래의 예시에는 2개의 쓰레드가 삽입되어 있습니다.
+
+[그림]
+
+주의
+
+- 프로그램의 안정성을 위해 메인 프로젝트 이외에 Sub.P로 호출되는 프로그램에서는 쓰레드 사용을 권장하지 않습니다.
+
+- 동작이나 Circle과 같이 로봇 동작에 관한 명령어는 쓰레드 하위에 넣지 못합니다.
+
+- Pause(일시정지)나 Alarm 기능 사용시 메인 프로그램과 쓰레드, 모두가 일시정지 됩니다. 메인 프로그램이 종료되면 쓰레드도 함께 종료됩니다.
+
+## 1. 세부 설명
+
+### 1.1 Thread와 Event Thread Call
+
+[그림: Thread 아이콘의 위치]
+
+[그림: Thread와 Event Thread Call 선택 창]
+
+프로그램에서 Thread를 구현하는 방법에는 두 가지가 있습니다.
+
+하나는 Thread이고, 다른 하나는 Event Thread Call입니다.
+
+이 두 기능은 모두 Begin과 End 사이의 메인 프로그램과 병렬로 동작합니다.
+
+Thread는 메인 프로그램이 실행되면 즉시 동작하며, Event Thread Call은 메인 프로그램에서 호출될 때 동작합니다.
+
+Thread는 프로그램에서 최대 4개까지 사용할 수 있습니다.
+
+사용 방식은 다음과 같이 구분됩니다.
+
+### 1.2 정지 방식에 따른 종류
+
+1. 첫째, 충돌이 감지되고 프로그램이 일시 정지되면 함께 정지하는 방식(General Thread)입니다.
+2. 둘째, 충돌이 감지될 때만 정지하는 방식(Non-Stop Thread)입니다.
+3. 셋째, 충돌 감지나 프로그램 일시 정지와 관계없이 계속 동작하는 방식(Non-Stop Thread2)입니다.
+
+[그림: Thread의 Type 목록]
+
+### 1.3 Event Thread 호출
+
+Event General Thread는 호출될 때 동작합니다.
+
+각 Call Event Thread에는 번호가 있으며, 이 번호는 Event General Thread의 순서와 동일한 의미를 가집니다.
+
+### 1.4 Thread에서 쓸 수 없는 명령
+
+주의
+
+- Thread에서는 Move 명령을 사용할 수 없습니다.
+이는 메인 프로그램에서 Move가 수행되는 동안 Thread에서 Move를 명령하는 것이 논리적으로 타당하지 않기 때문입니다.
+
+[그림: Thread에 Move를 넣었을 때 표시되는 오류 창]
+
+예제 1018
+
+## 2. 따라 하기: 메인 프로그램과 동시에 실행하기
+
+위에서 설명한 Thread를 종류별로 실행해, 메인 프로그램과 함께 동작하는 모습을 확인합니다.
+
+### 2.1 Thread
+
+[그림: Thread 영상]
+
+### 2.2 General Thread
+
+[그림: General Thread 영상]
+
+### 2.3 Event Thread / Call Event Thread
+
+[그림: Event Thread/Call Event Thread 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_thread)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/sub_p_sub_program_function
+8.3.13 서브루틴(Sub.P) 기능
+
+# 서브루틴(Sub.P) 기능
+
+[그림]
+
+사전에 만들어진 다른 프로그램 파일(티칭 파일)을 현재 문서에 수정 가능한 형태로 삽입하는 기능입니다.
+
+‘하위 프로그램 호출’은 단순히 다른 프로그램을 호출하는 기능이고, ‘명령어 내용 복사’의 경우 다른 프로그램의 명령어를 복사하여 메인 프로그램에 추가하는 기능입니다.
+
+‘프로그램 전환 방식으로 호출’은 해당 서브 프로그램을 호출하는 순간 서브 프로그램으로 창이 전환 되어 실행되는 기능입니다.
+
+[그림]
+
+아래와 같이 “sample_prog”라는 이름의 파일을 생성합니다.
+
+[그림]
+
+예시 1) 새 프로그램에서 sample_prog를 하위 프로그램으로 호출 기능으로 불러올 경우.
+
+[그림]
+
+예시 2) 새 프로그램에서 sample_prog를 명령어 내용 복사 기능으로 불러올 경우.
+
+[그림]
+
+예시 3) 새 프로그램에서 sample_prog를 프로그램 전환 방식으로 호출 기능으로 불러올 경우.
+
+[그림]
+
+예시 1)에 나타난 것처럼 하위 프로그램으로 호출 기능으로 불러올 경우, 해당 프로젝트를 수행은 하지만 상위 프로그램에서 수정이 불가능 형태가 됩니다.
+
+또한, 불러온 하위 프로젝트가 변경되게 되면 상위 프로그램의 구동도 바뀌게 됩니다.
+
+예시 2)와 같이 명령어 내용 복사 기능으로 불러온 경우, 상위 프로그램에서 수정이 가능한 형태로 불러옵니다.
+
+한번 명령어 내용 복사로 복사되어 들어온 내용은 원본 하위 프로그램이 수정되어도 바뀌지 않습니다.
+
+예시 3)과 같이 **프로그램 전환 방식**으로 호출 기능으로 불러온 경우, 해당 서브 프로그램의 실행 여부 및 반복 횟수를 지정할 수 있으며, UI 상에서 해당 서브 프로그램으로 진입하여 실행되는 코드를 출력합니다.
+
+주의
+
+- 현재 프로젝트에서 Sub.P 기능으로 호출된 하위 프로젝트는 시각적으로 내용을 볼 수는 있으나, 수정은 불가능합니다. 수정이 필요한 경우 해당 프로젝트를 별도로 열어야 합니다.
+
+- Sub.P 기능은 최대 10단계 깊이까지 호출할 수 있으며, 재귀호출 방식으로 티칭 트리를 구성하는 것을 권장하지 않습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/io_control
+8.4 I/O 제어 기능
+
+# I/O 제어 기능

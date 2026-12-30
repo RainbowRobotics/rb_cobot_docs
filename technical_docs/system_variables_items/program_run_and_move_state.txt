@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/program_run_and_move_state
+
+# Program Run and Move State
+
+## 8.11.67 SD_IS_RUN_IN_MAKE
+
+This variable indicates whether the current program run was initiated from the "Make" window.
+
+- 1: Program run from the Make window.
+
+## 8.11.68 SD_IS_RUN_IN_PLAY
+
+This variable indicates whether the current program run was initiated from the "Play" window.
+
+- 1: Program run from the Play window.
+
+## 8.11.69 SD_IS_INTENDED_STOP
+
+This variable indicates whether the program stop was intentional.
+
+## 8.11.70 SD_MOVE_INDEX
+
+This variable indicates the waypoint number being passed through when executing continuous movement commands such as Move PB, ITPL, or PRO. (Integer value)
+
+## 8.11.71 SD_MOVE_INDEX_F
+
+This variable indicates the waypoint number being passed through during continuous movement commands such as Move PB, ITPL, or PRO, including decimal values for fractional progress.
+
+## 8.11.72 SD_MOVE_PROPERTY
+
+This variable represents the current movement type being executed (e.g., J, L, PB, PRO, etc.).
+
+## 8.11.73 SD_CURRENT_DELTA
+
+This variable represents the magnitude of the difference between the predicted current and the actual current measured in each joint of the robot arm. (mA)
+
+## 8.11.74 SD_FORCE_TRAVEL_DIS
+
+When using the force control feature, this variable indicates the magnitude of the trajectory deviation caused by the force control algorithm. (mm)
+
+## 8.11.75 SD_EMG_BUTTON_STATE
+
+This variable shows the state of the emergency stop button.
+
+## 8.11.76 SD_IS_IN_MAIN
+
+This variable indicates whether the program is running the main program (= 1) or a subprogram (= 0).

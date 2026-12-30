@@ -1,0 +1,1063 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/force_control_displacement_limit
+8.8.43 힘 제어 이동 변위 제한(Force Control Displacement Limit)
+
+# 힘 제어 이동 변위 제한(Force Control Displacement Limit)
+
+[그림]
+
+힘 제어 사용시 힘 센서에서 힘을 측정하기 위해 일정 방향으로 이동하게 되는데, 이때 움직이는 변위를 제한할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/motion_break
+8.8.44 동작 강제 종료(Motion Break)
+
+# 동작 강제 종료(Motion Break)
+
+[그림]
+
+기본적으로 Finish At 기능과 같으나, 기존 Finish At에서 지원하지 않는 쓰레드에서 통신을 받아 조건을 구성하는 경우 등에 사용할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/vibrating_motion
+8.8.45 진동 모션(Vibrating Motion)
+
+# 진동 모션(Vibrating Motion)
+
+[그림]
+
+축을 설정하고, 진폭과 주파수 위상을 설정하면, 해당 축 방향으로 설정한 값으로 진동하게 됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/move_l_deadzone_avoidance
+8.8.46 동작L 데드존 회피(Move L Deadzone Avoidance)
+
+# 동작L 데드존 회피(Move L Deadzone Avoidance)
+
+[그림]
+
+로봇 팔 중심부로부터 직경 15cm로 설정된 데드존을 회피하는 기능입니다. 로봇 팔이 데드존으로 진입할 경우 데드존을 피해 이동합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/axis_aligned_posture_calculation
+8.8.47 축 정렬 자세 계산(Axis Aligned Posture Calculation)
+
+# 축 정렬 자세 계산(Axis Aligned Posture Calculation)
+
+[그림]
+
+지정한 포인트 변수에서 축을 설정하면, 해당 포인트에서 설정한 축방향으로 정렬이 됩니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/position_control_signal_smoothing
+8.8.48 위치 제어 신호 Smoothing(Position control Signal Smoothing)
+
+# 위치 제어 신호 Smoothing(Position control Signal Smoothing)
+
+[그림]
+
+로봇 서보 모터로 출력되는 위치 지령 신호에 저주파 필터를 씌웁니다. 필터 값의 수치를 높이면, 원래의 궤적과 조금은 멀어질 수 있으나 부드러운 동작을 구현합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/disable_control_box_designated_input
+8.8.49 컨트롤 박스 Input 비활성화(Disable Control Box Designated Input)
+
+# 컨트롤 박스 Input 비활성화(Disable Control Box Designated Input)
+
+[그림]
+
+Setup의 I/O-1 항목에서 컨트롤 박스 디지털 입력에 적용한 특수 기능을 활성화/비활성화 하는 기능입니다.
+
+설정(Set)의 하위 기능이기 때문에, 프로그램이 끝나면 기본 값으로 돌아옵니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/robot_self_vibration
+8.8.50 로봇 자가 진동(Robot Self Vibration)
+
+# 로봇 자가 진동(Robot Self Vibration)
+
+[그림]
+
+로봇 자가 진동은 로봇이 설정한 시간, 주파수, 진동 크기로 진동하는 모션을 구현합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/pfl_mode
+8.8.51 PFL 모드(PFL Mode)
+
+# PFL 모드(PFL Mode)
+
+[그림]
+
+PFL(Power and Force Limit) 모드는 로봇 팔이 동작하는 모션 데이터와 툴의 정보를 이용하여 위치 별 충돌 위험도를 시뮬레이션 하는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/gravity_compensation_mode_current_control
+8.8.52 중력 보상 모드(전류 제어)(Gravity Compensation Mode(Current Control))
+
+# 중력 보상 모드(전류 제어)(Gravity Compensation Mode(Current Control))
+
+[그림]
+
+중력 보상 모드(전류 제어) 기능을 사용하면 직접 교시 모드로 전환되며, 설정한 힘만큼 직접 교시 중 중력을 보상하기 위한 방향으로 힘이 발생되며 구동됩니다.
+
+예제 3015
+
+## 1. 따라 하기: 두 로봇을 원격으로 함께 움직이기
+
+**사용 기능:** Make › Set › Tele-operation, Gravity Compensation
+
+중력 보상 모드를 원격 조작(Tele-operation)에 활용합니다. 작업자가 손으로 움직이는 로봇이 Master, 그 움직임을 따라 하는 로봇이 Slave입니다. Master 로봇에 중력 보상 모드를 켜면 손으로 가볍게 움직일 수 있습니다.
+
+### 1.1 Tele-operation 세팅
+
+Tele-operation 기능을 실행하기 전에 **Master 로봇과 Slave 로봇**의 자세를 동일하게 정렬해야 합니다.
+
+[그림: 자세를 똑같이 맞춘 RB1 Master 로봇(왼쪽)과 RB20 Slave 로봇(오른쪽)]
+
+경고
+
+두 로봇의 초기 자세가 상이한 상태에서 Tele-operation을 수행할 경우, Slave 로봇이 비정상적으로 급격한 동작을 보일 수 있으며, 이로 인해 충돌 등의 안전 위험이 발생할 수 있습니다.
+
+1. 두 로봇의 컨트롤 박스를 Lan 케이블로 연결합니다.
+
+[그림: 바닥의 LAN 케이블(왼쪽)과 두 컨트롤 박스의 LAN 포트(가운데, 오른쪽)]
+
+2. 각 컨트롤 박스의 IP 주소를 동일한 네트워크 대역으로 설정합니다.
+예) 컨트롤 박스1(Master) : 10.0.2.7 / 컨트롤 박스2(Slave) : 10.0.2.8
+
+### 1.2 두 로봇의 프로그램
+
+[그림: Master 로봇에서 실행하는 Teleoperation_ex 프로그램]
+
+Master 로봇에서의 프로그램 실행 화면입니다. 프로그램 설정은 Master 로봇에서만 실행합니다.
+
+[그림: Slave 로봇에서 실행하는 관절 임피던스 제어 프로그램]
+
+Slave 로봇에서의 프로그램 실행 화면입니다. Slave 로봇에서는 관절 임피던스 제어 기능만 활성화합니다.
+
+### 1.3 Master 로봇 설정하기
+
+**① Slave 컨트롤 박스와 연결하기**
+
+소켓 통신을 통해 Tele-operation 기능을 수행하기 위한 **Slave** 컨트롤 박스와 연결합니다.
+
+[그림: Socket Open으로 Slave 컨트롤 박스의 IP 주소에 연결하는 설정]
+
+**② Real Robot 모드로 전환하기**
+
+Slave 로봇의 동작 모드를 Simulation 모드에서 Real Robot 모드로 전환합니다.
+
+[그림: Socket Send String으로 pgmode real을 보내는 설정]
+
+**③ Tele-operation 기능 켜기**
+
+Slave 로봇의 IP 를 입력한 후, Tele-operation 기능을 활성화합니다.
+
+[그림: Tele-operation Control의 On/Off, IP, Data Frequency 등을 설정하는 화면]
+
+- **Data Frequency(Hz)**: 1초 동안 Slave 로봇으로 전송할 위치 데이터의 송신 횟수를 설정합니다.
+- **Speed Gain**: Master 로봇과 Slave 로봇 간의 위치 동기화 속도를 설정하는 파라미터 입니다.
+- **Filtering**: 동작 중 발생할 수 있는 신호 노이즈를 어느 수준까지 제거할지 결정하여, 로봇이 보다 안정적이고 부드럽게 동작하도록 하는 파라미터입니다. Low pass Filter 값이 작을수록 더 부드러운 동작을 제공합니다.
+- **Torque Reflection**: Slave 로봇에 외부 힘이나 충돌이 발생했을 때, 해당 반발력을 Master 로봇으로 전달할지 여부를 파라미터 값으로 환산하여 설정합니다.
+
+**④ Slave 로봇의 속도 낮추기**
+
+Slave 로봇의 속도 조절바를 낮은 값으로 설정하여, 현재 Master 로봇의 자세로 저속으로 이동하도록 합니다.
+
+[그림: Socket Send String으로 set_speed_bar(0.2)를 보내는 설정]
+
+**⑤ 중력 보상 모드 켜기**
+
+Master 로봇의 중력 보상 모드(전류 제어)를 활성화합니다.
+
+이 기능은 로봇의 자체 중량으로 인해 발생하는 중력 토크를 자동으로 보상하여, 로봇이 처지거나 쓰러지지 않도록 안정적인 상태를 유지하도록 합니다.
+
+[그림: Gravity Compensation Mode (Current Control)를 설정하는 화면]
+
+- **Additional Force**: 외부에서 가해지는 힘을 적용할지 여부를 설정합니다.
+- **Execution time**: 명령을 즉시 실행할지, 또는 직접 교시 버튼을 통해 실행할지 선택합니다.
+
+### 1.4 Slave 로봇 설정하기
+
+Slave 로봇에서 관절 임피던스 제어를 활성화합니다.
+
+이 기능은 각 관절에 탄성 요소(스프링 특성)를 적용하여, 외력이 가해질 경우 관절이 탄성 있게 반응하도록 제어합니다.
+
+[그림: Joint Impedance Control의 관절별 Stiffness와 Torque Limitation 설정]
+
+- **Stiffness**: 강성 값을 낮출 경우 외력이 가해졌을 때 로봇이 쉽게 움직이며, 강성 값을 높일 경우 외력에 대한 변위가 거의 발생하지 않습니다.
+- **Torque Limitation**: 외력으로 인해 관절이 밀렸을 때, 원래 위치로 복원하려는 토크의 크기를 의미합니다. 각 관절이 외력에 대해 어느 정도까지 버틸 수 있는지(허용 토크 수준)를 백분율로 설정하는 파라미터 입니다.
+
+강성과 토크제한 값은 로봇 모델의 특성에 따라 사용자가 적절히 설정해야 합니다. 해당 예시는 RB20-1900 모델에 적용된 설정 값입니다.
+
+### 1.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_teleoperation)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/landmark_based_fitting
+8.8.53 랜드마크 기반 피팅(Landmark Based Fitting)
+
+# 랜드마크 기반 피팅(Landmark Based Fitting)
+
+[그림]
+
+사용자가 정의한 세 점(기준 랜드마크)의 정보를 바탕으로 로봇 팔 궤적의 오프셋을 자동으로 계산 및 반영하는 기능입니다.
+
+기준점에는 최초에 직접 교시로 지정한 티칭 정보를, 현재 랜드마크에는 비전과 같이 센서를 통해 취득한 위치 값의 정보를 입력합니다.
+
+## 1. 세부 설명
+
+### 1.1 기능과 설정 항목
+
+[그림: Set의 랜드마크 기반 피팅 설정 창]
+
+랜드마크 기반 피팅(Landmark-based Fitting)은 기존에 티칭된 로봇 경로를 현재 작업물 위치에 맞게 자동으로 보정하는 기능입니다.
+
+작업물의 위치나 각도가 변경되더라도, 사용자가 지정한 기준점(Landmark)을 이용하여 전체 경로를 자동 변환함으로써 별도의 경로 재티칭 없이 동일한 작업을 수행할 수 있습니다.
+
+[그림: 랜드마크 기반 피팅의 기능 목록]
+
+기능 목록:
+
+- **off**: 랜드마크 기반 피팅 기능 비활성화
+- **L type Move**: L계열 동작에만 피팅 적용
+- **L & J type Move**: Move L + Move J 모두 피팅 적용
+- **J type Move**: Move J계열 동작에만 피팅 적용
+
+**허용 오차(mm)**: 현재 랜드마크와 기준 랜드마크 간 차이가 입력 값 이상 벗어나면 피팅 실패 경고 발생 시키는 기능입니다.
+
+### 1.2 사용 단계
+
+- **Step1**: 기준 Landmark 포인트 티칭
+- **Step2**: 현재 Landmark 포인트 티칭
+- **Step3**: 좌표 변환 계산
+
+위치 이동량(Translation), 회전 각도(Rotation), 평면 기울기(Tilt)를 계산합니다.
+- **Step4**: 전체 경로 자동 보정
+
+기존 프로그램 전체에 계산된 변환값을 적용합니다.
+
+따라서 사용자는 프로그램을 다시 티칭하지 않아도 현재 작업물 위치에 맞는 동작을 수행할 수 있습니다.
+
+### 1.3 적용 예시
+
+**적용 예시 1. Jig 위치 변경**
+
+- 기존 Jig 위치에서 로봇 경로 티칭 완료
+- Jig가 교체되며 위치가 약간 이동
+- Landmark 재측정 수행
+- 기존 프로그램 전체 자동 보정
+- → 재티칭 없이 작업 가능
+
+**적용 예시 2. 비전 기반 Pick & Place**
+
+- 카메라가 제품 위치 검출
+- 제품 위치가 매번 달라짐
+- 검출된 Landmark 기준으로 경로 자동 보정
+- → 유연한 자동화 가능
+
+**적용 예시 3. 용접/도포 작업**
+
+- 제품이 약간 회전된 상태로 투입
+- Landmark를 기준으로 경로 회전 보정 수행
+- → 정확한 경로 유지 가능
+
+사용 시 주의사항
+
+- Landmark는 서로 충분히 떨어진 위치를 사용하는 것을 권장합니다.
+
+- Landmark 간 거리가 너무 가까우면 보정 정확도가 저하될 수 있습니다.
+
+- Landmark 측정 오차가 클 경우 전체 경로 오차도 증가할 수 있습니다.
+
+- 작업물 자체의 변형은 보정할 수 없습니다.
+
+예제 1029
+
+## 2. 따라 하기: 옮겨진 작업물에 맞춰 경로 보정하기
+
+사각형 경로 하나로 위의 단계를 따라 해 봅니다. 기준 랜드마크로 경로를 만들고, 작업물이 옮겨지거나 회전했을 때 경로가 어떻게 바뀌는지 확인합니다.
+
+### 2.1 랜드마크와 경로 만들기
+
+[그림: 기준 랜드마크 3개와 사각형 궤적]
+
+기준 랜드마크(흰색) My_p1, My_p2, My_p3 3개와 사각형 궤적을 생성합니다.
+
+[그림: 기준 랜드마크(흰색)와 현재 랜드마크(검정색)의 궤적 비교]
+
+- **기준 랜드마크(흰색)**: My_p1, My_p2, My_p3
+- **현재 랜드마크(검정색)**: My_p11, My_p22, My_p33
+
+기준 랜드마크 3개를 기준으로 티칭된 사각형(흰색)은, 현재 랜드마크 3개의 위치 변화에 따라 자동으로 새로운 위치와 각도(검정색)로 계산됩니다.
+
+### 2.2 작업물이 옮겨졌을 때
+
+[그림: 기준 랜드마크로 티칭된 흰색 사각형]
+[그림: 현재 랜드마크로 보정된 검정색 사각형]
+
+기준 랜드마크 3개를 기준으로 티칭된 사각형(흰색)은, 현재 랜드마크 3개의 위치 변화에 따라 자동으로 새로운 위치와 각도(검정색)로 계산됩니다.
+
+[그림: 적용 영상 1]
+
+[그림: 적용 영상 2]
+
+- **영상 1**: 기준 랜드마크 3개를 기준으로 티칭된 사각형(흰색): 랜드마크 적용 전
+- **영상 2**: 현재 랜드마크 3개의 위치 변화에 따라 자동으로 새로운 위치와 각도(검정색): 랜드마크 적용 후, 자동 보정
+
+### 2.3 작업물이 30도 회전했을 때
+
+[그림: 30도 회전 전후의 랜드마크 위치]
+
+작업물을 약 30도 회전시킨 후, 기존 기준 랜드마크 위치에 대응되는 현재 랜드마크 3개를 다시 티칭합니다.
+
+그 결과, 작업물이 회전된 상태에서도 회전 전과 동일한 작업 궤적이 자동으로 생성됩니다.
+
+- **기준 랜드마크**: My_p1, My_p2, My_p3
+- **현재 랜드마크**: My_p111, My_p222, My_p333
+
+[그림: 약 30도 회전한 작업물과 사각형 궤적]
+
+[그림: 적용 영상]
+
+작업물을 약 30도 회전시킨 후, 기존 기준 랜드마크 위치에 대응되는 현재 랜드마크 3개를 다시 티칭합니다.
+
+그 결과, 작업물이 회전된 상태에서도 회전 전과 동일한 작업 궤적이 자동으로 생성됩니다. (30도 회전)
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_landmark_fitting)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/wrist_joint_1_fixation_mode
+8.8.54 손목 관절 1 고정 모드(Wrist joint 1 fixation mode)
+
+# 손목 관절 1 고정 모드(Wrist joint 1 fixation mode)
+
+[그림]
+
+L 타입 동작 시, 손목 1번 관절의 움직임을 제한합니다.
+
+※S파이프의 로봇에서만 적용되는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_configuration_based_on_point
+8.8.55 포인트 정보를 통한 사용자 좌표계 설정(User Coordinate Configuration based on Point)
+
+# 포인트 정보를 통한 사용자 좌표계 설정(User Coordinate Configuration based on Point)
+
+[그림]
+
+타겟 정보에 따라 사용자 좌표계를 설정하는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tele_operation_control
+8.8.56 Tele-operation Control
+
+# Tele-operation Control
+
+[그림]
+
+Tele-operation을 위한 기능입니다.
+해당 기능에 대한 자세한 매뉴얼은 [How to use Teleoperation]을 참고해주세요.
+
+예제 3015
+
+## 1. 따라 하기: 두 로봇을 원격으로 함께 움직이기
+
+**사용 기능:** Make › Set › Tele-operation, Gravity Compensation
+
+중력 보상 모드를 원격 조작(Tele-operation)에 활용합니다. 작업자가 손으로 움직이는 로봇이 Master, 그 움직임을 따라 하는 로봇이 Slave입니다. Master 로봇에 중력 보상 모드를 켜면 손으로 가볍게 움직일 수 있습니다.
+
+### 1.1 Tele-operation 세팅
+
+Tele-operation 기능을 실행하기 전에 **Master 로봇과 Slave 로봇**의 자세를 동일하게 정렬해야 합니다.
+
+[그림: 자세를 똑같이 맞춘 RB1 Master 로봇(왼쪽)과 RB20 Slave 로봇(오른쪽)]
+
+경고
+
+두 로봇의 초기 자세가 상이한 상태에서 Tele-operation을 수행할 경우, Slave 로봇이 비정상적으로 급격한 동작을 보일 수 있으며, 이로 인해 충돌 등의 안전 위험이 발생할 수 있습니다.
+
+1. 두 로봇의 컨트롤 박스를 Lan 케이블로 연결합니다.
+
+[그림: 바닥의 LAN 케이블(왼쪽)과 두 컨트롤 박스의 LAN 포트(가운데, 오른쪽)]
+
+2. 각 컨트롤 박스의 IP 주소를 동일한 네트워크 대역으로 설정합니다.
+예) 컨트롤 박스1(Master) : 10.0.2.7 / 컨트롤 박스2(Slave) : 10.0.2.8
+
+### 1.2 두 로봇의 프로그램
+
+[그림: Master 로봇에서 실행하는 Teleoperation_ex 프로그램]
+
+Master 로봇에서의 프로그램 실행 화면입니다. 프로그램 설정은 Master 로봇에서만 실행합니다.
+
+[그림: Slave 로봇에서 실행하는 관절 임피던스 제어 프로그램]
+
+Slave 로봇에서의 프로그램 실행 화면입니다. Slave 로봇에서는 관절 임피던스 제어 기능만 활성화합니다.
+
+### 1.3 Master 로봇 설정하기
+
+**① Slave 컨트롤 박스와 연결하기**
+
+소켓 통신을 통해 Tele-operation 기능을 수행하기 위한 **Slave** 컨트롤 박스와 연결합니다.
+
+[그림: Socket Open으로 Slave 컨트롤 박스의 IP 주소에 연결하는 설정]
+
+**② Real Robot 모드로 전환하기**
+
+Slave 로봇의 동작 모드를 Simulation 모드에서 Real Robot 모드로 전환합니다.
+
+[그림: Socket Send String으로 pgmode real을 보내는 설정]
+
+**③ Tele-operation 기능 켜기**
+
+Slave 로봇의 IP 를 입력한 후, Tele-operation 기능을 활성화합니다.
+
+[그림: Tele-operation Control의 On/Off, IP, Data Frequency 등을 설정하는 화면]
+
+- **Data Frequency(Hz)**: 1초 동안 Slave 로봇으로 전송할 위치 데이터의 송신 횟수를 설정합니다.
+- **Speed Gain**: Master 로봇과 Slave 로봇 간의 위치 동기화 속도를 설정하는 파라미터 입니다.
+- **Filtering**: 동작 중 발생할 수 있는 신호 노이즈를 어느 수준까지 제거할지 결정하여, 로봇이 보다 안정적이고 부드럽게 동작하도록 하는 파라미터입니다. Low pass Filter 값이 작을수록 더 부드러운 동작을 제공합니다.
+- **Torque Reflection**: Slave 로봇에 외부 힘이나 충돌이 발생했을 때, 해당 반발력을 Master 로봇으로 전달할지 여부를 파라미터 값으로 환산하여 설정합니다.
+
+**④ Slave 로봇의 속도 낮추기**
+
+Slave 로봇의 속도 조절바를 낮은 값으로 설정하여, 현재 Master 로봇의 자세로 저속으로 이동하도록 합니다.
+
+[그림: Socket Send String으로 set_speed_bar(0.2)를 보내는 설정]
+
+**⑤ 중력 보상 모드 켜기**
+
+Master 로봇의 중력 보상 모드(전류 제어)를 활성화합니다.
+
+이 기능은 로봇의 자체 중량으로 인해 발생하는 중력 토크를 자동으로 보상하여, 로봇이 처지거나 쓰러지지 않도록 안정적인 상태를 유지하도록 합니다.
+
+[그림: Gravity Compensation Mode (Current Control)를 설정하는 화면]
+
+- **Additional Force**: 외부에서 가해지는 힘을 적용할지 여부를 설정합니다.
+- **Execution time**: 명령을 즉시 실행할지, 또는 직접 교시 버튼을 통해 실행할지 선택합니다.
+
+### 1.4 Slave 로봇 설정하기
+
+Slave 로봇에서 관절 임피던스 제어를 활성화합니다.
+
+이 기능은 각 관절에 탄성 요소(스프링 특성)를 적용하여, 외력이 가해질 경우 관절이 탄성 있게 반응하도록 제어합니다.
+
+[그림: Joint Impedance Control의 관절별 Stiffness와 Torque Limitation 설정]
+
+- **Stiffness**: 강성 값을 낮출 경우 외력이 가해졌을 때 로봇이 쉽게 움직이며, 강성 값을 높일 경우 외력에 대한 변위가 거의 발생하지 않습니다.
+- **Torque Limitation**: 외력으로 인해 관절이 밀렸을 때, 원래 위치로 복원하려는 토크의 크기를 의미합니다. 각 관절이 외력에 대해 어느 정도까지 버틸 수 있는지(허용 토크 수준)를 백분율로 설정하는 파라미터 입니다.
+
+강성과 토크제한 값은 로봇 모델의 특성에 따라 사용자가 적절히 설정해야 합니다. 해당 예시는 RB20-1900 모델에 적용된 설정 값입니다.
+
+### 1.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_teleoperation)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/speed_bar_operation_restriction
+8.8.57 Speed Bar 조작 제한(Speed Bar Operation Restriction)
+
+# Speed Bar 조작 제한(Speed Bar Operation Restriction)
+
+[그림]
+
+하단의 속도 조절바 기능을 제한하는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/wait_function_after_movement
+8.8.58 이동 후 대기 기능(Wait function after movement)
+
+# 이동 후 대기 기능(Wait function after movement)
+
+[그림]
+
+각 포인트들을 이동한 후에 설정해준 대기 시간만큼 대기합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/d_out_based_on_movement_distance
+8.8.59 동작 거리 기반 디지털 출력(D.Out based on Movement Distance)
+
+# 동작 거리 기반 디지털 출력(D.Out based on Movement Distance)
+
+[그림]
+
+동작 수행 과정에서 출력 신호를 발생시키는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/push_to_task_stack
+8.8.60 작업 스택에 넣기(Push to Task-Stack)
+
+# 작업 스택에 넣기(Push to Task-Stack)
+
+[그림]
+
+[How to use Task-Stack] 매뉴얼을 참고 해주시기 바랍니다.
+
+## 1. 세부 설명
+
+### 1.1 작업 스택이란
+
+**사용 기능:** Make › Set
+
+[그림: 작업 스택 화면]
+
+해당 기능은 동시에 여러 작업이 요청될 경우, 각 작업에 우선 순위를 할당하여 처리하는 기능입니다.
+
+본 기능에는 다음과 같은 항목이 표시됩니다.
+
+- 작업 스택에 넣기 (Push to Task-Stack)
+- 작업 스택에서 가져오기 (Pull from Task-Stack)
+- 작업 스택 비우기 (Clear Task-Stack)
+- 작업 스택의 개수 (Count of Task-Stack)
+
+예제 3016
+
+## 2. 따라 하기: 작업을 쌓아 두고 우선순위대로 실행하기
+
+작업 번호를 입력받아 스택에 넣고, 정해 둔 방식에 따라 하나씩 꺼내 실행하는 프로그램입니다. 위의 네 가지 항목이 모두 쓰입니다.
+
+### 2.1 작업 스택에서 가져오기
+
+[그림: 작업 스택 화면]
+
+**PreProgram** : 변수를 선언합니다.
+
+st_work : 작업할 변수
+
+st_cnt : 남은 작업 스택
+
+st_num : 사용자가 입력한 작업 변수
+
+**st_work_folder** : 작업 변수를 이용하여 할당된 변수에 따른 작업을 만듭니다. **작업 스택에서 가져오기**를 이용합니다.
+
+[그림: 작업 스택 화면]
+
+1. Stack 0~2번 중에 선택합니다.
+2. 스택이 쌓였을 때, 가져올 방식을 선택합니다.
+3. 작업 스택 할당 변수를 선택합니다.
+
+위의 st_work_folder 프로그램에서는 1번을 입력 받으면, stack 0번의 Task ID 1번이 실행됩니다. 2번을 입력 받으면, stack 0번의 Task ID 2번이 실행됩니다.
+
+### 2.2 작업 스택에 넣기
+
+[그림: 작업 스택 화면]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : 남아있는 작업 개수를 스레드로 받아옵니다. (작업 스택의 개수)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : 각각의 작업 스택 ID에 할당할 작업을 생성합니다. (작업 스택에 넣기)
+
+[그림: 작업 스택 화면]
+
+[그림: 작업 스택 화면]
+
+- 작업 스택을 0번부터 2번까지 선택할 수 있습니다.
+- 작업 ID를 입력합니다.
+- 작업 우선순위를 입력합니다.
+- 작업 스택에 이미 동일 ID가 있는 경우 아래와 같은 항목을 선택할 수 있습니다.
+· 무조건 넣기 (Push it in unconditionally)
+· 우선 순위 높은 것만 남기기 (Keep only the high priority ones)
+· 아무것도 하지 않음 (Do nothing)
+
+예) Stack 0에 Task ID 1의 우선 순위를 1로 두며 무조건 넣기를 합니다.
+
+예) Stack 0에 Task ID 2의 우선 순위를 2로 두며 무조건 넣기를 합니다.
+
+예) Stack 0에 Task ID 3의 우선 순위를 3으로 두며 무조건 넣기를 합니다.
+
+### 2.3 가져오기 방식 비교하기
+
+[그림: 작업 스택 사용 예제 화면]
+
+가져오기 방식(Pull Method)에 따라 실행 순서가 달라집니다. (예: Task ID 1, Task-Priority 1)
+
+| Pull Method | 설명 | input → output |
+|---|---|---|
+| Highest Priority ID | 우선 순위의 숫자가 높은 숫자일수록 먼저 실행됩니다. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | 우선 순위의 숫자가 낮은 숫자일수록 먼저 실행됩니다. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | 가장 먼저 쌓은 스택이 실행됩니다. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | 가장 최근에 쌓은 스택이 실행됩니다. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[그림: 동작 영상]
+
+Highest Priority ID일 때의 실행 화면입니다.
+
+[그림: 동작 영상]
+
+Lowest Priority ID일 때의 실행 화면입니다.
+
+[그림: 동작 영상]
+
+Latest ID일 때의 실행 화면입니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_task_stack)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/pull_from_task_stack
+8.8.61 작업 스택에서 가져오기(Pull from Task-Stack)
+
+# 작업 스택에서 가져오기(Pull from Task-Stack)
+
+[그림]
+
+[How to use Task-Stack] 매뉴얼을 참고 해주시기 바랍니다.
+
+## 1. 세부 설명
+
+### 1.1 작업 스택이란
+
+**사용 기능:** Make › Set
+
+[그림: 작업 스택 화면]
+
+해당 기능은 동시에 여러 작업이 요청될 경우, 각 작업에 우선 순위를 할당하여 처리하는 기능입니다.
+
+본 기능에는 다음과 같은 항목이 표시됩니다.
+
+- 작업 스택에 넣기 (Push to Task-Stack)
+- 작업 스택에서 가져오기 (Pull from Task-Stack)
+- 작업 스택 비우기 (Clear Task-Stack)
+- 작업 스택의 개수 (Count of Task-Stack)
+
+예제 3016
+
+## 2. 따라 하기: 작업을 쌓아 두고 우선순위대로 실행하기
+
+작업 번호를 입력받아 스택에 넣고, 정해 둔 방식에 따라 하나씩 꺼내 실행하는 프로그램입니다. 위의 네 가지 항목이 모두 쓰입니다.
+
+### 2.1 작업 스택에서 가져오기
+
+[그림: 작업 스택 화면]
+
+**PreProgram** : 변수를 선언합니다.
+
+st_work : 작업할 변수
+
+st_cnt : 남은 작업 스택
+
+st_num : 사용자가 입력한 작업 변수
+
+**st_work_folder** : 작업 변수를 이용하여 할당된 변수에 따른 작업을 만듭니다. **작업 스택에서 가져오기**를 이용합니다.
+
+[그림: 작업 스택 화면]
+
+1. Stack 0~2번 중에 선택합니다.
+2. 스택이 쌓였을 때, 가져올 방식을 선택합니다.
+3. 작업 스택 할당 변수를 선택합니다.
+
+위의 st_work_folder 프로그램에서는 1번을 입력 받으면, stack 0번의 Task ID 1번이 실행됩니다. 2번을 입력 받으면, stack 0번의 Task ID 2번이 실행됩니다.
+
+### 2.2 작업 스택에 넣기
+
+[그림: 작업 스택 화면]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : 남아있는 작업 개수를 스레드로 받아옵니다. (작업 스택의 개수)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : 각각의 작업 스택 ID에 할당할 작업을 생성합니다. (작업 스택에 넣기)
+
+[그림: 작업 스택 화면]
+
+[그림: 작업 스택 화면]
+
+- 작업 스택을 0번부터 2번까지 선택할 수 있습니다.
+- 작업 ID를 입력합니다.
+- 작업 우선순위를 입력합니다.
+- 작업 스택에 이미 동일 ID가 있는 경우 아래와 같은 항목을 선택할 수 있습니다.
+· 무조건 넣기 (Push it in unconditionally)
+· 우선 순위 높은 것만 남기기 (Keep only the high priority ones)
+· 아무것도 하지 않음 (Do nothing)
+
+예) Stack 0에 Task ID 1의 우선 순위를 1로 두며 무조건 넣기를 합니다.
+
+예) Stack 0에 Task ID 2의 우선 순위를 2로 두며 무조건 넣기를 합니다.
+
+예) Stack 0에 Task ID 3의 우선 순위를 3으로 두며 무조건 넣기를 합니다.
+
+### 2.3 가져오기 방식 비교하기
+
+[그림: 작업 스택 사용 예제 화면]
+
+가져오기 방식(Pull Method)에 따라 실행 순서가 달라집니다. (예: Task ID 1, Task-Priority 1)
+
+| Pull Method | 설명 | input → output |
+|---|---|---|
+| Highest Priority ID | 우선 순위의 숫자가 높은 숫자일수록 먼저 실행됩니다. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | 우선 순위의 숫자가 낮은 숫자일수록 먼저 실행됩니다. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | 가장 먼저 쌓은 스택이 실행됩니다. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | 가장 최근에 쌓은 스택이 실행됩니다. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[그림: 동작 영상]
+
+Highest Priority ID일 때의 실행 화면입니다.
+
+[그림: 동작 영상]
+
+Lowest Priority ID일 때의 실행 화면입니다.
+
+[그림: 동작 영상]
+
+Latest ID일 때의 실행 화면입니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_task_stack)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/clear_task_stack
+8.8.62 작업 스택 비우기(Clear Task-Stack)
+
+# 작업 스택 비우기(Clear Task-Stack)
+
+[그림]
+
+[How to use Task-Stack] 매뉴얼을 참고 해주시기 바랍니다.
+
+## 1. 세부 설명
+
+### 1.1 작업 스택이란
+
+**사용 기능:** Make › Set
+
+[그림: 작업 스택 화면]
+
+해당 기능은 동시에 여러 작업이 요청될 경우, 각 작업에 우선 순위를 할당하여 처리하는 기능입니다.
+
+본 기능에는 다음과 같은 항목이 표시됩니다.
+
+- 작업 스택에 넣기 (Push to Task-Stack)
+- 작업 스택에서 가져오기 (Pull from Task-Stack)
+- 작업 스택 비우기 (Clear Task-Stack)
+- 작업 스택의 개수 (Count of Task-Stack)
+
+예제 3016
+
+## 2. 따라 하기: 작업을 쌓아 두고 우선순위대로 실행하기
+
+작업 번호를 입력받아 스택에 넣고, 정해 둔 방식에 따라 하나씩 꺼내 실행하는 프로그램입니다. 위의 네 가지 항목이 모두 쓰입니다.
+
+### 2.1 작업 스택에서 가져오기
+
+[그림: 작업 스택 화면]
+
+**PreProgram** : 변수를 선언합니다.
+
+st_work : 작업할 변수
+
+st_cnt : 남은 작업 스택
+
+st_num : 사용자가 입력한 작업 변수
+
+**st_work_folder** : 작업 변수를 이용하여 할당된 변수에 따른 작업을 만듭니다. **작업 스택에서 가져오기**를 이용합니다.
+
+[그림: 작업 스택 화면]
+
+1. Stack 0~2번 중에 선택합니다.
+2. 스택이 쌓였을 때, 가져올 방식을 선택합니다.
+3. 작업 스택 할당 변수를 선택합니다.
+
+위의 st_work_folder 프로그램에서는 1번을 입력 받으면, stack 0번의 Task ID 1번이 실행됩니다. 2번을 입력 받으면, stack 0번의 Task ID 2번이 실행됩니다.
+
+### 2.2 작업 스택에 넣기
+
+[그림: 작업 스택 화면]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : 남아있는 작업 개수를 스레드로 받아옵니다. (작업 스택의 개수)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : 각각의 작업 스택 ID에 할당할 작업을 생성합니다. (작업 스택에 넣기)
+
+[그림: 작업 스택 화면]
+
+[그림: 작업 스택 화면]
+
+- 작업 스택을 0번부터 2번까지 선택할 수 있습니다.
+- 작업 ID를 입력합니다.
+- 작업 우선순위를 입력합니다.
+- 작업 스택에 이미 동일 ID가 있는 경우 아래와 같은 항목을 선택할 수 있습니다.
+· 무조건 넣기 (Push it in unconditionally)
+· 우선 순위 높은 것만 남기기 (Keep only the high priority ones)
+· 아무것도 하지 않음 (Do nothing)
+
+예) Stack 0에 Task ID 1의 우선 순위를 1로 두며 무조건 넣기를 합니다.
+
+예) Stack 0에 Task ID 2의 우선 순위를 2로 두며 무조건 넣기를 합니다.
+
+예) Stack 0에 Task ID 3의 우선 순위를 3으로 두며 무조건 넣기를 합니다.
+
+### 2.3 가져오기 방식 비교하기
+
+[그림: 작업 스택 사용 예제 화면]
+
+가져오기 방식(Pull Method)에 따라 실행 순서가 달라집니다. (예: Task ID 1, Task-Priority 1)
+
+| Pull Method | 설명 | input → output |
+|---|---|---|
+| Highest Priority ID | 우선 순위의 숫자가 높은 숫자일수록 먼저 실행됩니다. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | 우선 순위의 숫자가 낮은 숫자일수록 먼저 실행됩니다. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | 가장 먼저 쌓은 스택이 실행됩니다. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | 가장 최근에 쌓은 스택이 실행됩니다. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[그림: 동작 영상]
+
+Highest Priority ID일 때의 실행 화면입니다.
+
+[그림: 동작 영상]
+
+Lowest Priority ID일 때의 실행 화면입니다.
+
+[그림: 동작 영상]
+
+Latest ID일 때의 실행 화면입니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_task_stack)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/count_of_task_stack
+8.8.63 작업 스택의 갯수(Count of Task-Stack)
+
+# 작업 스택의 갯수(Count of Task-Stack)
+
+[그림]
+
+[How to use Task-Stack] 매뉴얼을 참고 해주시기 바랍니다.
+
+## 1. 세부 설명
+
+### 1.1 작업 스택이란
+
+**사용 기능:** Make › Set
+
+[그림: 작업 스택 화면]
+
+해당 기능은 동시에 여러 작업이 요청될 경우, 각 작업에 우선 순위를 할당하여 처리하는 기능입니다.
+
+본 기능에는 다음과 같은 항목이 표시됩니다.
+
+- 작업 스택에 넣기 (Push to Task-Stack)
+- 작업 스택에서 가져오기 (Pull from Task-Stack)
+- 작업 스택 비우기 (Clear Task-Stack)
+- 작업 스택의 개수 (Count of Task-Stack)
+
+예제 3016
+
+## 2. 따라 하기: 작업을 쌓아 두고 우선순위대로 실행하기
+
+작업 번호를 입력받아 스택에 넣고, 정해 둔 방식에 따라 하나씩 꺼내 실행하는 프로그램입니다. 위의 네 가지 항목이 모두 쓰입니다.
+
+### 2.1 작업 스택에서 가져오기
+
+[그림: 작업 스택 화면]
+
+**PreProgram** : 변수를 선언합니다.
+
+st_work : 작업할 변수
+
+st_cnt : 남은 작업 스택
+
+st_num : 사용자가 입력한 작업 변수
+
+**st_work_folder** : 작업 변수를 이용하여 할당된 변수에 따른 작업을 만듭니다. **작업 스택에서 가져오기**를 이용합니다.
+
+[그림: 작업 스택 화면]
+
+1. Stack 0~2번 중에 선택합니다.
+2. 스택이 쌓였을 때, 가져올 방식을 선택합니다.
+3. 작업 스택 할당 변수를 선택합니다.
+
+위의 st_work_folder 프로그램에서는 1번을 입력 받으면, stack 0번의 Task ID 1번이 실행됩니다. 2번을 입력 받으면, stack 0번의 Task ID 2번이 실행됩니다.
+
+### 2.2 작업 스택에 넣기
+
+[그림: 작업 스택 화면]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : 남아있는 작업 개수를 스레드로 받아옵니다. (작업 스택의 개수)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : 각각의 작업 스택 ID에 할당할 작업을 생성합니다. (작업 스택에 넣기)
+
+[그림: 작업 스택 화면]
+
+[그림: 작업 스택 화면]
+
+- 작업 스택을 0번부터 2번까지 선택할 수 있습니다.
+- 작업 ID를 입력합니다.
+- 작업 우선순위를 입력합니다.
+- 작업 스택에 이미 동일 ID가 있는 경우 아래와 같은 항목을 선택할 수 있습니다.
+· 무조건 넣기 (Push it in unconditionally)
+· 우선 순위 높은 것만 남기기 (Keep only the high priority ones)
+· 아무것도 하지 않음 (Do nothing)
+
+예) Stack 0에 Task ID 1의 우선 순위를 1로 두며 무조건 넣기를 합니다.
+
+예) Stack 0에 Task ID 2의 우선 순위를 2로 두며 무조건 넣기를 합니다.
+
+예) Stack 0에 Task ID 3의 우선 순위를 3으로 두며 무조건 넣기를 합니다.
+
+### 2.3 가져오기 방식 비교하기
+
+[그림: 작업 스택 사용 예제 화면]
+
+가져오기 방식(Pull Method)에 따라 실행 순서가 달라집니다. (예: Task ID 1, Task-Priority 1)
+
+| Pull Method | 설명 | input → output |
+|---|---|---|
+| Highest Priority ID | 우선 순위의 숫자가 높은 숫자일수록 먼저 실행됩니다. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | 우선 순위의 숫자가 낮은 숫자일수록 먼저 실행됩니다. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | 가장 먼저 쌓은 스택이 실행됩니다. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | 가장 최근에 쌓은 스택이 실행됩니다. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[그림: 동작 영상]
+
+Highest Priority ID일 때의 실행 화면입니다.
+
+[그림: 동작 영상]
+
+Lowest Priority ID일 때의 실행 화면입니다.
+
+[그림: 동작 영상]
+
+Latest ID일 때의 실행 화면입니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_task_stack)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/impedance_control_mode
+8.8.64 임피던스 제어 모드(Impedance Control Mode)
+
+# 임피던스 제어 모드(Impedance Control Mode)
+
+[그림]
+
+임피던스 제어 모드로 제어하기 위한 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/joint_position_limit_range
+8.8.65 관절 위치 제한 범위(Joint Position Limit Range)
+
+# 관절 위치 제한 범위(Joint Position Limit Range)
+
+[그림]
+
+각 관절을 사용자가 원하는 위치 제한 범위를 설정하는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/joint_impedance_control
+8.8.66 관절 임피던스 제어(Joint Impedance Control)
+
+# 관절 임피던스 제어(Joint Impedance Control)
+
+[그림]
+
+각 관절별로 임피던스 제어를 적용하는 기능입니다.
+
+예제 3015
+
+## 1. 따라 하기: 두 로봇을 원격으로 함께 움직이기
+
+**사용 기능:** Make › Set › Tele-operation, Gravity Compensation
+
+중력 보상 모드를 원격 조작(Tele-operation)에 활용합니다. 작업자가 손으로 움직이는 로봇이 Master, 그 움직임을 따라 하는 로봇이 Slave입니다. Master 로봇에 중력 보상 모드를 켜면 손으로 가볍게 움직일 수 있습니다.
+
+### 1.1 Tele-operation 세팅
+
+Tele-operation 기능을 실행하기 전에 **Master 로봇과 Slave 로봇**의 자세를 동일하게 정렬해야 합니다.
+
+[그림: 자세를 똑같이 맞춘 RB1 Master 로봇(왼쪽)과 RB20 Slave 로봇(오른쪽)]
+
+경고
+
+두 로봇의 초기 자세가 상이한 상태에서 Tele-operation을 수행할 경우, Slave 로봇이 비정상적으로 급격한 동작을 보일 수 있으며, 이로 인해 충돌 등의 안전 위험이 발생할 수 있습니다.
+
+1. 두 로봇의 컨트롤 박스를 Lan 케이블로 연결합니다.
+
+[그림: 바닥의 LAN 케이블(왼쪽)과 두 컨트롤 박스의 LAN 포트(가운데, 오른쪽)]
+
+2. 각 컨트롤 박스의 IP 주소를 동일한 네트워크 대역으로 설정합니다.
+예) 컨트롤 박스1(Master) : 10.0.2.7 / 컨트롤 박스2(Slave) : 10.0.2.8
+
+### 1.2 두 로봇의 프로그램
+
+[그림: Master 로봇에서 실행하는 Teleoperation_ex 프로그램]
+
+Master 로봇에서의 프로그램 실행 화면입니다. 프로그램 설정은 Master 로봇에서만 실행합니다.
+
+[그림: Slave 로봇에서 실행하는 관절 임피던스 제어 프로그램]
+
+Slave 로봇에서의 프로그램 실행 화면입니다. Slave 로봇에서는 관절 임피던스 제어 기능만 활성화합니다.
+
+### 1.3 Master 로봇 설정하기
+
+**① Slave 컨트롤 박스와 연결하기**
+
+소켓 통신을 통해 Tele-operation 기능을 수행하기 위한 **Slave** 컨트롤 박스와 연결합니다.
+
+[그림: Socket Open으로 Slave 컨트롤 박스의 IP 주소에 연결하는 설정]
+
+**② Real Robot 모드로 전환하기**
+
+Slave 로봇의 동작 모드를 Simulation 모드에서 Real Robot 모드로 전환합니다.
+
+[그림: Socket Send String으로 pgmode real을 보내는 설정]
+
+**③ Tele-operation 기능 켜기**
+
+Slave 로봇의 IP 를 입력한 후, Tele-operation 기능을 활성화합니다.
+
+[그림: Tele-operation Control의 On/Off, IP, Data Frequency 등을 설정하는 화면]
+
+- **Data Frequency(Hz)**: 1초 동안 Slave 로봇으로 전송할 위치 데이터의 송신 횟수를 설정합니다.
+- **Speed Gain**: Master 로봇과 Slave 로봇 간의 위치 동기화 속도를 설정하는 파라미터 입니다.
+- **Filtering**: 동작 중 발생할 수 있는 신호 노이즈를 어느 수준까지 제거할지 결정하여, 로봇이 보다 안정적이고 부드럽게 동작하도록 하는 파라미터입니다. Low pass Filter 값이 작을수록 더 부드러운 동작을 제공합니다.
+- **Torque Reflection**: Slave 로봇에 외부 힘이나 충돌이 발생했을 때, 해당 반발력을 Master 로봇으로 전달할지 여부를 파라미터 값으로 환산하여 설정합니다.
+
+**④ Slave 로봇의 속도 낮추기**
+
+Slave 로봇의 속도 조절바를 낮은 값으로 설정하여, 현재 Master 로봇의 자세로 저속으로 이동하도록 합니다.
+
+[그림: Socket Send String으로 set_speed_bar(0.2)를 보내는 설정]
+
+**⑤ 중력 보상 모드 켜기**
+
+Master 로봇의 중력 보상 모드(전류 제어)를 활성화합니다.
+
+이 기능은 로봇의 자체 중량으로 인해 발생하는 중력 토크를 자동으로 보상하여, 로봇이 처지거나 쓰러지지 않도록 안정적인 상태를 유지하도록 합니다.
+
+[그림: Gravity Compensation Mode (Current Control)를 설정하는 화면]
+
+- **Additional Force**: 외부에서 가해지는 힘을 적용할지 여부를 설정합니다.
+- **Execution time**: 명령을 즉시 실행할지, 또는 직접 교시 버튼을 통해 실행할지 선택합니다.
+
+### 1.4 Slave 로봇 설정하기
+
+Slave 로봇에서 관절 임피던스 제어를 활성화합니다.
+
+이 기능은 각 관절에 탄성 요소(스프링 특성)를 적용하여, 외력이 가해질 경우 관절이 탄성 있게 반응하도록 제어합니다.
+
+[그림: Joint Impedance Control의 관절별 Stiffness와 Torque Limitation 설정]
+
+- **Stiffness**: 강성 값을 낮출 경우 외력이 가해졌을 때 로봇이 쉽게 움직이며, 강성 값을 높일 경우 외력에 대한 변위가 거의 발생하지 않습니다.
+- **Torque Limitation**: 외력으로 인해 관절이 밀렸을 때, 원래 위치로 복원하려는 토크의 크기를 의미합니다. 각 관절이 외력에 대해 어느 정도까지 버틸 수 있는지(허용 토크 수준)를 백분율로 설정하는 파라미터 입니다.
+
+강성과 토크제한 값은 로봇 모델의 특성에 따라 사용자가 적절히 설정해야 합니다. 해당 예시는 RB20-1900 모델에 적용된 설정 값입니다.
+
+### 1.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_teleoperation)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/disable_control_box_designated_output
+8.8.67 컨트롤 박스 Output 특수기능 비활성화(Disable Control Box Designated Output)
+
+# 컨트롤 박스 Output 특수기능 비활성화(Disable Control Box Designated Output)
+
+[그림]
+
+Set-up 페이지 I/O 1의 Digital 특수 출력에 설정해둔 기능을 비활성화 할 수 있는 기능입니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/variables
+8.9 변수 기능
+
+# 변수 기능

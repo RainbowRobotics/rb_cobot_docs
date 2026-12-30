@@ -1,0 +1,43 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/timer_setting
+
+# Timer Setting
+
+[Figure]
+
+User can select the timer their want to use and set the initial value of the timer. The timer starts from the initial value set by the user.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+## 1. Details
+
+### 1.1 How to use timer variables
+
+Timer variables are predefined by the manufacturer, and their names have the form SD_TIMER_#.
+
+[Figure: Timer Setting window of Set]
+
+There are 10 timer variables in total, from SD_TIMER_0 to SD_TIMER_9.
+
+Each timer variable increases automatically as time passes.
+
+You can initialize (reset) each timer to the value you want with [Timer Setting], a sub-function of [Set].
+
+Example 1010
+
+## 2. Try it: Show an alarm after 5 seconds
+
+Use the timer variable above as a Wait condition.
+
+### 2.1 Create the program
+
+This example shows an alarm when digital input signal 1 comes in or when Timer 3 exceeds 5 seconds.
+
+[Figure: Program that uses timer initialization and a Wait condition, and the Timer Setting window]
+
+Initializes (resets) the 'Timer 3' value to 0 seconds.
+
+### 2.2 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer).

@@ -1,0 +1,1024 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/welding_items/weaving2_function
+8.10.5 Weaving2 Function
+
+# Weaving2 Function
+
+[Figure]
+
+[Figure]
+
+The difference between weaving and weaving 2 is that in the case of weaving, the surface to be welded and the surface to be welded are set as set points, and weaving 2 implements weaving motion based on the frame of the TCP.
+
+## 1. Details
+
+### 1.1 Difference between Weaving and Weaving2
+
+The difference between Weaving and Weaving2 is the reference used to create the weaving path.
+
+- Weaving creates the weaving path with the surface of the welding object set as the reference point (Set Point).
+- Weaving2 creates the weaving path based on the TCP coordinate system.
+
+Therefore, you must set the TCP correctly before using Weaving2.
+
+### 1.2 Weaving width and speed
+
+[Figure: L1, L2, Vel 1 and Vel 2 in the Weaving2 settings window]
+
+- **Trapezoidal**: Creates a trapezoidal weaving trajectory. (It is used most often to make general weld bead shapes.)
+- **L1(mm)**: Amplitude upward from the weaving center line. The larger the value, the wider the weaving.
+- **L2(mm)**: Amplitude downward from the weaving center line. The larger the value, the wider the weaving.
+If L1 and L2 are different, asymmetric weaving is created.
+- **Vel 1(mm/s)**: Speed of the upward section. The larger the value, the higher the weaving frequency.
+- **Vel 2(mm/s)**: Speed of the downward section. The larger the value, the higher the weaving frequency.
+If Vel1 and Vel2 are different, asymmetric weaving is created.
+
+### 1.3 Weaving time
+
+[Figure: ΔT1 ~ ΔT4 in the Weaving2 settings window]
+
+- **△T1(sec)**: Dwell time at the top. (The time the torch stays at the top.)
+- **△T2(sec)**: Transition time from the top to the bottom.
+- **△T3(sec)**: Dwell time at the bottom.
+- **△T4(sec)**: Transition time from the bottom to the top.
+
+[Figure: Weaving shapes with the time set to +0.1s (left) and -0.1s (right)]
+
+If you enter a negative value in ΔT1 ~ ΔT4, the robot does not move forward in that section and stays stopped for the set time.
+
+### 1.4 Weaving size and shape
+
+[Figure: Scale, Offset, Bending and Swing in the Weaving2 settings window]
+
+- **Scale**: Ratio of the whole weaving size.
+100 = original size / 50 = half size / 200 = double size
+- **Offset(mm)**: Moves the weaving center line itself. Use it to fine-tune the position of the weld bead. (It cannot exceed the maximum amplitude (L1, L2).)
+- **Bending**: Bends the weaving trajectory toward the inside of the welding surface.
+- **Swing**: Rotates the weaving angle of the torch.
+
+[Figure: Before and after applying Swing (left) and before and after applying Bending (right)]
+
+### 1.5 Axes and angles
+
+[Figure: From Torch Axis to Distortion in the Weaving2 settings window]
+
+- **Torch Axis**: Specifies the TCP axis used as the torch direction.
+- **Weaving Axis**: The axis on which the actual weaving occurs.
+- **Tilt(deg)**: Adds a tilt angle based on the torch axis.
+- **Rotation(deg)**: Rotation angle based on the direction of travel.
+- **Distortion(deg)**: Twists the weaving axis to create asymmetric weaving.
+
+### 1.6 Weaving plane
+
+[Figure: Weaving Plane, Drag Rate and User Euler Ang in the Weaving2 settings window]
+
+- **Weaving Plane**
+- Real time TCP based: Creates the weaving plane based on the current TCP orientation. It is mainly used when weaving must follow the direction of the welding torch.
+- Trajectory based: Creates the plane based on the trajectory of the robot. It is mainly used when a constant weaving width must be kept along a straight or curved path.
+- **Drag Rate(%)**: Corrects the distortion of the weaving trajectory caused by the travel speed of the robot.
+- **User Euler Ang**: The Euler angles entered are converted internally to a Rotation Matrix and used to calculate the weaving plane.
+**When you use this function, Tilt, Rotation and Distortion must all be 0.**
+
+Example 5014
+
+## 2. Try it: Set the TCP and create a weld path with Weaving2
+
+**Features used:** Make › Setting › Auto TCP, TCP Orientation Change (Frame), Weaving2
+
+As explained above, Weaving2 moves based on the TCP coordinate system. So set the TCP first, then create the program.
+
+### 2.1 TCP setting order
+
+[Figure: ① Auto TCP window and ② TCP Orientation Change (Frame) window]
+
+1. Set the TCP position based on the tip of the torch.
+2. Set the TCP orientation to the same direction as the Base coordinate system.
+
+CAUTION
+
+If the position or orientation of the TCP is not set correctly, a weaving path different from the intended direction may be created.
+
+### 2.2 Set the TCP position
+
+1. Select [Setting] → [Auto TCP] on the right of the [Make] screen.
+
+[Figure: Auto TCP window]
+
+2. Fix the pointed object used as the TCP reference point so that it does not move.
+3. Move the robot to touch the same point 4 times in total, each time in a different posture, and get the postures.
+
+[Figure: Torch tip touching the pointed object in different postures]
+
+4. When the 4 points have been measured, the auto TCP position is calculated and applied.
+
+### 2.3 Set the TCP orientation
+
+[Figure: TCP Orientation Change (Frame) window (left) and the torch standing straight (right)]
+
+Before changing the TCP orientation, align the TCP posture so that the torch direction matches the Z-axis direction of the Base coordinate system.
+
+[Figure: TCP Orientation Change (Frame) window (left), and the TCP coordinate system before (center) and after (right) applying it]
+
+The right side of the figure above is an example with the direction of the TCP coordinate system set the same as the Base coordinate system.
+
+### 2.4 Create the program
+
+[Figure: Set command that lowers the speed (left) and example Weaving2 parameter values (right)]
+
+- Lower the robot speed sufficiently before running the welding function. (Left of the figure above)
+- The right side of the figure above shows example Weaving2 parameter values.
+
+### 2.5 Run and check
+
+[Figure: Welding object and weaving direction]
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/weaving2).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables
+8.11 System Variables
+
+# System Variables v220801
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/global_variables_modbus_and_timer
+8.11.1~8.11.7 Global Variables, Modbus and Timer
+
+# Global Variables, Modbus and Timer
+
+## 8.11.1 GLOB_PIN_0 ~ GLOB_PIN_39
+
+Variables that store the position and orientation (location and rotation) of global Points saved in the system.
+
+(Type: Point)
+
+## 8.11.2 GLOB_PIN_0_J ~ GLOB_PIN_39_J
+
+Variables that store the joint angle values of global Point saved in the system (Unit: Degree).
+
+(Type: Joint)
+
+## 8.11.3 _ROM_0~9
+
+Non-volatile data stored in the system, meaning the values are retained even if the program ends or the controller power is turned off.
+
+## 8.11.4 _GDATA_0~19 (_GLOBAL_0~19)
+
+Default global variables set in the system that can be used across all programs.
+
+_GDATA_0~19and _GLOBAL_0~19 are the same variables stored in the same area.
+
+## 8.11.5 SD_MOD_USER_0~127 (SD_MOD_ADDR_128~255)
+
+When the robot acts as a ModbusTCP server, this is the area available for user usage.
+
+This variable is in the Word (16-bit) area and can represent values up to 65,536 (216).
+
+SD_MOD_USER_0~127 and SD_MOD_ADDR_128~255 are the same variables stored in the same area.
+
+For example, the value at address 128 corresponds to SD_MOD_USER_0 or SD_MOD_ADDR_128.
+
+## 8.11.6 SD_MODBUS_CLIENT_NUM
+
+When the robot acts as a ModbusTCP server, this variable indicates the number of connected clients.
+
+## 8.11.7 SD_TIMER_0~9
+
+Variables representing time, allowing control of up to 9 separate timers.
+
+Timers can be selected and initialized through the Set-Timer Setting in the Make window.
+
+During program execution, the time increases automatically and is mainly used for timer functions.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/ethernet_ip_eip
+8.11.8~8.11.11 EtherNet/IP (EIP)
+
+# EtherNet/IP (EIP)
+
+## 8.11.8 EIP_INT_R2P_0~19 (EIP_R2P_INT_0~19)
+
+Variables used to transmit integer data to a PLC via Ethernet/IP communication.
+
+EIP_INT_R2P_0~19 and EIP_R2P_INT_0~19 are the same variables stored in the same area.
+
+## 8.11.9 EIP_INT_P2R_0~19 (EIP_P2R_INT_0~19)
+
+Variables used to receive integer data from a PLC via Ethernet/IP communication.
+
+EIP_INT_P2R_0~19 and EIP_P2R_INT_0~19 are the same variables stored in the same area.
+
+## 8.11.10 EIP_REAL_R2P_0~19 (EIP_R2P_REAL_0~19)
+
+Variables used to transmit floating-point data to a PLC via Ethernet/IP communication.
+
+EIP_REAL_R2P_0~19 and EIP_R2P_REAL_0~19 are the same variables stored in the same area.
+
+## 8.11.11 EIP_REAL_P2R_0~19 (EIP_P2R_REAL_0~19)
+
+Variables used to receive floating-point data from a PLC via Ethernet/IP communication.
+
+EIP_REAL_P2R_0~19 and EIP_P2R_REAL_0~19 are the same variables stored in the same area.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/joint_tcp_and_external_force_sensor
+8.11.12~8.11.21 Joint, TCP and External Force Sensor
+
+# Joint, TCP and External Force Sensor
+
+## 8.11.12 SD_J#_ANG
+
+SD_J0_ANG
+
+SD_J1_ANG
+
+SD_J2_ANG
+
+SD_J3_ANG
+
+SD_J4_ANG
+
+SD_J5_ANG
+
+Variables representing the encoder angle values of the robot arm's joints.
+
+(Unit: degree)
+
+## 8.11.13 SD_J#_CUR
+
+SD_J0_CUR
+
+SD_J1_CUR
+
+SD_J2_CUR
+
+SD_J3_CUR
+
+SD_J4_CUR
+
+SD_J5_CUR
+
+Variables representing the current values of the robot arm's joints.
+
+(Unit: A)
+
+## 8.11.14 SD_EXT_AXIS_\#
+
+SD_EXT_AXIS_0
+
+SD_EXT_AXIS_1
+
+SD_EXT_AXIS_2
+
+SD_EXT_AXIS_3
+
+SD_EXT_AXIS_4
+
+SD_EXT_AXIS_5
+
+Variables representing the command values for the external axis joints.
+
+(Unit: degree)
+
+## 8.11.15 SD_EXJ#_ANG
+
+SD_EXJ0_ANG
+
+SD_EXJ1_ANG
+
+SD_EXJ2_ANG
+
+SD_EXJ3_ANG
+
+SD_EXJ4_ANG
+
+SD_EXJ5_ANG
+
+Variables representing the encoder angle values of the external axis joints.
+
+(Unit: degree)
+
+## 8.11.16 SD_BEGIN_J\#
+
+SD_BEGIN_J0
+
+SD_BEGIN_J1
+
+SD_BEGIN_J2
+
+SD_BEGIN_J3
+
+SD_BEGIN_J4
+
+SD_BEGIN_J5
+
+Variables representing the joint angle values set at the Begin position.
+
+(Unit: degree)
+
+## 8.11.17 SD_TCP_X
+
+SD_TCP_X
+
+SD_TCP_Y
+
+SD_TCP_Z
+
+SD_TCP_RX
+
+SD_TCP_RY
+
+SD_TCP_RZ
+
+Variables representing the position and orientation of the TCP (Tool Center Point) relative to the base (global) coordinate system.
+
+(Unit: mm & degree)
+
+## 8.11.18 SD_TCP_X_REF
+
+SD_TCP_X_REF
+
+SD_TCP_Y_REF
+
+SD_TCP_Z_REF
+
+SD_TCP_RX_REF
+
+SD_TCP_RY_REF
+
+SD_TCP_RZ_REF
+
+Variables representing the position and orientation of the TCP relative to the base (global) coordinate system.
+
+(Unit: mm & degree)
+
+## 8.11.19 SD_EFT_FX
+
+SD_EFT_FX
+
+SD_EFT_FY
+
+SD_EFT_FZ
+
+SD_EFT_MX
+
+SD_EFT_MY
+
+SD_EFT_MZ
+
+Variables representing the sensor values received from the External Force Torque sensor.
+
+FX, FY, FZ indicate force (N), while MX, MY, MZ represent torque (Nm).
+
+The reference axes for X, Y, Z values follow the coordinate system of the sensor manufacturer.
+
+(Unit: N, Nm)
+
+## 8.11.20 SD_EFT_F_SIZE
+
+Variables representing the magnitude of force (sum of the three axes) as measured by the External Force Transducer. (N)
+
+## 8.11.21 SD_EFT_M_SIZE
+
+This variable represents the magnitude of the moment torque (sum of the three axes) from the External Force Transducer (Nm).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/robot_state_and_operating_mode
+8.11.22~8.11.31 Robot State and Operating Mode
+
+# Robot State and Operating Mode
+
+## 8.11.22 SD_TEMPERATURE_MC#
+
+SD_TEMPERATURE_MC0
+
+SD_TEMPERATURE_MC1
+
+SD_TEMPERATURE_MC2
+
+SD_TEMPERATURE_MC3
+
+SD_TEMPERATURE_MC4
+
+SD_TEMPERATURE_MC5
+
+This variable indicates the current temperature values of each joint in the robot.
+
+(Unit: Celsius)
+
+## 8.11.23 SD_POWER_STATE
+
+This variable manages the power management information of the controller at the bit level.
+
+- SD_POWER_STATE >> 0 & 0x01 : Indicates whether the 48V SMPS is operational.
+- SD_POWER_STATE >> 1 & 0x01 : Power switching circuit operation information.
+- SD_POWER_STATE >> 2 & 0x01 : Indicates whether the 24V SMPS is operational.
+- SD_POWER_STATE >> 3 & 0x01 : 48V switching-line status.
+- SD_POWER_STATE >> 4 & 0x01 : PC power switching operation status.
+- SD_POWER_STATE >> 5 & 0x01 : E-stop switching operation status.
+
+## 8.11.24 SD_DEFAULT_SPEED
+
+This variable represents the default speed ratio. The UI speed control bar displays values between 0 and 1.
+
+## 8.11.25 SD_ROBOT_STATE
+
+This variable indicates whether the robot is executing a motion command.
+
+- 1 = Idle
+- Others = Moving
+
+## 8.11.26 SD_TASK_RUN_STATE
+
+This variable indicates the basic state when a program is running.
+
+- 1 = Program not run / Idle
+- 2 = Program is running
+- 3 = Program I running + but ‘Paused’ state
+
+## 8.11.27 SD_COLLISION_DETECT_STATE
+
+This variable represents the on/off status of the external collision detection feature.
+
+- 0 = External collision detection is off.
+- 1 = External collision detection is on.
+
+## 8.11.28 SD_COLL_DURING_MOVE
+
+This variable indicates whether a collision occurred during movement.
+
+If there was a collision history during motion, the value of this variable will be 1.
+
+## 8.11.29 SD_IS_FREE_DRIVE_MODE
+
+This variable represents the status of the direct teaching mode.
+
+- 0 = Direct teaching is off.
+- 1 = Direct teaching is on.
+
+## 8.11.30 SD_TFB_BUTTON
+
+This variable represents the status of the direct teaching button on the tool flange.
+
+## 8.11.31 SD_PG_MODE
+
+This variable represents the robot's operation mode.
+
+- 0 = Real mode
+- 1 = Simulation mode
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/initialization_stop_state_and_inbox
+8.11.32~8.11.41 Initialization, Stop State and Inbox
+
+# Initialization, Stop State and Inbox
+
+## 8.11.32 SD_INIT_STATE_INFO
+
+This system variable indicates the activation stage information of the robot.
+
+- 0 = default
+- 1 = Power check
+- 2 = Device check
+- 3 = Servo Initialization check
+- 4 = Parameter check
+- 5 = Payload check
+- 6 = Activation done
+
+## 8.11.33 SD_INIT_ERR
+
+This system variable displays the activation error information of the robot.
+
+## 8.11.34 SD_OP_STAT_COLLISION_OCCUR
+
+This variable indicates whether a collision has occurred with the robot.
+
+- 0 = Idle
+- 1 = External collision occurred
+
+## 8.11.35 SD_OP_STAT_SOS_FLAG
+
+This variable indicates whether there is an issue with the controller power, robot joint controller, or other problems.
+
+- 0 = None
+- 1 = Encoder err (PVL)
+- 2 = CPU err
+- 3 = Big err
+- 4 = Input err
+- 5 = Jam eerr
+- 6 = Over current err
+- 7 = Position bound err
+- 8 = Mode err
+- 9 = Match err
+- 10 = Over current/Low Voltage err
+- 11 = Temperature err
+- 12 = Speed over err
+
+## 8.11.36 SD_OP_STAT_SELF_COLLISION
+
+This variable represents whether the robot has entered the self-collision range during operation.
+
+- 0 = Idle
+- 1 = Entered self-collision range
+
+## 8.11.37 SD_OP_STAT_SOFT_ESTOP_OCCUR
+
+This variable indicates whether the robot (program) is in a pause state.
+
+- 0 = Idle
+- 1 = Paused state
+
+## 8.11.38 SD_OP_STAT_EMS_FLAG
+
+This variable indicates when there is no answer from the robot position calculation algorithm or when the joint limit range has been reached.
+
+- 0 = None
+- 1 = Arm Stretch
+- 2 = Cartesian Limit
+- 3 = Joint Limit
+- 4 = Un-solvable
+
+## 8.11.39 SD_DIGITAL_IN_CONFIG_0, SD_DIGITAL_IN_CONFIG_1
+
+These two variables represent the information of the two safety stop terminals (Din 16 & 17).
+
+## 8.11.40 SD_INBOX_TRAP_FLAG_0~1
+
+This variable indicates whether an event set in Inbox mode has occurred.
+
+## 8.11.41 SD_INBOX_CHECK_MODE_0~1
+
+This variable represents the Inbox mode set when using the Inbox feature.
+
+- 0: No checking
+- 1: Check Tool Flange Center (Monitors whether the center of the tool flange enters a specific area)
+- 2: Check Tool Center Point (Monitors whether the set TCP enters a specific area)
+- 3: Check Tool Box (Monitors whether a virtually set box enters a specific area)
+- 4: Check All (Monitors whether the robot’s settings for the above three conditions enter a specific area)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/control_box_i_o
+8.11.42~8.11.49 Control Box I/O
+
+# Control Box I/O
+
+## 8.11.42 SD_ANALOG_IN_0~3
+
+This variable represents the values (0~10V) of the 4 analog input ports on the controller box.
+
+## 8.11.43 SD_ANALOG_OUT_0~3
+
+This variable represents the values (0~10V) of the 4 analog output ports on the controller box.
+
+## 8.11.44 SD_DIGITAL_IN_0~15
+
+This variable represents the values (0 or 1) of the 16 digital input ports on the controller box.
+
+## 8.11.45 SD_DIGITAL_OUT_0~15
+
+This variable represents the values (0 or 1) of the 16 digital output ports on the controller box.
+
+## 8.11.46 SD_DIGITAL_IN_0_LOW_TIME ~ SD_DIGITAL_IN_15_LOW_TIME
+
+## 8.11.47 DIN_0_LOW_TIME ~ DIN_15_LOW_TIME
+
+This variable records the time for which a given signal (Digital IN 0~15) remains at 0 (Low).
+
+The timer resets when the signal goes from 1 (High) to 0 (Low) and can be used for timing purposes.
+
+- SD_DIGITAL_IN_0_LOW_TIME and DIN_0_LOW_TIME are the same variables stored in the same region.
+
+## 8.11.48 SD_DIGITAL_IN_0_HIGH_TIME ~ SD_DIGITAL_IN_15_HIGH_TIME
+
+## 8.11.49 DIN_0_HIGH_TIME ~ DIN_15_HIGH_TIME
+
+This variable records the time for which a given signal (Digital IN 0~15) remains at 1 (High).
+
+The timer resets when the signal goes from 0 (Low) to 1 (High) and can be used for timing purposes.
+
+- SD_DIGITAL_IN_0_HIGH_TIME and DIN_0_HIGH_TIME are the same variables stored in the same region.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/extended_i_o_and_tool_flange_i_o
+8.11.50~8.11.57 Extended I/O and Tool Flange I/O
+
+# Extended I/O and Tool Flange I/O
+
+## 8.11.50 SD_EX_ANALOG_IN_0~3
+
+This variable represents the values (0~10V) of the 4 analog input ports on the expansion IO board.
+
+## 8.11.51 SD_EX_ANALOG_OUT_0~3
+
+This variable represents the values (0~10V) of the 4 analog output ports on the expansion IO board.
+
+## 8.11.52 SD_EX_DIGITAL_IN_0~15
+
+This variable represents the values (0 or 1) of the 16 digital input ports on the expansion IO board.
+
+## 8.11.53 SD_EX_DIGITAL_OUT_0~15
+
+This variable represents the values (0 or 1) of the 16 digital output ports on the expansion IO board.
+
+## 8.11.54 SD_TFB_ANALOG_IN_0~1
+
+This variable represents the values (0~10V) of the 2 analog input ports on the tool flange board (TFB).
+
+## 8.11.55 SD_TFB_DIGITAL_IN_0~1
+
+This variable represents the values (0 or 1) of the 2 digital input ports on the tool flange board (TFB).
+
+## 8.11.56 SD_TFB_DIGITAL_OUT_0~1
+
+This variable represents the values (0 or 1) of the 2 digital output ports on the tool flange board (TFB).
+
+## 8.11.57 SD_TFB_VOLTAGE_OUT
+
+This variable represents the voltage output information of the tool flange board (TFB).
+
+- Controls 3 output voltage values: 0V, 12V, 24V
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/motion_info_socket_and_power
+8.11.58~8.11.66 Motion Info, Socket and Power
+
+# Motion Info, Socket and Power
+
+## 8.11.58 SD_HAND_TOKTOK
+
+This variable indicates whether an external "tapping" action on the robot occurred.
+
+## 8.11.59 SD_FINISH_AT_EVENT
+
+This is the condition for finishing the movement (Finish At feature), indicating whether the robot has completed its movement.
+
+When a new movement begins, this variable automatically resets to 0.
+
+- 0: When the movement is completed by reaching the target point.
+- 1: When the movement is completed due to satisfying the FinishAt condition.
+
+## 8.11.60 SD_TCP_VEL_REF
+
+This variable represents the commanded linear velocity of the current TCP. (mm/s)
+
+## 8.11.61 SD_MOTION_TIME
+
+This variable stores the elapsed time after the motion is executed. It resets when the next motion begins. (seconds)
+
+## 8.11.62 SD_SOCK_IS_OPEN_0~4
+
+When the robot system is used as a client, this variable indicates whether the corresponding socket number (0 ~ 4) has been successfully opened (connected to the server).
+
+When the robot system is used as a server, it indicates whether a client is connected to the server.
+
+## 8.11.63 SD_SOCK_LAST_READ_0~4
+
+This variable indicates the success or failure of the last read operation performed on the corresponding socket number (0~4).
+
+## 8.11.64 SD_ARM_POWER
+
+This variable represents the power consumed by the robot arm.
+
+## 8.11.65 SD_ARM_POWER_AMP
+
+This variable represents the current being used by the robot arm.
+
+## 8.11.66 SD_IS_TPU_CONNECT
+
+This variable indicates the connection status between the Teaching Pendant Unit (TPU) / tablet and the controller box.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/program_run_and_move_state
+8.11.67~8.11.76 Program Run and Move State
+
+# Program Run and Move State
+
+## 8.11.67 SD_IS_RUN_IN_MAKE
+
+This variable indicates whether the current program run was initiated from the "Make" window.
+
+- 1: Program run from the Make window.
+
+## 8.11.68 SD_IS_RUN_IN_PLAY
+
+This variable indicates whether the current program run was initiated from the "Play" window.
+
+- 1: Program run from the Play window.
+
+## 8.11.69 SD_IS_INTENDED_STOP
+
+This variable indicates whether the program stop was intentional.
+
+## 8.11.70 SD_MOVE_INDEX
+
+This variable indicates the waypoint number being passed through when executing continuous movement commands such as Move PB, ITPL, or PRO. (Integer value)
+
+## 8.11.71 SD_MOVE_INDEX_F
+
+This variable indicates the waypoint number being passed through during continuous movement commands such as Move PB, ITPL, or PRO, including decimal values for fractional progress.
+
+## 8.11.72 SD_MOVE_PROPERTY
+
+This variable represents the current movement type being executed (e.g., J, L, PB, PRO, etc.).
+
+## 8.11.73 SD_CURRENT_DELTA
+
+This variable represents the magnitude of the difference between the predicted current and the actual current measured in each joint of the robot arm. (mA)
+
+## 8.11.74 SD_FORCE_TRAVEL_DIS
+
+When using the force control feature, this variable indicates the magnitude of the trajectory deviation caused by the force control algorithm. (mm)
+
+## 8.11.75 SD_EMG_BUTTON_STATE
+
+This variable shows the state of the emergency stop button.
+
+## 8.11.76 SD_IS_IN_MAIN
+
+This variable indicates whether the program is running the main program (= 1) or a subprogram (= 0).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/home_begin_posture_and_bit_info
+8.11.77~8.11.84 Home/Begin Posture and Bit Info
+
+# Home/Begin Posture and Bit Info
+
+## 8.11.77 SD_IS_HOME
+
+This variable indicates whether the robot is in the home (BEGIN) position.
+
+## 8.11.78 SD_IS_BEGIN
+
+This variable also indicates whether the robot is in the home (BEGIN) position.
+
+## 8.11.79 SD_ID_NUMBER
+
+This variable represents the system ID, which can be changed in the setup.
+
+## 8.11.80 SD_TF_LRF_DISTANCE
+
+This variable represents the distance measured by the TF laser range sensor. (mm)
+
+## 8.11.81 SD_BIT_\#_\#
+
+SD_BIT_0_3
+
+SD_BIT_4_7
+
+SD_BIT_8_11
+
+SD_BIT_12_15
+
+This variable represents a number created by combining four digital input ports of the controller box in a binary combination.
+
+- Combining four digital outputs: Can represent values from 0 to 15 (2⁴-1).
+
+## 8.11.82 SD_BIT_0_7
+
+This variable represents a number created by combining eight digital input ports (ports 0 to 7) of the controller box in a binary combination.
+
+- Combining eight digital outputs: Can represent values from 0 to 255 (2⁸-1).
+
+## 8.11.83 SD_BIT_0_11
+
+This variable represents a number created by combining twelve digital input ports (ports 0 to 11) of the controller box in a binary combination.
+
+- Combining twelve digital outputs: Can represent values from 0 to 4,095 (2¹²-1).
+
+## 8.11.84 SD_BIT_0_15
+
+This variable represents a number created by combining sixteen digital input ports (ports 0 to 15) of the controller box in a binary combination.
+
+- Combining sixteen digital outputs: Can represent values from 0 to 65,535 (2¹⁶-1).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_2fg7
+8.11.85~8.11.91 OnRobot 2FG7
+
+# OnRobot 2FG7
+
+## 8.11.85 OR_2FG7_STATE
+
+This variable represents the state of the OnRobot 2FG7 model gripper.
+
+- 1: Busy
+- 2: Grip detected
+- 3: Error (Not Calibrated)
+- 4: Error (Linear sensor)
+
+## 8.11.86 OR_2FG7_POS_EXT
+
+This variable represents the current position of the gripper when gripping externally in the OnRobot 2FG7 model.
+
+## 8.11.87 OR_2FG7_POS_INT
+
+This variable represents the current position of the gripper when gripping internally in the OnRobot 2FG7 model.
+
+## 8.11.88 OR_2FG7_MIN_EXT
+
+This variable represents the minimum position value of the gripper when gripping externally in the OnRobot 2FG7 model.
+
+## 8.11.89 OR_2FG7_MAX_EXT
+
+This variable represents the maximum position value of the gripper when gripping externally in the OnRobot 2FG7 model.
+
+## 8.11.90 OR_2FG7_MIN_INT
+
+This variable represents the minimum position value of the gripper when gripping internally in the OnRobot 2FG7 model.
+
+## 8.11.91 OR_2FG7_MAX_INT
+
+This variable represents the maximum position value of the gripper when gripping internally in the OnRobot 2FG7 model.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_rg
+8.11.92~8.11.99 OnRobot RG
+
+# OnRobot RG
+
+## 8.11.92 OR_RG_BUSY
+
+This variable represents the operational state of the OnRobot RG model gripper.
+
+- 0: The gripper is not active and can receive the next command.
+- 1: The gripper is currently active and cannot receive the next command.
+
+## 8.11.93 OR_RG_GRIP
+
+This variable indicates whether the gripper is currently gripping a product.
+
+- 0: Grip undetected.
+- 1: Grip detected.
+
+## 8.11.94 OR_RG_S1_PUSHED
+
+This variable shows whether safety switch 1 on the OnRobot RG model is pressed.
+
+- 0: safety switch 1 is not pushed.
+- 1: safety switch 1 is pushed.
+
+## 8.11.95 OR_RG_S1_TRIGGERED
+
+This variable indicates whether safety circuit 1 on the OnRobot RG model is activated.
+
+- 0: safety circuit 1 is not activated.
+- 1: safety circuit 1 is activated.
+
+## 8.11.96 OR_RG_S2_PUSHED
+
+This variable shows whether safety switch 2 on the OnRobot RG model is pressed.
+
+- 0: safety switch 2 is not pushed.
+- 1: safety switch 2 is pushed.
+
+## 8.11.97 OR_RG_S2_TRIGGERED
+
+This variable indicates whether safety circuit 2 on the OnRobot RG model is activated.
+
+- 0: safety circuit 2 is not activated.
+- 1: safety circuit 2 is activated.
+
+## 8.11.98 OR_RG_ERROR
+
+This variable shows whether any safety-related error has occurred in the OnRobot RG model.
+
+## 8.11.99 OR_RG_WIDTH
+
+This variable represents the distance between the gripper fingers in the OnRobot RG model.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_3fg
+8.11.100~8.11.108 OnRobot 3FG
+
+# OnRobot 3FG
+
+## 8.11.100 OR_3FG_MIN_D
+
+This variable indicates the minimum achievable diameter based on the position, length, and diameter of the fingers in the OnRobot 3FG model.
+
+## 8.11.101 OR_3FG_MAX_D
+
+This variable indicates the maximum achievable diameter based on the position, length, and diameter of the fingers in the OnRobot 3FG model.
+
+## 8.11.102 OR_3FG_RAW_D
+
+This variable represents the diameter size of the fingers in the OnRobot 3FG model.
+
+## 8.11.103 OR_3FG_REAL_D
+
+This variable represents the diameter size, taking into account the offset of the finger thickness in the OnRobot 3FG model.
+
+## 8.11.104 OR_3FG_FORCE
+
+This variable shows the current force value being applied by the OnRobot 3FG model.
+
+## 8.11.105 OR_3FG_BUSY
+
+This variable indicates whether the OnRobot 3FG model gripper is currently operating.
+
+## 8.11.106 OR_3FG_GRIP
+
+This variable indicates whether the gripper in the OnRobot 3FG model has gripped an object.
+
+## 8.11.107 OR_3FG_FORCE_GRIP
+
+This variable shows whether the OnRobot 3FG model gripper is gripping an object using force control.
+
+## 8.11.108 OR_3FG_CALIB
+
+This variable shows the calibration status of the OnRobot 3FG model gripper.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_sd_1
+8.11.109~8.11.114 OnRobot SD (1)
+
+# OnRobot SD (1)
+
+## 8.11.109 OR_SD_STATUS
+
+This variable indicates the status of the OnRobot Sander model.
+
+## 8.11.110 OR_SD_WARNING
+
+This variable represents the state of the warning flag for the OnRobot Sander model.
+
+It is composed of bit combinations, with the numbers representing the bit combination offsets.
+
+- 0: RPM deviation
+- 1: Motor voltage
+- 2: Motor current
+- 3: Temperature
+- 4: Vibration
+- 5: 30V level
+- 6: 24V level
+- 7: 12V level
+- 8: 5V level
+- 9: Motor ramp error
+- 10: Motor RPM range error
+- 11: Motor missed zero crossing error
+- 12: Motor RPM change error
+- 13: Motor stopped due to communication error
+
+## 8.11.111 OR_SD_RPM
+
+This variable shows the current rotational speed in RPM (Revolutions Per Minute) for the OnRobot Sander model.
+
+## 8.11.112 OR_SD_RPM_DEV
+
+This variable indicates the amount of RPM deviation during operation in the OnRobot Sander model.
+
+## 8.11.113 OR_SD_VIBRATION
+
+This variable measures the vibration magnitude in G-force units for the OnRobot Sander model.
+
+## 8.11.114 OR_SD_ERROR
+
+This variable represents the error that caused the motor to stop in the OnRobot Sander model.
+
+It is reset by a new start command and is composed of bit combinations, with the numbers representing bit combination offsets.
+
+- 0: 30V error
+- 1: 24V error
+- 2: 12V error
+- 3: 5V error
+- 4: Current error
+- 5: Vibration error
+- 6: Temperature error
+- 7: Modbus timeout error
+- 8: Motor ramp error
+- 9: Motor RPM range error
+- 10: Motor missed zero cross error
+- 11: Motor RPM change error
+- 12: Firmware update started during motor run
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/onrobot_sd_2
+8.11.115~8.11.120 OnRobot SD (2)
+
+# OnRobot SD (2)
+
+## 8.11.115 OR_SD_RPM_TAR
+
+This variable shows the target RPM value for the OnRobot Sander model.
+
+## 8.11.116 OR_SD_MOTOR_STOPPED
+
+This flag indicates whether the motor in the OnRobot Sander model has stopped.
+
+## 8.11.117 OR_SD_MOTOR_RUNNING
+
+This flag indicates whether the motor in the OnRobot Sander model is currently running.
+
+## 8.11.118 OR_SD_RAMP_UP
+
+This variable indicates whether the motor is accelerating for the OnRobot Sander model.
+
+## 8.11.119 OR_SD_RAMP_DW
+
+This variable indicates whether the motor is decelerating for the OnRobot Sander model.
+
+## 8.11.120 OR_SD_BUTTON
+
+This variable shows whether the button on the side of the Sander is pressed for the OnRobot Sander model.

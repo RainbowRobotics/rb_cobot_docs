@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/math_functions_items/array_functions
+
+# Array-Funktionen
+
+## 12.2.27 v = arr_size(a)
+
+Gibt die Größe der Array-Variablen zurück
+
+- Eingabe:
+
+a: Ziel-Array-Variable
+
+- Rückgabewert:
+
+v: gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_size
+arr my_arr = {1,2,3,4}
+my_size = arr_size(my_arr)    # my_size= 4
+```
+
+## 12.2.28 a = arr_sub(a, v)
+
+Kürzt das Quell-Array von vorne gezählt auf die angegebene Länge.
+
+- Eingabe:
+
+a: Ziel-Array-Variable
+
+v: Zielgröße
+
+- Rückgabewert:
+
+a: gekürztes Array
+
+## 12.2.29 a = arr_sub(a, v, v)
+
+Kürzt das Quell-Array ab dem angegebenen Startpunkt auf die angegebene Länge.
+
+- Eingabe:
+
+a: Ziel-Array-Variable
+
+v: Index des Startpunkts
+
+v: Zielgröße
+
+- Rückgabewert:
+
+a: gekürztes Array

@@ -1,0 +1,196 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions_items/tool_and_collision_settings
+
+# Tool and Collision Settings
+
+## 12.5.31 set_payload_info(v, v, v, v)
+
+Set the tool payload w.r.t. the manufacturer’s default tool coordinate system.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- If this function is not called in program-flow, the value set in the Setup page is used.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Four variable types or constant numbers.
+
+v: payload weight **(Unit: kg)**
+
+v: payload Center of mass x-axis value **(Unit: mm)**
+
+v: payload Center of mass y-axis value **(Unit: mm**)
+
+v: payload Center of mass z-axis value **(Unit: mm)**
+
+- Three values entered are based on the manufacturer's default tool coordinate system.
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_payload_info(3, 0, -50, 0)  # Set payload as 3kg, and center-of-mass as (0mm,-50mm, 0mm).
+```
+
+## 12.5.32 set_tcp_info(v, v, v, v, v, v)
+
+Set the TCP position and orientation w.r.t. the manufacturer’s default tool coordinate system.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- If this function is not called in program-flow, the value set in the Setup page is used.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Six variable types or constant numbers.
+
+v: TCP’s x-value **(Unit: mm)**
+
+v: TCP’s y-value **(Unit: mm)**
+
+v: TCP’s z-value **(Unit: mm)**
+
+v: TCP’s Rx-value **(Unit: degree)**
+
+v: TCP’s Ry-value **(Unit: degree)**
+
+v: TCP’s Rz-value **(Unit: degree)**
+
+- Six values entered are based on the manufacturer's default tool coordinate system.
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_tcp_info(0, -100, 0, 0, 0, 0)  # Set TCP position as (0mm,-100mm, 0mm).
+```
+
+## 12.5.33 set_collision_onoff(v)
+
+This function turns on/off the collision detection function.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- If this function is not called in program-flow, the value set in the Setup page is used.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Single variable type or constant number
+
+v: 0 is off , 1 is on.
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_collision_onoff(1)  # Turn on the collision detection function.
+```
+
+## 12.5.34 set_collision_th(v)
+
+Sets the collision sensitivity (threshold).
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- If this function is not called in program-flow, the value set in the Setup page is used.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Single variable type or constant number
+
+v: Value between 0 ~ 1. The lower the value, the more sensitive to collision. (0 ~ 1)
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_collision_th(0.1)   # Set the collision threshold as 10%.
+```
+
+## 12.5.35 set_collision_mode(v)
+
+Set the stop-mode after the collision detection.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- If this function is not called in program-flow, the value set in the Setup page is used.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Single variable type or constant number
+
+v: Stop mode.
+
+- 0 = General Stop
+- 1 = Evasion Stop
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_collision_mode(1)
+# After detecting a collision, the robot moves a little in the direction to avoid external force and then stops the movement.
+```
+
+## 12.5.36 set_collision_after(v)
+
+Set the program flow direction after the collision detection.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Single variable type or constant number
+
+v: Stop mode
+
+- 0 = Pause the Program flow **(default)**
+- 1 = Halt/Stop the Program flow
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_collision_after(1)  # After detecting an external collision, the program flow stops (ends).
+```

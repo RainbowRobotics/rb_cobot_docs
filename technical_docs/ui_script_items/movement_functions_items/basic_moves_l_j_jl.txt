@@ -1,0 +1,191 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/movement_functions_items/basic_moves_l_j_jl
+
+# Basic Moves (L, J, JL)
+
+## 12.7.1 move_finish_wait()
+
+A function that waits for the currently executing movement to complete.
+
+- Input :
+
+None.
+
+- Return :
+
+None.
+
+Example :
+
+```
+# Wait for the movement to complete until my_destination.
+point my_destination = {100,200,300,0,0,0}
+move_l(my_destination, 20, 5, 0)
+move_finish_wait()
+```
+
+## 12.7.2 move_l(P, v, v, v=1)
+
+A function that makes TCP to move in a straight line to the target point.
+
+- Input :
+
+P: Target TCP posture
+
+v: Speed (𝒎𝒎/𝒔)
+
+v: Acceleration (𝒎𝒎/𝒔𝟐)
+
+v: Wait flag (default: 1)
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2= {100,150,100,0,90,0}
+
+move_l(my_point1, 20, 5)    # Move L method to move to my_point1.
+move_l(my_point2, 20, 5)    # Move L method to move to my_point2.
+```
+
+## 12.7.3 move_l_rel(P, v, v, v, v=1)
+
+A function that makes TCP to move in a straight line to the target point.
+
+Enter the target point as a value relative to the current TCP value.
+
+- Input :
+
+P: Relative position & orientation value.
+
+v: Speed (𝒎𝒎/𝒔)
+
+v: Acceleration (𝒎𝒎/𝒔𝟐)
+
+v: reference frame for the relative P value.
+
+- 0: Base (Global) coordinate.
+- 1: Tool (Local) coordinate.
+- 2: User coordinate 0
+- 3: User coordinate 1
+- 4: User coordinate 2
+
+    v: Wait flag (default: 1)
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+# move TCP (0,100,-200) w.r.t. Base coordinate (speed/acceleration = 300 / 400)
+move_l_rel(pnt[0,100,-200,0,0,0], 300, 400, 0)
+
+# move TCP 50 mm w.r.t. x axis of User coordinate 2 (speed/acceleration = 100 / 300)
+move_l_rel(pnt[50,0,0,0,0,0], 100, 300, 4)
+```
+
+## 12.7.4 move_j(J, v, v, v=1)
+
+Move the robot arm to the target joint angle.
+
+- Input :
+
+J: Target joint angles
+
+v: Speed (Unit: 𝒅𝒆𝒈/𝒔)
+
+v: Acceleration (Unit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Wait flag (default: 1)
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+move_j (jnt[0,0,90,0,90,0], 60, 80)   # move joint angles to (0,0,90,0,90,0) degree with speed/acceleration = 60/80.
+
+jnt my_joint_angle = {0,0,90,0,90,0}
+move_j (my_joint_angle, 60, 80)       # move joint angles to (0,0,90,0,90,0) degree with speed/acceleration = 60/80.
+```
+
+## 12.7.5 move_j_rel(J, v, v, v=1)
+
+Relatively move joints from its current posture.
+
+- Input :
+
+J: Delta Target joint angles
+
+v: Speed (Unit: 𝒅𝒆𝒈/𝒔)
+
+v: Acceleration (Unit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Wait flag (default: 1)
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+# move joints (0,0,90,0,90,0) degree with speed/acceleration = 60/80. w.r.t. current posture
+move_j_rel (jnt[0,0,90,0,90,0], 60, 80)
+
+# move joints (0,0,90,0,90,0) degree with speed/acceleration = 60/80. w.r.t. current posture
+jnt del_joint_angle = {0,0,90,0,90,0}
+move_j_rel (del_joint_angle, 60, 80)
+```
+
+## 12.7.6 move_jl(P, v, v, v=1)
+
+(move joint with linear input)
+
+This function moves to the target point using the move_j method rather than a straight line.
+
+- Input :
+
+P: Target TCP posture
+
+v: Speed (Unit: 𝒅𝒆𝒈/𝒔)
+
+v: Acceleration (Unit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Wait flag (default: 1)
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2 = {100,150,100,0,90,0}
+
+move_jl(my_point1, 20, 5)   # Move TCP to ‘my_point1’ via Move J method.
+move_jl(my_point2, 20, 5)   # Move TCP to ‘my_point2’ via Move J method.
+```

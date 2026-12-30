@@ -1,0 +1,64 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/switch_function
+
+# Función Switch
+
+[Figura]
+
+Sentencia Switch. Permite configurar bifurcaciones para que el robot ejecute distintos comandos según la condición. Admite Switch/case.
+
+Tras añadir la función Switch al Tree del programa y hacer clic en ella, aparece la siguiente ventana emergente, en la que se introduce el argumento de referencia de Switch.
+
+[Figura]
+
+Al crear una sentencia Switch, default se crea automáticamente. Si se necesitan más Case, pueden añadirse con el botón correspondiente (añadir Case).
+
+Al hacer clic en el Case añadido, aparece la siguiente ventana; introduzca en ella el argumento del Case en el que se entrará al evaluar el argumento de referencia de Switch.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Procedimiento de uso de Switch
+
+[Figura: Función Switch]
+
+Función que bifurca el programa según el valor de una variable determinada.
+
+Si el valor de la variable de Switch coincide con el número de un Case, se ejecuta ese Case.
+
+El procedimiento para utilizar la función Switch es el siguiente.
+
+1. Declare la variable. (Ej.: switch_var = 0)
+2. Seleccione la variable de Switch. (Ej.: switch_var)
+3. Añada los Case.
+4. Configure los números de los Case.
+
+[Figura: Función Switch]
+
+[Figura: Función Switch]
+
+[Figura: Función Switch]
+
+Al añadir un Case, se crea una carpeta Case.
+
+Toque dos veces la carpeta Case para configurar su número.
+
+Cuando el programa llega a la sentencia Switch, se ejecuta el Case que coincide con el valor de la variable de Switch.
+
+[Figura: Función Switch]
+
+Si el valor de la variable de Switch es 1, se ejecuta Case 1.
+
+Si el valor de la variable es 2, se ejecuta Case 2.
+
+En los demás casos, se ejecuta Case Default.
+
+Ejemplo 1021
+
+## 2. Paso a paso: ejecutar el Case correspondiente al valor de la variable
+
+Ejecute el programa creado con el procedimiento anterior y compruebe que se ejecuta el Case correspondiente al valor de la variable.
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_switch).

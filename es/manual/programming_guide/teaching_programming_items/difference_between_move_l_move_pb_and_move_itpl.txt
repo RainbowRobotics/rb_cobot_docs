@@ -1,0 +1,25 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/difference_between_move_l_move_pb_and_move_itpl
+
+# Diferencias entre Move L, Move PB y Move ITPL
+
+[Figura]
+
+Move L recorre una trayectoria recta entre el punto inicial y el final.
+
+Llega con exactitud al punto final, pero en él la velocidad pasa a ser momentáneamente 0.
+
+Move PB utiliza como puntos de paso todos los puntos excepto el final; según el porcentaje de mezcla (blend rate) o la distancia de mezcla (blend distance) especificados, no pasa exactamente por ellos, pero los recorre sin detenerse.
+
+Move ITPL utiliza como puntos de paso todos los puntos excepto el final y genera una trayectoria que pasa exactamente por ellos.
+
+Recorre la trayectoria generada sin detenerse y permite configurar una velocidad distinta para cada punto de paso.
+
+PRECAUCIÓN
+
+- Los cinco modos Move L, Move PB (antes Move LB), Move JL, Move ITPL y Move Pro mueven el robot mediante cálculos de cinemática inversa.
+
+      Por ello, el movimiento puede estar limitado en las zonas de singularidad (Singular position), en las que no es posible dicho cálculo.
+
+- En la zona muerta del robot (Dead-Zone) o cerca de ella, algunas articulaciones pueden moverse más rápido de lo esperado o su movimiento puede quedar limitado.
+
+      La información sobre la zona muerta se encuentra en el capítulo 1.7.

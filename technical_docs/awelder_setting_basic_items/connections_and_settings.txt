@@ -1,0 +1,61 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/awelder_setting_basic_items/connections_and_settings
+
+# Connections and Settings
+
+When connecting the robot product of Rainbow Robotics and the analog welding machine, the following items should be set first in the [Devices] section of the [Setup] page.
+
+[Figure]
+
+## 1. ① Arc Welding start signal
+
+- It is the output signal setting to turn on/off welding. Set the digital output port that sends the welding start/end signal from the robot control box to the welding machine.
+
+## 2. ② Arc generation feedback signal
+
+- Set the input port to receive from the welding machine whether welding has started and arc has normally occurred (generated).
+- Through the signal coming into the set input port, the robot can check whether welding started and welding-arc is normally generated.
+- Depending on the welding machine, the corresponding signal may not exist. In this case, choose None option.
+
+## 3. ③ Wire forward signal (Inching)
+
+- This is a setting for moving the welding wire forward during the teaching and setting process. If the setting is set, the wire can be moved forward through the robot Ui during the teaching process.
+- Depending on the welding machine, the corresponding signal may not exist. In this case, choose None option.
+
+## 4. ④ Wire reverse signal (Back/Re-Inching)
+
+- This is a setting for moving the welding wire backward during the teaching and setting process. If the setting is set, the wire can be moved backward through the robot Ui during the teaching process.
+- Depending on the welding machine, the corresponding signal may not exist. In this case, choose None option.
+
+## 5. ⑤ Welding current setting analog port
+
+- The robot control box has 4 analog outputs (A.Out 0 ~ A.Out 3). Select which port to use for welding current setting among them.
+- If the welding conditions (current, etc.) are manually operated by the welding machine (i.e. hand dial), this setting is not necessary.
+
+## 6. ⑥ Welding voltage setting analog port
+
+- The robot control box has 4 analog outputs (A.Out 0 ~ A.Out 3). Select which port to use for welding voltage setting among them.
+- If the welding conditions (current strength) etc. are manually operated by the welding machine, this setting is not necessary.
+
+## 7. ⑦ Welding current characteristic graph setting
+
+- The analog output of the robot control box is 0~10V level. This is a function to map how many volts the analog output is output when the user inputs the desired welding current.
+- The value entered here depends on the characteristics and specifications of the welding machine.
+- If the welding conditions (current strength) etc. are manually operated by the welding machine, this setting is not necessary.
+
+## 8. ⑧ Welding voltage characteristic graph setting
+
+- The analog output of the robot control box is 0~10V level. This is a function to map how many volts the analog output will be output when the user inputs the desired welding voltage.
+- The value entered here depends on the characteristics and specifications of the welding machine.
+- If the welding conditions (current strength) etc. are manually operated by the welding machine, this setting is not necessary.
+
+## 9. ⑨ User Input Assistant
+
+- When using the welding function during teaching, it is a setting to put default values in the welding function Ui.
+
+For example, if the robot and the welding machine are connected as shown below, the settings are as follows.
+
+[Figure]
+[Figure]
+
+- In the example above, it is set to output 10V at a welding current of 350A.
+- For example, when the user sets welding to 200A, about 5.7V is output from the analog output of the robot. (10V x 200 / 350 = 5.7V)

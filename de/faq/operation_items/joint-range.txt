@@ -1,0 +1,50 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/joint-range
+
+# Gelenkwinkel außerhalb des Bereichs (A17, A20~A31)
+
+Ein Fehler meldet, dass ein Gelenkwinkel außerhalb des zulässigen Bereichs liegt.
+
+## A17, A20~A31: Gelenkwinkel außerhalb des Bereichs
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A17** Der Encoder-Winkel eines Gelenks liegt außerhalb des Bereichs. Prüfen Sie den Zustand der Gelenkwinkel.
+- **A20** Der Encoder-Winkel von Joint 0 (Base) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A21** Der Encoder-Winkel von Joint 1 (Shoulder) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A22** Der Encoder-Winkel von Joint 2 (Elbow) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A23** Der Encoder-Winkel von Joint 3 (Wrist 1) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A24** Der Encoder-Winkel von Joint 4 (Wrist 2) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A25** Der Encoder-Winkel von Joint 5 (Wrist 3) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A26** Der Encoder-Winkel von Joint 0 (Base) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A27** Der Encoder-Winkel von Joint 1 (Shoulder) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A28** Der Encoder-Winkel von Joint 2 (Elbow) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A29** Der Encoder-Winkel von Joint 3 (Wrist 1) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A30** Der Encoder-Winkel von Joint 4 (Wrist 2) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A31** Der Encoder-Winkel von Joint 5 (Wrist 3) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+
+Ein Gelenk hat sich möglicherweise über den zulässigen Winkel hinaus gedreht.
+
+VORSICHT
+
+Beim Lösen der Bremse kann der Arm plötzlich absinken. Stützen Sie dabei immer Roboterarm und Werkzeug ab.
+
+1. Prüfen Sie anhand der obigen Codebeschreibung, welches Gelenk in welche Richtung gedreht werden muss.
+
+2. Wählen Sie im Fenster Emergency Move die Methode für das Gelenk, das bewegt werden soll. Wie Sie es öffnen, erfahren Sie unter [Emergency Move verwenden](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/emergency-move).
+
+[Abbildung: Wählen Sie die Methode für das Gelenk, das bewegt werden soll.]
+
+3. Stützen Sie den Roboterarm ab und drücken Sie OK, um die Bremse zu lösen.
+
+[Abbildung: Die Bremse wird gelöst, sobald Sie OK drücken.]
+
+4. Drehen Sie das Gelenk langsam: bei A20 bis A25 in negative Richtung (-), bei A26 bis A31 in positive Richtung (+).
+
+5. Drücken Sie „Robot Arm Power Off“ und aktivieren Sie den Roboter dann erneut.
+
+[Abbildung: Drücken Sie zum Abschluss Robot Arm Power Off.]
+
+Zugehörige Handbuchseiten: [Emergency Move im Detail](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a17).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

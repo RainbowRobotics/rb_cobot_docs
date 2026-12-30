@@ -1,0 +1,38 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/overview_cbox_io
+
+# Descripción general de las E/S de la caja de control del robot
+
+Para conectar otros equipos externos a la caja de control del robot, conéctelos a las E/S situadas en su interior.
+
+Las E/S de la caja de control del robot son muy flexibles y permiten conectar diversos equipos, como relés, PLC o botones de parada de emergencia.
+
+La disposición de las interfaces eléctricas del interior de la caja de control del robot es la siguiente.
+
+[Figura]
+
+Las especificaciones de la alimentación y de las E/S digitales de la caja de control son las siguientes.
+
+Todas las E/S digitales son compatibles con la norma IEC 61131-2.
+
+- IEC 61131-2: norma IEC para controladores programables
+
+| Terminal | Parámetro | Mínimo | Típico | Máximo | Unidad |
+| Salida digital |
+| [ DOx ] | Corriente | 0 | - | 1 | A |
+| [ DOx ] | Caída de tensión | 0 | - | 0.5 | V |
+| [ DOx ] | Corriente de fuga | 0 | - | 0.1 | mA |
+| [ DOx ] | Tipo de dispositivo | - | PNP | - | Type |
+| [ DOx ] | IEC 61131-2 | - | 1A | - | Type |
+| Entrada digital |
+| [ DIx ] | Tensión | -3 | - | 30 | V |
+| [ DIx ] | Rango OFF | -3 | - | 5 | V |
+| [ DIx ] | Rango ON | 11 | - | 30 | V |
+| [ DIx ] | Corriente (11-30V) | 2 | - | 15 | mA |
+| [ DIx ] | Tipo de dispositivo | - | PNP+ | - | Type |
+| [ DIx ] | IEC 61131-2 | - | 1 | - | Type |
+
+PRECAUCIÓN
+
+- Para conectar el cableado de E/S, apague la caja de control y prepare previamente los conectores de E/S.
+
+- Los daños del producto debidos a descuidos del usuario (cortocircuito de la alimentación de 24V, cableado incorrecto, etc.) no están cubiertos por la garantía gratuita.

@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions_items/array_functions
+
+# Array Functions
+
+## 12.2.27 v = arr_size(a)
+
+Return size of array variable
+
+- Input :
+
+a: target array variable
+
+- Return :
+
+v: return single number
+
+Example :
+
+```
+var my_size
+arr my_arr = {1,2,3,4}
+my_size = arr_size(my_arr)    # my_size= 4
+```
+
+## 12.2.28 a = arr_sub(a, v)
+
+Trims the source array to a given length, counting from the front.
+
+- Input :
+
+a: target array variable
+
+v: target size
+
+- Return :
+
+a: trimmed array
+
+## 12.2.29 a = arr_sub(a, v, v)
+
+Trims the source array to a given length, counting from given starting point.
+
+- Input :
+
+a: target array variable
+
+v: starting point index
+
+v: target size
+
+- Return :
+
+a: trimmed array

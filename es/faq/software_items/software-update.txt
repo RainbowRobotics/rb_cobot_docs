@@ -1,0 +1,111 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/software-update
+
+# Aviso de versiones no coincidentes y actualización
+
+Aparece un aviso de que las versiones de la UI y de la caja de control no coinciden. Antes de actualizar, realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Copia de seguridad de los archivos de programa
+
+Compruebe si ha hecho una copia de seguridad de los archivos de programa (.wsl) de la tablet.
+
+Este aviso aparece cuando las versiones de la UI y de la caja de control son distintas y no afecta al funcionamiento del robot. Se recomienda actualizar para eliminar el aviso y utilizar las funciones más recientes. La actualización no afecta al hardware del robot, pero puede borrar información como los registros; haga antes una copia de seguridad.
+
+[Figura: Ventana de aviso que aparece cuando las versiones son distintas]
+
+### Si ha hecho la copia de seguridad
+
+Continúe con la comprobación 2. Si la versión de la caja de control (System Version) es 5.x o anterior, consulte primero [Actualización desde la versión 5.x o anterior](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/update-5x).
+
+### Si no ha hecho la copia de seguridad
+
+Haga primero una copia de seguridad de los archivos de programa.
+
+1. Conecte la tablet al PC y cambie la configuración USB de la tablet a transferencia de archivos.
+
+[Figura: En el PC, abra tablet > Almacenamiento interno > Android > data.]
+
+2. Abra la carpeta com.rainbow.cobot > files > work.
+
+[Figura: Abra la carpeta com.rainbow.cobot > files.]
+
+3. Copie todos los archivos .wsl en el PC.
+
+4. Cuando termine la copia, vuelva a cambiar la configuración USB de la tablet a MIDI.
+
+Manuales relacionados: [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+Al terminar la copia de seguridad, continúe con la comprobación 2. Si la versión de la caja de control (System Version) es 5.x o anterior, consulte primero [Actualización desde la versión 5.x o anterior](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/update-5x).
+
+## Comprobación 2. Versión de la UI de la tablet
+
+Actualice primero la UI con el método que corresponda a la versión de la UI de la tablet.
+
+Puede comprobarla en UI Version, en la pantalla principal de la RB UI.
+
+[Figura: Indicación de versiones en la pantalla principal. System es la versión de la caja de control y UI, la de la aplicación.]
+
+### Si la versión de la UI es 5.x
+
+Elimine la aplicación existente e instale la UI nueva.
+
+PRECAUCIÓN
+
+Al eliminar la aplicación se borran también los archivos de programa (.wsl) de la tablet. Elimínela solo después de hacer una copia de seguridad.
+
+1. Descargue el archivo de instalación de la RB UI (.apk) desde el menú Descargas y cópielo en la tablet.
+2. Vuelva a comprobar que los archivos .wsl de la copia de seguridad estén en el PC.
+3. Elimine la aplicación existente.
+4. Abra el archivo .apk copiado e instálelo.
+
+Manuales relacionados: [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download), [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+### Si la versión de la UI es 6.x o posterior
+
+Actualice la UI sin eliminar la aplicación existente.
+
+1. Descargue el archivo de instalación de la RB UI (.apk) desde el menú Descargas y cópielo en la tablet.
+2. Abra el archivo .apk copiado e instálelo. Si lo instala sin eliminar la aplicación existente, se conservan los archivos de programa y la configuración.
+
+Manuales relacionados: [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download), [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+## Actualización de la caja de control
+
+Cuando termine la actualización de la UI, actualice la caja de control.
+
+PRECAUCIÓN
+
+Realice la actualización siempre con conexión USB. No la realice con una conexión inalámbrica o LAN. No apague el equipo durante la actualización.
+
+1. Conecte la tablet por USB. No active el brazo robótico.
+
+[Figura: Seleccione "USB connection" como método de conexión.]
+
+2. En la actualización de software de Setup > System, seleccione Activate y pulse Update.
+
+[Figura: Actualización de software en Setup > System. Al seleccionar Activate aparece el botón Update.]
+
+3. Pulse "System reboot after software update", en la parte superior.
+
+[Figura: Pulse "System reboot after software update", en la parte superior.]
+
+4. Compruebe la versión y pulse OK.
+
+[Figura: Compruebe la versión nueva y pulse OK.]
+
+5. Espere a que la caja de control se reinicie automáticamente. Durante el reinicio, la LCD muestra "Please Wait".
+
+[Figura: Al completarse, la caja de control se reinicia poco después.]
+
+6. Vuelva a conectar y compruebe ambas versiones en la pantalla principal de la RB UI.
+
+[Figura: Ejemplo de indicación de versiones tras la actualización]
+
+Manuales relacionados: [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+Si no avanza de "Please Wait", consulte [Bloqueo en la pantalla "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/please-wait).
+
+Si la tablet no se conecta, consulte [La tablet no se conecta por USB](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/usb-connection).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#software-update-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

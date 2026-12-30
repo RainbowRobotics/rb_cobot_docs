@@ -1,0 +1,203 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors_items/jrt_gripper
+
+# JRT-Greifer
+
+## 12.8.16 gripper_jrt_jegb485_init(v)
+
+JRT – Initialisierung des Greifers JEGB485.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb485_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.17 gripper_jrt_jegb485_go(v, v)
+
+JRT – Bewegung des Greifers JEGB485.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb485_go(1, 100)  # Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%.
+```
+
+## 12.8.18 gripper_jrt_jegb485_go(v, v, v, v)
+
+JRT – Bewegung des Greifers JEGB485 mit erweiterten Einstellungen.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielbeschleunigung % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb485_go(1, 100, 50, 50)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit und Beschleunigung 50%)
+```
+
+## 12.8.19 gripper_jrt_jegb485_set(v, v, v, v)
+
+JRT – Einstellung des Greifers JEGB485.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielbeschleunigung % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb485_set(1, 50, 30, 20)
+# Stellt die Bewegungseigenschaften Geschwindigkeit/Beschleunigung/Kraft des an die Steuerbox angeschlossenen Greifers auf 50, 30 und 20% ein
+```
+
+## 12.8.20 gripper_jrt_jegb4140_init(v)
+
+JRT – Initialisierung des Greifers JEGB4140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb4140_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.21 gripper_jrt_jegb4140_go(v, v)
+
+JRT – Bewegung des Greifers JEGB4140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb4140_go(1, 100)  # Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%.
+```
+
+## 12.8.22 gripper_jrt_jegb4140_go(v, v, v, v)
+
+JRT – Bewegung des Greifers JEGB4140 mit erweiterten Einstellungen.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielbeschleunigung % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb4140_go(1, 100, 50, 50)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit und Beschleunigung 50%)
+```
+
+## 12.8.23 gripper_jrt_jegb4140_set(v, v, v, v)
+
+JRT – Einstellung des Greifers JEGB4140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielbeschleunigung % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb4140_set(1, 50, 30, 20)
+# Stellt die Bewegungseigenschaften Geschwindigkeit/Beschleunigung/Kraft des an die Steuerbox angeschlossenen Greifers auf 50, 30 und 20% ein
+```

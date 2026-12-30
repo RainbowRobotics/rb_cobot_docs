@@ -1,0 +1,346 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/variables_items/assign_function
+
+# Funktion Assign (Zuweisung)
+
+[Abbildung]
+
+Deklariert eine Variable und weist ihr einen Wert zu. Variablen können im Programm geändert werden und ermöglichen so flexiblere Bedingungen.
+
+Eine Variable kann einen der folgenden 5 Typen haben:
+
+- Variable-Typ: Speichert eine einzelne numerische Variable (float).
+- Array-Typ: Speichert mehrere Werte in einer Liste. Die maximale Länge des Arrays beträgt 10.
+- Point-Typ: Speichert Positionsinformationen (x, y, z, Rx, Ry, Rz).
+- Joint-Typ: Speichert Gelenkwinkelinformationen (J0, J1, J2, J3, J4, J5).
+- String-Typ: Speichert eine Zeichenkette (Buchstaben und Zahlen – z. B. “ASDF1234”)
+
+Nach dem Einfügen in den Programmbaum sieht die Funktion Assign wie unten gezeigt aus.
+
+[Abbildung]
+
+Klicken Sie zum Zuweisen einer Variablen auf Assign. Es erscheint ein Popup-Fenster, in dem die Variable zugewiesen werden kann.
+
+Mit der Schaltfläche Add können mehrere Variablen deklariert werden. Klicken Sie zum Speichern der Variablen auf die Schaltfläche Set.
+
+Bei mehreren Deklarationen zeigt der Programmbaum an, wie viele Variablen jedes Typs deklariert sind.
+
+Bei einer Deklaration werden Name und Anfangswert der Variablen wie unten gezeigt im Programmbaum angezeigt.
+
+[Abbildung]
+
+Unten sehen Sie ein Beispiel für das Popup-Fenster der Funktion Assign.
+
+[Abbildung]
+
+① Legt den Typ der Variablen fest (Variable, Array, Point, Joint, String).
+
+② Legt den Namen der Variablen fest.
+
+③ Legt bei der Deklaration den Anfangswert fest.
+
+- Beim Variable-Typ wird als Anfangswert eine einzelne Zahl eingegeben (z. B. 1).
+- Beim Array-Typ stehen die Anfangswerte in geschweiften Klammern (z. B. {100, 200, 300}).
+- Beim Point- und Joint-Typ stehen die Anfangswerte als Array der Länge sechs in geschweiften Klammern (z. B. {300, 300, 300, 0, 90, 0}).
+- Beim String-Typ wird der Anfangswert in Anführungszeichen gesetzt (z. B. “hello_rb5”).
+
+④ Schaltfläche für den Point-/Joint-Typ.
+
+Die sechs Koordinaten (Point: x,y,z,Rx,Ry,Rz / Joint: J0, J1, J2, J3, J4, J5) der aktuellen Roboterpose werden als Anfangswerte übernommen.
+
+## 1. Einzelheiten
+
+### 1.1 Symbol und Variablentypen
+
+Mit der Funktion [Assign] werden Variablen erstellt (deklariert) oder Werte zugewiesen.
+
+Das Symbol [Assign] ist unten abgebildet.
+
+Klicken Sie auf das Symbol, um die Funktion [Assign] wie unten gezeigt in den Programmbaum einzufügen.
+
+Mit der Funktion [Assign] können Sie eine neue Variable erstellen oder einen Wert zuweisen. Die Variable kann als einer der folgenden Typen deklariert werden.
+
+- Variable
+- Array
+- Point
+- Gelenk
+- String
+
+[Abbildung: Symbol Assign]
+
+[Abbildung: In den Programmbaum eingefügte Funktion Assign]
+
+Die Variablentypen sind wie folgt definiert.
+
+**Variable**
+
+Einzelnes numerisches Element (Bsp.: my_var = 8.15)
+
+**Array**
+
+Mehrere numerische Elemente (Bsp.: my_arr = {0, 1, 2, 3})
+
+**Point**
+
+Diese Elemente bestehen aus 6 Zahlen.
+
+Ein Objekt zum Speichern der TCP-Pose. (Bsp.: my_pnt = {100,200,300,0,90,0})
+
+**Joint**
+
+Diese Elemente bestehen aus 6 Zahlen.
+
+Ein Objekt zum Speichern der Pose als Gelenkwinkel. (Bsp.: my_jnt = {10,20,30,40,0,90})
+
+**String**
+
+Eine Zeichenkette aus ASCII-Zeichen (Bsp.: my_str = “hello RB”)
+
+[Abbildung: Variablentyp, Name, Anfangswert und Schaltfläche zum Hinzufügen im Einstellungsfenster Assign]
+
+1. Wählen Sie den Typ der zu erstellenden/deklarierenden/zuzuweisenden Variablen.
+2. Geben Sie den Variablennamen ein.
+3. Geben Sie den Anfangswert ein. (Nicht erforderlich)
+4. Mit einem Assign-Befehl können mehrere Variablen erstellt werden.
+
+[Abbildung: Einstellungsfenster Assign mit deklarierten Variablen verschiedener Typen]
+
+Mit [Assign] erstellte Variablen können unter anderem im Befehl [Script] verwendet werden.
+
+Das Symbol des Befehls [Script] ist unten abgebildet. Im Fenster Script können Sie Ausdrücke und Funktionen für viele Zwecke aufrufen.
+
+[Abbildung: Symbol Script]
+
+Um einen Variablennamen im Eingabefenster von Script einzugeben, können Sie ihn über die Tastatur eintippen oder die Eingabehilfe links neben der Tastatur verwenden.
+
+[Abbildung: Eingabefenster von Script und Eingabehilfe links neben der Tastatur]
+
+### 1.2 Arten von Variablen
+
+Variablen werden in lokale Variablen, globale Variablen, ROM-Variablen und Systemvariablen unterteilt.
+
+**Lokale Variable**
+
+Variablen, die nur in dem Programm (Projekt) verwendet werden, in dem sie deklariert sind.
+
+**Globale Variable**
+
+Gemeinsame Variablen, die nicht nur in dem Programm verwendet werden können, in dem sie deklariert sind, sondern auch in den von ihm aufgerufenen Unterprogrammen.
+
+Sie können sie selbst deklarieren oder die vom Hersteller vorab deklarierten globalen Variablen verwenden.
+
+**ROM-Variable**
+
+Variablen, die ihre Werte auch nach Programmende oder Neustart der Steuerbox behalten.
+
+Der Hersteller hat 10 ROM-Variablen vorab deklariert.
+
+**Systemvariable**
+
+Variablen, die Zustand oder Informationen des Systems anzeigen.
+
+Sie umfassen viele Punkte wie Gelenkinformationen, Bewegungsinformationen und Systemzustand und sind vom Hersteller vorab deklariert.
+
+### 1.3 ROM-Variablen
+
+**Allgemeine Variable:**
+
+Bei Programmende oder beim Ausschalten des Systems werden die in normalen Variablen gespeicherten Daten gelöscht.
+
+**ROM-Variable:**
+
+Die Daten in diesen Variablen bleiben auch nach Programmende oder nach dem Ausschalten des Systems gespeichert.
+
+Die Namen der ROM-Variablen sind in der Form _ROM_# vorab festgelegt.
+
+[Abbildung: Fenster Script zur Auswahl einer globalen Variablen in der Eingabehilfe]
+
+### 1.4 Benennungsregeln für globale Variablen
+
+- Wie andere Variablen haben auch globale Variablen die folgenden 5 Typen.
+
+Variable, Array, Point, Joint, String.
+- Der Variablenname muss im festgelegten Format deklariert werden.
+
+“_V_” + „Variablenname“
+
+```text
+_V_Global_Variable
+_A_Global_Array
+_P_Global_Point
+_J_Global_Joint
+_S_Global_String
+```
+
+- Globale Variablen sind flüchtig. Beim Stoppen des Programms werden alle ihre Daten gelöscht.
+- Mit einem Unterprogramm können Sie die Daten weiterverwenden, ohne sie zu verlieren.
+
+[Abbildung: Einstellungsfenster Assign mit der Deklaration globaler Variablen]
+
+### 1.5 DB-Variablen
+
+[Abbildung: Symbol Assign]
+
+[Abbildung: Symbol Script]
+
+- Mit dieser Funktion bleiben Variablenwerte auch nach einem Neustart der Steuerbox erhalten. Auch in Unterprogrammen kann auf im Hauptprogramm deklarierte Variablen zugegriffen werden. So lassen sich Daten in der gesamten Programmstruktur einheitlich gemeinsam nutzen.
+
+[Abbildung: Skriptbeispiel mit db_write und db_read]
+
+Beispiel 1002
+
+## 2. Schritt für Schritt: Variable erstellen und ihren Wert ändern
+
+Beginnen Sie mit dem Erstellen einer Variablen und verwenden Sie dann eine lokale und eine globale Variable.
+
+### 2.1 Variable erstellen und verwenden
+
+[Abbildung: Video zu Symbol und Merkmalen]
+
+Beispiel für das Erstellen und Verwenden einer Variablen
+
+### 2.2 Mit lokalen Variablen rechnen
+
+[Abbildung: Programm mit den lokalen Variablen a, b und c]
+
+1. Deklariert a, b und c mit den Anfangswerten 3, 7 und 0.
+2. `c = 0`
+3. `c = a + b = 3 + 7`
+4. `c = 10`
+5. `b = a – c = 3 – 10`
+6. `b = -7`
+
+[TIPP]
+Mit der Funktion [Debug] wird geprüft, welcher Wert unter dem eingegebenen Variablennamen gespeichert ist.
+
+[Abbildung: Video zu lokalen Variablen]
+
+### 2.3 Bei jeder Wiederholung um 1 erhöhen
+
+[Abbildung: Programm, in dem sich cnt bei jeder Wiederholung um 1 erhöht]
+
+Deklariert 'cnt' mit dem Anfangswert 0.
+
+Bei jeder Ausführung von Repeat erhöht sich der Wert von 'cnt' um 1.
+
+[TIPP]
+Mit der Funktion [Debug] wird der unter dem eingegebenen Variablennamen gespeicherte Wert geprüft.
+
+[Abbildung: Video zu lokalen Variablen]
+
+### 2.4 Vordefinierte globale Variable verwenden
+
+Dieses Beispiel verwendet eine im System vordefinierte globale Variable.
+
+Die Namen der vordefinierten Variablen haben die Form **_GDATA_#**.
+
+[Abbildung: Hauptprogramm und Unterprogramm, die _GDATA_0 verwenden]
+
+- **Main Program**: Verwendet **_GDATA_0** direkt, ohne eine Variable zu deklarieren. (Sie ist bereits deklariert.)
+- **Sub Program**: Verwendet die globale Variable, deren Wert im Hauptprogramm geändert wurde.
+
+[Abbildung: Video zu globalen Variablen]
+
+### 2.5 Eigene globale Variable deklarieren
+
+Eigene globale Variablen können Sie wie folgt deklarieren.
+
+Wird beim Zuweisen einer Variablen der Name nach einer bestimmten Regel eingegeben, wird sie als globale Variable deklariert.
+
+- **Variable**: Mit _V_ vor dem Variablennamen wird eine globale Variable deklariert.
+- **Array**: Mit _A_ vor dem Variablennamen wird ein globales Array deklariert.
+- **Point**: Mit _P_ vor dem Variablennamen wird eine globale Punktvariable deklariert.
+- **Joint**: Mit _J_ vor dem Variablennamen wird eine globale Gelenkvariable deklariert.
+- **String**: Mit _S_ vor dem Variablennamen wird eine globale Zeichenkette deklariert.
+
+[Abbildung: Beispiel zur Unterscheidung lokaler und globaler Variablen anhand der Benennungsregel]
+
+Dieses Beispiel verwendet eine vom Benutzer deklarierte globale Variable.
+
+[Abbildung: Hauptprogramm und Unterprogramm, die _V_mydata verwenden]
+
+- **Main Program**: Deklariert die globale Variable '_V_mydata'.
+- **Sub Program**: Im Hauptprogramm deklarierte oder verwendete globale Variablen können auch im Unterprogramm verwendet werden.
+
+[Abbildung: Video zu globalen Variablen]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_assign).
+
+Beispiel 1012
+
+## 3. Schritt für Schritt: Variablen mit einem Unterprogramm gemeinsam nutzen
+
+Verwenden Sie die nach den obigen Benennungsregeln deklarierten globalen Variablen im Hauptprogramm und im Unterprogramm.
+
+### 3.1 Datenvariablen (Variable, Array, String)
+
+[Abbildung: Video zu Beispiel 1: Datenvariablen (Variable, Array, String)]
+
+[Abbildung: Hauptprogramm und Unterprogramm mit globalen Variablen]
+
+### 3.2 Punktvariablen (Point & Joint)
+
+[Abbildung: Video zu Beispiel 2: Punktvariablen (Point & Joint)]
+
+[Abbildung: Hauptprogramm und Unterprogramm mit globalen Punktvariablen]
+
+[Abbildung: Einstellungsfenster Point mit Auswahl von Typ Relative und Not in List]
+
+- **Type**: Relative
+- **Reference Point**: Not In List
+
+Globale Variablen werden unter den Referenzpunkten des Unterprogramms nicht angezeigt. Geben Sie den Namen daher direkt ein.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/global_variable).
+
+Beispiel 1026
+
+## 4. Schritt für Schritt: Variable nach dem Ausschalten behalten
+
+Anzahl und Namen der ROM-Variablen sind fest vorgegeben. Eine DB-Variable kann dagegen unter einem beliebigen Namen gespeichert werden. Speichern Sie einen Wert in der DB und laden Sie ihn wieder.
+
+### 4.1 DB-Befehle
+
+**Über die DB-Befehle**
+
+db_write: Speichert den Wert einer Variablen in der Datenbank (DB).
+
+db_read: Liest den zuvor in der DB gespeicherten Wert einer Variablen.
+
+[Abbildung: Skriptbeispiel mit db_write und db_read]
+
+### 4.2 Programm erstellen
+
+1. Deklarieren Sie die zu verwendenden Variablen.
+2. Speichern Sie die deklarierten Variablen mit dem Befehl db_write in der DB.
+3. Laden Sie die gespeicherten Variablen mit dem Befehl db_read.
+4. Prüfen Sie die geladenen Variablen mit der Funktion Debug.
+
+(Bei Verwendung der DB werden nur die Typen Variable und String unterstützt.)
+
+[Abbildung: Einstellungsfenster Assign mit der Deklaration der Variablen in Schritt 1]
+
+[Abbildung: Fenster Script zur Eingabe von db_write in Schritt 2]
+
+1. Deklarieren Sie die Variablen mit der Funktion [Assign].
+2. Speichern Sie die Variablenwerte mit dem Befehl db_write in der Funktion [Script] in der DB.
+
+[ Bsp.: db_write(“benutzerdefinierter Name”, benutzerdefinierter Wert) ]
+
+[Abbildung: Fenster Script zur Eingabe von db_read in Schritt 3]
+
+[Abbildung: Einstellungsfenster Debug zum Prüfen der Variablen in Schritt 4]
+
+3. Weisen Sie die in der DB gespeicherten Werte mit dem Befehl db_read in der Funktion [Script] den in Schritt 1 deklarierten Variablen zu.
+4. Prüfen Sie mit der Funktion [Debug], ob die Variablenwerte normal aktualisiert wurden.
+
+[Abbildung: Im Debug-Alarm angezeigte Variablenwerte]
+
+[Abbildung: Beispiel für die Verwendung einer DB-Variablen in Hauptprogramm und Unterprogramm]
+
+Wie das Beispiel zeigt, kann auch in einem Unterprogramm auf die Variablenwerte zugegriffen werden.
+
+### 4.3 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_db_variable).

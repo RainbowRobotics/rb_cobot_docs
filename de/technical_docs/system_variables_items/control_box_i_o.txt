@@ -1,0 +1,39 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_variables_items/control_box_i_o
+
+# E/A der Steuerbox
+
+## 8.11.42 SD_ANALOG_IN_0~3
+
+Diese Variable gibt die Werte (0~10V) der 4 Analogeingänge der Steuerbox an.
+
+## 8.11.43 SD_ANALOG_OUT_0~3
+
+Diese Variable gibt die Werte (0~10V) der 4 Analogausgänge der Steuerbox an.
+
+## 8.11.44 SD_DIGITAL_IN_0~15
+
+Diese Variable gibt die Werte (0 oder 1) der 16 Digitaleingänge der Steuerbox an.
+
+## 8.11.45 SD_DIGITAL_OUT_0~15
+
+Diese Variable gibt die Werte (0 oder 1) der 16 Digitalausgänge der Steuerbox an.
+
+## 8.11.46 SD_DIGITAL_IN_0_LOW_TIME ~ SD_DIGITAL_IN_15_LOW_TIME
+
+## 8.11.47 DIN_0_LOW_TIME ~ DIN_15_LOW_TIME
+
+Diese Variable zeichnet auf, wie lange das jeweilige Signal (Digital IN 0~15) auf 0 (Low) bleibt.
+
+Der Timer wird zurückgesetzt, wenn das Signal von 1 (High) auf 0 (Low) wechselt, und kann zur Zeitmessung verwendet werden.
+
+- SD_DIGITAL_IN_0_LOW_TIME und DIN_0_LOW_TIME sind dieselben, im selben Bereich gespeicherten Variablen.
+
+## 8.11.48 SD_DIGITAL_IN_0_HIGH_TIME ~ SD_DIGITAL_IN_15_HIGH_TIME
+
+## 8.11.49 DIN_0_HIGH_TIME ~ DIN_15_HIGH_TIME
+
+Diese Variable zeichnet auf, wie lange das jeweilige Signal (Digital IN 0~15) auf 1 (High) bleibt.
+
+Der Timer wird zurückgesetzt, wenn das Signal von 0 (Low) auf 1 (High) wechselt, und kann zur Zeitmessung verwendet werden.
+
+- SD_DIGITAL_IN_0_HIGH_TIME und DIN_0_HIGH_TIME sind dieselben, im selben Bereich gespeicherten Variablen.

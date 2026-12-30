@@ -1,0 +1,51 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/script_items/example_2021_input_data
+
+# Ejemplo 2021. Input Data
+
+**Funciones utilizadas:** Make › Variable, Script
+
+## 1. Descripción detallada
+
+### 1.1 Función program_parameter()
+
+[Figura: Ejemplo 2021. Input Data]
+[Figura: Ejemplo 2021. Input Data]
+
+Cuando un programa se ejecuta desde el exterior mediante comunicación, la función program_parameter permite recibir los valores de los parámetros de entrada. (En program_parameter no pueden introducirse caracteres, solo números.)
+
+Ejemplo 2021
+
+## 2. Paso a paso: mover el robot con valores enviados desde el exterior
+
+Los 6 valores enviados al ejecutar el programa se reciben como matriz y se utilizan como ángulos de las articulaciones del robot.
+
+### 2.1 Conexión de la comunicación
+
+[Figura: Ejemplo 2021. Input Data]
+
+Para la comunicación por socket, conéctese a la caja de control con Hercules.
+
+Cuando la caja de control RB funciona como servidor, el puerto 5000 está siempre abierto.
+
+### 2.2 Creación del programa
+
+[Figura: Ejemplo 2021. Input Data]
+
+1. Declare las variables.
+2. Reciba los parámetros de entrada en la variable declarada.
+3. Compruebe los valores recibidos de los parámetros de entrada.
+4. Asigne los valores de los parámetros de entrada, como variables, al comando Move.
+
+[Figura: Ejemplo 2021. Input Data]
+
+Los valores de los parámetros de entrada recibidos en el paso 2 se introducen como variables configurando Point › Type: Variable.
+
+### 2.3 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Los valores de los parámetros de entrada (10,20,30,40,50,60) se asignan sucesivamente de input_data[0] a input_data[5], y el brazo robótico se mueve según esos valores.
+
+→ program_run("nombre del programa que se ejecutará", valores de los parámetros de entrada)
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_input_data).

@@ -1,0 +1,11 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/xyz_projection
+
+# Move L type XYZ Projection
+
+[Figure]
+
+This is a function to fix the target position coordinate value of L series movement (eg Move L. Move PB, Circle etc). If you select the value to be fixed and the reference coordinate system, the position coordinate value of the target point or set point is fixed to the value of the selected axis of the selected coordinate system.
+
+For example, if the base coordinate system (Global) is selected as the coordinate system and Z Projection 100mm is selected/written, the Z height of all moving target values/set coordinate values is applied collectively as 100mm.
+
+This function is also a set function, which can be activated/deactivated for each section of the program. If you want to disable it, select None in the coordinate system.

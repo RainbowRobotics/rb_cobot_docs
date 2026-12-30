@@ -1,0 +1,55 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/program_table_items/how_to_set_digital_input
+
+# Digitaleingang einstellen
+
+[Abbildung]
+
+1. Ist die Programmtabelle auf Platz 0 registriert, öffnen Sie Set-up > I/O1 und weisen Sie Din 0 wie oben gezeigt eine der verfügbaren Funktionen zu.
+
+[Abbildung]
+
+2. Der auf Platz 0 registrierte Eintrag „my_project“ der Programmtabelle wird bei fallender Flanke des zugewiesenen Digitaleingangs 0 ausgeführt.
+
+## 1. Einzelheiten
+
+### 1.1 Programmtabelle einstellen
+
+Die Funktion Start Program in 'Control Box Digital In Function Definition' von 'Setup > I/O1' kann nur einen Digitaleingang verwenden und nur das aktuell in die Steuerbox geladene Hauptprogramm ausführen.
+
+[Abbildung: Vergleich der Verfahren I/O1 und Program Table in Setup]
+
+Unter 'Setup > Program Table' können Sie verschiedenen Digitaleingängen verschiedene Programme zuweisen.
+
+So können Sie zusätzlich geladene Programme ausführen.
+
+Set up – I/O1 – zu ändernde Funktion – F : Load & Run Program Table
+
+Für die Funktion Program Table muss das Digitaleingangssignal wie folgt eingestellt sein.
+
+[Abbildung: Bildschirm zur Auswahl der Funktion Load & Run Program Table in I/O1]
+
+F steht für die fallende Flanke.
+
+Set up – Program Table
+
+[Abbildung: Elemente ①~⑤ auf dem Einstellungsbildschirm Program Table]
+
+Legen Sie das Programm fest, das über den jeweiligen Digitaleingang aufgerufen wird.
+
+- **①**: Lädt die zuvor erstellten Einstellungen.
+- **②**: Gibt den zu verwendenden Digitaleingang an.
+- **③**: Wählt die zu verwendende Funktion.
+
+Zur Wahl stehen Load, Load + Play(Once) und Load + Play(Repeat).
+- **④**: Wählt das über den Digitaleingang zu verwendende Projekt.
+- **⑤**: Speichert die Einstellungen.
+
+Beispiel 1014
+
+## 2. Schritt für Schritt: Programm mit einem Digitaleingang ausführen
+
+Stellen Sie die Programmtabelle in der obigen Reihenfolge ein und prüfen Sie, ob das Programm über den Digitaleingang ausgeführt wird.
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_program_table).

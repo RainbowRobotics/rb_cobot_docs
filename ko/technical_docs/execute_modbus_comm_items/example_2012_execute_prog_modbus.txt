@@ -1,0 +1,74 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/execute_modbus_comm_items/example_2012_execute_prog_modbus
+
+# 예제 2012. Execute Prog. (Modbus)
+
+## 1. 세부 설명
+
+### 1.1 상태를 읽는 주소
+
+**로봇 팔 상태**
+
+| Address | Function | Read | Write | Comments |
+|---|---|---|---|---|
+| 50 | Is Robot Activated | o | x | 0 or 1 |
+| 51 | Is Real-mode | o | x | 0 or 1 |
+| 52 | Is Collision Detected | o | x | 0 or 1 |
+| 53 | Is Robot arm power engaged | o | x | 0 or 1 |
+| 54 | Is Direct Teaching mode | o | x | 0 or 1 |
+| 55 | Is Robot moving | o | x | 0 or 1 |
+| 56 | Is Pause state | o | x | 0 or 1 |
+| 57 | Is Teaching pendant is connected | o | x | 0 or 1 |
+| 58 | Is Program Run | o | x | 0 or 1 |
+| 59 | Is No-Arc mode is on | o | x | 0 or 1 |
+| 60 | Is EMG button released | o | x | 0 or 1 |
+| 61 | Is First Program Run | o | x | 0 or 1 |
+
+### 1.2 명령을 쓰는 주소
+
+**로봇 팔을 동작시키기 위한 기본 명령**
+
+| Address | Function | Read | Write | Comments |
+|---|---|---|---|---|
+| 100 | Command: Start Program Once | o | o | Rising Edge is command |
+| 101 | Command: Start Program Repeat | o | o | Rising Edge is command |
+| 102 | Command: Pause Program | o | o | Rising Edge is command |
+| 103 | Command: Stop Program | o | o | Rising Edge is command |
+| 104 | Command: Resume from pause | o | o | Rising Edge is command |
+| 105 | Command: Resume from collision | o | o | Rising Edge is command |
+| 106 | Command: Load default Program | o | o | Rising Edge is command |
+| 107 | Command: Robot Arm activation | o | o | Rising Edge is command |
+| 108 | Command: Change to Real-mode | o | o | Rising Edge is command |
+| 109 | Command: Power off the robot arm | o | o | Rising Edge is command |
+
+### 1.3 명령을 다시 보낼 때
+
+[경고]
+주소 100 ~ 109에 값을 쓸 경우, 반드시 해당 주소와 동일한 값을 작성해야 합니다.
+이미 작성된 명령을 다시 실행하려면, 먼저 다른 값으로 덮어쓴 후 다시 명령 값을 전송해야 합니다.
+
+예제 2012
+
+## 2. 따라 하기: Modbus로 로봇을 켜고 프로그램 실행하기
+
+위의 주소를 순서대로 읽고 써서, 로봇 팔을 켜는 것부터 전원을 끄는 것까지 진행합니다.
+
+### 2.1 실행 순서
+
+1. **로봇 팔 활성화**
+Modbus Address 107(Robot Arm activation) Write → Modbus Address 50(Is Robot Activated) Read
+2. **Real-mode 전환**
+Modbus Address 108(Change to Real-mode) Write → Modbus Address 51(Is Real-mode) Read
+3. **프로그램 시작**
+Modbus Address 100(Start Program Once) Write (프로그램을 1회 실행할 경우)
+Modbus Address 101(Start Program Repeat) Write (프로그램을 반복 실행할 경우)
+→ Modbus Address 58(Is Program Run) Read
+4. **프로그램 정지**
+Modbus Address 103(Stop Program) Write → Modbus Address 58(Is Program Run) Read
+5. **로봇 팔 전원 종료**
+Modbus Address 109(Power off the robot arm) Write → Modbus Address 50(Is Robot Activated) Read
+
+### 2.2 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_execute_modbus_comm)에서 볼 수 있습니다.

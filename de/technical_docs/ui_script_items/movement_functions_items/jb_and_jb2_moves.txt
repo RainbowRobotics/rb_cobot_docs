@@ -1,0 +1,161 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/jb_and_jb2_moves
+
+# JB- und JB2-Bewegungen
+
+## 12.7.28 move_jb_clear()
+
+Initialisiert (löscht) die in Move JB verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_jb_clear()   # Initialisiert (löscht) die in Move JB verwendete Punktliste.
+```
+
+## 12.7.29 move_jb_add(J)
+
+Diese Funktion fügt die in Move JB verwendeten Gelenkwinkel zur Liste hinzu.
+
+- Eingabe:
+
+J: Ziel-Gelenkwinkel
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+move_jb_add(my_joint1)  # „my_joint1“ zur Move-JB-Liste hinzufügen.
+move_jb_add(my_joint2)  # „my_joint2“ zur Move-JB-Liste hinzufügen.
+```
+
+## 12.7.30 move_jb_run(v, v, v=1)
+
+Diese Funktion führt Move JB mit den über move_jb_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Geschwindigkeit (𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (𝒅𝒆𝒈/𝒔𝟐)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+move_jb_clear()         # Move-JB-Liste löschen.
+
+move_jb_add(my_joint1)  # „my_joint1“ zur Move-JB-Liste hinzufügen.
+move_jb_add(my_joint2)  # „my_joint2“ zur Move-JB-Liste hinzufügen.
+
+move_jb_run(50, 20)     # Fährt ohne Halt weich zu den zuvor eingestellten Gelenkwinkeln.
+```
+
+## 12.7.31 move_jb2_clear()
+
+Initialisiert (löscht) die in Move JB2 (zeitbasiertes Überschleifen) verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Initialisiert (löscht) die in Move JB2 verwendete Punktliste.
+move_jb2_clear()
+```
+
+## 12.7.32 move_jb2_add(J, v, v, 0, v)
+
+Diese Funktion fügt die in Move JB2 verwendeten Gelenkwinkel zur Liste hinzu.
+
+- Eingabe:
+
+J: Ziel-Gelenkwinkel
+
+v: Geschwindigkeit (𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (𝒅𝒆𝒈/𝒔𝟐)
+
+0: dummy
+
+v: Überschleifrate (%)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+# „my_joint1“ zur Move-JB2-Liste hinzufügen. (mit 50% Überschleifrate)
+move_jb2_add(my_joint1, 60, 80, 0, 50)
+
+# „my_joint2“ zur Move-JB2-Liste hinzufügen. (mit 100% Überschleifrate)
+move_jb2_add(my_joint2, 90, 100, 0, 100)
+```
+
+## 12.7.33 move_jb2_run( v=1)
+
+Diese Funktion führt Move JB2 mit den über move_jb_add2 hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+# Move-JB2-Liste löschen.
+move_jb2_clear()
+
+# „my_joint1“ zur Move-JB2-Liste hinzufügen.
+move_jb2_add(my_joint1, 10, 20, 0, 100)
+# „my_joint2“ zur Move-JB2-Liste hinzufügen.
+move_jb2_add(my_joint2, 60, 80, 0, 80)
+
+# Fährt ohne Halt weich zu den zuvor eingestellten Gelenkwinkeln.
+move_jb2_run()
+```

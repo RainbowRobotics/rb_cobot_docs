@@ -1,0 +1,137 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/usb-connection
+
+# USB-Verbindung des Tablets schlägt fehl
+
+Das Tablet verbindet sich nicht über USB mit der Steuerbox. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. LCD der Steuerbox
+
+Prüfen Sie am LCD, ob die Steuerbox vollständig hochgefahren ist.
+
+[Abbildung: Hauptschalter an der Oberseite. Das Hochfahren ist abgeschlossen, wenn das LCD von „Please Wait“ zu „default“ wechselt.]
+
+### Wenn eine Meldung zu „USB Permission“ angezeigt wird
+
+Möglicherweise wurde das USB-Debugging auf dem Tablet nicht zugelassen.
+
+1. Ziehen Sie das USB-Kabel vom Tablet ab und drücken Sie in den Entwickleroptionen auf „USB-Debugging-Autorisierungen aufheben“.
+
+[Abbildung: „USB-Debugging-Autorisierungen aufheben“]
+
+2. Schalten Sie das USB-Debugging aus und wieder ein.
+
+[Abbildung: „USB-Debugging“ in den Entwickleroptionen]
+
+3. Stecken Sie das Kabel wieder ein. Aktivieren Sie im angezeigten Dialog „Immer von diesem Computer zulassen“ und tippen Sie auf „Zulassen“.
+
+[Abbildung: Aktivieren Sie „Immer von diesem Computer zulassen“ und tippen Sie auf „Zulassen“.]
+
+Zugehörige Handbuchseiten: [Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting)
+
+### Wenn „Please Wait“ angezeigt wird
+
+Siehe [Bleibt bei „Please Wait“ stehen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/please-wait).
+
+### Wenn „default“ oder der Name der Arbeitsdatei angezeigt wird
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Zeitpunkt des Verbindungsfehlers
+
+Prüfen Sie, ob überhaupt keine Verbindung zustande kommt oder ob sie während der Nutzung abbricht.
+
+### Wenn überhaupt keine Verbindung zustande kommt
+
+Gehen Sie zu Prüfung 3.
+
+### Wenn die Verbindung während der Nutzung abbricht
+
+Siehe [Verbindung bricht während der Nutzung ab](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/connection_items/connection-drop).
+
+## Prüfung 3. Anschluss des USB-Kabels
+
+Prüfen Sie, ob das USB-Kabel an beiden Enden vollständig eingesteckt ist und auch beim Bewegen fest sitzt.
+
+### Wenn es locker ist oder Sie nicht sicher sind
+
+Das USB-Kabel sitzt möglicherweise locker.
+
+1. Ziehen Sie das USB-Kabel am Tablet und an der Steuerbox ab und stecken Sie es wieder vollständig ein.
+
+[Abbildung: Verbinden Sie das Tablet mit dem USB-Port in der Steuerbox.]
+
+2. Prüfen Sie, dass das Kabel nicht geknickt, gequetscht oder locker ist.
+
+3. Verwenden Sie ein Verlängerungskabel oder einen USB-Hub, entfernen Sie diese und schließen Sie das Tablet direkt an.
+
+4. Manche Kabel können nur laden. Versuchen Sie es mit einem anderen Kabel, das die Datenübertragung unterstützt.
+
+### Wenn es fest eingesteckt ist
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. USB-Einstellungen des Tablets
+
+In den Entwickleroptionen muss die „Standard-USB-Konfiguration“ auf MIDI stehen und „USB-Debugging“ eingeschaltet sein.
+
+### Wenn die Einstellungen abweichen oder Sie nicht sicher sind
+
+Prüfen Sie die USB-Einstellungen des Tablets.
+
+1. Prüfen Sie, ob der Verbindungsmodus in der RB UI auf „USB connection“ steht.
+
+[Abbildung: Wählen Sie „USB connection“ als Verbindungsmodus.]
+
+2. Werden in den Tablet-Einstellungen keine Entwickleroptionen angezeigt, tippen Sie unter Tablet-Info > Softwareinformationen mindestens 7-mal auf „Buildnummer“.
+
+[Abbildung: „Buildnummer“ in den Softwareinformationen]
+
+3. Öffnen Sie auf dem Tablet Einstellungen > Entwickleroptionen > „Standard-USB-Konfiguration“.
+
+[Abbildung: „Standard-USB-Konfiguration“ in den Entwickleroptionen]
+
+4. Wählen Sie MIDI. Ist MIDI bereits ausgewählt, wählen Sie zuerst einen anderen Eintrag und dann wieder MIDI.
+
+[Abbildung: Wählen Sie MIDI.]
+
+5. Schalten Sie das USB-Debugging aus und wieder ein.
+
+6. Ziehen Sie das USB-Kabel ab und stecken Sie es wieder ein. Wählen Sie im angezeigten Dialog „Immer zulassen“. Dieser Dialog erscheint nur einmal beim ersten Verbinden.
+
+7. Kommt die Verbindung nicht sofort zustande, wiederholen Sie diese Schritte 2- bis 3-mal.
+
+Zugehörige Handbuchseiten: [Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting), [UI-Verbindung (USB)](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_usb)
+
+### Wenn die Einstellungen übereinstimmen
+
+Gehen Sie zu Prüfung 5.
+
+## Prüfung 5. Anderes Kabel oder Tablet
+
+Prüfen Sie, ob die Verbindung mit einem anderen Kabel oder Tablet zustande kommt.
+
+### Wenn die Verbindung zustande kommt
+
+Das Problem liegt möglicherweise am bisherigen Kabel oder Tablet.
+
+1. Verwenden Sie das Kabel oder Tablet, mit dem die Verbindung funktioniert.
+
+### Wenn weiterhin keine Verbindung zustande kommt
+
+Das Problem liegt möglicherweise an den Tablet-Einstellungen oder am USB-Port der Steuerbox.
+
+1. Versuchen Sie es an einem anderen USB-Port der Steuerbox.
+
+2. [Schalten Sie die Stromversorgung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down) und wieder ein. Versuchen Sie die Verbindung, sobald das LCD zu „default“ wechselt.
+
+3. Prüfen Sie die Tablet-Einstellungen noch einmal von Anfang an.
+
+4. Liegen die Versionen von UI und Steuerbox weit auseinander, kann die Verbindung instabil sein. Haben Sie ein Tablet, das sich verbindet, vergleichen Sie die beiden Versionen.
+
+[Abbildung: Versionen auf dem Hauptbildschirm. System ist die Version der Steuerbox, UI die Version der App.]
+
+Zugehörige Handbuchseiten: [Einstellungen des Android-Tablets](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/android_tablet_setting), [Durchführen des Softwareupdates](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-connection-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

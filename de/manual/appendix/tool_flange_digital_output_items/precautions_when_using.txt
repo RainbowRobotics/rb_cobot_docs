@@ -1,0 +1,29 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/tool_flange_digital_output_items/precautions_when_using
+
+# Vorsichtsmaßnahmen bei der Verwendung
+
+Der Digitalausgang ist vom Typ NPN, besitzt aber einen internen 10K-Pull-up-Widerstand.
+
+Die meisten Geräte (LEDs, Magnetventile, Relais) können in der Testumgebung Nr. 3 oder mit der Digitalsignalfunktion handelsüblicher Greifer verwendet werden.
+
+In Umgebungen mit derselben Spannungsteilung wie bei den Digitaleingängen am Werkzeugflansch von Rainbow Robotics funktionieren sie jedoch möglicherweise nicht.
+
+     [Abbildung]
+
+    Wenn der Digitalausgang von Rainbow Robotics mit dem Digitaleingang verbunden ist
+
+     [Abbildung]
+
+    Digitalausgang Low
+
+Am Digitaleingang liegen 0V an und er wird als Low erkannt.
+
+     [Abbildung]
+
+    Digitalausgang High
+
+Je nach Widerstandswert wird der Digitaleingang möglicherweise nicht erkannt.
+
+Im obigen Schaltbild liegen bei EVCC 24Vdc an der MCU etwa 2V an, was als Low erkannt wird.
+
+Wenn der Betrieb gemäß dem obigen Schaltbild ZWINGEND erforderlich ist, muss das Widerstandsverhältnis der Digitaleingangsstufe angepasst werden.

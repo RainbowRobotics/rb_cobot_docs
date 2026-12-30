@@ -1,0 +1,805 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/socket_function
+8.5.2 Función Socket (comunicación por socket)
+
+# Función Socket (comunicación por socket)
+
+[Figura]
+
+Función para la comunicación por socket. Permite abrir un socket para conectarse a un servidor, enviarle mensajes de solicitud y recibir datos de él.
+
+La comunicación por socket admite la conexión con hasta 5 servidores distintos. La IP de la caja de control para la comunicación por socket puede configurarse en la pestaña Socket/Serial de la pantalla Setup.
+
+La función Socket ofrece las 6 funciones siguientes.
+
+[Figura]
+
+[Figura]
+
+- Close: cierra el socket.
+- Open : abre el socket y se conecta al servidor.
+- Read ASCII Variable : lee un número de la cadena recibida del servidor y lo guarda en una variable de tipo variable.
+- Read ASCII Array : lee una matriz de la cadena recibida del servidor y la guarda en una variable de tipo array.
+- Read String : lee la cadena recibida del servidor y la guarda en una variable de tipo string.
+- Send String : envía al servidor la cadena especificada.
+- Clear Buffer : vacía el búfer.
+
+## 1. Descripción detallada
+
+### 1.1 Descripción de la función Socket
+
+La función [Socket] se utiliza para intercambiar datos con otro sistema mediante la comunicación TCP/IP.
+
+La caja de control del robot puede funcionar como servidor o como cliente en la comunicación por socket.
+
+El icono de [Socket] es el siguiente.
+
+[Figura: Función Socket (comunicación por socket)]
+
+Al hacer clic en él, se inserta la función [Socket] en el árbol del programa, como se muestra a continuación.
+
+[Figura: Función Socket (comunicación por socket)]
+
+La función [Socket] tiene las siguientes opciones subordinadas. Pueden utilizarse 5 controladores de socket (0 ~ 4) para gestionar distintas conexiones.
+
+- Open
+- Close
+- Read String
+- Send String
+- Read ASCII Variable
+- Read ASCII Array
+
+### 1.2 Open
+
+[Figura]
+
+Activa la función de socket del número seleccionado y se conecta al servidor remoto. Configure la dirección IP y el número de puerto del servidor al que desea conectarse.
+
+Como se explica en la figura anterior, la selección del modo permite configurar el modo servidor/cliente.
+
+Abre el controlador de socket seleccionado (0 ~ 4) y se conecta al servidor remoto.
+
+Para utilizar esta opción, deben configurarse la dirección IP y el número de puerto del servidor.
+
+[Figura: Función Socket (comunicación por socket)]
+
+Si se introduce 0.0.0.0 como dirección IP, el controlador de socket funciona como **servidor** de socket y abre el puerto con el número introducido en Port.
+
+### 1.3 Close
+
+[Figura]
+
+Cierra la función de socket del número seleccionado.
+
+Finaliza la comunicación con el sistema remoto y cierra el controlador de socket.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.4 Read String
+
+[Figura]
+
+Permite elegir una de las variables de tipo String declaradas previamente con Assign, etc., leer la cadena recibida del servidor y guardarla en dicha variable.
+
+Guarda en la variable String seleccionada la cadena ASCII recibida mediante la comunicación por socket.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.5 Send String
+
+[Figura]
+
+Se utiliza para enviar una cadena determinada al servidor. Puede introducirse directamente la cadena (p. ej., “req_data”) o enviarse una variable de tipo String declarada previamente.
+
+Envía la cadena deseada al sistema remoto mediante la comunicación por socket.
+
+El usuario puede introducir directamente la cadena en el campo de entrada o enviar una variable de tipo cadena (String) definida previamente.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.6 Read ASCII Variable
+
+[Figura]
+
+Permite elegir una de las variables de tipo Variable declaradas previamente con Assign, etc., leer un número de la cadena recibida del servidor y guardarlo en dicha variable.
+
+Si se activa la opción de seguir leyendo hasta que se complete correctamente, se configura un tiempo límite; transcurrido ese tiempo, la lectura se detiene.
+
+Si la cadena recibida por el socket tiene forma de número, la convierte en número y la guarda en la variable Variable seleccionada.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.7 Read ASCII Array
+
+[Figura]
+
+Permite elegir una de las variables de tipo Array declaradas previamente con Assign, etc., leer una matriz de la cadena recibida del servidor y guardarla en dicha variable.
+
+Si la cadena recibida por el socket tiene forma de matriz de números, la convierte en una matriz numérica y la guarda en la variable Array seleccionada.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 1.8 Clear Buffer
+
+[Figura]
+
+Vacía todo el contenido del búfer del número correspondiente.
+
+### 1.9 Reglas de formato de datos y variables del sistema
+
+Para utilizar las opciones Read ASCII Variable, ASCII Array y String de [Socket], los datos recibidos de otros sistemas deben tener obligatoriamente el siguiente formato.
+
+**Read ASCII Variable**
+
+Si la cadena recibida solo contiene números, puede leerse con <Read ASCII Variable>.
+
+El número convertido se guarda en una variable **Variable**.
+
+- Ex) “123.456” => 123.456
+- Ex) “123.456s” : no puede convertirse, porque la cadena no está formada solo por números.
+
+**Read ASCII Array**
+
+Si la cadena recibida tiene formato de matriz de números (“{#, #, #, #}”), puede leerse como matriz con <Read ASCII Array>. La matriz numérica convertida se guarda en una variable **Array**.
+
+- Ex) “{100, 200, 300}” => {100, 200, 300}
+- Ex) “{100, 200, 300s}” : no puede convertirse, porque no es una matriz puramente numérica.
+
+**Variables del sistema**
+
+La RB Series dispone de variables del sistema para comprobar el estado del socket y los datos recibidos. Las variables internas son las siguientes y pueden utilizarse mediante Script Function o con funciones que acceden a variables (p. ej., If).
+
+- **SD_SOCK_IS_OPEN_#** (# es el número de socket, 0 ~ 4)
+Variable que guarda si el socket está abierto o conectado al servidor.
+Después de abrir o conectar el socket con <Socket-Open>, puede utilizarse ‘If (SD_SOCK_IS_OPEN_#)’ para comprobar si se ha conectado (bind) correctamente.
+- **SD_SOCK_LAST_READ_#** (# es el número de socket, 0 ~ 4)
+Variable que guarda el resultado de la última función Read. Permite comprobar si la función Read se ha ejecutado correctamente.
+Por ejemplo, después de utilizar la opción ReadAsciiVariable de Socket, puede utilizarse ‘If (SD_SOCK_LAST_READ_0)’ para comprobar si la última función Read se ha realizado correctamente. Si no se han recibido datos del servidor, el valor de esta variable es 0.
+
+PRECAUCIÓN
+
+- Sintaxis que debe cumplir el servidor:
+
+        Para utilizar las funciones Read ASCII Variable, Read ASCII Array y Read String que ofrece el fabricante del robot, los datos que devuelve el servidor deben tener el siguiente formato.
+
+        Si se requiere una sintaxis de comunicación especial distinta de la siguiente, consulte con el fabricante.
+
+- Read ASCII Variable
+
+        Para enviar un número, el servidor debe enviar únicamente el número. (i.e. No debe enviarse el número entre comillas, como cadena.)
+
+        (e.g. 123, 4567)
+
+- Read ASCII Array
+
+        Para enviar una matriz, el servidor debe enviar los números entre llaves {}.
+
+        Los números deben separarse con comas (,). (i.e. No debe enviarse la matriz entre comillas, como cadena.)
+
+        (e.g. {100,200,300})
+
+- Read String
+
+        El servidor debe enviar la cadena con comillas, en el formato “this_is_string_from_server”.
+
+        Para conocer el estado de la conexión y de las respuestas de la comunicación por socket existen las siguientes variables internas.
+
+        Ambas pueden seleccionarse en el tipo Shared Date.
+
+          - SD_SOCK_IS_OPEN_# (# es el número de socket, 0~4)
+
+            Variable que guarda si el socket correspondiente se ha abierto correctamente y está conectado al servidor.
+
+            Después de Socket-Open puede comprobarse si el socket se ha conectado correctamente con, por ejemplo, If(SD_SOCK_IS_OPEN_0).
+
+          - SD_SOCK_LAST_READ_# (# es el número de socket, 0~4)
+
+            Variable que guarda si la función Read se ha realizado correctamente en el socket correspondiente.
+
+            Por ejemplo, después de Socket-ReadAsciiVariable, puede comprobarse con If(SD_SOCK_LAST_READ_0) si la última función Read se ha realizado correctamente.
+
+            Si no se han recibido datos del servidor, el valor de esta variable es 0.
+
+La siguiente figura muestra un ejemplo de comunicación por socket.
+
+[Figura]
+
+Ejemplo 2001
+
+## 2. Paso a paso: intercambiar datos como cliente y como servidor
+
+**Funciones utilizadas:** Socket, Script
+
+Con las opciones y variables del sistema descritas anteriormente se crea un programa real. Primero se utiliza el sistema RB como cliente y después como servidor.
+
+### 2.1 Uso del sistema RB como Socket Client
+
+**Creación del programa**
+
+[Figura: Función Socket (comunicación por socket)]
+
+1. Se conecta al servidor ‘192.168.200.50’ por el puerto 5555.
+2. Comprueba si el socket se ha conectado correctamente al servidor. (True = conectado, False = fallo de conexión)
+3. Envía al servidor la cadena “Hello!!”.
+4. Tras recibir una cadena del servidor, la guarda en la variable de cadena **recv_str**.
+5. Tras comprobar que la recepción es correcta, muestra la cadena recibida con la función [Debug].
+La variable SD_SOCK_LAST_READ_# devuelve True si la función Read se ha realizado correctamente.
+
+**Configuración de los comandos de socket**
+
+Los comandos de socket del programa se configuran de la siguiente manera.
+
+[Figura: Función Socket (comunicación por socket)]
+
+**Ejecución y comprobación**
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 Uso del sistema RB como Socket Server
+
+**Creación del programa**
+
+[Figura: Función Socket (comunicación por socket)]
+
+1. Si se introduce 0.0.0.0 como dirección IP, el sistema RB funciona en modo servidor.
+2. En modo servidor, la variable **SD_SOCK_IS_OPEN_#** permite comprobar si se ha conectado un cliente.
+3. Envía al cliente la cadena “Hello client”.
+4. Tras recibir un número del cliente, lo guarda en la variable **recv_var**.
+5. Tras comprobar que la recepción es correcta, muestra la variable recibida con la función [Debug].
+La variable SD_SOCK_LAST_READ_# devuelve **True** si la función Read se ha realizado correctamente.
+
+**Configuración de los comandos de socket**
+
+Los comandos de socket del programa se configuran de la siguiente manera.
+
+[Figura: Función Socket (comunicación por socket)]
+
+**Ejecución y comprobación**
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_tcp_socket).
+
+Ejemplo 5004
+
+## 3. Paso a paso: recoger un producto en la posición indicada por la visión
+
+Los valores recibidos por socket se utilizan en una tarea real. La posición del producto enviada por el sistema de visión se recibe como matriz y el robot recoge el producto en la posición corregida.
+
+### 3.1 Concepto
+
+- Este sistema recoge productos mediante visión.
+- Intercambia datos con la visión mediante comunicación TCP.
+- La visión y el robot se sincronizan con una placa de calibración.
+
+[Figura: Función Socket (comunicación por socket)]
+
+### 3.2 Calibración de la visión
+
+[Figura: Función Socket (comunicación por socket)]
+
+Se sincronizan los puntos de referencia de la visión y de la coordenada del usuario 0 del robot.
+
+PRECAUCIÓN
+
+La sincronización es muy importante para mejorar la precisión. Consulte con el proveedor de visión para sincronizar con exactitud el punto de referencia y la orientación.
+
+### 3.3 Creación del programa
+
+[Figura: Función Socket (comunicación por socket)]
+
+- PreProgram: se ejecuta 1 vez al iniciar el programa.
+- Target_Point: punto de enseñanza de referencia del producto después de sincronizar la visión y el robot.
+- Connect_Socket: conecta el sistema de visión (Robot (Server) - PC (Client)).
+- Move JL: el robot se mueve a la posición de espera.
+
+[Figura: Función Socket (comunicación por socket)]
+
+- Wait: espera la señal de preparación de la visión.
+- Get_Vision_Data: recibe los datos de visión en forma de matriz. Si no se reciben datos o no tienen formato de matriz, se produce un error.
+- Move PB: aplica los valores de corrección recibidos de la visión.
+
+[Figura: Función Socket (comunicación por socket)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/pick_and_place_vision).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/modbus_tcp_client_function
+8.5.3 Función Modbus
+
+# Función Modbus
+
+[Figura]
+
+Función de cliente Modbus. Permite solicitar datos a una IP/dirección determinada y obtener los datos devueltos.
+
+Pueden especificarse la periodicidad y el formato de las solicitudes, entre otros. El número de puerto de Modbus TCP es siempre **502** (estándar Modbus).
+
+El protocolo y los formatos del servidor Modbus TCP se recogen en el apéndice I, Servidor Modbus; la función de cliente Modbus TCP debe añadirse dentro de Pre.P, en la parte superior del programa.
+
+[Figura]
+
+1. Campo para la dirección IP del servidor al que se conectará como cliente Modbus
+2. Campo para el ID de identificación
+3. Se selecciona el tipo de señal: Read bit(1bit), Read word(16bit), Write bit(1bit) o Write word(16bit).
+4. Campo para la dirección a la que se accederá en el servidor
+5. Campo para seleccionar la frecuencia de Read/Write (en Hz)
+6. En Read, se declara el nombre de la variable en la que se guardará el valor leído. En Write, se configura el nombre de la variable que se enviará.
+7. Valor inicial de la variable configurada en el n.º 5
+8. Botón para añadir señales
+
+A continuación se muestran ejemplos de configuración de la función de cliente Modbus.
+
+[Figura]
+
+- Ejemplo 1)
+
+Leer la información de tipo word de la dirección 100 del servidor (IP: 192.168.0.100) y guardarla en la variable mod_return_value. La frecuencia de lectura es de 1Hz.
+- Ejemplo 2)
+
+Escribir el valor guardado en mod_write_bit en la dirección 200 del servidor (IP: 192.168.0.100). El valor de mod_write_bit se envía al servidor con una frecuencia de 100Hz.
+
+## 1. Descripción detallada
+
+### 1.1 Dos modos de uso del cliente Modbus
+
+MODBUS TCP/IP es una variante de MODBUS, una familia de protocolos de comunicación industrial sencilla e independiente del fabricante, que se utiliza para la supervisión y el control de equipos de automatización.
+
+El sistema RB admite tanto el modo servidor Modbus (= modo Slave) como el modo cliente (= modo Master).
+
+[Figura: Función Modbus]
+
+**Este documento describe el caso en que el sistema RB funciona como cliente Modbus.**
+
+Hay dos formas de utilizar el sistema RB en modo cliente Modbus.
+
+**[Polling method]**
+Intercambia periódicamente datos predefinidos con el servidor Modbus. Los datos se leen o escriben de forma continua con una periodicidad fija, hayan cambiado o no.
+
+**[Interrupt method]**
+Solo se comunica cuando el usuario desea leer o escribir datos. Para ello se inserta un comando específico en el lugar del programa del robot en el que se desea leer o escribir.
+
+[Figura: Función Modbus]
+
+Ejemplo 2007
+
+## 2. Paso a paso: leer y escribir solo cuando sea necesario (método Interrupt)
+
+Con este método, la comunicación solo se produce en el momento deseado. Tras conectarse al servidor con Interface, se insertan comandos en los lugares en los que se desea leer o escribir datos.
+
+**Función utilizada:** Interface
+
+### 2.1 Inserción de Interface en el programa
+
+**Este documento trata el [método Interrupt].**
+
+En el sistema RB, la comunicación **Interrupt como cliente Modbus** está disponible en las funciones subordinadas de [Interface].
+
+Al hacer clic en el icono [Interface], se inserta la función [Interface] en el árbol del programa, como se muestra a continuación.
+
+[Figura: Función Modbus]
+
+La función [Interface - Modbus] tiene las siguientes opciones subordinadas.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+### 2.2 Conexión al servidor: Connection Configure
+
+[Figura: Función Modbus]
+
+Función que se conecta al servidor Modbus para la comunicación Modbus.
+
+Introduzca la dirección IP y el número de puerto del servidor Modbus. (Normalmente se utiliza el puerto 502.)
+
+### 2.3 Intercambio de un valor
+
+**Write Single Variable**
+
+[Figura: Función Modbus]
+
+Función que envía el dato numérico deseado a una dirección determinada del servidor Modbus.
+
+El usuario debe utilizar el Function Code y la dirección especificados por el servidor Modbus.
+
+**Read Single Variable**
+
+[Figura: Función Modbus]
+
+Función que lee el dato guardado en una dirección determinada del servidor Modbus y lo guarda en una variable del usuario del programa del robot.
+
+El usuario debe utilizar el Function Code y la dirección especificados por el servidor Modbus.
+
+### 2.4 Intercambio de matrices
+
+**Write Array**
+
+[Figura: Función Modbus]
+
+Función que envía los datos numéricos deseados a direcciones determinadas del servidor Modbus.
+
+El usuario debe utilizar el Function Code y las direcciones especificados por el servidor Modbus.
+
+**Read Array**
+
+[Figura: Función Modbus]
+
+Función que lee varios datos guardados en direcciones determinadas del servidor Modbus y los guarda en una matriz (Array) del usuario del programa del robot.
+
+El usuario debe utilizar el Function Code y las direcciones especificados por el servidor Modbus.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_client_interrupt).
+
+Ejemplo 2006
+
+## 3. Paso a paso: leer y escribir periódicamente (método Polling)
+
+Con este método, la comunicación se mantiene de forma continua con una periodicidad fija. La función Modbus se inserta dentro de PreProgram y se comprueba con un simulador que actúa como servidor.
+
+**Función utilizada:** Modsim64 (Modbus Server simulation)
+
+### 3.1 Inserción de Modbus en el programa
+
+**Este documento trata el [método Polling].**
+
+En el sistema RB, la comunicación **Polling como cliente Modbus** está disponible con la función [Modbus].
+
+El icono de [Modbus] es el siguiente. Al hacer clic en él, se inserta la función [Modbus] en el árbol del programa, como se muestra a continuación.
+
+[Figura: Función Modbus]
+
+La función [Modbus] debe insertarse dentro de PreProgram. (Situada/declarada en la parte superior del programa)
+
+### 3.2 Configuración de la dirección y la frecuencia
+
+[Figura: Función Modbus]
+
+1. Introduzca la dirección IP del servidor.
+2. Seleccione el tipo de señal. (Read bit (1bit), Read word (16bit), Write bit (1bit), Write word (16bit))
+3. Introduzca la dirección de conexión del extremo del servidor.
+4. Seleccione la frecuencia de las solicitudes de lectura/escritura (Hz).
+5. En modo Read, introduzca el nombre de la variable en la que se guardará el valor leído. En modo Write, configure el nombre de la variable que se enviará.
+6. Introduzca el valor inicial de la variable configurada en el paso 5.
+7. Botón para añadir señales.
+
+[Figura: Función Modbus]
+
+Con la configuración de la figura anterior, la comunicación con el servidor Modbus se realiza automáticamente mientras se ejecuta el programa del robot.
+
+El valor de la variable 'my_tx_val' se envía a la dirección 456 del servidor con una frecuencia de 25Hz, y el valor guardado en la dirección 123 del servidor se guarda en la variable 'my_rx_val' con una frecuencia de 50Hz.
+
+[Figura: Función Modbus]
+
+### 3.3 Preparación del simulador
+
+Para la prueba, configure el programa ModSim64 de la siguiente manera. ModSim64 es un simulador que puede funcionar como servidor Modbus.
+
+[Figura: Función Modbus]
+
+A la izquierda se muestra la configuración del modo Modbus Server; arriba a la derecha, los datos Bit, y abajo a la derecha, los datos Word.
+
+### 3.4 Lectura (Read)
+
+[Figura: Función Modbus]
+
+- El valor de bit de la dirección 1 del servidor se guarda en la variable 'read_b' con una frecuencia de 50Hz.
+- El valor de palabra de la dirección 20 del servidor se guarda en la variable 'read_w' con una frecuencia de 50Hz.
+
+[Figura: Vídeo del movimiento]
+
+A la izquierda se muestra la pantalla de Robot (Modbus Client), y a la derecha, la de Simulator (Modbus Server).
+
+### 3.5 Escritura (Write)
+
+[Figura: Función Modbus]
+
+- El valor de 'write_b' se envía a la dirección 4 del servidor con una frecuencia de 50Hz.
+- El valor de 'write_w' se envía a la dirección 24 del servidor con una frecuencia de 50Hz.
+
+[Figura: Vídeo del movimiento]
+
+A la izquierda se muestra la pantalla de Robot (Modbus Client), y a la derecha, la de Simulator (Modbus Server).
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_client_polling).
+
+Ejemplo
+
+## 4. Paso a paso: comunicarse con un PLC de LS ELECTRIC mediante Modbus TCP
+
+En este ejemplo se conecta un PLC real. Se tratan tanto el caso en que el sistema RB es el cliente como aquel en que es el servidor.
+
+**Funciones utilizadas:** Modbus (Modbus TCP), sección previa al inicio del programa (Pre. Program)
+
+Se explican dos métodos para comunicar un PLC de LS ELECTRIC y el sistema RB mediante Modbus TCP. El PLC se configura con el software XG5000.
+
+1. RB SYS como client y LS PLC como server
+2. LS PLC como client y RB SYS como server
+
+### 4.1 RB SYS como client y LS PLC como server
+
+**1) Configuración del software XG5000**
+
+[Figura: Función Modbus]
+
+1. Haga clic en 'New Project'.
+2. Asigne un nombre al proyecto y seleccione la CPU.
+
+[Figura: Función Modbus]
+
+3. Haga clic en 'Online > Connect'.
+4. Haga clic en 'Online > Diagnosis > I/O Information'.
+
+[Figura: Función Modbus]
+
+5. Haga clic en 'I/O Sync' y, a continuación, en 'OK'.
+6. Haga clic en 'Yes' y, a continuación, en 'OK'.
+
+[Figura: Función Modbus]
+
+7. Haga doble clic en el módulo Ethernet conectado en la configuración de red.
+8. Configure la IP.
+
+[Figura: Función Modbus]
+
+[Figura: Función Modbus]
+
+9. Seleccione el modo servidor → servidor Modbus.
+10. Configure los dispositivos que desea utilizar. (En la práctica solo se utilizan las direcciones de escritura de bits y de escritura de palabras)
+
+[Figura: Función Modbus]
+
+11. Cree un programa ficticio.
+12. Seleccione 'Online > Write'.
+
+[Figura: Función Modbus]
+
+13. Seleccione 'OK'. → El PLC debe estar en estado STOP.
+
+[Figura: Función Modbus]
+
+14. Seleccione 'Device Monitor'.
+15. Seleccione 'Device D, P'.
+
+**2) Composición del programa de RB SYS**
+
+[Figura: Función Modbus]
+
+- El comando Modbus debe crearse obligatoriamente antes del inicio.
+- Primer Modbus: lectura/escritura por palabras; segundo Modbus: lectura/escritura por bits
+- Script test_w=test_w+1: incrementa de 1 en 1 la variable de escritura por palabras.
+- Script If/Else: alterna la variable de escritura por bits.
+- Monitoring: supervisa las variables.
+
+[Figura: Función Modbus]
+
+- IP: dirección IP del PLC
+- Read word, dirección 0 → D1000, frecuencia de 25Hz, crear la variable test_r, valor inicial 52
+- Write word, dirección 1 → D1001, frecuencia de 25Hz, crear la variable test_w, valor inicial 23
+
+[Figura: Función Modbus]
+
+- IP: dirección IP del PLC
+- Read bit, dirección 0 → P100, frecuencia de 25Hz, crear la variable test_rb, valor inicial 0
+- Write bit, dirección 1 → P101, frecuencia de 25Hz, crear la variable test_wb, valor inicial 0
+
+[Figura: Función Modbus]
+
+Configure los nombres de las variables que desea comprobar en tiempo real.
+
+**3) Vídeo de ejemplo**
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+P1000 puede comprobarse en P100.
+
+### 4.2 LS PLC como client y RB SYS como server
+
+**1) Configuración del software XG5000**
+
+[Figura: Función Modbus]
+
+1. Haga clic en 'New Project'.
+2. Asigne un nombre al proyecto y seleccione la CPU.
+
+[Figura: Función Modbus]
+
+3. Haga clic en 'Online > Connect'.
+4. Haga clic en 'Online > Diagnosis > I/O Information'.
+
+[Figura: Función Modbus]
+
+5. Haga clic en 'I/O Sync' y, a continuación, en 'OK'.
+6. Haga clic en 'Yes' y, a continuación, en 'OK'.
+
+[Figura: Función Modbus]
+
+7. Haga doble clic en el módulo Ethernet conectado en la configuración de red.
+8. Configure la IP.
+
+[Figura: Función Modbus]
+
+9. Haga clic con el botón derecho en el módulo Ethernet conectado en la configuración de red → Añadir elemento → Comunicación P2P.
+10. Seleccione el número de P2P y compruebe que se haya creado P2P 01.
+
+[Figura: Función Modbus]
+
+11. Haga doble clic en el canal P2P.
+12. Introduzca la dirección IP de la caja de control y seleccione cliente Modbus TCP.
+
+[Figura: Función Modbus]
+
+13. Al hacer doble clic en el bloque P2P, se abre la siguiente ventana del bloque P2P 01.
+
+[Figura: Función Modbus]
+
+- Seleccione el canal P2P configurado anteriormente.
+- Seleccione Read/Write.
+- Introduzca la condición de arranque deseada. (En el ejemplo, Clock con un periodo de 1 segundo)
+- Seleccione el modo individual. (El modo continuo no es compatible)
+- Seleccione WORD como tipo de datos. (BIT no es compatible)
+- Desmarque la casilla de la estación remota.
+- En la configuración, defina las direcciones y los dispositivos de lectura y escritura.
+
+**Para Read**
+
+[Figura: Función Modbus]
+
+1. Haga clic en la configuración.
+2. Compruebe que el valor predeterminado sea 0x30000.
+3. Introduzca en Hex la dirección deseada. (Es obligatorio cambiar a 4 el primer dígito, el de las decenas de millar) Ej.: dirección 128 → 0x40080
+4. Configure el área de dispositivos en la que se guardarán los valores leídos.
+
+**Para Write**
+
+[Figura: Función Modbus]
+
+1. Haga clic en la configuración.
+2. Especifique el área de dispositivos que se transmitirá.
+3. Introduzca en Hex la dirección deseada. (El primer dígito, el de las decenas de millar, debe ser siempre 4) Ej.: dirección 129 → 0x40081
+
+[Figura: Función Modbus]
+
+La configuración del cliente Modbus TCP ha finalizado.
+
+[Figura: Función Modbus]
+
+14. Cree un programa ficticio.
+15. Seleccione 'Online > Write'.
+
+[Figura: Función Modbus]
+
+16. Seleccione 'OK'. → El PLC debe estar en estado STOP.
+
+[Figura: Función Modbus]
+
+17. Seleccione 'Device Monitor'.
+18. Seleccione 'Device D'.
+
+**2) Composición del programa de RB SYS**
+
+[Figura: Función Modbus]
+
+- Script SD_MOD_USER_1++: incrementa de 1 en 1 la variable del usuario de Modbus.
+- Monitoring: supervisa las variables. (SD_MOD_USER_0 → dirección 128(0x40080), SD_MOD_USER_1 → dirección 129(0x40081))
+
+**3) Vídeo de ejemplo**
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_ls_electric).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/interface_function
+8.5.4 Función Interface (interfaz)
+
+# Función Interface (interfaz)
+
+[Figura]
+
+La función Interface permite conectar a la caja de control dispositivos externos como PLC, HMI o PC. Los dispositivos externos que pueden utilizarse son los siguientes.
+
+- HMI(MemLink) - Proface, TOP
+- PLC(MC Protocol) – PLC de Mitsubishi
+- Mulic Player
+- PLC(XGT Protocol) - LS Electric PLC
+- CSV File
+- Pickit
+- Modbus Client(Interrupt)
+- OMRON PLC(FINS Protocol)
+- Siemens PLC(S7 Protocol)
+- OnRobot Eye
+
+Las funciones disponibles dependen de cada dispositivo externo, por lo que debe consultarse la siguiente información.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/interface_function_items/hmi_memlink
+HMI(MemLink)
+
+# HMI(MemLink)
+
+## 1. Configuración de la conexión
+
+[Figura]
+
+Ventana para establecer la comunicación entre la HMI y el sistema RB. Se introducen el número de socket, la dirección IP y el puerto.
+
+También permite elegir si, en caso de fallo de conexión o error de comunicación, se muestra una alarma emergente o se ignora, y definir el tiempo límite de comunicación.
+
+## 2. Escritura de una única variable
+
+[Figura]
+
+Función que escribe un valor en 1 dirección de la HMI. Como valor de transmisión se introduce un número o el nombre de una variable (Variable).
+
+## 3. Lectura de una única variable
+
+[Figura]
+
+Función que lee el valor de 1 dirección de la HMI. El valor leído se guarda en la variable (Variable) especificada.
+
+## 4. Escritura de varios números (matriz)
+
+[Figura]
+
+Función que escribe números en la cantidad de direcciones especificada, a partir de la dirección inicial de la HMI. En Array Name debe indicarse una matriz declarada previamente, y la longitud no debe superar 20, que es la longitud máxima de una matriz.
+
+## 5. Lectura de varios números (matriz)
+
+[Figura]
+
+Función que lee datos de la cantidad de direcciones especificada, a partir de la dirección inicial de la HMI. En Array Name debe indicarse una matriz declarada previamente, y la longitud no debe superar 20, que es la longitud máxima de una matriz.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/interface_function_items/plc_mc_protocol
+PLC(MC Protocol)
+
+# PLC(MC Protocol)
+
+## 1. Configuración de la conexión
+
+[Figura]
+
+Ventana para establecer la comunicación entre un PLC de Mitsubishi y el sistema RB. Se introducen el número de socket, la dirección IP y el puerto.
+
+También permite elegir el tipo de protocolo y si, en caso de fallo de conexión o error de comunicación, se muestra una alarma emergente o se ignora, y definir el tiempo límite de comunicación.
+
+## 2. Escritura de una única variable
+
+[Figura]
+
+Función que escribe un valor en 1 dirección del PLC. Como valor de transmisión se introduce un número o el nombre de una variable (Variable).
+
+## 3. Lectura de una única variable
+
+[Figura]
+
+Función que lee el valor de 1 dirección del PLC. El valor leído se guarda en la variable (Variable) especificada.
+
+## 4. Escritura de varios números (matriz)
+
+[Figura]
+
+Función que escribe números en la cantidad de direcciones especificada, a partir de la dirección inicial del PLC. En Array Name debe indicarse una matriz declarada previamente, y la longitud no debe superar 20, que es la longitud máxima de una matriz.
+
+## 5. Lectura de varios números (matriz)
+
+[Figura]
+
+Función que lee datos de la cantidad de direcciones especificada, a partir de la dirección inicial del PLC. En Array Name debe indicarse una matriz declarada previamente, y la longitud no debe superar 20, que es la longitud máxima de una matriz.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/interface_function_items/music_player
+Music Player
+
+# Music Player
+
+[Figura]
+
+Función que reproduce archivos mp3 durante la ejecución del programa. Es necesario instalar el controlador Music mediante RB Driver, y el archivo mp3 que se desea reproducir debe estar en la ruta establecida.

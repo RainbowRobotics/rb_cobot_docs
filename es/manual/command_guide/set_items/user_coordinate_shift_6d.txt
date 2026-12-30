@@ -1,0 +1,57 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_shift_6d
+
+# Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)
+
+[Figura]
+
+Permite desplazar temporalmente el sistema de coordenadas del usuario. Con esta función pueden modificarse temporalmente su posición y su rotación.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+## 1. Descripción detallada
+
+### 1.1 Características del desplazamiento 6D
+
+- La función **User Coordinate 6D** permite **modificar temporalmente**, durante la ejecución del programa, la posición y la orientación de un sistema de coordenadas del usuario ya configurado.
+- El usuario puede modificar los valores X, Y, Z y las rotaciones Rx, Ry, Rz del sistema de coordenadas del usuario respecto al sistema de coordenadas de referencia seleccionado.
+- El desplazamiento configurado solo se aplica mientras se ejecuta el programa correspondiente; cuando este finaliza, se **restauran** los valores guardados del sistema de coordenadas del usuario.
+
+[Figura: Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)]
+
+Ejemplo) El sistema de coordenadas del usuario n.º 0 se desplaza **50mm en la dirección del eje Z** del sistema de coordenadas Base.
+
+### 1.2 Procedimiento de configuración del desplazamiento 6D
+
+**Función utilizada:** set-User Coordinate Shift 6D
+
+[Figura: Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)]
+
+Haga clic en el icono [set] en la página [Make].
+
+En las propiedades, seleccione [User Coordinate Shift 6D].
+
+[Figura: Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)]
+
+1. Seleccione el sistema de coordenadas del usuario al que se aplicará el desplazamiento durante la ejecución del programa.
+2. Seleccione el sistema de coordenadas de referencia del desplazamiento.
+3. Introduzca el desplazamiento deseado y pulse el botón [Aplicar].
+
+Ejemplo 2024
+
+## 2. Paso a paso: desplazarse -100mm en el eje Z y trazar el mismo rectángulo
+
+Al mover el sistema de coordenadas del usuario con la configuración anterior, puede repetirse el mismo movimiento en otra posición sin volver a enseñar los puntos. Lo comprobaremos con una trayectoria cuadrada.
+
+### 2.1 Creación del programa
+
+Cree una trayectoria cuadrada respecto al sistema de coordenadas del usuario n.º 0.
+
+Después, copie y pegue los mismos comandos Move L y aplique **User Coordinate Shift 6D**: se dibujará un cuadrado del mismo tamaño en la **posición desplazada -100mm en la dirección del eje Z** respecto al sistema de coordenadas del usuario.
+
+[Figura: Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)]
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d).

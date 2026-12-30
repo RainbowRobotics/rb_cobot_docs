@@ -1,0 +1,59 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program_items/program-stop
+
+# El programa se detiene durante la ejecución
+
+El programa se detiene a mitad de la ejecución o solo se ejecuta línea a línea.
+
+## Compruebe primero: cómo se detiene
+
+Observe cómo se detiene el programa y aplique la solución correspondiente.
+
+### Si ejecuta una línea y se detiene
+
+Es posible que esté activado el modo avanzado de ejecución de programas.
+
+1. En Setup > System, cambie a Off el modo avanzado de ejecución de programas y guarde.
+
+[Figura: Modo avanzado de ejecución de programas en Setup > System]
+
+2. Vuelva a ejecutar el programa.
+
+Manuales relacionados: [Configuración de System](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/system_items/general)
+
+### Si va primero a la posición Home cada vez que se ejecuta
+
+Es posible que el inicio (Begin) tenga configurado el movimiento a la posición Home.
+
+PRECAUCIÓN
+
+Después del cambio, el robot se moverá directamente desde la posición actual al primer punto. Compruebe antes que no haya nada con lo que chocar.
+
+1. Abra el inicio (Begin), en la parte superior del programa.
+
+[Figura: Ventana de configuración de Begin, al inicio del programa]
+
+2. Cambie la función de movimiento a la posición Home a "No utilizar" (Disable) y pulse Aplicar (Set).
+
+### Si se detiene brevemente entre los puntos
+
+Puede deberse a que desacelera en cada comando de movimiento.
+
+1. Utilice de forma consecutiva comandos de movimiento del mismo tipo.
+2. Configure el blend en los puntos.
+3. Entre comandos de movimiento de distinto tipo se produce una parada.
+
+### Si se detiene de forma irregular
+
+Es necesario comprobar en el registro las esperas de señal y el estado de la comunicación.
+
+Envíe el registro justo después de la parada y prepare también el archivo de programa. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no se inicia en absoluto
+
+Es necesario revisar conjuntamente el programa y el registro.
+
+Grabe un vídeo de la pantalla de la RB UI al pulsar el botón de ejecución. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#program-not-running-q4).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

@@ -1,0 +1,43 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/data_structure_items/control_box_i_o_and_temperature
+
+# E/A und Temperatur der Steuerbox
+
+## 11.2.8 float analog_in[4]
+
+Messwerte der Analogeingänge der Steuerbox je Kanal (Einheit: Volt)
+
+> Kanalnummer: 0 ~ 3
+
+## 11.2.9 float analog_out[4]
+
+Ausgabewerte der Analogausgänge der Steuerbox je Kanal (Einheit: Volt)
+
+> Kanalnummer: 0 ~ 3
+
+## 11.2.10 int digital_in[16]
+
+Messwerte der Digitaleingänge der Steuerbox je Kanal (Wert: 0 oder 1)
+
+> Kanalnummer: 0 ~ 15
+
+## 11.2.11 int digital_out[16]
+
+Ausgabewerte der Digitalausgänge der Steuerbox je Kanal (Wert: 0 oder 1)
+
+> Kanalnummer: 0 ~ 15
+
+## 11.2.12 float jnt_temperature[6]
+
+Gemessene Temperatur der einzelnen Gelenke. (Einheit: Grad Celsius)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz

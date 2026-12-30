@@ -1,0 +1,389 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/modbus_tcp_client_function
+
+# Función Modbus
+
+[Figura]
+
+Función de cliente Modbus. Permite solicitar datos a una IP/dirección determinada y obtener los datos devueltos.
+
+Pueden especificarse la periodicidad y el formato de las solicitudes, entre otros. El número de puerto de Modbus TCP es siempre **502** (estándar Modbus).
+
+El protocolo y los formatos del servidor Modbus TCP se recogen en el apéndice I, Servidor Modbus; la función de cliente Modbus TCP debe añadirse dentro de Pre.P, en la parte superior del programa.
+
+[Figura]
+
+1. Campo para la dirección IP del servidor al que se conectará como cliente Modbus
+2. Campo para el ID de identificación
+3. Se selecciona el tipo de señal: Read bit(1bit), Read word(16bit), Write bit(1bit) o Write word(16bit).
+4. Campo para la dirección a la que se accederá en el servidor
+5. Campo para seleccionar la frecuencia de Read/Write (en Hz)
+6. En Read, se declara el nombre de la variable en la que se guardará el valor leído. En Write, se configura el nombre de la variable que se enviará.
+7. Valor inicial de la variable configurada en el n.º 5
+8. Botón para añadir señales
+
+A continuación se muestran ejemplos de configuración de la función de cliente Modbus.
+
+[Figura]
+
+- Ejemplo 1)
+
+Leer la información de tipo word de la dirección 100 del servidor (IP: 192.168.0.100) y guardarla en la variable mod_return_value. La frecuencia de lectura es de 1Hz.
+- Ejemplo 2)
+
+Escribir el valor guardado en mod_write_bit en la dirección 200 del servidor (IP: 192.168.0.100). El valor de mod_write_bit se envía al servidor con una frecuencia de 100Hz.
+
+## 1. Descripción detallada
+
+### 1.1 Dos modos de uso del cliente Modbus
+
+MODBUS TCP/IP es una variante de MODBUS, una familia de protocolos de comunicación industrial sencilla e independiente del fabricante, que se utiliza para la supervisión y el control de equipos de automatización.
+
+El sistema RB admite tanto el modo servidor Modbus (= modo Slave) como el modo cliente (= modo Master).
+
+[Figura: Función Modbus]
+
+**Este documento describe el caso en que el sistema RB funciona como cliente Modbus.**
+
+Hay dos formas de utilizar el sistema RB en modo cliente Modbus.
+
+**[Polling method]**
+Intercambia periódicamente datos predefinidos con el servidor Modbus. Los datos se leen o escriben de forma continua con una periodicidad fija, hayan cambiado o no.
+
+**[Interrupt method]**
+Solo se comunica cuando el usuario desea leer o escribir datos. Para ello se inserta un comando específico en el lugar del programa del robot en el que se desea leer o escribir.
+
+[Figura: Función Modbus]
+
+Ejemplo 2007
+
+## 2. Paso a paso: leer y escribir solo cuando sea necesario (método Interrupt)
+
+Con este método, la comunicación solo se produce en el momento deseado. Tras conectarse al servidor con Interface, se insertan comandos en los lugares en los que se desea leer o escribir datos.
+
+**Función utilizada:** Interface
+
+### 2.1 Inserción de Interface en el programa
+
+**Este documento trata el [método Interrupt].**
+
+En el sistema RB, la comunicación **Interrupt como cliente Modbus** está disponible en las funciones subordinadas de [Interface].
+
+Al hacer clic en el icono [Interface], se inserta la función [Interface] en el árbol del programa, como se muestra a continuación.
+
+[Figura: Función Modbus]
+
+La función [Interface - Modbus] tiene las siguientes opciones subordinadas.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+### 2.2 Conexión al servidor: Connection Configure
+
+[Figura: Función Modbus]
+
+Función que se conecta al servidor Modbus para la comunicación Modbus.
+
+Introduzca la dirección IP y el número de puerto del servidor Modbus. (Normalmente se utiliza el puerto 502.)
+
+### 2.3 Intercambio de un valor
+
+**Write Single Variable**
+
+[Figura: Función Modbus]
+
+Función que envía el dato numérico deseado a una dirección determinada del servidor Modbus.
+
+El usuario debe utilizar el Function Code y la dirección especificados por el servidor Modbus.
+
+**Read Single Variable**
+
+[Figura: Función Modbus]
+
+Función que lee el dato guardado en una dirección determinada del servidor Modbus y lo guarda en una variable del usuario del programa del robot.
+
+El usuario debe utilizar el Function Code y la dirección especificados por el servidor Modbus.
+
+### 2.4 Intercambio de matrices
+
+**Write Array**
+
+[Figura: Función Modbus]
+
+Función que envía los datos numéricos deseados a direcciones determinadas del servidor Modbus.
+
+El usuario debe utilizar el Function Code y las direcciones especificados por el servidor Modbus.
+
+**Read Array**
+
+[Figura: Función Modbus]
+
+Función que lee varios datos guardados en direcciones determinadas del servidor Modbus y los guarda en una matriz (Array) del usuario del programa del robot.
+
+El usuario debe utilizar el Function Code y las direcciones especificados por el servidor Modbus.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_client_interrupt).
+
+Ejemplo 2006
+
+## 3. Paso a paso: leer y escribir periódicamente (método Polling)
+
+Con este método, la comunicación se mantiene de forma continua con una periodicidad fija. La función Modbus se inserta dentro de PreProgram y se comprueba con un simulador que actúa como servidor.
+
+**Función utilizada:** Modsim64 (Modbus Server simulation)
+
+### 3.1 Inserción de Modbus en el programa
+
+**Este documento trata el [método Polling].**
+
+En el sistema RB, la comunicación **Polling como cliente Modbus** está disponible con la función [Modbus].
+
+El icono de [Modbus] es el siguiente. Al hacer clic en él, se inserta la función [Modbus] en el árbol del programa, como se muestra a continuación.
+
+[Figura: Función Modbus]
+
+La función [Modbus] debe insertarse dentro de PreProgram. (Situada/declarada en la parte superior del programa)
+
+### 3.2 Configuración de la dirección y la frecuencia
+
+[Figura: Función Modbus]
+
+1. Introduzca la dirección IP del servidor.
+2. Seleccione el tipo de señal. (Read bit (1bit), Read word (16bit), Write bit (1bit), Write word (16bit))
+3. Introduzca la dirección de conexión del extremo del servidor.
+4. Seleccione la frecuencia de las solicitudes de lectura/escritura (Hz).
+5. En modo Read, introduzca el nombre de la variable en la que se guardará el valor leído. En modo Write, configure el nombre de la variable que se enviará.
+6. Introduzca el valor inicial de la variable configurada en el paso 5.
+7. Botón para añadir señales.
+
+[Figura: Función Modbus]
+
+Con la configuración de la figura anterior, la comunicación con el servidor Modbus se realiza automáticamente mientras se ejecuta el programa del robot.
+
+El valor de la variable 'my_tx_val' se envía a la dirección 456 del servidor con una frecuencia de 25Hz, y el valor guardado en la dirección 123 del servidor se guarda en la variable 'my_rx_val' con una frecuencia de 50Hz.
+
+[Figura: Función Modbus]
+
+### 3.3 Preparación del simulador
+
+Para la prueba, configure el programa ModSim64 de la siguiente manera. ModSim64 es un simulador que puede funcionar como servidor Modbus.
+
+[Figura: Función Modbus]
+
+A la izquierda se muestra la configuración del modo Modbus Server; arriba a la derecha, los datos Bit, y abajo a la derecha, los datos Word.
+
+### 3.4 Lectura (Read)
+
+[Figura: Función Modbus]
+
+- El valor de bit de la dirección 1 del servidor se guarda en la variable 'read_b' con una frecuencia de 50Hz.
+- El valor de palabra de la dirección 20 del servidor se guarda en la variable 'read_w' con una frecuencia de 50Hz.
+
+[Figura: Vídeo del movimiento]
+
+A la izquierda se muestra la pantalla de Robot (Modbus Client), y a la derecha, la de Simulator (Modbus Server).
+
+### 3.5 Escritura (Write)
+
+[Figura: Función Modbus]
+
+- El valor de 'write_b' se envía a la dirección 4 del servidor con una frecuencia de 50Hz.
+- El valor de 'write_w' se envía a la dirección 24 del servidor con una frecuencia de 50Hz.
+
+[Figura: Vídeo del movimiento]
+
+A la izquierda se muestra la pantalla de Robot (Modbus Client), y a la derecha, la de Simulator (Modbus Server).
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_client_polling).
+
+Ejemplo
+
+## 4. Paso a paso: comunicarse con un PLC de LS ELECTRIC mediante Modbus TCP
+
+En este ejemplo se conecta un PLC real. Se tratan tanto el caso en que el sistema RB es el cliente como aquel en que es el servidor.
+
+**Funciones utilizadas:** Modbus (Modbus TCP), sección previa al inicio del programa (Pre. Program)
+
+Se explican dos métodos para comunicar un PLC de LS ELECTRIC y el sistema RB mediante Modbus TCP. El PLC se configura con el software XG5000.
+
+1. RB SYS como client y LS PLC como server
+2. LS PLC como client y RB SYS como server
+
+### 4.1 RB SYS como client y LS PLC como server
+
+**1) Configuración del software XG5000**
+
+[Figura: Función Modbus]
+
+1. Haga clic en 'New Project'.
+2. Asigne un nombre al proyecto y seleccione la CPU.
+
+[Figura: Función Modbus]
+
+3. Haga clic en 'Online > Connect'.
+4. Haga clic en 'Online > Diagnosis > I/O Information'.
+
+[Figura: Función Modbus]
+
+5. Haga clic en 'I/O Sync' y, a continuación, en 'OK'.
+6. Haga clic en 'Yes' y, a continuación, en 'OK'.
+
+[Figura: Función Modbus]
+
+7. Haga doble clic en el módulo Ethernet conectado en la configuración de red.
+8. Configure la IP.
+
+[Figura: Función Modbus]
+
+[Figura: Función Modbus]
+
+9. Seleccione el modo servidor → servidor Modbus.
+10. Configure los dispositivos que desea utilizar. (En la práctica solo se utilizan las direcciones de escritura de bits y de escritura de palabras)
+
+[Figura: Función Modbus]
+
+11. Cree un programa ficticio.
+12. Seleccione 'Online > Write'.
+
+[Figura: Función Modbus]
+
+13. Seleccione 'OK'. → El PLC debe estar en estado STOP.
+
+[Figura: Función Modbus]
+
+14. Seleccione 'Device Monitor'.
+15. Seleccione 'Device D, P'.
+
+**2) Composición del programa de RB SYS**
+
+[Figura: Función Modbus]
+
+- El comando Modbus debe crearse obligatoriamente antes del inicio.
+- Primer Modbus: lectura/escritura por palabras; segundo Modbus: lectura/escritura por bits
+- Script test_w=test_w+1: incrementa de 1 en 1 la variable de escritura por palabras.
+- Script If/Else: alterna la variable de escritura por bits.
+- Monitoring: supervisa las variables.
+
+[Figura: Función Modbus]
+
+- IP: dirección IP del PLC
+- Read word, dirección 0 → D1000, frecuencia de 25Hz, crear la variable test_r, valor inicial 52
+- Write word, dirección 1 → D1001, frecuencia de 25Hz, crear la variable test_w, valor inicial 23
+
+[Figura: Función Modbus]
+
+- IP: dirección IP del PLC
+- Read bit, dirección 0 → P100, frecuencia de 25Hz, crear la variable test_rb, valor inicial 0
+- Write bit, dirección 1 → P101, frecuencia de 25Hz, crear la variable test_wb, valor inicial 0
+
+[Figura: Función Modbus]
+
+Configure los nombres de las variables que desea comprobar en tiempo real.
+
+**3) Vídeo de ejemplo**
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+P1000 puede comprobarse en P100.
+
+### 4.2 LS PLC como client y RB SYS como server
+
+**1) Configuración del software XG5000**
+
+[Figura: Función Modbus]
+
+1. Haga clic en 'New Project'.
+2. Asigne un nombre al proyecto y seleccione la CPU.
+
+[Figura: Función Modbus]
+
+3. Haga clic en 'Online > Connect'.
+4. Haga clic en 'Online > Diagnosis > I/O Information'.
+
+[Figura: Función Modbus]
+
+5. Haga clic en 'I/O Sync' y, a continuación, en 'OK'.
+6. Haga clic en 'Yes' y, a continuación, en 'OK'.
+
+[Figura: Función Modbus]
+
+7. Haga doble clic en el módulo Ethernet conectado en la configuración de red.
+8. Configure la IP.
+
+[Figura: Función Modbus]
+
+9. Haga clic con el botón derecho en el módulo Ethernet conectado en la configuración de red → Añadir elemento → Comunicación P2P.
+10. Seleccione el número de P2P y compruebe que se haya creado P2P 01.
+
+[Figura: Función Modbus]
+
+11. Haga doble clic en el canal P2P.
+12. Introduzca la dirección IP de la caja de control y seleccione cliente Modbus TCP.
+
+[Figura: Función Modbus]
+
+13. Al hacer doble clic en el bloque P2P, se abre la siguiente ventana del bloque P2P 01.
+
+[Figura: Función Modbus]
+
+- Seleccione el canal P2P configurado anteriormente.
+- Seleccione Read/Write.
+- Introduzca la condición de arranque deseada. (En el ejemplo, Clock con un periodo de 1 segundo)
+- Seleccione el modo individual. (El modo continuo no es compatible)
+- Seleccione WORD como tipo de datos. (BIT no es compatible)
+- Desmarque la casilla de la estación remota.
+- En la configuración, defina las direcciones y los dispositivos de lectura y escritura.
+
+**Para Read**
+
+[Figura: Función Modbus]
+
+1. Haga clic en la configuración.
+2. Compruebe que el valor predeterminado sea 0x30000.
+3. Introduzca en Hex la dirección deseada. (Es obligatorio cambiar a 4 el primer dígito, el de las decenas de millar) Ej.: dirección 128 → 0x40080
+4. Configure el área de dispositivos en la que se guardarán los valores leídos.
+
+**Para Write**
+
+[Figura: Función Modbus]
+
+1. Haga clic en la configuración.
+2. Especifique el área de dispositivos que se transmitirá.
+3. Introduzca en Hex la dirección deseada. (El primer dígito, el de las decenas de millar, debe ser siempre 4) Ej.: dirección 129 → 0x40081
+
+[Figura: Función Modbus]
+
+La configuración del cliente Modbus TCP ha finalizado.
+
+[Figura: Función Modbus]
+
+14. Cree un programa ficticio.
+15. Seleccione 'Online > Write'.
+
+[Figura: Función Modbus]
+
+16. Seleccione 'OK'. → El PLC debe estar en estado STOP.
+
+[Figura: Función Modbus]
+
+17. Seleccione 'Device Monitor'.
+18. Seleccione 'Device D'.
+
+**2) Composición del programa de RB SYS**
+
+[Figura: Función Modbus]
+
+- Script SD_MOD_USER_1++: incrementa de 1 en 1 la variable del usuario de Modbus.
+- Monitoring: supervisa las variables. (SD_MOD_USER_0 → dirección 128(0x40080), SD_MOD_USER_1 → dirección 129(0x40081))
+
+**3) Vídeo de ejemplo**
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_ls_electric).

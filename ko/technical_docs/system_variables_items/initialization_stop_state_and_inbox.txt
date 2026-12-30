@@ -1,0 +1,86 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/initialization_stop_state_and_inbox
+
+# 초기화·정지 상태·인박스
+
+## 8.11.32 SD_INIT_STATE_INFO
+
+로봇의 활성화 단계 정보를 나타내는 시스템 변수입니다.
+
+- 0 = default
+- 1 = Power check
+- 2 = Device check
+- 3 = Servo Initialization check
+- 4 = Parameter check
+- 5 = Payload check
+- 6 = Activation done
+
+## 8.11.33 SD_INIT_ERR
+
+로봇의 활성화 에러 정보를 나타내는 시스템 변수입니다.
+
+## 8.11.34 SD_OP_STAT_COLLISION_OCCUR
+
+로봇 충돌 여부를 나태내는 변수입니다.
+
+- 0 = Idle
+- 1 = 외부 충돌 발생
+
+## 8.11.35 SD_OP_STAT_SOS_FLAG
+
+컨트롤러 전원 / 로봇관절 제어기 / 기타 문제 발생 여부를 나타내는 변수입니다.
+
+- 0 = None
+- 1 = Encoder err (PVL)
+- 2 = CPU err
+- 3 = Big err
+- 4 = Input err
+- 5 = Jam eerr
+- 6 = Over current err
+- 7 = Position bound err
+- 8 = Mode err
+- 9 = Match err
+- 10 = Over current/Low Voltage err
+- 11 = Temperature err
+- 12 = Speed over err
+
+## 8.11.36 SD_OP_STAT_SELF_COLLISION
+
+로봇동작 중 자가충돌 범위 진입 여부를 나타내는 변수입니다.
+
+- 0 = Idle
+- 1 = 자가 충돌 범위 진입
+
+## 8.11.37 SD_OP_STAT_SOFT_ESTOP_OCCUR
+
+로봇(프로그램)의 일시정지 상태여부를 나타내는 변수입니다.
+
+- 0 = Idle
+- 1 = 일시 정지 상태
+
+## 8.11.38 SD_OP_STAT_EMS_FLAG
+
+로봇 위치 연산 알고리즘으로 답이 없거나, 관절 제한 범위에 도달했을 경우를 표시하는 변수입니다.
+
+- 0 = None
+- 1 = Arm Stretch
+- 2 = Cartesian Limit
+- 3 = Joint Limit
+- 4 = Un-solvable
+
+## 8.11.39 SD_DIGITAL_IN_CONFIG_0, SD_DIGITAL_IN_CONFIG_1
+
+2개의 보호정지 단자(Din 16 & 17)의 정보를 나타냅니다.
+
+## 8.11.40 SD_INBOX_TRAP_FLAG_0~1
+
+Inbox 모드로 설정된 사건이 발생했는지 여부를 나타내는 변수입니다.
+
+## 8.11.41 SD_INBOX_CHECK_MODE_0~1
+
+Inbox 기능 사용시, 설정된 Inbox 모드를 나타내는 변수입니다.
+
+- 0: No checking
+- 1: Check Tool Flange Center (툴 플랜지의 중심 특정영역 진입여부 감시)
+- 2: Check Tool Center Point (설정된 TCP 특정영역 진입여부 감시)
+- 3: Check Tool Box (가상으로 설정한 Box 특정영역 진입여부 감시)
+- 4: Check All (위 3개의 로봇 설정 값이 특정영역 진입여부 감시)

@@ -1,0 +1,40 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/example_5001_bit_comb_program_op
+
+# Ejemplo 5001. Bit Comb. Program Op.
+
+## 1. Descripción detallada
+
+### 1.1 Concepto de la tarea
+
+- La tarea consiste en recoger el vaso indicado de entre tres y colocarlo en la posición de descarga.
+- La pinza está conectada a [salida digital 4].
+- El PLC transmite el número del vaso que debe recogerse mediante [combinación de bits de las entradas digitales 0~3].
+- Cuando el PLC envía una señal a la entrada digital 4 del robot, este combina los bits de las entradas digitales 0~3 para reconocer el número del vaso.
+- A continuación, devuelve al PLC el número recibido por las salidas digitales 0~3 y realiza la tarea.
+- Al terminar la tarea, vuelve a poner en 0 las salidas digitales 0~3 para comunicar al PLC que ha finalizado.
+
+[Figura: Ejemplo 5001. Bit Comb. Program Op.]
+
+### 1.2 Secuencia de señales entre el PLC y el robot
+
+| Orden | PLC | ROBOT |
+|---|---|---|
+| 1 | Enviar el número del vaso (combinación de bits) | |
+| 2 | Activar la señal de número de vaso preparado (D.In 4 del robot) | |
+| 3 | | Esperar la señal D.In 4 |
+| 4 | | Leer la combinación de bits (D.In 0~3) |
+| 5 | | Devolver el valor de la combinación de bits por D.Out 0~3 |
+| 6 | Inicializar la señal D.In 4 del robot | |
+| 7 | Inicializar las señales D.In 0~3 del robot | Movimiento del robot |
+| 8 | | Inicializar D.Out 0~3 |
+| 9 | Volver al principio | Volver al principio |
+
+Ejemplo 5001
+
+## 2. Paso a paso: mover el vaso cuyo número indica el PLC
+
+La secuencia de señales anterior, trasladada a un programa, es la siguiente.
+
+[Figura: Ejemplo 5001. Bit Comb. Program Op.]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/bit_comb_program_operation).

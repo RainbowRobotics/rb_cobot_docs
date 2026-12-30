@@ -1,0 +1,196 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/tool_and_collision_settings
+
+# Configuración de la herramienta y la detección de colisiones
+
+## 12.5.31 set_payload_info(v, v, v, v)
+
+Configura la carga útil de la herramienta respecto al sistema de coordenadas de la herramienta predeterminado del fabricante.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Si no se llama a esta función en el flujo del programa, se utiliza el valor configurado en la página Setup.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Cuatro variables o números constantes.
+
+v: peso de la carga útil **(unidad: kg)**
+
+v: valor del eje x del centro de masas de la carga útil **(unidad: mm)**
+
+v: valor del eje y del centro de masas de la carga útil **(unidad: mm)**
+
+v: valor del eje z del centro de masas de la carga útil **(unidad: mm)**
+
+- Los tres valores introducidos toman como referencia el sistema de coordenadas de la herramienta predeterminado del fabricante.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_payload_info(3, 0, -50, 0)  # Set payload as 3kg, and center-of-mass as (0mm,-50mm, 0mm).
+```
+
+## 12.5.32 set_tcp_info(v, v, v, v, v, v)
+
+Configura la posición y la orientación del TCP respecto al sistema de coordenadas de la herramienta predeterminado del fabricante.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Si no se llama a esta función en el flujo del programa, se utiliza el valor configurado en la página Setup.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Seis variables o números constantes.
+
+v: valor x del TCP **(unidad: mm)**
+
+v: valor y del TCP **(unidad: mm)**
+
+v: valor z del TCP **(unidad: mm)**
+
+v: valor Rx del TCP **(unidad: grados)**
+
+v: valor Ry del TCP **(unidad: grados)**
+
+v: valor Rz del TCP **(unidad: grados)**
+
+- Los seis valores introducidos toman como referencia el sistema de coordenadas de la herramienta predeterminado del fabricante.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_tcp_info(0, -100, 0, 0, 0, 0)  # Set TCP position as (0mm,-100mm, 0mm).
+```
+
+## 12.5.33 set_collision_onoff(v)
+
+Función que activa o desactiva la detección de colisiones.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Si no se llama a esta función en el flujo del programa, se utiliza el valor configurado en la página Setup.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: 0 = desactivada, 1 = activada.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_collision_onoff(1)  # Turn on the collision detection function.
+```
+
+## 12.5.34 set_collision_th(v)
+
+Configura la sensibilidad de colisión (umbral).
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Si no se llama a esta función en el flujo del programa, se utiliza el valor configurado en la página Setup.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: valor entre 0 ~ 1. Cuanto menor es el valor, mayor es la sensibilidad a las colisiones. (0 ~ 1)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_collision_th(0.1)   # Set the collision threshold as 10%.
+```
+
+## 12.5.35 set_collision_mode(v)
+
+Configura el modo de parada tras la detección de una colisión.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Si no se llama a esta función en el flujo del programa, se utiliza el valor configurado en la página Setup.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: modo de parada.
+
+- 0 = General Stop (parada normal)
+- 1 = Evasion Stop (parada con evasión)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_collision_mode(1)
+# After detecting a collision, the robot moves a little in the direction to avoid external force and then stops the movement.
+```
+
+## 12.5.36 set_collision_after(v)
+
+Configura cómo continúa el flujo del programa tras la detección de una colisión.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: modo de parada
+
+- 0 = pone en pausa el flujo del programa **(predeterminado)**
+- 1 = detiene el flujo del programa
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_collision_after(1)  # After detecting an external collision, the program flow stops (ends).
+```

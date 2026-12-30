@@ -1,0 +1,118 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/io-signal
+
+# 디지털 입출력 신호 동작 불가
+
+디지털 I/O로 연결한 그리퍼나 장치, 센서, 버튼의 신호가 동작하지 않는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 동작하지 않는 장치
+
+동작하지 않는 장치가 어떤 방식으로 연결되어 있는지 확인합니다.
+
+### RS485로 연결한 그리퍼인 경우
+
+[RS485 그리퍼 동작 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/gripper-rs485) 항목을 확인합니다.
+
+### 디지털 I/O로 연결한 그리퍼나 장치, 센서, 버튼인 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 여러 포트의 동시 이상
+
+여러 포트가 한꺼번에 동작하지 않거나 A53, A132가 떴는지 확인합니다.
+
+[그림: A53 에러 화면과 퓨즈, 외부 전원 단자 위치]
+
+### 여러 포트가 동작하지 않거나 코드가 뜬 경우
+
+[24V 퓨즈 점검 (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/fuse-a132) 항목을 확인합니다.
+
+### 해당하지 않는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. RB UI의 신호 변화
+
+RB UI 화면에서 신호가 바뀌는지 봅니다.
+
+유틸리티의 입력 신호 뷰어와 출력 신호 뷰어에서 볼 수 있습니다.
+
+[그림: 유틸리티 > 출력 신호 뷰어]
+
+### 출력은 바뀌는데 장치가 움직이지 않는 경우
+
+배선, 전압, 전류 용량의 문제일 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. 장치의 한쪽은 DO, 다른 쪽은 GND에 연결됐는지 확인합니다. 컨트롤 박스 출력은 PNP 방식입니다.
+
+[그림: 디지털 출력 배선 예. 장치의 한쪽은 DO, 다른 쪽은 GND에 연결합니다.]
+
+3. 장치가 쓰는 전류를 확인합니다. 한 포트에 1A, 전체 합계 2A까지 쓸 수 있습니다.
+
+4. 툴 플랜지에 연결했다면 Setup > Cobot의 출력 전압(0V, 12V, 24V)을 확인합니다.
+
+[그림: Setup > Cobot의 툴 플랜지 설정(5번). 출력 전압과 진동 센서가 있습니다.]
+
+5. 툴 플랜지 출력은 N(Non-E)이 NPN, E와 U가 PNP입니다. 장치가 같은 방식인지, 쓰는 전류가 2A를 넘지 않는지 확인합니다. 세대는 [로봇 세대 구분 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation)에서 볼 수 있습니다.
+
+관련 매뉴얼: [디지털 출력](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/cbox_digital_output)
+
+### 센서나 버튼을 눌러도 입력이 바뀌지 않는 경우
+
+센서 방식이나 배선이 맞지 않을 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. 스위치는 한쪽을 +24V, 다른 쪽을 DI에 연결합니다.
+
+[그림: 디지털 입력 배선 예. 스위치의 한쪽은 +24V, 다른 쪽은 DI에 연결합니다.]
+
+3. 센서는 PNP 방식인지, 24V와 GND가 연결됐는지 확인합니다. 11V 이상이어야 켜짐으로 인식합니다.
+
+[그림: PNP 센서 배선 예]
+
+4. 전원을 켜고 유틸리티의 입력 신호 뷰어에서 다시 확인합니다.
+
+[그림: 유틸리티 > 입력 신호 뷰어. 초록색이면 신호가 들어온 상태입니다.]
+
+관련 매뉴얼: [디지털 입력](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/cbox_digital_input)
+
+### 출력이 바뀌지 않는 경우
+
+[프로그램 실행 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/program-start) 항목을 확인합니다.
+
+## 확인 4. 다른 포트에서의 동작
+
+위 조치로 해결되지 않으면 같은 배선을 다른 포트로 옮겼을 때 동작하는지 확인합니다.
+
+[전원을 끄고](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down) 옮겨 주세요.
+
+[그림: 컨트롤 박스 단자 배치]
+
+### 다른 포트에서 동작하는 경우
+
+원래 포트가 손상됐을 수 있습니다.
+
+1. 정상으로 동작하는 포트에 연결합니다.
+2. 프로그램의 포트 번호를 바꿉니다.
+3. 수리가 필요하면 구매하신 대리점에 AS를 접수해 주세요.
+
+### 다른 포트에서도 동작하지 않는 경우
+
+연결한 장치나 케이블의 문제일 수 있습니다.
+
+1. 장치 제조사가 안내하는 방법으로 장치만 따로 동작하는지 확인합니다.
+2. 케이블이 끊어지지 않았는지 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#io-signal-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

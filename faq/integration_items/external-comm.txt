@@ -1,0 +1,145 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/external-comm
+
+# Communication with external devices fails
+
+The robot cannot communicate with a PLC, PC, or other external device. Go through the checks below in order.
+
+## Check 1. Communication cable and LAN port lamps
+
+Look at whether the communication cable is plugged into both the control box and the external device and the LAN port lamps are on.
+
+### If the lamps are off or only one side is on
+
+The LAN cable may not be connected properly.
+
+1. Unplug the LAN cable at the control box and at the other device, and plug it back in until it clicks.
+
+[Figure: Connect the LAN port on the router directly to the LAN port on the control box.]
+
+2. Check that the LAN port lamps turn on at both ends. If either one is off, the cable may not be connected.
+
+3. Check that the cable is not bent or crushed and that its latch is not broken.
+
+4. Try another port on the router or hub. If nothing changes, try another LAN cable.
+
+### If you connected with an RS232/485 cable
+
+Check the wiring of the serial communication cable.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Check that the wires are not swapped: the two signal wires (A, B) for RS485, or transmit (TX) and receive (RX) for RS232.
+
+3. Check that no wire has come out of its terminal and no screw is loose.
+
+[Figure: Control box terminal layout]
+
+4. Check that the GND of the two devices is connected.
+
+5. Check that settings such as the baud rate are the same on both devices.
+
+### If the lamps are on
+
+Go to Check 2.
+
+## Check 2. Ping response
+
+Send a ping from the external device to the control box IP and check for a response.
+
+On Windows, enter "ping (control box IP)" in the Command Prompt. You can also use Ping Test in Setup > Socket/Serial.
+
+### If there is no response
+
+The network may not be connected.
+
+1. Check the control box IP in Setup > Socket/Serial. The default IP is 10.0.2.7.
+
+[Figure: Check the control box IP in Setup > Socket/Serial.]
+
+2. Make the first three numbers of the IP addresses the same on both devices.
+
+[Figure: Set the first three numbers the same as the router, and the last number to one not in use.]
+
+3. Ping again to check.
+
+### If it responds
+
+Go to Check 3.
+
+## Check 3. Communication method
+
+Follow the steps that match the communication method you use.
+
+### If you use Modbus TCP
+
+The server/client roles, the port, or the addresses may not match.
+
+1. Set the PLC as the client (master). The robot is the server (slave).
+
+[Figure: As in the lower picture, the robot is the server (slave) and the PLC is the client (master).]
+
+2. Set the IP to the control box IP and the port to 502.
+
+[Figure: Example of client program settings. Enter the control box IP and port 502.]
+
+3. Compare the addresses you read and write with the address map in the manual.
+
+Related manuals: [Modbus Server](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/modbus_server)
+
+### If you use another method (MC, XGT, S7, ProfiNet, etc.)
+
+The settings for this communication method need to be checked.
+
+Tell us the PLC manufacturer and model, the communication method, and how the devices are connected. The Examples menu in the manual has an example for each method. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If you use a socket or external control scripts
+
+Go to Check 4.
+
+## Check 4. Program running on the tablet
+
+Check whether a program is running on the tablet.
+
+### If a program is running
+
+A teaching program and external control cannot be used at the same time.
+
+1. Stop the program on the tablet.
+2. Send the command again from the external device.
+
+### If no program is running
+
+Go to Check 5.
+
+## Check 5. Which commands do not work
+
+Check whether only some commands do not work or none of them work.
+
+### If only some commands do not work
+
+The control box version may not support that command.
+
+1. Check the software version on the RB UI main screen.
+
+[Figure: Versions on the main screen. System is the control box version, and UI is the app version.]
+
+2. Update the software and check again.
+
+Related manuals: [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+### If none of the commands work
+
+The port or the command format needs to be checked.
+
+1. Send an example command from the manual exactly as written.
+2. If the example does not work either, copy the command you sent and the response you received, and request service from your distributor.
+
+Related manuals: [External Script Control API](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/ext_script_api)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#external-comm-line).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

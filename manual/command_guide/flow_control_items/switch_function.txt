@@ -1,0 +1,64 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/switch_function
+
+# Switch Function
+
+[Figure]
+
+Switch statement. Depending on the conditions, branches can be set up so that the robot can perform different commands. Switch / case statements are available.
+
+The following popup window appears by clicking the added switch function in the program tree. Users than can enter the criteria arguments for the Switch statement to work.
+
+[Figure]
+
+When first creating a Switch statement, ‘default’ will automatically be created. Additional case statements can then be added using the (+ Add case) button.
+
+After clicking the (+ Add case) button, the following window will appear. Enter the conditional argument in the field, then press the Set button to save.
+
+[Figure]
+
+## 1. Details
+
+### 1.1 How to use Switch, in order
+
+[Figure: Switch icon]
+
+This function branches according to the value of a certain variable.
+
+When the value of the Switch variable matches the number of a Case, that Case runs.
+
+The steps for using the Switch function are as follows.
+
+1. Declare the variable. (Ex: switch_var = 0)
+2. Select the Switch variable. (Ex: switch_var)
+3. Add a Case.
+4. Set the Case number.
+
+[Figure: Switch added to the program tree]
+
+[Figure: Switch Variable input box and Add case button]
+
+[Figure: Case Number window]
+
+When you add a Case, a Case folder is created.
+
+Double-tap the Case folder to set the Case number.
+
+When the program reaches the Switch statement, the Case that matches the value of the Switch variable runs.
+
+[Figure: Switch program that runs an alarm for each Case]
+
+If the value of the Switch variable is 1, Case 1 runs.
+
+If the value is 2, Case 2 runs.
+
+Otherwise, Case Default runs.
+
+Example 1021
+
+## 2. Try it: Run the Case that matches a variable
+
+Run the program made in the order above and check that the Case matching the variable value runs.
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_switch).

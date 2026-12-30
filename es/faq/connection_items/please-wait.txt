@@ -1,0 +1,96 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/please-wait
+
+# Bloqueo en la pantalla "Please Wait"
+
+La LCD de la caja de control muestra "Please Wait" de forma continua y no pasa a la pantalla siguiente. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Luz del interruptor de alimentación principal superior
+
+Observe si está iluminado el interruptor de alimentación principal situado en la parte superior de la caja de control.
+
+### Si la luz está apagada
+
+Es posible que el PC interno no se haya encendido.
+
+1. Pulse el interruptor de alimentación principal superior para encenderlo. En algunos productos es necesario pulsar este interruptor por separado después de encender la alimentación inferior.
+
+[Figura: Interruptor de alimentación principal superior. El arranque ha terminado cuando la LCD cambia de "Please Wait" a "default".]
+
+2. Espere a que la LCD cambie a "default" o al nombre del archivo de trabajo.
+
+### Si la luz está encendida
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Tiempo de arranque
+
+Espere unos 10 minutos y observe si la LCD cambia a "default" o al nombre del archivo de trabajo.
+
+Al encender el equipo, la LCD muestra "Please Wait" mientras arranca el PC interno y, cuando está listo, cambia a "default" o al nombre del archivo de trabajo. Puede tardar unos minutos.
+
+### Si tarda, pero cambia
+
+El equipo arranca, pero tarda mucho.
+
+1. Puede seguir utilizándolo.
+2. Si se ha vuelto notablemente más lento que antes, puede ser necesario revisar la batería interna o la unidad de almacenamiento.
+
+### Si sigue en "Please Wait"
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Arranque sin los cables USB y LAN
+
+Desconecte todos los cables USB y LAN, vuelva a encender el equipo y observe si arranca.
+
+[Apague el equipo](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down), desconecte los cables, espere un momento y vuelva a encenderlo para comprobarlo.
+
+### Si arranca
+
+Puede deberse a un periférico o a un cable conectado.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+2. Conecte un solo cable y vuelva a encender el equipo.
+3. Añada los cables uno a uno del mismo modo hasta encontrar el dispositivo o cable que causa el problema y retírelo.
+
+### Si sigue igual
+
+Consulte [Comprobación de la pantalla de arranque con un monitor](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/boot-monitor). Si no dispone de un monitor, continúe con la comprobación 4.
+
+## Comprobación 4. Situación justo antes del síntoma
+
+Aplique la solución que corresponda a lo ocurrido justo antes de que apareciera el síntoma.
+
+### Si el equipo estuvo apagado mucho tiempo o hubo un corte eléctrico
+
+Es posible que se haya agotado la batería que conserva la configuración del PC interno.
+
+PRECAUCIÓN
+
+Este síntoma puede darse en cajas de control antiguas (CB02, CB03).
+
+1. Conecte un teclado al puerto USB de la caja de control.
+2. Pulse la tecla F1 y compruebe si cambia la pantalla LCD.
+3. Si la pantalla LCD no cambia, pulse la tecla F10 para guardar y salir. No modifique ningún otro ajuste.
+4. Compruebe que la LCD cambie a "default" o al nombre del archivo de trabajo.
+5. Aunque el equipo arranque, el síntoma puede repetirse cada vez que se encienda. Si es necesario sustituir la batería interna, solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si se actualizó el software
+
+Es posible que la actualización no haya terminado correctamente.
+
+No encienda y apague el equipo repetidamente. Indique también la versión a la que actualizó. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no ocurrió nada en particular
+
+Es necesario revisar la unidad de almacenamiento interna, las placas y los cables de comunicación.
+
+Indique cómo estaban la luz del interruptor y el sonido del ventilador, junto con una foto de la LCD. Anote también los números de serie del brazo robótico y de la caja de control. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#no-boot-q2).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

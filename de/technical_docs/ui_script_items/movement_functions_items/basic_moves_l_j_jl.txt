@@ -1,0 +1,191 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/basic_moves_l_j_jl
+
+# Grundbewegungen (L, J, JL)
+
+## 12.7.1 move_finish_wait()
+
+Funktion, die wartet, bis die gerade ausgeführte Bewegung abgeschlossen ist.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Wartet, bis die Bewegung zu my_destination abgeschlossen ist.
+point my_destination = {100,200,300,0,0,0}
+move_l(my_destination, 20, 5, 0)
+move_finish_wait()
+```
+
+## 12.7.2 move_l(P, v, v, v=1)
+
+Funktion, die den TCP geradlinig zum Zielpunkt bewegt.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (𝒎𝒎/𝒔)
+
+v: Beschleunigung (𝒎𝒎/𝒔𝟐)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2= {100,150,100,0,90,0}
+
+move_l(my_point1, 20, 5)    # Bewegt sich mit Move L zu my_point1.
+move_l(my_point2, 20, 5)    # Bewegt sich mit Move L zu my_point2.
+```
+
+## 12.7.3 move_l_rel(P, v, v, v, v=1)
+
+Funktion, die den TCP geradlinig zum Zielpunkt bewegt.
+
+Der Zielpunkt wird als Wert relativ zum aktuellen TCP-Wert eingegeben.
+
+- Eingabe:
+
+P: Relativer Wert für Position und Orientierung.
+
+v: Geschwindigkeit (𝒎𝒎/𝒔)
+
+v: Beschleunigung (𝒎𝒎/𝒔𝟐)
+
+v: Bezugssystem des relativen P-Werts.
+
+- 0: Basiskoordinaten (global).
+- 1: Werkzeugkoordinaten (lokal).
+- 2: Benutzerkoordinaten 0
+- 3: Benutzerkoordinaten 1
+- 4: Benutzerkoordinaten 2
+
+    v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# TCP um (0,100,-200) bezogen auf die Basiskoordinaten bewegen (Geschwindigkeit/Beschleunigung = 300 / 400)
+move_l_rel(pnt[0,100,-200,0,0,0], 300, 400, 0)
+
+# TCP um 50 mm entlang der x-Achse der Benutzerkoordinaten 2 bewegen (Geschwindigkeit/Beschleunigung = 100 / 300)
+move_l_rel(pnt[50,0,0,0,0,0], 100, 300, 4)
+```
+
+## 12.7.4 move_j(J, v, v, v=1)
+
+Bewegt den Roboterarm auf die Ziel-Gelenkwinkel.
+
+- Eingabe:
+
+J: Ziel-Gelenkwinkel
+
+v: Geschwindigkeit (Einheit: 𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (Einheit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_j (jnt[0,0,90,0,90,0], 60, 80)   # Gelenkwinkel mit Geschwindigkeit/Beschleunigung = 60/80 auf (0,0,90,0,90,0) Grad bewegen.
+
+jnt my_joint_angle = {0,0,90,0,90,0}
+move_j (my_joint_angle, 60, 80)       # Gelenkwinkel mit Geschwindigkeit/Beschleunigung = 60/80 auf (0,0,90,0,90,0) Grad bewegen.
+```
+
+## 12.7.5 move_j_rel(J, v, v, v=1)
+
+Bewegt die Gelenke relativ zur aktuellen Pose.
+
+- Eingabe:
+
+J: Delta der Ziel-Gelenkwinkel
+
+v: Geschwindigkeit (Einheit: 𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (Einheit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Gelenke mit Geschwindigkeit/Beschleunigung = 60/80 relativ zur aktuellen Pose um (0,0,90,0,90,0) Grad bewegen
+move_j_rel (jnt[0,0,90,0,90,0], 60, 80)
+
+# Gelenke mit Geschwindigkeit/Beschleunigung = 60/80 relativ zur aktuellen Pose um (0,0,90,0,90,0) Grad bewegen
+jnt del_joint_angle = {0,0,90,0,90,0}
+move_j_rel (del_joint_angle, 60, 80)
+```
+
+## 12.7.6 move_jl(P, v, v, v=1)
+
+(Gelenkbewegung mit linearer Eingabe)
+
+Diese Funktion bewegt den Roboter nicht geradlinig, sondern nach der Methode move_j zum Zielpunkt.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (Einheit: 𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (Einheit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2 = {100,150,100,0,90,0}
+
+move_jl(my_point1, 20, 5)   # Bewegt den TCP nach der Methode Move J zu „my_point1“.
+move_jl(my_point2, 20, 5)   # Bewegt den TCP nach der Methode Move J zu „my_point2“.
+```

@@ -1,0 +1,41 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/connection_power_input_block_and_speed_bar
+
+# Conexión, alimentación, bloqueo de entradas y barra de velocidad
+
+## 10.16.1.78 R=Reset UI Connection
+
+Desconecta la RB UI de la tablet conectada actualmente a la caja de control.
+
+## 10.16.1.79 H=Block SSS Function
+
+Evita la alarma que se genera al liberar la llave SSS, poniendo la llave SSS en estado cortocircuitado.
+
+## 10.16.1.80 H=Auto SSS Resume Key
+
+Reanuda la función que se había puesto en pausa al liberar la llave SSS.
+
+(En este caso, la SSS debe volver a estar cortocircuitada.)
+
+## 10.16.1.81 R=Robot Arm PowerDown
+
+Apaga la alimentación del robot.
+
+## 10.16.1.82 H=Block D.In Special Functions
+
+Cuando está en High, desactiva las funciones especiales de entrada digital de los puertos con número inferior al del puerto asignado.
+
+(Si esta función se asigna a DI 8, se desactivan las funciones asignadas a DI 0 a 7.)
+
+## 10.16.1.83 L=Block D.In Special Functions
+
+Cuando está en Low, desactiva las funciones especiales de entrada digital de los puertos con número inferior al del puerto asignado.
+
+(Si esta función se asigna a DI 8, se desactivan las funciones asignadas a DI 0 a 7.)
+
+## 10.16.1.84 R=Global Speed Bar +
+
+Aumenta la barra de control de velocidad un 10%.
+
+## 10.16.1.85 R=Global Speed Bar -
+
+Reduce la barra de control de velocidad un 10%.

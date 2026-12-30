@@ -1,0 +1,39 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection_items/non_e_version_usage_examples
+
+# Anwendungsbeispiele für die Non-E-Version
+
+- Die folgende Abbildung zeigt, wie eine Last mit 12V oder 24V ein- und ausgeschaltet wird. Der Spannungspegel kann im Block Tool Out festgelegt werden.
+
+[Abbildung]
+
+[TIPP]
+Bei Werkzeugen mit induktiver Last wird dringend empfohlen, zum Schutz eine Diode zu verwenden.
+
+[Abbildung]
+
+- Die Digitaleingänge am Werkzeug arbeiten nach dem PNP-Prinzip mit Pull-down-Widerständen. Ist ein Eingang nicht angeschlossen (Floating), wird er daher als Low (0) gelesen. Die elektrischen Daten lauten wie folgt.
+
+| - | Min. | Nennwert | Max. | Einheit |
+| Eingangsspannung | 0 | - | 24 | V |
+| Low-Pegel | - | - | 9 | V |
+| High-Pegel | 10 | - | - | V |
+
+- Die folgende Abbildung zeigt, wie der Digitaleingang für einen einfachen Schalter verwendet wird.
+
+[Abbildung]
+
+- Der Analogeingang am Werkzeug misst die Spannung nicht differenziell. Die Messbereiche sind wie folgt.
+
+| - | Min. | Nennwert | Max. | Einheit |
+| Eingangsspannung | 0 | - | 10 | V |
+| Auflösung | - | 12 | - | Bit |
+
+- Die folgende Abbildung zeigt, wie ein analoger Sensor mit nicht differenziellem Spannungsausgang an den Werkzeugflansch angeschlossen wird.
+
+[Abbildung]
+
+- Die folgende Abbildung zeigt, wie ein analoger Sensor mit differenziellem Spannungsausgang an den Werkzeugflansch angeschlossen wird.
+
+Wird der negative Ausgang des Sensors mit GND (Masse) verbunden, arbeitet er wie ein nicht differenzieller Sensor.
+
+[Abbildung]

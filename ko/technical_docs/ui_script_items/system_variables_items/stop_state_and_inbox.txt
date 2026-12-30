@@ -1,0 +1,66 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_variables_items/stop_state_and_inbox
+
+# 정지 상태·인박스
+
+## 12.6.20 SD_OP_STAT_COLLISION_OCCUR
+
+충돌이 발생했는지 나타내는 변수입니다.
+
+- 0 = Idle
+- 1 = 외부 충돌 발생
+
+## 12.6.21 SD_OP_STAT_SOS_FLAG
+
+컨트롤 박스 전원 문제 / 로봇 관절 제어기 / 기타 문제가 발생했는지 나타내는 변수입니다.
+
+- 0 = Idle
+
+## 12.6.22 SD_OP_STAT_SELF_COLLISION
+
+로봇 동작 중 자가 충돌 직전을 나타내는 변수입니다.
+
+- 0 = Idle
+- 1 = 자가 충돌 범위 진입
+
+## 12.6.23 SD_OP_STAT_ESTOP_OCCUR
+
+프로그램 / 로봇의 일시정지 상태 여부를 나타내는 변수입니다.
+
+- 0 = Idle
+- 1 = 일시 정지 상태
+
+## 12.6.24 SD_OP_STAT_EMS_FLAG
+
+로봇 제어 알고리즘 상의 솔루션이 없는 입력이 들어왔을 때를 나타내는 변수입니다.
+
+- 0 = Idle
+
+## 12.6.25 SD_DIGITAL_IN_CONFIG_#
+
+SD_DIGITAL_IN_CONFIG_0
+
+SD_DIGITAL_IN_CONFIG_1
+
+보호 정지 단자 두 개의 정보를 나타냅니다. (Din 16/17)
+
+## 12.6.26 SD_INBOX_TRAP_FLAG_#
+
+SD_INBOX_TRAP_FLAG_0
+
+SD_INBOX_TRAP_FLAG_1
+
+로봇의 특정 부위가 특정 영역(Inbox)내에 들어왔는지 확인하는 변수입니다.
+
+## 12.6.27 SD_INBOX_CHECK_MODE_#
+
+SD_INBOX_CHECK_MODE_0
+
+SD_INBOX_CHECK_MODE_1
+
+Inbox 체크 모드에 대한 변수입니다.
+
+- 0: No checking
+- 1: Check Tool Flange Center (로봇 팔 말단의 툴 플랜지 중심이 특정 영역에 들어왔는지)
+- 2: Check Tool Center Point (로봇 팔 말단의 설정된 TCP 가 특정 영역에 들어왔는지)
+- 3: Check Tool Box (로봇 팔 말단에 가상으로 설정한 Box 가 특정 영역에 들어왔는지)
+- 4: Check All (1,2,3 중에 하나라도 들어온 경우)

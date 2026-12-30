@@ -1,0 +1,116 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/icons_and_action_screen_items/make
+
+# Make
+
+Se describen los elementos que componen la pantalla.
+
+[Figura]
+
+| Número | Descripción |
+| ① | Muestra la lista programada en forma de árbol. |
+| ② | Muestra el ángulo de cada articulación del brazo robótico y la posición del TCP en coordenadas Cartesian (cartesianas). |
+| ③ | Jog del TCP: permite cambiar la posición en coordenadas Cartesian. (Sistema de coordenadas de la base/herramienta/usuario seleccionable) / Joint: jog que permite cambiar el ángulo de cada articulación. |
+| ④ | Botón para cambiar entre los modos Simulation y Real. / ※Para mover el brazo robótico real, debe seleccionarse el modo Real. |
+| ⑤ | Permite cargar proyectos guardados y crear proyectos nuevos. |
+| ⑥ | Contiene los botones para ejecutar o detener el programa enseñado y la barra de control de velocidad. |
+| ⑦ | Contiene las herramientas de edición: copiar, pegar, comentar, etc. |
+| ⑧ | Contiene las distintas funciones de programa (comandos/acciones). / Al hacer clic en la flecha de la derecha, se muestran más funciones. |
+| ⑨ | Botón para seleccionar el modo de jog: Smooth o Tick. |
+
+[CONSEJO]
+
+- Enseñanza: programar el brazo robótico para que se mueva como desea el usuario.
+- TCP (Tool Center Point): punto central de la herramienta, definido respecto al sistema de coordenadas de la interfaz mecánica para una aplicación determinada; es el origen del efector final (end-effector).
+
+[Figura: Modo de vista básica]
+
+[Figura: Modo de vista ampliada de iconos]
+
+[Figura: Modo exclusivo de programa]
+
+## 1. Iconos de enseñanza (iconos de función, pantalla Make)
+
+| Icono | Descripción |
+| [Figura] | Permite configurar el modo de desplazamiento del brazo robótico para la enseñanza. / Move J mueve cada articulación al ángulo de destino especificado, / y Move L mueve linealmente el TCP al valor de destino especificado. / Además, incluye Move JB, Move PB, Move JL, Move ITPL, Move Pro, etc., que son aplicaciones de los dos movimientos básicos, / con un total de 7 movimientos integrados. |
+| [Figura] | Elemento subordinado de Move en el que se introduce el valor de destino. / En Move J y Move JB se introducen los ángulos de las articulaciones como valor de destino. / En Move L, Move PB, Move JL, Move Pro y Move ITPL se introducen como valor de destino / las coordenadas cartesianas del TCP (x, y, z, rx, ry, rz). |
+| [Figura] | Función para movimientos circulares, independiente de Move. / Dispone de un modo que traza un arco (arc) que pasa por 3 puntos (el inicial y otros dos) / y de otro que traza un círculo a partir del punto central y el eje de rotación. |
+| [Figura] | Función Pin Point para guardar como variable la información de una postura/posición determinada. / El robot no se mueve a esa posición. Los valores de posición/postura se guardan en una variable / que puede consultarse (llamarse) desde otras funciones de movimiento. |
+| [Figura] | Función Pin Joint para guardar como variable unos ángulos de articulación determinados. / El robot no se mueve a esa posición. Los ángulos de las articulaciones se guardan en una variable / que puede consultarse (llamarse) desde otras funciones de movimiento. |
+| [Figura] | Función que mueve el robot a la posición inicial del programa o a la posición de 0 de las articulaciones. / El modo de desplazamiento puede ser Move J o Move L. |
+| [Figura] | Función que espera un tiempo o una condición especificados. Existen 5 modos: / esperar el tiempo especificado, esperar mientras la condición sea verdadera, / terminar la espera cuando la condición sea verdadera, esperar mientras la condición de entrada sea verdadera / y terminar la espera cuando la condición de entrada sea verdadera. |
+| [Figura] | Función que agrupa los comandos del programa como elementos subordinados para gestionarlos por módulos. / Puede asignarse un nombre distinto a cada carpeta para facilitar la gestión. |
+| [Figura] | Permite añadir notas breves, a modo de comentarios, donde sea necesario en el árbol del programa. |
+| [Figura] | Función para finalizar el programa o mostrar un mensaje emergente de alarma (alarm). / Existen 4 opciones: / finalizar el programa, finalizar solo el subprograma, / finalizar solo el programa contenido en una carpeta y mostrar un mensaje emergente de alarma (alarm). |
+| [Figura] | Función Debug para depurar valores internos. Dispone de 2 opciones: ventana emergente de depuración y registro del usuario. / La ventana emergente de depuración muestra el valor de la variable o del parámetro interno solicitado. / El registro del usuario permite guardar en el sistema de registros la cadena o la variable de cadena que se desee. / Guardar registros del usuario con demasiada frecuencia puede afectar al sistema. |
+| [Figura] | La función de entrada del usuario pone en pausa el programa en ejecución para que el usuario pueda introducir y cambiar el valor de variables/matrices/puntos/articulaciones/cadenas/Global/ROM. / Según la situación, el usuario puede cambiar el valor o ignorarlo y continuar. |
+| [Figura] | Función para controlar ejes externos (motores adicionales) además del robot. Pueden añadirse hasta 6. |
+| [Figura] | Sentencia If. Permite configurar bifurcaciones para que el robot ejecute distintos comandos según la condición. Admite If/else if/else. |
+| [Figura] | Sentencia Switch. Permite configurar bifurcaciones para que el robot ejecute distintos comandos según la condición. Admite Switch/case. |
+| [Figura] | Incluye la función Pre Program, que ejecuta su contenido una sola vez al principio, y la función Post Program, que define las tareas de cierre que se realizan después de finalizar el programa. / Cuando el programa se repite continuamente, como en el modo Play, el contenido de Pre Program solo se ejecuta la primera vez. / Los comandos que se ejecutan una sola vez, como la declaración de variables o la conexión de comunicaciones, deben incluirse en Pre program. / Las funciones incluidas en Post Program se ejecutan en orden después de finalizar el programa. No pueden incluirse en él comandos de movimiento. |
+| [Figura] | Función Set. Permite configurar dentro del programa los distintos parámetros que se configuran en el menú Setup. / Permite cambiar determinados parámetros de configuración durante la ejecución del programa. |
+| [Figura] | La función de configuración del TCP carga durante la ejecución del programa un valor de TCP guardado previamente y lo cambia de forma temporal. / Los valores de TCP pueden guardarse previamente en Tool List, en la página Setup. |
+| [Figura] | La función de manejo manual pone en pausa el programa en ejecución y permite utilizar el guiado manual. |
+| [Figura] | Función para mover simultáneamente las articulaciones del robot y los ejes externos. |
+| [Figura] | Sentencia de repetición. Repite el programa subordinado según la condición o el número de veces especificados. Existen 4 modos: / repetir el número de veces especificado, repetir mientras la condición sea verdadera, / Do While (repite mientras la condición sea verdadera, pero se ejecuta al menos 1 vez aunque no lo sea) / y terminar la repetición cuando la condición sea verdadera. |
+| [Figura] | Función que finaliza de manera forzada una sentencia de repetición. Se utiliza dentro de la función repeat; / aunque la repetición tenga una condición determinada, break tiene prioridad y hace que se salga de ella. / Además de interrumpir la repetición, incluye: Continue, que lleva el flujo del programa al principio de la repetición; / el salto de lógica To, que salta a Here; / el salto de lógica Here, que es el destino de To; y el salto de lógica a una carpeta. |
+| [Figura] | Función Thread. Dispone de 2 funciones: añadir un Thread normal/sin parada y llamar a un Thread de evento. / Existen 5 atributos: Thread normal, Thread sin parada, Thread sin parada 2, Thread normal de evento y Thread sin parada de evento. / Los elementos subordinados de Thread se ejecutan en paralelo con el programa principal. No obstante, no pueden incluirse en él comandos de movimiento del robot. |
+| [Figura] | La función G-code puede utilizarse cuando se ha colocado un archivo G-code en la carpeta especificada. El robot reproduce la trayectoria de ese G-code. |
+| [Figura] | Función que reproduce los movimientos grabados con Motion Recording. / Los movimientos grabados mediante guiado manual, etc., pueden reproducirse como tipo J o L. |
+| [Figura] | Función que ajusta la posición del TCP con la realimentación de la corriente de soldadura recibida mediante la señal de entrada analógica. / El usuario debe ajustar la magnitud de la señal de corriente/tensión que se mide/controla al rango de entrada analógica de Rainbow (0~10V). |
+| [Figura] | Función que crea automáticamente movimientos predefinidos. / Hay varios movimientos predefinidos; el movimiento deseado se obtiene modificando sus parámetros. |
+| [Figura] | Comando que controla las salidas digitales (Digital output) de la caja de control. Dispone de 7 funciones: / salida individual, salida por combinación de bits, conmutación de señal, salida de todas las señales, salida de pulso unitario, modulación por ancho de pulso (PWM) y salida basada en condiciones. / Emite la señal seleccionada por el puerto elegido de entre los 16 disponibles. / Cada puerto puede configurarse de 3 formas: señal High, señal Low o Bypass. |
+| [Figura] | Comando que controla las salidas analógicas (Analog output) de la caja de control. / Emite la tensión seleccionada por el puerto elegido de entre los 4 puertos analógicos. / Cada puerto puede emitir una tensión de 0~10 V. Dispone de 2 funciones: salida analógica individual y salida analógica basada en la velocidad. |
+| [Figura] | La brida de herramienta dispone de 2 salidas digitales. Permite especificar la señal de las 2 salidas digitales. / También permite ajustar el nivel de tensión de salida de la brida de herramienta (0V, 12V o 24V). |
+| [Figura] | Función de pinza. Incluye funciones para utilizar pinzas de otros fabricantes. / Al seleccionar la pinza y una de sus funciones, se facilita automáticamente su uso. |
+| [Figura] | Función disponible cuando se añade un módulo de expansión de E/S. / Permite configurar las salidas digitales/analógicas del módulo de expansión de E/S, de la misma manera que con D.Out y An.Out. |
+| [Figura] | Función macro específica para la soldadura por arco. / Agrupa en una macro de uso rápido funciones que también pueden implementarse con D.out, Wait, etc. / La configuración de la soldadora de arco se realiza en Setup > Device. |
+| [Figura] | Función para utilizar soldadoras digitales. / Al seleccionar la marca de la soldadora digital, el modo y las opciones, esta puede utilizarse fácilmente. |
+| [Figura] | Función de script que permite al usuario escribir scripts propios. / Permite implementar operaciones o cálculos específicos, sustitución y asignación de variables, etc. |
+| [Figura] | Función Assign para declarar variables. Existen 5 tipos de variables: / variable, que guarda un único número; / array, que guarda una matriz de números; / point, que guarda la información de postura (x, y, z, rx, ry, rz); / joint, que guarda los ángulos de las articulaciones; y string, que guarda cadenas de texto. |
+| [Figura] | Función que declara las variables (variable única, matriz, variable de punto, etc.) que se desean observar en tiempo real durante la ejecución del programa. / Los valores de las variables declaradas en la función de supervisión pueden observarse en tiempo real durante la ejecución del programa haciendo clic en el icono Monitor, a la derecha de las páginas Make/Play. |
+| [Figura] | Función para la salida RS485/232 a través de la brida de herramienta o de la caja de control. / La salida puede ser en modo ASCII (Ascii) o en modo hexadecimal (hex). / El protocolo de comunicación se configura en el menú Setup-serial. |
+| [Figura] | Función para la comunicación por socket. / Permite abrir un socket para conectarse a un servidor, enviarle mensajes de solicitud y recibir datos de él. / La comunicación por socket admite la conexión con hasta 5 servidores distintos. |
+| [Figura] | Función de cliente Modbus. Permite solicitar datos a una IP/dirección determinada y obtener los datos devueltos. / Pueden especificarse la periodicidad y el formato de las solicitudes, entre otros. / El protocolo del servidor Modbus de este producto se proporciona por separado. |
+| [Figura] | Función que integra lo necesario para utilizar fácilmente productos de otros fabricantes, como HMI y PLC. / Permite seleccionar el producto y las funciones específicas para utilizarlo. |
+| [Figura] | Función que inserta en el proyecto actual otro archivo de programa (archivo de enseñanza) creado previamente. / Existen tres modos: llamar a un subprograma, copiar el contenido de los comandos y llamar cambiando de programa. / La llamada a un subprograma permite ver el contenido del subproyecto, / pero no modificarlo. Para modificarlo, hay que abrir ese proyecto por separado. / La copia del contenido de los comandos inserta en el documento actual, en forma editable, / otro archivo de programa (archivo de enseñanza) creado previamente. Es similar a la llamada a un subprograma, / pero, mientras que esta se limita a llamar al programa, / la copia trae el contenido del otro programa al programa actual en una forma que se puede modificar. / La llamada con cambio de programa se utiliza para sustituir / el programa principal por otro proyecto. |
+| [Figura] | Función que define movimientos repetitivos. / Se define la información del espacio en el que se repetirán los movimientos y el movimiento que se realizará en cada posición; / el mismo movimiento se realiza en todos los puntos del espacio. Con esta función puede implementarse el paletizado. |
+| [Figura] | Función de seguimiento de transportador. / Al configurar la velocidad y la dirección del transportador, los movimientos subordinados (Move L, Move PB, / Move ITPL, Move Pro, Circle) se suman al flujo del transportador. |
+| [Figura] | Función para el control de fuerza. / Seleccione la dirección de acción de la fuerza y el sistema de coordenadas. El control de fuerza se aplica / automáticamente a los movimientos incluidos en esta función. |
+| [Figura] | Función específica para movimientos de oscilación. Los movimientos subordinados, como los de la familia Move L o Circle, / se combinan con las opciones de oscilación configuradas. / Existen 5 formas de oscilación: Trapezoidal, SineWave, Triangle, C-Wave y Circle. |
+| [Figura] | Función específica para movimientos de oscilación. / A diferencia de la oscilación anterior, la referencia es el sistema de coordenadas del TCP. / Los movimientos subordinados, como los de la familia Move L o Circle, se combinan con las opciones de oscilación configuradas. / Existen 5 formas de oscilación: Trapezoidal, SineWave, Triangle, C-Wave y Circle. |
+| [Figura] | Función para aplicaciones de soldadura. / Detecta el desplazamiento del material base y permite soldar teniendo en cuenta dicho desplazamiento y su dirección. |
+
+## 2. Iconos de edición (lado izquierdo de la pantalla Make)
+
+| Icono | Descripción |
+| [Figura] | Permiten subir o bajar los comandos de línea en línea. |
+| [Figura] | Deshacen o rehacen un paso del trabajo. Admiten hasta 50 pasos. |
+| [Figura] | Copia el comando seleccionado. El comando copiado puede pegarse en otra posición. |
+| [Figura] | Pega en la posición seleccionada el comando copiado o cortado. |
+| [Figura] | Corta el comando seleccionado. El comando cortado puede pegarse en otra posición. |
+| [Figura] | Elimina el comando seleccionado. |
+| [Figura] | Función de comentario (supresión). Hace que no se ejecute el comando seleccionado. / El comando comentado permanece en el programa, pero no se ejecuta. / Al volver a pulsar el botón de desactivación en un comando comentado, este se activa de nuevo. |
+| [Figura] | Permite resaltar (marcar) la línea del programa que se desee. / Sirve para subrayar las líneas importantes del programa. / Hay 2 colores: azul y rosa. |
+
+## 3. Movimiento del brazo robótico y otras funciones (lado derecho de la pantalla Make)
+
+| Icono | Descripción |
+| [Figura] | Permite mover la posición del TCP respecto al sistema de coordenadas Global, fijo en la base. |
+| [Figura] | Permite mover la posición del TCP respecto al sistema de coordenadas Local (de la herramienta), fijo en el TCP. |
+| [Figura] | Permite mover la posición del TCP respecto al sistema de coordenadas definido por el usuario (User Coordinate). |
+| [Figura] | Permite mover por separado cada articulación del brazo robótico. |
+| [Figura] | Reúne ajustes prácticos para utilizar junto con el jog, como la configuración del sistema de coordenadas del usuario o la búsqueda automática del TCP. / Estos ajustes también pueden realizarse en el menú Setup. |
+| [Figura] | Reúne funciones especiales de uso frecuente. / Muestra el estado de las entradas y salidas del sistema, la configuración del sistema de coordenadas del usuario (user-coordinate), / la corriente y la temperatura del robot, y otros estados y ajustes. |
+| [Figura] | Ventana para observar en tiempo real los valores de las variables seleccionadas con la función Monitor. / Además de las variables seleccionadas, muestra las variables del sistema que deben consultarse con frecuencia. |
+| [Figura] | Función para seleccionar el modo de la UI. / Permite elegir el modo según el nivel del usuario y el entorno. / Existen 4 opciones: modo experto, modo principiante, modo de soldadura (analógica) y modo de soldadura (digital). |
+
+## 4. Botones de funciones del sistema
+
+| Icono | Descripción |
+| [Figura] | Botón para ir a la pantalla de inicio y a otras páginas. / (Situado en la parte superior izquierda). |
+| [Figura] | Cierra la UI. / Si el robot está activado y conectado a la tablet PC de la UI, / también se apaga la alimentación del robot. / Dispone de una función de bloqueo de pantalla (lock). (Situado en la parte inferior derecha). |
+
+[CONSEJO]
+
+- Cada función se describe con más detalle más adelante.
+:::

@@ -1,0 +1,22 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/socket_security_items/communication_security
+
+# Seguridad de la comunicación
+
+En el capítulo 1, los puertos que requieren medidas de seguridad son los puertos **5000 y 5001.**
+
+Esto se debe a que los demás puertos de datos solo se utilizan si el usuario emplea explícitamente la función correspondiente.
+
+Como los puertos 5000 y 5001 están siempre abiertos, el usuario puede configurar la seguridad de la red de las dos maneras siguientes.
+
+## 1. Bloqueo de los puertos 5000/5001 hacia el sistema robótico en el router/hub
+
+- Es el método más sencillo y seguro.
+- Consiste en bloquear los puertos en el router que comunica la red interna y la red externa del sistema de automatización. (bloqueo del reenvío de puertos)
+- Este método bloquea los accesos a los puertos 5000/5001 procedentes del exterior.
+
+[Figura]
+
+## 2. Bloqueo del acceso mediante clave/sintaxis de software
+
+- Aunque los puertos no se bloqueen como en el apartado 1) anterior, para recibir control o datos por los puertos 5000/5001 se requieren una clave y una sintaxis determinadas.
+- De este modo, si se accede desde el exterior con una clave no autorizada o una sintaxis no especificada, el robot deja de funcionar y la comunicación no afecta al sistema.

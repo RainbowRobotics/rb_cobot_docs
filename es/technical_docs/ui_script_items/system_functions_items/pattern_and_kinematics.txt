@@ -1,0 +1,108 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/pattern_and_kinematics
+
+# Patrones y cálculo cinemático
+
+## 12.5.13 v = pattern_get_count(v)
+
+Función que obtiene el índice actual de la cuadrícula que está ejecutando la función Pattern.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: número de Pattern (es necesario comprobar el número asignado)
+
+: el número único del patrón se configura en Pattern Action.
+
+- Devuelve:
+
+v: devuelve el índice actual de la cuadrícula.
+
+Ejemplo:
+
+```
+var current_count = pattern_get_count(6691)   # Get the current grid index of pattern number 6691.
+```
+
+## 12.5.14 pattern_set_count(v, v)
+
+Función que fuerza el índice de la cuadrícula en el que trabaja la función Pattern.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: número de Pattern (es necesario comprobar el número asignado)
+
+: el número único del patrón se configura en Pattern Action.
+
+v: índice de cuadrícula deseado
+
+: si es un patrón plano 2D con 3x5 = 15 puntos de cuadrícula, los índices configurables son de 0 a 14.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+pattern_set_count(6691, 3)  # Set the grid index of pattern number 6691 to 3.
+```
+
+## 12.5.15 P = calc_fk_tcp(v, v, v, v, v, v), P = calc_fk_tcp(J)
+
+Calcula la postura del TCP respecto a las coordenadas globales (base) a partir de los ángulos de las seis articulaciones.
+
+- Tipo de entrada 1:
+
+Seis variables o números constantes.
+
+v, v, v, v, v, v: ángulos de las seis articulaciones (unidad: grados)
+
+- Tipo de entrada 2:
+
+J: una variable de tipo Joint que contiene los ángulos de las seis articulaciones.
+
+- Devuelve:
+
+P: variable de tipo Point que contiene la postura del TCP respecto a las coordenadas globales (base)
+
+Ejemplo:
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tcp(my_joint)     # my_result= {0, -207.62, 1100.59, 0, 0, 0}
+                                            # Depending on the TCP setting or robot model, the result may be different.
+
+point my_result = calc_fk_tcp(0,0,0,0,0,0)  # Same result will be return to ‘my_result’
+```
+
+## 12.5.16 P = calc_fk_tfc(v, v, v, v, v, v), P = calc_fk_tfc(J)
+
+Calcula la postura del TFC (centro de la brida de herramienta) respecto a las coordenadas globales (base) a partir de los ángulos de las seis articulaciones.
+
+**※ La brida de herramienta es la parte del robot en la que se monta la pinza/herramienta.**
+
+- Tipo de entrada 1:
+
+Seis variables o números constantes.
+
+v, v, v, v, v, v: ángulos de las seis articulaciones (unidad: grados)
+
+- Tipo de entrada 2:
+
+J: una variable de tipo Joint que contiene los ángulos de las seis articulaciones.
+
+- Devuelve:
+
+P: variable de tipo Point que contiene la postura del TFC respecto a las coordenadas globales (base)
+
+Ejemplo:
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tfc(my_joint)     # my_result= {0, -207.62,1100.59,0,0,0}
+
+point my_result = calc_fk_tfc(0,0,0,0,0,0)  # Same result will be return to ‘my_result’
+```

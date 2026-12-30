@@ -1,0 +1,70 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp_items/extra_link_payload
+
+# Extra Link-Payload (zusätzliche Last am Glied)
+
+An Shoulder und Elbow können Zusatzgeräte wie ein Drahtvorschub zum Schweißen montiert werden.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+Traglast, TCP-Position und Selbstkollisionsbox müssen bei jedem Werkzeugwechsel gemeinsam geprüft werden.
+
+### 1.1 Traglast (Payload)
+
+Geben Sie Masse und Schwerpunktposition des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Traglasteinstellungen auf dem Bildschirm Tool/TCP]
+
+- **Mass**: Geben Sie das tatsächliche Gewicht des montierten Werkzeugs ein.
+- **Center of mass**: Geben Sie die Position des Werkzeugschwerpunkts ein.
+
+Weicht der Traglastwert des Werkzeugs vom tatsächlichen Wert ab, ist die Schwerkraftkompensation des Roboters möglicherweise ungenau. Der Roboter kann sich dann bei der **Handführung (Direct Teaching)** schwer oder leicht anfühlen und sich in eine unbeabsichtigte Richtung bewegen.
+
+| Beispiel | Tatsächliche Werkzeugmasse | Eingestellte Werkzeugmasse | Ergebnis |
+| EX1 | 10kg | 0kg | Beim Start der Handführung wird das Gewicht des Werkzeugs nicht ausgeglichen. Der Roboter kann daher nach unten absinken. |
+| EX2 | 1kg | 10kg | Beim Start der Handführung kann der Roboter wegen zu starker Schwerkraftkompensation nach oben steigen. |
+
+### 1.2 Mittenposition des Roboterendes (TCP-Position)
+
+Geben Sie TCP-Position und Orientierung des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Felder der TCP-Position auf dem Bildschirm Tool/TCP]
+
+- **X, Y, Z**: Position des TCP bezogen auf den Werkzeugflansch
+- **RX, RY, RZ**: Drehung des TCP-Koordinatensystems
+
+Der TCP (Tool Center Point) ist der Bezugspunkt, an dem die eigentliche Arbeit ausgeführt wird, zum Beispiel das Ende eines Greifers oder die Spitze eines Schweißbrenners.
+
+Wenn Sie die TCP-Werte ändern, ändert sich der vom Roboter erkannte Arbeitsbezugspunkt. Werden zuvor geteachte Punkte mit Befehlen vom Typ Move L ausgeführt, können tatsächliche Position und Bahn daher von den bisherigen abweichen.
+
+**Stellen Sie für genaues Arbeiten zuerst die TCP-Position des Werkzeugs ein und teachen Sie danach.**
+
+### 1.3 Größe der Selbstkollisionsbox
+
+Legen Sie um das am Roboterende montierte Werkzeug einen virtuellen quaderförmigen Kollisionsbereich fest.
+
+[Abbildung: Größeneinstellungen der Selbstkollisionsbox auf dem Bildschirm Tool/TCP]
+
+- **Position**: Position der Mitte der Kollisionsbox
+- **X-width, Y-width, Z-width**: Größe der Box in Richtung der jeweiligen Achse
+
+Auf Basis der eingegebenen Position und Größe wird eine virtuelle Kollisionsbox um das Werkzeug erzeugt. Wird während der Bewegung eine Berührung der Box mit dem Roboterkörper festgestellt, wird eine Selbstkollision erkannt und die Roboterbewegung eingeschränkt oder gestoppt.
+
+[TIPP]
+
+- Ist die Selbstkollisionsbox kleiner als das tatsächliche Werkzeug, werden Kollisionen zwischen Werkzeug und Roboterkörper möglicherweise nicht vollständig erkannt.
+- Ist die Selbstkollisionsbox viel größer als das tatsächliche Werkzeug, kann eine Selbstkollision auch dort erkannt werden, wo keine tatsächliche Kollision auftritt.
+- Geben Sie nach einem Werkzeugwechsel die Einstellungen für Traglast, TCP-Position und Selbstkollisionsbox passend zum neuen Werkzeug erneut ein.
+
+Beispiel 1030
+
+## 2. Schritt für Schritt: Kollisionsbox des Werkzeugs anwenden und prüfen
+
+Nach Eingabe der oben erklärten Position und Größe erscheint die Kollisionsbox um das Werkzeug. Berührt die Box den Roboterkörper, wird eine Selbstkollision erkannt.
+
+[Abbildung: Bildschirm mit angewendeter Position und Größe der Selbstkollisionsbox]
+
+[Abbildung: Bildschirm bei erkannter Selbstkollision]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting).

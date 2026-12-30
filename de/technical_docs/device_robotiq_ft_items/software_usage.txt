@@ -1,0 +1,79 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/device_robotiq_ft_items/software_usage
+
+# Verwendung der Software
+
+VORSICHT
+
+- Führen Sie die Verdrahtung bei ausgeschaltetem System durch.
+
+Stellen Sie nach dem Anschluss des Geräts im UI-Programm unter Setup > Interface den externen F/T-Sensor auf Robotiq F/T300 ein.
+
+[Abbildung]
+
+Starten Sie das System nach der Einstellung neu. Sind Verdrahtung und Softwareeinstellungen korrekt, wird der Sensorwert unten auf der Seite Make angezeigt.
+
+[Abbildung]
+
+Der empfangene Sensorwert kann für verschiedene Bedingungen oder für die Kraftregelung usw. verwendet werden.
+
+Die folgende Bildschirmaufnahme zeigt einen Teil des Bildschirms Force Control.
+
+[Abbildung]
+
+Beispiel 5015
+
+## 1. Schritt für Schritt: FT-Sensor anschließen und Werte prüfen
+
+**Verwendete Funktionen:** Set-up, FT Sensor
+
+Für die Kraftregelung benötigen Sie zunächst einen externen FT-Sensor. Schließen Sie den Sensor an und prüfen Sie, ob die Kraftwerte auf dem Roboterbildschirm erscheinen.
+
+### 1.1 Sensor anschließen und auswählen
+
+1. Prüfen und verdrahten Sie die Pinbelegung Ihres Sensors und schließen Sie ihn an den in der folgenden Abbildung gezeigten Anschluss an.
+
+[Abbildung: Anschluss für den FT-Sensor]
+
+2. Wählen Sie den verwendeten Sensor und klicken Sie unten auf die Schaltfläche [Save].
+
+[Abbildung: Liste der externen F/T-Sensoren und Schaltfläche Save auf dem Bildschirm System]
+
+3. Schalten Sie nach dem Speichern der Einstellungen zuerst die Stromversorgung des Roboterarms und dann die der Steuerbox aus. Starten Sie das System anschließend neu, damit die geänderten Einstellungen übernommen werden.
+
+### 1.2 Zusätzliche Einstellungen für Produkte von ROBOTOUS und AIDIN
+
+Bei einem FT-Sensor von **ROBOTOUS** oder **AIDIN** müssen Sie im folgenden Pfad einen Benutzerbefehl eingeben.
+
+Pfad: [Make] → [Utility] > [Function list: Status] → [User Manual Command]
+
+[Abbildung: Symbol Utility]
+
+[Abbildung: ① Funktionsliste, ② User Manual Command und ③ Schaltfläche Send im Fenster Utility]
+
+Geben Sie den folgenden Befehl für Ihr Produkt ein und senden Sie ihn.
+
+- Produkte von ROBOTOUS: **ROBOTOUS_ID_SETTING()**
+- Produkte von AIDIN: **AIDIN_ID_SETTING()**
+
+Starten Sie nach dem Senden des Befehls das gesamte System neu.
+
+### 1.3 Kraft- und Drehmomentwerte prüfen
+
+Nach Abschluss der Produkteinstellungen können Sie die unten angezeigten Werte Fx, Fy, Fz, Mx, My und Mz prüfen.
+
+[Abbildung: Werte Fx, Fy, Fz, Mx, My und Mz unten rechts auf dem Bildschirm]
+
+- **Fx, Fy, Fz**: Kraft in Richtung der jeweiligen Achse
+- **Mx, My, Mz**: Drehmoment (Moment) in Richtung der jeweiligen Achse
+
+Die Einheit der Kraft ist **N**, die Einheit des Drehmoments ist **Nm**.
+
+### 1.4 Sensor initialisieren
+
+Über [Setting] rechts auf dem Bildschirm können Sie den externen FT-Sensor initialisieren und erweiterte Einstellungen vornehmen.
+
+[Abbildung: Symbol Setting]
+
+[Abbildung: Einstellungsfenster mit dem aktuellen Signal des externen F/T-Sensors]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).

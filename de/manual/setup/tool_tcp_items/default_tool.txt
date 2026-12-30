@@ -1,0 +1,206 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp_items/default_tool
+
+# Default Tool (Standardwerkzeug)
+
+Hier nehmen Sie die Einstellungen zum montierten Werkzeug vor.
+
+[Abbildung]
+
+1. Zeigt das TCP-Koordinatensystem (Tool Center Point) des jeweiligen Robotermodells an.
+
+Geben Sie die Werte rechts bezogen auf dieses Koordinatensystem ein.
+2. Stellt die auf den Roboter wirkende Last ein.
+
+Geben Sie die Masse im Feld 'Mass' ein (Einheit: kg). Der Eingabebereich hängt von der Nenntraglast des Robotermodells ab.
+
+Geben Sie den Abstand zum Schwerpunkt im Feld 'Center of gravity' ein (Einheit: mm).
+3. Stellt das TCP-Koordinatensystem ein. Sie können lineare Position (X, Y, Z) und Drehwinkel (RX, RY, RZ) festlegen.
+4. Legt den Werkzeugbereich bezogen auf das TCP-Koordinatensystem fest. Dieser Bereich wird als Selbstkollisionszone behandelt.
+5. Speichert die geänderten Einstellungen.
+
+## 1. Einzelheiten
+
+### 1.1 Werkzeugliste
+
+Wenn Sie mehrere Werkzeuge verwenden, können Sie auf dieser Seite die Informationen jedes Werkzeugs getrennt speichern.
+
+Die Einstellung erfolgt im Menü Set-up → Tool/TCP → Tool List.
+
+[Abbildung: Liste der gespeicherten Werkzeuge auf dem Bildschirm Tool List]
+
+Für jedes Werkzeug können Name, TCP und Payload getrennt eingestellt werden.
+
+[Abbildung: Bildschirme zum Einstellen von Name, TCP und Payload von Werkzeug 1 (links) und Werkzeug 2 (rechts)]
+
+### 1.2 Wann Auto TCP benötigt wird
+
+**Verwendete Funktionen:** Setting › Auto TCP
+
+- Wenn die Arbeit einen genauen TCP erfordert
+- Wenn die mechanischen Konstruktionswerte des Werkzeugs nicht bekannt sind, der TCP aber eingestellt werden muss
+
+### 1.3 Wie der TCP automatisch ermittelt wird
+
+RB bietet zwei Verfahren: das 4-Punkt- und das 8-Punkt-Verfahren. Der TCP wird eingestellt, indem dem Roboter die Position der Werkzeugspitze aus mehreren Stellungen gezeigt wird. Bereiten Sie dafür ein Objekt mit einer Spitze vor.
+
+[Abbildung: Bildschirm der Funktionsbeschreibung]
+
+Beispiel 2016
+
+## 2. Schritt für Schritt: Dasselbe Quadrat mit zwei Werkzeugen zeichnen
+
+**Verwendete Funktionen:** Set-up › Tool/TCP › ToolList
+
+Verwenden Sie die beiden oben gespeicherten Werkzeuge in einem Programm. Sie lernen, wie Sie teachen, damit der Roboter auch nach einem Werkzeugwechsel dieselbe Position anfährt.
+
+### 2.1 Werkzeug zum Teachen wählen
+
+[Abbildung: Move-L-Programm, das ein Quadrat zeichnet]
+
+Teachen Sie die Bewegung, die ein Quadrat zeichnet. Sollen in einem Programm mehrere Werkzeuge verwendet werden, dürfen sich die geteachten Positionen nicht ändern, unabhängig vom verwendeten Werkzeug.
+
+[Abbildung: Bildschirm zur Werkzeugauswahl in Tool List Select von Setting]
+
+Stellen Sie rechts auf dem Bildschirm in Setting den TCP ein, den Sie zum Teachen verwenden.
+
+### 2.2 Punkte für jedes Werkzeug teachen
+
+Teachen Sie mit dem ersten Werkzeug.
+
+[Abbildung: Bildschirm zum Prüfen des Wechsels zu Tool_1 und zum Teachen der Punkte]
+
+1. Prüfen Sie, ob auf den aktuellen TCP gewechselt wurde.
+2. Teachen Sie nach dem Wechsel zum gewünschten Werkzeug die anzufahrenden Punkte.
+
+Teachen Sie auf dieselbe Weise mit dem zweiten Werkzeug.
+
+[Abbildung: Bildschirm zum Prüfen des Wechsels zu tool_2 und zum Teachen der Punkte]
+
+1. Prüfen Sie, ob auf den aktuellen TCP gewechselt wurde.
+2. Teachen Sie nach dem Wechsel zum gewünschten Werkzeug die anzufahrenden Punkte.
+
+[Abbildung: Bildschirm mit dem Vergleich der mit beiden Werkzeugen geteachten Punktwerte]
+
+Auch bei Punkten an derselben Stelle unterscheiden sich die Werte je nach TCP-Einstellung.
+
+### 2.3 Werkzeug im Programm wechseln
+
+Klicken Sie auf der Seite Make auf das Symbol TCP Set.
+
+[Abbildung: Symbol TCP Set]
+
+[Abbildung: ① List und ② Option im Fenster Tool Changer]
+
+1. Wählen Sie unter List das zu verwendende Werkzeug.
+2. Wählen Sie die Option für die Verwendung des Werkzeugs.
+- Nur TCP ändern
+- Nur Payload ändern
+- TCP und Payload ändern
+
+### 2.4 Fertiges Programm prüfen
+
+[Abbildung: Programm mit getrennten Move-L-Befehlen für jedes Werkzeug]
+
+- Das Move L im **roten Rahmen** wird mit TCP und Payload des als Tool_test_1 gespeicherten Werkzeugs ausgeführt.
+- Das Move L im **blauen Rahmen** wird mit TCP und Payload des als Tool_test_2 gespeicherten Werkzeugs ausgeführt.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_tool_tcp).
+
+Beispiel 3005
+
+## 3. Schritt für Schritt: TCP mit vier Posen automatisch ermitteln
+
+Der TCP kann auch ohne Kenntnis der Konstruktionswerte des Werkzeugs ermittelt werden. Bereiten Sie ein Objekt mit einer Spitze vor und speichern Sie vier Posen, in denen die Werkzeugspitze dieses Objekt berührt.
+
+1. Klicken Sie auf die Einstellungen.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+2. Wählen Sie Auto TCP oder High Precision Auto TCP.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+3. Klicken Sie auf Activate. Danach erscheint der Einstellungsbildschirm.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+4. Passen Sie die Pose so an, dass sich die beiden Spitzen berühren.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+5. Klicken Sie bei Posture1 auf Get.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+6. Nehmen Sie eine zweite Pose ein, in der sich die beiden Spitzen berühren.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+7. Klicken Sie bei Posture2 auf Get.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+8. Nehmen Sie eine dritte Pose ein, in der sich die beiden Spitzen berühren.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+9. Klicken Sie bei Posture3 auf Get.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+10. Nehmen Sie eine vierte Pose ein, in der sich die beiden Spitzen berühren.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+11. Klicken Sie bei Posture4 auf Get.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+12. Klicken Sie auf Change TCP Info.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+13. Klicken Sie auf OK.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+14. Klicken Sie auf OK.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+15. Ergebnis prüfen.
+Nach Abschluss der Einstellung können Sie Bewegungen in RX, RY und RZ testen. Der Roboter dreht sich sichtbar um die Werkzeugspitze.
+
+[Abbildung: Bildschirm Auto TCP einstellen]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_auto_tcp).
+
+Beispiel 3009
+
+## 4. Schritt für Schritt: TCP-Richtung an ein Koordinatensystem anpassen
+
+Behalten Sie die Position des TCP bei und passen Sie nur seine Orientierung an das gewählte Koordinatensystem an.
+
+### 4.1 Einstellung vornehmen
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+1. Öffnen Sie Make › Setting.
+2. Wählen Sie TCP Orientation Change (Frame).
+3. Aktivieren Sie das Kontrollkästchen Activate.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+4. Wählen Sie das Zielkoordinatensystem.
+5. Klicken Sie unten auf die grüne Schaltfläche.
+Die aktuelle TCP-Orientierung wird an das gewählte Koordinatensystem angepasst.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+6. Die geänderte TCP-Orientierung können Sie unter **Setup › Tool/TCP** prüfen.
+
+### 4.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_tcp_orientation_change).

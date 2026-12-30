@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/script_items/example_2019_how_to_use_dword
+
+# Example 2019. How to Use DWORD
+
+**Features used:** words_to_float(), float_to_word1() / float_to_word2(), DWORD_ADDR() / DWORD_USER()
+
+## 1. Details
+
+### 1.1 float_to_word / words_to_float (LS PLC XGT example)
+
+[Figure: float_to_word / words_to_float (LS PLC XGT example) screen]
+
+This function is mainly used to exchange floating-point values (float) with external devices (mostly PLCs).
+
+PLCs generally use the Big Endian byte order and RB uses Little Endian, so the byte order of the variables a and b must be swapped in the Read example above.
+
+**Read** : Puts the values of D0 and D1 in a and b, then reads them as a float with the words_to_float(b,a) script.
+
+**Write** : Splits the variable c, which has the value -88888.88, into 2 words with the float_to_word1(c) and float_to_word2(c) scripts, then puts them in D4 and D5.
+
+### 1.2 DWORD_ADDR / DWORD_USER (Modbus only)
+
+[Figure: DWORD_ADDR / DWORD_USER (Modbus only) screen]
+
+This function is mainly used to exchange floating-point values (float) with external devices (mostly PLCs) over Modbus. (It can be used only when the RB system is the Modbus Server.)
+
+**Script** : DWORD_ADDR(128,-12345.43)
+
+Puts -12345.43 in address DWORD_ADDR_128. (SD_MOD_ADDR_128~129 are used.)
+
+**Script** : a = DWORD_USER(2)
+
+Puts DWORD_USER(2) in the variable a. (USER_2 is the same variable as ADDR_130, and SD_MOD_USER_2~3 are used.)
+
+In the DWORD_ADDR / DWORD_USER scripts, ADDR and USER use 2 words out of SD_MOD_ADDR_128~255 and SD_MOD_USER_0~127.
+
+Ex) DWORD_ADDR_128 automatically uses SD_MOD_USER_128~129.
+
+Example 2019
+
+## 2. Try it: Exchange values with decimals
+
+Run the two kinds of scripts above and check how float values are exchanged with an external device.
+
+### 2.1 float_to_word / words_to_float
+
+[Figure: Video]
+
+### 2.2 DWORD_ADDR / DWORD_USER
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_dword).

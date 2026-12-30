@@ -1,0 +1,136 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/cobot_items/joint_limit
+
+# Joint Limit (Gelenkbegrenzung)
+
+Für jedes Gelenk des Roboterarms können Winkelgrenzen eingestellt werden.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Was ist die Drehmomentbegrenzung der Gelenke?
+
+**Verwendete Funktionen:** Set-up › Cobot › Joint Limitation
+
+[Abbildung: Bildschirm Was ist die Drehmomentbegrenzung der Gelenke?]
+
+Sie finden diese Funktion unter Set-up › Cobot › Joint Limitation.
+
+Diese Funktion begrenzt das Drehmoment an jedem Gelenk des Roboterarms, um den Roboter bei einer unerwarteten Kollision zu schützen.
+
+Die voreingestellten Drehmomentgrenzen verhindern also, dass der Roboterarm durch übermäßige Krafteinwirkung beschädigt wird.
+
+Grundlage ist die Differenz zwischen dem vorhergesagten und dem gemessenen Strom jedes Gelenks. Gewicht und Schwerpunkt des Werkzeugs müssen daher so genau wie möglich eingestellt sein.
+
+Ist zum Beispiel in der UI ein Werkzeuggewicht von 0kg eingestellt, tatsächlich aber ein 3kg schweres Werkzeug montiert, kann die Drehmomentgrenze überschritten werden und der Roboter nach unten absinken.
+
+[Abbildung: Bildschirm Was ist die Drehmomentbegrenzung der Gelenke?]
+
+Wird die Grenze zum Beispiel auf etwa 5A eingestellt, reagiert der Roboterarm bei einer gleich großen äußeren Kraft (etwa 5A) am Gelenk nachgiebig und nimmt den Stoß auf.
+
+Benötigt der Prozess selbst mehr als eine bestimmte Kraft des Roboterarms, ist diese Funktion daher nur eingeschränkt nutzbar.
+
+Weicht ein Gelenk des Roboterarms durch einen Stoß um etwa 7° oder mehr ab, zeigt diese Funktion eine Fehlermeldung an.
+
+Beispiel 2020
+
+## 2. Schritt für Schritt: Drehmomentbegrenzung eines Gelenks einstellen und prüfen
+
+Stellen Sie die Drehmomentgrenze ein und prüfen Sie, wie sich die Gelenke bei einer größeren Kraft als der Grenze bewegen.
+
+### 2.1 Grenzwerte einstellen
+
+[Abbildung: Bildschirm Verwendung der Drehmomentbegrenzung]
+
+1. Stellen Sie die Drehmomentgrenze für jedes Gelenk ein.
+2. Klicken Sie nach dem Einstellen aller 6 Gelenke unten auf die Schaltfläche [Change].
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+In diesem Video ist die Drehmomentgrenze der unteren 3 Gelenke auf 2A eingestellt und auf diese Gelenke wirkt eine Kraft von 2A oder mehr.
+
+[Abbildung: Video]
+
+In diesem Video ist die Drehmomentgrenze der oberen 3 Gelenke auf 2A eingestellt und auf diese Gelenke wirkt eine Kraft von 2A oder mehr.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_joint_torque_bound).
+
+Beispiel 3018
+
+## 3. Schritt für Schritt: Arbeitsbereich mit einer Safety Plane begrenzen
+
+**Verwendete Funktionen:** Make › Setting › Safety Plane
+
+Neben der Begrenzung über den Gelenkwinkel können Sie auch eine Ebene erstellen, die der Roboter nicht überschreiten soll.
+
+### 3.1 Was ist eine Safety Plane?
+
+Safety Plane begrenzt den Arbeitsbereich anhand einer festgelegten Ebene.
+
+Der Roboter wird daran gehindert, den durch die Ebene festgelegten Bereich zu verlassen. Das trägt dazu bei, Kollisionen mit Personen und Geräten in der Umgebung zu vermeiden.
+
+[Abbildung: Aus dem Menü Setting geöffnetes Einstellungsfenster Safety Plane]
+
+VORSICHT
+
+Die eingestellte Safety Plane wird erst nach einem Neustart der Steuerbox wirksam.
+
+### 3.2 Elemente im Einstellungsfenster
+
+[Abbildung: Elemente 1 bis 7 im Einstellungsfenster Safety Plane]
+
+| Nr. | Punkt | Beschreibung |
+|---|---|---|
+| 1 | View Safety Planes in 3D (in 3D anzeigen) | Zeigt die eingestellte Safety Plane in RB UI an. |
+| 2 | Erase Safety Planes in 3D (3D-Anzeige ausblenden) | Blendet die in RB UI angezeigte Safety Plane aus. |
+| 3 | Select Plane (Ebene wählen) | Insgesamt können 4 Ebenen von Plane 0 bis Plane 3 erstellt werden. |
+| 4 | Change Safety Plane Setting (Einstellung ändern) | Speichert mit der Schaltfläche [Get] die 3 Koordinaten, die die Ebene definieren. |
+| 5 | Prüfbereich | No Check: Die Safety Plane wird nicht geprüft.
+Check TCP: Prüft, ob der TCP die Grenzen der Safety Plane überschreitet.
+Check Elbow: Prüft, ob das Gelenk Elbow die Grenzen der Safety Plane überschreitet.
+Check TCP + Elbow: Prüft, ob der TCP oder das Gelenk Elbow die Grenzen der Safety Plane überschreitet. |
+| 6 | Set Safety Plane (registrieren) | Registriert die aus den 3 angegebenen Punkten gebildete Ebene. |
+| 7 | Safety Plane Initialization (zurücksetzen) | Setzt die erstellte Ebene zurück. |
+
+### 3.3 Safety Plane einstellen
+
+1. **Schritt 1**: Wählen Sie die Nummer der einzustellenden Ebene.
+2. **Schritt 2**: Teachen Sie die 3 Punkte (P1, P2, P3), die die Ebene bilden. Die Punkte dürfen nicht auf einer Geraden liegen.
+3. **Schritt 3**: Drücken Sie an jeder Position die Schaltfläche **[Get]**, um die aktuelle Position zu speichern.
+4. **Schritt 4**: Stellen Sie den Prüfbereich ein, für den die Safety Plane gilt.
+5. **Schritt 5**: Klicken Sie auf die Schaltfläche **[Set Safety Plane]**, um die Ebene zu registrieren.
+6. **Schritt 6**: Schalten Sie die Steuerbox vollständig aus und wieder ein.
+7. **Schritt 7**: Klicken Sie auf [View Safety Planes in 3D], um die angewendete Safety Plane zu prüfen.
+
+[Abbildung: Einstellungsfenster Safety Plane vor der Eingabe von Werten]
+
+**Hinweise zur Einstellung**
+
+- P1, P2 und P3 müssen **unterschiedliche Positionen** sein.
+- Liegen die drei Punkte auf einer Geraden, wird die Ebene nicht erstellt.
+- Nach dem Ändern der Einstellungen der Ebene muss die Steuerbox neu gestartet werden, damit sie wirksam werden.
+- Wir empfehlen, vor der Arbeit die Lage der Ebene mit [View Safety Planes in 3D] zu prüfen.
+
+[Abbildung: Einstellungsfenster mit gespeicherten Werten P1~P3 (links) und Hinweisfenster nach abgeschlossener Einstellung der Safety Plane (rechts)]
+
+### 3.4 Ausführen und prüfen
+
+Wird der Roboterarm über die Grenzen der eingestellten Safety Plane hinaus bewegt, erscheint ein Warnalarm.
+
+[Abbildung: Angewendete Einstellung der Safety Plane. Der Kreis links ist der Bereich, in dem sich der Roboter bewegen kann, das X ist der gesperrte Bereich]
+
+In der obigen Abbildung darf sich der Roboterarm im Bereich **O** bewegen, im Bereich **X** ist seine Bewegung eingeschränkt.
+
+Überschreitet der Roboterarm die Grenzen der eingestellten Safety Plane, erscheint das folgende Warnfenster.
+
+[Abbildung: Warnfenster mit der Meldung, dass der Roboter den Bereich der Safety Plane verlassen hat]
+
+[Abbildung: Innerhalb des Bereichs der Safety Plane (links) und außerhalb mit rot dargestellter Ebene (rechts)]
+
+Mit [View Safety Planes in 3D] können Sie auch den Mittelpunkt und den Vektor der Ebene prüfen.
+
+[Abbildung: Schaltfläche View Safety Planes in 3D (links) und Fenster mit Mittelpunkt und Vektor der Ebene (rechts)]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_safety_plane).

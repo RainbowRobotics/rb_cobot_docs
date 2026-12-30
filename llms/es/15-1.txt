@@ -1,0 +1,863 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/awelder_setting_basic
+15.1 Soldadora analógica: conceptos básicos
+
+# Guía básica de uso de la soldadora analógica v2.0
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/awelder_setting_basic_items/connections_and_settings
+15.1.1 Conexiones y configuración
+
+# Conexiones y configuración
+
+Para conectar el robot de Rainbow Robotics y la soldadora analógica, primero deben configurarse los siguientes elementos en la sección [Devices] de la página [Setup].
+
+[Figura]
+
+## 1. ① Señal de inicio de la soldadura por arco
+
+- Configuración de la señal de salida para activar y desactivar la soldadura. Especifique el puerto de salida digital que envía la señal de inicio/fin de soldadura desde la caja de control del robot a la soldadora.
+
+## 2. ② Señal de retorno de generación de arco
+
+- Especifique el puerto de entrada por el que se recibe de la soldadora la confirmación de que la soldadura ha comenzado y el arco se ha generado correctamente.
+- Mediante la señal que llega al puerto de entrada configurado, el robot puede comprobar si la soldadura ha comenzado y si el arco se ha generado correctamente.
+- Según la soldadora, es posible que esta señal no exista. En ese caso, seleccione la opción None.
+
+## 3. ③ Señal de avance del hilo (Inching)
+
+- Configuración para hacer avanzar el hilo de soldadura durante la enseñanza y la configuración. Si se configura, el hilo puede hacerse avanzar desde la UI del robot durante la enseñanza.
+- Según la soldadora, es posible que esta señal no exista. En ese caso, seleccione la opción None.
+
+## 4. ④ Señal de retroceso del hilo (Back/Re-Inching)
+
+- Configuración para hacer retroceder el hilo de soldadura durante la enseñanza y la configuración. Si se configura, el hilo puede hacerse retroceder desde la UI del robot durante la enseñanza.
+- Según la soldadora, es posible que esta señal no exista. En ese caso, seleccione la opción None.
+
+## 5. ⑤ Puerto analógico para el ajuste de la corriente de soldadura
+
+- La caja de control del robot dispone de 4 salidas analógicas (A.Out 0 ~ A.Out 3). Seleccione cuál de ellas se utilizará para ajustar la corriente de soldadura.
+- Si las condiciones de soldadura (corriente, etc.) se ajustan manualmente en la soldadora (es decir, con el mando manual), esta configuración no es necesaria.
+
+## 6. ⑥ Puerto analógico para el ajuste de la tensión de soldadura
+
+- La caja de control del robot dispone de 4 salidas analógicas (A.Out 0 ~ A.Out 3). Seleccione cuál de ellas se utilizará para ajustar la tensión de soldadura.
+- Si las condiciones de soldadura (intensidad de corriente, etc.) se ajustan manualmente en la soldadora, esta configuración no es necesaria.
+
+## 7. ⑦ Configuración de la curva característica de la corriente de soldadura
+
+- La salida analógica de la caja de control del robot es de nivel 0~10V. Esta función establece cuántos voltios se emiten por la salida analógica cuando el usuario introduce la corriente de soldadura deseada.
+- El valor que se introduce aquí depende de las características y especificaciones de la soldadora.
+- Si las condiciones de soldadura (intensidad de corriente, etc.) se ajustan manualmente en la soldadora, esta configuración no es necesaria.
+
+## 8. ⑧ Configuración de la curva característica de la tensión de soldadura
+
+- La salida analógica de la caja de control del robot es de nivel 0~10V. Esta función establece cuántos voltios se emiten por la salida analógica cuando el usuario introduce la tensión de soldadura deseada.
+- El valor que se introduce aquí depende de las características y especificaciones de la soldadora.
+- Si las condiciones de soldadura (intensidad de corriente, etc.) se ajustan manualmente en la soldadora, esta configuración no es necesaria.
+
+## 9. ⑨ Asistente de entrada del usuario
+
+- Configuración de los valores predeterminados de la UI de la función de soldadura que se utiliza durante la enseñanza.
+
+Por ejemplo, si el robot y la soldadora están conectados como se muestra a continuación, la configuración es la siguiente.
+
+[Figura]
+[Figura]
+
+- En el ejemplo anterior, se ha configurado una salida de 10V para una corriente de soldadura de 350A.
+- Por ejemplo, si el usuario configura la soldadura a 200A, la salida analógica del robot emite unos 5.7V. (10V x 200 / 350 = 5.7V)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/awelder_setting_basic_items/simple_example
+15.1.2 Ejemplo de uso sencillo
+
+# Ejemplo de uso sencillo
+
+Una vez realizada la configuración básica de la soldadora como en el capítulo 1, veamos un ejemplo sencillo de soldadura en línea recta.
+
+Se ha creado un movimiento sencillo del robot, como se muestra en la siguiente figura.
+
+- Moverse desde el punto inicial hasta el punto {500, 100, 0} con [Move J]
+
+- A partir de ahí, moverse en línea recta con [Move L] hasta {500, 400, 0}.
+
+- Por último, volver a la posición inicial con [Move J] o [Home]
+
+[Figura]
+
+Si se crea el programa de este modo, la trayectoria del TCP del robot es la siguiente.
+
+[Figura]
+
+En el programa anterior, coloque los comandos de activación y desactivación de la soldadura antes y después del tramo que desea soldar (tramo recto), como se muestra a continuación.
+
+[Figura]
+
+En este caso, el comando de inicio de soldadura (Arc On) se configura de la siguiente manera.
+
+[Figura]
+
+El resultado es el siguiente.
+
+[Figura]
+
+1. Como el comando Arc On se ha introducido justo antes del tramo de soldadura recto [Move L], la soldadura comienza justo antes del movimiento en línea recta.
+2. Como el comando Arc Off se ha introducido inmediatamente después del tramo de soldadura recto [Move L], la soldadura termina inmediatamente después del movimiento en línea recta.
+3. Por lo tanto, en la figura anterior, la soldadura se realiza en el tramo de la línea roja discontinua.
+
+- En el tramo de soldadura, como la corriente de soldadura se ha configurado en 100A, por la salida analógica se emiten 2.85V (10V * 100 / 350).
+- Como la velocidad del robot se ha configurado en 10mm/s en [Arc On], el TCP del robot se mueve a 10mm/s en el tramo de soldadura.
+
+Ejemplo 3003
+
+## 1. Paso a paso: conectar y utilizar una soldadora KOLARC
+
+[Figura: slides]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/awelder_setting_basic_items/example_5009_analog_welding
+15.1.3 Ejemplo 5009. Analog Welding
+
+# Ejemplo 5009. Analog Welding
+
+Ejemplo 5009
+
+## 1. Paso a paso: configurar una soldadora analógica y conocer los comandos de soldadura
+
+[Figura: slides]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotiq
+15.2 Robotiq Devices
+
+# Pinza/sensor Rainbow x Robotiq v1.2
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotiq_items/hardware_connection
+15.2.1 Conexión del hardware
+
+# Conexión del hardware
+
+PRECAUCIÓN
+
+- Realice el proceso de conexión del dispositivo con la alimentación desconectada.
+
+## 1. Conexión con la caja de control
+
+[Figura]
+
+- Conecte el cable de alimentación del producto Robotiq a 24V en el bloque de terminales de E/S de la caja de control.
+- Conecte el cable de masa del producto Robotiq a GND en el bloque de terminales de E/S de la caja de control.
+- Conecte el cable USB de comunicación del producto Robotiq al puerto USB de la caja de control.
+
+[CONSEJO]
+Dispositivos compatibles: 2F-85 / 2F-140 / Hand-E / FT300 / EPick
+
+## 2. Conexión con la brida de herramienta
+
+[Figura]
+
+- Conecte el cable de alimentación del producto Robotiq a 24V en el terminal de E/S de la brida de herramienta.
+- Conecte el cable de masa del producto Robotiq a GND en el terminal de E/S de la brida de herramienta.
+- Conecte los cables RS485 D+, D- (A/B) del producto Robotiq a RS485 en los terminales de E/S de la brida de herramienta.
+
+[CONSEJO]
+Dispositivos compatibles: 2F-85 / 2F-140 / Hand-E / EPick
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotiq_items/software_usage
+15.2.2 Uso del software
+
+# Uso del software
+
+PRECAUCIÓN
+
+- Realice el proceso de conexión del dispositivo con la alimentación desconectada.
+
+- La disposición de la pantalla de la UI puede variar según la versión del software.
+
+## 1. Robotiq Hand-E
+
+Pantalla Make > Command Actions > Gripper
+
+[Figura]
+
+## 2. Robotiq 2F-85
+
+Pantalla Make > Command Actions > Gripper
+
+[Figura]
+
+## 3. Robotiq 2F-140
+
+Pantalla Make > Command Actions > Gripper
+
+[Figura]
+
+## 4. Robotiq EPick
+
+Pantalla Make > Command Actions > Gripper
+
+[Figura]
+
+## 5. Calibración de FT300
+
+Pantalla Make > barra lateral derecha > Setting
+
+[Figura]
+
+## 6. Auto COM con FT300
+
+Pantalla Make > barra lateral derecha > Setting
+
+[Figura]
+
+## 7. Control de fuerza con FT300
+
+Pantalla Make > Command Actions > Force
+
+[Figura]
+
+Ejemplo 5008
+
+## 8. Paso a paso: pick and place con una pinza Robotiq
+
+[Figura: slides]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotiq_ft
+15.3 Sensor F/T de Robotiq
+
+# Sensor FT Rainbow x Robotiq v1.4
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotiq_ft_items/hardware_connection
+15.3.1 Conexión del hardware
+
+# Conexión del hardware
+
+PRECAUCIÓN
+
+- Realice el cableado con el sistema apagado.
+
+- Para obtener más información sobre el sensor, consulte el sitio web del fabricante.
+
+- [https://robotiq.com/products/ft-300-force-torque-sensor](https://robotiq.com/products/ft-300-force-torque-sensor)
+
+[Figura]
+
+- Conecte el cable de alimentación del producto Robotiq a 24V en el bloque de terminales de E/S de la caja de control.
+- Conecte el cable de masa del producto Robotiq a GND en el bloque de terminales de E/S de la caja de control.
+- Conecte el cable USB de comunicación del producto Robotiq al puerto USB de la caja de control.
+- Como se muestra en la siguiente imagen de ejemplo de instalación, preste atención a la orientación relativa de montaje entre el cable del sensor y el botón de guiado manual del robot.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotiq_ft_items/software_usage
+15.3.2 Uso del software
+
+# Uso del software
+
+PRECAUCIÓN
+
+- Realice el cableado con el sistema apagado.
+
+Después de conectar el dispositivo, seleccione Robotiq F/T300 como sensor F/T externo en Setup > Interface del programa de UI.
+
+[Figura]
+
+Una vez realizada la configuración, reinicie el sistema. Si el cableado del hardware y la configuración del software son correctos, el valor del sensor aparece en la parte inferior de la página Make.
+
+[Figura]
+
+El valor recibido del sensor puede utilizarse para diversas evaluaciones o para el control de fuerza, etc.
+
+La siguiente captura muestra parte de la pantalla de Force Control.
+
+[Figura]
+
+Ejemplo 5015
+
+## 1. Paso a paso: conectar un sensor FT y comprobar sus valores
+
+[Figura: slides]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotous_ft
+15.4 Sensor F/T de Robotous
+
+# Sensor FT Rainbow x Robotous v1.3
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotous_ft_items/hardware_connection
+15.4.1 Conexión del hardware
+
+# Conexión del hardware
+
+PRECAUCIÓN
+
+- Realice el cableado con el sistema apagado.
+
+- Para obtener más información sobre el sensor, consulte el sitio web del fabricante.
+
+- [http://www.robotous.com/main](http://www.robotous.com/main)
+
+[Figura]
+
+- El sensor debe alimentarse con una fuente de alimentación estable de 5V CC.
+- Para la línea de comunicación CAN debe utilizarse un cable trenzado/apantallado.
+- Antes de utilizarlo con un producto RB, la comunicación CAN de Robotous debe configurarse de la siguiente manera.
+
+> Velocidad CAN (baud rate): 1Mbit/s
+
+> CAN ID de comandos (robot > sensor): 0xF0 (=240)
+
+> CAN ID de datos (sensor > robot): 0xF1 (=241) y 0xF2 (=242)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_robotous_ft_items/software_usage
+15.4.2 Uso del software
+
+# Uso del software
+
+PRECAUCIÓN
+
+- Realice el cableado con el sistema apagado.
+
+Después de conectar el dispositivo, seleccione Robotous RFT806A como sensor F/T externo en Setup > Interface del programa de UI.
+
+[Figura]
+
+Una vez realizada la configuración, reinicie el sistema. Si el cableado del hardware y la configuración del software son correctos, el valor del sensor aparece en la parte inferior de la página Make.
+
+[Figura]
+
+El valor recibido del sensor puede utilizarse para diversas evaluaciones o para el control de fuerza, etc.
+
+La siguiente captura muestra parte de la pantalla de Force Control.
+
+[Figura]
+
+Ejemplo 5015
+
+## 1. Paso a paso: conectar un sensor FT y comprobar sus valores
+
+[Figura: slides]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_icevan
+15.5 Icevan
+
+# Rainbow x Icevan v1.1
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_icevan_items/configuration_and_setting
+15.5.1 Configuración básica
+
+# Configuración básica
+
+[Figura]
+
+- Conecte un dispositivo USB-RS232 (USB-serie) comercial a la caja de control del robot Rainbow
+- Las líneas de comunicación entre los equipos deben conectarse cruzadas. / Conecte los cables GND (masa) de ambos lados. (masa común)
+- El equipo Icevan utiliza una velocidad de comunicación serie (baud rate) de 9600 bps; configure la caja de control Rainbow con el mismo valor.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_icevan_items/variable_description
+15.5.2 Descripción de las variables
+
+# Descripción de las variables
+
+[ADVERTENCIA]
+
+- En la siguiente tabla, los datos de la zona amarilla son los que transmite Icevan (máquina de hielo).
+- Los valores guardados en las variables de la zona amarilla contienen la información que Icevan transmite por comunicación a la caja de control Rainbow.
+:::
+
+| Nombre de la variable | Descripción | Ref. manual de Icevan |
+| ICE_INFO_CONNECTED | Indica si hay comunicación con Icevan |  |
+| ICE_INFO_REQUESTING | *Solo para desarrolladores de RB |  |
+| ICE_INFO_USING | *Solo para desarrolladores de RB |  |
+| ICE_INFO_VECSIZE | *Solo para desarrolladores de RB |  |
+| ICE_INFO_MODE_COMM | 1: modo de comunicación / 0: modo normal | Cap. 1 |
+| ICE_INFO_MODE_CUP | 1: ignorar la retirada del vaso / 0: detener la salida de hielo si se retira el vaso | Cap. 1 |
+| ICE_INFO_TIME_ICE | Tiempo de la última salida de hielo |  |
+| ICE_INFO_TIME_WATER | Tiempo de la última salida de agua |  |
+| ICE_INFO_AMBI_LOW | Límite inferior de la temperatura ambiente | Cap. 4 |
+| ICE_INFO_AMBI_HIGH | Límite superior de la temperatura ambiente | Cap. 4 |
+| ICE_INFO_TEMP_AMBI | Temperatura: ambiente | Cap. 5 |
+| ICE_INFO_TEMP_EVAPO | Temperatura: evaporador | Cap. 5-1 |
+| ICE_INFO_TEMP_CONDEN | Temperatura: condensador | Cap. 5-1 |
+| ICE_STATE_LAST_ICE_NO | Si no se detectó hielo en la salida de hielo anterior | Manual: ignorar este valor |
+| ICE_STATE_LAST_ICE_YES | Si se detectó hielo en la salida de hielo anterior | Manual: ignorar este valor |
+| ICE_STATE_COMP_WORK | Indica si funciona el compresor (1=en funcionamiento) | Página 3, tabla superior |
+| ICE_STATE_MOTOR_WORK | Indica si funciona el motorreductor (1=en funcionamiento) | Página 3, tabla superior |
+| ICE_STATE_OUT_SOL | Detección de SOL de salida de hielo (1=detectado) | Página 3, tabla superior |
+| ICE_STATE_CUP_LEVEL | Detección de la palanca del vaso (1=detectada) | Página 3, tabla superior |
+| ICE_STATE_COMM_MODE | 1 si está en modo de comunicación | Página 3, tabla superior |
+| ICE_STATE_FULL_ICE | Señal de depósito de hielo lleno (1 = lleno) | Página 3, tabla superior |
+| ICE_STATE_ERR_1 | *Solo para desarrolladores de RB |  |
+| ICE_STATE_ERR_2 | *Solo para desarrolladores de RB |  |
+| ICE_STATE_ERR_3 | *Solo para desarrolladores de RB |  |
+| ICE_STATE_ERR_4 | *Solo para desarrolladores de RB |  |
+| ICE_STATE_ERR_CODE | Código de error (0 = normal) | Página 3, tabla inferior |
+| ICE_STATE_RD | 1=listo para la salida de hielo / 0=salida finalizada o tiempo agotado | Página 3, tabla central |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_icevan_items/function_description
+15.5.3 Descripción de las funciones
+
+# Descripción de las funciones
+
+## 1. icevan_update_start(#)
+
+- icevan_update_start(#)
+
+Inicia la solicitud de información de estado y configuración a la máquina de hielo
+
+Entrada:
+
+> 1: iniciar la solicitud de datos
+
+> 0: finalizar la solicitud de datos
+
+Ejemplo:
+
+  ```
+  icevan_update_start(1)
+  ```
+
+## 2. icevan_set_mode(#, #)
+
+- icevan_set_mode(#, #)
+
+Selecciona el modo de funcionamiento de la máquina de hielo (ref. manual de Icevan, cap.1)
+
+Entrada:
+
+> Primer valor:
+
+> 1: modo de comunicación (mediante RS232)
+
+> 0: modo normal
+
+> Segundo valor:
+
+> 1: ignorar la retirada del vaso (el hielo sale aunque se retire el vaso)
+
+> 0: detener la salida de hielo al retirar el vaso
+
+Ejemplo:
+
+  ```
+  icevan_set_mode(1, 1) # Set the operation mode of the ice machine to communication mode
+  ```
+
+## 3. icevan_set_timeout(#)
+
+- icevan_set_timeout(#)
+
+Configura el tiempo de espera de la dispensación de hielo (tiempo de espera cuando no se retira el hielo) (ref. manual de Icevan, cap.6)
+
+Entrada:
+
+> Tiempo (unidad: segundos)
+
+Ejemplo:
+
+  ```
+  icevan_set_timeout(600)
+  ```
+
+## 4. icevan_set_airtemp(#, #)
+
+- icevan_set_airtemp(#, #)
+
+Configura los límites de temperatura ambiente (inferior/superior) (ref. manual de Icevan, cap.8)
+
+Entrada:
+
+> Primer valor: temperatura inferior: (0~10)
+
+> Segundo valor: temperatura superior: (40~70)
+
+Ejemplo:
+
+  ```
+  icevan_set_airtemp(5, 65)
+  ```
+
+## 5. icevan_out(#, #)
+
+- icevan_out(#, #)
+
+Función principal. Salida de hielo/agua (ref. manual de Icevan, cap.2)
+
+Entrada:
+
+> Primer valor: tiempo de salida de hielo (unidad: segundos)
+
+> Segundo valor: tiempo de salida de agua (unidad: segundos)
+
+Ejemplo:
+
+  ```
+  icevan_out(5.7, 0) # Make Ice during 5.7 second and water during 0 second
+  ```
+
+## 6. icevan_reset()
+
+- icevan_reset()
+
+Restablece la máquina (ref. manual de Icevan, cap.7)
+
+Entrada:
+
+> Ninguna
+
+Ejemplo:
+
+  ```
+  icevan_reset()
+  ```
+
+## 7. icevan_clear()
+
+- icevan_clear()
+
+Borra toda la información (como se explica en el manual de Icevan, esta función existe, pero no funciona).
+
+Entrada:
+
+> Ninguna
+
+Ejemplo:
+
+  ```
+  icevan_clear()
+  ```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/plc_connectivity
+15.6 Comunicación con PLC/HMI
+
+# Comunicación con PLC/HMI v3.2
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/plc_connectivity_items/communication_with_plc_hmi
+15.6.1 Guía de conexión de la comunicación con PLC
+
+# Comunicación con PLC/HMI
+
+Para conectar los productos de Rainbow Robotics con productos PLC/HMI, pueden utilizarse los siguientes métodos de comunicación.
+
+Las comunicaciones compatibles pueden ampliarse con las actualizaciones del sistema.
+
+| Fabricante | Comunicación | Características |
+| SIEMENS | Protocolo S7 | Servidor = PLC, Cliente = robot |
+| Modbus TCP Master | Cliente (Master) = robot, Servidor (Slave) = PLC |
+| Modbus TCP Slave | Cliente (Master) = PLC, Servidor (Slave) = robot |
+| RS232/485 | Comunicación serie general |
+| TCP/IP | Comunicación TCP/IP general |
+| OMRON | FINS | Servidor = PLC, Cliente = robot |
+| Modbus TCP Master | Cliente (Master) = robot, Servidor (Slave) = PLC |
+| Modbus TCP Slave | Cliente (Master) = PLC, Servidor (Slave) = robot |
+| RS232/485 | Comunicación serie general |
+| TCP/IP | Comunicación TCP/IP general |
+| MITSUBISHI | MC Protocol 1E-Binary | Servidor = PLC, Cliente = robot |
+| MC Protocol 3E-Binary | Servidor = PLC, Cliente = robot |
+| Modbus TCP Master | Cliente (Master) = robot, Servidor (Slave) = PLC |
+| Modbus TCP Slave | Cliente (Master) = PLC, Servidor (Slave) = robot |
+| RS232/485 | Comunicación serie general |
+| TCP/IP | Comunicación TCP/IP general |
+| LS ELEC. | XGT Protocol | Servidor = PLC, Cliente = robot |
+| Modbus TCP Master | Cliente (Master) = robot, Servidor (Slave) = PLC |
+| Modbus TCP Slave | Cliente (Master) = PLC, Servidor (Slave) = robot |
+| RS232/485 | Comunicación serie general |
+| TCP/IP | Comunicación TCP/IP general |
+| PROFACE | Memory Link | Servidor = HMI, Cliente = robot |
+| M2I-TOP | Memory Link | Servidor = HMI, Cliente = robot |
+
+Ejemplo 2004
+
+## 1. Paso a paso: intercambiar datos con una HMI (Memory Link)
+
+[Figura: slides]
+
+Ejemplo 2010
+
+## 2. Paso a paso: ejecutar un programa con un botón de una HMI LS
+
+[Figura: slides]
+
+Ejemplo 2003
+
+## 3. Paso a paso: comunicarse con un PLC LS (XGT Server)
+
+[Figura: slides]
+
+Ejemplo 2002
+
+## 4. Paso a paso: comunicarse con un PLC Mitsubishi (MC Protocol)
+
+[Figura: slides]
+
+Ejemplo 2008
+
+## 5. Paso a paso: comunicarse con un PLC OMRON (FINS Protocol)
+
+[Figura: slides]
+
+Ejemplo 2011
+
+## 6. Paso a paso: comunicarse con un PLC Siemens (PROFINET)
+
+[Figura: slides]
+
+Ejemplo 2009
+
+## 7. Paso a paso: comunicarse con un PLC Siemens (S7 Protocol)
+
+[Figura: slides]
+
+Ejemplo 2014
+
+## 8. Paso a paso: crear la lógica sin un PLC externo (Software PLC)
+
+[Figura: slides]
+
+Ejemplo 3012
+
+## 9. Paso a paso: comunicarse con un PLC Allen-Bradley (EtherNet/IP)
+
+[Figura: slides]
+
+Ejemplo 3013
+
+## 10. Paso a paso: comunicarse con un PLC KEYENCE (MC Protocol)
+
+[Figura: slides]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/virtual_controlbox
+15.7 Caja de control virtual (OLP)
+
+# Instalación de la caja de control virtual v7.2
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/virtual_controlbox_items/installing_the_virtualbox_platform
+15.7.1 Instalación de la plataforma VirtualBox
+
+# Instalación de la plataforma VirtualBox
+
+**Instalación de VirtualBox en el PC del usuario**
+
+(1)	Pulse el botón Windows hosts en el siguiente enlace (https://www.virtualbox.org/wiki/Downloads) para descargar el archivo de instalación. Este programa es necesario porque el programa de la caja de control virtual requiere un sistema Linux virtual.
+
+[Figura]
+
+(2)	Instale el programa con los botones Next/Yes, sin realizar ajustes adicionales.
+
+[Figura]
+
+(3)	Una vez finalizada la instalación, ejecute el programa.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/virtual_controlbox_items/installing_and_running_the_simulator_program
+15.7.2 Instalación y ejecución del programa de la caja de control virtual
+
+# Instalación y ejecución del programa de la caja de control virtual
+
+**Ejecución de la caja de control virtual con VirtualBox**
+
+(1)	Vaya a la configuración **Tools->Network**.
+
+[Figura]
+
+(2)	En Tools → Network, vaya a la sección Adapter y configure la dirección de red de la siguiente manera. Por ejemplo, introduzca '_10.0.2.100_'.
+Si ya utiliza una dirección IP del rango _10.0.2.100_, puede asignar otra dirección IP que no se solape.
+Después de introducir la dirección IP, pulse el botón "OK" para confirmar.
+
+[Figura]
+
+(3)	Visite el sitio web oficial de Rainbow Robotics y vaya a Tech Support → Cobot Resources.
+
+[Figura]
+
+(4)	Pulse la pestaña "Descargas" en la parte superior de la página de documentos técnicos de Rainbow Robotics Cobot.
+
+[Figura]
+
+(5)	En la página de [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download#software-simulator), busque "Caja de control virtual 8.4.4" en "Software > Caja de control virtual" y pulse "OVA" para descargarla.
+
+(6)	Vuelva a VirtualBox y vaya a File → Import Appliance.
+
+[Figura]
+
+(7)	Importe el archivo RBVirtualSimulator.ova descargado en el paso (5).
+
+[Figura]
+
+(8)	En la sección de configuración de la parte inferior, compruebe que los ajustes coincidan con los de la imagen de referencia y pulse "Finish" para finalizar.
+
+[Figura]
+
+(9) Cuando el sistema virtual se ha añadido correctamente en la parte derecha, RBVirtualSimulator queda registrado en la parte izquierda.
+
+[Figura]
+
+(10) Si se produce un error durante la ejecución, pulse el botón "Change Network Settings".
+
+[Figura]
+
+(11) Haga clic en RBVirtualSimulator, a la izquierda, y después en "Settings", en la parte superior. Vaya a la sección "Network". En Adapter 1, configure "Attached to:" como "Host-Only Adapter" y, en el campo "Name:", seleccione "VirtualBox Host-Only Ethernet Adapter". Por último, pulse "OK" para guardar la configuración.
+
+[Figura]
+
+(12) Después de completar la configuración, reinicie RBVirtualSimulator.
+La caja de control virtual debería arrancar correctamente. Espere hasta que aparezca en la pantalla el mensaje " ***daemon started successfully"**.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/virtual_controlbox_items/running_and_connecting_rb_virtual_control_box_rb
+15.7.3 Caja de control virtual RB: instalación y ejecución de RB WindowUI
+
+# Caja de control virtual RB: instalación y ejecución de RB WindowUI
+
+**Caja de control virtual RB: ejecución y conexión del programa RB Window UI**
+
+(1)	Descomprima el archivo para Windows descargado de ‘Último software’ en la página de [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download) y ejecute RB_window.exe.
+
+    (2)	Ejecute RB Window UI y pulse el botón "Network (
+     [Figura]
+    )".
+
+En Tablet Connection Settings, seleccione TCP/IP Connection en Mode e introduzca la dirección IP 10.0.2.7. (Como el rango de IP de VirtualBox es 10.0.2.100, se utiliza 10.0.2.7. Puede ajustar esta dirección según el rango de IP que haya configurado.)
+
+[Figura]
+
+(3)	Si la conexión es correcta, aparece una luz verde junto a "Network Connected."
+
+[Figura]
+
+(4)	En el modo Simulation puede probar las posturas deseadas del robot.
+
+(Como es una caja de control virtual, el modo Real Robot no está disponible.)
+
+[Figura]
+
+(5)	Si RB Window UI no consigue conectarse a la caja de control virtual, compruebe la dirección IP estática asignada a "VirtualBox-Host-Only Ethernet Adapter" en su PC.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/robodk_setup_basic
+15.8 Conceptos básicos de RoboDK (OLP)
+
+# Conceptos básicos de configuración de RoboDK v1.5
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/robodk_setup_basic_items/how_to_setup_robodk_olp
+15.8.1 Configuración básica de RoboDK OLP
+
+# Configuración básica de RoboDK OLP
+
+RoboDK es una herramienta comercial/gratuita de programación offline de robots.
+
+## 1. Descarga de RoboDK
+
+Acceda al sitio web de RoboDK. (https://robodk.com)
+
+Después de iniciar sesión o registrarse, descargue la versión adecuada para el sistema operativo de su PC.
+
+## 2. Instalación y ejecución de RoboDK
+
+Instale RoboDK con el archivo de instalación descargado y ejecútelo.
+
+## 3. Inserción del archivo 3D del entorno de trabajo
+
+[Figura]
+[Figura]
+
+## 4. Descargue y cargue el modelo de robot que desea utilizar.
+
+[Figura]
+
+(Busque Rainbow)
+[Figura]
+
+[Figura]
+[Figura]
+[Figura]
+
+## 5. Cargue el modelo de herramienta/pinza que desea utilizar.
+
+Después de cargar el archivo, coloque el modelo de la herramienta como elemento subordinado del brazo robótico en la vista de árbol de la izquierda.
+
+[Figura]
+[Figura]
+
+## 6. Alineación de la posición y orientación del archivo 3D del entorno
+
+Haga doble clic en el entorno (frame). Cambie X, Y, Z, Rx, Ry, Rz para ajustar la posición y rotación del archivo 3D del espacio de trabajo.
+
+[Figura]
+[Figura]
+[Figura]
+
+## 7. Posición y orientación del brazo robótico
+
+Haga doble clic en el objeto del brazo robótico para ajustar su lugar de montaje a la posición y rotación deseadas.
+
+[Figura]
+[Figura]
+
+## 8. Posición y orientación de la herramienta
+
+Haga doble clic en el archivo 3D de la herramienta insertada.
+
+[Figura]
+
+Como se muestra en la siguiente figura, a la derecha aparece la ventana de configuración; haga clic en [More Options].
+
+[Figura]
+
+En la siguiente figura, en la pantalla de configuración de la derecha, la zona superior sirve para configurar el sistema de coordenadas del TCP, y la inferior, para configurar la posición y la dirección de montaje de la herramienta.
+
+[Figura]
+
+Ajuste la zona inferior para configurar la posición y la orientación deseadas de la herramienta.
+
+[Figura]
+
+Ajuste la zona superior para configurar la posición y la dirección deseadas del TCP.
+
+[Figura]
+
+## 9. Jog del robot
+
+Después de completar los pasos 1 a 8 anteriores, haga doble clic en el modelo del robot.
+
+[Figura]
+
+A la derecha aparece la ventana de jog, como se muestra a continuación, y puede utilizarse el jog basado en el TCP o en las articulaciones.
+
+[Figura]
+[Figura]
+
+## 10. Pruebas con las distintas funciones de RoboDK
+
+La configuración básica ha finalizado.
+
+RoboDK incorpora diversas funciones, como crear puntos de destino virtuales, probar movimientos Move J / Move L, etc.
+
+Para obtener instrucciones detalladas sobre el uso de RoboDK, consulte el sitio web de RoboDK.
+
+[Figura]
+[Figura]
+[Figura]

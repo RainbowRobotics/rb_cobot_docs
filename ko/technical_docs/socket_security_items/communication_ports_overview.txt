@@ -1,0 +1,31 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_security_items/communication_ports_overview
+
+# 통신 포트 개요
+
+Rainbow Robotics (레인보우 로보틱스) 의 로봇 컨트롤 박스 (Robot-Control Box)에서는 아래와 같은 네트워크 통신이 제공됩니다.
+
+-
+      로봇 제어 및 데이터 수집 등을 위한 네트워크
+
+- 로봇 제어: 5000 번 포트
+
+- 로봇 데이터 수집: 5001 번 포트
+
+-
+      산업용 통신 및 일반 데이더 송수신 용 네트워크
+
+- Modbus TCP: 502 번 포트
+
+- Mitsubishi MC 통신: 사용자 지정 포트
+
+- LS Elec. XGT 통신: 2004 번 포트
+
+- OMRON FINS 통신: 사용자 지정 포트
+
+- SIEMENS S7 통신: 102 번 포트
+
+- HMI MemLink 통신: 사용자 지정 포트
+
+- 일반 소켓 통신: 사용자 지정 포트
+
+위와 같이 5000, 5001 포트는 _항상_ 열려있으며, 나머지 데이터 네트워크 포트는 사용자의 명시적인 사용여부 설정/프로그램이 있어야만 사용 가능합니다.

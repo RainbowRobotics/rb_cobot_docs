@@ -1,0 +1,55 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/socket_communication_items/method_2_robot_control_via_external_script
+
+# [Método 2] Control del robot mediante scripts de control externo
+
+[Figura]
+
+- El sistema RB funciona como servidor TCP/IP. (puertos 5000 y 5001)
+- En lugar de utilizar el programa de UI de RB, el usuario crea su propio programa de funcionamiento en el lenguaje de desarrollo que prefiera.
+- El usuario solo tiene que enviar una cadena conforme a la sintaxis de script propia establecida por RB.
+- El lenguaje de desarrollo del usuario es indiferente. (JAVA, C#, C/C++, Python, etc.)
+- Sea cual sea el lenguaje de desarrollo, basta con enviar una cadena de script conforme a la sintaxis. (a los puertos específicos)
+- El puerto 5000 se utiliza para enviar los comandos del usuario al sistema RB. (comandos de movimiento, etc.)
+- El puerto 5001 se utiliza para transmitir al usuario la información de estado del sistema RB. (información de las articulaciones, del estado de movimiento, etc.)
+
+[Figura]
+
+Los scripts de control externo se describen en el [Apéndice E API de control mediante scripts externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/ext_script_api).
+Existen dos tipos de scripts de comandos de movimiento del robot.
+
+- Script de tipo descriptivo (descrito en el [Apéndice E API de control mediante scripts externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/ext_script_api))
+- Script de tipo función (descrito en [12. Script de RB/UI](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script))
+
+Puede utilizarse cualquiera de los dos tipos. Basta con enviar el comando al puerto 5000.
+
+## 1. Ejemplo 1 - Move J
+
+En el siguiente ejemplo se muestran los tipos descriptivo y función para mover las 6 articulaciones a 0,45,90,0,90,0 grados con Move J.
+
+### 1.1 Script de tipo descriptivo:
+
+```
+“jointall 0.3, 0.1, 0, 45, 90, 0, 90, 0”
+```
+
+### 1.2 Script de tipo función:
+
+```
+“move_j(jnt[0, 45, 90, 0, 90, 0], 60, 80)”
+```
+
+## 2. Ejemplo 2 - Move L
+
+En el siguiente ejemplo se muestran los tipos descriptivo y función para mover el TCP a 100,200,300,0,90,0 con Move L.
+
+### 2.1 Script de tipo descriptivo:
+
+```
+“movetcp 0.2, 0.1, 100, 200, 300, 0, 90, 0”
+```
+
+### 2.2 Script de tipo función:
+
+```
+“move_l(pnt[100, 200, 300, 0, 90, 0], 100, 300)”
+```

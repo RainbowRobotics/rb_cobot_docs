@@ -1,0 +1,156 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions_items/db_and_jump
+
+# DB and Jump
+
+## 12.5.50 db_write(s, v)
+
+Write variable into the DataBase
+
+- Input :
+
+s: name of database
+
+v: target value for writing.
+
+- Return :
+
+None.
+
+Example :
+
+```
+db_write(“my_data”, 1)
+```
+
+## 12.5.51 db_write(s, s)
+
+Write string into the DataBase
+
+- Input :
+
+s: name of database
+
+s: target value for writing.
+
+- Return :
+
+None.
+
+Example :
+
+```
+db_write(“my_name”, “rainbow”)
+```
+
+## 12.5.52 v = db_read(s), s = db_read(s)
+
+Read variable or string data from the DataBase
+
+- Input :
+
+s: name of database
+
+- Return :
+
+Variable or String
+
+Example :
+
+```
+var saved_value
+str saved_name
+
+saved_valued = db_read(“my_data”)
+saved_name = db_read(“my_name”)
+```
+
+## 12.5.53 jump_to(v)
+
+Program execution is not executed until a specific address value.
+
+- Input :
+
+Single variable type or the constant number.
+
+v: Address value (0~99999)
+
+- Return :
+
+None.
+
+Example :
+
+```
+# Jumps through the program flow to the point where jump_here(1234) appears.
+jump_to(1234)
+```
+
+## 12.5.54 jump_here(v)
+
+Execute the program again from this point.
+
+CAUTION
+
+- This function should be located at the top line (left) of the program.
+
+- Input :
+
+Single variable type or the constant number.
+
+v: Address value (0~99999)
+
+- Return :
+
+None.
+
+Example :
+
+```
+# In the example below, the middle two ‘wait’ lines will be ignored.
+jump_to(1234)
+wait (1.0 sec)
+wait (2.0 sec)
+jump_here(1234)
+```
+
+## 12.5.55 jump_to_line(v)
+
+Jump to a specific line.
+
+- Input :
+
+Single variable type or the constant number.
+
+v: Address value (0~99999)
+
+- The line number is the number of the top line (left) of the program.
+- Begin is numbered in line 0, followed by line 1, in that order.
+
+- Return :
+
+None.
+
+Example :
+
+```
+# Go to line number 2.
+jump_to_line(2)
+```
+
+## 12.5.56 jump_to_begin()
+
+Move to the first starting line. Same effect as jump_to_line(0).
+
+- Input :
+
+None.
+
+- Return :
+
+None.
+
+Example :
+
+```
+jump_to_begin()
+```

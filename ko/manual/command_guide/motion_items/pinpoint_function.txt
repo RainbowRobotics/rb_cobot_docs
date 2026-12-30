@@ -1,0 +1,90 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/pinpoint_function
+
+# 핀포인트 기능
+
+[그림]
+
+[그림]
+
+특정 자세/위치의 정보를 포인트 변수로 저장하기 위한 기능입니다.
+
+특정 자세를 티칭해둔 상태에서 핀포인트를 생성하고 핀포인트의 이름을 부여하면, 해당 자세 정보는 포인트 변수 형태로 변수화 됩니다.
+
+포인트 변수로 저장된 정보는 다른 동작 명령어/설정 등에서 사용 가능합니다.
+
+## 1. 세부 설명
+
+### 1.1 Pin Point를 쓰는 이유
+
+- 'Move' 기능을 사용할 때는 각 위치에 대한 'Point'가 'Move' 안에 포함되어야 합니다.
+- 작업이 복잡해질수록 필요한 'Point'의 수는 증가합니다.
+- 이로 인해 프로그램의 라인 수가 증가합니다.
+- 작업 위치를 Pin Point로 지정하면 해당 위치를 변수처럼 사용할 수 있어 프로그램 관리 측면에서 효율적입니다.
+- 'Pin Joint'와 달리 'Pin Point'는 'MoveL'에서만 사용할 수 있습니다. 또한 'Pin Point'는 'Global' 조그의 정보를 기억할 수 있습니다.
+
+### 1.2 Global Pin Point란
+
+- 글로벌 포인트(Point)는 비휘발성이므로, 프로그램이 중지되더라도 Point 데이터가 저장됩니다.
+- 별도의 선언 없이도 글로벌 핀 포인트(Global Pin-Points는 컨트롤러 내의 모든 프로그램에서 사용할 수 있습니다.
+- Point 데이터는 “Make” → “Setting” → “Global Pin Point” 메뉴에서 수정 및 저장할 수 있습니다.
+    - 비휘발성 데이터는 위 경로에서만 수정할 수 있습니다.
+    - 프로그램 실행 상태에서는 Script를 통해 Point 데이터를 일시적으로 변경할 수 있습니다.
+- Global Pin Point는 목록에 표시되지 않습니다. 따라서 직접 입력해야 합니다.
+- Global Pin Point는 두 가지 변수 이름 형태로 사용할 수 있습니다.
+    - 기본 이름: `Global_Pin_0~39`
+    - 사용자 지정 이름: `G_Pin_0~39` (변경 가능)
+
+예제 1019
+
+## 2. 따라 하기: Pin Point를 만들어 Move L에 쓰기
+
+작업 위치를 Pin Point로 저장한 다음, 변수처럼 Move L에 넣어 봅니다.
+
+### 2.1 선언하기
+
+[그림: Pin Point의 이름과 위치를 설정하는 창]
+
+[그림: 프로그램 트리에 선언된 Pin Point]
+
+1. 사용자는 'Pin Point'의 이름을 지정한 후 이를 변수처럼 사용할 수 있습니다.
+2. 'Get'을 사용하여 Point를 티칭할 수 있습니다. 로봇은 'MoveJ' 또는 'MoveL'을 사용하여 해당 Point로 이동할 수 있습니다.
+3. 'Point'는 변수처럼 사용할 수 있습니다.
+
+### 2.2 사용하기
+
+[그림: Variable 방식으로 Pin Point를 사용하는 창]
+
+[그림: Relative 방식으로 Pin Point를 사용하는 창]
+
+- **4, 5**: 'Point'는 'MoveL'에서 'Variable' 및 'Relative' 방식으로 사용할 수 있습니다.
+
+### 2.3 실행해서 확인하기
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/pin_point)에서 볼 수 있습니다.
+
+예제 1013
+
+## 3. 따라 하기: Global Pin Point 저장하고 쓰기
+
+여러 프로그램에서 같은 위치를 써야 한다면 Global Pin Point에 저장합니다. 저장한 위치를 Relative 타입의 기준 포인트로 사용해 봅니다.
+
+[그림: Setting 메뉴의 Global Pin Point 화면]
+
+- **1, 2**: Setting - Global Pin Point
+- **3**: 선언 상태를 확인하고 정보를 업데이트할 수 있습니다.
+- **4**:
+    - 이름 변경: 사용자 지정 이름 변경
+    - 자세 변경: 현재 로봇 위치를 저장합니다.
+    - [Move]: 저장된 위치로 이동합니다.
+    - [Info]: 저장된 위치 데이터를 확인합니다.
+
+[그림: Relative 타입에서 Global Pin Point를 직접 입력한 Point 설정 창]
+
+- **1**: Type : Relative
+- **2**: Reference Point : Not In List
+
+Global Pin Point는 목록에 표시되지 않습니다. 따라서 직접 입력해야 합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/global_pin_point)에서 볼 수 있습니다.

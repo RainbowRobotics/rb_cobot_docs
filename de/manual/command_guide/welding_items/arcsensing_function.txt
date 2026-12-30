@@ -1,0 +1,185 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/welding_items/arcsensing_function
+
+# Funktion ArcSensing (Lichtbogensensorik)
+
+[Abbildung]
+
+[Abbildung]
+
+Arc Sensing erhält die Schweißqualität, indem Abweichungen durch falsch ausgerichtete Werkstücke oder ungenaues Teachen während des Schweißens anhand des Stroms des Schweißgeräts ausgeglichen werden.
+
+Arc Sensing gibt es in einer Richtung (unidirektional) und in mehreren Richtungen (multidirektional). In Verbindung mit Pendeln (Weaving) ist das multidirektionale Arc Sensing zu verwenden.
+
+[Abbildung]
+
+Beim unidirektionalen Arc Sensing können Sie den Durchschnitts- oder Sollwert des Signals am Analogeingang über einen bestimmten Zeitraum festlegen.
+
+Auf Basis der Eingangswerte lassen sich mit Parametern Richtung und Stärke der Korrektur einstellen.
+
+[Abbildung]
+
+Beim multidirektionalen Arc Sensing wird als Sollwert der Durchschnitt des Signals am Analogeingang über einen bestimmten Zeitraum festgelegt. Sie können einstellen, wie stark in Bewegungsrichtung des Roboters und in Pendelrichtung korrigiert wird, um dem Sollwert zu folgen.
+
+In den erweiterten Funktionen können Sie die Ansprechempfindlichkeit des Arc Sensing anpassen und gezielt Offsets hinzufügen.
+
+## 1. Einzelheiten
+
+### 1.1 Funktionsweise von Arc Sensing
+
+Arc Sensing korrigiert automatisch Höhe und Richtung des Mittelpunkts der Pendelbewegung anhand der Änderung des Lichtbogensignals (Strom/Spannung) des Schweißgeräts.
+
+[Abbildung: Symbol und Einstellungsfenster ArcSensing]
+
+Die gemessenen Strom-/Spannungswerte werden mit den RB-Parameterwerten verknüpft, um der Schweißbahn automatisch zu folgen.
+
+### 1.2 Voraussetzungen für die Verwendung
+
+[Abbildung: ① Einstellung Trapezoidal von Weaving2 und ② Brenner im Winkel von 45 Grad zum Werkstück]
+
+1. Arc Sensing kann nur im Modus „Weaving2 → Trapezoidal“ verwendet werden.
+2. Diese Funktion korrigiert die Links-/Rechts-Symmetrie in Weaving Direction. Daher muss der Brennerwinkel (TCP-Winkel) auf 45 Grad zum Werkstück eingestellt sein.
+
+[Abbildung: Brenner im falschen Winkel (links) und das zur Korrektur verwendete Element Advanced (rechts)]
+
+Tritt beim Teachen ein großer Winkelfehler oder Versatz auf, werden auch die Arc-Sensing-Daten auf Basis dieses Fehlers korrigiert und Arc Sensing kann ungenau sein. Korrigieren Sie dies in diesem Fall mit der Funktion Advanced.
+
+### 1.3 Grundeinstellungen und Filter
+
+[Abbildung: ① On/Off und ② Analog Input CH, T1, T2 und Filter im Einstellungsfenster Arc Sensing]
+
+**① On (Multi Direction)**
+
+Korrigiert sowohl die Drahtvorschubrichtung (Feeding Direction) als auch die seitliche Pendelrichtung (Weaving Direction).
+
+**② Analog Input CH, T1, T2, Filter**
+
+- **Analog Input CH**: Gibt den Analogkanal an, der das Signal Arc Voltage oder Arc Current vom Schweißgerät empfängt.
+- **T1(sec)**: Startzeit des Abschnitts, mit dem der Sollwert für die Drahtvorschubrichtung (Feeding Direction) festgelegt wird.
+- Direkt nach dem Zünden des Lichtbogens enthält die Stromänderung viel Rauschen. Im Allgemeinen empfehlen wir daher einen Zeitpunkt etwa 0.5~1.0 sec danach.
+- **T2(sec)**: Endzeit des Abschnitts, mit dem der Sollwert für die Drahtvorschubrichtung (Feeding Direction) festgelegt wird.
+- Der Sollwert für die Drahtvorschubrichtung (Feeding Direction) wird aus dem Durchschnittsstrom von T1 bis T2 festgelegt.
+- Ab diesem Zeitpunkt arbeitet Arc-Sensing.
+- Der Wert muss größer als T1 sein. Üblich ist ein Zeitpunkt mindestens einen Pendelzyklus nach T1. Wird kein Arc Sensing in Drahtvorschubrichtung (Feeding Direction) benötigt, können T1 und T2 sehr kleine Werte haben.
+- **Filter(Hz)**: Wert des Filters zum Entfernen von Rauschen aus dem Analogsignal.
+- Bei höherem Wert: Die Reaktion ist schnell, aber empfindlich.
+- Bei niedrigerem Wert: Die Reaktion ist langsam, aber stabil und gleichmäßig.
+
+### 1.4 Korrektur in Vorschubrichtung (Feeding Direction)
+
+Diese Werte korrigieren die Höhe des Drahts in Vorschubrichtung.
+
+[Abbildung: ③ Feeding Direction im Einstellungsfenster Arc Sensing]
+
+- **P gain**: Korrigiert proportional zur momentanen Abweichung der Lichtbogenspannung (Arc-Sollwert – Arc-Istwert). (Beginnen Sie im Allgemeinen bei 0.1 und erhöhen Sie schrittweise.)
+- Bei hohem Wert: Die Reaktion ist schnell, aber instabil.
+- Bei niedrigem Wert: Die Reaktion ist stabil, aber langsam.
+- Bei einem höheren P-Wert kann die Raupe seitlich schwanken. Erhöhen Sie den Wert daher langsam, um den richtigen Punkt zu finden.
+- **I gain**: Korrigiert die aufsummierte Abweichung. (Wir empfehlen, I gain nach dem Abstimmen von P gain in kleinen Schritten anzupassen und die Leistung zu prüfen. Im Allgemeinen genügt P gain allein.)
+- **Anti Wind Rate**: Begrenzt die Wirkung der Korrektur durch I gain.
+- **Max Deviation**: Maximale Korrektur, um die sich der Roboter innerhalb einer Periode bzw. eines Zyklus in Feeding Direction bewegen kann.
+
+### 1.5 Korrektur in seitlicher Richtung (Weaving Direction)
+
+Diese Parameter vergleichen die Arc-Werte an beiden Enden der Pendelbahn und berechnen daraus die Mittenposition.
+
+[Abbildung: ④ Weaving Direction im Einstellungsfenster Arc Sensing]
+
+- **P gain**: Gleiches Prinzip wie bei Feeding Direction.
+- **I gain**: Gleiches Prinzip wie bei Feeding Direction.
+- **Anti Wind Rate**: Gleiches Prinzip wie bei Feeding Direction.
+- **Max Deviation**: Maximale Korrektur, um die sich der Roboter auf einmal in seitlicher Pendelrichtung bewegen kann.
+
+### 1.6 Erweiterte Optionen (Advanced)
+
+[Abbildung: ⑤ Advanced im Einstellungsfenster Arc Sensing]
+
+- **Average Window**: Legt fest, wie die Werte des Arc Sensing gemittelt werden.
+- Full Period: Mittelt über die gesamte Pendelperiode. (Empfohlen)
+- Half Period: Mittelt nur über die halbe Pendelperiode.
+- **Weaving Direction Rate**: Steuert die Stärke der Richtungskorrektur bezogen auf die Symmetrie der Pendelperiode. (Ermitteln Sie geeignete Werte ab 0.01)
+- Diese Funktion korrigiert, indem der Spannungswert des symmetrischen Abschnitts in der Pendelperiode erhöht wird. Beträgt die Referenzspannung des symmetrischen Abschnitts zum Beispiel 5A, geben Sie je nach benötigter Korrektur einen erhöhten Spannungswert wie 6A ein.
+- **Weaving Direction Ref(A)**: Der Arc-Referenzwert für Arc Sensing. (Wird normalerweise nicht verwendet)
+- **Weighting Mode**: Gewichtet die auf der Pendelbahn gemessenen Stromwerte. An den Enden der Pendelbewegung (Richtungswechsel) tritt starkes Stromrauschen auf. Dieser Modus legt fest, wie stark der Strom in diesen Bereichen berücksichtigt wird.
+- Curve: Zur Minimierung des Rauschens an den Umkehrpunkten werden die Werte zu den Enden hin geringer gewichtet und die Daten des stabilen mittleren Abschnitts bevorzugt.
+- Linear: Berücksichtigt die Stromwerte linear, sodass auch das Rauschen an den Umkehrpunkten gleichermaßen eingeht.
+- None: Berücksichtigt alle Messwerte gleich.
+
+Beispiel 5012
+
+## 2. Schritt für Schritt: Arc-Sensing-Werte beim Schweißen abstimmen
+
+**Verwendete Funktionen:** Make › ArcSensing
+
+Wenden Sie die oben erklärten Punkte beim tatsächlichen Schweißen an. Bereiten Sie die Ausrüstung vor, ändern Sie die Werte einzeln und vergleichen Sie die Schweißergebnisse.
+
+### 2.1 Ausrüstung vorbereiten
+
+Diese Anleitung wurde in der folgenden Systemumgebung erstellt.
+
+[Abbildung: Kompakt-Schweißgerät (links), Hall-Sensor am Brenner (Mitte) und Nahaufnahme des Hall-Sensors (rechts)]
+
+Wie im linken Foto der obigen Abbildung wurde ein Schweißgerät verwendet, bei dem Stromquelle und Drahtvorschub in einer Einheit kombiniert sind. Grundlage ist das MIG-Schweißen, bei dem der Schweißbrenner der Pluspol (+) und das Werkstück der Minuspol (–) ist. Der Hall-Sensor ist daher in der im mittleren Foto gezeigten Richtung angebracht.
+
+[Abbildung: Verkabelung des Hall-Sensors (links, Mitte) und Analogeingangsklemmen der Steuerbox (rechts)]
+
+Der Analogeingang der Steuerbox der kollaborativen Roboter von Rainbow verwendet den Bereich 0~10V. Der Hall-Sensor wandelt daher den DC-Schweißstrom von 0~500A für den Eingang in eine analoge DC-Spannung von 0~10V um.
+
+[Abbildung: Element High Resolution ADC Mode auf dem Bildschirm System]
+
+Beim MIG-Schweißen wird mit Konstantspannung gearbeitet: Die Spannung bleibt konstant und der Strom ändert sich automatisch mit der Drahtvorschubgeschwindigkeit. Um den tatsächlichen Schweißzustand genau zu überwachen, muss der Strom schnell und präzise gemessen werden. Aktivieren Sie daher den hochauflösenden ADC-Modus.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+[Abbildung: Schweißergebnisse mit Arc Sensing AUS (links) und Arc Sensing EIN (rechts)]
+
+Vergleich Arc Sensing On / Off
+
+### 2.3 Filter und Parameter anpassen
+
+**Wenn nur Filter(Hz) geändert wird**
+
+[Abbildung: Schweißergebnisse mit Filter(Hz) 50 (links) und 30 (rechts)]
+
+**Parameter anpassen**
+
+Passen Sie die Arc-Sensing-Parameter an Leistung und Eigenschaften Ihres Schweißgeräts an.
+
+[Abbildung: Angepasste Arc-Sensing-Parameter (links) und Schweißergebnis (rechts)]
+
+### 2.4 Weaving Direction Rate vergleichen
+
+Weaving Direction Rate: Steuert die Stärke der Richtungskorrektur bezogen auf die Pendelbreite. (Wir empfehlen, geeignete Werte ab 0.01 einzugeben.)
+
+**0.1 (linkes Foto) / -0.01 (rechtes Foto)**
+
+[Abbildung: Schweißergebnisse mit Weaving Direction Rate 0.1 und -0.01]
+
+**0.01 (linkes Foto) / 0.02 (rechtes Foto)**
+
+[Abbildung: Schweißergebnisse mit Weaving Direction Rate 0.01 und 0.02]
+
+**Schweißergebnisse vergleichen**
+
+Arc Sensing wurde nicht angewendet, sondern nur „Weaving2 → Trapezoidal“ verwendet.
+
+[Abbildung: Schweißergebnis ohne Arc Sensing]
+
+Brennerposition bei Weaving Direction Rate 0 (links) und 0.02 (rechts).
+
+[Abbildung: Brennerposition mit Weaving Direction Rate 0 (links) und 0.02 (rechts)]
+
+Schweißergebnis bei Weaving Direction Rate 0.
+
+[Abbildung: Brennerposition (links) und Schweißergebnis (rechts) mit Weaving Direction Rate 0]
+
+Schweißergebnis bei Weaving Direction Rate 0.02.
+
+[Abbildung: Brennerposition (links) und Schweißergebnis (rechts) mit Weaving Direction Rate 0.02]
+
+Foto ohne Arc Sensing / Weaving Direction Rate: 0 / Weaving Direction Rate: 0.02 (von links)
+
+[Abbildung: Foto der Schweißergebnisse unter den drei Bedingungen nebeneinander]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/arc_sensing).

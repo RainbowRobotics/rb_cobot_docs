@@ -1,0 +1,342 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/script_items/example_2015_how_to_use_ui_script
+8.12.2 Example 2015. How to Use Ui Script
+
+# Example 2015. How to Use Ui Script
+
+**Features used:** User Script, Set-up › User Script Command, I/O 1
+
+## 1. Details
+
+### 1.1 What is User Script?
+
+[Figure: Cover of the RB UI Script manual]
+
+User Script can use the functions provided in the [Ui_Script] manual, or it can be written following the RB syntax.
+
+How to download the [UI_Script] manual is explained right below.
+
+### 1.2 Download the Ui Script manual
+
+1. On the official Rainbow Robotics website, click “Tech support” > “Cobot Tech Resource” at the top.
+
+[Figure: Selecting Cobot Tech Resources from Tech support in the top menu of the website]
+
+2. A new page with the technical resources for Rainbow Robotics collaborative robots opens. On that page, click “Download” at the top to go to the [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download#documents) page.
+
+[Figure: Download menu at the top of the technical resources page]
+
+3. Find ‘Ui Script’ in ‘Manuals & technical docs’ and download it.
+
+### 1.3 Where to enter User Script
+
+- You can use it in Set-up > System > User Script Command.
+- You can also use it in combination with Set-up > I/O 1.
+
+[Figure: User Script Command on the System screen of Set-up]
+
+Example 2015
+
+## 2. Try it: Run a script with a digital input
+
+Put a script in the User Script Command explained above, assign it to a digital input and run it. Follow three examples in turn: unit pulse output, calculation and running a program.
+
+### 2.1 Example 1: Output a unit pulse
+
+[Figure: Note icon of the program tree, the program syntax, and the unit pulse settings window of Digital Out]
+
+- Click the note icon in the Make tab to see the syntax with which the current RB program tree runs.
+- The example above outputs signal 2 as a unit pulse in Digital Out.
+- Click the note mark at the top of the program tree window (red box on the left of the figure above) to check how a unit pulse is written in RB.
+
+If you want to output Digital Out as a unit pulse, enter the RB syntax you checked with the note mark in Set-up > System > User Script Command.
+
+[Figure: Screen with the unit pulse output command entered in User Script Command 0]
+
+Assign the digital output entered in User Script Command 0 to Set-up > I/O 1 > D in 13.
+
+[Figure: Screen with Run User Script 0 assigned to Din 13 in I/O 1 (left) and the digital input/output state (right)]
+
+As a result, when Digital Input 13 becomes High, the Digital 2 signal assigned to User Script 0 becomes High as a unit pulse.
+
+### 2.2 Example 2: Put a calculation result in a variable
+
+Use a function from the [Ui_Script] manual and enter it in User Script Command 1.
+
+[Figure: Description of the square root function sqrt (left) and the screen with it entered in User Script Command 1 (right)]
+
+Assign User Script 1, written above, to Digital 14.
+
+To assign it, select User Script 1 in the function list and click set.
+
+[Figure: Screen with Run User Script 1 assigned to Din 14]
+
+When the assigned Digital 14 becomes High, the value entered in User Script Command 1 runs.
+
+[Figure: Screen with Din 14 turned on (left) and the notice window showing the value of my_result (right)]
+
+### 2.3 Example 3: Load and run a saved program
+
+Use a function from the [Ui_Script] manual and enter it in User Script Command 2.
+
+In User Script Command, enter strings with @, not “.
+
+[Figure: Description of the program_load_and_run function (left) and the screen with it entered in User Script Command 2 (right)]
+
+Assign User Script 2, written above, to Digital 15.
+
+To assign it, select User Script 2 in the function list and click set.
+
+[Figure: Screen with Run User Script 2 assigned to Din 15]
+
+When the assigned Digital 15 becomes High, the program named in User Script Command 2 is loaded and runs.
+
+[Figure: Screen in which Din 15 turns on and the program is loaded and runs]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ui_script).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/script_items/example_2021_input_data
+8.12.3 Example 2021. Input Data
+
+# Example 2021. Input Data
+
+**Features used:** Make › Variable, Script
+
+## 1. Details
+
+### 1.1 program_parameter() function
+
+[Figure: program_parameter() screen]
+[Figure: program_parameter() screen]
+
+When a program is run from outside through communication, the program_parameter function receives the input argument values. (You cannot enter characters in program_parameter, only numbers.)
+
+Example 2021
+
+## 2. Try it: Move the robot with externally sent values
+
+Receive six values sent when the program is run as an array, and use them as the joint angles of the robot.
+
+### 2.1 Connect the communication
+
+[Figure: program_parameter() example screen]
+
+Connect to the control box with Hercules for socket communication.
+
+When the RB control box operates as a server, port 5000 is always open.
+
+### 2.2 Create the program
+
+[Figure: program_parameter() example screen]
+
+1. Declare the variables.
+2. Receive the input arguments in the declared variables.
+3. Check the received input argument values.
+4. Apply the input argument values as variables and assign them to the Move command.
+
+[Figure: program_parameter() example screen]
+
+Enter the input argument values received in step 2 above in variable form by setting Point › Type: Variable.
+
+### 2.3 Run and check
+
+[Figure: Video]
+
+The input argument values (10,20,30,40,50,60) are assigned in order from input_data[0] to input_data[5], and the robot arm moves according to those values.
+
+→ program_run("name of the program to run", input argument values)
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_input_data).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/script_items/example_3017_count_up
+8.12.4 Example 3017. Count-Up
+
+# Example 3017. Count-Up
+
+**Features used:** UI Script › Assign, Script
+
+With count-up and the `to_str_int()` function, you can call several teaching points saved with the same naming rule in order.
+
+You do not have to register each teaching point in a Move command one by one, so programs with many points stay simple.
+
+## 1. Details
+
+### 1.1 How count-up works
+
+For example, suppose the following points are saved.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Each time the loop runs, the value of the count variable increases, and that number is added to the end of the point name.
+
+```text
+1st time: ppick_1
+2nd time: ppick_2
+3rd time: ppick_3
+4th time: ppick_4
+```
+
+### 1.2 Function that changes a number to a string
+
+This is the function in [UI_Script] used in this manual.
+
+It converts a number to a string so that you can use it.
+
+[Figure: Description of the to_str_int function, which changes a number to an integer string]
+
+### 1.3 Advantages of this function
+
+- You do not have to register many teaching points in Move commands one by one.
+- A repeated program structure can be made simple.
+- Even if the number of points changes, you only need to change the repeat count.
+- You can manage point names by a rule.
+
+### 1.4 Precautions
+
+- Teaching point names must be written with the same rule.
+- The number in the point name must match the value of the count variable.
+- All points called in the program must be created beforehand.
+- If a point name that does not exist is made, the move command may not run normally.
+- The to_str_int() function converts only the integer part of a number to a string.
+- If you do not enter the base string again inside the loop, the previous numbers may accumulate.
+
+Example 3017
+
+## 2. Try it: Move through four points in turn
+
+Use the method above to create a program that moves from ppick_1 to ppick_4 in order. See the finished program first, then look at it line by line.
+
+### 2.1 Finished program
+
+This is the example program used in this manual.
+
+Each time the loop runs, ppick_★ is run in order.
+
+[Figure: Program that moves from ppick_1 to ppick_4 in order]
+
+### 2.2 Prepare the loop
+
+**① Create the teaching points**
+
+Save the points to move to, using the same naming rule.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Make the front part of all the point names the same, and increase only the last number in order.
+
+**② Initialize the count variable**
+
+```text
+my_cnt = 1
+```
+
+The first point to call is `ppick_1`, so set the initial value of the count variable `my_cnt` to 1.
+
+**③ Set the repeat count**
+
+```text
+Repeat → 4 times
+```
+
+Set the repeat count to the number of points to call.
+
+This example uses 4 points in total, from `ppick_1` to `ppick_4`, so it repeats 4 times.
+
+### 2.3 Make the point name and move
+
+**④ Enter the base string of the point name**
+
+```text
+my_ppick = “ppick_”
+```
+
+Save `ppick_`, the common part of the teaching point names, in the string variable `my_ppick`.
+
+This command runs inside the loop, so the variable is reset in every repeat to the base string for making the point name.
+
+**⑤ Convert the count value to a string**
+
+```text
+my_ppick = my_ppick + to_str_int(my_cnt)
+```
+
+Convert the count variable `my_cnt` to a string with the `to_str_int()` function, then add it after the base string `ppick_`.
+
+The first repeat is processed as follows.
+
+```text
+my_ppick = “ppick_” + “1”
+```
+
+Result:
+
+```text
+my_ppick = “ppick_1”
+```
+
+**⑥ Apply the string to the point variable**
+
+```text
+my_pnt = my_ppick
+```
+
+Apply the point name saved in the string variable `my_ppick` to the Point variable `my_pnt`.
+
+In each repeat, the teaching point that `my_pnt` refers to changes as follows.
+
+```text
+1st time: my_pnt → ppick_1
+2nd time: my_pnt → ppick_2
+3rd time: my_pnt → ppick_3
+4th time: my_pnt → ppick_4
+```
+
+**⑦ Increase the count value**
+
+```text
+my_cnt ++
+```
+
+After making the current point name, increase the count value by 1.
+
+```text
+1→2→3→4
+```
+
+This way, the next repeat calls the teaching point with the next number.
+
+**⑧ Move to the point**
+
+```text
+Move L → my_pnt
+```
+
+The robot moves to the teaching point applied to the point variable `my_pnt`.
+
+When the loop has run 4 times, the robot has moved in the following order.
+
+```text
+ppick_1 → ppick_2 → ppick_3 → ppick_4
+```
+
+### 2.4 Whole order of execution
+
+Initialize the count variable → Run the loop → Enter the base string “ppick_” → Convert the count value to a string → Make the point name → Apply the name to the point variable → Move to that point → Increase the count value → Repeat
+
+This example is a program that calls the points taught in order from `ppick_1` to `ppick_4` by counting up.
+
+The count variable `my_cnt` is converted to a string with the `to_str_int()` function, then combined with the common point name `ppick_` to make the name of each point. The point name is applied to the point variable `my_pnt`, and each time the loop runs, the robot moves to the point with the next number.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_count_up).

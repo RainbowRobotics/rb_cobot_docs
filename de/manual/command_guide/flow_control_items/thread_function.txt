@@ -1,0 +1,108 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/thread_function
+
+# Funktion Thread
+
+[Abbildung]
+
+Erstellt einen eigenen Programmbaum namens „Thread“.
+
+Dieses Programm läuft parallel (gleichzeitig) zum Hauptprogramm. Im Thread können jedoch nur Funktionen verwendet werden, die den Roboter NICHT bewegen.
+
+Move, Point oder Circle können also nicht in den Thread eingefügt werden.
+
+[Abbildung]
+
+Wie oben gezeigt, wird der Thread parallel zum Hauptprogramm eingerichtet
+
+- Threads werden nicht automatisch wiederholt und enden mit dem Hauptprogramm, auch wenn der Thread noch nicht abgeschlossen ist. Um Befehle zu wiederholen, markieren Sie einen Befehl im Thread und drücken das Symbol Repeat.
+
+Für einen Thread, der sich jede Sekunde wiederholt, fügen Sie mit dem Symbol Thread einen Thread ein, darin ein Repeat und darin ein Wait von einer Sekunde.
+- Es werden höchstens 4 verschiedene Threads unterstützt.
+- Threads funktionieren nur im aktuell laufenden Programm. Verwendet ein mit Sub.P aufgerufenes Unterprogramm einen Thread, funktioniert dieser nicht richtig.
+
+Es gibt die folgenden Thread-Arten:
+
+- General Thread : Hält bei Pause durch den Benutzer, Alarm, Kollisionserkennung usw. an.
+- Non-Stop Thread : Hält nur bei Kollisionserkennung an.
+- Non-Stop Thread2 : Hält erst an, wenn das Programm mit Halt beendet wird.
+- Event General Thread : General Thread, der durch den Event-Thread-Aufruf im Hauptprogramm gestartet wird.
+- Event Non-Stop Thread : Non-Stop Thread, der durch den Event-Thread-Aufruf im Hauptprogramm gestartet wird.
+
+[Abbildung]
+
+Wie in der obigen Abbildung gezeigt, startet der Event-Thread, sobald im Hauptprogramm der Event-Thread-Aufruf ausgeführt wird.
+
+Die folgende Abbildung zeigt, wie Threads in ein Projekt eingefügt werden. Im Beispiel sind zwei Threads eingefügt.
+
+[Abbildung]
+
+WARNUNG
+
+- Für die Stabilität des Programms wird die Verwendung von Threads in mit Sub.P aufgerufenen Programmen nicht empfohlen.
+
+- Befehle wie Move oder Circle können nicht in einen Thread eingefügt werden.
+
+- Bei Pause oder Alarm werden Hauptprogramm und Thread angehalten. Endet das Hauptprogramm, endet auch der Thread, selbst wenn er noch nicht vollständig ausgeführt ist.
+
+## 1. Einzelheiten
+
+### 1.1 Thread und Event Thread Call
+
+[Abbildung: Position des Symbols Thread]
+
+[Abbildung: Fenster zur Auswahl von Thread oder Event Thread Call]
+
+Threads können in einem Programm auf zwei Arten verwendet werden.
+
+Die eine ist Thread, die andere Event Thread Call.
+
+Beide laufen parallel zum Hauptprogramm zwischen Begin und End.
+
+Ein Thread startet zusammen mit dem Hauptprogramm, ein Event Thread erst, wenn ihn das Hauptprogramm aufruft.
+
+In einem Programm können bis zu 4 Threads verwendet werden.
+
+Sie werden nach ihrer Verwendung wie folgt unterschieden.
+
+### 1.2 Arten nach Stoppverhalten
+
+1. Erstens die Art, die zusammen mit dem Programm anhält, wenn eine Kollision erkannt wird oder das Programm pausiert (General Thread).
+2. Zweitens die Art, die nur bei einer erkannten Kollision anhält (Non-Stop Thread).
+3. Drittens die Art, die unabhängig von Kollisionserkennung und Programmpause weiterläuft (Non-Stop Thread2).
+
+[Abbildung: Liste Type von Thread]
+
+### 1.3 Event-Thread aufrufen
+
+Ein Event General Thread startet, wenn er aufgerufen wird.
+
+Jeder Call Event Thread hat eine Nummer. Diese entspricht der Reihenfolge der Event General Threads.
+
+### 1.4 Befehle, die in einem Thread nicht verwendet werden können
+
+VORSICHT
+
+- Move-Befehle können in einem Thread nicht verwendet werden.
+Es wäre logisch nicht zulässig, in einem Thread ein Move zu befehlen, während im Hauptprogramm ein Move ausgeführt wird.
+
+[Abbildung: Fehlerfenster beim Einfügen eines Move in einen Thread]
+
+Beispiel 1018
+
+## 2. Schritt für Schritt: Thread parallel zum Hauptprogramm ausführen
+
+Führen Sie die oben erklärten Thread-Arten aus und prüfen Sie, wie sie zusammen mit dem Hauptprogramm laufen.
+
+### 2.1 Thread
+
+[Abbildung: Video Thread]
+
+### 2.2 General Thread
+
+[Abbildung: Video General Thread]
+
+### 2.3 Event Thread / Call Event Thread
+
+[Abbildung: Video Event Thread/Call Event Thread]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_thread).

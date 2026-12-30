@@ -1,0 +1,1318 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_variables_items/stop_state_and_inbox
+12.6.20~12.6.27 Stoppstatus und Inbox
+
+# Stoppstatus und Inbox
+
+## 12.6.20 SD_OP_STAT_COLLISION_OCCUR
+
+Variable, die anzeigt, ob eine externe Kollision erkannt wurde.
+
+- 0 = Leerlauf
+- 1 = Externe Kollision erkannt
+
+## 12.6.21 SD_OP_STAT_SOS_FLAG
+
+Variable, die anzeigt, ob ein Problem mit der Stromversorgung der Steuerbox, der Gelenksteuerung des Roboters oder ein anderes Problem aufgetreten ist.
+
+- 0 = Leerlauf
+
+## 12.6.22 SD_OP_STAT_SELF_COLLISION
+
+Variable, die während der Roboterbewegung den Zustand kurz vor einer Selbstkollision anzeigt.
+
+- 0 = Leerlauf
+- 1 = Eintritt in den Selbstkollisionsbereich
+
+## 12.6.23 SD_OP_STAT_ESTOP_OCCUR
+
+Variable, die anzeigt, ob sich Programm/Roboter im Pausenzustand befinden.
+
+- 0 = Leerlauf
+- 1 = Pausenzustand
+
+## 12.6.24 SD_OP_STAT_EMS_FLAG
+
+Diese Variable zeigt an, ob eine Singularität vorliegt (= der Regelalgorithmus des Roboters hat keine Lösung).
+
+- 0 = Leerlauf
+
+## 12.6.25 SD_DIGITAL_IN_CONFIG_\#
+
+SD_DIGITAL_IN_CONFIG_0
+
+SD_DIGITAL_IN_CONFIG_1
+
+Zeigt die Informationen der beiden Schutzhalt-Klemmen an. (Din 16/17)
+
+## 12.6.26 SD_INBOX_TRAP_FLAG_\#
+
+SD_INBOX_TRAP_FLAG_0
+
+SD_INBOX_TRAP_FLAG_1
+
+Variable, die prüft, ob ein bestimmter Teil des Roboters in einen bestimmten Bereich (Inbox) gelangt ist.
+
+## 12.6.27 SD_INBOX_CHECK_MODE_\#
+
+SD_INBOX_CHECK_MODE_0
+
+SD_INBOX_CHECK_MODE_1
+
+Modus der Inbox-Prüfung.
+
+- 0: Keine Prüfung
+- 1: Check Tool Flange Center (prüft, ob sich der TFC im Inbox-Bereich befindet)
+- 2: Check Tool Center Point (prüft, ob sich der TCP im Inbox-Bereich befindet)
+- 3: Check Tool Box (prüft, ob die am Ende des Roboterarms eingestellte virtuelle Box in den Inbox-Bereich gelangt ist)
+- 4: Check All (1,2,3)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_variables_items/socket_and_motion_info
+12.6.28~12.6.33 Socket- und Bewegungsinformationen
+
+# Socket- und Bewegungsinformationen
+
+## 12.6.28 SD_SOCK_IS_OPEN_\#
+
+SD_SOCK_IS_OPEN_0
+
+SD_SOCK_IS_OPEN_1
+
+SD_SOCK_IS_OPEN_2
+
+SD_SOCK_IS_OPEN_3
+
+SD_SOCK_IS_OPEN_4
+
+Variable, die anzeigt, ob der Socket mit der jeweiligen Nummer normal geöffnet und mit dem Server verbunden wurde.
+
+1 (true), wenn Erstellen und Verbinden normal erfolgt sind. **(# : 0 ~ 4)**
+
+## 12.6.29 SD_SOCK_LAST_READ_\#
+
+SD_SOCK_LAST_READ_0
+
+SD_SOCK_LAST_READ_1
+
+SD_SOCK_LAST_READ_2
+
+SD_SOCK_LAST_READ_3
+
+SD_SOCK_LAST_READ_4
+
+Variable, die anzeigt, ob die Lesefunktion mit dem Socket der jeweiligen Nummer normal ausgeführt wurde.
+
+1 (true), wenn normal gelesen wurde. **(# : 0 ~ 4)**
+
+## 12.6.30 SD_HAND_TOKTOK
+
+Variable, die anzeigt, ob von außen auf den Roboter geklopft wurde (tok tok).
+
+## 12.6.31 SD_FINISH_AT_EVENT
+
+Speichert, ob die Bewegung durch die FinishAt-Bedingung (Abbruch der Bewegung) beendet wurde.
+
+Wurde die Bewegung durch Erreichen des Zielpunkts beendet, ist diese Variable 0.
+
+Wurde die Bewegung durch Erfüllen der FinishAt-Bedingung beendet, ist diese Variable 1.
+
+## 12.6.32 SD_TCP_VEL_REF
+
+Sollgeschwindigkeit des TCP.
+
+## 12.6.33 SD_MOTION_TIME
+
+Variable, die die Zeit der einzelnen Bewegung speichert. Bei der nächsten Bewegung beginnt sie wieder bei 0.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_variables_items/power_and_run_state
+12.6.34~12.6.39 Leistung und Ausführungsstatus
+
+# Leistung und Ausführungsstatus
+
+## 12.6.34 SD_ARM_POWER
+
+Variable für die vom Roboter verwendete Leistung.
+
+## 12.6.35 SD_IS_TPU_CONNECT
+
+Variable, die anzeigt, ob die TPU (Teaching Pendant Unit, Tablet-PC) verbunden ist.
+
+## 12.6.36 SD_IS_RUN_IN_MAKE
+
+1 wird gespeichert, wenn die aktuelle Programmausführung auf der Seite Make erfolgt.
+
+## 12.6.37 SD_IS_RUN_IN_PLAY
+
+1 wird gespeichert, wenn die aktuelle Programmausführung auf der Seite Play erfolgt.
+
+## 12.6.38 SD_IS_INTENDED_STOP
+
+Zeigt an, ob das Programm absichtlich oder durch einen Notfall beendet wurde.
+
+## 12.6.39 SD_MOVE_INDEX
+
+Gibt bei fortlaufenden Bewegungen wie Move PB / ITPL an, welchen Punkt der Roboter gerade durchfährt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions
+12.7 Bewegungsfunktionen
+
+# Bewegungsfunktionen
+
+[Abbildung]
+
+Vordefinierte Bewegungsprimitive
+
+- Move J
+- Move L
+- Move JB
+- Move JB2
+- Move LB
+- Move PB
+- Move ITPL
+- Move PRO
+- Move XB
+- Move Circle
+
+Benutzergenerierte Echtzeitbewegung (RT)
+
+- Servo J
+- Servo L
+- Servo T
+- Speed J
+- Speed L
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/basic_moves_l_j_jl
+12.7.1~12.7.6 Grundbewegungen (L, J, JL)
+
+# Grundbewegungen (L, J, JL)
+
+## 12.7.1 move_finish_wait()
+
+Funktion, die wartet, bis die gerade ausgeführte Bewegung abgeschlossen ist.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Wartet, bis die Bewegung zu my_destination abgeschlossen ist.
+point my_destination = {100,200,300,0,0,0}
+move_l(my_destination, 20, 5, 0)
+move_finish_wait()
+```
+
+## 12.7.2 move_l(P, v, v, v=1)
+
+Funktion, die den TCP geradlinig zum Zielpunkt bewegt.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (𝒎𝒎/𝒔)
+
+v: Beschleunigung (𝒎𝒎/𝒔𝟐)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2= {100,150,100,0,90,0}
+
+move_l(my_point1, 20, 5)    # Bewegt sich mit Move L zu my_point1.
+move_l(my_point2, 20, 5)    # Bewegt sich mit Move L zu my_point2.
+```
+
+## 12.7.3 move_l_rel(P, v, v, v, v=1)
+
+Funktion, die den TCP geradlinig zum Zielpunkt bewegt.
+
+Der Zielpunkt wird als Wert relativ zum aktuellen TCP-Wert eingegeben.
+
+- Eingabe:
+
+P: Relativer Wert für Position und Orientierung.
+
+v: Geschwindigkeit (𝒎𝒎/𝒔)
+
+v: Beschleunigung (𝒎𝒎/𝒔𝟐)
+
+v: Bezugssystem des relativen P-Werts.
+
+- 0: Basiskoordinaten (global).
+- 1: Werkzeugkoordinaten (lokal).
+- 2: Benutzerkoordinaten 0
+- 3: Benutzerkoordinaten 1
+- 4: Benutzerkoordinaten 2
+
+    v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# TCP um (0,100,-200) bezogen auf die Basiskoordinaten bewegen (Geschwindigkeit/Beschleunigung = 300 / 400)
+move_l_rel(pnt[0,100,-200,0,0,0], 300, 400, 0)
+
+# TCP um 50 mm entlang der x-Achse der Benutzerkoordinaten 2 bewegen (Geschwindigkeit/Beschleunigung = 100 / 300)
+move_l_rel(pnt[50,0,0,0,0,0], 100, 300, 4)
+```
+
+## 12.7.4 move_j(J, v, v, v=1)
+
+Bewegt den Roboterarm auf die Ziel-Gelenkwinkel.
+
+- Eingabe:
+
+J: Ziel-Gelenkwinkel
+
+v: Geschwindigkeit (Einheit: 𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (Einheit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_j (jnt[0,0,90,0,90,0], 60, 80)   # Gelenkwinkel mit Geschwindigkeit/Beschleunigung = 60/80 auf (0,0,90,0,90,0) Grad bewegen.
+
+jnt my_joint_angle = {0,0,90,0,90,0}
+move_j (my_joint_angle, 60, 80)       # Gelenkwinkel mit Geschwindigkeit/Beschleunigung = 60/80 auf (0,0,90,0,90,0) Grad bewegen.
+```
+
+## 12.7.5 move_j_rel(J, v, v, v=1)
+
+Bewegt die Gelenke relativ zur aktuellen Pose.
+
+- Eingabe:
+
+J: Delta der Ziel-Gelenkwinkel
+
+v: Geschwindigkeit (Einheit: 𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (Einheit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Gelenke mit Geschwindigkeit/Beschleunigung = 60/80 relativ zur aktuellen Pose um (0,0,90,0,90,0) Grad bewegen
+move_j_rel (jnt[0,0,90,0,90,0], 60, 80)
+
+# Gelenke mit Geschwindigkeit/Beschleunigung = 60/80 relativ zur aktuellen Pose um (0,0,90,0,90,0) Grad bewegen
+jnt del_joint_angle = {0,0,90,0,90,0}
+move_j_rel (del_joint_angle, 60, 80)
+```
+
+## 12.7.6 move_jl(P, v, v, v=1)
+
+(Gelenkbewegung mit linearer Eingabe)
+
+Diese Funktion bewegt den Roboter nicht geradlinig, sondern nach der Methode move_j zum Zielpunkt.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (Einheit: 𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (Einheit: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2 = {100,150,100,0,90,0}
+
+move_jl(my_point1, 20, 5)   # Bewegt den TCP nach der Methode Move J zu „my_point1“.
+move_jl(my_point2, 20, 5)   # Bewegt den TCP nach der Methode Move J zu „my_point2“.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/pb_itpl_and_pro_moves
+12.7.7~12.7.15 PB-, ITPL- und PRO-Bewegungen
+
+# PB-, ITPL- und PRO-Bewegungen
+
+## 12.7.7 move_pb_clear()
+
+Initialisiert (löscht) die in Move PB verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_pb_clear()   # Initialisiert (löscht) die in Move PB verwendete Punktliste.
+```
+
+## 12.7.8 move_pb_add(P, v, v, v)
+
+Diese Funktion fügt die in Move PB verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Überschleifoption
+
+- 0 = Überschleifen nach Verhältnis.
+- 1 = Überschleifen nach Abstand.
+
+v: Überschleifwert (0 ~ 1 / Abstand (mm))
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# „my_point1“ mit Geschwindigkeit=50mm + 50% Überschleifoption zur Move-PB-Liste hinzufügen
+move_pb_add(my_point1, 50, 0, 0.5)
+
+# „my_point2“ mit Geschwindigkeit=100mm + 50mm Überschleifoption zur Move-PB-Liste hinzufügen
+move_pb_add(my_point2, 100, 1, 50)
+```
+
+## 12.7.9 move_pb_run(v, v, v=1)
+
+Diese Funktion führt Move PB mit den über move_pb_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐 )
+
+v: Orientierungsoption
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_pb_clear()                     # Move-PB-Liste löschen.
+move_pb_add(my_point1, 50, 0, 0.5)  # den gewünschten Punkt zur Liste hinzufügen (my_point1)
+move_pb_add(my_point2, 100, 1, 50)  # den gewünschten Punkt zur Liste hinzufügen (my_point2)
+
+move_pb_run(200, 1)                 # Bewegt sich mit den zuvor eingestellten Überschleifoptionen zu my_point2.
+                                    # Der Rotationswert bleibt dabei gleich wie an der Startposition.
+```
+
+## 12.7.10 move_itpl_clear()
+
+Initialisiert (löscht) die in Move ITPL verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_itpl_clear()   # Initialisiert (löscht) die in Move ITPL verwendete Punktliste.
+```
+
+## 12.7.11 move_itpl_add(P, v)
+
+Diese Funktion fügt die in Move ITPL verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose.
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# „my_point1“ mit Geschwindigkeit=50mm zur Move-ITPL-Liste hinzufügen
+move_itpl_add(my_point1, 50)
+
+# „my_point2“ mit Geschwindigkeit=100mm zur Move-ITPL-Liste hinzufügen
+move_itpl_add(my_point2, 100)
+```
+
+## 12.7.12 move_itpl_run(v, v, v=1)
+
+Diese Funktion führt Move ITPL mit den über move_itpl_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Beschleunigung
+
+v: Orientierungs-/Bewegungsoption
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+- 2 = Reserviert (N/A)
+- 3 = Smooth (ähnlich wie Intended, aber mit gleichmäßiger Änderung der Rotation)
+- 4 = Reserviert (N/A)
+- 5 = CA-Intended (CA-Modus Intended)
+- 6 = CA-Constant (CA-Modus Constant)
+- 7 = Reserviert (N/A)
+- 8 = CA-Smooth (CA-Modus Smooth)
+
+    CA: Combined-Arc-Modus
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_itpl_clear()               # Move-ITPL-Liste löschen
+
+move_itpl_add(my_point1, 50)    # „my_point1“ mit Geschwindigkeit = 50mm/s zur Move-ITPL-Liste hinzufügen
+move_itpl_add(my_point2, 100)   # „my_point2“ mit Geschwindigkeit = 100mm/s zur Move-ITPL-Liste hinzufügen
+
+move_itpl_run(200, 1)           # Bewegt sich mit einer Bewegung vom Typ move_itpl zu „my_point2“.
+                                # Dabei wird der vom Benutzer geteachte Rotationswert verwendet.
+```
+
+## 12.7.13 move_pro_clear()
+
+Initialisiert (löscht) die in Move Pro verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Initialisiert (löscht) die in Move Pro verwendete Punktliste.
+move_pro_clear()
+```
+
+## 12.7.14 move_pro_add(P, v, v, v)
+
+Diese Funktion fügt die in Move Pro verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Punkttyp
+
+- 0 = Linear
+- 1 = Corner (Kreis)
+- 2 = Blend(dist)
+- 3 = Blend (%)
+
+v: Überschleifwert (für Typ 2 und 3)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# „my_point1“ mit Geschwindigkeit=50mm als Linear-Wegpunkt zur Move-Pro-Liste hinzufügen
+move_pro_add(my_point1, 50, 0, 0)
+
+# „my_point2“ mit Geschwindigkeit=100mm als Circular-(Corner-)Wegpunkt zur Move-Pro-Liste hinzufügen
+move_pro_add(my_point2, 100, 1, 0)
+```
+
+## 12.7.15 move_pro_run(v, v, v=1)
+
+Diese Funktion führt Move Pro mit den über move_pro_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐 )
+
+v: Orientierungsoption
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# Move-Pro-Liste löschen.
+move_pro_clear()
+
+# den gewünschten Punkt zur Liste hinzufügen (my_point1) - Linear
+move_pro_add(my_point1, 50, 0, 0)
+
+# den gewünschten Punkt zur Liste hinzufügen (my_point2) - Circular (Corner)
+move_pro_add(my_point2, 100, 1, 0)
+
+# den gewünschten Punkt zur Liste hinzufügen - Linear
+move_pro_add(pnt[150, 0, 400,0,0,0], 100, 0, 0)
+
+move_pro_run(200, 0)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/xb_lc_and_lb_moves
+12.7.16~12.7.25 XB-, LC- und LB-Bewegungen
+
+# XB-, LC- und LB-Bewegungen
+
+## 12.7.16 move_xb_clear()
+
+Initialisiert (löscht) die in MoveXB (Überschleifen von L und J) verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Initialisiert (löscht) die in MoveXB verwendete Punktliste.
+move_xb_clear()
+```
+
+## 12.7.17 move_xb_add(P, v, v, v, v)
+
+Diese Funktion fügt die in MoveXB verwendeten Punkte zur Liste hinzu. (Bewegung vom Typ L)
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐)
+
+v: Überschleiftyp (0 = Überschleifen in %, 1 = Überschleifen in mm)
+
+v: Überschleifwert (je nach Überschleiftyp % oder mm)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+```
+
+## 12.7.18 move_xb_add(J, v, v, v, v)
+
+Diese Funktion fügt die in MoveXB verwendeten Punkte zur Liste hinzu. (Bewegung vom Typ J)
+
+- Eingabe:
+
+J: Ziel-Gelenkpose
+
+v: Geschwindigkeit (Einheit: %)
+
+v: Beschleunigung (Einheit: %)
+
+v: Überschleiftyp (0 = Überschleifen in %, 1 = Überschleifen in mm)
+
+v: Überschleifwert (je nach Überschleiftyp % oder mm)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+```
+
+## 12.7.19 move_xb_run(v, v=1)
+
+Diese Funktion führt MoveXB mit den über move_xb_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Option für das Überschleifen der Bahn
+
+- 0 = Überschleifen der Geschwindigkeit
+- 1 = Überschleifen der Position
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_xb_clear()
+
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+
+move_xb_run(0, 0)
+```
+
+## 12.7.20 move_lc_clear()
+
+Initialisiert (löscht) die in Move LC verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_lc_clear()   # Initialisiert (löscht) die in Move LC verwendete Punktliste.
+```
+
+## 12.7.21 move_lc_add(P, v, v)
+
+Diese Funktion fügt die in Move LC verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose.
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Eigenschaft (0 oder 1)
+
+- 0 = Durchfahren mit linearer Bewegung
+- 1 = Durchfahren mit Kreisbewegung
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_add(my_point1, 50, 1)   # „my_point1“ mit Geschwindigkeit 50mm/s zur Move-LC-Liste hinzufügen.
+move_lc_add(my_point2, 100, 0)  # „my_point2“ mit Geschwindigkeit 100mm/s zur Move-LC-Liste hinzufügen.
+```
+
+## 12.7.22 move_lc_run(v, v, v=1)
+
+Diese Funktion führt Move LC mit den über move_lc_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Beschleunigung
+
+v: Orientierungsoptionen
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+- 2 = Reserviert (N/A)
+- 3 = Smooth (ähnlich wie Intended, aber mit gleichmäßiger Änderung der Rotation)
+- 4 = Reserviert (N/A)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_clear()  # Move-LC-Liste löschen
+
+move_lc_add(my_point1, 50, 1)   # „my_point1“ zur Liste hinzufügen
+move_lc_add(my_point2, 100, 0)  # „my_point2“ zur Liste hinzufügen
+
+move_lc_run(200, 1)   # Bewegt sich mit Linear- und Kreisbewegung bis my_point2.
+                      # Als Rotationswert wird dabei der vom Benutzer geteachte Rotationswert verwendet.
+```
+
+## 12.7.23 move_lb_clear()
+
+Initialisiert (löscht) die in Move LB verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_lb_clear()   # Initialisiert (löscht) die in Move LB verwendete Punktliste.
+```
+
+## 12.7.24 move_lb_add(P, v)
+
+Diese Funktion fügt die in Move LB verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose.
+
+v: Überschleifabstand (Einheit (mm))
+
+**※ Anders als bei Move PB wird das Überschleifen nach Verhältnis nicht unterstützt.**
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_add(my_point1, 20)  # „my_point1“ zur Move-LB-Liste hinzufügen + Überschleifabstand = 20mm
+move_lb_add(my_point2, 20)  # „my_point2“ zur Move-LB-Liste hinzufügen + Überschleifabstand = 20mm
+```
+
+## 12.7.25 move_lb_run(v, v, v, v=1)
+
+Diese Funktion führt Move LB mit den über move_lb_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐)
+
+v: Orientierungsoptionen
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_clear()  # Move-LB-Liste löschen.
+
+move_lb_add(my_point1, 20)   # „my_point1“ zur Move-LB-Liste hinzufügen.
+move_lb_add(my_point2, 20)   # „my_point2“ zur Move-LB-Liste hinzufügen.
+
+move_lb_run(50, 20, 1)  # Bewegt sich mit der zuvor eingestellten Überschleifoption (Abstand 20mm) zu „my_point2“.
+                        # Der Rotationswert bleibt dabei gleich wie an der Startposition.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/circular_moves
+12.7.26~12.7.27 Kreisbewegungen
+
+# Kreisbewegungen
+
+## 12.7.26 move_c_points(P, P, v, v, v, v=1)
+
+Diese Funktion führt eine Bewegung auf einem Kreisbogen durch Zwischen- und Zielpunkt aus.
+
+- Eingabe:
+
+P: TCP-Pose des Zwischenpunkts
+
+P: TCP-Pose des Zielpunkts
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐)
+
+v: Orientierungsoptionen
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+- 2 = Radial (dreht den TCP entsprechend der Drehung des Kreises)
+- 3 = Smooth (ähnlich wie Intended, aber mit gleichmäßiger Änderung der Rotation)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,100,300,0,90,0}
+point my_point2 = {200,200,200,0,90,45}
+
+move_c_points(my_point, my_point2, 50, 10, 2)
+# Bewegt sich mit „my_point1“ als Zwischenpunkt auf einem Kreisbogen zu „my_point2“.
+# Bezogen auf den Drehmittelpunkt ändert sich auch die Orientierung des TCP.
+```
+
+## 12.7.27 move_c_axis(P, v, v, v, v, v, v, v, v=1)
+
+Diese Funktion führt eine Kreisbogenbewegung anhand von Drehmittelpunkt und Drehachse aus.
+
+- Eingabe:
+
+P: Drehmittelpunkt **(Einheit: mm)**
+
+v: x-Komponente des Drehachsenvektors
+
+v: y-Komponente des Drehachsenvektors
+
+v: z-Komponente des Drehachsenvektors
+
+v: Drehwinkel **(Einheit: deg)**
+
+v: Geschwindigkeit **(Einheit: 𝒎𝒎/𝒔)**
+
+v: Beschleunigung **(Einheit: 𝒎𝒎/𝒔𝟐)**
+
+v: Rotationsoptionen
+
+- 0 = Intended **(dreht genauso wie Constant unten.)**
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+- 2 = Radial (dreht den TCP entsprechend der Drehung des Kreises)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point = {200,200,200,0,0,0}
+
+move_c_axis(my_point, 1, 0, 0, 180, 50, 10, 2)
+# Dreht um 180 Grad um die x-Achse. Drehmittelpunkt ist „my_point“.
+# Bezogen auf den Drehmittelpunkt ändert sich auch die Orientierung des TCP.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/jb_and_jb2_moves
+12.7.28~12.7.33 JB- und JB2-Bewegungen
+
+# JB- und JB2-Bewegungen
+
+## 12.7.28 move_jb_clear()
+
+Initialisiert (löscht) die in Move JB verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_jb_clear()   # Initialisiert (löscht) die in Move JB verwendete Punktliste.
+```
+
+## 12.7.29 move_jb_add(J)
+
+Diese Funktion fügt die in Move JB verwendeten Gelenkwinkel zur Liste hinzu.
+
+- Eingabe:
+
+J: Ziel-Gelenkwinkel
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+move_jb_add(my_joint1)  # „my_joint1“ zur Move-JB-Liste hinzufügen.
+move_jb_add(my_joint2)  # „my_joint2“ zur Move-JB-Liste hinzufügen.
+```
+
+## 12.7.30 move_jb_run(v, v, v=1)
+
+Diese Funktion führt Move JB mit den über move_jb_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Geschwindigkeit (𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (𝒅𝒆𝒈/𝒔𝟐)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+move_jb_clear()         # Move-JB-Liste löschen.
+
+move_jb_add(my_joint1)  # „my_joint1“ zur Move-JB-Liste hinzufügen.
+move_jb_add(my_joint2)  # „my_joint2“ zur Move-JB-Liste hinzufügen.
+
+move_jb_run(50, 20)     # Fährt ohne Halt weich zu den zuvor eingestellten Gelenkwinkeln.
+```
+
+## 12.7.31 move_jb2_clear()
+
+Initialisiert (löscht) die in Move JB2 (zeitbasiertes Überschleifen) verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Initialisiert (löscht) die in Move JB2 verwendete Punktliste.
+move_jb2_clear()
+```
+
+## 12.7.32 move_jb2_add(J, v, v, 0, v)
+
+Diese Funktion fügt die in Move JB2 verwendeten Gelenkwinkel zur Liste hinzu.
+
+- Eingabe:
+
+J: Ziel-Gelenkwinkel
+
+v: Geschwindigkeit (𝒅𝒆𝒈/𝒔)
+
+v: Beschleunigung (𝒅𝒆𝒈/𝒔𝟐)
+
+0: dummy
+
+v: Überschleifrate (%)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+# „my_joint1“ zur Move-JB2-Liste hinzufügen. (mit 50% Überschleifrate)
+move_jb2_add(my_joint1, 60, 80, 0, 50)
+
+# „my_joint2“ zur Move-JB2-Liste hinzufügen. (mit 100% Überschleifrate)
+move_jb2_add(my_joint2, 90, 100, 0, 100)
+```
+
+## 12.7.33 move_jb2_run( v=1)
+
+Diese Funktion führt Move JB2 mit den über move_jb_add2 hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+# Move-JB2-Liste löschen.
+move_jb2_clear()
+
+# „my_joint1“ zur Move-JB2-Liste hinzufügen.
+move_jb2_add(my_joint1, 10, 20, 0, 100)
+# „my_joint2“ zur Move-JB2-Liste hinzufügen.
+move_jb2_add(my_joint2, 60, 80, 0, 80)
+
+# Fährt ohne Halt weich zu den zuvor eingestellten Gelenkwinkeln.
+move_jb2_run()
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog
+12.7.34~12.7.40 Servo, Speed und Jog
+
+# Servo, Speed und Jog
+
+## 12.7.34 Servo J
+
+move_servo_j(jnt[j0, j1, j2, j3, j4, j5], t1, t2, gain, alpha)
+
+- j0 ~ j5 : Gewünschter Gelenkwinkel in Grad (-360 ~ 360)
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.2)
+- gain : Folgerate der Geschwindigkeit (gain > 0)
+- alpha : Verstärkung des Tiefpassfilters. Je kleiner der Wert, desto weicher die Bewegung (0 < alpha < 1)
+
+## 12.7.35 Servo L
+
+move_servo_l(pnt[x, y, z, rx, ry, rz], t1, t2, gain, alpha)
+
+- x,y,z,rx,ry,rz : Gewünschte kartesische Pose in mm, deg (ZY'X''-Euler)
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.2)
+- gain : Folgerate der Geschwindigkeit (gain > 0)
+- alpha : Verstärkung des Tiefpassfilters. Je kleiner der Wert, desto weicher die Bewegung (0 < alpha < 1)
+
+## 12.7.36 Servo T
+
+move_servo_t(jnt[jt0, jt1, jt2, jt3, jt4, jt5], t1, t2, mode)
+
+- jt0 ~ jt5 : Drehmomentwerte in Nm
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.3)
+- mode :
+
+0 = Absolutmodus : Stellmoment = Eingabemoment
+
+1 = Relativmodus 1 : Stellmoment = Eingabemoment + Gewicht des Roboterarms
+
+2 = Relativmodus 2 : Stellmoment = Eingabemoment + Reibungskompensation 30%
+
+3 = Relativmodus 3 : Stellmoment = Eingabemoment + Gewicht des Roboterarms + Reibungskompensation 30%
+
+## 12.7.37 Speed J
+
+move_speed_j(jnt[dj0, dj1, dj2, dj3, dj4, dj5], t1, t2, gain, alpha)
+
+- dj0 ~ dj5 : Gewünschte Gelenkwinkelgeschwindigkeit in Grad/s (deg/s)
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.2)
+- gain : Folgerate der Geschwindigkeit (gain = 1)
+- alpha : Verstärkung des Tiefpassfilters. Je kleiner der Wert, desto weicher die Bewegung (0 < alpha < 1)
+
+## 12.7.38 Speed L
+
+move_speed_l(pnt[dx, dy, dz, drx, dry, drz], t1, t2, gain, alpha)
+
+- dx,dy,dz,drx,dry,drz : Gewünschte kartesische Geschwindigkeit in mm/s, deg/s (ZY'X''-Euler)
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.2)
+- gain : Folgerate der Geschwindigkeit (gain > 0)
+- alpha : Verstärkung des Tiefpassfilters. Je kleiner der Wert, desto weicher die Bewegung (0 < alpha < 1)
+
+## 12.7.39 Jog-L
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed)
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed, acc_rate, dec_rate)
+
+- Modus
+
+0: Stopp
+
+1: Globales Koordinatensystem
+
+2: Werkzeugkoordinatensystem
+
+3 ~ 5: Benutzerkoordinatensystem 0~2
+- Geschwindigkeit x,y,z
+
+Einheit mm/s (-250 ~ 250)
+- Geschwindigkeit rx,ry,rz
+
+Einheit deg/s (-45 ~ 45)
+- Beschleunigungs-/Verzögerungsrate
+
+Standardwert 1.0
+
+Bereich: 0~10.0
+
+Ein größerer Wert bedeutet schnellere, ein kleinerer Wert langsamere Beschleunigung/Verzögerung
+
+## 12.7.40 Jog-J
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed)
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed, acc_rate, dec_rate)
+
+- Modus
+
+0: Stopp
+
+1: Gelenk des Roboterarms
+
+2: Zusatzachse
+- Geschwindigkeit 0~5
+
+Einheit: deg/s (abhängig vom Geschwindigkeitsgrenzbereich der einzelnen Achsen)
+- Beschleunigungs-/Verzögerungsrate
+
+Standard 1.0
+
+Bereich: 0~10.0
+
+Bei großem Wert wird schneller, bei kleinem Wert langsamer beschleunigt/verzögert
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors
+12.8 Greifer und Sensoren
+
+# Greifer und Sensoren

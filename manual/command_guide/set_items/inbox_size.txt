@@ -1,0 +1,110 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/inbox_size
+
+# Inbox Size
+
+[Figure]
+
+Temporarily set the position and size of the Inbox. It has the same functionality as the Inbox settings in Setup-Inbox.
+
+## 1. Details
+
+**Features used:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Position and size of the Inbox
+
+You can set the position and size of the Inbox in two places, the Setup screen and the Set icon. Both provide the same function.
+
+**Setup - Inbox**
+
+[Figure: Inbox screen of Setup]
+
+Input panel for specifying the center point and size of the boxes of Inbox 0 and 1.
+
+The coordinate system is the same as the manufacturer's coordinate system (robot Base coordinate system).
+
+Saves the changes.
+
+**Make - Set - Inbox Size**
+
+[Figure: Inbox Size settings window of Set]
+
+[Figure: Set icon]
+
+Sets the position and size of the Inbox temporarily.
+
+This function is the same as the Inbox function set in Setup → Inbox.
+
+When the program ends, it returns to the saved default values.
+
+**Relationship between Setup and Set**
+
+[Figure: Inbox setting ① in Setup and Inbox Size setting ② in the program]
+
+① and ② have the same meaning. ① sets the position and size of the Inbox in Setup, and ② sets them in the program.
+
+### 1.2 Part to check (Mode)
+
+**Make - Set - Inbox**
+
+You can **enable the Inbox Checking function**.
+
+The Inbox Checking function checks whether a specific part of the robot is inside a **predefined area (the area set on the Setup screen or with the Set function)**.
+
+The parts of the robot that can be checked are as follows.
+
+[Figure: Inbox Checking mode selection window of Set]
+
+- Whether the center of the tool flange is inside the specified area
+- Whether the TCP is inside the specified area
+- Whether part of the gripper (tool box) is inside the specified area
+- All of the above
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Figure: SD_INBOX_CHECK_MODE value shown in the variable monitor]
+
+This variable shows the Inbox mode that is set when you use the Inbox function.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Use the check result
+
+**Use it as a variable**
+
+You can set the size and position of the box on the Inbox screen of Setup mode (or with the Set function).
+
+After enabling the Inbox Checking function, you can use the value in functions such as Script and If.
+
+Select “Shared Data” in 'Type'. Then, in “List”, you can use the variable **SD_INBOX_TRAP_FLAG_0** (Inbox 0) or **SD_INBOX_TRAP_FLAG_1** (Inbox 1).
+
+[Figure: Figure in which SD_INBOX_TRAP_FLAG_1 becomes TRUE when the robot tool is inside Inbox 1, and the screen for selecting this variable from List in the Script input helper]
+
+**Check it with a digital output (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Figure: Settings that assign the Inbox state to a digital output on the I/O screen]
+
+You can check the state of the Inbox through a digital output.
+
+Example 1016
+
+## 2. Try it: Turn on a digital output inside the Inbox
+
+Use all the settings above. In this program, the robot moves back and forth between two points. Digital output 0 turns on when it enters Inbox 0, and digital output 1 turns on when it enters Inbox 1.
+
+### 2.1 Create the program
+
+1. Put Set in the section before the program starts (PreProgram), and set the Mode of Inbox 0 and 1 to Check Tool Flange Center.
+2. Set the position and size of Inbox 0 and 1 with Inbox Size of Set.
+3. Put Move J in Repeat and create the 2 points between which the robot moves.
+4. Put If in the Repeat of a General Thread. If SD_INBOX_TRAP_FLAG_0 == true, output H to D.Out 0, otherwise L.
+5. In the same way, if SD_INBOX_TRAP_FLAG_1 == true, output H to D.Out 1, otherwise L.
+
+### 2.2 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).

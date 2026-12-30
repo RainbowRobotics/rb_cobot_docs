@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/arm-sag
+
+# Arm sinkt beim Ausschalten ab
+
+Der Roboterarm (ein Gelenk) sinkt beim Ausschalten ab. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Art des Ausschaltens
+
+Prüfen Sie, wie ausgeschaltet wurde.
+
+Jedes Gelenk hat eine mechanische Bremse, die die Achse bei Stromunterbrechung hält.
+
+### Wenn Sie die Steuerbox direkt ausgeschaltet oder den Not-Halt gedrückt haben
+
+Der Arm kann sich leicht bewegen, bis die Bremsen greifen.
+
+1. Drücken Sie oben rechts in der RB UI auf das Verbindungssymbol.
+
+[Abbildung: Drücken Sie oben rechts auf das Verbindungssymbol.]
+
+2. Drücken Sie Powerdown, um zuerst die Stromversorgung des Roboterarms auszuschalten. Sie hören, wie die Bremsen nacheinander greifen.
+
+[Abbildung: Durch Drücken von Powerdown werden die Gelenkbremsen verriegelt.]
+
+3. Halten Sie die Ein-/Aus-Taste an der Oberseite der Steuerbox mindestens 3 Sekunden gedrückt.
+
+[Abbildung: Halten Sie die Ein-/Aus-Taste an der Oberseite der Steuerbox mindestens 3 Sekunden gedrückt.]
+
+4. Schalten Sie den Netzschalter an der Unterseite der Steuerbox aus.
+
+[Abbildung: Schalten Sie den Netzschalter an der Unterseite der Steuerbox aus.]
+
+Zugehörige Handbuchseiten: [Betrieb des Roboters](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/start_user_guide_items/operating_the_robot), [Bremssystem](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/brake_system)
+
+### Wenn Sie mit einem Befehl eines externen Programms ausgeschaltet haben
+
+Die Ursache ist möglicherweise die Reihenfolge des Ausschaltens.
+
+1. Schalten Sie mit Powerdown in der RB UI aus.
+2. Sinkt der Arm beim Ausschalten über die UI nicht ab, prüfen Sie die Reihenfolge, in der das externe Programm ausschaltet.
+
+### Wenn Sie zuerst die Stromversorgung des Roboterarms in der RB UI ausgeschaltet haben
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Bewegung nach dem Absinken
+
+Sehen Sie nach, ob der Arm nach dem Absinken an seiner Position bleibt.
+
+### Wenn er sich ein wenig bewegt und sofort stehen bleibt
+
+Dies ist möglicherweise die Bewegung, bis die Bremsen greifen.
+
+1. Sie können den Roboter weiter verwenden, wenn sich die Positionen nicht verschieben.
+2. Sinkt der Arm immer stärker ab, beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn er stark absinkt oder immer weiter rutscht
+
+Die Bremsen müssen möglicherweise überprüft werden.
+
+Verwenden Sie den Roboter nicht weiter und halten Sie Personen vom Bereich unter dem Arm fern. Nehmen Sie aus sicherer Entfernung ein Video auf, auf dem das Absinken zu sehen und das Geräusch zu hören ist. Teilen Sie uns mit, ob sich geteachte Positionen verschoben haben, und geben Sie die Seriennummern an. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#arm-drop-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

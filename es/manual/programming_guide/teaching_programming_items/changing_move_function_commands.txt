@@ -1,0 +1,81 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/changing_move_function_commands
+
+# Cambio del atributo de movimiento de Move
+
+Al insertar por primera vez la función Move en el programa, esta se crea en el tree del programa, como en la siguiente figura. De forma predeterminada se crea con la opción Move J.
+
+[Figura]
+
+Para seleccionar otra de las opciones de Move descritas anteriormente, haga doble clic en el Move J creado; aparece la siguiente ventana emergente.
+
+[Figura]
+
+Al seleccionar y configurar el atributo/opción deseado, cambia el atributo de movimiento de Move.
+
+A continuación se muestra un ejemplo de programa en el que se enseñan movimientos con estas funciones.
+
+[Figura]
+
+| Move J, Move JB |
+| Como estos movimientos se basan en las articulaciones, en el elemento subordinado Point se configuran los ángulos de las articulaciones de la postura de destino. / ※ El brazo robótico consta de 6 articulaciones, por lo que en los Point subordinados de Move J y JB se configuran los valores de 6 articulaciones. |
+| Move L, Move PB (antes Move LB), Move JL, Move ITPL, Move Pro |
+| Como estos movimientos toman como referencia o destino valores del sistema de coordenadas cartesianas, en el elemento subordinado Point se configuran las coordenadas cartesianas del punto de destino o de paso. / ※ Las coordenadas cartesianas constan de 6 valores (x, y, z, Rx, Ry, Rz), por lo que en los puntos subordinados de Move L, PB, JL, ITPL y Pro se configuran 6 valores de coordenadas cartesianas. |
+
+## 1. Descripción detallada
+
+### 1.1 Finalizar un movimiento a mitad con Finish At
+
+<Finish At> se utiliza para terminar un movimiento según una condición determinada antes de que se complete el comando de movimiento.
+
+[Figura: Cambio del atributo de movimiento de Move]
+
+En la función [Point] hay un campo para introducir la función <Finish At>.
+
+Si este campo se deja vacío, la función <Finish At> no se utiliza; si se introduce una expresión condicional, la función <Finish At> se activa.
+
+**Si no se utiliza la función Finish At**
+
+(campo vacío)
+
+El movimiento termina al llegar al punto de destino configurado y, a continuación, se ejecuta el siguiente comando.
+
+[Figura: Cambio del atributo de movimiento de Move]
+
+**Si se utiliza la función Finish At**
+
+(se ha introducido una expresión condicional)
+
+Si se cumple la condición de Finish At, el movimiento termina aunque no se haya llegado al punto de destino y se ejecuta el siguiente comando.
+
+Si la condición no se cumple durante el movimiento, se llega con normalidad al punto de destino y se ejecuta el siguiente comando.
+
+[Figura: Cambio del atributo de movimiento de Move]
+
+**<Finish at>**
+
+Campo en el que se introduce la expresión condicional para utilizar la función <Finish At>.
+
+[Figura: Cambio del atributo de movimiento de Move]
+
+Pueden configurarse expresiones condicionales con diversos elementos, como entradas/salidas digitales y variables.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+**<Stopping time>**
+
+Configura el tiempo que tarda en terminar el movimiento cuando se produce el evento <Finish At>.
+
+Por ejemplo, si se introduce 0 segundos, el robot se detiene de inmediato (parada brusca).
+
+Ejemplo 1007
+
+## 2. Paso a paso: terminar el movimiento al recibir una señal
+
+Introduzca en Point la expresión condicional anterior, ejecute el programa y compruebe que el movimiento termina antes de llegar al punto de destino.
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_finishat).

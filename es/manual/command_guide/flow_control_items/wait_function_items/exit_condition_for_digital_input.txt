@@ -1,0 +1,15 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/wait_function_items/exit_condition_for_digital_input
+
+# Terminar la espera cuando la condición de entrada sea verdadera (Exit Condition(for Digital Input))
+
+[Figura]
+
+- Ej.) Cuando las condiciones de la ventana de entradas digitales son verdaderas, la espera se detiene y se ejecuta el siguiente comando.
+
+La función Time Out evita que el programa espere indefinidamente cuando la condición no puede llegar a ser verdadera.
+
+Transcurrido el tiempo introducido, se sale de la espera.
+
+En el operador lógico pueden utilizarse las condiciones And y Or.
+
+(En la figura anterior se utiliza la condición And, por lo que la espera se detiene y se ejecuta el siguiente comando cuando la entrada digital 0 está en High y la entrada digital 1 está en Low.)

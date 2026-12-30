@@ -1,0 +1,57 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_shift
+
+# Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)
+
+[Figura]
+
+Función que permite desplazar (Shift) temporalmente el origen del sistema de coordenadas del usuario.
+
+Configure el número del sistema de coordenadas del usuario que desea desplazar y la distancia de Shift, y seleccione respecto a qué sistema de coordenadas se aplicará esa distancia.
+
+Ejemplo 2018
+
+## 1. Paso a paso: desplazar el origen del sistema de coordenadas del usuario
+
+Hay dos formas de mover el sistema de coordenadas del usuario: temporalmente, solo mientras se ejecuta el programa, o de forma permanente, introduciendo los valores directamente en Setup. Practicaremos ambas en ese orden.
+
+**Función utilizada:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 1.1 Desplazamiento temporal: User Coordinate Shift
+
+[Figura: Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)]
+
+Esta función mueve temporalmente el origen del sistema de coordenadas del usuario.
+
+1. Seleccione el número del sistema de coordenadas del usuario que desea mover.
+2. Seleccione el sistema de coordenadas de referencia para la distancia de desplazamiento.
+3. Configure la distancia de desplazamiento.
+
+[Figura: Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)]
+
+En el programa de la izquierda de la figura anterior, "my_project_250917", el Move L n.º 1 y el Move L n.º 2 tienen el mismo punto. Sin embargo, al pasar por el recuadro rojo (User Coordinate Shift), el sistema de coordenadas del usuario n.º 0 del Move L n.º 2 se desplaza +100 en el eje Z respecto al sistema de coordenadas base.
+
+[Figura: Vídeo del movimiento]
+
+### 1.2 Desplazamiento permanente: introducción directa de las coordenadas
+
+[Figura: Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)]
+
+Esta función permite introducir directamente los valores del sistema de coordenadas del usuario.
+
+Es decir, se pueden especificar y aplicar los valores deseados sin enseñar el sistema de coordenadas del usuario.
+
+Por ejemplo, si desea mover el sistema de coordenadas del usuario n.º 0, ya configurado, solo en la dirección del eje Y, basta con introducir el offset Y deseado.
+
+Esta función se encuentra en Set-up › Inbox/Frame › User Coordinate.
+
+[Figura: Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift)]
+
+1. Seleccione el método 2.
+2. Seleccione el sistema de coordenadas del usuario que desea modificar.
+3. Introduzca los valores que desea establecer para el sistema de coordenadas del usuario.
+
+Con este procedimiento, pueden introducirse directamente los valores del sistema de coordenadas del usuario sin enseñarlo.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift).

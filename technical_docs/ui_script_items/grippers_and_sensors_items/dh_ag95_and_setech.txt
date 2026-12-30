@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/grippers_and_sensors_items/dh_ag95_and_setech
+
+# DH AG95 and SETECH
+
+## 12.8.24 gripper_dh_ag95_init(v)
+
+DH Robotics – AG95 gripper initialization.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_dh_ag95_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.25 gripper_dh_ag95_gripforce(v, v)
+
+DH Robotics – AG95 gripper grip-force setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Gripping force % (20 ~ 100 %)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_dh_ag95_gripforce(1, 30)
+# Set the gripping force limit of the gripper connected to the control box to 30%.
+```
+
+## 12.8.26 gripper_dh_ag95_openforce(v, v)
+
+DH Robotics – AG95 gripper open-force setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box. or USB
+
+v: Opening force % (20 ~ 100 %)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_dh_ag95_openforce(1, 70)
+# Set the opening force limit of the gripper connected to the control box to 70%.
+```
+
+## 12.8.27 gripper_dh_ag95_go(v, v)
+
+DH Robotics – AG95 gripper movement.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box. or USB
+
+v: Target position % (0 ~ 100 %)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_dh_ag95_go(1, 50)   # Move the gripper connected to the control box to the 50% position.
+```
+
+## 12.8.28 gripper_setech_cmd(v)
+
+Setech –NutRunner
+
+- Input :
+
+v: Command number
+
+- 0 = Stop
+- 1 = Reset
+- 2 = Quick Start
+- 3 = First stage
+- 4 = Second stage
+- 5 = Reverse
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_setech_cmd(#)
+```

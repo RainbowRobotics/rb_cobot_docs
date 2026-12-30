@@ -1,0 +1,44 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/script
+
+# Funktion Script (Skript)
+
+[Abbildung]
+
+Mit dieser Funktion können Sie eigene Skripte schreiben.
+
+Diese Skripte ermöglichen benutzerdefinierte Vorgänge und Berechnungen. Die Funktion Script erlaubt außerdem das Ersetzen und Zuweisen von Variablen. Es gibt zwei Modi: Einzeleingabe und Mehrfacheingabe.
+
+Fügen Sie die Funktion Script in den Programmbaum ein und klicken Sie darauf. Das folgende Popup-Fenster erscheint.
+
+[Abbildung]
+
+Hier können Sie das gewünschte Skript frei eingeben. Variablenberechnungen, Ersetzen und Zuweisen von Variablen lassen sich über die Tastatur frei eingeben.
+
+Wenn Sie mehrere Zeilen gleichzeitig verwenden möchten, nutzen Sie die Schaltfläche Add unten im Popup-Fenster.
+
+Wenn Sie als Modus die Mehrfacheingabe wählen, erscheint ein Popup-Fenster wie unten gezeigt.
+
+[Abbildung]
+
+Sie können mehrere Skripte ohne zusätzliche Schaltfläche verwenden.
+
+Das folgende Beispiel zeigt ein Programm mit einer Schleife (Repeat), die jede Sekunde ausgeführt wird. Bei jeder Wiederholung wird die Variable counter durch eine Zuweisung im Skript um 1 erhöht.
+
+[Abbildung]
+
+Im folgenden Beispiel fährt der Roboter mit der Funktion Move J in eine bestimmte Pose. Dieser Pose wird der Name start_point zugewiesen (mit der Funktion zum Benennen von Punkten).
+
+Danach wird mit einer Schleife (Repeat) viermal mit der Funktion Move L verfahren.
+
+- Move L verwendet hier die Funktion Relative Point, um relativ zum zuvor deklarierten start_point um delta_z in z-Richtung zu verfahren (siehe die Funktion für relative Punkte der linearen Bewegungen unter den Punktfunktionen).
+- Am Ende der Schleife wird der Wert delta_z mit der Funktion Script um 50 erhöht (die Variable delta_z wird zuvor im Programm mit der Funktion Assign deklariert).
+
+Insgesamt fährt der Roboter also mit Move J in die Anfangsposition, speichert diese als start_point und fährt dann in der Schleife mit Move L viermal jeweils 50mm nach unten.
+
+[Abbildung]
+
+VORSICHT
+
+- In der Funktion Script kann der Benutzer Skripte frei schreiben und ausführen.
+
+- Entspricht ein Skript nicht der Syntax, kann das Programm fehlerhaft arbeiten oder stoppen. Achten Sie bei dieser Funktion auf die richtige Syntax.

@@ -1,0 +1,32 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/if_else_if_else
+
+# If / else if / else
+
+'Condition' 항목에 [If]에서 판단할 조건을 입력합니다.
+
+조건문의 예시는 다음과 같습니다.
+
+[그림: If 설정 창의 Condition 입력란과 else if, else 추가 버튼]
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+추가적인 조건과 분기가 필요한 경우, [else if] 또는 [else]를 추가하여 설정할 수 있습니다.
+
+[그림: If, Else If, Else가 추가된 프로그램 트리]
+
+예제 1003
+
+## 1. 따라 하기: 변수 값에 따라 다르게 동작하기
+
+변수 cnt의 값에 따라 알람, 디버그, 디지털 출력 중 하나를 실행하는 프로그램입니다. 위에서 설명한 If, Else if, Else를 모두 사용합니다.
+
+[그림: If / else if / else 영상]
+
+cnt 값이 3일 때는 [Alarm]이 실행되고, cnt 값이 8일 때는 [Debug]가 실행됩니다.
+
+그 외의 경우에는 디지털 출력 신호를 전송합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_if)에서 볼 수 있습니다.

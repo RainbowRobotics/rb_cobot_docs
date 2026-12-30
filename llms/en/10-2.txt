@@ -1,0 +1,795 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/socket_serial
+10.5 Socket/Serial
+
+# Set-up (Socket/Serial)
+
+This is the section where you can configure the serial communication between the robot's tool and the control box.
+
+[Figure]
+
+1. You can assign a unique IP address to the control box.
+
+The default IP address of the control box is set to 10.0.2.7.
+
+When connecting the tablet PC wirelessly to the control box or using a LAN cable to connect a PC to the control box, ensure that the bandwidth of the IP address matches.
+
+For the Ping test, enter the IP address of the device connected to the control box and press the test button to check the connection status.
+2. - **High-speed External Script Mode** : While the usual control cycle for external script control is 10ms, the high-speed external script mode supports 1.8ms.
+
+- **Command Port(5000)** : This port is used when an external device sends commands to the control box during external script control (refer to Appendix E External Script Control API for more details).
+
+- **Data Port(5001)** : This port is used when an external device receives data from the control box (refer to the Data Structure for more details).
+
+- **Modbus Server Port(502)** : This port is used for Modbus communication.
+
+3. - **Tool Flange** : You can configure the communication speed, parity bit, and other settings for the RS485 on the tool flange side.
+
+- **Control Box** : You can configure the communication speed, parity bit, and other settings for the RS485 on the control box side.
+
+4. Save the modified settings.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/socket_serial_items/example_2023_friend_cobot_ip
+10.5.1 Example 2023. Friend Cobot IP
+
+# Example 2023. Friend Cobot IP
+
+**Features used:** Set-up › Socket/Serial › Friend Cobot IP
+
+Example 2023
+
+## 1. Try it: Share data between two control boxes
+
+Connect two control boxes directly with a cable, and read on one side a value changed on the other side.
+
+### 1.1 Connect the control boxes
+
+Connect the two control boxes directly with a LAN – LAN cable.
+
+[Figure: The LAN ports of the two control boxes connected with a cable]
+
+### 1.2 Set the IP addresses
+
+**Set-up → Socket/Serial → General**
+
+For Socket communication, set the two control boxes to the same IP range.
+
+[Figure: IP address settings of the Client (left) and Server (right) control boxes]
+
+**Set-up → Socket/Serial → Advanced**
+
+In the **Friend Cobot IP** item of the **Client** control box, enter the **IP address** of the **Server** control box.
+
+[Figure: Friend Cobot Link settings of the Client (left) and Server (right) control boxes]
+
+### 1.3 Read a Client value on the Server
+
+[Figure: Programs in which the Client (left) increases RB_1_DATA_8 and the Server (right) checks the value]
+
+**RB_1_DATA_**(0~9) are variables for saving the data of the **Client** side.
+
+In this example, the data of the **Client** control box is saved in the variable **RB_1_DATA**_8, and the control box acting as the **Server** reads the value.
+
+Ex) If the Client control box increases the value of RB_1_DATA_8 by 10 each time, you can check the increased value on the Server control box.
+
+[Figure: Video]
+
+### 1.4 Read a Server value on the Client
+
+[Figure: Programs in which the Client (left) checks the value and the Server (right) increases RB_0_DATA_9]
+
+**RB_0_DATA_**(0~9) are variables for saving the data of the **Server** side.
+
+In this example, the data of the **Server** control box is saved in the variable **RB_0_DATA**_9, and the control box acting as the **Client** reads the value.
+
+Ex) If the Server control box increases the value of RB_0_DATA_9 by 100 each time, you can check the increased value on the Client control box.
+
+[Figure: Video]
+
+Left video: RB control box **Client** / Right video: RB control box **Server** (100 is added each time on the Server and sent to the Client)
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_friend_cobot_ip).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/socket_serial_items/example_2001_tcp_socket
+10.5.2 Example 2001. TCP Socket
+
+# Example 2001. TCP Socket
+
+**Features used:** Socket, Script
+
+## 1. Details
+
+### 1.1 A look at the Socket function
+
+The [Socket] function is used to exchange data with another system over TCP/IP communication.
+
+The robot control box can operate as a server or a client in socket communication.
+
+The [Socket] icon is shown below.
+
+[Figure: Socket icon]
+
+Click the icon to insert the [Socket] function in the program tree as shown below.
+
+[Figure: Socket command inserted in the program tree]
+
+The [Socket] function has the following sub-options. You can use five socket handlers (0 ~ 4), which manage different connections.
+
+- Open
+- Close
+- Read String
+- Send String
+- Read ASCII Variable
+- Read ASCII Array
+
+### 1.2 Sub-options of Socket
+
+**Open**
+
+Opens the selected socket handler (0 ~ 4) and connects to the other server.
+
+To use this option, you must set the IP address and port number of the server you want to connect to.
+
+[Figure: Socket settings window with Type set to Open]
+
+If you enter 0.0.0.0 as the IP address, the socket handler operates as a socket **server** and opens a port with the number entered in Port.
+
+**Close**
+
+Ends communication with the other system and closes the socket handler.
+
+[Figure: Socket settings window with Type set to Close]
+
+**Read String**
+
+This function saves the ASCII string received through socket communication in the selected String variable.
+
+[Figure: Socket settings window with Type set to Read String]
+
+**Send String**
+
+This function sends the string you want to the other system through socket communication.
+
+You can type the string directly in the input box or send a predefined String variable.
+
+[Figure: Socket settings window with Type set to Send String]
+
+**Read ASCII Variable**
+
+If the string received through the socket is in number form, this function converts it to a number and saves it in the selected Variable.
+
+[Figure: Socket settings window with Type set to Read ASCII Variable]
+
+**Read ASCII Array**
+
+If the string received through the socket is in number array form, this function converts it to a number array and saves it in the selected Array variable.
+
+[Figure: Socket settings window with Type set to Read ASCII Array]
+
+### 1.3 Data format rules and system variables
+
+To use the Read ASCII Variable, ASCII Array and String options of [Socket], the data received from the other system must follow the format below.
+
+**Read ASCII Variable**
+
+If the received string consists of numbers only, you can read it with <Read ASCII Variable>.
+
+The converted number is saved in a **Variable**.
+
+- Ex) “123.456” => 123.456
+- Ex) “123.456s” : This string does not consist of numbers only, so it cannot be converted.
+
+**Read ASCII Array**
+
+If the received string is in number array form (“{#, #, #, #}”), you can read it as an array with <Read ASCII Array>. The converted number array is saved in an **Array** variable.
+
+- Ex) “{100, 200, 300}” => {100, 200, 300}
+- Ex) “{100, 200, 300s}” : This is not a pure number array form, so it cannot be converted.
+
+**System variables**
+
+RB Series provides default system variables for checking the socket status and the data coming in through the socket. The internal variables are listed below, and you can use them in Script Function or in functions that can access variables (Ex: If).
+
+- **SD_SOCK_IS_OPEN_#** (# is the socket number, 0 ~ 4)
+This variable stores whether the socket is open or connected to a server.
+After you open or connect a socket with <Socket-Open>, you can use ‘If (SD_SOCK_IS_OPEN_#)’ to check that the socket is connected (bound) normally.
+- **SD_SOCK_LAST_READ_#** (# is the socket number, 0 ~ 4)
+This variable stores the result of the last Read function, so you can check whether the Read function ran normally.
+For example, after using the ReadAsciiVariable option of the Socket function, you can use ‘If (SD_SOCK_LAST_READ_0)’ to check whether the last Read function ran normally. If no data was received from the server, the value of this variable is 0.
+
+Example 2001
+
+## 2. Try it: Exchange data as a client and as a server
+
+Create actual programs with the options and system variables explained above. First use the RB system as a client, then as a server.
+
+### 2.1 Use the RB system as a Socket Client
+
+**Create the program**
+
+[Figure: Client program that connects to a server and exchanges strings, with an explanation of each line]
+
+1. Connects to the server ‘192.168.200.50’ using port number 5555.
+2. Checks whether the socket is connected to the server normally. (True = connected, False = connection failed)
+3. Sends the string “Hello!!” to the server.
+4. Receives a string from the server, then saves it in the string variable **recv_str**.
+5. Checks that there is no problem with the reception, then shows the received string with the [Debug] function.
+The variable SD_SOCK_LAST_READ_# returns True if the Read function succeeds.
+
+**Set the socket commands**
+
+Set each socket command in the program as shown below.
+
+[Figure: Open, Send String and Read String commands of the program and their settings windows]
+
+**Run and check**
+
+[Figure: Video]
+
+### 2.2 Use the RB system as a Socket Server
+
+**Create the program**
+
+[Figure: Program that operates as a server and shows the received number, with an explanation of each line]
+
+1. If you enter 0.0.0.0 as the IP address, the RB system operates in server mode.
+2. In server mode, you can check whether a client is connected with the variable **SD_SOCK_IS_OPEN_#**.
+3. Sends the string “Hello client” to the client.
+4. Receives a number from the client, then saves it in the variable **recv_var**.
+5. Checks that there is no problem with the reception, then shows the received variable with the [Debug] function.
+The variable SD_SOCK_LAST_READ_# returns **True** if the Read function succeeds.
+
+**Set the socket commands**
+
+Set each socket command in the program as shown below.
+
+[Figure: Open, Send String and Read ASCII Variable commands of the program and their settings windows]
+
+**Run and check**
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_tcp_socket).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/socket_serial_items/example_3011_rs232
+10.5.3 Example 3011. RS232
+
+# Example 3011. RS232
+
+**Features used:** get_box_serial_str(), box_serial_write(), to_str()
+
+## 1. Details
+
+**Features used:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Functions that send and receive data
+
+[Figure: Program that receives a string and sends a number]
+
+You can send and receive data using UI Script.
+
+The "get_box_serial_str()" function receives ASCII data through the serial port on the box side.
+
+The ASCII data must follow the format below.
+
+:RBS(**data**)@
+
+Ex) When the data is "**1234**"
+
+ASCII data to send : ":RBS**1234**@"
+
+ASCII data received : "**1234**"
+
+The "box_serial_write()" function sends ASCII data through the serial port on the box side.
+
+### 1.2 Check the serial settings
+
+[Figure: Serial settings on the Socket/Serial screen of Setup]
+
+You can check and change the serial settings in Setup › Socket/Serial › Control Box.
+
+Example 3011
+
+## 2. Try it: Exchange strings over a serial connection
+
+Follow two examples that use the two functions above.
+
+### 2.1 Example 1: Receive a string and send a number
+
+In this program, the control box receives a string sent by an external device and sends a number that increases by one every second.
+
+[Figure: Example program that receives a string and sends a number]
+
+1. Use Assign to create the variable received_data for the received string and the number to send, cnt (initial value 0).
+2. Put a 1-second Wait in Repeat.
+3. Use Script to put the value received by get_box_serial_str() in received_data.
+4. Use Script with box_serial_write() to send cnt. The number is changed to a string with to_str().
+5. Use Script to increase cnt by 1.
+
+[Figure: Video]
+
+### 2.2 Example 2: Move the robot with received values
+
+[Figure: Data send/receive program explained in Example 2]
+
+You can send and receive data using UI Script.
+
+The "get_box_serial_str()" function receives ASCII data through the serial port on the box side.
+
+The ASCII data must follow the format below.
+
+:RBS(**data**)@
+
+Ex) When the data is "**1234**"
+
+ASCII data to send : ":RBS**1234**@"
+
+ASCII data received : "**1234**"
+
+The "box_serial_write()" function sends ASCII data through the serial port on the box side.
+
+The video below shows a program that receives six joint values with the same function and moves with Move J. If the number of values received is not six, an alarm appears.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_1
+10.6 I/O 1
+
+# Set-up (I/O 1)
+
+Here is where you can configure the functions of the GPIO ports on the control box.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_1_items/control_box_digital_input_function_definition
+10.6.1 Control Box Digital Input Function Definition
+
+# Control Box Digital Input Function Definition
+
+[Figure]
+
+1. Select the input port for which you want to change the function.
+2. - **R** : The function applied to the selected digital input port is activated when the digital input pulse is at the Rising Edge.
+
+- **H** : The function applied to the selected digital input port is activated when the digital input pulse is at the High State.
+
+- **F** : The function applied to the selected digital input port is activated when the digital input pulse is at the Falling Edge.
+
+- **L** : The function applied to the selected digital input port is activated when the digital input pulse is at the Low State.
+3. The functions applied to the 16 digital input ports are displayed.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_1_items/control_box_digital_output_function_definition
+10.6.2 Control Box Digital Output Function Definition
+
+# Control Box Digital Output Function Definition
+
+[Figure]
+
+1. Select the output port for which you want to change the function.
+2. - **R** : The function applied to the selected digital output port is activated when the digital output pulse is at the Rising Edge.
+
+- **H** : The function applied to the selected digital output port is activated when the digital output pulse is at the High State.
+
+- **F** : The function applied to the selected digital output port is activated when the digital output pulse is at the Falling Edge.
+
+- **L** : The function applied to the selected digital output port is activated when the digital output pulse is at the Low State.
+3. The functions applied to the 16 digital output ports are displayed.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_1_items/control_box_input_labels
+10.6.3 Control Box Input Labels
+
+# Control Box Input Labels
+
+[Figure]
+
+1. Enter the desired name.
+2. Select the input port for which you want to set the name.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_1_items/control_box_output_labels
+10.6.4 Control Box Output Labels
+
+# Control Box Output Labels
+
+[Figure]
+
+1. Enter the desired name.
+2. Select the output port for which you want to set the name.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_1_items/control_box_i_o_port_special_functions
+10.6.5 Control Box I/O Port Special Functions
+
+# Control Box I/O Port Special Functions
+
+For the full list and description of the special functions that can be set on the input ports (Din 0 to Din 15) and output ports (Dout 0 to Dout 15), see [10.16 Control Box Digital I/O Functions](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_1_items/example_5011_sick_sensor
+10.6.6 Example 5011. Sick Sensor
+
+# Example 5011. Sick Sensor
+
+**Features used:** Set-up › I/O1
+
+## 1. Details
+
+### 1.1 Sensor wiring (Pin Map)
+
+17-wire connection cable with open cable ends (voltage supply and local inputs/outputs, open ends, 17 wires)
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+### 1.2 Safety Designer settings
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Install Safety Designer, then run it.
+2. Select New project.
+3. Double-click Configuration in the red box at the bottom.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+To search for or connect the Sensor, you must supply DC power and connect the LAN cable of the Sensor to your PC.
+
+1. Select "Search".
+2. Double-click the "search icon" to find the SICK devices connected to the PC.
+3. Double-click the information of the found device in Device management.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Double-click the sensor in Device overview.
+2. A window opens in which you can set up the sensor, check its state and test it.
+3. You must log in to do further work.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Click the login icon.
+2. Enter the Password, then click Login.
+3. You can set the IP in Navigation → Network settings → Ethernet.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. If you click Application in Configuration, you can select whether the sensor is mounted on a fixed object or on a moving object such as mobile equipment.
+2. After changing the settings, click Transfer to Device to send the changed values to the device. Click Read from Device to load the settings saved in the device.
+
+### 1.3 Field settings
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Click Configuration → Fields to check what the sensor detects.
+2. You can add Field sets and Fields to set areas, and set the Field type for each area.
+3. You can set the shape and size of a Field with the icons provided.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. As in the example above, set the Field type, shape and size you want to use, then click Transfer to device to save the settings in the sensor.
+2. Until you Transfer the settings, the sensor works with the data saved earlier.
+
+### 1.4 Input/output settings
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Click Configuration → Input and outputs, local.
+2. To check the detailed settings of the functions assigned to the OSSD and other pins, click the icon of the function and see the settings window on the right. To wire signals other than the OSSD, you must use Uni-I/O.
+3. To use the function of each pin, drag the icon from the Outputs item with the mouse and place it in the empty area of that pin.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Click Configuration → Monitoring cases.
+2. If you move Field sets with the mouse, they are automatically placed at position 3.
+3. Assign the output functions you need, such as OSSD and Uni I/O, to the Field areas you set.
+
+In this example, redundant OSSD1 is set for the 0.25m Field and redundant OSSD2 (Uni-I/O 02, 03) is set for the 0.5m Field. Uni outputs 1 and 4 are assigned to the 0.75m and 1.0m Fields.
+
+Example 5011
+
+## 2. Try it: Stop the robot with a sensor signal
+
+When the sensor is set up, connect its signals to the robot. Set the robot to stop or slow down when the sensor detects a person or an object.
+
+[Figure: RB Set screen]
+
+1. Connect the OSSD or Uni signals configured in the SICK sensor to the Digital Input terminals you want to use, then set the function to use in the I/O1 menu. (Set up – I/O1 – Control Box Digital In Function Definition)
+2. Input functions with a Safety Sensor are generally assigned to functions such as Stop Program, Pause Program and speed change. They are used to limit the robot motion by stopping the robot or adjusting its speed when the sensor is triggered.
+3. You can also use the Thread function to check the detection state of the sensor at a set interval. (Thread example)
+
+[Figure: RB Set screen]
+
+1. Go to the I/O2 → Advanced Digital Input → Input Signal Debouncing menu.
+2. This function recognizes a Digital Input signal as an input only when it stays stable for the set time or longer. You can specify this holding time.
+3. For fault detection or an integrity check, OSSD signals contain pulses that periodically turn the signal OFF for a very short time (a few ms or less). Therefore, we recommend setting this value to about 5 ms.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/sick_sensor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_2
+10.7 I/O 2
+
+# Set-up (I/O 2)
+
+Setting I/O Values to Always Execute Before/After Program Start.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_2_items/pre_post_program_i_o
+10.7.1 Pre/Post Program I/O
+
+# Pre/Post Program I/O
+
+[Figure]
+
+1. Set I/O Outputs to Execute Before/After Program Start (Playback)
+
+- The ports set here will output the specified values as soon as the program starts.
+- The ports set here will output the specified values as soon as the program ends.
+2. **Control Box Side An.out** : You can set the voltage for analog output ports 0 to 3. The voltage can be set between 0V to 10V.
+3. **Tool Flange Side Voltage / D.out** : You can configure the digital output of the tool flange.
+
+Each port can be set to Bypass/0V/12V/24V.
+4. Save Settings.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_2_items/boot_up_output_action
+10.7.2 Boot-up Output/Action
+
+# Boot-up Output/Action
+
+[Figure]
+
+1. After the Control Box is first booted up, select the digital output options for the Control Box.
+
+The ports configured here will output the specified values immediately after the program ends.
+
+2. - Just after ControlBox Boot-Up: Select the User Script to run immediately after the Control Box boots up.
+
+- Just after Activation Done: Select the User Script to run immediately after the robot activate.
+
+- Just after Real-Mode: Select the User Script to run immediately after switching to Real Mode.
+
+3. Save the modified settings.
+
+Example 2022
+
+## 1. Try it: Automate everything from boot-up to program start
+
+If you connect one script to each of the three times above, you can make a program run just by turning on the power.
+
+**Features used:** Set-up › I/O 2 › Boot-Up Output/Action
+
+This section explains how to make the User Script you want run automatically right after the control box boots up, right after the robot is activated, and right after switching to Real-Mode.
+
+### 1.1 Select the script for each time
+
+On the Set-up › I/O 2 › Boot-Up Output/Action screen, select the User Script for each time.
+
+[Figure: Conditional Script Execution screen]
+
+1. **Just after Control Box Boot-Up**
+Select the User Script to run right after the control box boots up.
+2. **Just after Activation Done**
+Select the User Script to run right after the robot is activated.
+3. **Just after Real-Mode**
+Select the User Script to run right after switching from simulation mode to real mode.
+
+### 1.2 Assign the scripts to use
+
+These are the [UI_Script] examples used in this manual.
+
+[Figure: Descriptions of the pgmode real, mc jall init and program_load_and_run(s) functions]
+
+| UI_Script | Description |
+|---|---|
+| pgmode real | Switches the operation mode of the robot to 'Real-Robot'. |
+| mc jall init | Supplies DC power to the robot arm and activates it with servo on. |
+| program_load_and_run(s) | Loads a saved program and runs it. Enter the program file name with @, not ".
+Ex) program_load_and_run(@my_project@) |
+
+Assign the functions in the Set-up › System › User Script Command menu.
+
+[Figure: Conditional Script Execution screen]
+
+In the menu above, assign the function you want to a number from 0 to 9. In this example, they are assigned as follows.
+
+- 0 : mc jall init
+- 1 : pgmode real
+- 2 : program_load_and_run(@my_project_11@)
+
+### 1.3 Check the automatic order
+
+When the setup is complete, everything from boot-up to running the program is done automatically.
+
+[Figure: Conditional Script Execution screen]
+
+1. **Just after Control Box Boot-Up** (User Script 0 · mc jall init)
+When the control box has booted up, power is supplied to the robot arm automatically.
+2. **Just after Activation Done** (User Script 1 · pgmode real)
+When power is supplied to the robot arm, it switches to Real-Mode automatically.
+3. **Just after Real-Mode** (User Script 2 · program_load_and_run)
+After switching to Real-Mode, the program named "my_project_11" runs.
+
+### 1.4 Assign the run signal to a digital input
+
+CAUTION
+
+To run the Just after functions you set, you must assign I/O 1 › Conditional Script Exe Key.
+
+Assign I/O 1 › Conditional Script Exe Key.
+
+[Figure: Conditional Script Execution screen]
+
+1. **I/O 1 › Control Box Digital In Function Definition**
+Select H=Conditional Script Exe Key as the function to change.
+2. **Select Din**
+Assign the function to the port you wired. The port number does not have to match the User Script number.
+3. **Activate the signal**
+In this manual, the function is assigned to port Din 15. When Din 15 is active, everything from right after the control box boots up to running the program is performed.
+
+### 1.5 Run and check
+
+Check in the video how the program runs automatically after the control box is powered on.
+
+[Figure: Video]
+
+1. **Power on the control box**
+Turn on both the main AC switch and the Push switch, and keep the Din 15 signal on.
+2. **Activate the robot arm**
+DC power is supplied to the robot arm, and it is activated with servo on.
+3. **Switch to Real-Mode**
+Right after the robot arm is activated, it switches to Real-Mode automatically.
+4. **Run the program**
+The program named "the file you set" runs automatically.
+
+When the power is turned on, activation → switching to Real-Mode → running the program are done automatically.
+
+[WARNING]
+When you run the example in this manual, the robot arm moves at the **maximum speed** of the speed control bar.
+The program **runs immediately** even if the robot is not at the home position, which **may be dangerous**, so be sure to check that the area around the robot is safe before running it.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_boot_up).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_2_items/tool_i_o_specialfunction
+10.7.3 Tool I/O SpecialFunction
+
+# Tool I/O SpecialFunction
+
+[Figure]
+
+1. Assign the desired functions to Tool Out 0 and 1.
+2. Assign the desired functions to Tool Inputs 0 through 5.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/inbox_frame
+10.8 Inbox/Frame
+
+# Set-up (Inbox/Frame)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/inbox_frame_items/inbox
+10.8.1 Inbox
+
+# Inbox
+
+This section is for configuring the size and position of the Inbox for its usage.
+
+[Figure]
+
+1. Displays the Position Information of the Inbox. The position of the Inbox is set based on the robot arm base’s coordinate system as the origin.
+2. Set the Center Point and Width for Inbox 0 and Inbox 1. The orientation of the Inbox cannot be set.
+
+The reference coordinate system for the settings is the manufacturer’s base coordinate system.
+3. Save the Modified Settings.
+
+## 1. Details
+
+**Features used:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Position and size of the Inbox
+
+You can set the position and size of the Inbox in two places, the Setup screen and the Set icon. Both provide the same function.
+
+**Setup - Inbox**
+
+[Figure: Inbox screen of Setup]
+
+Input panel for specifying the center point and size of the boxes of Inbox 0 and 1.
+
+The coordinate system is the same as the manufacturer's coordinate system (robot Base coordinate system).
+
+Saves the changes.
+
+**Make - Set - Inbox Size**
+
+[Figure: Inbox Size settings window of Set]
+
+[Figure: Set icon]
+
+Sets the position and size of the Inbox temporarily.
+
+This function is the same as the Inbox function set in Setup → Inbox.
+
+When the program ends, it returns to the saved default values.
+
+**Relationship between Setup and Set**
+
+[Figure: Inbox setting ① in Setup and Inbox Size setting ② in the program]
+
+① and ② have the same meaning. ① sets the position and size of the Inbox in Setup, and ② sets them in the program.
+
+### 1.2 Part to check (Mode)
+
+**Make - Set - Inbox**
+
+You can **enable the Inbox Checking function**.
+
+The Inbox Checking function checks whether a specific part of the robot is inside a **predefined area (the area set on the Setup screen or with the Set function)**.
+
+The parts of the robot that can be checked are as follows.
+
+[Figure: Inbox Checking mode selection window of Set]
+
+- Whether the center of the tool flange is inside the specified area
+- Whether the TCP is inside the specified area
+- Whether part of the gripper (tool box) is inside the specified area
+- All of the above
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Figure: SD_INBOX_CHECK_MODE value shown in the variable monitor]
+
+This variable shows the Inbox mode that is set when you use the Inbox function.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Use the check result
+
+**Use it as a variable**
+
+You can set the size and position of the box on the Inbox screen of Setup mode (or with the Set function).
+
+After enabling the Inbox Checking function, you can use the value in functions such as Script and If.
+
+Select “Shared Data” in 'Type'. Then, in “List”, you can use the variable **SD_INBOX_TRAP_FLAG_0** (Inbox 0) or **SD_INBOX_TRAP_FLAG_1** (Inbox 1).
+
+[Figure: Figure in which SD_INBOX_TRAP_FLAG_1 becomes TRUE when the robot tool is inside Inbox 1, and the screen for selecting this variable from List in the Script input helper]
+
+**Check it with a digital output (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Figure: Settings that assign the Inbox state to a digital output on the I/O screen]
+
+You can check the state of the Inbox through a digital output.
+
+Example 1016
+
+## 2. Try it: Turn on a digital output inside the Inbox
+
+Use all the settings above. In this program, the robot moves back and forth between two points. Digital output 0 turns on when it enters Inbox 0, and digital output 1 turns on when it enters Inbox 1.
+
+### 2.1 Create the program
+
+1. Put Set in the section before the program starts (PreProgram), and set the Mode of Inbox 0 and 1 to Check Tool Flange Center.
+2. Set the position and size of Inbox 0 and 1 with Inbox Size of Set.
+3. Put Move J in Repeat and create the 2 points between which the robot moves.
+4. Put If in the Repeat of a General Thread. If SD_INBOX_TRAP_FLAG_0 == true, output H to D.Out 0, otherwise L.
+5. In the same way, if SD_INBOX_TRAP_FLAG_1 == true, output H to D.Out 1, otherwise L.
+
+### 2.2 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).

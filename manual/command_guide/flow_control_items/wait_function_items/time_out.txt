@@ -1,0 +1,27 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/time_out
+
+# Time out
+
+Select the 'Wait (Exit Condition)' or 'Wait (Holding Condition)' mode.
+
+[Figure: Time Out window]
+
+If you enable Timeout, you can limit the maximum waiting time regardless of whether the condition is true or false.
+
+[Figure: Example Wait program with Time Out applied]
+
+Waits until digital input 3 becomes High.
+
+If the signal does not change to High, it stops waiting after 5 seconds.
+
+Example 1001
+
+## 1. Try it: Show an alarm after 5 seconds
+
+Set the Time out explained above to 5 seconds, and check what happens when the time passes without the condition being met.
+
+[Figure: Time out video]
+
+You can see that the waiting ends when the set waiting time (5 seconds) is exceeded, and an alarm window pops up.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_wait).

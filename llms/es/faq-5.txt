@@ -1,0 +1,580 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-control
+Control desde un dispositivo externo (PLC, etc.)
+
+# Control desde un dispositivo externo (PLC, etc.)
+
+Cómo controlar el robot o cargar programas desde un dispositivo externo, como un PLC.
+
+## Elección del método de control
+
+Mediante comunicación por socket TCP/IP o Modbus TCP es posible cargar y ejecutar programas y comprobar el estado desde el exterior.
+
+### Si desea ejecutar programas y comprobar el estado con un PLC
+
+Los programas pueden ejecutarse mediante Modbus TCP.
+
+PRECAUCIÓN
+
+En las direcciones 100~109 debe escribirse un valor igual a la propia dirección. Para volver a enviar el mismo comando, escriba antes un valor distinto. El robot puede moverse; compruebe primero que la zona circundante sea segura.
+
+1. Configure el PLC como cliente (Master). El robot es el servidor (Slave).
+
+[Figura: Como en la figura inferior, el robot es el servidor (Slave) y el PLC es el cliente (Master).]
+
+2. Configure la IP de la caja de control como IP y 502 como puerto.
+
+[Figura: Ejemplo de configuración del programa cliente. Introduzca la IP de la caja de control como IP y 502 como puerto.]
+
+3. Escriba en la dirección 107 para activar el brazo robótico y en la 108 para cambiar al modo real.
+
+4. La dirección 106 carga el programa predeterminado, la 100 lo ejecuta una vez, la 101 lo ejecuta de forma repetida y la 103 lo detiene.
+
+5. Lea las direcciones 50 (activación), 51 (modo real) y 58 (en ejecución) para comprobar el estado.
+
+Manuales relacionados: [Ejecución de programas por Modbus](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/execute_modbus_comm), [Servidor Modbus y tabla de direcciones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server)
+
+Si no hay comunicación, consulte [Sin comunicación con equipos externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm).
+
+### Si desea intercambiar datos con el programa del robot
+
+Los datos pueden intercambiarse mediante un socket TCP/IP.
+
+1. El robot puede ser tanto servidor como cliente. Decídalo en función del otro equipo.
+
+[Figura: Intercambio de datos entre el programa del robot y el otro equipo]
+
+2. Añada la función Socket al programa del robot y configure la IP y el puerto. No pueden utilizarse los puertos inferiores a 1000 ni los puertos 2000, 2001, 5000 y 5001.
+
+3. Cree el programa de modo que la siguiente acción se decida según la cadena o el número recibido.
+
+Manuales relacionados: [Conceptos básicos de la comunicación por socket](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/socket_communication)
+
+Si no hay comunicación, consulte [Sin comunicación con equipos externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm).
+
+### Si desea mover el robot con un programa propio
+
+Los comandos pueden enviarse mediante scripts externos.
+
+1. Envíe los comandos desde su programa al puerto 5000 de la caja de control y reciba el estado del robot por el puerto 5001.
+
+[Figura: Envío de comandos al robot desde un programa propio]
+
+2. Puede utilizar cualquier lenguaje, como C++, C# o Python; basta con enviar cadenas que cumplan la sintaxis.
+
+3. Al enviar comandos de movimiento consecutivos, compruebe que el movimiento anterior haya terminado antes de enviar el siguiente. Si lo envía antes, puede producirse un error o detenerse el robot.
+
+Manuales relacionados: [API de control por script externo](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/ext_script_api), [Conceptos básicos de la comunicación por socket](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/socket_communication)
+
+Si no hay comunicación, consulte [Sin comunicación con equipos externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm).
+
+### Si desea utilizar una comunicación propia del fabricante (S7, FINS, MC, XGT)
+
+En la comunicación propia del fabricante, el servidor es el PLC.
+
+1. Pueden utilizarse los protocolos S7 de Siemens, FINS de Omron, MC (1E, 3E Binary) de Mitsubishi y XGT de LS ELECTRIC.
+2. En este método, el PLC es el servidor y el robot es el cliente.
+3. La configuración de cada modelo se consulta en la guía de conexión de comunicación con PLC. El menú de ejemplos también contiene ejemplos de comunicación (serie 2000).
+
+Manuales relacionados: [Conexión de comunicación con PLC/HMI](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/plc_connectivity)
+
+Si no hay comunicación, consulte [Sin comunicación con equipos externos](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#plc-howto-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/external-comm
+Sin comunicación con equipos externos
+
+# Sin comunicación con equipos externos
+
+No hay comunicación con equipos externos como un PLC o un PC. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Cable de comunicación e indicadores de los puertos LAN
+
+Observe si el cable de comunicación está conectado tanto a la caja de control como al equipo externo y si están encendidos los indicadores de los puertos LAN.
+
+### Si los indicadores están apagados o solo se enciende uno de los lados
+
+Es posible que el cable LAN no esté bien conectado.
+
+1. Desconecte el cable LAN del lado de la caja de control y del otro lado y vuelva a insertarlo hasta oír un clic.
+
+[Figura: Conecte directamente el puerto LAN del router con el puerto LAN de la caja de control.]
+
+2. Compruebe que se enciendan los indicadores de los puertos LAN de ambos lados. Si alguno está apagado, es posible que el cable no esté conectado.
+
+3. Compruebe que el cable no esté doblado ni aplastado y que las pestañas no estén rotas.
+
+4. Pruebe con otro puerto del router o del concentrador y, si sigue igual, cambie el cable LAN por otro.
+
+### Si la conexión es por cable RS232/485
+
+Compruebe el cableado de la comunicación serie.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Compruebe que no estén invertidas las dos líneas de señal (A, B) en RS485, ni las líneas de transmisión (TX) y recepción (RX) en RS232.
+
+3. Compruebe que no haya hilos sueltos ni tornillos flojos en los terminales.
+
+[Figura: Disposición de los terminales de la caja de control]
+
+4. Compruebe que los GND de ambos equipos estén conectados.
+
+5. Compruebe que los ajustes de ambos equipos, como la velocidad de comunicación (Baud rate), sean iguales.
+
+### Si los indicadores están encendidos
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Respuesta al Ping
+
+Envíe un Ping desde el equipo externo a la IP de la caja de control y compruebe si responde.
+
+En Windows, escriba "ping IP de la caja de control" en el símbolo del sistema. También puede comprobarlo con Ping Test en Setup > Socket/Serial.
+
+### Si no responde
+
+Es posible que la red no esté conectada.
+
+1. Compruebe la IP de la caja de control en Setup > Socket/Serial. La IP inicial es 10.0.2.7.
+
+[Figura: Compruebe la IP de la caja de control en Setup > Socket/Serial.]
+
+2. Haga que los tres primeros números de la IP de ambos equipos sean iguales.
+
+[Figura: Configure los tres primeros números igual que en el router y el último de modo que no se repita.]
+
+3. Envíe de nuevo un Ping para comprobarlo.
+
+### Si responde
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Método de comunicación
+
+Aplique la solución que corresponda al método de comunicación utilizado.
+
+### Si utiliza Modbus TCP
+
+Es posible que no coincidan los roles de servidor y cliente, el puerto o las direcciones.
+
+1. Configure el PLC como cliente (Master). El robot es el servidor (Slave).
+
+[Figura: Como en la figura inferior, el robot es el servidor (Slave) y el PLC es el cliente (Master).]
+
+2. Configure la IP de la caja de control como IP y 502 como puerto.
+
+[Figura: Ejemplo de configuración del programa cliente. Introduzca la IP de la caja de control como IP y 502 como puerto.]
+
+3. Compare las direcciones de lectura y escritura con la tabla de direcciones del manual.
+
+Manuales relacionados: [Servidor Modbus y tabla de direcciones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server)
+
+### Si utiliza otro método (MC, XGT, S7, ProfiNet, etc.)
+
+Es necesario comprobar la configuración propia de cada método de comunicación.
+
+Indique el fabricante y el modelo del PLC, el método de comunicación y la configuración de la conexión. El menú de ejemplos del manual contiene ejemplos de cada método. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si utiliza sockets o scripts de control externo
+
+Continúe con la comprobación 4.
+
+## Comprobación 4. Estado de ejecución del programa en la tablet
+
+Compruebe si hay un programa en ejecución en la tablet.
+
+### Si está en ejecución
+
+El programa de enseñanza y el control externo no pueden utilizarse al mismo tiempo.
+
+1. Detenga el programa en la tablet.
+2. Vuelva a enviar el comando desde el equipo externo.
+
+### Si no está en ejecución
+
+Continúe con la comprobación 5.
+
+## Comprobación 5. Alcance de los comandos que no funcionan
+
+Compruebe si solo fallan algunos comandos o si fallan todos.
+
+### Si solo fallan algunos comandos
+
+Es posible que la versión de la caja de control no admita esos comandos.
+
+1. Compruebe la versión del software en la pantalla principal de la RB UI.
+
+[Figura: Indicación de versiones en la pantalla principal. System es la versión de la caja de control y UI, la de la aplicación.]
+
+2. Actualice el software y vuelva a comprobarlo.
+
+Manuales relacionados: [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+### Si fallan todos los comandos
+
+Es necesario comprobar el puerto de conexión o el formato de los comandos.
+
+1. Envíe tal cual un comando de ejemplo del manual.
+2. Si el ejemplo tampoco funciona, copie el comando enviado y la respuesta recibida y solicite servicio técnico al distribuidor donde adquirió el producto.
+
+Manuales relacionados: [API de control por script externo](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/ext_script_api)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#external-comm-line).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/input-error
+Error de entrada de control externo (M350~M355)
+
+# Error de entrada de control externo (M350~M355)
+
+Aparece Input Error (M350~M355), un error de protección de articulaciones, durante el control desde un programa externo.
+
+## Solución
+
+Es posible que los valores de los comandos enviados por el programa externo hayan cambiado bruscamente.
+
+1. Compruebe que los valores enviados con Servo J, L y T no difieran mucho de los inmediatamente anteriores.
+
+2. Compruebe que el periodo de envío de los comandos sea constante.
+
+3. Apague la caja de control y vuelva a conectar el cable LAN en ambos extremos.
+
+[Figura: Conecte directamente el puerto LAN del router con el puerto LAN de la caja de control.]
+
+4. Vuelva a ejecutar a velocidad reducida para comprobarlo.
+
+Manuales relacionados: [Comandos Servo](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#stops-running-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/gripper-rs485
+La pinza RS485 no funciona
+
+# La pinza RS485 no funciona
+
+La pinza conectada por RS485 no funciona.
+
+## Solución
+
+Es posible que no sean correctos la asignación de pines del conector o los ajustes de comunicación.
+
+1. Compruebe la versión del brazo robótico (Non-E, E, U). El conector depende de la versión.
+
+2. Las versiones Non-E y E tienen un conector de 12 pines.
+
+[Figura: Conector de herramienta de las versiones Non-E y E (12 pines)]
+
+3. La versión U tiene un conector de 8 pines.
+
+[Figura: Conector de herramienta de la versión U (8 pines)]
+
+4. Si no conoce la generación, consulte [Cómo identificar la generación del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation).
+
+5. Compruebe que el cable de la pinza sea el adecuado para la versión del robot.
+
+6. Compruebe que el cable de comunicación esté insertado hasta el fondo en ambos conectores y que no haya pines doblados ni hilos rotos. Si realizó el cableado usted mismo, compruebe también que no estén invertidas las dos líneas de señal (A, B).
+
+7. Compruebe en Setup > Cobot que la tensión de salida de la brida de herramienta sea la adecuada para la pinza.
+
+[Figura: Ajustes de la brida de herramienta en Setup > Cobot (n.º 5). Incluyen la tensión de salida y el sensor de vibración.]
+
+8. Es normal que las señales de una pinza RS485 no aparezcan en la pantalla de I/O.
+
+Manuales relacionados: [Conexión del robot y la herramienta](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#io-signal-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/io-signal
+Las señales de E/S digitales no funcionan
+
+# Las señales de E/S digitales no funcionan
+
+No funciona la señal de una pinza, un dispositivo, un sensor o un botón conectado por I/O digital. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Dispositivo que no funciona
+
+Compruebe de qué modo está conectado el dispositivo que no funciona.
+
+### Si es una pinza conectada por RS485
+
+Consulte [La pinza RS485 no funciona](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/gripper-rs485).
+
+### Si es una pinza, un dispositivo, un sensor o un botón conectado por I/O digital
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Fallo simultáneo de varios puertos
+
+Compruebe si han dejado de funcionar varios puertos a la vez o si ha aparecido A53 o A132.
+
+[Figura: Pantalla del error A53 y posición del fusible y de los terminales de alimentación externa]
+
+### Si fallan varios puertos o ha aparecido un código
+
+Consulte [Revisión del fusible de 24V (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/fuse-a132).
+
+### Si no es el caso
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Cambio de la señal en la RB UI
+
+Observe si la señal cambia en la pantalla de la RB UI.
+
+Puede verlo en Input Signal View y Output Signal View, dentro de Utility.
+
+[Figura: Utility > Output Signal View]
+
+### Si la salida cambia, pero el dispositivo no se mueve
+
+El problema puede estar en el cableado, la tensión o la capacidad de corriente.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Compruebe que un lado del dispositivo esté conectado a DO y el otro a GND. La salida de la caja de control es de tipo PNP.
+
+[Figura: Ejemplo de cableado de salida digital. Conecte un lado del dispositivo a DO y el otro a GND.]
+
+3. Compruebe la corriente que consume el dispositivo. El límite es de 1A por puerto y 2A en total.
+
+4. Si está conectado a la brida de herramienta, compruebe la tensión de salida (0V, 12V, 24V) en Setup > Cobot.
+
+[Figura: Ajustes de la brida de herramienta en Setup > Cobot (n.º 5). Incluyen la tensión de salida y el sensor de vibración.]
+
+5. La salida de la brida de herramienta es NPN en N (Non-E) y PNP en E y U. Compruebe que el dispositivo sea del mismo tipo y que no consuma más de 2A. La generación puede consultarse en [Cómo identificar la generación del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation).
+
+Manuales relacionados: [Salidas digitales](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/cbox_digital_output)
+
+### Si la entrada no cambia al accionar el sensor o el botón
+
+Es posible que el tipo de sensor o el cableado no sean correctos.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Conecte un lado del interruptor a +24V y el otro a DI.
+
+[Figura: Ejemplo de cableado de entrada digital. Conecte un lado del interruptor a +24V y el otro a DI.]
+
+3. Compruebe que el sensor sea de tipo PNP y que estén conectados 24V y GND. La señal se reconoce como activada a partir de 11V.
+
+[Figura: Ejemplo de cableado de un sensor PNP]
+
+4. Encienda el equipo y vuelva a comprobarlo en Input Signal View, dentro de Utility.
+
+[Figura: Utility > Input Signal View. El color verde indica que la señal está activa.]
+
+Manuales relacionados: [Entradas digitales](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/cbox_digital_input)
+
+### Si la salida no cambia
+
+Consulte [El programa no se ejecuta](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program_items/program-start).
+
+## Comprobación 4. Funcionamiento en otro puerto
+
+Si lo anterior no resuelve el problema, traslade el mismo cableado a otro puerto y compruebe si funciona.
+
+[Apague el equipo](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down) antes de cambiarlo.
+
+[Figura: Disposición de los terminales de la caja de control]
+
+### Si funciona en otro puerto
+
+Es posible que el puerto original esté dañado.
+
+1. Conéctelo a un puerto que funcione correctamente.
+2. Cambie el número de puerto en el programa.
+3. Si es necesaria una reparación, solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si tampoco funciona en otro puerto
+
+El problema puede estar en el dispositivo o en el cable conectado.
+
+1. Compruebe si el dispositivo funciona por sí solo, siguiendo las indicaciones de su fabricante.
+2. Compruebe que el cable no esté roto.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#io-signal-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software
+Software y copias de seguridad
+
+# Software y copias de seguridad
+
+Seleccione a continuación el tema que desea consultar.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/software-update
+Aviso de versiones no coincidentes y actualización
+
+# Aviso de versiones no coincidentes y actualización
+
+Aparece un aviso de que las versiones de la UI y de la caja de control no coinciden. Antes de actualizar, realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Copia de seguridad de los archivos de programa
+
+Compruebe si ha hecho una copia de seguridad de los archivos de programa (.wsl) de la tablet.
+
+Este aviso aparece cuando las versiones de la UI y de la caja de control son distintas y no afecta al funcionamiento del robot. Se recomienda actualizar para eliminar el aviso y utilizar las funciones más recientes. La actualización no afecta al hardware del robot, pero puede borrar información como los registros; haga antes una copia de seguridad.
+
+[Figura: Ventana de aviso que aparece cuando las versiones son distintas]
+
+### Si ha hecho la copia de seguridad
+
+Continúe con la comprobación 2. Si la versión de la caja de control (System Version) es 5.x o anterior, consulte primero [Actualización desde la versión 5.x o anterior](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/update-5x).
+
+### Si no ha hecho la copia de seguridad
+
+Haga primero una copia de seguridad de los archivos de programa.
+
+1. Conecte la tablet al PC y cambie la configuración USB de la tablet a transferencia de archivos.
+
+[Figura: En el PC, abra tablet > Almacenamiento interno > Android > data.]
+
+2. Abra la carpeta com.rainbow.cobot > files > work.
+
+[Figura: Abra la carpeta com.rainbow.cobot > files.]
+
+3. Copie todos los archivos .wsl en el PC.
+
+4. Cuando termine la copia, vuelva a cambiar la configuración USB de la tablet a MIDI.
+
+Manuales relacionados: [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+Al terminar la copia de seguridad, continúe con la comprobación 2. Si la versión de la caja de control (System Version) es 5.x o anterior, consulte primero [Actualización desde la versión 5.x o anterior](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/update-5x).
+
+## Comprobación 2. Versión de la UI de la tablet
+
+Actualice primero la UI con el método que corresponda a la versión de la UI de la tablet.
+
+Puede comprobarla en UI Version, en la pantalla principal de la RB UI.
+
+[Figura: Indicación de versiones en la pantalla principal. System es la versión de la caja de control y UI, la de la aplicación.]
+
+### Si la versión de la UI es 5.x
+
+Elimine la aplicación existente e instale la UI nueva.
+
+PRECAUCIÓN
+
+Al eliminar la aplicación se borran también los archivos de programa (.wsl) de la tablet. Elimínela solo después de hacer una copia de seguridad.
+
+1. Descargue el archivo de instalación de la RB UI (.apk) desde el menú Descargas y cópielo en la tablet.
+2. Vuelva a comprobar que los archivos .wsl de la copia de seguridad estén en el PC.
+3. Elimine la aplicación existente.
+4. Abra el archivo .apk copiado e instálelo.
+
+Manuales relacionados: [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download), [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+### Si la versión de la UI es 6.x o posterior
+
+Actualice la UI sin eliminar la aplicación existente.
+
+1. Descargue el archivo de instalación de la RB UI (.apk) desde el menú Descargas y cópielo en la tablet.
+2. Abra el archivo .apk copiado e instálelo. Si lo instala sin eliminar la aplicación existente, se conservan los archivos de programa y la configuración.
+
+Manuales relacionados: [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download), [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+## Actualización de la caja de control
+
+Cuando termine la actualización de la UI, actualice la caja de control.
+
+PRECAUCIÓN
+
+Realice la actualización siempre con conexión USB. No la realice con una conexión inalámbrica o LAN. No apague el equipo durante la actualización.
+
+1. Conecte la tablet por USB. No active el brazo robótico.
+
+[Figura: Seleccione "USB connection" como método de conexión.]
+
+2. En la actualización de software de Setup > System, seleccione Activate y pulse Update.
+
+[Figura: Actualización de software en Setup > System. Al seleccionar Activate aparece el botón Update.]
+
+3. Pulse "System reboot after software update", en la parte superior.
+
+[Figura: Pulse "System reboot after software update", en la parte superior.]
+
+4. Compruebe la versión y pulse OK.
+
+[Figura: Compruebe la versión nueva y pulse OK.]
+
+5. Espere a que la caja de control se reinicie automáticamente. Durante el reinicio, la LCD muestra "Please Wait".
+
+[Figura: Al completarse, la caja de control se reinicia poco después.]
+
+6. Vuelva a conectar y compruebe ambas versiones en la pantalla principal de la RB UI.
+
+[Figura: Ejemplo de indicación de versiones tras la actualización]
+
+Manuales relacionados: [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+Si no avanza de "Please Wait", consulte [Bloqueo en la pantalla "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/please-wait).
+
+Si la tablet no se conecta, consulte [La tablet no se conecta por USB](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/usb-connection).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#software-update-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/update-5x
+Actualización desde la versión 5.x o anterior
+
+# Actualización desde la versión 5.x o anterior
+
+Si la versión de la caja de control es 5.x o anterior, es posible que no pueda actualizarse directamente a 6.x o posterior; compruebe primero la versión.
+
+## Compruebe primero: la versión de la caja de control
+
+Compruebe si la versión de la caja de control (System Version) es 5.x o anterior.
+
+Puede comprobarla en System Version, en la pantalla principal de la RB UI.
+
+[Figura: Indicación de versiones en la pantalla principal. System es la versión de la caja de control y UI, la de la aplicación.]
+
+### Si es 5.x o anterior
+
+Desde 5.x o anterior es posible que no pueda actualizarse directamente a 6.x o posterior.
+
+No actualice usted mismo; anote la versión actual y el número de serie y solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si no puede comprobar la versión
+
+Es necesario comprobar la versión antes de actualizar.
+
+Anote el número de serie de la caja de control y solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si es 6.x o posterior
+
+Consulte [Aviso de versiones no coincidentes y actualización](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/software_items/software-update).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#software-update-q2).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

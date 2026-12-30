@@ -1,0 +1,364 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Allgemeine Meldungen (M)
+
+# Allgemeine Meldungen (M)
+
+| M0 | Ausschalten erkannt. Initialisieren Sie den Roboter erneut! |
+| M1 | Zu schnelle Bewegung für Conveyor Tracking! |
+| M2 | Bedingung für die automatische Ausrichtung der TCP-Orientierung nicht erfüllt. |
+| M3 | Das Programm wurde wegen Kollisionserkennung gestoppt. |
+| M4 | Berechnung der Pendelbahn fehlgeschlagen (Typ: AMP) |
+| M5 | Berechnung der Pendelbahn fehlgeschlagen (Typ: VEL) |
+| M6 | Berechnung der Pendelbahn fehlgeschlagen (Typ: TPA) |
+| M7 | Berechnung der Pendelbahn fehlgeschlagen (Typ: DRG) |
+| M8 | Berechnung der Pendelbahn fehlgeschlagen (Typ: OFF) |
+| M9 | Berechnung der Pendelbahn fehlgeschlagen (Typ: SCA) |
+| M10 | Berechnung der Pendelbahn fehlgeschlagen (Typ: UND) |
+| M11 | Einstellungsfehler beim Pendeln: Dieser Befehl kann nicht ausgeführt werden. |
+| M12 | Einstellungsfehler beim Pendeln: Außerhalb des Bereichs (Amplitude) |
+| M13 | Einstellungsfehler beim Pendeln: Außerhalb des Bereichs (Geschwindigkeit) |
+| M14 | Einstellungsfehler beim Pendeln: Außerhalb des Bereichs (Zeit) |
+| M15 | Einstellungsfehler beim Pendeln: Außerhalb des Bereichs (Verzerrungsrate) |
+| M16 | Einstellungsfehler beim Pendeln: Die Sollpunkte liegen zu nah beieinander. |
+| M17 | Die Bremse ist gelöst. Prüfen Sie, ob das ausgewählte Gelenk gelöst ist! |
+| M18 | Das ausgewählte Gelenk ist initialisiert. Starten Sie das gesamte System neu! |
+| M19 | Abrufen der Jog-Tasten-Informationen fehlgeschlagen (Index außerhalb des Bereichs) |
+| M20 | Einstellen der Jog-Tasten-Informationen fehlgeschlagen (außerhalb des Bereichs) |
+| M21 | Der interne Zähler von Pattern überschreitet seine Grenze. |
+| M22 | Die Dateien der Steuerbox werden kopiert nach (TabletStorage/Android/data/com.rainbow.cobot/files/CopyFrom_ControlBox) |
+| M23 | Softwareupdate fehlgeschlagen (Typ 1). Prüfen Sie, ob es sich um die Vollversion der UI-App handelt, und versuchen Sie es erneut. |
+| M24 | Softwareupdate fehlgeschlagen (Typ 2). Kopieren der internen Dateien fehlgeschlagen. Versuchen Sie es erneut. |
+| M25 | Softwareupdate fehlgeschlagen (Typ 3). Prüfung des Dateisystems fehlgeschlagen. Versuchen Sie es erneut. |
+| M26 | Softwareupdate erfolgreich!!! Das System wird automatisch neu gestartet. Bitte warten... |
+| M27 | Die aufgerufene gespeicherte Bewegung ist nicht vorhanden. |
+| M28 | Syntaxfehler: Recorded Path Run. |
+| M29 | Die ausgewählte Orientierungsoption wird nicht unterstützt. |
+| M30 | Move-JB-Fehler: Der Befehl kann nicht ausgeführt werden. |
+| M31 | Move-JB-Fehler: Zu wenige Punkte. |
+| M32 | Move-JB-Fehler: Gelenkgrenze überschritten. |
+| M33 | Move-JB-Fehler: Set-Offset kann nicht angepasst werden. |
+| M34 | Move-JB-Fehler: Zu niedrige Beschleunigung eingestellt. |
+| M35 | Move-JB-Fehler: N/D |
+| M36 | Move-JB-Fehler: N/D |
+| M37 | Move-JB-Fehler: N/D |
+| M38 | Der Joystick ist angeschlossen. |
+| M39 | Der Joystick ist nicht angeschlossen!! |
+| M40 | Falsches Passwort!!! |
+| M41 | Alle Einstellungen wurden initialisiert. Starten Sie alle Systeme neu. |
+| M42 | Speichern abgeschlossen! |
+| M43 | Führen Sie zuerst den vorherigen Schritt aus. |
+| M44 | Berechnungsfehler!!! |
+| M45 | Dieser Befehl kann nicht ausgeführt werden. Eine andere Bewegung oder ein anderes Programm läuft! |
+| M46 | Der Roboter ist aktiviert!! Deaktivieren Sie zuerst den Roboter. |
+| M47 | Falsche Eingabe der BNO (Platinennummer). |
+| M48 | Die Eingabeparameter liegen außerhalb des Bereichs. |
+| M49 | Zeitüberschreitung beim Lesen der CAN-Daten!!! |
+| M50 | Falsche Modellschlüsselnummer!!! |
+| M51 | Die Regelverstärkungen wurden geändert!!! Bitte prüfen Sie sie genau!!!! |
+| M52 | Die maximale Anzahl der unterstützten Threads wurde überschritten. |
+| M53 | Unterprogramme sind zu tief verschachtelt aufgerufen!!! |
+| M54 | Zu viele Unterprogramme aufgerufen!!! |
+| M55 | Die Bremse ist gelöst und die DQ-Ausrichtung wurde durchgeführt. Vergewissern Sie sich, dass die Bremse gelöst und DQ richtig ausgerichtet ist. |
+| M56 | Speichern von DQ abgeschlossen!! Vergewissern Sie sich, dass DQ richtig ausgerichtet ist. |
+| M57 | Nullabgleich des Stromsensors abgeschlossen :) |
+| M58 | SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M59 | Fehler des 48V-Schalters der Steuerbox. Prüfen Sie, ob die mitgelieferte Klemmleiste für den 48V-Schalter angeschlossen ist. |
+| M60 | Fehler des GP-Schalters der Steuerbox. Prüfen Sie den Schutzhalt-Anschluss (Din 16/17) |
+| M61 | Fehler der Leistungsschaltung der Steuerbox. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller. |
+| M62 | FET-Schaltfehler der Steuerbox. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller. |
+| M63 | Prüfen Sie den Zustand des EMG-(EMO-)Schalters oder des Reset-Schalters. |
+| M64 | Prüfen Sie den Zustand der Kabelverbindung (zwischen Roboter und Steuerbox). |
+| M65 | Prüfung der Verbindung zur Motorsteuerung des Roboters fehlgeschlagen. |
+| M66 | Prüfung der Verbindung zur Werkzeugflansch-Platine (TFB) des Roboters fehlgeschlagen. |
+| M67 | DAQ-Zeitüberschreitung am Werkzeugflansch des Roboters. |
+| M68 | 48-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M69 | 24-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M70 | 12-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M71 | 5-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M72 | L2C-Fehler der Steuerbox. Prüfen Sie das LAN-Kabel zwischen Steuer-PC und Kommunikations-Schnittstellenplatine. |
+| M73 | Verbindungsfehler der SafetyMCU der Steuerbox. Wenden Sie sich an den Hersteller. |
+| M74 | Schutz der Motorsteuerung des Roboterarms: ID-Prüffehler Typ 101 |
+| M75 | Schutz der Motorsteuerung des Roboterarms: ID-Prüffehler Typ 102 |
+| M76 | Nicht unterstützte Funktion. |
+| M77 | Nicht unterstützte Funktion. Nach einem Firmware-Upgrade verfügbar. Wenden Sie sich an den Hersteller. |
+| M78 | Zeitüberschreitung der Daten des Laser-Entfernungsmessers. |
+| M79 | Der Port, für den Sie die Pulsfunktion verwenden möchten, ist bereits mit einer anderen Sonderfunktion belegt. |
+| M80 | Es sind falsche Einstellwerte gespeichert. Wenden Sie sich an den Hersteller. |
+| M81 | Bewegungseinstellung bei Kollisionserkennung: Allgemeiner Stopp |
+| M82 | Bewegungseinstellung bei Kollisionserkennung: Ausweichstopp |
+| M83 | Bewegungseinstellung bei Kollisionserkennung: N/A |
+| M84 | Bewegungseinstellung bei Kollisionserkennung: N/A |
+| M85 | Die Genauigkeitseinstellung von RB5 wurde geändert. Starten Sie das gesamte System neu. Erstellen Sie alle Bewegungen neu!!! |
+| M86 | AutoCOG: Der externe F/T-Sensor ist nicht angebracht. |
+| M87 | AutoCOG: Die aktuelle Pose wurde gespeichert. |
+| M88 | AutoCOG: Es müssen weitere Daten gespeichert werden. |
+| M89 | AutoCOG: Berechnung fehlgeschlagen – der Montagewinkel wurde während der DAQ geändert. |
+| M90 | AutoCOG: Berechnung fehlgeschlagen – der Sensortyp wurde während der DAQ geändert. |
+| M91 | AutoCOG: N/A |
+| M92 | AutoCOG: N/A |
+| M93 | Robotiq FT: Führen Sie den Nullabgleich für diese Achse erneut durch!!! |
+| M94 | Robotiq FT: Ok – Nullabgleich der ausgewählten Achse. |
+| M95 | Robotiq FT: FT300 ist als externer F/T-Sensor ausgewählt. Starten Sie alle Systeme neu. |
+| M96 | Robotiq FT: N/A |
+| M97 | Robotiq FT: N/A |
+| M98 | Robotiq FT: N/A |
+| M99 | Conveyor: Es werden keine Encoder-Daten erkannt. |
+| M100 | Conveyor: Problem mit der Einstellung der Richtung (Achse). |
+| M101 | Conveyor: N/A |
+| M102 | Conveyor: N/A |
+| M103 | Conveyor: N/A |
+| M104 | Conveyor: N/A |
+| M105 | Conveyor: N/A |
+| M106 | EMS-Status: Nicht lösbare Pose / - An diesem Punkt ist die Berechnung der inversen Kinematik nicht möglich. / - Der Punkt liegt möglicherweise zu nah an der Singularität/Totzone. / - Die eingestellte Geschwindigkeit/Beschleunigung ist möglicherweise zu hoch. / - Die Bewegung muss neu erstellt werden, um diesen Zustand zu vermeiden. |
+| M107 | EMS-Status: Numerischer Fehler der inversen Kinematik / - Berechnungsfehler der inversen Kinematik während einer kartesischen Bewegung. / - Der Punkt liegt möglicherweise zu nah an der Singularität/Totzone. / - Die eingestellte Geschwindigkeit/Beschleunigung ist möglicherweise zu hoch. / - Die Bewegung muss neu erstellt werden, um diesen Zustand zu vermeiden. |
+| M108 | EMS-Status: Arm gestreckt / - Die kartesische Bewegung hat die Grenze des erreichbaren Arbeitsraums erreicht. / - Der Punkt liegt möglicherweise zu nah an der Singularität/Totzone. / - Die Bewegung muss neu erstellt werden, um diesen Zustand zu vermeiden. |
+| M109 | EMS-Status: Gelenkwinkelgrenze überschritten / - Der Gelenkwinkel überschreitet seine Grenzen. |
+| M110 | EMS-Status: N/A |
+| M111 | EMS-Status: N/A |
+| M112 | EMS-Status: N/A |
+| M113 | EMS-Status: N/A |
+| M114 | EMS-Status: N/A |
+| M115 | Rainbow FT: Der HWSFT-Sensor ist nicht angeschlossen. |
+| M116 | Rainbow FT: Der Nullabgleich des HWSFT-Sensors ist abgeschlossen. |
+| M117 | Rainbow FT: HWSFT ist als externer F/T-Sensor ausgewählt. Starten Sie alle Systeme neu. |
+| M118 | Rainbow FT: N/A |
+| M119 | Rainbow FT: N/A |
+| M120 | Rainbow FT: N/A |
+| M121 | Motion Record: Aufzeichnung abgeschlossen. Drücken Sie die Schaltfläche Save, wenn Sie diese Aufzeichnung speichern möchten. |
+| M122 | Motion Record: Datei gespeichert :) |
+| M123 | Motion Record: Geben Sie einen Dateinamen ein. |
+| M124 | Motion Record: Maximale Aufzeichnungszeit (100 sec) überschritten. |
+| M125 | Motion Record: Aufzeichnung starten. |
+| M126 | Motion Record: N/A |
+| M127 | Motion Record: N/A |
+| M128 | Der TCP des Roboters ist an dieser Position angekommen. |
+| M129 | Die Gelenkwinkel des Roboters haben diese Position erreicht. |
+| M130 | Zeichenkette zu lang!! |
+| M131 | Zu überwachende Zeichenkette zu lang!! |
+| M132 | Kein serielles Kommunikationsgerät!! |
+| M133 | Abrufen der Begin-Winkel fehlgeschlagen!! [NO FILE] |
+| M134 | Abrufen der Begin-Winkel fehlgeschlagen!! [WRONG SIZE] |
+| M135 | Abrufen der Begin-Winkel fehlgeschlagen!! [WRONG FORMAT] |
+| M136 | Abrufen der Begin-Winkel fehlgeschlagen!! [CRASHED] |
+| M137 | Abrufen der Begin-Winkel fehlgeschlagen!! [N/A] |
+| M138 | Abrufen der Begin-Winkel fehlgeschlagen!! [N/A] |
+| M139 | Der Fine Zero Point des ausgewählten Gelenks wurde ZURÜCKGESETZT!!!! Schalten Sie die Stromversorgung aus und wieder ein, damit der neue Winkel übernommen wird. |
+| M140 | Fine Zero fehlgeschlagen: Die Bedingung ist nicht zulässig. |
+| M141 | Falsche Anzahl der Funktionsparameter. |
+| M142 | Kraftregelung: Grenze des Tracking-Werts überschritten. |
+| M143 | Kraftregelung: Geschwindigkeitsgrenze überschritten. |
+| M144 | Kraftregelung: Der Sensor wird nicht erkannt. |
+| M145 | Kraftregelung: Falsche Sensorauswahl. |
+| M146 | Kraftregelung: Falsche Auswahl des Koordinatensystems. |
+| M147 | Kraftregelung: Dieser Modus kann an einem singulären Punkt nicht ausgeführt werden. |
+| M148 | Kraftregelung: N/A |
+| M149 | Kraftregelung: N/A |
+| M150 | Dieser Befehl kann nicht verwendet werden, wenn sowohl ein analoges als auch ein digitales Schweißgerät eingestellt ist. |
+| M151 | Direct Teaching: Diese Funktion kann nicht ausgeführt werden. |
+| M152 | Arc: Zeitüberschreitung bei der Prüfung des Eingangssignals. |
+| M153 | Arc: Der Eingabewert überschreitet die unter Setup/Device festgelegte Grenze. |
+| M154 | Arc: Das analoge Schweißgerät ist unter Setup/Device nicht eingestellt. |
+| M155 | Arc: Falscher Zeitparameter. |
+| M156 | Arc: Initialisierungsfehler im Spannungsgenerator (DAC) der Steuerbox. |
+| M157 | Für Drahtvorlauf und Drahtrücklauf kann nicht dieselbe Portnummer angegeben werden. |
+| M158 | Der Signalport für den ausgewählten Drahtsteuerungsbefehl ist nicht eingestellt. |
+| M159 | Robotous FT: RFT806A ist als externer F/T-Sensor ausgewählt. Starten Sie alle Systeme neu. |
+| M160 | Prüfen Sie, ob der ausgewählte F/T-Sensor angeschlossen ist. |
+| M161 | AutoTCP: Berechnung abgeschlossen. Prüfen Sie die berechneten Werte! |
+| M162 | AutoTCP: TCP-Berechnung fehlgeschlagen! Prüfen Sie Folgendes: Unter den 4 eingestellten Posen dürfen keine gleichen sein. Keine der vier eingestellten Posen darf in der Nähe der Singularität/Totzone liegen. |
+| M163 | Änderung der TCP-Informationen fehlgeschlagen: Mehrere Änderungen der TCP-Informationen wurden gleichzeitig aufgerufen. Prüfen Sie den Programmaufbau. |
+| M164 | Änderung der TCP-Informationen fehlgeschlagen: Die Änderung der TCP-Informationen wurde während der Bewegung aufgerufen. Prüfen Sie den Programmaufbau. |
+| M165 | Änderung der TCP-Informationen fehlgeschlagen: Keine passenden Daten in der Tool-List. |
+| M166 | Änderung der TCP-Informationen fehlgeschlagen: Eingegebene Traglast (Masse) zu hoch. |
+| M167 | Änderung der TCP-Informationen fehlgeschlagen: Eingabeparameter außerhalb des Bereichs. |
+| M168 | Bit Combination: Es wurde eine nicht verfügbare Portnummer eingegeben. |
+| M169 | Bit Combination: Die Endportnummer darf nicht kleiner als die Startportnummer sein. |
+| M170 | Bit Combination: Der Zielwert muss eine positive Zahl (oder null) sein. |
+| M171 | Bit Combination: Ein Wert überschreitet den möglichen Bereich der Portkombination. |
+| M172 | Bit Combination: Mindestens ein Port im Portbereich ist bereits mit einer Sonderfunktion belegt |
+| M173 | Signal Toggle: Falsche Befehlseingabe. |
+| M174 | Signal Toggle: Mindestens ein ausgewählter Port ist bereits mit einer Sonderfunktion belegt |
+| M175 | Unit Pulse: Es wurde eine nicht verfügbare Portnummer eingegeben. |
+| M176 | Unit Pulse: Mindestens ein ausgewählter Port ist bereits mit einer Sonderfunktion belegt |
+| M177 | Unit Pulse: Falsche Befehlseingabe. |
+| M178 | Unit Pulse: Der Zeitparameter muss im Bereich von 0~2 Sekunden liegen. |
+| M179 | Die Länge des Namens/der Zeichenkette überschreitet den unterstützten Bereich oder ist zu kurz. |
+| M180 | Der Name/die Zeichenkette enthält nicht zulässige Sonder-/Leerzeichen. |
+| M181 | Diese Einstellung kann während des Programm-/Roboterbetriebs nicht geändert werden. |
+| M182 | Kommunikationsfehler: Die interne Kommunikation oder die Motorsteuerung des Roboters ist möglicherweise beschädigt. |
+| M183 | Kommunikationsfehler: Prüfen Sie den Anschluss der E/A-Erweiterungsplatine. |
+| M184 | Informationen der geladenen Projektdatei konnten nicht abgerufen werden. |
+| M185 | Die Programmausführung wurde gestoppt. / - Das aktuell in der Steuerbox geladene Programm ist zu kurz. / - Prüfen Sie, ob das gewünschte Programm richtig in der Steuerbox geladen ist. |
+| M186 | Umschalten zwischen Real- und Simulationsmodus fehlgeschlagen! / - Umschalten des Betriebsmodus fehlgeschlagen. Prüfen Sie den Betriebszustand des Systems. / - „Real Mode“ ist nur verfügbar, wenn der Roboterarm aktiviert ist. |
+| M187 | Laden des Programms über den Digitaleingang fehlgeschlagen. Das Laden ist derzeit nicht möglich (Roboter in Betrieb, Programm läuft usw.). |
+| M188 | Das Programm wurde über den Digitaleingang in die Steuerbox geladen. Es stimmt möglicherweise nicht mit dem auf der Tablet-UI geladenen Programm überein. |
+| M189 | Zeitvorgabe der Bewegung nicht erreicht! Die gewünschte Bewegung kann nicht innerhalb der eingestellten Zeit ausgeführt werden. Verlängern Sie die Zeit oder erhöhen Sie Geschwindigkeit/Beschleunigung. |
+| M190 | Dies ist eine Funktion der Betaversion. Sie ist derzeit nicht verfügbar. |
+| M191 | Der MU-Offset-Wert des ausgewählten Gelenks wurde zurückgesetzt!!!. Für die Aktivierung des Roboterarms ist ein Neustart des gesamten Systems erforderlich. |
+| M192 | Touch Sensing: Die eingestellte Suchgeschwindigkeit ist zu hoch. |
+| M193 | Touch Sensing: Die eingestellte Suchbeschleunigung ist zu niedrig. |
+| M194 | Touch Sensing: Die eingestellte Suchstrecke ist zu kurz oder zu lang. |
+| M195 | Touch Sensing: Einige eingestellte Punkte liegen zu nah beieinander. |
+| M196 | Touch Sensing: Prüfen Sie die Einstellung des äußeren/senkrechten Punkts. |
+| M197 | Touch Sensing: Eine andere Bewegung oder ein anderes Programm wird ausgeführt. |
+| M198 | Touch Sensing: Die Suche muss an der Suchstartposition beginnen. |
+| M199 | Touch Sensing: Das Sensorsignal wurde erkannt. Übernehmen Sie die aktuellen Poseninformationen mit „Get“. |
+| M200 | Touch Sensing: Während der Suche wurde kein Sensorsignal erkannt. |
+| M201 | Touch Sensing: Um diese Funktion zu verwenden, muss zuerst die „Touch-sensing configuration“ durchgeführt werden. |
+| M202 | Touch Sensing: Um diese Funktion zu verwenden, müssen zuerst „Touch-sensing configuration & Search“ durchgeführt werden. |
+| M203 | Touch Sensing: Es wurde eine Objektbewegung erkannt, die größer als der festgelegte Bereich ist. |
+| M204 | Direct-Teaching-Modus: Diese Funktion ist nur im Realmodus verfügbar. |
+| M205 | Direct-Teaching-Modus: Diese Funktion ist für den Programmausführungsabschnitt bestimmt. Im aktuellen Zustand ist sie nicht verfügbar. |
+| M206 | Direct-Teaching-Modus: Direct Teaching ist derzeit nicht verfügbar. (Roboterarm nicht aktiviert oder anderer Befehl wird ausgeführt) |
+| M207 | Direct-Teaching-Modus: Diese Funktion (Fortsetzen oder Anhalten) kann erst nach dem Verlassen des Direct-Teaching-Modus ausgeführt werden. |
+| M208 | Es wurden Funktionen aufgerufen, die im Thread-Abschnitt (Parallelprogramm) nicht verwendet werden können. |
+| M209 | G-Code: Die ausgewählte Nummer des Benutzerkoordinatensystems liegt außerhalb des Bereichs. |
+| M210 | G-Code: Der eingegebene Geschwindigkeitswert überschreitet das Maximum. |
+| M211 | G-Code: Der ausgewählte Typ der Anfangsebene liegt außerhalb des Bereichs. |
+| M212 | G-Code: Das ausgewählte Dateiformat wird nicht unterstützt. |
+| M213 | G-Code: Diese Funktion kann nur während der Programmausführung ausgeführt werden. |
+| M214 | G-Code: Eine andere Bewegung oder ein anderer Befehl wird ausgeführt. |
+| M215 | G-Code: Die eingegebene Code-Datei ist nicht vorhanden. |
+| M216 | G-Code: Die Anzahl der Zeilen (Blöcke) ist kleiner oder gleich null. |
+| M217 | G-Code: Die eingegebenen Offset-Werte liegen außerhalb des Bereichs. |
+| M218 | G-Code: Ein nicht unterstütztes G-Code-Format ist enthalten. |
+| M219 | G-Code: Ein nicht unterstützter Anweisungsteil (Chunk) ist enthalten. |
+| M220 | G-Code: Bei der Ausführung der Roboterbewegung ist ein Problem aufgetreten. Möglicherweise ist eine nicht unterstützte Syntax enthalten. |
+| M221 | G-Code: Dummy |
+| M222 | Sicherheitsparameter: Speichern abgeschlossen...!!! Bitte prüfen Sie diese Parameter genau!! |
+| M223 | Sicherheitsparameter: Speichern fehlgeschlagen...!! Die Gegenprüfung mit der SF-Platine ist fehlgeschlagen...!!! |
+| M224 | Sicherheitsparameter: Speichern fehlgeschlagen...!! Ein Eingabeparameter liegt außerhalb seines Bereichs. |
+| M225 | Sicherheitsparameter: Die gespeicherten Parameter wurden in der UI aktualisiert. |
+| M226 | Digitales Schweißen: Es ist kein Schweißgerät ausgewählt. Wählen Sie das Schweißgerät im Menü Setup aus. |
+| M227 | Digitales Schweißen: Die Schweißgeräteinformationen in Setup und Befehl stimmen nicht überein. |
+| M228 | Digitales Schweißen: Schweißgerät und Steuerbox sind nicht synchronisiert. |
+| M229 | Digitales Schweißen: Zeitüberschreitung des Lichtbogenerzeugungssignals!!! |
+| M230 | Digitales Schweißen: Das Signal Power ready ist nicht eingegangen. |
+| M231 | Digitales Schweißen: Das Signal Machine ready ist nicht eingegangen. |
+| M232 | Digitales Schweißen: Vom Schweißgerät geht ein Fehlersignal ein. |
+| M233 | Digitales Schweißen: Der Touch-Sensing-Modus des Schweißgeräts kann nicht geprüft werden. |
+| M234 | Eine andere Bewegung oder ein anderer Programmbefehl wird noch ausgeführt...!! Diese Funktion kann nicht ausgeführt werden. |
+| M235 | Die Option No-arc kann während des Programmablaufs oder Roboterbetriebs nicht geändert werden. Sie kann im Stopp- oder Pausenzustand geändert werden. |
+| M236 | Safety Wall: Die Nummer der Wand liegt außerhalb des Bereichs. |
+| M237 | Safety Wall: Der Optionsparameter liegt außerhalb des Bereichs. |
+| M238 | Safety Wall: Der eingestellte Normalenvektor ist zu klein.... Die Ebene kann nicht erstellt werden. |
+| M239 | Safety Wall: Die eingestellten Punkte liegen zu nah beieinander... Die Ebene kann nicht erstellt werden. |
+| M240 | Safety Wall: Die Konfiguration ist abgeschlossen! |
+| M241 | Zusatzachse: Die Konfigurationsinformationen des ausgewählten Motors sind nicht eingestellt. |
+| M242 | Zusatzachse: Vom ausgewählten Motor werden keine Daten empfangen. |
+| M243 | Zusatzachse: An einen noch laufenden Motor wurde ein neuer Bewegungsbefehl gesendet. |
+| M244 | Zusatzachse: Der Geschwindigkeits- oder Beschleunigungswert ist zu klein. |
+| M245 | Zusatzachse: Der Geschwindigkeits- oder Beschleunigungswert überschreitet das Maximum. |
+| M246 | Zusatzachse: Der Zielpositionswert überschreitet das Maximum. |
+| M247 | Zusatzachse: Die Konfiguration wurde gespeichert. |
+| M248 | Musikschnittstelle: Die Mediendatei ist nicht im System geladen. |
+| M249 | Musikschnittstelle: Falsches Dateiformat ausgewählt. |
+| M250 | Musikschnittstelle: Falsche Einstellparameter. |
+| M251 | Musikschnittstelle: Falscher Lautstärkeparameter. |
+| M252 | Heute ist ein Feiertag. Einen schönen Tag. |
+| M253 | Prüfen Sie, ob die Sicherheitsschalter offen oder geschlossen sind. |
+| M254 | Prüfen Sie, ob der Sicherheitsschalter EMS 1 offen oder geschlossen ist. |
+| M255 | Prüfen Sie, ob der Sicherheitsschalter EMS 2 offen oder geschlossen ist. |
+| M256 | Prüfen Sie, ob der Sicherheitsschalter PRS offen oder geschlossen ist. |
+| M257 | Prüfen Sie, ob der Sicherheitsschalter HSS offen oder geschlossen ist. |
+| M258 | Prüfen Sie, ob der Sicherheitsschalter SSS offen oder geschlossen ist. |
+| M259 | Die Funktion Not-Direct-Teaching wird bereits verwendet. |
+| M260 | Die Aktivierung des Roboterarms wird bereits durch einen anderen Prozess durchgeführt. |
+| M261 | Es ist ein Verlauf der Gelenkwinkel-Initialisierung vorhanden. Ein Neustart des gesamten Systems ist erforderlich. |
+| M262 | Bei der Prüfung der Gelenkkommunikation wurde eine unbekannte ID erkannt. Typ 6 |
+| M263 | Bei der Prüfung der Gelenkkommunikation wurde eine unbekannte ID erkannt. Typ 7 |
+| M264 | Bei der Prüfung der Gelenkkommunikation wird Gelenk 0 nicht normal erkannt. |
+| M265 | Bei der Prüfung der Gelenkkommunikation wird Gelenk 1 nicht normal erkannt. |
+| M266 | Bei der Prüfung der Gelenkkommunikation wird Gelenk 2 nicht normal erkannt. |
+| M267 | Bei der Prüfung der Gelenkkommunikation wird Gelenk 3 nicht normal erkannt. |
+| M268 | Bei der Prüfung der Gelenkkommunikation wird Gelenk 4 nicht normal erkannt. |
+| M269 | Bei der Prüfung der Gelenkkommunikation wird Gelenk 5 nicht normal erkannt. |
+| M270 | Prüfung der Gelenkkommunikation fehlgeschlagen. |
+| M271 | Prüfung der Werkzeugflansch-Kommunikation fehlgeschlagen. |
+| M272 | Gelenk Nr. 0 fordert die Winkelbestätigung und Initialisierung durch den Benutzer an. [PVL] |
+| M273 | Gelenk Nr. 1 fordert die Winkelbestätigung und Initialisierung durch den Benutzer an. [PVL] |
+| M274 | Gelenk Nr. 2 fordert die Winkelbestätigung und Initialisierung durch den Benutzer an. [PVL] |
+| M275 | Gelenk Nr. 3 fordert die Winkelbestätigung und Initialisierung durch den Benutzer an. [PVL] |
+| M276 | Gelenk Nr. 4 fordert die Winkelbestätigung und Initialisierung durch den Benutzer an. [PVL] |
+| M277 | Gelenk Nr. 5 fordert die Winkelbestätigung und Initialisierung durch den Benutzer an. [PVL] |
+| M278 | Der Gelenk-Encoder fordert die Winkelbestätigung und Initialisierung durch den Benutzer an. [PVL] |
+| M279 | Vom Gelenk-Encoder wird ein instabiles Signal empfangen. [NONI] |
+| M280 | Der Winkel von Gelenk 0 liegt außerhalb des maximalen Bereichs in Richtung +. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung -. |
+| M281 | Der Winkel von Gelenk 1 liegt außerhalb des maximalen Bereichs in Richtung +. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung -. |
+| M282 | Der Winkel von Gelenk 2 liegt außerhalb des maximalen Bereichs in Richtung +. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung -. |
+| M283 | Der Winkel von Gelenk 3 liegt außerhalb des maximalen Bereichs in Richtung +. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung -. |
+| M284 | Der Winkel von Gelenk 4 liegt außerhalb des maximalen Bereichs in Richtung +. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung -. |
+| M285 | Der Winkel von Gelenk 5 liegt außerhalb des maximalen Bereichs in Richtung +. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung -. |
+| M286 | Der Winkel von Gelenk 0 liegt außerhalb des maximalen Bereichs in Richtung -. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung +. |
+| M287 | Der Winkel von Gelenk 1 liegt außerhalb des maximalen Bereichs in Richtung -. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung +. |
+| M288 | Der Winkel von Gelenk 2 liegt außerhalb des maximalen Bereichs in Richtung -. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung +. |
+| M289 | Der Winkel von Gelenk 3 liegt außerhalb des maximalen Bereichs in Richtung -. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung +. |
+| M290 | Der Winkel von Gelenk 4 liegt außerhalb des maximalen Bereichs in Richtung -. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung +. |
+| M291 | Der Winkel von Gelenk 5 liegt außerhalb des maximalen Bereichs in Richtung -. Lösen Sie die Bremse manuell und drehen Sie das Gelenk in Richtung +. |
+| M292 | Der Gelenkwinkel liegt außerhalb des maximalen Nutzungsbereichs. Lösen Sie die Bremsen manuell und drehen Sie das Gelenk in den zulässigen Bereich. |
+| M293 | Es liegt ein Problem mit dem Encoder-Winkel des Gelenks, der Einstellung des Installationswinkels oder dem Sensor vor. Fehler der Winkelsynchronisation. |
+| M294 | Beim Empfang des Kalibrierkorrekturwerts des Roboterarms ist ein Problem aufgetreten. |
+| M295 | Halten Sie die Direct-Teaching-Taste während der Vorbereitung des Roboterarms nicht gedrückt. |
+| M296 | Der Modus der Gelenkmotorsteuerung konnte nicht geändert werden. |
+| M297 | Bereit für das Not-Direct-Teaching. Durch Drücken der Direct-Teaching-Taste ist ein Notbetrieb des Roboterarms möglich. Schalten Sie nach der Verwendung unbedingt die Stromversorgung aus. |
+| M298 | AutoTCP: TCP-Berechnung fehlgeschlagen! Prüfen Sie Folgendes: Unter den 8 eingestellten Posen dürfen keine gleichen sein. Keine der acht eingestellten Posen darf in der Nähe der Singularität/Totzone liegen. |
+| M299 | Im SMPS-Netzteil der Steuerbox ist ein Verlauf von Überstrom oder Unterspannung gespeichert. Die Steuerbox muss neu gestartet werden. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller. |
+| M300 | ROS: Die Bewegung wurde aufgerufen, obwohl die Größe der empfangenen Bahn 0 ist. |
+| M301 | ROS: Die Größe der empfangenen Bahn und die im Bewegungsbefehl angegebene Größe stimmen nicht überein. |
+| M302 | ROS: Der Zeitparameter muss immer als positive Zahl empfangen werden. |
+| M303 | ROS: Der Zeitparameter muss aufsteigend sein. |
+| M304 | ROS: Der Startpunkt der Bahn muss mit der letzten Position des Roboters übereinstimmen. |
+| M305 | Program Convert: Derselbe Vorgang wird bereits ausgeführt. |
+| M306 | Program Convert: Es wurde eine falsche Optionsnummer eingegeben. |
+| M307 | Program Convert: Diese Funktion kann nicht aufgerufen werden, während sich der Roboter bewegt. |
+| M308 | Program Convert: Zeitüberschreitung bei der Bestätigung des Endes des vorhandenen Programms. |
+| M309 | Program Convert: Zeitüberschreitung beim Laden eines neuen Programms. |
+| M310 | Program Convert: Eine andere LOAD-Funktion wird bereits ausgeführt. |
+| M311 | Program Convert: Das aufgerufene Programm ist in der Steuerbox nicht vorhanden oder beschädigt. |
+| M312 | Program Convert: Das aufgerufene Programm ist in der Steuerbox vorhanden, aber beschädigt. |
+| M313 | CAN-Übertragung: ID, DLC oder Kanal liegt außerhalb des Bereichs. |
+| M314 | Externe Achse: Es wurde eine falsche Nummer der Zusatzachse empfangen. |
+| M315 | Externe Achse: Für die Achskalibrierung sind Informationen von mindestens 4 Punkten erforderlich. |
+| M316 | Externe Achse: Die Achse mit der ausgewählten Nummer ist nicht eingestellt. Prüfen Sie die Seite Setup. |
+| M317 | Externe Achse: Während der Achskalibrierung müssen die Informationen für dieselbe Achse gespeichert werden. |
+| M318 | Externe Achse: Unter den gespeicherten Daten der Achskalibrierung befinden sich doppelte oder zu nah beieinander liegende Daten. |
+| M319 | Externe Achse: Der Achskalibrierung wurden Informationen hinzugefügt. |
+| M320 | Externe Achse: Die Kalibrierung der ausgewählten Achse ist abgeschlossen. |
+| M321 | Externe Achse: Die Kalibrierung der ausgewählten Achse ist fehlgeschlagen. Der Fehler überschreitet den zulässigen Bereich. |
+| M322 | Externe Achse: Eine andere Bewegung/ein anderes Programm wird ausgeführt. |
+| M323 | Externe Achse: Kalibrierung starten ... !!! |
+| M324 | Geschwindigkeit oder Beschleunigung der Roboterbewegung liegt außerhalb des nutzbaren Bereichs. |
+| M325 | Geschwindigkeit oder Beschleunigung der externen Achse liegt außerhalb des nutzbaren Bereichs. |
+| M326 | Der Zielwert der externen Achse liegt außerhalb des nutzbaren Bereichs. |
+| M327 | An diesem Punkt ist die mathematische Berechnung der Offset- oder Shift-Funktion nicht möglich. |
+| M328 | Das über das Eingangssignal zu ladende Programm ist nicht eingestellt. |
+| M329 | Ein Projekt (.wsl) mit diesem Namen ist nicht in der Steuerbox gespeichert. |
+| M330 | Das eingestellte Projekt enthält einen Syntaxfehler. |
+| M331 | Die aufgerufenen Dateiinformationen sind in der Steuerbox nicht vorhanden. |
+| M332 | Das Zeilenformat der aufgerufenen CSV-Datei wird nicht unterstützt. |
+| M333 | Die Position der aufgerufenen Zeile liegt außerhalb der Dateilänge. |
+| M334 | Die Position der aufgerufenen Spalte liegt außerhalb der Dateilänge. |
+| M335 | Vom angegebenen Index konnten keine Informationen abgerufen werden. |
+| M336 | An der aufgerufenen Stelle sind nicht numerische Informationen gespeichert. |
+| M337 | Der zuvor ausgeführte Nutrunner-Befehl wurde nicht beendet. |
+| M338 | Zeitüberschreitung bei der Prüfung des Endes des Nutrunner-Befehls. |
+| M339 | Der aufgerufene Thread ist kein Event-Thread. |
+| M340 | Der aufgerufene Thread hat keinen Inhalt. |
+| M341 | Es wurde ein Event-Thread aufgerufen, dessen Befehle noch nicht vollständig ausgeführt sind. |
+| M342 | Diese Funktion ist nur während der Programmausführung verfügbar. |
+| M343 | Diese Funktion ist bei TCP/IP-Verbindung der UI nicht verfügbar. |
+| M344 | Gelenkschutzfehler: BIG-Fehler 0 |
+| M345 | Gelenkschutzfehler: BIG-Fehler 1 |
+| M346 | Gelenkschutzfehler: BIG-Fehler 2 |
+| M347 | Gelenkschutzfehler: BIG-Fehler 3 |
+| M348 | Gelenkschutzfehler: BIG-Fehler 4 |
+| M349 | Gelenkschutzfehler: BIG-Fehler 5 |
+| M350 | Gelenkschutzfehler: Kommunikationseingangsfehler 0 |
+| M351 | Gelenkschutzfehler: Kommunikationseingangsfehler 1 |
+| M352 | Gelenkschutzfehler: Kommunikationseingangsfehler 2 |
+| M353 | Gelenkschutzfehler: Kommunikationseingangsfehler 3 |
+| M354 | Gelenkschutzfehler: Kommunikationseingangsfehler 4 |
+| M355 | Gelenkschutzfehler: Kommunikationseingangsfehler 5 |
+| M356 | Gelenkschutzfehler: JAM-Fehler des Motorrotors 0 |
+| M357 | Gelenkschutzfehler: JAM-Fehler des Motorrotors 1 |

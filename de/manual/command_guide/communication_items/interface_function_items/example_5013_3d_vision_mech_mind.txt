@@ -1,0 +1,176 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/example_5013_3d_vision_mech_mind
+
+# Beispiel 5013. 3D Vision (Mech Mind)
+
+**Verwendete Funktionen:** Interface (MechMind 3D)
+
+## 1. Einzelheiten
+
+### 1.1 Systemübersicht
+
+[Abbildung: Bildschirm der Systemübersicht]
+
+- **System zum Greifen von Produkten mit Mech-Mind**: Dieses System erkennt und greift Produkte mit einer Mech-Mind-3D-Kamera, die direkt am Endeffektor des Roboters montiert ist.
+- **TCP-basierter Datenaustausch**: Der Datenaustausch zwischen Roboter und Bildverarbeitungssystem beruht auf dem Standard-Kommunikationsprotokoll TCP.
+- **Eye-in-Hand-Kalibrierung**: In der Eye-in-Hand-Konfiguration werden Roboterkoordinatensystem und Kamerakoordinatensystem mit einer Kalibrierplatte aufeinander abgeglichen. Das gewährleistet eine hohe Genauigkeit.
+
+### 1.2 Hardwareeinstellungen
+
+| Hardwarekomponenten | Softwarekomponenten |
+|---|---|
+| Kalibrierplatte (CGB-020) | Mech-Eye-Viewer |
+| Mech-Eye (Nano-GL) | Mech-Vision |
+
+[Abbildung: Bildschirm der Hardwareeinstellungen]
+
+| Gerät | IP-Adresse | Subnetzmaske |
+|---|---|---|
+| Roboter | 192.168.1.a | 255.255.255.0 |
+| PC (Mech-Eye-Viewer, Mech-Vision, Anschluss: A) | 192.168.1.b | 255.255.255.0 |
+| Mech-Eye mini-GL | 192.168.1.c | 255.255.255.0 |
+
+[Abbildung: Bildschirm der Hardwareeinstellungen]
+
+### 1.3 Grundeinstellungen des Bildverarbeitungsprogramms (Mech-Eye)
+
+[Abbildung: Bildschirm der Grundeinstellungen des Bildverarbeitungsprogramms (Mech-Eye)]
+
+1. Starten Sie „Mech-Eye“ und richten Sie die Kamera ein.
+2. Bewegen Sie den Mauszeiger über diesen Bereich.
+3. Klicken Sie auf die Schaltfläche für die Einstellungen (⚙).
+4. Stellen Sie die IP ein.
+5. Klicken Sie auf die Schaltfläche „Apply“.
+6. Klicken Sie auf die Schaltfläche „Connect“.
+
+[Abbildung: Bildschirm der Grundeinstellungen des Bildverarbeitungsprogramms (Mech-Eye)]
+
+7. Klicken Sie auf die Schaltfläche mit der Kamera (📷).
+8. Stellen Sie die Parameter passend zum Objekt ein.
+9. Klicken Sie auf die Schaltfläche „+“.
+10. Legen Sie den Parameternamen fest.
+11. Klicken Sie auf die Schaltfläche „Current“.
+12. Klicken Sie auf die Schaltfläche „Create“.
+
+### 1.4 Kalibriereinstellungen (Mech-Vision)
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+1. Starten Sie „Mech-Vision“ und richten Sie die Kalibrierung ein.
+2. Klicken Sie auf die Schaltfläche „Camera Calibration“.
+3. Klicken Sie auf die Schaltfläche „I've finished all checks“.
+4. Wählen Sie das Optionsfeld „New calibration“.
+5. Klicken Sie auf die Schaltfläche „Next“.
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+6. Wählen Sie „Hand-eye calibration for custom robot“.
+7. Wählen Sie „Z->Y'->X'' (ZYX_ROTATED)“.
+8. Wählen Sie das Optionsfeld „Right-handed“.
+9. Klicken Sie auf die Schaltfläche „Next“.
+10. Wählen Sie das Optionsfeld „6-axis robot“.
+11. Klicken Sie auf die Schaltfläche „Next“.
+12. Wählen Sie das Verfahren Eye to hand oder Eye in hand. Wählen Sie hier „Eye in hand“.
+13. Klicken Sie auf die Schaltfläche „Next“.
+14. Wählen Sie das Optionsfeld „Multiple random calibration board poses (Recommended for 6-axis or 4-axis robots.)“.
+15. Klicken Sie auf die Schaltfläche „Calibrate“.
+
+**Kalibrierung ausführen**
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+1. Klicken Sie auf die Schaltfläche zum Verbinden (🔗), um die Verbindung zur Kamera herzustellen.
+2. Klicken Sie auf die Schaltfläche „Next“.
+3. Wählen Sie die Nummer, die der verwendeten Kalibrierplatte entspricht.
+4. Klicken Sie auf die Schaltfläche „Capture continually“. Wenn sich die Kalibrierplatte innerhalb des roten Rahmens befindet, klicken Sie auf die Schaltfläche „Stop capturing and detect position“.
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+5. Prüfen Sie mit der Schaltfläche „Check intrinsic parameters“, ob die Platte richtig erkannt wird.
+6. Bei erfolgreicher Erkennung erscheint eine Meldung.
+7. Klicken Sie auf die Schaltfläche „Next“.
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+8. Klicken Sie auf die Schaltfläche „Add images and record flange poses“, um die aktuellen Roboterkoordinaten mit den Kamerakoordinaten abzugleichen.
+9. Geben Sie die aktuelle Pose ein.
+10. Klicken Sie auf die Schaltfläche „OK“.
+
+VORSICHT
+
+Der Drehwinkel muss auf z->y'->z'' eingestellt sein.
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+11. Wiederholen Sie Drehungen und lineare Bewegungen, bis die Mindestbedingungen erfüllt sind.
+12. Klicken Sie auf die Schaltfläche „Next“.
+13. Prüfen Sie, ob die Kalibrierung genau ist.
+14. Klicken Sie auf die Schaltfläche „Save“.
+
+### 1.5 Einstellungen der Lösung im Bildverarbeitungsprogramm
+
+[Abbildung: Bildschirm der Einstellungen der Lösung im Bildverarbeitungsprogramm]
+
+1. Kehren Sie zum Bildschirm von Mech-Vision zurück.
+2. Klicken Sie auf den Schritt „Capture Images from Camera“.
+3. Klicken Sie auf die Schaltfläche „Select camera“.
+4. Klicken Sie auf die Schaltfläche zum Verbinden (🔗), um die Verbindung zur Kamera herzustellen.
+5. Klicken Sie auf die Schaltfläche „OK“.
+6. Wählen Sie die zuvor erstellte Kalibrierung.
+7. Wählen Sie die zuvor erstellten Kameraparameter.
+
+[Abbildung: Bildschirm der Einstellungen der Lösung im Bildverarbeitungsprogramm]
+
+8. Richten Sie die Verbindung zwischen dem Roboter und dem Mech-Mind-Server ein. Klicken Sie zunächst auf die Schaltfläche „Robot and Communication“.
+9. Klicken Sie auf die Schaltfläche „Robot Communication Configuration“.
+10. Wählen Sie „Custom robot“.
+11. Wählen Sie „Z->Y'->X'' (ZYX_ROTATED)“.
+12. Wählen Sie das Optionsfeld „Right-handed“.
+13. Klicken Sie auf die Schaltfläche „Next“.
+14. Wählen Sie „Standard Interface“.
+15. Wählen Sie „TCP Server“ und „ASCII“.
+16. Stellen Sie die Portnummer des Mech-Mind-Servers ein.
+17. Klicken Sie auf die Schaltfläche „Apply“.
+
+Beispiel 5013
+
+## 2. Schritt für Schritt: Vom Bildverarbeitungssystem gefundenes Teil greifen
+
+Erstellen Sie nach den Einstellungen der Bildverarbeitung das Roboterprogramm. Stellen Sie mit Interface die Verbindung zu Mech-Vision her, fordern Sie eine Bildaufnahme an, fahren Sie zur zurückgegebenen Position und greifen Sie das Produkt.
+
+### 2.1 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+1. Starten Sie zuerst RB UI.
+2. Klicken Sie auf die Schaltfläche zum Erweitern der Symbole.
+3. Klicken Sie auf das Symbol „Interface“.
+4. Klicken Sie auf den erstellten Block „Interface“.
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- **Mit Mech-Vision verbinden**: Wählen Sie unter Function „Connection Configure“ und geben Sie die in Mech-Vision eingestellte IP-Adresse und Portnummer ein.
+
+- **Befehle an Mech-Vision senden**: Wählen Sie unter Function „Send Command“.
+
+- Command: Wählen Sie den an Mech-Vision zu sendenden Befehl. (Bsp.: Detect & Get Result (100))
+
+- Communication Time out (sec): Fügt eine Verzögerungszeit für die Kommunikation hinzu.
+
+- Project ID: Legt die Projekt-ID fest.
+
+- Recipe ID: Ändert die Rezept-ID des Projekts. (Wenn kein Rezept vorhanden ist, behalten Sie den Standardwert 0 bei.)
+
+- Die MechMind-Ergebnisse werden in MECHMIND_STATUS (Variable) und MECHMIND_POS (Punkt) gespeichert.
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- **Interface (Connection Configure)**: Stellt die Verbindung zu Mech-Vision her.
+- **Interface (Send Command, Detect & Get Result (100))**: Sendet einen Befehl an Mech-Vision.
+- **If → MECHMIND_STATUS**: Prüft, ob Mech-Vision das Objekt normal erkennt. (Statusinformation von Mech-Vision: MECHMIND_STATUS)
+- **Move L (Punkt auf Basis von MECHMIND_POS)**: Übernimmt die Position des erkannten Objekts und führt Pick & Place aus. (Zurückgegebene Positionsinformation: MECHMIND_POS)
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/3d_vision_mechmind).

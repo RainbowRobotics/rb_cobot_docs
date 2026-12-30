@@ -1,0 +1,670 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_auto_alignment
+8.8.34 Alineación automática del sistema de coordenadas del usuario (User Coordinate Auto Alignment)
+
+# Alineación automática del sistema de coordenadas del usuario (User Coordinate Auto Alignment)
+
+[Figura]
+
+Permite cambiar el sistema de coordenadas del usuario seleccionado por el sistema de coordenadas del TCP actual del robot. También permite volver al sistema de coordenadas del usuario configurado anteriormente.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+## 1. Descripción detallada
+
+### 1.1 Procedimiento de configuración de la alineación automática
+
+[Figura: Alineación automática del sistema de coordenadas del usuario (User Coordinate Auto Alignment)]
+
+1. Vaya a Make › Setting.
+2. Seleccione User Coordinate Auto Alignment.
+3. Seleccione el sistema de coordenadas que desea configurar.
+4. Haga clic en Activate.
+
+[Figura: Alineación automática del sistema de coordenadas del usuario (User Coordinate Auto Alignment)]
+
+5. Haga clic en el botón inferior. El sistema de coordenadas del usuario seleccionado cambia para coincidir con el marco actual del TCP.
+
+Ejemplo 3010
+
+## 2. Paso a paso: cambiar el sistema de coordenadas del usuario según el TCP actual
+
+Ejecute el programa configurado con los pasos anteriores y compruebe cómo el sistema de coordenadas del usuario seleccionado cambia según el TCP actual.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_user_coord_auto_alignment).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/timer_setting
+8.8.35 Configuración del temporizador (Timer Setting)
+
+# Configuración del temporizador (Timer Setting)
+
+[Figura]
+
+Permite seleccionar el temporizador que se utilizará y configurar su valor inicial. El temporizador empieza a contar desde ese valor.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+## 1. Descripción detallada
+
+### 1.1 Uso de las variables de temporizador
+
+Las variables de temporizador están predefinidas por el fabricante y su nombre tiene el formato **SD_TIMER_#**.
+
+[Figura: Configuración del temporizador (Timer Setting)]
+
+Se ofrecen 10 variables de temporizador en total, de SD_TIMER_0 a SD_TIMER_9.
+
+Cada variable de temporizador aumenta automáticamente con el tiempo.
+
+El usuario puede inicializar (restablecer) cada temporizador en el valor que desee con [Timer Setting], función subordinada de [Set].
+
+Ejemplo 1010
+
+## 2. Paso a paso: mostrar una alarma transcurridos 5 segundos
+
+La variable de temporizador anterior se utiliza como condición de Wait.
+
+### 2.1 Creación del programa
+
+El siguiente ejemplo muestra una alarma cuando se recibe la señal de la entrada digital 1 o cuando Timer 3 supera los 5 segundos.
+
+[Figura: Configuración del temporizador (Timer Setting)]
+
+Inicialice (restablezca) 'Timer 3' en 0 segundos.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/no_arc_move_speed
+8.8.36 Velocidad de movimiento sin arco (No-Arc Move speed)
+
+# Velocidad de movimiento sin arco (No-Arc Move speed)
+
+[Figura]
+
+Configura la velocidad de movimiento del robot en el estado sin arco, en el que no se realiza la soldadura.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/manual_user_coordinate_6d
+8.8.37 Sistema de coordenadas del usuario manual 6D (Manual User Coordinate 6D)
+
+# Sistema de coordenadas del usuario manual 6D (Manual User Coordinate 6D)
+
+[Figura]
+
+Permite cambiar el sistema de coordenadas del usuario durante la ejecución del programa. Con el cambio temporal, el sistema introducido solo se aplica mientras se ejecuta ese programa; con el cambio permanente, los valores se aplican de forma permanente.
+
+Como se muestra en la siguiente figura, el sistema de coordenadas del usuario 0 tiene configurados en Setup-Coordinate unos valores X y Z de 400mm.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+[Figura]
+
+Configure el sistema de coordenadas del usuario manual 6D de la siguiente manera y ejecute el programa.
+
+[Figura]
+
+Puede comprobarse que ha cambiado de la siguiente manera.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/jacobian_based_speed_control
+8.8.38 Ajuste de la velocidad basado en el jacobiano (Jacobian based Speed Control)
+
+# Ajuste de la velocidad basado en el jacobiano (Jacobian based Speed Control)
+
+[Figura]
+
+Activa/desactiva (On/Off) el algoritmo que varía automáticamente la velocidad cuando el robot está en una postura cinemáticamente desfavorable o entra en ella.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/external_f_t_sensor_signal
+8.8.39 Señal del sensor F/T externo (External F/T sensor signal)
+
+# Señal del sensor F/T externo (External F/T sensor signal)
+
+[Figura]
+
+Restablece en 0(N) la señal del sensor F/T externo.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_to_point
+8.8.40 Joint ⇒ Point
+
+# Joint ⇒ Point
+
+[Figura]
+
+Permite asignar a una variable de punto las coordenadas correspondientes a una variable de articulación.
+
+Introduzca una variable de articulación ya declarada o un Pin Joint en el nombre de la articulación, y la variable de punto o el Pin Point que desee utilizar en el nombre del punto.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/point_to_joint
+8.8.41 Point ⇒ Joint
+
+# Point ⇒ Joint
+
+[Figura]
+
+Permite asignar a una variable de articulación los ángulos de articulación correspondientes a una variable de punto.
+
+Introduzca una variable de punto ya declarada o un Pin Point en el nombre del punto, y la variable de articulación o el Pin Joint que desee utilizar en el nombre de la articulación.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tcp_linear_speed_limit
+8.8.42 Límite de velocidad lineal del TCP (TCP Linear Speed Limit)
+
+# Límite de velocidad lineal del TCP (TCP Linear Speed Limit)
+
+[Figura]
+
+Permite limitar la velocidad lineal del TCP del robot.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/force_control_displacement_limit
+8.8.43 Límite de desplazamiento del control de fuerza (Force Control Displacement Limit)
+
+# Límite de desplazamiento del control de fuerza (Force Control Displacement Limit)
+
+[Figura]
+
+Al utilizar el control de fuerza, el robot se mueve en una dirección determinada para que el sensor mida la fuerza; esta función permite limitar ese desplazamiento.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/motion_break
+8.8.44 Finalización forzada del movimiento (Motion Break)
+
+# Finalización forzada del movimiento (Motion Break)
+
+[Figura]
+
+Es básicamente igual que la función Finish At, pero puede utilizarse en casos que Finish At no admite, por ejemplo, cuando la condición se crea con datos recibidos por comunicación en un Thread.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/vibrating_motion
+8.8.45 Movimiento vibratorio (Vibrating Motion)
+
+# Movimiento vibratorio (Vibrating Motion)
+
+[Figura]
+
+Al configurar un eje, la amplitud, la frecuencia y la fase, el robot vibra en la dirección de ese eje con los valores configurados.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/move_l_deadzone_avoidance
+8.8.46 Evitación de la zona muerta en Move L (Move L Deadzone Avoidance)
+
+# Evitación de la zona muerta en Move L (Move L Deadzone Avoidance)
+
+[Figura]
+
+Función que evita la zona muerta, definida con un diámetro de 15cm desde el centro del brazo robótico. Si el brazo va a entrar en ella, se mueve evitándola.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/axis_aligned_posture_calculation
+8.8.47 Cálculo de la postura alineada con los ejes (Axis Aligned Posture Calculation)
+
+# Cálculo de la postura alineada con los ejes (Axis Aligned Posture Calculation)
+
+[Figura]
+
+Al configurar un eje en la variable de punto especificada, la postura se alinea en ese punto con la dirección del eje configurado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/position_control_signal_smoothing
+8.8.48 Smoothing de la señal de control de posición (Position control Signal Smoothing)
+
+# Smoothing de la señal de control de posición (Position control Signal Smoothing)
+
+[Figura]
+
+Aplica un filtro de paso bajo a la señal de consigna de posición que se envía a los servomotores del robot. Al aumentar el valor del filtro, el movimiento es más suave, aunque puede alejarse ligeramente de la trayectoria original.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_control_box_designated_input
+8.8.49 Desactivación de los Input de la caja de control (Disable Control Box Designated Input)
+
+# Desactivación de los Input de la caja de control (Disable Control Box Designated Input)
+
+[Figura]
+
+Función que activa/desactiva las funciones especiales asignadas a las entradas digitales de la caja de control en I/O-1 de Setup.
+
+Como es una función subordinada de Set, al finalizar el programa vuelve al valor predeterminado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/robot_self_vibration
+8.8.50 Autovibración del robot (Robot Self Vibration)
+
+# Autovibración del robot (Robot Self Vibration)
+
+[Figura]
+
+La autovibración hace que el robot vibre con el tiempo, la frecuencia y la amplitud configurados.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/pfl_mode
+8.8.51 Modo PFL (PFL Mode)
+
+# Modo PFL (PFL Mode)
+
+[Figura]
+
+El modo PFL (Power and Force Limit) simula el riesgo de colisión en cada posición a partir de los datos de movimiento del brazo robótico y de la información de la herramienta.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/gravity_compensation_mode_current_control
+8.8.52 Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))
+
+# Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))
+
+[Figura]
+
+Al utilizar el modo de compensación de la gravedad (control de corriente), el robot cambia al modo de guiado manual y, durante el guiado, genera la fuerza configurada en la dirección que compensa la gravedad.
+
+Ejemplo 3015
+
+## 1. Paso a paso: mover dos robots a la vez de forma remota
+
+**Funciones utilizadas:** Make › Set › Tele-operation, Gravity Compensation
+
+El modo de compensación de la gravedad se utiliza aquí para la operación remota (Tele-operation). El robot que el operario mueve con la mano es el Master, y el robot que reproduce ese movimiento es el Slave. Si se activa el modo de compensación de la gravedad en el robot Master, puede moverse con la mano sin esfuerzo.
+
+### 1.1 Preparación de Tele-operation
+
+Antes de ejecutar la función Tele-operation, **el robot Master y el robot Slave** deben alinearse en la misma postura.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+ADVERTENCIA
+
+Si se utiliza Tele-operation cuando las posturas iniciales de los dos robots son distintas, el robot Slave puede realizar movimientos anormalmente bruscos, con el consiguiente riesgo de colisión y otros peligros para la seguridad.
+
+1. Conecte las cajas de control de los dos robots con un cable Lan.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+2. Configure las direcciones IP de las cajas de control en el mismo rango de red.
+Ej.) Caja de control 1 (Master) : 10.0.2.7 / caja de control 2 (Slave) : 10.0.2.8
+
+### 1.2 Programas de los dos robots
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+Pantalla de ejecución del programa en el robot Master. La configuración del programa solo se realiza en el robot Master.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+Pantalla de ejecución del programa en el robot Slave. En el robot Slave solo se activa el control de impedancia de las articulaciones.
+
+### 1.3 Configuración del robot Master
+
+**① Conexión con la caja de control del Slave**
+
+Conéctese mediante comunicación por socket a la caja de control del **Slave** para utilizar la función Tele-operation.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+**② Cambio al modo Real Robot**
+
+Cambie el modo de funcionamiento del robot Slave de Simulation a Real Robot.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+**③ Activación de la función Tele-operation**
+
+Introduzca la IP del robot Slave y active la función Tele-operation.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+- **Data Frequency(Hz)**: configura cuántas veces por segundo (1) se envían datos de posición al robot Slave.
+- **Speed Gain**: parámetro que configura la velocidad de sincronización de la posición entre el robot Master y el robot Slave.
+- **Filtering**: parámetro que determina hasta qué nivel se elimina el ruido de la señal que puede producirse durante el movimiento, para que el robot funcione de forma más estable y suave. Cuanto menor es el valor del Low pass Filter, más suave es el movimiento.
+- **Torque Reflection**: configura, mediante el valor de un parámetro, si la fuerza de reacción debida a una fuerza externa o una colisión en el robot Slave se transmite al robot Master.
+
+**④ Reducción de la velocidad del robot Slave**
+
+Configure la barra de control de velocidad del robot Slave en un valor bajo para que se mueva lentamente hasta la postura actual del robot Master.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+**⑤ Activación del modo de compensación de la gravedad**
+
+Active el modo de compensación de la gravedad (control de corriente) del robot Master.
+
+Esta función compensa automáticamente el par gravitatorio debido al propio peso del robot y lo mantiene estable, sin que descienda ni caiga.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+- **Additional Force**: configura si se aplica la fuerza ejercida desde el exterior.
+- **Execution time**: permite elegir si el comando se ejecuta inmediatamente o mediante el botón de guiado manual.
+
+### 1.4 Configuración del robot Slave
+
+Active en el robot Slave el control de impedancia de las articulaciones.
+
+Esta función aplica un elemento elástico (comportamiento de muelle) a cada articulación, para que reaccione con elasticidad ante una fuerza externa.
+
+[Figura: Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control))]
+
+- **Stiffness**: con un valor de rigidez bajo, el robot se mueve con facilidad ante una fuerza externa; con un valor alto, apenas se desplaza.
+- **Torque Limitation**: magnitud del par que intenta devolver la articulación a su posición original cuando una fuerza externa la ha desplazado. Este parámetro configura, en porcentaje, hasta qué punto puede resistir cada articulación la fuerza externa (nivel de par admisible).
+
+El usuario debe configurar los valores de rigidez y límite de par según las características del modelo de robot. Los valores de este ejemplo corresponden al modelo RB20-1900.
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/landmark_based_fitting
+8.8.53 Ajuste basado en Landmark (Landmark Based Fitting)
+
+# Ajuste basado en Landmark (Landmark Based Fitting)
+
+[Figura]
+
+Función que calcula y aplica automáticamente el desplazamiento de la trayectoria del brazo robótico a partir de la información de tres puntos definidos por el usuario (Landmark de referencia).
+
+En los puntos de referencia se introduce la información enseñada inicialmente mediante guiado manual, y en los Landmark actuales, las posiciones obtenidas con un sensor, como un sistema de visión.
+
+## 1. Descripción detallada
+
+### 1.1 Función y elementos de configuración
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+El ajuste basado en Landmark (Landmark-based Fitting) corrige automáticamente las trayectorias del robot ya enseñadas según la posición actual de la pieza.
+
+Aunque cambien la posición o el ángulo de la pieza, toda la trayectoria se transforma automáticamente a partir de los puntos de referencia (Landmark) especificados por el usuario, por lo que puede realizarse la misma tarea sin volver a enseñar la trayectoria.
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+Lista de funciones:
+
+- **off**: desactiva el ajuste basado en Landmark
+- **L type Move**: aplica el ajuste solo a los movimientos de la familia L
+- **L & J type Move**: aplica el ajuste a Move L + Move J
+- **J type Move**: aplica el ajuste solo a los movimientos de la familia Move J
+
+**Tolerancia (mm)**: genera un aviso de fallo del ajuste si la diferencia entre los Landmark actuales y los de referencia supera el valor introducido.
+
+### 1.2 Pasos de uso
+
+- **Step1**: enseñanza de los puntos Landmark de referencia
+- **Step2**: enseñanza de los puntos Landmark actuales
+- **Step3**: cálculo de la transformación de coordenadas
+
+Calcula el desplazamiento (Translation), el ángulo de rotación (Rotation) y la inclinación del plano (Tilt).
+- **Step4**: corrección automática de toda la trayectoria
+
+Aplica la transformación calculada a todo el programa existente.
+
+De este modo, el robot realiza los movimientos adecuados a la posición actual de la pieza sin que el usuario tenga que volver a enseñar el programa.
+
+### 1.3 Ejemplos de aplicación
+
+**Ejemplo de aplicación 1. Cambio de posición del Jig**
+
+- Trayectoria del robot ya enseñada con el Jig en su posición original
+- El Jig se sustituye y su posición cambia ligeramente
+- Se vuelven a medir los Landmark
+- Corrección automática de todo el programa existente
+- → Permite trabajar sin volver a enseñar
+
+**Ejemplo de aplicación 2. Pick & Place basado en visión**
+
+- La cámara detecta la posición del producto
+- La posición del producto cambia cada vez
+- Corrección automática de la trayectoria a partir de los Landmark detectados
+- → Permite una automatización flexible
+
+**Ejemplo de aplicación 3. Soldadura/aplicación de material**
+
+- El producto entra ligeramente girado
+- Corrección de la rotación de la trayectoria a partir de los Landmark
+- → Permite mantener la trayectoria exacta
+
+Precauciones de uso
+
+- Se recomienda utilizar Landmark suficientemente separados entre sí.
+
+- Si la distancia entre los Landmark es demasiado pequeña, la precisión de la corrección puede disminuir.
+
+- Si el error de medición de los Landmark es grande, también puede aumentar el error de toda la trayectoria.
+
+- No es posible corregir la deformación de la propia pieza.
+
+Ejemplo 1029
+
+## 2. Paso a paso: corregir la trayectoria según el desplazamiento de la pieza
+
+Siga los pasos anteriores con una trayectoria rectangular. Se crea la trayectoria con los Landmark de referencia y se comprueba cómo cambia cuando la pieza se desplaza o gira.
+
+### 2.1 Creación de los Landmark y la trayectoria
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+Cree los 3 Landmark de referencia (blanco), My_p1, My_p2 y My_p3, y la trayectoria rectangular.
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+- **Landmark de referencia (blanco)**: My_p1, My_p2, My_p3
+- **Landmark actuales (negro)**: My_p11, My_p22, My_p33
+
+La posición y el ángulo del rectángulo enseñado respecto a los 3 Landmark de referencia (blanco) se recalculan automáticamente (negro) según el cambio de posición de los 3 Landmark actuales.
+
+### 2.2 Cuando la pieza se ha desplazado
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+La posición y el ángulo del rectángulo enseñado respecto a los 3 Landmark de referencia (blanco) se recalculan automáticamente (negro) según el cambio de posición de los 3 Landmark actuales.
+
+[Figura: Vídeo de aplicación 1]
+
+[Figura: Vídeo de aplicación 2]
+
+- **Vídeo 1**: rectángulo enseñado respecto a los 3 Landmark de referencia (blanco): antes de aplicar los Landmark
+- **Vídeo 2**: nueva posición y nuevo ángulo automáticos (negro) según el cambio de posición de los 3 Landmark actuales: corrección automática después de aplicar los Landmark
+
+### 2.3 Cuando la pieza ha girado 30 grados
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+Gire la pieza unos 30 grados y vuelva a enseñar los 3 Landmark actuales correspondientes a las posiciones de los Landmark de referencia.
+
+Como resultado, aunque la pieza esté girada, se genera automáticamente la misma trayectoria de trabajo que antes del giro.
+
+- **Landmark de referencia**: My_p1, My_p2, My_p3
+- **Landmark actuales**: My_p111, My_p222, My_p333
+
+[Figura: Ajuste basado en Landmark (Landmark Based Fitting)]
+
+[Figura: Vídeo de aplicación]
+
+Gire la pieza unos 30 grados y vuelva a enseñar los 3 Landmark actuales correspondientes a las posiciones de los Landmark de referencia.
+
+Como resultado, aunque la pieza esté girada, se genera automáticamente la misma trayectoria de trabajo que antes del giro. (Giro de 30 grados)
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/wrist_joint_1_fixation_mode
+8.8.54 Modo de fijación de la articulación de muñeca 1 (Wrist joint 1 fixation mode)
+
+# Modo de fijación de la articulación de muñeca 1 (Wrist joint 1 fixation mode)
+
+[Figura]
+
+Limita el movimiento de la articulación de muñeca 1 en los movimientos de tipo L.
+
+※ Esta función solo se aplica a los robots con tubo en S.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_configuration_based_on_point
+8.8.55 Configuración del sistema de coordenadas del usuario a partir de puntos (User Coordinate Configuration based on Point)
+
+# Configuración del sistema de coordenadas del usuario a partir de puntos (User Coordinate Configuration based on Point)
+
+[Figura]
+
+Función que configura el sistema de coordenadas del usuario según la información de destino.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tele_operation_control
+8.8.56 Tele-operation Control
+
+# Tele-operation Control
+
+[Figura]
+
+Función para Tele-operation.
+Para más información sobre esta función, consulte el manual [How to use Teleoperation].
+
+Ejemplo 3015
+
+## 1. Paso a paso: mover dos robots a la vez de forma remota
+
+**Funciones utilizadas:** Make › Set › Tele-operation, Gravity Compensation
+
+El modo de compensación de la gravedad se utiliza aquí para la operación remota (Tele-operation). El robot que el operario mueve con la mano es el Master, y el robot que reproduce ese movimiento es el Slave. Si se activa el modo de compensación de la gravedad en el robot Master, puede moverse con la mano sin esfuerzo.
+
+### 1.1 Preparación de Tele-operation
+
+Antes de ejecutar la función Tele-operation, **el robot Master y el robot Slave** deben alinearse en la misma postura.
+
+[Figura: Tele-operation Control]
+
+ADVERTENCIA
+
+Si se utiliza Tele-operation cuando las posturas iniciales de los dos robots son distintas, el robot Slave puede realizar movimientos anormalmente bruscos, con el consiguiente riesgo de colisión y otros peligros para la seguridad.
+
+1. Conecte las cajas de control de los dos robots con un cable Lan.
+
+[Figura: Tele-operation Control]
+
+2. Configure las direcciones IP de las cajas de control en el mismo rango de red.
+Ej.) Caja de control 1 (Master) : 10.0.2.7 / caja de control 2 (Slave) : 10.0.2.8
+
+### 1.2 Programas de los dos robots
+
+[Figura: Tele-operation Control]
+
+Pantalla de ejecución del programa en el robot Master. La configuración del programa solo se realiza en el robot Master.
+
+[Figura: Tele-operation Control]
+
+Pantalla de ejecución del programa en el robot Slave. En el robot Slave solo se activa el control de impedancia de las articulaciones.
+
+### 1.3 Configuración del robot Master
+
+**① Conexión con la caja de control del Slave**
+
+Conéctese mediante comunicación por socket a la caja de control del **Slave** para utilizar la función Tele-operation.
+
+[Figura: Tele-operation Control]
+
+**② Cambio al modo Real Robot**
+
+Cambie el modo de funcionamiento del robot Slave de Simulation a Real Robot.
+
+[Figura: Tele-operation Control]
+
+**③ Activación de la función Tele-operation**
+
+Introduzca la IP del robot Slave y active la función Tele-operation.
+
+[Figura: Tele-operation Control]
+
+- **Data Frequency(Hz)**: configura cuántas veces por segundo (1) se envían datos de posición al robot Slave.
+- **Speed Gain**: parámetro que configura la velocidad de sincronización de la posición entre el robot Master y el robot Slave.
+- **Filtering**: parámetro que determina hasta qué nivel se elimina el ruido de la señal que puede producirse durante el movimiento, para que el robot funcione de forma más estable y suave. Cuanto menor es el valor del Low pass Filter, más suave es el movimiento.
+- **Torque Reflection**: configura, mediante el valor de un parámetro, si la fuerza de reacción debida a una fuerza externa o una colisión en el robot Slave se transmite al robot Master.
+
+**④ Reducción de la velocidad del robot Slave**
+
+Configure la barra de control de velocidad del robot Slave en un valor bajo para que se mueva lentamente hasta la postura actual del robot Master.
+
+[Figura: Tele-operation Control]
+
+**⑤ Activación del modo de compensación de la gravedad**
+
+Active el modo de compensación de la gravedad (control de corriente) del robot Master.
+
+Esta función compensa automáticamente el par gravitatorio debido al propio peso del robot y lo mantiene estable, sin que descienda ni caiga.
+
+[Figura: Tele-operation Control]
+
+- **Additional Force**: configura si se aplica la fuerza ejercida desde el exterior.
+- **Execution time**: permite elegir si el comando se ejecuta inmediatamente o mediante el botón de guiado manual.
+
+### 1.4 Configuración del robot Slave
+
+Active en el robot Slave el control de impedancia de las articulaciones.
+
+Esta función aplica un elemento elástico (comportamiento de muelle) a cada articulación, para que reaccione con elasticidad ante una fuerza externa.
+
+[Figura: Tele-operation Control]
+
+- **Stiffness**: con un valor de rigidez bajo, el robot se mueve con facilidad ante una fuerza externa; con un valor alto, apenas se desplaza.
+- **Torque Limitation**: magnitud del par que intenta devolver la articulación a su posición original cuando una fuerza externa la ha desplazado. Este parámetro configura, en porcentaje, hasta qué punto puede resistir cada articulación la fuerza externa (nivel de par admisible).
+
+El usuario debe configurar los valores de rigidez y límite de par según las características del modelo de robot. Los valores de este ejemplo corresponden al modelo RB20-1900.
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_bar_operation_restriction
+8.8.57 Restricción del uso de la Speed Bar (Speed Bar Operation Restriction)
+
+# Restricción del uso de la Speed Bar (Speed Bar Operation Restriction)
+
+[Figura]
+
+Función que restringe el uso de la barra de control de velocidad de la parte inferior.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/wait_function_after_movement
+8.8.58 Función de espera tras el movimiento (Wait function after movement)
+
+# Función de espera tras el movimiento (Wait function after movement)
+
+[Figura]
+
+Después de moverse a cada punto, el robot espera el tiempo configurado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/d_out_based_on_movement_distance
+8.8.59 Salida digital basada en la distancia de movimiento (D.Out based on Movement Distance)
+
+# Salida digital basada en la distancia de movimiento (D.Out based on Movement Distance)
+
+[Figura]
+
+Función que genera una señal de salida durante la ejecución del movimiento.

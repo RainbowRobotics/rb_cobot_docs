@@ -1,0 +1,51 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/jogging
+
+# Jogging
+
+[Figure]
+
+There are four modes of jogging.
+
+| Mode 1 [Figure] | TCP Movement in the Cartesian coordinate system with respect to the base (global) frame. |
+| Mode 2 [Figure] | TCP Movement in the Cartesian coordinate system with respect to the tool (local) frame. |
+| Mode 3 [Figure] | TCP Movement in the Cartesian coordinate system with respect to the user coordinate frame. |
+| Mode 4 [Figure] | Angular joint movement. |
+
+[Figure]
+
+There two ways to control jogging:
+
+- Smooth: Use for continuous motion of the robot. When the ‘+’ or the ‘-‘ button is pressed and held, the robot moves continuously until the button is released.
+- Tick: Use for discontinuous motion of the robot. The robot will move a specific amount as defined by the user each button click.
+
+[TIP]
+
+- The control method for jogging can be selected via a toggle button located in the top right in ‘Make’ screen.
+
+- In ‘Setup-Interface’, a user can specify the amount of movement for each ‘Tick’ button press.
+
+Or it can be directly changed in pop-up window as below.
+
+[Figure]
+
+[WARNING]
+
+1. Make sure that there are no obstacles or people in the robot’s workspace before the use of jogging.
+2. It is highly recommended to use the ‘Safety Slider’ feature in ‘Setup-Interface’. This feature is deactivated by factory default, so activate it before use.
+:::
+
+[Figure]
+
+[ Jog Mode 1: TCP jog w/ Global coordinate ]
+
+[Figure]
+
+[ Jog Mode 2: TCP jog w/ Local coordinate ]
+
+[Figure]
+
+[ Jog Mode 3: TCP jog w/ User coordinate ]
+
+[Figure]
+
+[ Jog Mode 4: Joint jog w/ joint coordinates ]

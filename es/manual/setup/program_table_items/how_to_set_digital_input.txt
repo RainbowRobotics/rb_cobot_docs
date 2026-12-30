@@ -1,0 +1,55 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/program_table_items/how_to_set_digital_input
+
+# Configuración de Digital Input
+
+[Figura]
+
+1. Si ha registrado la tabla de programas en el número 0, seleccione la función de la lista anterior en Din 0 de Set-up > I/O1.
+
+[Figura]
+
+2. El programa “my_project” de la tabla de programas 0, asignado a Digital 0, se ejecuta en el Falling Edge de Digital 0.
+
+## 1. Descripción detallada
+
+### 1.1 Cómo configurar la tabla de programas
+
+La función Start Program de **'Control Box Digital In Function Definition', en 'Setup > I/O1'**, solo permite utilizar una entrada digital y ejecutar únicamente el programa principal cargado en ese momento en la caja de control.
+
+[Figura: Configuración de Digital Input]
+
+En **'Setup > Program Table'** pueden asignarse programas distintos a entradas digitales distintas.
+
+Esto permite ejecutar otros programas cargados adicionalmente.
+
+Set up – I/O1 – Función que se desea cambiar – F : Load & Run Program Table
+
+La señal de entrada digital para utilizar la función Program Table debe configurarse de la siguiente manera.
+
+[Figura: Configuración de Digital Input]
+
+F means falling edge.
+
+Set up – Program Table
+
+[Figura: Configuración de Digital Input]
+
+Configure los programas que se llamarán con cada entrada digital.
+
+- **①**: carga una configuración creada anteriormente.
+- **②**: especifica qué puerto de entrada digital se utilizará.
+- **③**: selecciona la función que se utilizará.
+
+Las funciones son Load, Load + Play(Once) y Load + Play(Repeat).
+- **④**: selecciona el proyecto que se utilizará con la entrada digital.
+- **⑤**: guarda la configuración.
+
+Ejemplo 1014
+
+## 2. Paso a paso: ejecutar un programa con una entrada digital
+
+Configure la tabla de programas con los pasos anteriores y compruebe cómo se ejecuta el programa con la entrada digital.
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_program_table).

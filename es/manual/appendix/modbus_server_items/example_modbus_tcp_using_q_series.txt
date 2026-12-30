@@ -1,0 +1,171 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server_items/example_modbus_tcp_using_q_series
+
+# Ejemplo Modbus TCP using Q series
+
+**Función utilizada:** Modbus TCP (CPU de la serie Q de Mitsubishi con puerto Ethernet integrado – Q03UDVCPU)
+
+Este método permite la comunicación MODBUS/TCP con el sistema RB mediante la función Predefined Protocol de la CPU con puerto Ethernet integrado (Q03UDVCPU). Para la configuración del PLC y el programa ladder se utiliza GX Works2.
+
+Ejemplo
+
+## 1. Paso a paso: comunicarse con un PLC de la serie Q mediante Modbus TCP
+
+Primero se configuran el protocolo de comunicación y el puerto Ethernet en el PLC, después se crea el programa ladder y, por último, se leen y escriben datos del sistema RB.
+
+### 1.1 Creación del Predefined Protocol (GX Works2)
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+1. Haga clic en 'Tool'.
+2. Haga clic en 'Predefined Protocol Support Function' > 'Built-in Ethernet'.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+3. Haga clic en 'New'.
+4. Haga clic en 'Add'.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+5. Seleccione 'MODBUS/TCP' en Model.
+6. Seleccione la Function deseada en Protocol Name.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+7. Añada todas las Function que necesite y haga clic en 'Variable Unset'.
+8. Haga clic en 'Variable Unset error'.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+9. Introduzca el dispositivo que se utilizará.
+10. Realice la configuración anterior para todos los Variable Unset.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+11. Haga clic en Tool > Setting Device List para comprobar los dispositivos configurados, como se muestra a continuación.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+12. Haga clic en 'Write to Module'.
+13. Haga clic en 'Execute'.
+
+### 1.2 Configuración del puerto Ethernet integrado (GX Works2)
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+1. Haga doble clic en Project > Parameter > PLC Parameter.
+2. Configure la dirección IP que desea utilizar. (Los tres primeros números deben coincidir con los de la dirección del sistema RB.)
+3. Haga clic en 'Open Setting'.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+4. Configure Protocol como TCP, Open System como Predefined Protocol y TCP Connection como Active.
+5. Introduzca el puerto deseado, la IP del RB System, el puerto 502 (estándar MODBUS/TCP) y la dirección que desea utilizar.
+
+### 1.3 Creación del programa ladder (GX Works2)
+
+**1) Apertura del socket**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Interruptor de inicio de apertura M0
+- M1, que emite una señal de pulso High mediante M0
+- Al completarse la apertura del socket, M2 → High; si hay alguna anomalía, M3 → High
+- Tras la apertura, si M2 está en High y M3 en Low, ha finalizado correctamente; si M2 y M3 están ambos en High, ha finalizado con anomalías
+
+**2) Command Read and Write Data**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Interruptor del comando de protocolo de transmisión/recepción M6, SM412 (1sec clock)
+- Guarde en D2990~D2992 los números de los protocolos creados anteriormente en Predefined Protocol. Si s es el dispositivo ficticio del comando de transmisión/recepción, los números de protocolo deben guardarse en los dispositivos s+2~9.
+- Valores de dispositivo de la Function que lee datos de Coil. En D160 se introduce la dirección inicial de lectura, y en D161, el número de datos que se leerán en unidades de Bit. (→ Se leen 32 bit a partir de la dirección 0.)
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Valores de dispositivo de la Function que lee datos de Register. En D180 se introduce la dirección inicial de lectura, y en D181, el número de datos que se leerán en unidades de Word (2Bytes). (→ Como se leen 2 Word a partir de la dirección 0, se leen 32bits.)
+- Valores de dispositivo de la Function que escribe datos en un único Register. En D190 se introduce la dirección (1 valor) en la que se escribirán los datos, y en D191, los datos que se escribirán, con un valor dentro de la unidad Word (2Bytes). (→ Como se trata de una unidad Word, se introduce el valor 5 en las address 16~31.)
+- Se transmiten y reciben datos a partir de los valores introducidos anteriormente en los dispositivos de Request. Al completarse, M8 → High; si hay alguna anomalía, M9 → High
+- El valor de Error se guarda en D167.
+
+**3) Confirm Read and Write Data**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Tras la transmisión/recepción, si M8 está en High y M9 en Low, ha finalizado correctamente; si M8 y M9 están ambos en High, ha finalizado con anomalías
+
+**4) Preparación del cierre si se interrumpe la conexión**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Cuando M18 pasa de High → Low, M19 → High.
+- Si M19 está en High y el socket se ha abierto correctamente, de modo que M4 está en High, M20 → High.
+
+**5) Cierre del socket**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Al poner en High el interruptor de cierre del socket M12, M13 emite una señal de pulso High.
+- Al poner M12 en High, se ejecuta el comando de cierre. Al completarse, M14 → High; si finaliza con anomalías, M15 → High
+- Al ponerse M20 en High, se ejecuta el comando de cierre. Al completarse, M14 → High; si finaliza con anomalías, M15 → High
+- Tras el cierre, si M14 está en High y M15 en Low, ha finalizado correctamente; si M14 y M15 están ambos en High, ha finalizado con anomalías
+- Cuando M14 se pone en High y finaliza el comando de cierre, se restablece M21.
+
+### 1.4 Comunicación MODBUS/TCP con el sistema RB
+
+- Read : lee los datos del sistema RB.
+- Write : cambia los datos del sistema RB al valor deseado.
+
+Cuando se utilizan valores Bit y Word, cada función corresponde a las siguientes direcciones.
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+**Lectura de Coil**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+Lee los Bits de las direcciones 0~32. (D160 = K0, D161 = K32)
+
+**Lectura de TCP reference**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+Compruebe las direcciones de TCP reference X, Y, Z (330~332) y léalas con D180 = K330, D181 = K3.
+
+**Escritura en User General Purpose Register**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+El usuario puede especificar libremente los valores de las direcciones 128~255 (User General Purpose Register). Seleccione Script > Global Variable > SD_MOD_USER_ y añada un número del 0 al 127.
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+**Por qué se comprueban D1000 y D2000**
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+- Configuración de Normal response de RD Coils: Device data → D2000 (D2001~D3000)
+- Configuración de Normal response de RD Holding Registers: Device data → D1000 (D1001~D1125)
+
+[Figura: Vídeo del movimiento]
+
+**Correspondencia entre Digital Output y los bits del dispositivo**
+
+Cuando los Digital Output 12 y 15 del sistema RB están en High
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+Los números 4 y 7 se ponen en High, como se muestra arriba. El Digital Output 15 del sistema RB corresponde a D2002.7, y el 12, a D2002.4.
+
+Asimismo, cuando los Digital Output 4 y 7 del sistema RB están en High
+
+[Figura: Ejemplo Modbus TCP using Q series]
+
+Los números E y C se ponen en High, como se muestra arriba. El Digital Output 4 del sistema RB corresponde a D2002.C, y el 7, a D2002.F.
+
+Esto ocurre cuando se utiliza RD Coils. Si se utiliza RD Holding Register, el Digital Output 15 del sistema RB corresponde a dirección.0, y el 0, a dirección.F.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_q_series).

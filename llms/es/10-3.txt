@@ -1,0 +1,756 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/inbox_frame_items/inbox
+10.8.1 Inbox
+
+# Inbox
+
+Configure el tamaño y la posición de Inbox para utilizar la función Inbox.
+
+[Figura]
+
+1. Muestra la información de posición de Inbox. Introduzca la posición tomando como origen el sistema de coordenadas de referencia de la base del brazo robótico.
+2. Introduzca la posición del punto central y la anchura de Inbox 0 y 1. No es posible configurar la Orientation de Inbox.
+
+El sistema de coordenadas de referencia es el de la base del fabricante.
+3. Guarda los ajustes modificados.
+
+## 1. Descripción detallada
+
+**Funciones utilizadas:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Posición y tamaño de la Inbox
+
+La posición y el tamaño de la Inbox pueden configurarse en dos lugares: en la pantalla Setup y con el icono Set. Ambos ofrecen la misma función.
+
+**Setup - Inbox**
+
+[Figura: Inbox]
+
+Panel de entrada para especificar el centro y el tamaño de las cajas Inbox 0 y 1.
+
+El sistema de coordenadas es el del fabricante (sistema de coordenadas Base del robot).
+
+Guarda los cambios.
+
+**Make - Set - Inbox Size**
+
+[Figura: Inbox]
+
+[Figura: Inbox]
+
+Configura temporalmente la posición y el tamaño de la Inbox.
+
+Esta función es la misma que la función Inbox que se configura en Setup → Inbox.
+
+Al finalizar el programa, vuelve al valor predeterminado guardado.
+
+**Relación entre Setup y Set**
+
+[Figura: Inbox]
+
+① y ② tienen el mismo significado: ① configura la posición y el tamaño de la Inbox en Setup, y ②, en el programa.
+
+### 1.2 Parte que se comprueba (Mode)
+
+**Make - Set - Inbox**
+
+El usuario puede **activar la función Inbox Checking**.
+
+La función Inbox Checking comprueba si una parte determinada del robot se encuentra dentro de un **área predefinida (configurada en la pantalla Setup o con la función Set)**.
+
+Pueden comprobarse las siguientes partes del robot.
+
+[Figura: Inbox]
+
+- Si el centro de la brida de herramienta está dentro del área especificada
+- Si el TCP está dentro del área especificada
+- Si una parte de la pinza (caja de la herramienta) está dentro del área especificada
+- Todos los elementos anteriores
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Figura: Inbox]
+
+Variables que indican el modo de Inbox configurado al utilizar la función Inbox.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Uso del resultado de la comprobación
+
+**Uso como variable**
+
+El tamaño y la posición de la caja pueden configurarse en la pantalla Inbox del modo Setup (o con la función Set).
+
+Una vez activada la función Inbox Checking, el usuario puede utilizar su valor en funciones como Script o If.
+
+Seleccione “Shared Data” en 'Type'. A continuación, en “List” podrá utilizar las variables **SD_INBOX_TRAP_FLAG_0** (Inbox 0) o **SD_INBOX_TRAP_FLAG_1** (Inbox 1).
+
+[Figura: Inbox]
+
+**Comprobación mediante una salida digital (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Figura: Inbox]
+
+El estado de la Inbox puede comprobarse mediante una salida digital (Digital Output).
+
+Ejemplo 1016
+
+## 2. Paso a paso: activar una salida digital al entrar en la Inbox
+
+Se utilizan todos los elementos de configuración anteriores. Mientras el robot se mueve entre dos puntos, este programa activa la salida digital 0 cuando entra en Inbox 0 y la 1 cuando entra en Inbox 1.
+
+### 2.1 Creación del programa
+
+1. Inserte Set en la sección previa al inicio del programa (PreProgram) y configure el Mode de Inbox 0 y 1 como Check Tool Flange Center.
+2. Con Inbox Size, de Set, configure la posición y el tamaño de Inbox 0 y 1.
+3. Inserte Move J dentro de Repeat y cree los 2 puntos entre los que se moverá el robot.
+4. Inserte If dentro del Repeat de General Thread y configure D.Out 0 en H si SD_INBOX_TRAP_FLAG_0 == true, y en L en caso contrario.
+5. Del mismo modo, configure D.Out 1 en H si SD_INBOX_TRAP_FLAG_1 == true, y en L en caso contrario.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/inbox_frame_items/user_coordinate
+10.8.2 User Coordinate
+
+# User Coordinate
+
+Configura el sistema de coordenadas definido por el usuario (User-Coordinate).
+
+[Figura]
+
+1. Información del sistema de coordenadas definido por el usuario configurado actualmente. La información mostrada toma como referencia el sistema de coordenadas de la base del robot del fabricante.
+2. Hay 2 métodos para configurar el sistema de coordenadas del usuario.
+
+## 1. Descripción detallada
+
+### 1.1 Método 1
+
+Modifica la configuración del sistema de coordenadas definido por el usuario. Pueden configurarse 3 sistemas de coordenadas del usuario en total.
+
+Las coordenadas se definen tomando como origen el sistema de coordenadas de referencia de la base del brazo robótico.
+
+El sistema de coordenadas se configura con 3 puntos.
+
+- Point 1(P1) es el origen del sistema de coordenadas del usuario.
+
+- Point 2(P2) es un punto cualquiera del eje X del sistema de coordenadas del usuario. Se recomienda situar P2 lo más lejos posible de P1.
+
+- Point 3(P3) es un punto cualquiera del plano XY del sistema de coordenadas del usuario. Point 3 determina la dirección del eje Z.
+
+### 1.2 Método 2
+
+Esta función permite introducir directamente los valores del sistema de coordenadas del usuario.
+
+Es decir, se pueden especificar y aplicar los valores deseados sin enseñar el sistema de coordenadas del usuario.
+
+### 1.3 Qué es el sistema de coordenadas del usuario
+
+[Figura: User Coordinate]
+
+Permite mover la posición del TCP respecto a un sistema de coordenadas definido por el usuario (User Coordinate).
+
+El sistema de coordenadas del usuario (User Coordinate) puede modificarse según la configuración del usuario.
+
+De forma predeterminada, el sistema de coordenadas del usuario es el mismo que el sistema de coordenadas Base del robot.
+
+[Figura: User Coordinate]
+
+- El sistema de coordenadas del usuario (User Coordinate) puede configurarse en el menú Coordinate de la pantalla Setup o con la función Setting de la pantalla Make.
+- Pueden configurarse hasta 3 sistemas de coordenadas del usuario.
+
+### 1.4 Configuración en Setup
+
+**Set up - Coordinate**
+
+[Figura: User Coordinate]
+
+- **①**: muestra el sistema de coordenadas del usuario configurado actualmente.
+
+Estas coordenadas se definen respecto al sistema de coordenadas Base del fabricante.
+- **②**: configura el sistema de coordenadas del usuario.
+
+Puede definirse con el método de 3 puntos (Method 1) o con el método de posición y orientación (Method 2).
+
+### 1.5 Configuración en el programa
+
+**Make – Setting – User Coordinate**
+
+[Figura: User Coordinate]
+
+Si la distancia entre los tres puntos es corta, el error se acumula y el sistema de coordenadas del usuario no se define con precisión.
+
+Para definir con precisión el sistema de coordenadas del usuario, se recomienda que la distancia entre los tres puntos sea lo mayor posible.
+
+Guarde los puntos con el botón 'Get'.
+
+[Figura: User Coordinate]
+
+[Figura: User Coordinate]
+
+Punto con la opción de coordenadas del usuario
+
+Al pulsar el botón Get, se carga la información actual de postura/posición del robot respecto al sistema de coordenadas seleccionado.
+
+Cuadro de selección del sistema de coordenadas del usuario que se utilizará como referencia.
+
+User Coordinate Option es similar a Variable, pero permite definir el punto de destino respecto a un sistema de coordenadas del usuario predefinido. También es posible introducir información de variables.
+
+Ejemplo 1015
+
+## 2. Paso a paso: moverse respecto al sistema de coordenadas del usuario
+
+Guarde puntos respecto al sistema de coordenadas del usuario configurado anteriormente y ejecute el programa para comprobar cómo se mueve el robot.
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_coordinate).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/interface
+10.9 Set-up (Interface)
+
+# Set-up (Interface)
+
+Permite realizar los ajustes necesarios para que el usuario maneje el robot y la UI.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/interface_items/general_setting
+10.9.1 Configuración general
+
+# Configuración general
+
+[Figura]
+
+1. Introduzca el número de repeticiones en la pantalla Play.
+2. Seleccione si desea utilizar la función del deslizador de seguridad en la pantalla Make.
+
+Si se utiliza, la barra de control de velocidad vuelve a 0 cuando el usuario retira la mano de la pantalla.
+
+Si se desactiva, el usuario puede ajustar la barra al nivel deseado y este se mantiene al retirar la mano de la pantalla.
+3. Define la velocidad que se utilizará con la opción Smooth de la función Jog de la pantalla Make.
+4. Seleccione si desea mostrar el botón de alineación automática de la rotación debajo del jog de la pantalla Make.
+5. Configure cuánto se moverá el robot con la opción Tick de la función Jog de la pantalla Make.
+6. Limita el valor máximo de la barra de control de velocidad de la UI.
+7. Permite configurar la sensibilidad del guiado manual de cada articulación. Cuanto mayor es la sensibilidad, menor es la fuerza necesaria para mover el robot.
+8. Si se utiliza la interfaz específica de jog/parada de emergencia de la empresa, define la función del botón de reproducción del dispositivo.
+9. Realiza la configuración predeterminada de los movimientos de la pantalla Make.
+10. Seleccione si desea mostrar el botón de alineación automática de la rotación debajo del jog de la pantalla Make.
+11. Permite activar o desactivar el botón No Arc en la pantalla Make.
+12. Guarda los ajustes modificados.
+
+Ejemplo 2017
+
+## 1. Paso a paso: ajustar la postura de la herramienta con el botón de alineación automática de la rotación
+
+Este botón se utiliza cuando es difícil ajustar con precisión el ángulo de la herramienta con el jog. Active el botón en la pantalla Interface y compruebe cómo cambian los ángulos.
+
+**Función utilizada:** Set-up › Interface
+
+### 1.1 Activación del botón
+
+[Figura: Configuración general]
+
+Este botón alinea automáticamente el brazo robótico con el múltiplo de 45° (0°, 45°, 90°, 135° ..) más cercano del sistema de coordenadas global.
+
+[Figura: Configuración general]
+
+Al activar el botón de alineación automática de la rotación en Set-up › Interface, este aparece en la página Make.
+
+### 1.2 Comparación antes y después de pulsar el botón
+
+Las coordenadas se alinean automáticamente con el múltiplo de 45° más cercano: 0°, 45°, 90°, 135°, etc. Cada ejemplo muestra la pantalla antes (izquierda) y después (derecha) de pulsar el botón.
+
+[Figura: Configuración general]
+
+En este ejemplo, RX = 85.37° y RZ = 89.81° están dentro del margen de error de 10° respecto a 90°, por lo que se han alineado a 90°; en cambio, RY = 12.15° está fuera del margen de 10° y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RY = -7.20° y RZ = 82.39° están dentro del margen de error de 10° respecto a 0° y 90°, respectivamente, por lo que se han alineado; en cambio, RX = 56.48° está fuera del margen y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RX = 83.30° y RZ = 133.87° están dentro del margen de error de 10° respecto a 90° y 135°, respectivamente, por lo que se han alineado; en cambio, RY = 11.79° está fuera del margen y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RX = 80.02° y RZ = 92.07° están dentro del margen de error de 10° respecto a 90°, por lo que se han alineado; en cambio, RY = 15.52° está fuera del margen y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RY = -5.41° y RZ = 86.91° están dentro del margen de error de 10° respecto a 0° y 90°, por lo que se han alineado; en cambio, RX = 114.37° está fuera del margen y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RX = 50.69° está dentro del margen de error de 10° respecto a 45°, por lo que se ha alineado; en cambio, RY = -12.50° y RZ = 74.24° están fuera del margen y no se han alineado.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_auto_orientation_alignment_button).
+
+Ejemplo 3008
+
+## 2. Paso a paso: bloquear el jog de orientación (Orientation Jog Lock)
+
+Evita que la postura de la herramienta cambie cuando solo se desea mover la posición. Actívelo en la pantalla Interface y bloquéelo en la pantalla de jog.
+
+[Figura: Configuración general]
+
+Cuando Orientation Jog Lock está activado, el jog de orientación (Orientation Jog) se bloquea.
+
+Para utilizar Orientation Jog Lock:
+
+1. Vaya a Setup › Interface.
+2. Active el botón Orientation Jog Lock.
+3. Haga clic en el botón Save.
+
+Esta función limita el rango de cambio de la orientación en Global, Local y User Jog.
+
+[Figura: Configuración general]
+
+Cuando está activada, aparece un icono de candado a la izquierda del jog de orientación.
+
+[Figura: Configuración general]
+
+Al hacer clic en el icono de candado, el jog de rotación se bloquea.
+
+La parte derecha de la figura anterior muestra la pantalla en estado bloqueado.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_jog_lock).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/interface_items/handcontroller_function
+10.9.2 Función de los botones del controlador de mano
+
+# Función de los botones del controlador de mano
+
+PRECAUCIÓN
+
+- Por motivos de seguridad, utilice siempre que sea posible el estado de montaje del controlador de mano Mounted(connected).
+
+[Figura]
+
+1. Permite comprobar la configuración de los botones de funciones adicionales situados debajo del botón de parada de emergencia.
+
+    Al pulsar un botón de función adicional, se ilumina el número correspondiente. Así puede comprobarse en la UI que funciona correctamente.
+2.  - **Cambio de la función de los botones** : permite asignar una función a cada botón.
+
+     - **Estado de montaje del controlador de mano** : permite configurar si se utilizará el robot con o sin el controlador de mano conectado al activar el brazo robótico.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/interface_items/ethernet_ip_profinet_opc_ua
+10.9.3 EtherNet/IP, ProfiNet, OPC-UA, REST API
+
+# EtherNet/IP, ProfiNet, OPC-UA, REST API
+
+[Figura]
+
+1. Permite activar o desactivar (On/Off) la función Ethernet/IP Adapter y comprobar su estado actual.
+2. Permite activar o desactivar (On/Off) la función ProfiNet Device y comprobar su estado actual.
+3. Permite activar o desactivar (On/Off) la función OPC-UA Server.
+4. Permite activar o desactivar (On/Off) la función REST API Server.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/interface_items/onrobot_box
+10.9.4 OnRobot Box
+
+# OnRobot Box
+
+[Figura]
+
+1. Configura la IP de la On-Robot Box.
+
+Ejemplo 3006
+
+## 1. Paso a paso: localizar piezas y marcas de referencia con OnRobot Eye
+
+**Función utilizada:** Interface (OnRobot Eye)
+
+En este ejemplo se instala la cámara OnRobot Eye, se localizan la pieza y la marca de referencia (Landmark) y se mueve el robot. La cámara solo debe configurarse la primera vez.
+
+### 1.1 Configuración de OnRobot Eye
+
+1. Conecte la Eye Box al PC.
+2. Abra el navegador y acceda a 192.168.1.1.
+
+[Figura: OnRobot Box]
+
+3. Introduzca el USERNAME y el PASSWORD iniciales. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Figura: OnRobot Box]
+
+4. Seleccione Eyes.
+
+[Figura: OnRobot Box]
+
+5. Compruebe la información del dispositivo.
+
+[Figura: OnRobot Box]
+
+6. Compruebe los ajustes de montaje (Mounting Settings). [Model] del robot → seleccione HANWHA(NONE) (RB se añadirá próximamente).
+
+[Figura: OnRobot Box]
+
+7. Compruebe los ajustes de montaje (Mounting Settings).
+Selección de la posición de montaje de la cámara → ROBOT (si la cámara está montada en el robot con su soporte específico)
+Selección de la posición de montaje de la cámara → EXTERNAL (si la cámara no está montada en el robot)
+
+[Figura: OnRobot Box]
+
+8. Compruebe los ajustes de montaje (Mounting Settings). Seleccione la rotación (rotation) y la inclinación (tilt) según la orientación de la instalación.
+9. Guarde los ajustes de montaje.
+
+[Figura: OnRobot Box]
+
+### 1.2 Configuración de Inspection
+
+**Configuración de la vista de cámara**
+
+1. Vaya a Inspection – Camera View – ADD NEW CAMERA VIEW o ADD NEW CLOSE-UP CAMERA VIEW. Seleccione una de las dos opciones según el ángulo de visión. Este manual se basa en Close-up Camera View.
+
+[Figura: OnRobot Box]
+
+2. Coloque el robot en posición.
+3. Configure la exposición (Exposure).
+4. Configure el balance de blancos (Color White Balance).
+5. Cuando la imagen se vea suficientemente bien, coloque la Landmark. (Al hacerlo, se activa el botón NEXT.)
+6. Haga clic en el botón NEXT para completar la calibración de la vista de cámara.
+
+[Figura: OnRobot Box]
+
+7. Retire la Landmark. (Al hacerlo, se activa el botón NEXT.)
+8. Haga clic en el botón NEXT para completar la configuración del fondo.
+
+[Figura: OnRobot Box]
+
+9. Envíe la pose actual del robot mediante la UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (De este modo, la Eye Box reconoce las coordenadas de la base de RB y se activa el botón NEXT.)
+10. Haga clic en el botón NEXT.
+
+[Figura: OnRobot Box]
+
+11. Asigne un nombre a la vista de cámara y guárdela.
+
+[Figura: OnRobot Box]
+
+**Configuración de la pieza**
+
+1. Vaya a Inspection → Workpiece.
+2. Seleccione la vista de cámara que desea utilizar.
+3. Modifique la configuración según la pieza.
+
+[Figura: OnRobot Box]
+
+4. Introduzca el nombre de la pieza y haga clic en Save.
+
+[Figura: OnRobot Box]
+
+**Configuración de la tarea**
+
+1. Vaya a Inspection → Task.
+2. Haga clic en ADD NEW TASK.
+
+[Figura: OnRobot Box]
+
+3. Seleccione el Method adecuado para las características de la pieza.
+
+[Figura: OnRobot Box]
+
+4. Introduzca el nombre de la Task.
+5. Haga clic en el botón NEXT.
+
+[Figura: OnRobot Box]
+
+6. Seleccione la vista de cámara que desea utilizar.
+7. Compruebe los parámetros si es necesario.
+
+[Figura: OnRobot Box]
+
+### 1.3 Comandos de Inspection
+
+**OnRobot Eye – Configuración de la conexión**
+
+La dirección IP predeterminada de OnRobot Eye es 192.168.1.1.
+
+[Figura: OnRobot Box]
+
+**OnRobot Eye – Envío de comandos**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Figura: OnRobot Box]
+
+**OnRobot Eye – Detección de objetos**
+
+Seleccione la Task por su número.
+
+[Figura: OnRobot Box]
+[Figura: OnRobot Box]
+
+### 1.4 Ejecución del ejemplo de Inspection
+
+[Figura: Vídeo del movimiento]
+
+1. Realizar la conexión
+2. Enviar la postura del robot (no obligatorio)
+3. Enviar continuamente la señal Detect en el bucle interno hasta que se detecte la pieza
+4. Moverse a la posición x, y de la pieza detectada
+5. Moverse a la pose Home.
+
+### 1.5 Comandos de Landmark
+
+1. Seleccione la función Detect Object y configure el **número de Task en 255**.
+2. Esta función devuelve las coordenadas del centro de la OnRobot Landmark.
+3. Debe enviarse **previamente la pose actual del robot**. (Así, la OnRobot Box puede calcular las coordenadas del centro de la Landmark respecto al sistema de coordenadas de la base del robot.)
+
+PRECAUCIÓN
+
+La detección de la Landmark no requiere configurar Inspection, pero debe enviarse previamente la pose actual del robot.
+
+[Figura: OnRobot Box]
+
+### 1.6 Ejecución del ejemplo de Landmark
+
+[Figura: Vídeo del movimiento]
+
+1. Realizar la conexión
+2. Enviar previamente la pose actual del robot
+3. Al configurar el número de Task de Detect Object en 255, Eye detecta la Landmark.
+4. Cuando se detecta la Landmark, finaliza el bucle interno.
+5. Se crea un sistema de coordenadas del usuario respecto a la Landmark.
+6. El robot se mueve a 3 puntos respecto al sistema de coordenadas del usuario.
+7. Moverse a la pose Home.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices
+10.10 Set-up (Devices)
+
+# Set-up (Devices)
+
+Configura los equipos adicionales (Devices) conectados al robot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/analog_weld_machine_setting
+10.10.1 Configuración de la soldadora analógica
+
+# Configuración de la soldadora analógica
+
+[Figura]
+
+1. Permite configurar la soldadora analógica; los parámetros relacionados con la salida de soldadura se definen con una función lineal.
+2. Permite guardar los ajustes modificados.
+
+Ejemplo 5009
+
+## 1. Paso a paso: preparar la soldadora analógica y aprender los comandos de soldadura
+
+Primero se ajusta el extremo de la herramienta (TCP) y se configura la soldadora; después se enseña la trayectoria de soldadura y se insertan los comandos de soldadura.
+
+### 1.1 Configuración del TCP
+
+**Configuración del offset del TCP**
+
+[Figura: Configuración de la soldadora analógica]
+
+1. Marque Setting › Auto TCP › Activar el cambio de TCP.
+2. Con el guiado manual, enseñe las posturas 1~4 de modo que la punta del hilo coincida exactamente con el calibrador de TCP. (Describa un círculo para obtener posturas lo más variadas posible.) Después de la enseñanza, haga clic en 'Cambiar la información del TCP' para guardar.
+
+[CONSEJO]
+- Ajuste el hilo para que sobresalga unos 15~20mm del extremo de la herramienta.
+- Si no dispone de un calibrador de TCP específico, fije un trozo de hilo a un útil de fijación (imán) para realizar la enseñanza.
+
+**Configuración de la rotación del TCP (Frame)**
+
+[Figura: Configuración de la soldadora analógica]
+
+1. Marque Setting › Cambio de orientación del TCP (Frame) › Activar el cambio de rotación del TCP.
+2. Con el guiado manual, haga coincidir la dirección de salida del hilo con el sistema de coordenadas Base y haga clic en 'Cambiar la información de rotación del TCP' para guardar.
+
+[CONSEJO]
+Si conoce los ángulos por los planos, puede introducirlos directamente.
+
+PRECAUCIÓN
+
+Si no se realiza este paso, puede resultar difícil obtener el control de oscilación deseado, por la diferencia entre los datos de herramienta predeterminados y la herramienta de soldadura real según la forma de la Tool.
+
+### 1.2 Configuración de la soldadora analógica
+
+**Configuración de las señales de arco y del rango de control**
+
+[Figura: Configuración de la soldadora analógica]
+
+1. Marque SETUP › Devices › Analog Welder › Usar la configuración de la soldadora.
+2. Seleccione las señales que se utilizarán para soldar.
+3. Introduzca la señal analógica y el rango real de corriente de soldadura correspondientes a la soldadora de cada fabricante.
+4. Configure los valores iniciales que se aplicarán al crear comandos Arc-weld.
+5. Marque el botón No Arc para comprobar la trayectoria sin generar arco.
+
+[CONSEJO]
+Compruebe el rango de corriente de soldadura del modelo de cada fabricante e introdúzcalo.
+
+**Supervisión de la soldadura: avance y retroceso del hilo y ajuste de la corriente y la tensión**
+
+[Figura: Configuración de la soldadora analógica]
+
+1. Avance y retroceso del hilo
+2. Ajuste en tiempo real de la corriente y la tensión durante la soldadura
+
+PRECAUCIÓN
+
+Para utilizar esta ventana, debe cambiar UI Mode al modo de soldadura (analógica).
+
+### 1.3 Enseñanza de la trayectoria de soldadura
+
+**MovePro**
+
+[Figura: Configuración de la soldadora analógica]
+
+- Opción Constant : no tiene en cuenta la postura al cambiar la posición
+- Opción Intended : se mueve con una relación fija de 1:1 entre el cambio de posición y el cambio de postura
+- Opción Smooth : ajusta la posición y la postura para no sobrecargar el robot
+- Punto normal : se utiliza en tramos rectos y puntos de inflexión
+- Punto de esquina : se utiliza en tramos curvos y de giro
+
+**Enseñanza de una soldadura curva** (rojo: punto normal, azul: punto de esquina)
+
+[Figura: Configuración de la soldadora analógica]
+
+Al trazar un círculo, el ángulo entre puntos debe ser de 180° o menos.
+
+### 1.4 Encendido y apagado del arco
+
+**Arc-On**
+
+[Figura: Configuración de la soldadora analógica]
+
+Selección de Arc On en Arc-weld : permite configurar Arc On según el orden de ejecución.
+
+1. Espera inicial : configura si se añade un tiempo de espera al llegar a la posición inicial
+2. Configuración de condiciones : configura las condiciones de soldadura, como la velocidad, la aceleración y la corriente de la soldadora
+3. Generación de la señal de inicio del arco : pone en On la señal configurada en los ajustes de la soldadora al generar el arco
+4. Tiempo máximo de espera del arco : si el arco no se genera después de Arc On, se emite una alarma transcurrido el tiempo configurado
+5. Espera posterior : configura el tiempo de espera en la misma posición después de generarse el arco (el robot se mueve transcurrido ese tiempo)
+
+- Opción 1) Pausa durante la soldadura : pausa normal (pausa con el arco en On) / control de la señal de soldadura (pausa después de poner el arco en Off)
+- Opción 2) Barra deslizante de velocidad en el tramo de soldadura : valor predeterminado / 100% automático
+- Opción 3) Configuración del número de reintentos de Arc On y del intervalo entre ellos si no se genera el arco
+
+**Arc-Off**
+
+[Figura: Configuración de la soldadora analógica]
+
+Selección de Arc Off en Arc-weld : permite configurar Arc Off según el orden de ejecución.
+
+1. Espera inicial : configura si se añade un tiempo de espera al llegar a la posición final
+2. Configuración de condiciones : configura las condiciones de soldadura, como la corriente de la soldadora
+3. Espera intermedia : configura el tiempo de espera en la posición final de soldadura antes de apagar el arco
+4. Apagado de la señal de arco
+5. Espera posterior : configura el tiempo de espera en la misma posición después de apagar el arco (el robot se mueve transcurrido ese tiempo)
+
+**Arc Set & Arc Condition**
+
+[Figura: Configuración de la soldadora analógica]
+
+- Selección de Arc Set en Arc-weld : se utiliza para cambiar las condiciones de soldadura durante el trabajo.
+- Selección de Arc Condition en Arc-weld : comando para guardar un trabajo de soldadura y utilizarlo cuando sea necesario. Si hay muchas zonas de soldadura, configurar condiciones permite cambiar a la vez las zonas que comparten una determinada condición.
+
+### 1.5 Comandos de oscilación (Weaving)
+
+**Weaving – soldadura recta (oscilación respecto a las superficies de soldadura) / Trapezoidal (forma de trapecio)**
+
+[Figura: Configuración de la soldadora analógica]
+
+- L1 : distancia de oscilación hacia arriba
+- L2 : distancia de oscilación hacia abajo
+- Vel1 : velocidad de oscilación hacia arriba
+- Vel2 : velocidad de oscilación hacia abajo
+- ΔT1~4 : control del tiempo de desplazamiento entre tramos de oscilación
+- Bending(%) : controla en % el margen con el que se realiza el desplazamiento
+- Scale : amplitud de la oscilación (%)
+
+Al guardar los puntos de las dos superficies que se van a soldar, el tramo de oscilación se calcula y configura automáticamente.
+
+- Set-point1 : obtener y guardar con el guiado manual los puntos de la superficie de soldadura 1
+- Set-point2 : obtener y guardar con el guiado manual los puntos de la superficie de soldadura 2
+
+**Weaving – Others**
+
+[Figura: Configuración de la soldadora analógica]
+
+Pantallas de configuración de las formas de oscilación SineWave, Triangle, C-Wave y Circle.
+
+**Weaving2 – superficies de soldadura variadas, como curvas (oscilación respecto al TCP) / Trapezoidal (forma de trapecio)**
+
+[Figura: Configuración de la soldadora analógica]
+
+- L1, L2, Vel1, Vel2, ΔT1~4, Scale : iguales que en Weaving.
+- Torch Axis : dirección de salida del hilo
+- Weaving Axis : dirección en la que se realiza la oscilación
+- Tilt(deg) : valor de compensación del ángulo del hilo
+- Rotation(deg) : rotación aplicada respecto a Torch Axis
+- Distortion(deg) : rotación aplicada respecto a Weaving Axis
+
+**Weaving2 – Others**
+
+[Figura: Configuración de la soldadora analógica]
+
+### 1.6 Detección por arco (Arc Sensing)
+
+**Arc Sensing – corrección del TCP (1 eje) con el valor analógico de tensión enviado por la soldadora**
+
+[Figura: Configuración de la soldadora analógica]
+
+Precauciones de uso
+
+Debe insertarse [Arc-Sensing On] después de la función [Arc-On].
+
+Se recomienda insertar [Arc-sensing Off] antes de la función [Arc-Off].
+
+- Sensing Input Channel : selecciona la señal analógica que recibirá la señal del sensor de arco
+- Tracking Target Value : Time based setting (control basado en el tiempo: controla según la tensión media de ΔT2 después de ΔT1) / Constant Target (seguimiento con un valor constante (tensión especificada) después de ΔT1)
+- ΔT1 : tiempo transitorio después de generarse el arco / ΔT2 : tramo en el que la tensión se ha estabilizado después del transitorio
+- Frame : sistema de coordenadas de referencia
+- Axis : eje de referencia (normalmente se configura la dirección vertical como eje Z)
+- Tracking Gain (Speed / error) : sensibilidad del seguimiento (velocidad/error); cuanto mayor es el valor, más sensible es la respuesta
+- Variation Limit (mm) : valor máximo de corrección
+- Low Pass Filter (Hz) : filtro de paso bajo; responde con sensibilidad a las frecuencias superiores al valor configurado
+- Variation Speed Limit(mm/s) : límite de la velocidad de corrección
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/analog_welding_machine).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/advanced_analog_welder
+10.10.2 Soldadora analógica avanzada
+
+# Soldadora analógica avanzada
+
+[Figura]
+
+1. El usuario puede configurar libremente los parámetros relacionados con la salida de soldadura.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/digital_weld_machine_setting
+10.10.3 Configuración de la soldadora digital
+
+# Configuración de la soldadora digital
+
+[Figura]
+
+1. Al utilizar la función de soldadora digital en la ventana Make, se muestra directamente la configuración realizada aquí.
+2. Permite guardar los ajustes modificados.

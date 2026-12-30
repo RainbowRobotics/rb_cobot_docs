@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/modbus_server_items/example_2005_modbus_server
+
+# Example 2005. Modbus Server
+
+**Features used:** Kimons-M (Modbus Client simulation)
+
+MODBUS TCP/IP is a variant of MODBUS, a family of simple, vendor-neutral industrial protocols, and is intended for monitoring and controlling automation equipment.
+
+The RB system supports both Modbus server mode (= slave mode) and client mode (= master mode).
+
+[Figure: RB system as the client (top) and as the server (bottom, dashed box)]
+
+**This document covers the case where the RB system operates as the Modbus server.** This is the dashed box in the picture above.
+
+## 1. Details
+
+### 1.1 Function codes and error codes of the server
+
+The Modbus server of RB is always active while the system is running and uses port 502, the standard Modbus port. It allows connections from multiple clients and executes the following commands.
+
+|  | Function Code | Function Name |
+|---|---|---|
+| Bit
+Address | 2 | Read Discrete Inputs |
+|  | 1 | Read Coils |
+|  | 5 | Write Single Coil |
+|  | 15 | Write Multiple Coils |
+| 16-bit (Word)
+Address | 4 | Read Input Registers |
+|  | 3 | Read Multiple Holding Registers |
+|  | 6 | Write Single Holding Register |
+|  | 16 | Write Multiple Holding Registers |
+
+If a client accesses a wrong address, uses a value outside the valid range or sends an invalid command, the following error messages are returned.
+
+| Exception Code | Exception Name |
+|---|---|
+| 1 | Illegal Function |
+| 2 | Illegal Data Address |
+| 3 | Illegal Value |
+
+### 1.2 Address map
+
+The address map of the RB Modbus server mode is in [Appendix I](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/modbus_server) of the product manual.
+
+[Figure: Preview of the Modbus address map]
+
+You can read or write data in the RB system with the appropriate Modbus function code.
+
+[Figure: Data exchange between the RB system as the server (= slave) and a PLC / PC / MES as the client (= master)]
+
+Example 2005
+
+## 2. Try it: Read and write data with a simulator
+
+Now use the function codes and addresses described above. This example uses Kimons-M, a Modbus client simulator program. After connecting to the control box from the PC, read and write bit data and then word data.
+
+### 2.1 Connect to the control box
+
+To connect to the Modbus server of RB, enter the IP address of the robot control box.
+
+[Figure: Entering the IP address in the communication information window]
+
+### 2.2 Look at the write and read functions
+
+With the ‘write’ function of the example program, you can write data in bits or words.
+
+[Figure: Write Bit Data window (left) and Write Word data window (right)]
+
+With the ‘Read definition’ function of the example program, you can read data in bits or words.
+
+[Figure: Read Definition window]
+
+### 2.3 Read the digital output state
+
+For example, to read the digital outputs (bit data) of the control box, set the appropriate address as shown below.
+
+Ex) The address of ‘digital output 0’ is 16.
+
+[Figure: Finding the address of digital output 0 in the address map and entering 16 in the Read Definition window]
+
+[Figure: Video]
+
+As the video above shows, the client program can read the digital output state of the control box.
+
+### 2.4 Change a digital output
+
+As another example, to change a digital output of the control box, you can use the write function of the client as shown below.
+
+Ex) The address of ‘digital output 0’ is 16.
+
+[Figure: Write Single/Multiple Coil window writing a value to address 16]
+
+[Figure: Video]
+
+As the video above shows, the digital output state of the control box changes according to what the Modbus client sends.
+
+### 2.5 Read the TCP position
+
+As another example, to read the TCP position, which is word data, set the following.
+
+The address of the ‘TCP X value’ is 330.
+
+[Figure: Finding the address of the TCP X value in the address map and entering 330 in the Read Definition window]
+
+[Figure: Video]
+
+As the video above shows, the client program can read the TCP posture values (word data).
+
+### 2.6 Write to the user variable area
+
+In the example below, word data is written to the user variable area (128 to 255) of the Modbus address map.
+
+[Figure: Write Single/Multiple Register window writing a value to address 128]
+
+[Figure: Video]
+
+You can use this area to write any word data to the robot system, and the robot program can use that data for various purposes.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_server).

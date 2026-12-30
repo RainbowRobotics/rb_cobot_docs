@@ -1,0 +1,46 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_variables_items/motion_info_socket_and_power
+
+# Bewegungsinformationen, Socket und Leistung
+
+## 8.11.58 SD_HAND_TOKTOK
+
+Diese Variable zeigt an, ob von außen auf den Roboter „geklopft“ wurde.
+
+## 8.11.59 SD_FINISH_AT_EVENT
+
+Bedingung für das Beenden der Bewegung (Funktion Finish At); zeigt an, wie der Roboter die Bewegung beendet hat.
+
+Beginnt eine neue Bewegung, wird diese Variable automatisch auf 0 zurückgesetzt.
+
+- 0: Die Bewegung wurde durch Erreichen des Zielpunkts beendet.
+- 1: Die Bewegung wurde durch Erfüllen der FinishAt-Bedingung beendet.
+
+## 8.11.60 SD_TCP_VEL_REF
+
+Diese Variable gibt die lineare Sollgeschwindigkeit des aktuellen TCP an. (mm/s)
+
+## 8.11.61 SD_MOTION_TIME
+
+Diese Variable speichert die nach dem Start der Bewegung verstrichene Zeit. Sie wird beim Beginn der nächsten Bewegung zurückgesetzt. (Sekunden)
+
+## 8.11.62 SD_SOCK_IS_OPEN_0~4
+
+Wird das Robotersystem als Client verwendet, zeigt diese Variable an, ob die jeweilige Socket-Nummer (0 ~ 4) erfolgreich geöffnet (mit dem Server verbunden) wurde.
+
+Wird das Robotersystem als Server verwendet, zeigt sie an, ob ein Client mit dem Server verbunden ist.
+
+## 8.11.63 SD_SOCK_LAST_READ_0~4
+
+Diese Variable zeigt an, ob der letzte Lesevorgang an der jeweiligen Socket-Nummer (0~4) erfolgreich war.
+
+## 8.11.64 SD_ARM_POWER
+
+Diese Variable gibt die vom Roboterarm verbrauchte Leistung an.
+
+## 8.11.65 SD_ARM_POWER_AMP
+
+Diese Variable gibt den vom Roboterarm verwendeten Strom an.
+
+## 8.11.66 SD_IS_TPU_CONNECT
+
+Diese Variable zeigt den Verbindungsstatus zwischen Teach-Pendant (TPU)/Tablet und Steuerbox an.

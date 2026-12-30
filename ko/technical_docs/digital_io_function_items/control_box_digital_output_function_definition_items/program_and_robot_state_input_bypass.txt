@@ -1,0 +1,51 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/program_and_robot_state_input_bypass
+
+# 프로그램·로봇 상태, 입력 바이패스
+
+## 10.16.2.1 H=Program Run / L=Idle
+
+H=프로그램 실행 중 or 동작 명령 실행 중
+
+L=Idle 상황
+
+## 10.16.2.2 L=Program Run / H=Idle
+
+L=프로그램 실행 중 or 동작 명령 실행 중
+
+H=Idle 상황
+
+## 10.16.2.3 H=Collision Detected
+
+외부 충돌 (Out-Collision) 혹은 자가 충돌 (Self-Collision)이 감지되었는지 여부를 나타냅니다.
+
+(High State)
+
+## 10.16.2.4 H=Direct Teaching mode
+
+직접 교시 모드 실행 중임을 나타냅니다.
+
+(High State)
+
+## 10.16.2.5 Bypass Din #
+
+선택 포트와 동일한 번호의 디지털 입력 신호를 전달합니다.
+
+## 10.16.2.6 Bypass Tool Din 0
+
+툴 플랜지 입력 포트 0번 신호 전달합니다.
+
+## 10.16.2.7 Bypass Tool Din 1
+
+툴 플랜지 입력 포트 1번 신호 전달합니다.
+
+## 10.16.2.8 H=Robot Ready / L=Not Init.
+
+H=로봇 팔 활성화 상태
+
+L=로봇 팔 비활성화 상태
+
+## 10.16.2.9 H=Real mode / L=Simulation
+
+H=리얼 로봇 모드 상태
+
+L=시뮬레이션 모드 상태

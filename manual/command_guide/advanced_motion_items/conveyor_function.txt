@@ -1,0 +1,198 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/conveyor_function
+
+# Conveyor Function
+
+[Figure]
+
+Allows the user to use the robot as a conveyor by generating movement at a consistent speed in a specified direction. The user can also place their own desired movement into the conveyor flow by using the Move L, Move PB, or Circle functions.
+
+Joint movement (Move J, Move JB, etc.) cannot be used as a subitem of Conveyor. Move L, Move PB(Formerly Move LB), Move JL, Move ITPL, Circle are supported.
+
+Add the conveyor function to the program tree and click the function to see the options.
+
+[Figure]
+
+① Set the move type and speed of the conveyor.
+
+② Set the direction for the conveyor movement (x, y, z value is based on robot arm base coordinate system).
+
+An example program tree using the Conveyor Function will look as follows:
+
+[Figure]
+
+## 1. Details
+
+### 1.1 Icon and wiring
+
+[Conveyor] is a function commonly used on industrial sites. It synchronizes the robot arm with the movement of a conveyor belt.
+
+This manual explains the basic way to synchronize positions when using the conveyor function.
+
+[Figure: Conveyor icon]
+
+[Figure: Conveyor added to the program tree]
+
+[Figure: Wiring positions of the power supply, encoder and pull-up resistors]
+
+- Input voltage : 24V
+- Encoder voltage : 5V
+- EA, EB(TTL) : If the encoder is an open-collector type, add pull-up resistors of about 4.7kΩ (5V-EA, 5V-EB).
+
+### 1.2 Check the travel distance and encoder value
+
+[Figure: Conveyor with a position marked at each end]
+
+The picture above shows the initial setup for using the conveyor. Mark any position.
+
+[Figure: Length of the conveyor belt measured with a ruler]
+
+The conveyor belt used here is about 480 mm long, as shown in the picture.
+
+[Figure: SD_CONV_POS_TICK values before and after the conveyor moves]
+
+When you align the position of the conveyor belt (about 480 mm) as on the left of the picture above, you can check the encoder pulse value that corresponds to the distance moved in the 'SD_CONV_POS_TICK' variable.
+
+When the conveyor belt is moved by 480 mm, about 162284.0 pulses are measured.
+
+### 1.3 Conveyor window
+
+[Figure: Type, Resolution and Direction in the Conveyor window]
+
+- Set 'Type' to Linear and 'Tracking Type' to Encoder Pos.
+
+For 'Resolution', 480 mm / 162284 ticks gives 0.00295777777 mm/tick.
+- Enter this value. Finally, set 'Direction' relative to the robot Base coordinate system.
+- If you enter 1 in X as in the picture, the robot arm moves along the X axis when the conveyor moves.
+- If you enter 1 in both X and Y, the robot moves diagonally.
+- 'Resolution' is the distance moved per pulse generated while the conveyor belt moves.
+
+Example 1022
+
+## 2. Try it: Move along with the conveyor
+
+Enter the Resolution and Direction values you found above and create a program in which the robot moves together with the conveyor.
+
+### 2.1 Create the program
+
+[Figure: Program with Conveyor inside Repeat and monitoring added]
+
+Insert Conveyor inside an infinite 'Repeat' and set 'Wait' to 10 seconds.
+
+Enter 'SD_CONV_POS_TICK' in the monitoring function to check the encoder value in real time.
+
+[NOTE]
+Only MoveL may be used in Conveyor.
+
+### 2.2 Run and check
+
+[Figure: How to use Conveyor, video 1]
+
+[Figure: How to use Conveyor, video 2]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/conveyor).
+
+Example 3001
+
+## 3. Try it: Correct the TCP in real time while welding (Imaginary Conveyor)
+
+Even without a real conveyor, you can add a displacement to the robot motion as if there were one. Start with a simple move, then add arc welding and real-time correction one by one.
+
+**Features used:** Socket Communication / Script / Move L
+
+### 3.1 Example 1: Simple move
+
+The example program below consists of three motions.
+
+From the Home position, the robot moves to {500, 100, 0} with MoveJ, then to {500, 400, 0} with MoveL.
+
+Finally, it moves back to the Home position with MoveJ.
+
+Running this program creates the path shown in the second picture below.
+
+[Figure: Example 1: Simple move screen]
+
+[Figure: Example 1: Simple move screen]
+
+### 3.2 Example 2: Move + arc welding
+
+Assume that the straight section (MoveL) of Example 1 is the welding section.
+
+Place the [Arc Welding] commands before and after the [MoveL] command as follows.
+
+Welding is performed in this section, and the robot moves from {500,100,0} to {500,400,0} at 10 mm/s.
+
+[Figure: Example 2: Move + arc welding screen]
+
+[Figure: Example 2: Move + arc welding screen]
+
+### 3.3 Example 3: Move + arc welding + Imaginary Conveyor
+
+Suppose that the robot TCP position is corrected in real time with an external vision sensor or current sensor, as in the diagram below.
+
+For example, the TCP position may be corrected with a laser measurement system or with arc sensing.
+
+[Figure: Example 3: Move + arc welding + Imaginary Conveyor screen]
+
+The following three script commands are needed for this function.
+
+- **icv_on()** : Starts the Imaginary Conveyor mode.
+- **icv_off()** : Stops and ends the Imaginary Conveyor mode.
+- **icv_set(#0, #1, #2, #3, #4)** : Sets the displacement relative to the current TCP position.
+#0 = Time taken to apply the target displacement (unit: sec, 0 to 20)
+#1 = Frame (0 to 4, 0=Global Frame, 1=Tool Frame, 2 to 4: User Coordinate)
+#2 = X value (mm)
+#3 = Y value (mm)
+#4 = Z value (mm)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7)** : #5 to #7 : RxRyRz Euler angles (deg)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7, #8)** : #8 : Relative Mode or Absolute Mode
+
+The Imaginary Conveyor mode is active from the moment icv_on() is called until icv_off() is called.
+
+During this section, you can change the TCP position in real time with the icv_set(~) function.
+
+[Figure: Example 3: Move + arc welding + Imaginary Conveyor screen]
+
+Adding the Imaginary Conveyor functions to Example 2 gives the following.
+
+[Figure: Example 3: Move + arc welding + Imaginary Conveyor screen]
+
+Seen on the YZ plane, the motion in the [MoveL] section is as follows.
+
+[Figure: Example 3: Move + arc welding + Imaginary Conveyor screen]
+
+The icv_set (1.5, 0, 0, 0, 5) command shifts the TCP path from the original path by (0, 0, 5) mm in X, Y and Z relative to the Global Frame. The time used for the change is set to 1.5 seconds.
+
+If icv_set(~) is not called again in the Imaginary Conveyor section, the motion ends at the original target position (Original Target Z = 0mm).
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_imaginary_conveyor).
+
+Example 5005
+
+## 4. Try it: Pick parts from a moving conveyor
+
+Apply the conveyor tracking you checked above to a real task. In this program, a sensor detects the product and the robot picks it up without stopping the conveyor.
+
+### 4.1 System configuration
+
+- This system picks up products using a conveyor tracking system.
+- A mechanical guide is needed to pick up products consistently without vision.
+- Continuous operation is possible without stopping the conveyor and mechanical stopper.
+
+[Figure: Layout of the robot, conveyor, sensor and the guide that aligns products]
+
+[Figure: Entering the conveyor speed and direction in the Conveyor window]
+
+- **Tracking Type**: Select Constant Vel, Encoder Pos or Encoder Vel. This example uses Encoder Pos.
+- **Resolution**: Conveyor speed setting
+- **Direction**: Synchronizes the conveyor direction with the direction of the robot coordinate system.
+
+### 4.2 Example program
+
+[Figure: Program that picks and moves products with conveyor tracking]
+
+- **Wait → Exit (And) 0=H**: Waits until the sensor detects a product.
+- **Wait → 2.0 sec**: Waits until the product reaches the workable area.
+- **Conveyor → linear EncPos**: Turns on the conveyor tracking system.
+- **Move L**: Goes down to pick up the product.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/conveyor_tracking).

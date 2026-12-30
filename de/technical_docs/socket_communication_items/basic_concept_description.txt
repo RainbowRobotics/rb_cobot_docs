@@ -1,0 +1,32 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_communication_items/basic_concept_description
+
+# Beschreibung der Grundkonzepte
+
+Für die Anwendungsentwicklung mit der von Rainbow Robotics bereitgestellten TCP/IP-Socket-Kommunikation gibt es im Wesentlichen zwei Methoden.
+
+## 1. Datenaustausch über allgemeine TCP-Kommunikation
+
+- Das System von Rainbow Robotics kann bei TCP/IP sowohl Server als auch Client sein.
+- Bei dieser Methode werden mit dem anderen PC/System nur Nutzdaten (Zahlen, Arrays, Zeichenketten usw.) ausgetauscht.
+- Der Benutzer erstellt das Programm mit dem UI-Programm von Rainbow Robotics.
+- Sendet der PC bzw. das System der Gegenseite bestimmte Daten, kann damit eine Bewegung oder ein Programm ausgeführt werden.
+
+[Abbildung]
+
+## 2. Robotersteuerung über externe Skriptbefehle
+
+- Das System von Rainbow Robotics arbeitet als TCP/IP-Server. (Verwendet die Ports 5000/5001)
+- Bei dieser Methode verwenden Benutzer nicht das UI-Programm von Rainbow Robotics, sondern erstellen eigene Betriebsprogramme in ihrer bevorzugten Programmiersprache.
+- Der Benutzer muss lediglich eine Zeichenkette nach der von Rainbow Robotics festgelegten Skriptsyntax senden.
+- Die verwendete Programmiersprache spielt keine Rolle. (Java, C++, Python usw.)
+- Es genügt, eine Skript-Zeichenkette gemäß der RB-Syntax (an den festgelegten Port) zu senden.
+
+[Abbildung]
+
+Für die TCP/IP-Socket-Kommunikation muss die IP-Adresse der Rainbow-Robotics-Steuerbox vorab eingestellt werden.
+
+IP-Adresse und Netzmaske können über das UI-Programm eingestellt werden.
+
+Die Einstellung und Prüfung erfolgt im Menü „System“ der Seite „Setup“.
+
+[Abbildung]

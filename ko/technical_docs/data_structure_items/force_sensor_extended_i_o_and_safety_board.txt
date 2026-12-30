@@ -1,0 +1,73 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/force_sensor_extended_i_o_and_safety_board
+
+# 힘 센서·확장 I/O·안전 보드
+
+## 11.2.42 float eft_fx, eft_fy, eft_fz, eft_mx, eft_my, eft_mz
+
+외부 F/T (force/torque) 센서 값
+
+> Fx, Fy, Fz (unit: N)
+
+> Mx, My, Mz (unit: Nm)
+
+## 11.2.43 int information_chunk_4
+
+다양한 상태 정보를 전달하는 정보 블록입니다.
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(information_chunk_4 >> 0) & 0b11 = No-Arc Function On/Off (0 or 1)
+(information_chunk_4 >> 2) & 0b111111 = Selected Tool List number
+(information_chunk_4 >> 8) & 0b11 = External Joint (External axis) Jog On/Off (0 or 1)
+(information_chunk_4 >> 10) & 0b01 = Tool Flange Digital Input 2
+(information_chunk_4 >> 11) & 0b01 = Tool Flange Digital Input 3
+(information_chunk_4 >> 12) & 0b01 = Tool Flange Digital Input 4
+(information_chunk_4 >> 13) & 0b01 = Tool Flange Digital Input 5
+(information_chunk_4 >> 14) & 0b01 = Arc Light On state (Not for user)
+(information_chunk_4 >> 15) & 0b1111111111111 = Target welding current * 10
+(information_chunk_4 >> 28) & 0b11 = Target welding voltage option (0 or 1)
+(information_chunk_4 >> 30) & 0b01 = Is Program intended stop
+(information_chunk_4 >> 31) & 0b01 = Is Home Posture
+```
+
+## 11.2.44 float extend_io1_analog_in[4]
+
+확장 I/O 보드의 채널별 아날로그 입력 측정 정보 (단위: 전압)
+
+> Channel number: 0 ~ 3
+
+## 11.2.45 float extend_io1_analog_out[4]
+
+확장 I/O 보드의 채널별 아날로그 출력 정보 (단위: 전압)
+
+> Channel number: 0 ~ 3
+
+## 11.2.46 unsigned int extend_io1_digital_info
+
+확장 I/O 보드의 디지털 입출력 정보
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(extend_io1_digital_info >> 0) & 0b01 = Extend I/O digital input # 0
+(extend_io1_digital_info >> 1) & 0b01 = Extend I/O digital input # 1
+.
+.
+(extend_io1_digital_info >> 15) & 0b01 = Extend I/O digital input # 15
+(extend_io1_digital_info >> 16) & 0b01 = Extend I/O digital output # 0
+(extend_io1_digital_info >> 17) & 0b01 = Extend I/O digital output # 1
+.
+.
+(extend_io1_digital_info >> 31) & 0b01 = Extend I/O digital input # 15
+```
+
+## 11.2.47 float aa_joint_ref[6]
+
+각 외부 관절(보조 관절)의 기준 각도 (단위: 도)
+
+> Channel number: 0 ~ 5
+
+## 11.2.48 unsigned int safety_board_stat_info (Not for user)
+
+컨트롤 박스의 세이프티 보드에 관한 데이터 블록

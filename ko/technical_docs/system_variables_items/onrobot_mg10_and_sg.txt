@@ -1,0 +1,52 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/onrobot_mg10_and_sg
+
+# OnRobot MG10·SG
+
+## 8.11.137 OR_MG10_STATUS
+
+(OnRobot사의 MG10모델) 현 Gripper의 상태를 나타내는 변수입니다. 비트 조합으로 되어있으며, 아래 번호는 비트조합 오프셋을 의미합니다.
+
+- 0: Part gripped
+- 1: Near part
+- 2: Busy
+- 3: Magnet strength not reached
+- 4: Smart grip available
+- 5: Smart grip failed
+- 6: Part dropped
+- 7: Internal temperature warning
+
+## 8.11.138 OR_MG10_ERROR
+
+(OnRobot사의 MG10모델) 현 Gripper의 상태를 나타내는 변수입니다. 비트 조합으로 되어있으며, 아래 번호는 비트조합 오프셋을 의미합니다.
+
+- 0: Over-heating
+- 1: Sensor target mismatch
+- 2: No motor calibration
+- 3: No magnet calibration
+- 4: No hall calibration
+- 5: Over current
+- 6: Position error
+
+## 8.11.139 OR_MG10_STRENGTH
+
+(OnRobot사의 MG10모델) 현 Gripper의 magnet 강도를 %로 나타내는 변수입니다.
+
+## 8.11.140 OR_SG_WIDTH
+
+(OnRobot사의 Soft-gripper모델) 현 Gripper의 폭 나타내는 변수입니다.
+
+## 8.11.141 OR_SG_MAX_WIDTH
+
+(OnRobot사의 Soft-gripper모델) 현 Gripper의 최대 폭 나타내는 변수입니다.
+
+## 8.11.142 OR_SG_MIN_WIDTH
+
+(OnRobot사의 Soft-gripper모델) 현 Gripper의 최소 폭 나타내는 변수입니다.
+
+## 8.11.143 OR_SG_STATUS
+
+(OnRobot사의 MG10모델) 현 Gripper의 상태를 나타내는 변수입니다. 비트조합 변수
+
+- 0: Busy
+- 1: Initialized
+- 4-6: Error

@@ -1,0 +1,213 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_hand_e_and_2f
+
+# Robotiq Hand-E·2F
+
+## 12.8.1 gripper_rtq_hande_init(v)
+
+Robotiq 사의 Hand-E 그리퍼 초기화 함수
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다.
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_hande_init(1)  # 그리퍼 통신선이 컨트롤 박스에 연결되었을 경우
+```
+
+## 12.8.2 gripper_rtq_hande_reset(v)
+
+Robotiq 사의 Hand-E 그리퍼 리셋 함수
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_hande_reset(1)  # 그리퍼 통신선이 컨트롤 박스에 연결되었을 경우
+```
+
+## 12.8.3 gripper_rtq_hande_go(v, v, v, v)
+
+Robotiq 사의 Hand-E 그리퍼 이동 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+v: 목표 위치 % 값 (범주: 0~100)
+
+v: 목표 속도 % 값 (범주: 0~100)
+
+v: 목표 힘 % 값 (범주: 0~100)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_hande_go(1, 100, 50, 100)
+# 컨트롤 박스에 연결된 그리퍼를 위치 100%로 움직이다. (with 속도 50%, 힘 100%)
+```
+
+## 12.8.4 gripper_rtq_2f85_init(v)
+
+Robotiq 사의 2f85 그리퍼 초기화 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_2f85_init(1)  # 그리퍼 통신선이 컨트롤 박스에 연결되었을 경우
+```
+
+## 12.8.5 gripper_rtq_2f85_reset(v)
+
+Robotiq 사의 2f85 그리퍼 초기화 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_2f85_reset(1)  # 그리퍼 통신선이 컨트롤 박스에 연결되었을 경우
+```
+
+## 12.8.6 gripper_rtq_2f85_go(v, v, v, v)
+
+Robotiq 사의 2f85 그리퍼 이동 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+v: 목표 위치 % 값 (범주: 0~100)
+
+v: 목표 속도 % 값 (범주: 0~100)
+
+v: 목표 힘 % 값 (범주: 0~100)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_2f85_go(1, 100, 50, 100)
+# 컨트롤 박스에 연결된 그리퍼를 위치 100%로 움직이다. (with 속도 50%, 힘 100%)
+```
+
+## 12.8.7 gripper_rtq_2f140_init(v)
+
+Robotiq 사의 2f140 그리퍼 초기화 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_2f140_init(1)   # 그리퍼 통신선이 컨트롤 박스에 연결되었을 경우
+```
+
+## 12.8.8 gripper_rtq_2f140_reset(v)
+
+Robotiq 사의 2f140 그리퍼 리셋 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_2f140_reset(1)   # 그리퍼 통신선이 컨트롤 박스에 연결되었을 경우
+```
+
+## 12.8.9 gripper_rtq_2f140_go(v, v, v, v)
+
+Robotiq 사의 2f140 그리퍼 이동 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+v: 목표 위치 % 값 (범주: 0~100)
+
+v: 목표 속도 % 값 (범주: 0~100)
+
+v: 목표 힘 % 값 (범주: 0~100)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_2f140_go(1, 100, 50, 100)
+# 컨트롤 박스에 연결된 그리퍼를 위치 100%로 움직이다. (with 속도 50%, 힘 100%)
+```

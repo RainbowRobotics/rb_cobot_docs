@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/communication_functions_items/hmi_communication
+
+# HMI Communication
+
+## 12.9.10 hmi_set_one_word (v, v, v, v=1)
+
+It sends the desired word data (16 bits) to the desired address value of the HMI equipment. (via Memory-Link by Proface/TOP)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+v: HMI address value (0 ~ 9999)
+
+v: desired value for transmission (variable)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+v: Whether or not a valid (Handshake) signal is received from the HMI.
+- 0: Receive Fail
+- 1: Receive Success
+
+Example :
+
+```
+var target_address = 6000
+var target_write_value = 150
+var is_tx_success = hmi_set_one_word(0, target_address, target_write_value)
+# Using socket 0, send the value 150 to HMI address 6000.
+
+# Same meaning can be written as below.
+var is_tx_success = hmi_set_one_word(0, 6000, 150)
+```
+
+## 12.9.11 hmi_set_multi_word (v, v, v, v=1, A)
+
+It sends the desired word data-s (16 bits x desired length) to the desired address area of the HMI equipment. (via Memory-Link by Proface/TOP)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+v: starting HMI address value (0 ~ 9999) 시작 값
+
+v: Number of data to send to HMI device (Max 20)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+A: Array name to send
+
+- Return :
+
+v: Whether or not a valid (Handshake) signal is received from the HMI.
+- 0: Receive Fail
+- 1: Receive Success
+
+Example :
+
+```
+arr my_arr = {150, 160, 200, 210}
+var is_tx_success = hmi_set_multi_word(0, 6000, 4, my_arr)
+
+# Using socket 0, send the 4 values (150, 160, 200, 210) stored in the array to the 4 address values (6000 ~ 6003) of the HMI.
+```
+
+## 12.9.12 hmi_req_one_word (v, v, v=1)
+
+It reads the desired word data (16 bits) from the desired address value of the HMI equipment. (via Memory-Link provided by Proface/TOP)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+v: HMI address value (0 ~ 9999)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+v: Value stored in the corresponding address value of the HMI
+
+Example :
+
+```
+var my_num
+my_num = hmi_req_one_word(0, 7000)
+# Using socket 0, read the value of HMI address 7000 and store it in the variable my_num.
+```
+
+## 12.9.13 hmi_req_multi_word (v, v, v, v=1)
+
+It reads the desired word data-s (16 bits x desired length) from the desired address area of the HMI equipment. (via Memory-Link provided by Proface/TOP)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+v: starting HMI address value (0 ~ 9999)
+
+v: Number of data to read from HMI device (Max 20)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+A: Handshake signal Timeout (array)
+
+Example :
+
+```
+arr my_array
+my_array = hmi_req_multi_word(0, 7000, 10)
+# Using socket 0, read 10 values (address values 7000~7009) from HMI and store them in the array ‘my_array’.
+```

@@ -1,0 +1,108 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_functions_items/pattern_and_kinematics
+
+# Pattern und Kinematik
+
+## 12.5.13 v = pattern_get_count(v)
+
+Funktion zum Abrufen des aktuellen Index des Rasters, das die Pattern-Funktion gerade abarbeitet.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Pattern-Nummer (Die zugewiesene Nummer muss geprüft werden.)
+
+: Die eindeutige Pattern-Nummer wird in der Pattern-Aktion festgelegt.
+
+- Rückgabewert:
+
+v: Gibt den aktuellen Index des Rasters zurück.
+
+Beispiel:
+
+```
+var current_count = pattern_get_count(6691)   # Aktuellen Rasterindex von Pattern Nummer 6691 abrufen.
+```
+
+## 12.5.14 pattern_set_count(v, v)
+
+Funktion, die den Index des in der Pattern-Funktion bearbeiteten Rasters zwangsweise setzt.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Pattern-Nummer (Die zugewiesene Nummer muss geprüft werden.)
+
+: Die eindeutige Pattern-Nummer wird in der Pattern-Aktion festgelegt.
+
+v: Gewünschter Rasterindex
+
+: Bei einem flachen 2D-Pattern mit 3x5 = 15 Rasterpunkten sind die Indizes 0 bis 14 einstellbar.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+pattern_set_count(6691, 3)  # Rasterindex von Pattern Nummer 6691 auf 3 setzen.
+```
+
+## 12.5.15 P = calc_fk_tcp(v, v, v, v, v, v), P = calc_fk_tcp(J)
+
+Berechnet aus sechs Gelenkwinkeln die TCP-Pose bezogen auf das globale Koordinatensystem (Basis).
+
+- Eingabetyp 1:
+
+Sechs Variablentypen oder konstante Zahlen.
+
+v, v, v, v, v, v: sechs Gelenkwinkel (Einheit: Grad)
+
+- Eingabetyp 2:
+
+J: Einzelne Joint-Variable, die sechs Gelenkwinkel enthält.
+
+- Rückgabewert:
+
+P: Point-Variable, die die TCP-Pose bezogen auf das globale Koordinatensystem (Basis) enthält
+
+Beispiel:
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tcp(my_joint)     # my_result= {0, -207.62, 1100.59, 0, 0, 0}
+                                            # Je nach TCP-Einstellung oder Robotermodell kann das Ergebnis abweichen.
+
+point my_result = calc_fk_tcp(0,0,0,0,0,0)  # Dasselbe Ergebnis wird in „my_result“ zurückgegeben
+```
+
+## 12.5.16 P = calc_fk_tfc(v, v, v, v, v, v), P = calc_fk_tfc(J)
+
+Berechnet aus sechs Gelenkwinkeln die TFC-Pose (Tool Flange Center) bezogen auf das globale Koordinatensystem (Basis).
+
+**※ Am Werkzeugflansch wird der Greifer/das Werkzeug am Roboter montiert.**
+
+- Eingabetyp 1:
+
+Sechs Variablentypen oder konstante Zahlen.
+
+v, v, v, v, v, v: sechs Gelenkwinkel (Einheit: Grad)
+
+- Eingabetyp 2:
+
+J: Einzelne Joint-Variable, die sechs Gelenkwinkel enthält.
+
+- Rückgabewert:
+
+P: Point-Variable, die die TFC-Pose bezogen auf das globale Koordinatensystem (Basis) enthält
+
+Beispiel:
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tfc(my_joint)     # my_result= {0, -207.62,1100.59,0,0,0}
+
+point my_result = calc_fk_tfc(0,0,0,0,0,0)  # Dasselbe Ergebnis wird in „my_result“ zurückgegeben
+```

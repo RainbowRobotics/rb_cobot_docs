@@ -1,0 +1,40 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/read_bit_combination_signal
+
+# Digitales Bitkombinationssignal lesen
+
+Angenommen, Sie verwenden insgesamt 4 Eingänge, die Digitaleingänge 0 bis 3.
+
+Bei Verwendung als 1:1-Signale sind insgesamt nur 4 Programmverzweigungen möglich.
+
+[Abbildung: If-Programm mit 1:1-Signalen]
+
+Mit einer Bitkombination können Sie aus den 4 Eingängen mehr Programmverzweigungen bilden.
+
+Die [if]-Anweisung kann dann wie folgt geschrieben werden.
+
+[Abbildung: If-Bedingung, die die vier Eingänge kombiniert]
+
+Diese Schreibweise der if-Anweisung erfordert jedoch viel Tipparbeit.
+
+Außerdem können dabei Tippfehler entstehen, und spätere Programmänderungen sind umständlich.
+
+Um dies zu erleichtern, gibt es Systemvariablen der Form SD_BIT_#_#.
+
+Die erste Zahl ist der erste, die zweite Zahl der letzte Digitaleingang der zu lesenden Bitkombination.
+
+SD_BIT_0_3 liest zum Beispiel die Digitaleingänge 0 bis 3 und speichert das Ergebnis als Bitkombination.
+
+Folgende Variablennamen können verwendet werden.
+
+| Variable | Bereich |
+| SD_BIT_0_3 | 0 ~ 15 |
+| SD_BIT_0_7 | 0 ~ 255 |
+| SD_BIT_0_11 | 0 ~ 4095 |
+| SD_BIT_0_15 | 0 ~ 65535 |
+| SD_BIT_4_7 | 0 ~ 15 |
+| SD_BIT_8_11 | 0 ~ 15 |
+| SD_BIT_12_15 | 0 ~ 15 |
+
+Im folgenden Beispiel werden die Digitaleingänge 0 bis 3 als Bits kombiniert. Beim Ergebnis 6 wird ein Alarm ausgelöst.
+
+[Abbildung: Programm, das bei SD_BIT_0_3 gleich 6 einen Alarm auslöst, und Zustand der Eingänge]

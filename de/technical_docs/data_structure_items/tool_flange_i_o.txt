@@ -1,0 +1,37 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/data_structure_items/tool_flange_i_o
+
+# E/A am Werkzeugflansch
+
+## 11.2.29 float tfb_analog_in[2]
+
+Messwerte der Analogeingänge am Werkzeugflansch je Kanal (Einheit: Volt)
+
+> Kanalnummer: 0 ~ 1
+
+## 11.2.30 int tfb_digital_in[2]
+
+Messwerte der Digitaleingänge am Werkzeugflansch je Kanal (Wert: 0 oder 1)
+
+Kanalnummer: 0~1
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(tfb_digital_in[#] & 0b11) = Information zum Digitaleingang # am Werkzeugflansch
+```
+
+## 11.2.31 int tfb_digital_out[2]
+
+Ausgabewerte der Digitalausgänge am Werkzeugflansch je Kanal (Wert: 0 oder 1)
+
+Kanalnummer: 0~1
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(tfb_digital_out[#] & 0b11) = Information zum Digitalausgang # am Werkzeugflansch
+```
+
+## 11.2.32 float tfb_voltage_out
+
+Ausgangsspannung am Werkzeugflansch (Einheit: Volt)

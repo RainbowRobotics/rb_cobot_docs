@@ -1,0 +1,275 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/xb_lc_and_lb_moves
+
+# XB-, LC- und LB-Bewegungen
+
+## 12.7.16 move_xb_clear()
+
+Initialisiert (löscht) die in MoveXB (Überschleifen von L und J) verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Initialisiert (löscht) die in MoveXB verwendete Punktliste.
+move_xb_clear()
+```
+
+## 12.7.17 move_xb_add(P, v, v, v, v)
+
+Diese Funktion fügt die in MoveXB verwendeten Punkte zur Liste hinzu. (Bewegung vom Typ L)
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐)
+
+v: Überschleiftyp (0 = Überschleifen in %, 1 = Überschleifen in mm)
+
+v: Überschleifwert (je nach Überschleiftyp % oder mm)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+```
+
+## 12.7.18 move_xb_add(J, v, v, v, v)
+
+Diese Funktion fügt die in MoveXB verwendeten Punkte zur Liste hinzu. (Bewegung vom Typ J)
+
+- Eingabe:
+
+J: Ziel-Gelenkpose
+
+v: Geschwindigkeit (Einheit: %)
+
+v: Beschleunigung (Einheit: %)
+
+v: Überschleiftyp (0 = Überschleifen in %, 1 = Überschleifen in mm)
+
+v: Überschleifwert (je nach Überschleiftyp % oder mm)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+```
+
+## 12.7.19 move_xb_run(v, v=1)
+
+Diese Funktion führt MoveXB mit den über move_xb_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Option für das Überschleifen der Bahn
+
+- 0 = Überschleifen der Geschwindigkeit
+- 1 = Überschleifen der Position
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_xb_clear()
+
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+
+move_xb_run(0, 0)
+```
+
+## 12.7.20 move_lc_clear()
+
+Initialisiert (löscht) die in Move LC verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_lc_clear()   # Initialisiert (löscht) die in Move LC verwendete Punktliste.
+```
+
+## 12.7.21 move_lc_add(P, v, v)
+
+Diese Funktion fügt die in Move LC verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose.
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Eigenschaft (0 oder 1)
+
+- 0 = Durchfahren mit linearer Bewegung
+- 1 = Durchfahren mit Kreisbewegung
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_add(my_point1, 50, 1)   # „my_point1“ mit Geschwindigkeit 50mm/s zur Move-LC-Liste hinzufügen.
+move_lc_add(my_point2, 100, 0)  # „my_point2“ mit Geschwindigkeit 100mm/s zur Move-LC-Liste hinzufügen.
+```
+
+## 12.7.22 move_lc_run(v, v, v=1)
+
+Diese Funktion führt Move LC mit den über move_lc_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Beschleunigung
+
+v: Orientierungsoptionen
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+- 2 = Reserviert (N/A)
+- 3 = Smooth (ähnlich wie Intended, aber mit gleichmäßiger Änderung der Rotation)
+- 4 = Reserviert (N/A)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_clear()  # Move-LC-Liste löschen
+
+move_lc_add(my_point1, 50, 1)   # „my_point1“ zur Liste hinzufügen
+move_lc_add(my_point2, 100, 0)  # „my_point2“ zur Liste hinzufügen
+
+move_lc_run(200, 1)   # Bewegt sich mit Linear- und Kreisbewegung bis my_point2.
+                      # Als Rotationswert wird dabei der vom Benutzer geteachte Rotationswert verwendet.
+```
+
+## 12.7.23 move_lb_clear()
+
+Initialisiert (löscht) die in Move LB verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_lb_clear()   # Initialisiert (löscht) die in Move LB verwendete Punktliste.
+```
+
+## 12.7.24 move_lb_add(P, v)
+
+Diese Funktion fügt die in Move LB verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose.
+
+v: Überschleifabstand (Einheit (mm))
+
+**※ Anders als bei Move PB wird das Überschleifen nach Verhältnis nicht unterstützt.**
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_add(my_point1, 20)  # „my_point1“ zur Move-LB-Liste hinzufügen + Überschleifabstand = 20mm
+move_lb_add(my_point2, 20)  # „my_point2“ zur Move-LB-Liste hinzufügen + Überschleifabstand = 20mm
+```
+
+## 12.7.25 move_lb_run(v, v, v, v=1)
+
+Diese Funktion führt Move LB mit den über move_lb_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐)
+
+v: Orientierungsoptionen
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_clear()  # Move-LB-Liste löschen.
+
+move_lb_add(my_point1, 20)   # „my_point1“ zur Move-LB-Liste hinzufügen.
+move_lb_add(my_point2, 20)   # „my_point2“ zur Move-LB-Liste hinzufügen.
+
+move_lb_run(50, 20, 1)  # Bewegt sich mit der zuvor eingestellten Überschleifoption (Abstand 20mm) zu „my_point2“.
+                        # Der Rotationswert bleibt dabei gleich wie an der Startposition.
+```

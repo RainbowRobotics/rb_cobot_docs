@@ -1,0 +1,67 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/example_of_basic_program_creation
+
+# Example of Basic Program Creation
+
+The following is an example of creating and running a simple program based on the above Move and Point functions.
+
+1. **[Step 1]** Create a new project.
+
+    [Figure]
+
+2. **[Step 2]** Click the Move function to add a Move command to the program tree.
+
+The default command will be Move J. A Point function will also be added to the tree as shown below.
+
+    [Figure]
+
+3. **[Step 3]** Using the Jog button, move the robot to its intended position.
+
+In this example, the robot was moved to the following joint angle: [Base:0’, Shoulder:0’, Elbow:90’, Wrist1:-90’, Wrist2:90’, Wrist3:0’].
+
+Click on a Point in the program tree to display the Point setting popup window as shown below.
+
+    [Figure]
+
+4. **[Step 4]** In the Point popup window, click the Get button to update the fields with the current robot posture/angles.
+
+The posture angle that was moved at the end is taken. Press Set to save this Point.
+
+    [Figure]
+
+5. **[Step 5]** After saving the point, the UI will look as follows.
+
+    [Figure]
+
+6. **[Step 6]** Repeat steps 1~4 several times to teach the robot the desired motion.
+
+Our completed example program will look like the following.
+
+    [Figure]
+
+7. **[Step 7]** After the program is finished, run it on the work screen by pressing the play (▷) button.
+
+To run the movements using the simulation arm, use the Simulation mode. To run the movements using the real robot arm, use Real Robot mode.
+
+After clicking the play button (▷), the robot will move to its initial position as shown below.
+
+    [Figure]
+
+By holding down the Approach button, the robot arm will move to the initial position for the program.
+
+Once the robot reaches its starting position, a pop-up message will confirm to the user that the robot has reached its starting position.
+
+    [Figure]
+
+8. **[Step 8]** After receiving the popup in Step 7, the program is ready to run.
+
+Click the play button at the bottom again to run the program.
+
+    [Figure]
+
+The image below shows the program running.
+
+    [Figure]
+
+CAUTION
+
+- The Point that the robot is current moving towards will be displayed as yellow in the program tree.

@@ -1,0 +1,787 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/grippers_and_sensors_items/jrt_gripper
+12.8.16~12.8.23 JRT Gripper
+
+# JRT Gripper
+
+## 12.8.16 gripper_jrt_jegb485_init(v)
+
+JRT – JEGB485 gripper initialization.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb485_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.17 gripper_jrt_jegb485_go(v, v)
+
+JRT – JEGB485 gripper movement.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target position % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb485_go(1, 100)  # Move the gripper connected to the control box to 100% position.
+```
+
+## 12.8.18 gripper_jrt_jegb485_go(v, v, v, v)
+
+JRT – JEGB485 gripper movement with advanced setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target position % (Range: 0~100)
+
+v: Target Velocity % (Range: 0~100)
+
+v: Target acceleration % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb485_go(1, 100, 50, 50)
+# Move the gripper connected to the control box to 100% position. (with speed & acceleration 50%)
+```
+
+## 12.8.19 gripper_jrt_jegb485_set(v, v, v, v)
+
+JRT – JEGB485 gripper setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target Velocity % (Range: 0~100)
+
+v: Target acceleration % (Range: 0~100)
+
+v: Target Force % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb485_set(1, 50, 30, 20)
+# Set the motion properties speed/acceleration/force of the gripper connected to the control box to 50, 30, and 20%, respectively
+```
+
+## 12.8.20 gripper_jrt_jegb4140_init(v)
+
+JRT – JEGB4140 gripper initialization.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb4140_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.21 gripper_jrt_jegb4140_go(v, v)
+
+JRT – JEGB4140 gripper movement.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target position % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb4140_go(1, 100)  # Move the gripper connected to the control box to 100% position.
+```
+
+## 12.8.22 gripper_jrt_jegb4140_go(v, v, v, v)
+
+JRT – JEGB4140 gripper movement with advanced setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target position % (Range: 0~100)
+
+v: Target Velocity % (Range: 0~100)
+
+v: Target acceleration % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb4140_go(1, 100, 50, 50)
+# Move the gripper connected to the control box to 100% position. (with speed & acceleration 50%)
+```
+
+## 12.8.23 gripper_jrt_jegb4140_set(v, v, v, v)
+
+JRT – JEGB4140 gripper setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target Velocity % (Range: 0~100)
+
+v: Target acceleration % (Range: 0~100)
+
+v: Target Force % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb4140_set(1, 50, 30, 20)
+# Set the motion properties speed/acceleration/force of the gripper connected to the control box to 50, 30, and 20%, respectively
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/grippers_and_sensors_items/dh_ag95_and_setech
+12.8.24~12.8.28 DH AG95 and SETECH
+
+# DH AG95 and SETECH
+
+## 12.8.24 gripper_dh_ag95_init(v)
+
+DH Robotics – AG95 gripper initialization.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_dh_ag95_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.25 gripper_dh_ag95_gripforce(v, v)
+
+DH Robotics – AG95 gripper grip-force setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Gripping force % (20 ~ 100 %)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_dh_ag95_gripforce(1, 30)
+# Set the gripping force limit of the gripper connected to the control box to 30%.
+```
+
+## 12.8.26 gripper_dh_ag95_openforce(v, v)
+
+DH Robotics – AG95 gripper open-force setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box. or USB
+
+v: Opening force % (20 ~ 100 %)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_dh_ag95_openforce(1, 70)
+# Set the opening force limit of the gripper connected to the control box to 70%.
+```
+
+## 12.8.27 gripper_dh_ag95_go(v, v)
+
+DH Robotics – AG95 gripper movement.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box. or USB
+
+v: Target position % (0 ~ 100 %)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_dh_ag95_go(1, 50)   # Move the gripper connected to the control box to the 50% position.
+```
+
+## 12.8.28 gripper_setech_cmd(v)
+
+Setech –NutRunner
+
+- Input :
+
+v: Command number
+
+- 0 = Stop
+- 1 = Reset
+- 2 = Quick Start
+- 3 = First stage
+- 4 = Second stage
+- 5 = Reverse
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_setech_cmd(#)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/communication_functions
+12.9 Communication Functions
+
+# Communication Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/communication_functions_items/mc_communication
+12.9.1~12.9.4 MC Communication
+
+# MC Communication
+
+## 12.9.1 mc_comm_set_bit(v, S, v, v=1)
+
+It sends the desired bit data (1 bit) to the desired address value of the PLC equipment. (via MC Protocol provided by Mitsubishi)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+S: address of the PLC (string type)
+
+- address value is in the form of D...., X...., etc.
+
+v: Desired bit data (0 or 1)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+v: Whether or not a valid (Handshake) signal is received from the PLC
+- 0: Receive Fail
+- 1: Receive Success
+
+Example :
+
+```
+str target_address = “D2000”
+var target_write_value = 1
+var is_tx_success = mc_comm_set_bit(0, target_address, target_write_value)
+# Using socket 0, send value 1 to PLC address D2000.
+
+# Same meaning can be written as below.
+var is_tx_success = mc_comm_set_bit(0, “D2000”, 1)
+```
+
+## 12.9.2 mc_comm_set_word(v, S, v, v=1)
+
+It sends the desired word data (16 bits) to the desired address value of the PLC equipment. (via MC Protocol provided by Mitsubishi)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+S: address of the PLC (string type)
+
+- address value is in the form of D...., X...., etc.
+
+v: Desired word data
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+v: Whether or not a valid (Handshake) signal is received from the PLC
+- 0: Receive Fail
+- 1: Receive Success
+
+Example :
+
+```
+str target_address = “D2000”
+var target_write_value = 150
+var is_tx_success = mc_comm_set_word(0, target_address, target_write_value)
+# Using socket 0, send value 150 to PLC address D2000.
+
+# Same meaning can be written as below.
+var is_tx_success = mc_comm_set_word(0, “D2000”, 150)
+```
+
+## 12.9.3 mc_comm_req_bit(v, S, v=1)
+
+It reads the desired bit data (1 bit) from the desired address value of the PLC equipment. (via MC Protocol provided by Mitsubishi)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+S: address of the PLC (string type)
+
+- address value is in the form of D...., X...., etc.
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+v: Bit data value received from PLC.
+- -1: Receive Fail
+- 0 or 1: Received bit value
+
+Example :
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_bit(0, target_address)
+# Using socket 0, read bit value from the PLC address D2000.
+
+# Same meaning can be written as below.
+var rx_data = mc_comm_req_bit(0, “D2000”)
+```
+
+## 12.9.4 mc_comm_req_word(v, S, v=1)
+
+It reads the desired word data (16 bits) from the desired address value of the PLC equipment. (via MC Protocol provided by Mitsubishi)
+
+- Input :
+
+v: Index of Socket-Handler. (0~4)
+
+S: address of the PLC (string type)
+
+- address value is in the form of D...., X...., etc.
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+v: Word data value received from PLC.
+- -1: Receive Fail
+
+Example :
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_word(0, target_address)
+# Using socket 0, read word value from the PLC address D2000.
+
+# Same meaning can be written as below.
+var rx_data = mc_comm_req_word(0, “D2000”)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/communication_functions_items/socket_communication
+12.9.5~12.9.9 Socket Communication
+
+# Socket Communication
+
+## 12.9.5 socket_connect(v, S, v)
+
+Opens a socket port for TCP/IP communication and connects to the server.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+S: IP address of the target server (string type)
+
+- i.e. ”192.168.0.10”
+
+- Return :
+
+None.
+
+Example :
+
+```
+socket_connect(0, “192.168.0.10”, 5678)
+# Using socket 0, connect to port 5678 of the server address “192.168.0.10”
+```
+
+## 12.9.6 socket_disconnect(v)
+
+Closes the socket port for TCP/IP communication and disconnects.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+- Return :
+
+None.
+
+Example :
+
+```
+socket_disconnect(0)    # Disconnect opened communication on socket 0 and exit.
+```
+
+## 12.9.7 socket_send_str(v, S)
+
+Transmits a string to the server through TCP/IP communication.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+S: Target string for the transmission.
+
+- Return :
+
+None.
+
+Example :
+
+```
+socket_send_str(0, “hello world”)   # Send “hello world” to the server where socket 0 is connected.
+
+var my_var = 1234
+socket_send_str(0, to_str(my_var))  # Transmit the variable value as a string to the server connected to socket 0
+```
+
+## 12.9.8 socket_read_str(v)
+
+Returns the string received from the server through TCP/IP communication.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+- Return :
+
+S: Received string from the server
+
+Example :
+
+```
+str receive_str = socket_read_str(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_str”
+}
+
+# Receives a string from the server connected to socket 0, and if there is a received string, it is displayed in the alarm window.
+# When the server sends “rainbow”, “rainbow” is stored in the receivce_str string variable.
+```
+
+## 12.9.9 socket_read_var(v)
+
+If the string received from the server through TCP/IP communication is in the form of a number, it is returned as a number.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+- Return :
+
+v: Received number from the server
+
+Example :
+
+```
+var receive_var = socket_read_var(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_var”
+}
+
+# Receives a string from the server connected to socket 0, and converts the received string into a numeric variable. And if there is a reception, it is displayed in the alarm window.
+# When the server sends “123.456”, 123.456 is stored in the receivce_var.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/communication_functions_items/hmi_communication
+12.9.10~12.9.13 HMI Communication
+
+# HMI Communication
+
+## 12.9.10 hmi_set_one_word (v, v, v, v=1)
+
+It sends the desired word data (16 bits) to the desired address value of the HMI equipment. (via Memory-Link by Proface/TOP)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+v: HMI address value (0 ~ 9999)
+
+v: desired value for transmission (variable)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+v: Whether or not a valid (Handshake) signal is received from the HMI.
+- 0: Receive Fail
+- 1: Receive Success
+
+Example :
+
+```
+var target_address = 6000
+var target_write_value = 150
+var is_tx_success = hmi_set_one_word(0, target_address, target_write_value)
+# Using socket 0, send the value 150 to HMI address 6000.
+
+# Same meaning can be written as below.
+var is_tx_success = hmi_set_one_word(0, 6000, 150)
+```
+
+## 12.9.11 hmi_set_multi_word (v, v, v, v=1, A)
+
+It sends the desired word data-s (16 bits x desired length) to the desired address area of the HMI equipment. (via Memory-Link by Proface/TOP)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+v: starting HMI address value (0 ~ 9999) 시작 값
+
+v: Number of data to send to HMI device (Max 20)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+A: Array name to send
+
+- Return :
+
+v: Whether or not a valid (Handshake) signal is received from the HMI.
+- 0: Receive Fail
+- 1: Receive Success
+
+Example :
+
+```
+arr my_arr = {150, 160, 200, 210}
+var is_tx_success = hmi_set_multi_word(0, 6000, 4, my_arr)
+
+# Using socket 0, send the 4 values (150, 160, 200, 210) stored in the array to the 4 address values (6000 ~ 6003) of the HMI.
+```
+
+## 12.9.12 hmi_req_one_word (v, v, v=1)
+
+It reads the desired word data (16 bits) from the desired address value of the HMI equipment. (via Memory-Link provided by Proface/TOP)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+v: HMI address value (0 ~ 9999)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+v: Value stored in the corresponding address value of the HMI
+
+Example :
+
+```
+var my_num
+my_num = hmi_req_one_word(0, 7000)
+# Using socket 0, read the value of HMI address 7000 and store it in the variable my_num.
+```
+
+## 12.9.13 hmi_req_multi_word (v, v, v, v=1)
+
+It reads the desired word data-s (16 bits x desired length) from the desired address area of the HMI equipment. (via Memory-Link provided by Proface/TOP)
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+v: starting HMI address value (0 ~ 9999)
+
+v: Number of data to read from HMI device (Max 20)
+
+v: Handshake signal Timeout **(Unit: second) (default: 1)**
+
+- Return :
+
+A: Handshake signal Timeout (array)
+
+Example :
+
+```
+arr my_array
+my_array = hmi_req_multi_word(0, 7000, 10)
+# Using socket 0, read 10 values (address values 7000~7009) from HMI and store them in the array ‘my_array’.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/vector
+12.10 Vector
+
+# Vector
+
+A vector refers to a dynamically allocated variable type. An array of unspecified length.
+
+Often, in languages like C++, they are declared in the form vector<float> or vector<string>.
+
+Rainbow Robotics' script system supports both numeric vectors and string vectors, each corresponding to the C++ standard, vector<float> and vector<string>.
+
+## 1. Number Vector
+
+```
+# The declaration uses the declarator vec.
+vec hello_world
+
+# Initialization is possible at the same time as declaration.
+vec hello_world = {10, 20, 30}
+
+# The length of the vector can be obtained with the vec_length (or vec_leng) function.
+# In this case, the input argument of the function is the name of the vector.
+var num = vec_length( hello_world)
+
+# To add an argument to a vector, use the vec_push (or vec_push_back, or vec_add) function.
+# In this case, the input argument of the function is the name of vector and the number to be added.
+vec_push( hello_world, 40)
+vec_push( hello_world, 50)
+
+# Vector can be cleared through the vec_clear (or vec_clr) function.
+# In this case, the input argument of the function is the name of the vector.
+vec_clear(hello_world)
+
+# If you want to refer to the value stored in the vector, use the vec_at function.
+# In this case, the input parameters of the function are the name of the vector and the index to be referenced.
+# Index references are also possible through the [] operator.
+var value = vec_at(hello_world, 2)
+var value = hello_world[2]
+```
+
+Example :
+
+```
+vec mung = {10, 20}             # declare vector. Name = mung, initial values are 10 and 20
+var my_num = vec_length(mung)   # my_num = 2 (length of the vector)
+vec_push( mung, 30)             # Add the number 30 to the end of the mung vector
+vec_push( mung, 40)             # Add the number 40 to the end of the mung vector
+var my_num = vec_length(mung)   # my_num = 4 (length of the vector)
+var a = vec_at(mung, 1)         # a = 20 (value saved in the index 1 of the vector mung)
+var b = mung[3]                 # b = 40 (value saved in the index 3 of the vector mung)
+vec_clear(mung)                 # clear the vector mung
+var my_num = vec_length(mung)   # my_num = 0 (length of the vector)
+```
+
+## 2. String Vector
+
+For string vectors, the usage of functions is the same as for numeric vectors.
+
+However, due to system memory limitations, only predefined names can be used for string vectors.
+
+There are 10 string vectors defined in the system as shown below. Users can use the string vector with the name immediately below without having to declare it.
+
+Predefined string vectors : **str_vec_0, str_vec_1, … , str_vec_9**
+
+The functions used for vectors are the same as for numeric vectors introduced in the previous chapter.
+
+Example :
+
+```
+vec_push(str_vec_3, “hello”)        # add “hello” to the string vector ‘str_vec_3’
+vec_push(str_vec_3, “world”)        # add “world” to the string vector ‘str_vec_3’
+var my_num = vec_length(str_vec_3)  # my_num = 2 (length of the vector)
+vec_push(str_vec_3, “aa”)           # add “aa” to the string vector ‘str_vec_3’
+vec_push(str_vec_3, “bb”)           # add “bb” to the string vector ‘str_vec_3’
+var my_num = vec_length(str_vec_3)  # my_num = 4 (length of the vector)
+str sa = vec_at(str_vec_3, 1)       # “world” is stored in ‘sa’ with reference to str_vec_3 vector index 1.
+str sb = str_vec_3[3]               # “bb” is stored in ‘sb’ with reference to str_vec_3 vector index 3.
+vec_clear(str_vec_3)                # clear the string vector ‘str_vec_3’
+var my_num = vec_length(str_vec_3)  # my_num = 0 (length of the vector)
+```

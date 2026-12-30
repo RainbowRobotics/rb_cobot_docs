@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/virtual_controlbox_items/installing_and_running_the_simulator_program
+
+# Installing and Running the Virtual Control Box Program
+
+**Running the Virtual Control Box via VirtualBox**
+
+(1)	Navigate to **Tools->Network** Setting.
+
+[Figure]
+
+(2)	Go to Tools → Network, then navigate to the Adapter section and set the network address as follows. For example, enter '_10.0.2.100_'.
+If you are already using an IP address in the _10.0.2.100_ range, you can assign a different IP address that does not overlap.
+After entering the IP address, click the "OK" button to confirm.
+
+[Figure]
+
+(3)	Visit the official Rainbow Robotics website and navigate to Tech Support → Cobot Resources.
+
+[Figure]
+
+(4)	Click on the "Download" tab at the top of the Rainbow Robotics Cobot Technical Documents page.
+
+[Figure]
+
+(5)	On the [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download#software-simulator) page, find "Virtual control box 8.4.4" under "Software > Virtual control box" and click "OVA" to download it.
+
+(6)	Return to VirtualBox, then go to File → Import Appliance.
+
+[Figure]
+
+(7)	Import the RBVirtualSimulator.ova file that was downloaded in step (5).
+
+[Figure]
+
+(8)	In the settings section at the bottom, verify that the configurations match the reference image. Then, click "Finish" to complete the process.
+
+[Figure]
+
+(9) Once the virtual system has been successfully added on the right side, the RBVirtualSimulator will be registered on the left side.
+
+[Figure]
+
+(10) If an error occurs during execution, click the "Change Network Settings" button.
+
+[Figure]
+
+(11) Click on RBVirtualSimulator on the left side, then click "Settings" at the top. Navigate to the "Network" section. For Adapter 1, set "Attached to:" as "Host-Only Adapter". In the "Name:" field, select "VirtualBox Host-Only Ethernet Adapter". Finally, click "OK" to save the settings.
+
+[Figure]
+
+(12) After completing the settings, restart RBVirtualSimulator.
+You should see the virtual control box booting up successfully. Wait until the message " ***daemon started successfully"** appears on the screen.
+
+[Figure]

@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/user_base_modeling
+
+# Import von Modellierungsdateien für Benutzerumgebung/Werkzeug v1.1
+
+## 1. Import einer 3D-Modellierungsdatei der Benutzerumgebung
+
+VORSICHT
+
+- Mit diesem Verfahren können Sie das UI-App-Programm für kollaborative Roboter von Rainbow Robotics individuell gestalten.
+
+- Diese Funktion ist ab der offiziellen Update-Version nach November 2021 verfügbar.
+
+1. Installieren oder aktualisieren Sie die UI-App.
+
+Zur Installation/Aktualisierung lesen Sie bitte die separate Anleitung zum Update.
+
+2. Nach der Installation sieht die 3D-Ansicht wie folgt aus.
+
+[Abbildung]
+
+3. Passen Sie nun den Bildschirm an.
+
+[GEFAHR]
+
+- **_Dateiname und Format müssen RB_BASE.obj lauten_**
+
+Name : RB_BASE / Format : .obj
+- **Ist die 3D-Datei zu groß, wird die UI langsam geladen. (empfohlen: <500KB)**
+- Für eine gute Ladegeschwindigkeit empfehlen wir eine kleinere als die empfohlene Größe.
+- Ist die 3D-Datei zu groß, verringern Sie vor der Verwendung die Anzahl der Polygone und wandeln Sie die Datei in eine kleinere Größe um.
+:::
+
+[WARNUNG]
+
+- Beim Erstellen einer 3D-Datei muss die Einheit mm (Millimeter) sein.
+- Bei anderen, falschen Einheiten wie Metern oder Zoll kann die Darstellung in der 3D-Ansicht von der tatsächlichen Konstruktionszeichnung abweichen.
+- Beim Erstellen einer 3D-Datei müssen Koordinatensystem und Mittelpunkt der Datei wie unten gezeigt festgelegt werden.
+- Die 3D-Datei muss entsprechend der Richtung des Standard-Basiskoordinatensystems von Rainbow Robotics (Default-Base-Coordinate / Global Coordinate) erstellt werden.
+:::
+
+[Abbildung]
+
+4. Verbinden Sie das Tablet mit Ihrem Arbeits-PC und öffnen Sie den folgenden Pfad.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. Derzeit befinden sich unter diesem Pfad keine Dateien.
+
+[Abbildung]
+
+6. Legen Sie die in Schritt 3 vorbereitete 3D-Objektdatei (RB_BASE.obj) in diesem Pfad ab.
+
+[Abbildung]
+
+7. Die Anpassung ist abgeschlossen. Wenn Sie die UI-App erneut starten, sehen Sie einen Bildschirm wie unten.
+
+[Abbildung]
+
+## 2. Import einer 3D-Modellierungsdatei des Benutzerwerkzeugs
+
+VORSICHT
+
+- Mit diesem Verfahren können Sie das UI-App-Programm für kollaborative Roboter von Rainbow Robotics individuell gestalten.
+
+- Diese Funktion ist ab der offiziellen Update-Version nach September 2021 verfügbar.
+
+1. Installieren oder aktualisieren Sie die UI-App.
+
+Zur Installation/Aktualisierung lesen Sie bitte die separate Anleitung zum Update.
+
+2. Nach der Installation sieht die 3D-Ansicht wie folgt aus.
+
+[Abbildung]
+
+3. Passen Sie nun den Bildschirm an.
+
+[GEFAHR]
+
+- **_Dateiname und Format müssen RB_TOOL.obj lauten_**
+
+Name : RB_TOOL / Format : .obj
+- **Ist die 3D-Datei zu groß, wird die UI langsam geladen. (empfohlen: <50KB)**
+- Für eine gute Ladegeschwindigkeit empfehlen wir eine kleinere als die empfohlene Größe.
+- Ist die 3D-Datei zu groß, verringern Sie vor der Verwendung die Anzahl der Polygone und wandeln Sie die Datei in eine kleinere Größe um.
+:::
+
+[WARNUNG]
+
+- Beim Erstellen einer 3D-Datei muss die Einheit mm (Millimeter) sein.
+- Bei anderen, falschen Einheiten wie Metern oder Zoll kann die Darstellung in der 3D-Ansicht von der tatsächlichen Konstruktionszeichnung abweichen.
+- Beim Erstellen einer 3D-Datei müssen Koordinatensystem und Mittelpunkt der Datei wie unten gezeigt festgelegt werden.
+- Die 3D-Datei muss entsprechend der Richtung des Standard-Werkzeugkoordinatensystems von Rainbow Robotics (Default-Tool-Coordinate) erstellt werden.
+:::
+
+[Abbildung]
+
+4. Verbinden Sie das Tablet mit Ihrem Arbeits-PC und öffnen Sie den folgenden Pfad.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. Derzeit befinden sich unter diesem Pfad keine Dateien.
+
+[Abbildung]
+
+6. Legen Sie die in Schritt 3 vorbereitete 3D-Objektdatei (RB_TOOL.obj) in diesem Pfad ab.
+
+[Abbildung]
+
+7. Die Anpassung ist abgeschlossen. Wenn Sie die UI-App erneut starten, sehen Sie einen Bildschirm wie unten.
+
+[Abbildung]

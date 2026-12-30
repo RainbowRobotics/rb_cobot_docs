@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/program_start_and_resume
+
+# Program Start and Resume
+
+## 10.16.1.11 R=Point Add
+
+Add the current position-information of the robot arm as a point under the Move function.
+
+(Rising Edge)
+
+## 10.16.1.12 R=Start Program (Repeat)
+
+Idle: Repeat starting the program currently loaded.
+
+Pause: Restart the program.
+
+(Rising Edge)
+
+## 10.16.1.13 R=Approach to Begin
+
+Move to the starting position (Home-pos) defined in the program currently loaded.
+
+(Rising Edge)
+
+## 10.16.1.14 R=Program Resume
+
+Restart the paused program.
+
+(Rising Edge)
+
+## 10.16.1.15 H=Quick Freedrive Change
+
+It's a function to grab the Servo-lock when exit the direct teaching mode.
+
+(High State)
+
+## 10.16.1.16 R=Pause / F=Resume Program
+
+R=Pause the program.
+
+F=Restart the program.
+
+## 10.16.1.17 F=Pause / R=Resume Program
+
+F=Pause the program.
+
+R=Restart the program.
+
+## 10.16.1.18 H=Speed 100% / F=0%
+
+H=Set the speed bar to 100%.
+
+F=Set the speed bar to 0%.
+
+## 10.16.1.19 R=Load Default Program
+
+Loads a program set as the default program.
+
+(Rising Edge)
+
+## 10.16.1.20 F=Robot Arm Power Down
+
+Turn off the DC power applied to the robot's arm.
+
+(Falling Edge)

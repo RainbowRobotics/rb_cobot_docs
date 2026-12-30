@@ -1,0 +1,175 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/interface_function_items/example_5017_fanuc_focas_protocol
+
+# Ejemplo 5017. FANUC (Focas Protocol)
+
+Este manual describe la comunicación entre el Focas Protocol de FANUC y la caja de control RB.
+
+**Función utilizada:** Make › Interface › FANUC (Focas Protocol)
+
+Se configura la comunicación entre el sistema RBC y el FANUC Focas Protocol.
+
+## 1. Descripción detallada
+
+### 1.1 Instalación de RB Driver y conexión de la caja de control
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+1. **Instalación de la aplicación RB Driver**
+Descargue [RB_Driver.apk] en la página de [descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download#software-driver) e instálelo. El icono de la aplicación es el siguiente.
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+2. **Conexión de Driver y la caja de control**
+Step 1 Haga clic en [Connect] para conectar la aplicación de controladores y la caja de control. La conexión se realiza por USB.
+3. **Descarga e instalación del Driver**
+Siga este orden: Step 2 [Select], seleccionar Fanuc (Focas) → Step 3 [Download] → Step 4 [Install]. Cuando aparezca el aviso de instalación completada, haga clic en [OK] y reinicie la caja de control.
+
+**Vídeo de instalación de RB Driver**
+
+[Figura: Vídeo del movimiento]
+
+El orden de instalación es el siguiente.
+
+1. **Step 1**: Connect
+2. **Step 2**: seleccionar Fanuc (Focas)
+3. **Step 3**: Download
+4. **Step 4**: después de Install, reiniciar la caja de control
+
+### 1.2 Conexión con FANUC en el programa
+
+Make → Interface → FANUC (Focas Protocol)
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+1. **Acceso a la página Make**
+En la página Make, haga clic en el icono Interface.
+2. **FANUC (Focas Protocol)**
+En Device Type, seleccione FANUC (Focas Protocol).
+3. **Conexión**
+En Function, seleccione [Connection Configure] e introduzca la dirección IP de FANUC, que debe estar en el mismo rango que la de la caja de control.
+
+### 1.3 Comprobación del rango de IP de la caja de control y de FANUC
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+1. **Acceso a la página Set-up**
+En Set-up → Socket/Serial, compruebe la dirección IP de la caja de control. (IP de la caja de control: 10.36.15.111)
+2. **Ajuste del rango de IP**
+La dirección IP de FANUC debe estar en el mismo rango que la de la caja de control. En este manual se utilizan las siguientes IP.
+
+| Dispositivo | Dirección IP |
+|---|---|
+| Caja de control | 10.36.15.111 |
+| FANUC | 10.36.15.200 |
+
+### 1.4 Comprobación de la conexión con Ping Test
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+1. **Acceso a Socket/Serial**
+Vaya a Set-up → Socket/Serial.
+2. **Ejecución de Ping Test**
+Introduzca la dirección IP de FANUC en Ping Test y pulse [Test].
+3. **Comprobación de la conexión**
+Si aparece el aviso “Ping Test to 10.36.15.200 success”, FANUC y la caja de control están conectados.
+
+### 1.5 Tabla de referencia de PMC Type
+
+| Address Area | D | Ejemplo de uso |
+|---|---|---|
+| R — Relé interno | Señales de bit internas del PMC | Intercambio de señales de estado y de solicitud: robot preparado, trabajo de la máquina herramienta completado, solicitud de trabajo del robot, permiso de funcionamiento de la máquina herramienta, etc. |
+| T — Temporizador | Datos relacionados con los temporizadores del PMC | Tratamiento de condiciones de tiempo: tiempo de espera de respuesta tras una solicitud, retardo de funcionamiento, etc. |
+| C — Contador | Datos relacionados con los contadores del PMC | Gestión de valores acumulados: cantidad mecanizada, número de cargas, etc. |
+| D — Tabla de datos | Valores de la tabla de datos del PMC | Intercambio de datos numéricos: número de pieza, número de trabajo, cantidad, código de estado, etc. |
+
+Para la descripción de las áreas de Address, consulte el manual oficial de FOCAS.
+
+Ejemplo 5017
+
+## 2. Paso a paso: intercambiar datos con FANUC
+
+Una vez comprobada la conexión, se crean programas de ejemplo para intercambiar datos. La configuración de la conexión con FANUC es común a los tres ejemplos; las direcciones y los valores varían en cada uno.
+
+### 2.1 Común: configuración de la conexión con FANUC
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+1. **Dirección IP de FANUC**
+Introduzca la dirección IP de FANUC en FANUC IP Addr. Se ha configurado en el mismo rango que la caja de control. (IP de FANUC: 10.36.15.200, IP de la caja de control: 10.36.15.111)
+2. **Número de Port**
+FANUC Port Num es siempre 8193. (Port Num: 8193)
+
+### 2.2 Ejemplo 1: escribir un valor en una dirección R
+
+En este ejemplo se escribe el valor 10 en la dirección R 0.
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+1. **Configuración de la conexión con FANUC**
+Al iniciar el programa, se establece la conexión con FANUC mediante [Socket Number 0].
+2. **Escribir el valor 10 en la dirección R 0**
+Con Write Variable, el valor de transmisión se escribe en la dirección PMC R 0 de FANUC. (Valor de transmisión: 10, dirección: PMC R · 0, tipo: Byte (1))
+
+**Pantalla de ejecución del programa del robot**
+
+[Figura: Vídeo del movimiento]
+
+1. Conexión con FANUC: **Socket 0**
+2. Dirección R 0: **escribir el valor 10**
+
+**Vídeo de la pantalla real de FANUC**
+
+[Figura: Vídeo del movimiento]
+
+Las direcciones que deben comprobarse en la pantalla son las siguientes.
+
+1. Dirección PMC: **R0000**
+2. Valor escrito (DEC): **10**
+3. Valor mostrado (HEX): **0A**
+
+### 2.3 Ejemplo 2: escribir un valor en una dirección D
+
+En este ejemplo se escribe el valor 255 en la dirección D 7.
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+1. **Configuración de la conexión con FANUC**
+Al iniciar el programa, se establece la conexión con FANUC mediante el Socket 0.
+2. **Escribir el valor 255 en la dirección D 7**
+Con Write Variable, el valor de transmisión se escribe en la dirección PMC D 7 de FANUC. (Valor de transmisión: 255, dirección: PMC D · 7, tipo: Byte (1))
+
+**Vídeo de la pantalla real de FANUC**
+
+[Figura: Vídeo del movimiento]
+
+Las direcciones que deben comprobarse en la pantalla son las siguientes.
+
+1. Dirección PMC: **D0007**
+2. Valor escrito (DEC): **255**
+3. Valor mostrado (HEX): **FF**
+
+### 2.4 Ejemplo 3: escribir una matriz en direcciones R
+
+En este ejemplo se escriben los valores de la matriz {10, 11} en 2 direcciones a partir de la dirección R 1.
+
+[Figura: Ejemplo 5017. FANUC (Focas Protocol)]
+
+1. **Configuración de la conexión con FANUC**
+Al iniciar el programa, se establece la conexión con FANUC mediante [Socket Number 0].
+2. **Asignación de la variable**
+Asignar {10, 11} a la matriz my_arr1
+
+3. **Escribir los valores de la matriz a partir de la dirección R 1**
+Seleccione [Write Array] para escribir los valores a partir de la dirección PMC R 1. (Matriz · longitud: my_arr1 · 2, dirección inicial: PMC R · 1, tipo: Byte (1))
+
+**Vídeo de la pantalla real de FANUC**
+
+[Figura: Vídeo del movimiento]
+
+Las direcciones que deben comprobarse en la pantalla son las siguientes.
+
+1. Dirección PMC: **R0001, R0002**
+2. Valor de R0001: **10 (0A)**
+3. Valor de R0002: **11 (0B)**
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/focas_protocol).

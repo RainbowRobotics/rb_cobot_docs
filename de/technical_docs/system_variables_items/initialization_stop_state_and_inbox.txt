@@ -1,0 +1,86 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_variables_items/initialization_stop_state_and_inbox
+
+# Initialisierung, Stoppstatus und Inbox
+
+## 8.11.32 SD_INIT_STATE_INFO
+
+Diese Systemvariable gibt die Aktivierungsstufe des Roboters an.
+
+- 0 = Standardwert
+- 1 = Prüfung der Stromversorgung
+- 2 = Prüfung der Geräte
+- 3 = Prüfung der Servo-Initialisierung
+- 4 = Prüfung der Parameter
+- 5 = Prüfung der Traglast
+- 6 = Aktivierung abgeschlossen
+
+## 8.11.33 SD_INIT_ERR
+
+Diese Systemvariable zeigt die Aktivierungsfehler des Roboters an.
+
+## 8.11.34 SD_OP_STAT_COLLISION_OCCUR
+
+Diese Variable zeigt an, ob eine Kollision des Roboters aufgetreten ist.
+
+- 0 = Leerlauf
+- 1 = Externe Kollision aufgetreten
+
+## 8.11.35 SD_OP_STAT_SOS_FLAG
+
+Diese Variable zeigt an, ob ein Problem mit der Stromversorgung der Steuerung, der Gelenksteuerung des Roboters oder ein anderes Problem vorliegt.
+
+- 0 = Keiner
+- 1 = Encoder-Fehler (PVL)
+- 2 = CPU-Fehler
+- 3 = BIG-Fehler
+- 4 = Eingangsfehler
+- 5 = JAM-Fehler
+- 6 = Überstromfehler
+- 7 = Fehler Positionsgrenze
+- 8 = Modusfehler
+- 9 = Zuordnungsfehler (Match)
+- 10 = Überstrom-/Unterspannungsfehler
+- 11 = Temperaturfehler
+- 12 = Fehler Geschwindigkeitsüberschreitung
+
+## 8.11.36 SD_OP_STAT_SELF_COLLISION
+
+Diese Variable gibt an, ob der Roboter während des Betriebs in den Selbstkollisionsbereich gelangt ist.
+
+- 0 = Leerlauf
+- 1 = In den Selbstkollisionsbereich gelangt
+
+## 8.11.37 SD_OP_STAT_SOFT_ESTOP_OCCUR
+
+Diese Variable zeigt an, ob sich der Roboter (das Programm) im Pausenzustand befindet.
+
+- 0 = Leerlauf
+- 1 = Pausenzustand
+
+## 8.11.38 SD_OP_STAT_EMS_FLAG
+
+Diese Variable zeigt an, wenn der Algorithmus zur Positionsberechnung des Roboters keine Lösung findet oder die Gelenkgrenze erreicht ist.
+
+- 0 = Keiner
+- 1 = Arm gestreckt
+- 2 = Kartesische Grenze
+- 3 = Gelenkgrenze
+- 4 = Nicht lösbar
+
+## 8.11.39 SD_DIGITAL_IN_CONFIG_0, SD_DIGITAL_IN_CONFIG_1
+
+Diese beiden Variablen geben die Informationen der beiden Sicherheitsstopp-Klemmen (Din 16 & 17) an.
+
+## 8.11.40 SD_INBOX_TRAP_FLAG_0~1
+
+Diese Variable zeigt an, ob ein im Inbox-Modus eingestelltes Ereignis aufgetreten ist.
+
+## 8.11.41 SD_INBOX_CHECK_MODE_0~1
+
+Diese Variable gibt den bei Verwendung der Inbox-Funktion eingestellten Inbox-Modus an.
+
+- 0: Keine Prüfung
+- 1: Check Tool Flange Center (Überwacht, ob der Mittelpunkt des Werkzeugflansches in einen bestimmten Bereich gelangt)
+- 2: Check Tool Center Point (Überwacht, ob der eingestellte TCP in einen bestimmten Bereich gelangt)
+- 3: Check Tool Box (Überwacht, ob eine virtuell eingestellte Box in einen bestimmten Bereich gelangt)
+- 4: Check All (Überwacht, ob eine der drei obigen Bedingungen in einem bestimmten Bereich eintritt)

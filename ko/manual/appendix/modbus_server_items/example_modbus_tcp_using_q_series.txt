@@ -1,0 +1,171 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/modbus_server_items/example_modbus_tcp_using_q_series
+
+# 예제 Modbus TCP using Q series
+
+**사용 기능:** Modbus TCP (Mitsubishi Q 시리즈 내장 이더넷 포트 타입 CPU – Q03UDVCPU)
+
+내장 이더넷 포트 타입 CPU(Q03UDVCPU)의 Predefined Protocol 기능으로 RB 시스템과 MODBUS/TCP 통신을 하는 방법입니다. PLC 설정과 래더 프로그램은 GX Works2를 사용합니다.
+
+예제
+
+## 1. 따라 하기: Q 시리즈 PLC와 Modbus TCP로 통신하기
+
+PLC에서 통신 프로토콜과 이더넷 포트를 설정하고, 래더 프로그램을 만든 다음, RB 시스템의 데이터를 읽고 쓰는 순서로 진행합니다.
+
+### 1.1 Predefined Protocol 만들기 (GX Works2)
+
+[그림: Predefined Protocol 만들기 (GX Works2) 화면]
+
+1. 'Tool'을 클릭합니다.
+2. 'Predefined Protocol Support Function' > 'Built-in Ethernet'을 클릭합니다.
+
+[그림: Predefined Protocol 만들기 (GX Works2) 화면]
+
+3. 'New(새로 만들기)'를 클릭합니다.
+4. 'Add'를 클릭합니다.
+
+[그림: Predefined Protocol 만들기 (GX Works2) 화면]
+
+5. Model에서 'MODBUS/TCP'를 선택합니다.
+6. Protocol Name에서 원하는 Function을 선택합니다.
+
+[그림: Predefined Protocol 만들기 (GX Works2) 화면]
+
+7. 사용해야 하는 Function만큼 추가한 후 'Variable Unset'을 클릭합니다.
+8. 'Variable Unset error'를 클릭합니다.
+
+[그림: Predefined Protocol 만들기 (GX Works2) 화면]
+
+9. 사용할 디바이스를 입력합니다.
+10. 모든 Variable Unset에 대하여 앞의 설정을 실시합니다.
+
+[그림: Predefined Protocol 만들기 (GX Works2) 화면]
+
+11. Tool > Setting Device List를 클릭하면 다음과 같이 설정한 디바이스를 확인할 수 있습니다.
+
+[그림: Predefined Protocol 만들기 (GX Works2) 화면]
+
+12. 'Write to Module'을 클릭합니다.
+13. 'Execute'를 클릭합니다.
+
+### 1.2 내장 이더넷 포트 설정 (GX Works2)
+
+[그림: 내장 이더넷 포트 설정 (GX Works2) 화면]
+
+1. Project > Parameter > PLC Parameter를 더블 클릭합니다.
+2. 사용하고자 하는 IP 주소를 설정합니다. (앞의 세 자리는 RB 시스템의 주소와 같아야 합니다.)
+3. 'Open Setting'을 클릭합니다.
+
+[그림: 내장 이더넷 포트 설정 (GX Works2) 화면]
+
+4. Protocol은 TCP, Open System은 Predefined Protocol, TCP Connection은 Active로 설정합니다.
+5. 원하는 포트, RB System IP, 502번 포트(MODBUS/TCP 규격), 사용하고자 하는 주소를 입력합니다.
+
+### 1.3 래더 프로그램 만들기 (GX Works2)
+
+**1) 소켓 오픈**
+
+[그림: 래더 프로그램 만들기 (GX Works2) 화면]
+
+- 오픈 시작 스위치 M0
+- M0를 통해 High 펄스 신호를 내보내는 M1
+- 소켓 오픈 완료 시 M2 → High, 이상 있을 경우 M3 → High
+- 오픈 완료 후 M2가 High이고 M3가 Low면 정상 완료, M2와 M3 모두 High이면 이상 완료
+
+**2) Command Read and Write Data**
+
+[그림: 래더 프로그램 만들기 (GX Works2) 화면]
+
+- 송수신 프로토콜 명령 스위치 M6, SM412 (1sec clock)
+- 앞서 Predefined Protocol에서 만든 프로토콜 넘버를 D2990~D2992에 각각 저장합니다. 이때, 송수신 명령 더미의 디바이스를 s라고 한다면 프로토콜 넘버를 저장하는 디바이스는 s+2~9에 저장해야 합니다.
+- Coil의 데이터를 읽는 Function의 디바이스 값입니다. D160에는 읽기 시작할 주소 값을, D161에는 Bit 단위로 읽어올 데이터의 개수를 입력합니다. (→ 0번 주소부터 32개의 bit를 읽어옵니다.)
+
+[그림: 래더 프로그램 만들기 (GX Works2) 화면]
+
+- Register의 데이터를 읽는 Function의 디바이스 값입니다. D180에는 읽기 시작할 주소 값을, D181에는 Word 단위(2Bytes)로 읽어올 데이터의 개수를 입력합니다. (→ 0번 주소부터 2개의 Word를 읽는 것이기 때문에 32bits를 읽습니다.)
+- 단일 Register에 데이터를 쓰는 Function의 디바이스 값입니다. D190에 데이터를 쓸 주소 1개 값을, D191에는 Word 단위(2Bytes) 이내의 값으로 쓸 데이터를 입력합니다. (→ Word 단위이기 때문에 16번~31번 address에 5라는 값을 입력합니다.)
+- 앞서 Request의 디바이스에 적은 값을 기반으로 데이터를 송수신합니다. 완료 시 M8 → High, 이상 있을 경우 M9 → High
+- Error 값을 D167에 저장합니다.
+
+**3) Confirm Read and Write Data**
+
+[그림: 래더 프로그램 만들기 (GX Works2) 화면]
+
+- 송수신 완료 후 M8이 High이고 M9가 Low면 정상 완료, M8과 M9 모두 High이면 이상 완료
+
+**4) 연결이 끊겼을 경우 클로즈 준비**
+
+[그림: 래더 프로그램 만들기 (GX Works2) 화면]
+
+- M18이 High → Low가 되면 M19 → High가 됩니다.
+- M19가 High이고 소켓 오픈이 정상적으로 되어 M4가 High라면 M20 → High가 됩니다.
+
+**5) 소켓 클로즈**
+
+[그림: 래더 프로그램 만들기 (GX Works2) 화면]
+
+- 소켓 클로즈 스위치 M12를 High로 바꾸게 되면 M13이 High 펄스 신호를 내보냅니다.
+- M12를 High로 만듦으로써 클로즈 명령을 실행합니다. 완료 시 M14 → High, 이상 완료 시 M15 → High
+- M20이 High가 됨으로써 클로즈 명령을 실행합니다. 완료 시 M14 → High, 이상 완료 시 M15 → High
+- 클로즈 완료 후 M14가 High이고 M15가 Low면 정상 완료, M14와 M15 모두 High이면 이상 완료
+- M14가 High가 되어 클로즈 명령이 종료되었을 경우 M21을 리셋합니다.
+
+### 1.4 RB 시스템과 MODBUS/TCP 통신하기
+
+- Read : RB 시스템의 데이터를 읽어 들입니다.
+- Write : RB 시스템의 데이터를 원하는 값으로 바꿉니다.
+
+Bit 값과 Word 값을 사용할 경우 다음의 주소에 각 기능이 매칭되어 있습니다.
+
+[그림: RB 시스템과 MODBUS/TCP 통신하기 화면]
+
+[그림: RB 시스템과 MODBUS/TCP 통신하기 화면]
+
+**Coil 읽기**
+
+[그림: RB 시스템과 MODBUS/TCP 통신하기 화면]
+
+0~32 주소의 Bits를 읽어 들입니다. (D160 = K0, D161 = K32)
+
+**TCP reference 읽기**
+
+[그림: TCP reference X, Y, Z의 주소와 그 주소를 읽는 래더 프로그램]
+
+TCP reference X, Y, Z의 주소(330~332)를 확인하고, D180 = K330, D181 = K3으로 읽어 들입니다.
+
+**User General Purpose Register 쓰기**
+
+[그림: User General Purpose Register의 주소와 SD_MOD_USER_ 변수, 값을 쓰는 래더 프로그램]
+
+128~255번 주소(User General Purpose Register)는 사용자가 임의로 값을 지정할 수 있습니다. Script > Global Variable > SD_MOD_USER_ 선택 후 0~127까지 기입 후 사용합니다.
+
+### 1.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+**D1000과 D2000을 확인하는 이유**
+
+[그림: RB 시스템과 MODBUS/TCP 통신하기 화면]
+
+- RD Coils의 Normal response 설정: Device data → D2000 (D2001~D3000)
+- RD Holding Registers의 Normal response 설정: Device data → D1000 (D1001~D1125)
+
+[그림: 동작 영상]
+
+**Digital Output과 디바이스 비트 매칭**
+
+RB 시스템의 Digital Output 12, 15번이 High일 때
+
+[그림: RB 시스템과 MODBUS/TCP 통신하기 화면]
+
+위와 같이 4번, 7번이 High가 됩니다. RB 시스템의 Digital Output의 15번이 D2002.7과, 12번이 D2002.4와 매칭됩니다.
+
+또, RB 시스템의 Digital Output 4, 7번이 High일 때
+
+[그림: RB 시스템과 MODBUS/TCP 통신하기 화면]
+
+위와 같이 E번, C번이 High가 됩니다. RB 시스템의 Digital Output의 4번이 D2002.C와, 7번이 D2002.F와 매칭됩니다.
+
+이는 RD Coils를 사용할 때 나타나고, RD Holding Register를 사용하게 되면 RB 시스템의 Digital Output 15번이 주소.0에, 0번이 주소.F에 매칭되게 됩니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/others/modbus_tcp_q_series)에서 볼 수 있습니다.

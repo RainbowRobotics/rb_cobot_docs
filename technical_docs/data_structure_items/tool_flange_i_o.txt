@@ -1,0 +1,37 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/tool_flange_i_o
+
+# Tool Flange I/O
+
+## 11.2.29 float tfb_analog_in[2]
+
+Robot-Tool-Flange analog input measurement information of each channel (unit: Voltage)
+
+> Channel number: 0 ~ 1
+
+## 11.2.30 int tfb_digital_in[2]
+
+Robot-Tool-Flange digital input measurement information of each channel (value: 0 or 1)
+
+Channel number: 0~1
+
+It consists of a combination of bits.
+
+```C++
+(tfb_digital_in[#] & 0b11) = Tool Flange Digital Input # Information
+```
+
+## 11.2.31 int tfb_digital_out[2]
+
+Robot-Tool-Flange digital output information of each channel (value: 0 or 1)
+
+Channel number: 0~1
+
+It consists of a combination of bits.
+
+```C++
+(tfb_digital_out[#] & 0b11) = Tool Flange Digital Output # Information
+```
+
+## 11.2.32 float tfb_voltage_out
+
+Robot-Tool-Flage output voltage level (unit: Voltage)

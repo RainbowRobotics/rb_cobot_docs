@@ -1,0 +1,46 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/motion_info_socket_and_power
+
+# Motion Info, Socket and Power
+
+## 8.11.58 SD_HAND_TOKTOK
+
+This variable indicates whether an external "tapping" action on the robot occurred.
+
+## 8.11.59 SD_FINISH_AT_EVENT
+
+This is the condition for finishing the movement (Finish At feature), indicating whether the robot has completed its movement.
+
+When a new movement begins, this variable automatically resets to 0.
+
+- 0: When the movement is completed by reaching the target point.
+- 1: When the movement is completed due to satisfying the FinishAt condition.
+
+## 8.11.60 SD_TCP_VEL_REF
+
+This variable represents the commanded linear velocity of the current TCP. (mm/s)
+
+## 8.11.61 SD_MOTION_TIME
+
+This variable stores the elapsed time after the motion is executed. It resets when the next motion begins. (seconds)
+
+## 8.11.62 SD_SOCK_IS_OPEN_0~4
+
+When the robot system is used as a client, this variable indicates whether the corresponding socket number (0 ~ 4) has been successfully opened (connected to the server).
+
+When the robot system is used as a server, it indicates whether a client is connected to the server.
+
+## 8.11.63 SD_SOCK_LAST_READ_0~4
+
+This variable indicates the success or failure of the last read operation performed on the corresponding socket number (0~4).
+
+## 8.11.64 SD_ARM_POWER
+
+This variable represents the power consumed by the robot arm.
+
+## 8.11.65 SD_ARM_POWER_AMP
+
+This variable represents the current being used by the robot arm.
+
+## 8.11.66 SD_IS_TPU_CONNECT
+
+This variable indicates the connection status between the Teaching Pendant Unit (TPU) / tablet and the controller box.

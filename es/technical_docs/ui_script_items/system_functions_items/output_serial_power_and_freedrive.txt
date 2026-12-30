@@ -1,0 +1,179 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/output_serial_power_and_freedrive
+
+# Salidas, comunicación serie, alimentación y guiado manual
+
+## 12.5.42 set_box_dout(v, v)
+
+Configura la salida digital de la caja de control.
+
+- Entrada:
+
+Dos variables o números constantes.
+
+v: número de puerto de la salida digital **(0 ~ 15)**
+
+v: selección del modo de salida **(-1 = Bypass, 0 = Low, 1 = High)**
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_box_dout(0, 0)     # Low output from port 0
+set_box_dout(0, -1)    # Keep low on port 0
+set_box_dout(0, 1)     # High output from port 0
+set_box_dout(0, -1)    # Keep high on port 0
+```
+
+## 12.5.43 set_box_aout(v, v)
+
+Configura la salida analógica de la caja de control.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: número de puerto de la salida analógica **(0 ~ 3)**
+
+v: tensión de salida deseada **(0 ~ 10V)**
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_box_aout(3, 7)  # set 7V for the analog output port 3.
+```
+
+## 12.5.44 set_box_dout_toggle(v)
+
+Invierte la salida digital actual de la caja de control.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: número de puerto de la salida digital **(0 ~ 15)**
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_box_dout (1, 1)         # High output from port 1
+set_box_dout_toggle (1)     # Toggle the output port 1 ( Low signal will be out)
+repeat (1 times){           # Port 3 blinks every second
+    set_box_dout_toggle(3)
+    wait (1 sec)
+}
+```
+
+## 12.5.45 set_serial_tool(v, v, v)
+
+Configura la comunicación serie (RS232/485) de la brida de herramienta del brazo robótico.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Si no se llama a esta función en el flujo del programa, se utiliza el valor configurado en la página Setup.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Tres variables o números constantes.
+
+v: velocidad de comunicación (Baud rate)
+
+v: bit de parada (0 o 1, **predeterminado: 1**)
+
+v: bit de paridad (0 : ninguna, 1 : impar, 2 : par, **predeterminado: 0**)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_serial_tool(115200, 1, 0)
+# Set tool-flange serial comm. : baud rate = 115200 / stop bit = 1 / parity = none
+```
+
+## 12.5.46 set_serial_box(v, v, v)
+
+Configura la comunicación serie (RS232/485) de la caja de control.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Si no se llama a esta función en el flujo del programa, se utiliza el valor configurado en la página Setup.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Tres variables o números constantes.
+
+v: velocidad de comunicación (Baud rate)
+
+v: bit de parada (0 o 1, **predeterminado: 1**)
+
+v: bit de paridad (0 : ninguna, 1 : impar, 2 : par, **predeterminado: 0**)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_serial_box(9600, 1, 0)
+# Set control-box serial comm. : baud rate = 9600 / stop bit = 1 / parity = none
+```
+
+## 12.5.47 arm_powerdown()
+
+Desconecta la alimentación del brazo robótico.
+
+PRECAUCIÓN
+
+- El brazo robótico se apaga. Utilícela con cuidado. La caja de control no se apaga.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+arm_powerdown()
+```
+
+## 12.5.48 freedrive_teach_on()
+
+Activa el modo de guiado manual (Free drive mode).
+
+PRECAUCIÓN
+
+- Al ejecutar esta función cambia el modo de control del brazo robótico. Utilícela con precaución.
+
+## 12.5.49 freedrive_teach_off()
+
+Desactiva el modo de guiado manual (Free drive mode).
+
+PRECAUCIÓN
+
+- Al ejecutar esta función cambia el modo de control del brazo robótico. Utilícela con precaución.

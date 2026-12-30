@@ -1,0 +1,189 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/script_items/example_3017_count_up
+
+# Beispiel 3017. Count-Up (Hochzählen)
+
+**Verwendete Funktionen:** UI Script › Assign, Script
+
+Mit Hochzählen und der Funktion `to_str_int()` können Sie mehrere nach derselben Benennungsregel gespeicherte Teach-Punkte der Reihe nach aufrufen.
+
+Die Teach-Punkte müssen nicht einzeln in Move-Befehlen registriert werden. So bleiben auch Programme mit vielen Punkten übersichtlich.
+
+## 1. Einzelheiten
+
+### 1.1 Funktionsweise des Hochzählens
+
+Angenommen, folgende Punkte sind gespeichert.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Bei jedem Schleifendurchlauf erhöht sich der Wert der Zählvariablen und diese Zahl wird an das Ende des Punktnamens angehängt.
+
+```text
+1st time: ppick_1
+2nd time: ppick_2
+3rd time: ppick_3
+4th time: ppick_4
+```
+
+### 1.2 Funktion zum Umwandeln einer Zahl in eine Zeichenkette
+
+Diese Funktion aus [UI_Script] wird in dieser Anleitung verwendet.
+
+Sie wandelt eine Zahl in eine Zeichenkette um, damit sie verwendet werden kann.
+
+[Abbildung: Beschreibung der Funktion to_str_int, die eine Zahl in eine Ganzzahl-Zeichenkette umwandelt]
+
+### 1.3 Vorteile dieser Funktion
+
+- Viele Teach-Punkte müssen nicht einzeln in Move-Befehlen registriert werden.
+- Eine sich wiederholende Programmstruktur kann vereinfacht werden.
+- Ändert sich die Anzahl der Punkte, muss nur die Anzahl der Wiederholungen angepasst werden.
+- Punktnamen lassen sich nach einer Regel verwalten.
+
+### 1.4 Vorsichtsmaßnahmen
+
+- Die Namen der Teach-Punkte müssen nach derselben Regel vergeben werden.
+- Die Zahl im Punktnamen muss mit dem Wert der Zählvariablen übereinstimmen.
+- Alle im Programm aufgerufenen Punkte müssen vorab erstellt sein.
+- Entsteht ein nicht vorhandener Punktname, wird der Bewegungsbefehl möglicherweise nicht normal ausgeführt.
+- Die Funktion to_str_int() wandelt nur den ganzzahligen Teil einer Zahl in eine Zeichenkette um.
+- Wird die Basis-Zeichenkette in der Schleife nicht erneut eingegeben, können sich die vorherigen Zahlen aneinanderreihen.
+
+Beispiel 3017
+
+## 2. Schritt für Schritt: Vier Punkte nacheinander anfahren
+
+Erstellen Sie mit dem obigen Verfahren ein Programm, das der Reihe nach von ppick_1 bis ppick_4 fährt. Sehen Sie sich zuerst das fertige Programm und dann die einzelnen Zeilen an.
+
+### 2.1 Fertiges Programm
+
+Dies ist das in dieser Anleitung verwendete Beispielprogramm.
+
+Bei jedem Schleifendurchlauf wird ppick_★ der Reihe nach ausgeführt.
+
+[Abbildung: Programm, das der Reihe nach von ppick_1 bis ppick_4 fährt]
+
+### 2.2 Schleife vorbereiten
+
+**① Teach-Punkte erstellen**
+
+Speichern Sie die anzufahrenden Punkte nach derselben Benennungsregel.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Verwenden Sie für alle Punktnamen denselben vorderen Teil und erhöhen Sie nur die letzte Zahl der Reihe nach.
+
+**② Zählvariable initialisieren**
+
+```text
+my_cnt = 1
+```
+
+Der erste aufzurufende Punkt ist `ppick_1`. Setzen Sie daher den Anfangswert der Zählvariablen `my_cnt` auf 1.
+
+**③ Anzahl der Wiederholungen einstellen**
+
+```text
+Repeat → 4 times
+```
+
+Stellen Sie als Anzahl der Wiederholungen die Anzahl der aufzurufenden Punkte ein.
+
+Dieses Beispiel verwendet insgesamt 4 Punkte von `ppick_1` bis `ppick_4` und wird daher 4 Mal wiederholt.
+
+### 2.3 Punktnamen bilden und verfahren
+
+**④ Basis-Zeichenkette des Punktnamens eingeben**
+
+```text
+my_ppick = “ppick_”
+```
+
+Speichern Sie `ppick_`, den gemeinsamen Teil der Teach-Punkt-Namen, in der String-Variablen `my_ppick`.
+
+Da dieser Befehl innerhalb der Schleife ausgeführt wird, wird die Variable bei jeder Wiederholung auf die Basis-Zeichenkette zum Bilden des Punktnamens zurückgesetzt.
+
+**⑤ Zählwert in eine Zeichenkette umwandeln**
+
+```text
+my_ppick = my_ppick + to_str_int(my_cnt)
+```
+
+Wandeln Sie die Zählvariable `my_cnt` mit der Funktion `to_str_int()` in eine Zeichenkette um und hängen Sie sie an die Basis-Zeichenkette `ppick_` an.
+
+Die erste Wiederholung wird wie folgt verarbeitet.
+
+```text
+my_ppick = “ppick_” + “1”
+```
+
+Ergebnis:
+
+```text
+my_ppick = “ppick_1”
+```
+
+**⑥ Zeichenkette auf die Punktvariable anwenden**
+
+```text
+my_pnt = my_ppick
+```
+
+Wenden Sie den in der String-Variablen `my_ppick` gespeicherten Punktnamen auf die Point-Variable `my_pnt` an.
+
+Bei jeder Wiederholung ändert sich der Teach-Punkt, auf den `my_pnt` verweist, wie folgt.
+
+```text
+1st time: my_pnt → ppick_1
+2nd time: my_pnt → ppick_2
+3rd time: my_pnt → ppick_3
+4th time: my_pnt → ppick_4
+```
+
+**⑦ Zählwert erhöhen**
+
+```text
+my_cnt ++
+```
+
+Erhöhen Sie den Zählwert um 1, nachdem der aktuelle Punktname gebildet wurde.
+
+```text
+1→2→3→4
+```
+
+So wird bei der nächsten Wiederholung der Teach-Punkt mit der nächsten Nummer aufgerufen.
+
+**⑧ Punkt anfahren**
+
+```text
+Move L → my_pnt
+```
+
+Der Roboter fährt zu dem Teach-Punkt, der auf die Punktvariable `my_pnt` angewendet wurde.
+
+Nach 4 Schleifendurchläufen ist der Roboter in folgender Reihenfolge verfahren.
+
+```text
+ppick_1 → ppick_2 → ppick_3 → ppick_4
+```
+
+### 2.4 Gesamter Ablauf
+
+Zählvariable initialisieren → Schleife ausführen → Basis-Zeichenkette „ppick_“ eingeben → Zählwert in eine Zeichenkette umwandeln → Punktnamen bilden → Namen auf die Punktvariable anwenden → Punkt anfahren → Zählwert erhöhen → Wiederholen
+
+Dieses Beispielprogramm ruft die der Reihe nach geteachten Punkte `ppick_1` bis `ppick_4` durch Hochzählen auf.
+
+Die Zählvariable `my_cnt` wird mit der Funktion `to_str_int()` in eine Zeichenkette umgewandelt und mit dem gemeinsamen Punktnamen `ppick_` zum Namen des jeweiligen Punkts zusammengesetzt. Der Punktname wird auf die Punktvariable `my_pnt` angewendet und bei jedem Schleifendurchlauf fährt der Roboter zum Punkt mit der nächsten Nummer.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_count_up).

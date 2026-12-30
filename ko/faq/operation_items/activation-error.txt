@@ -1,0 +1,56 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-error
+
+# 설치 각도, MT/PVL, MUL 에러
+
+로봇을 활성화하는 중에 설치 각도 에러나 MT/PVL, NONI 에러가 뜨는 증상입니다.
+
+## A9: 설치 각도
+
+- **A9** 설정의 'Cobot' 메뉴에서 '로봇 설치 각도’를 확인하세요.
+
+설치 각도 설정이 실제와 다를 수 있습니다.
+
+1. Setup > Cobot의 설치 각도를 실제 설치 방향(바닥, 벽, 천장 등)과 맞추고 저장합니다.
+
+[그림: Setup > Cobot의 설치 각도(4번)]
+
+2. 다시 활성화합니다.
+
+[그림: 활성화(Control) 버튼]
+
+3. 설치 각도가 맞는데도 계속 뜨고 2021년 11월 이전에 생산된 [N(Non-E) 세대](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation) 로봇이라면 로봇 팔 내부의 배터리가 방전됐을 수 있습니다. 시리얼 번호를 적어 구매하신 대리점에 AS를 접수해 주세요.
+
+관련 매뉴얼: [Cobot 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/cobot)
+
+## A10, A32~A37: 관절 각도 확인 필요 (MT/PVL)
+
+[코드별 설명 보기]
+- **A10** 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A32** 관절 0번 (베이스)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A33** 관절 1번 (숄더)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A34** 관절 2번 (엘보)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A35** 관절 3번 (손목 1)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A36** 관절 4번 (손목 2)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A37** 관절 5번 (손목 3)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+
+관절 기준점을 다시 맞춰야 할 수 있습니다.
+
+이 작업은 로봇의 기준 위치를 바꾸므로 기술지원팀과 함께 진행합니다. 2021년 11월 이전에 생산된 N(Non-E) 로봇은 내부 배터리가 방전됐을 수 있습니다. 시리얼 번호를 함께 적어 주세요. 강한 충돌이 있었거나 오래 쓰지 않았다면 함께 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+## A72~A77: 관절 각도 검사 (MUL)
+
+[코드별 설명 보기]
+- **A72** 관절 0번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A73** 관절 1번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A74** 관절 2번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A75** 관절 3번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A76** 관절 4번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A77** 관절 5번의 MUL 검사 과정에서 오류가 발생하였습니다.
+
+전원이 꺼진 동안 관절이 크게 돌아갔을 수 있습니다.
+
+운반이나 재설치를 했는지 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a9)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

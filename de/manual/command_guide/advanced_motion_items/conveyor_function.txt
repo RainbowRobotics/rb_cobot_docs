@@ -1,0 +1,198 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/conveyor_function
+
+# Funktion Conveyor (Förderband)
+
+[Abbildung]
+
+Der Roboter bewegt sich mit konstanter Geschwindigkeit in eine festgelegte Richtung, also wie ein Förderband. Mit den Funktionen Move L, Move PB oder Circle kann der Benutzer eigene Bewegungen mit der Förderbandbewegung überlagern.
+
+Gelenkbewegungen (Move J, Move JB usw.) können nicht als Unterelement von Conveyor verwendet werden. Unterstützt werden Move L, Move PB (früher Move LB), Move JL, Move ITPL und Circle.
+
+Fügen Sie die Funktion Conveyor in den Programmbaum ein und klicken Sie darauf, um die Optionen anzuzeigen.
+
+[Abbildung]
+
+① Legen Sie Bewegungsart und Geschwindigkeit des Förderbands fest.
+
+② Legen Sie die Bewegungsrichtung des Förderbands fest (x-, y-, z-Werte im Basiskoordinatensystem des Roboterarms).
+
+Ein Programmbaum mit der Funktion Conveyor sieht zum Beispiel wie folgt aus:
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Symbol und Verdrahtung
+
+[Conveyor] ist eine in der Industrie häufig verwendete Funktion. Sie synchronisiert den Roboterarm mit der Bewegung eines Förderbands.
+
+Hier wird die grundlegende Methode zum Synchronisieren der Positionen mit der Funktion Conveyor erklärt.
+
+[Abbildung: Symbol Conveyor]
+
+[Abbildung: In den Programmbaum eingefügter Conveyor]
+
+[Abbildung: Anschlussstellen für Stromversorgung, Encoder und Pull-up-Widerstände]
+
+- Eingangsspannung : 24V
+- Encoderspannung : 5V
+- EA, EB(TTL) : Bei Encodern mit Open Collector Pull-up-Widerstände von etwa 4.7kΩ ergänzen (5V-EA, 5V-EB).
+
+### 1.2 Verfahrweg und Encoderwert prüfen
+
+[Abbildung: Förderband mit Markierungen an beiden Enden]
+
+Das obige Bild zeigt den Ausgangszustand für die Verwendung des Förderbands. Markieren Sie eine beliebige Position.
+
+[Abbildung: Mit einem Lineal gemessene Länge des Förderbands]
+
+Das hier verwendete Förderband ist wie im Bild gezeigt etwa 480 mm lang.
+
+[Abbildung: Werte von SD_CONV_POS_TICK vor und nach der Bewegung des Förderbands]
+
+Wenn Sie die Position des Förderbands (etwa 480 mm) wie links im obigen Bild ausrichten, können Sie den Encoder-Pulswert für die zurückgelegte Strecke in der Variablen „SD_CONV_POS_TICK“ ablesen.
+
+Bei einer Bewegung des Förderbands um 480 mm werden etwa 162284.0 Pulse gemessen.
+
+### 1.3 Fenster Conveyor
+
+[Abbildung: Type, Resolution und Direction im Fenster Conveyor]
+
+- Stellen Sie „Type“ auf Linear und „Tracking Type“ auf Encoder Pos ein.
+
+Für „Resolution“ ergibt 480 mm / 162284 ticks den Wert 0.00295777777 mm/tick.
+- Geben Sie diesen Wert ein. Legen Sie zuletzt „Direction“ im Basiskoordinatensystem des Roboters fest.
+- Wenn Sie wie im Bild bei X den Wert 1 eingeben, bewegt sich der Roboterarm bei laufendem Förderband entlang der X-Achse.
+- Wenn Sie bei X und Y jeweils 1 eingeben, bewegt sich der Roboter diagonal.
+- „Resolution“ ist die zurückgelegte Strecke pro Puls, der bei der Bewegung des Förderbands erzeugt wird.
+
+Beispiel 1022
+
+## 2. Schritt für Schritt: Mit dem Förderband mitbewegen
+
+Geben Sie die oben ermittelten Werte für Resolution und Direction ein und erstellen Sie ein Programm, in dem sich der Roboter mit dem Förderband mitbewegt.
+
+### 2.1 Programm erstellen
+
+[Abbildung: Programm mit Conveyor innerhalb von Repeat und hinzugefügter Überwachung]
+
+Fügen Sie Conveyor in ein endloses „Repeat“ ein und stellen Sie „Wait“ auf 10 Sekunden.
+
+Geben Sie „SD_CONV_POS_TICK“ in der Funktion Monitor ein, um den Encoderwert in Echtzeit zu prüfen.
+
+[HINWEIS]
+In Conveyor darf nur MoveL verwendet werden.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Verwendung von Conveyor, Video 1]
+
+[Abbildung: Verwendung von Conveyor, Video 2]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/conveyor).
+
+Beispiel 3001
+
+## 3. Schritt für Schritt: TCP beim Schweißen in Echtzeit korrigieren (Imaginary Conveyor)
+
+Auch ohne echtes Förderband können Sie der Roboterbewegung eine Verschiebung überlagern, als wäre eines vorhanden. Beginnen Sie mit einer einfachen Bewegung und fügen Sie dann nacheinander das Lichtbogenschweißen und die Echtzeitkorrektur hinzu.
+
+**Verwendete Funktionen:** Socket Communication / Script / Move L
+
+### 3.1 Beispiel 1: Einfache Bewegung
+
+Das folgende Beispielprogramm besteht aus drei Bewegungen.
+
+Von der Home-Position bewegt sich der Roboter mit MoveJ zu {500, 100, 0} und dann mit MoveL zu {500, 400, 0}.
+
+Zuletzt fährt er mit MoveJ in die Home-Position zurück.
+
+Beim Ausführen dieses Programms entsteht die Bahn im zweiten Bild unten.
+
+[Abbildung: Beispiel 1: Bildschirm der einfachen Bewegung]
+
+[Abbildung: Beispiel 1: Bildschirm der einfachen Bewegung]
+
+### 3.2 Beispiel 2: Bewegung + Lichtbogenschweißen
+
+Der gerade Abschnitt (MoveL) aus Beispiel 1 sei der Schweißabschnitt.
+
+Setzen Sie die Befehle [Arc Welding] wie folgt vor und nach den Befehl [MoveL].
+
+In diesem Abschnitt wird geschweißt. Der Roboter bewegt sich mit 10 mm/s von {500,100,0} nach {500,400,0}.
+
+[Abbildung: Beispiel 2: Bildschirm Bewegung + Lichtbogenschweißen]
+
+[Abbildung: Beispiel 2: Bildschirm Bewegung + Lichtbogenschweißen]
+
+### 3.3 Beispiel 3: Bewegung + Lichtbogenschweißen + Imaginary Conveyor
+
+Angenommen, die TCP-Position wird wie in der folgenden Abbildung mit einem externen Vision- oder Stromsensor in Echtzeit korrigiert.
+
+Die TCP-Position kann zum Beispiel mit einem Lasermesssystem oder mit Arc Sensing korrigiert werden.
+
+[Abbildung: Beispiel 3: Bildschirm Bewegung + Lichtbogenschweißen + Imaginary Conveyor]
+
+Für diese Funktion werden die folgenden drei Skriptbefehle benötigt.
+
+- **icv_on()** : Startet den Modus Imaginary Conveyor.
+- **icv_off()** : Stoppt und beendet den Modus Imaginary Conveyor.
+- **icv_set(#0, #1, #2, #3, #4)** : Legt die Verschiebung gegenüber der aktuellen TCP-Position fest.
+#0 = Zeit bis zum Erreichen der Zielverschiebung (Einheit: s, 0 bis 20)
+#1 = Frame (0 bis 4, 0=Global Frame, 1=Tool Frame, 2 bis 4: User Coordinate)
+#2 = X-Wert (mm)
+#3 = Y-Wert (mm)
+#4 = Z-Wert (mm)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7)** : #5 bis #7 : Eulerwinkel RxRyRz (Grad)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7, #8)** : #8 : Relative Mode oder Absolute Mode
+
+Der Modus Imaginary Conveyor ist vom Aufruf von icv_on() bis zum Aufruf von icv_off() aktiv.
+
+In diesem Abschnitt können Sie die TCP-Position mit der Funktion icv_set(~) in Echtzeit ändern.
+
+[Abbildung: Beispiel 3: Bildschirm Bewegung + Lichtbogenschweißen + Imaginary Conveyor]
+
+Werden die Imaginary-Conveyor-Funktionen in Beispiel 2 eingefügt, ergibt sich Folgendes.
+
+[Abbildung: Beispiel 3: Bildschirm Bewegung + Lichtbogenschweißen + Imaginary Conveyor]
+
+In der YZ-Ebene betrachtet sieht die Bewegung im Abschnitt [MoveL] wie folgt aus.
+
+[Abbildung: Beispiel 3: Bildschirm Bewegung + Lichtbogenschweißen + Imaginary Conveyor]
+
+Der Befehl icv_set (1.5, 0, 0, 0, 5) verschiebt die TCP-Bahn gegenüber der ursprünglichen Bahn um (0, 0, 5) mm in X, Y und Z bezogen auf den Global Frame. Die Änderung erfolgt innerhalb von 1.5 Sekunden.
+
+Wird icv_set(~) im Abschnitt Imaginary Conveyor nicht erneut aufgerufen, endet die Bewegung an der ursprünglichen Zielposition (Original Target Z = 0mm).
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_imaginary_conveyor).
+
+Beispiel 5005
+
+## 4. Schritt für Schritt: Teile von einem laufenden Förderband aufnehmen
+
+Wenden Sie das oben geprüfte Conveyor Tracking auf eine reale Aufgabe an. In diesem Programm erkennt ein Sensor das Produkt und der Roboter nimmt es auf, ohne dass das Förderband anhält.
+
+### 4.1 Systemaufbau
+
+- Dieses System nimmt Produkte mithilfe von Conveyor Tracking auf.
+- Um Produkte ohne Vision gleichmäßig aufzunehmen, ist eine mechanische Führung erforderlich.
+- Ein kontinuierlicher Betrieb ist ohne Anhalten des Förderbands und ohne mechanischen Anschlag möglich.
+
+[Abbildung: Anordnung von Roboter, Förderband, Sensor und Führung zum Ausrichten der Produkte]
+
+[Abbildung: Geschwindigkeit und Richtung des Förderbands im Fenster Conveyor eingeben]
+
+- **Tracking Type**: Wählen Sie Constant Vel, Encoder Pos oder Encoder Vel. In diesem Beispiel wird Encoder Pos verwendet.
+- **Resolution**: Einstellung der Förderbandgeschwindigkeit
+- **Direction**: Gleicht die Förderbandrichtung mit der Richtung des Roboterkoordinatensystems ab.
+
+### 4.2 Beispielprogramm
+
+[Abbildung: Programm zum Aufnehmen und Bewegen von Produkten mit Conveyor Tracking]
+
+- **Wait → Exit (And) 0=H**: Wartet, bis der Sensor ein Produkt erkennt.
+- **Wait → 2.0 sec**: Wartet, bis das Produkt den Arbeitsbereich erreicht.
+- **Conveyor → linear EncPos**: Schaltet das Conveyor Tracking ein.
+- **Move L**: Fährt nach unten, um das Produkt aufzunehmen.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/conveyor_tracking).

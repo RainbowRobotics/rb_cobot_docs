@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/example_manual/en/robotiq_gripper/p05-1.jpg",p="/rb_cobot_docs/example_manual/en/robotiq_gripper/p08-1.jpg",_="/rb_cobot_docs/example_manual/en/robotiq_gripper/p08-2.jpg";export{o as _,p as a,_ as b};

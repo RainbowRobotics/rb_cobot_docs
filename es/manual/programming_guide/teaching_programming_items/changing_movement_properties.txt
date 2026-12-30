@@ -1,0 +1,10 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/changing_movement_properties
+
+# Conversión del atributo de movimiento
+
+Al cambiar el atributo de movimiento (tipo de Move) de un Move ya configurado, se aplican las siguientes condiciones.
+
+- La conversión dentro de la misma familia es posible sin ninguna restricción.
+- La conversión entre familias distintas (familia de movimiento articular -> familia de movimiento lineal / familia de movimiento lineal -> familia de movimiento articular) solo es posible si el tipo (opción) de la función Point subordinada es Absolute.
+
+[Figura]

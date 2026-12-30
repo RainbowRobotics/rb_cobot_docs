@@ -1,0 +1,213 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_hand_e_and_2f
+
+# Robotiq Hand-E und 2F
+
+## 12.8.1 gripper_rtq_hande_init(v)
+
+Robotiq - Initialisierung des Greifers Hand-E.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_hande_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.2 gripper_rtq_hande_reset(v)
+
+Robotiq - Zurücksetzen des Greifers Hand-E.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_hande_reset(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.3 gripper_rtq_hande_go(v, v, v, v)
+
+Robotiq - Bewegung des Greifers Hand-E.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_hande_go(1, 100, 50, 100)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit 50%, Kraft 100%)
+```
+
+## 12.8.4 gripper_rtq_2f85_init(v)
+
+Robotiq – Initialisierung des Greifers 2F85.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f85_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.5 gripper_rtq_2f85_reset(v)
+
+Robotiq – Zurücksetzen des Greifers 2F85.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f85_reset(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.6 gripper_rtq_2f85_go(v, v, v, v)
+
+Robotiq – Bewegung des Greifers 2F85.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f85_go(1, 100, 50, 100)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit 50%, Kraft 100%)
+```
+
+## 12.8.7 gripper_rtq_2f140_init(v)
+
+Robotiq – Initialisierung des Greifers 2F140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f140_init(1)   # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.8 gripper_rtq_2f140_reset(v)
+
+Robotiq – Zurücksetzen des Greifers 2F140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f140_reset(1)   # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.9 gripper_rtq_2f140_go(v, v, v, v)
+
+Robotiq – Bewegung des Greifers 2F140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f140_go(1, 100, 50, 100)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit 50%, Kraft 100%)
+```

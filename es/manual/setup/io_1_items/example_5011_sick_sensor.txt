@@ -1,0 +1,99 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_1_items/example_5011_sick_sensor
+
+# Ejemplo 5011. Sick Sensor
+
+**Función utilizada:** Set-up › I/O1
+
+## 1. Descripción detallada
+
+### 1.1 Cableado del sensor (Pin Map)
+
+Cable de conexión de 17 hilos con extremo de cable libre (alimentación y E/S locales, extremo libre, 17 hilos)
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+### 1.2 Configuración de Safety Designer
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Instale Safety Designer y ejecútelo.
+2. Seleccione New project.
+3. Haga doble clic en Configuration, en el recuadro rojo inferior.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+Para utilizar Search o conectar el Sensor, suministre alimentación de CC y conecte al PC del usuario el cable LAN del lado del Sensor.
+
+1. Seleccione "Search".
+2. Haga doble clic en el "icono de búsqueda" para buscar los equipos SICK conectados al PC.
+3. Haga doble clic en el equipo encontrado en Device management.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga doble clic en el sensor en Device overview.
+2. Se activa una ventana en la que puede realizarse el Set up del sensor, comprobar su estado y hacer pruebas.
+3. Para realizar tareas adicionales, es necesario iniciar sesión.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga clic en el icono de inicio de sesión.
+2. Introduzca el Password y haga clic en Login.
+3. La IP puede configurarse en Navigation → Network settings → Ethernet.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Al hacer clic en Application en Configuration, puede elegir si el sensor se montará en un objeto fijo o en uno móvil, como un equipo móvil.
+2. Después de modificar la configuración, haga clic en Transfer to Device para enviar los valores al equipo. Haga clic en Read from Device para cargar los valores guardados en el equipo.
+
+### 1.3 Configuración de Field
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga clic en Configuration → Fields para comprobar el estado detectado por el sensor.
+2. Pueden añadirse Field set y Field para definir zonas, y configurar el Field type de cada una.
+3. La forma y el tamaño del Field pueden configurarse con los iconos disponibles.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Como en el ejemplo anterior, configure el tipo, la forma y el tamaño del Field que desea utilizar y haga clic en Transfer to device para guardar la configuración en el sensor.
+2. Hasta que se realice el Transfer de la configuración, el sensor funciona con los datos guardados anteriormente.
+
+### 1.4 Configuración de entradas y salidas
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga clic en Configuration → Input and outputs, local.
+2. La configuración detallada de las funciones asignadas a OSSD y a los demás pines puede consultarse en la ventana de configuración que aparece a la derecha al hacer clic en el icono de la función. Para cablear señales adicionales distintas de OSSD, debe utilizarse Uni-I/O.
+3. Para utilizar la función de cada pin, arrastre con el ratón el icono del apartado Outputs hasta la zona vacía del pin correspondiente.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga clic en Configuration → Monitoring cases.
+2. Al mover Field sets con el ratón, el elemento se coloca automáticamente en la posición 3.
+3. Asigne a las zonas de Field configuradas las funciones de salida necesarias, como OSSD o Uni I/O.
+
+En este ejemplo, el Field de 0.25m tiene configurado OSSD1 redundante, y el de 0.5m, OSSD2 redundante (Uni-I/O 02, 03). Además, los Field de 0.75m y 1.0m tienen asignadas las salidas Uni 1 y 4, respectivamente.
+
+Ejemplo 5011
+
+## 2. Paso a paso: detener el robot con la señal del sensor
+
+Una vez configurado el sensor, conecte la señal al robot. Configure el robot para que se detenga o reduzca la velocidad cuando el sensor detecte una persona o un objeto.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Conecte la señal OSSD o Uni configurada en el sensor SICK al terminal Digital Input que desee utilizar y, a continuación, configure la función deseada en el menú I/O1. (Set up – I/O1 – Definición de las funciones de las entradas digitales de la caja de control)
+2. Las funciones de entrada con Safety Sensor suelen asignarse a Stop Program, Pause Program, cambio de Speed, etc., y se utilizan para restringir el movimiento del robot deteniéndolo o ajustando su velocidad cuando actúa el sensor.
+3. También puede implementarse comprobando periódicamente el estado de detección del sensor con la función Thread. (Ejemplo de Thread)
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Acceda al menú I/O2 → Advanced Digital Input → Input Signal Debouncing.
+2. Esta función hace que la señal Digital Input solo se reconozca como entrada si se mantiene estable durante el tiempo configurado o más; el usuario puede especificar dicho tiempo.
+3. La señal OSSD incluye pulsos que la ponen periódicamente en OFF durante un tiempo muy corto (varios ms o menos) para la detección de fallos (Fault Detection) o la comprobación del funcionamiento correcto (Integrity Check). Por ello, se recomienda configurar esta función en unos 5 ms.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/sick_sensor).

@@ -1,0 +1,81 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/changing_move_function_commands
+
+# Changing Move Function Commands
+
+When the Move Function is used for the first time in a program, the program tree will be created as shown below. By default, the Move function is set to Move J.
+
+[Figure]
+
+Click Move J in order to change the Move command type. A popup will appear as shown below.
+
+[Figure]
+
+Select the desired movement type and click close to change the movement type.
+
+An example of a teaching program is shown below.
+
+[Figure]
+
+| Move J, Move JB |
+| The arm moves to the joint angle configuration contained within each Point. Each angle value is relative to the base position. / ※ Since the robot arm consists of six joints, the Move J and Move JB functions will move all six joints based on the configuration contained within each Point. |
+| Move L, Move PB (formerly Move LB), Move JL, Move ITPL, Move Pro |
+| The arm moves relative to or directly to a target TCP position contained within each Point. Each Point determines a target location within the Cartesian coordinate system for the TCP to pass through. / ※ Since the Cartesian coordinate system consists of six values (x, y, z, Rx, Ry, Rz), all six values will need to be set as subitems of Move L, Move PB, Move JL, Move ITPL and Move Pro. |
+
+## 1. Details
+
+### 1.1 End a motion partway with Finish At
+
+<Finish At> is used to end a motion on a certain condition before the motion command is complete.
+
+[Figure: Finish at input box in the Point settings window]
+
+Under the [Point] function there is an input box for the <Finish At> function.
+
+If you leave this item empty, <Finish At> is not used. If you enter a condition, <Finish At> is enabled.
+
+When Finish At is not used
+
+(When the item is left empty)
+
+The motion ends after the robot reaches the target point originally set, then the next command runs.
+
+[Figure: Path that moves to the target point]
+
+When Finish At is used
+
+(When a condition is entered)
+
+When the Finish At condition occurs, the motion ends even before the robot reaches the target point, and the next command runs.
+
+If the condition does not occur during the motion, the next command runs after the robot reaches the target point normally.
+
+[Figure: Path that ends because an event occurs during the movement]
+
+**<Finish at>**
+
+Enter the condition for using <Finish At> here.
+
+[Figure: Finish at and Stopping time input boxes]
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+**<Stopping time>**
+
+Sets the time taken to end the motion when a <Finish At> event occurs.
+
+For example, if you enter 0 seconds, the robot stops immediately (sudden stop).
+
+Example 1007
+
+## 2. Try it: End a motion when a signal comes in
+
+Put the condition above in a Point, run it, and check that the motion ends before the robot reaches the target point.
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_finishat).

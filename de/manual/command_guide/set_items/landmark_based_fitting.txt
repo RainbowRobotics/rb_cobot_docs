@@ -1,0 +1,130 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/landmark_based_fitting
+
+# Landmark based Fitting (Anpassung anhand von Landmarken)
+
+[Abbildung]
+
+Diese Funktion berechnet anhand von drei benutzerdefinierten Landmarken automatisch einen Offset und wendet ihn auf die Roboterbahn an.
+
+Geben Sie als Referenzpunkte die bei der ersten Handführung definierten Teach-Daten ein. Geben Sie als aktuelle Landmarken die mit Sensoren, z. B. einem Bildverarbeitungssystem, ermittelten Positionsdaten ein.
+
+## 1. Einzelheiten
+
+### 1.1 Funktion und Einstellungen
+
+[Abbildung: Einstellungsfenster Landmark-based Fitting von Set]
+
+Landmark-based Fitting korrigiert eine zuvor geteachte Roboterbahn automatisch passend zur aktuellen Position des Werkstücks.
+
+Auch wenn sich Position oder Winkel des Werkstücks ändern, wird die gesamte Bahn anhand der angegebenen Referenzpunkte (Landmarken) automatisch transformiert. So kann dieselbe Arbeit ohne erneutes Teachen ausgeführt werden.
+
+[Abbildung: Funktionsliste von Landmark-based Fitting]
+
+Funktionsliste:
+
+- **off**: Deaktiviert Landmark-based Fitting
+- **L type Move**: Wendet die Anpassung nur auf Bewegungen vom Typ L an
+- **L & J type Move**: Wendet die Anpassung auf Move L und Move J an
+- **J type Move**: Wendet die Anpassung nur auf Bewegungen vom Typ Move J an
+
+**Tolerance (mm)**: Überschreitet die Differenz zwischen aktuellen Landmarken und Referenz-Landmarken den eingegebenen Wert, wird vor einer fehlgeschlagenen Anpassung gewarnt.
+
+### 1.2 Ablauf
+
+- **Schritt 1**: Referenz-Landmarken teachen
+- **Schritt 2**: Aktuelle Landmarken teachen
+- **Schritt 3**: Koordinatentransformation berechnen
+
+Berechnet werden Verschiebung, Drehung und Neigung der Ebene.
+- **Schritt 4**: Gesamte Bahn automatisch korrigieren
+
+Die berechnete Transformation wird auf das gesamte bestehende Programm angewendet.
+
+Dadurch kann ohne erneutes Teachen des Programms eine zur aktuellen Werkstückposition passende Bewegung ausgeführt werden.
+
+### 1.3 Anwendungsbeispiele
+
+**Anwendungsbeispiel 1. Geänderte Position der Vorrichtung**
+
+- Die Roboterbahn wurde an der bisherigen Position der Vorrichtung geteacht
+- Die Vorrichtung wird ausgetauscht und ihre Position verschiebt sich leicht
+- Landmarken erneut messen
+- Das gesamte bestehende Programm wird automatisch korrigiert
+- → Arbeiten ohne erneutes Teachen
+
+**Anwendungsbeispiel 2. Pick & Place mit Bildverarbeitung**
+
+- Eine Kamera erfasst die Produktposition
+- Die Produktposition ist jedes Mal anders
+- Die Bahn wird anhand der erkannten Landmarken automatisch korrigiert
+- → Flexible Automatisierung ist möglich
+
+**Anwendungsbeispiel 3. Schweißen/Dosieren**
+
+- Das Produkt wird leicht verdreht zugeführt
+- Die Drehung der Bahn wird anhand der Landmarken korrigiert
+- → Eine genaue Bahn bleibt erhalten
+
+Hinweise zur Verwendung
+
+- Wir empfehlen, die Landmarken weit genug voneinander entfernt zu platzieren.
+
+- Liegen die Landmarken zu nah beieinander, kann die Korrektur ungenauer werden.
+
+- Bei einem großen Messfehler der Landmarken kann auch der Fehler der gesamten Bahn zunehmen.
+
+- Eine Verformung des Werkstücks selbst kann nicht korrigiert werden.
+
+Beispiel 1029
+
+## 2. Schritt für Schritt: Bahn für ein verschobenes Werkstück korrigieren
+
+Führen Sie die obigen Schritte mit einer quadratischen Bahn durch. Erstellen Sie die Bahn mit den Referenz-Landmarken und prüfen Sie, wie sie sich beim Verschieben oder Drehen des Werkstücks ändert.
+
+### 2.1 Landmarken und Bahn erstellen
+
+[Abbildung: 3 Referenz-Landmarken und die quadratische Bahn]
+
+Erstellen Sie 3 Referenz-Landmarken (weiß), My_p1, My_p2 und My_p3, sowie eine quadratische Bahn.
+
+[Abbildung: Vergleich der Bahnen von Referenz-Landmarken (weiß) und aktuellen Landmarken (schwarz)]
+
+- **Referenz-Landmarken (weiß)**: My_p1, My_p2, My_p3
+- **Aktuelle Landmarken (schwarz)**: My_p11, My_p22, My_p33
+
+Das anhand der 3 Referenz-Landmarken (weiß) geteachte Quadrat wird entsprechend der Positionsänderung der 3 aktuellen Landmarken automatisch auf eine neue Position und einen neuen Winkel (schwarz) umgerechnet.
+
+### 2.2 Bei verschobenem Werkstück
+
+[Abbildung: Mit den Referenz-Landmarken geteachtes weißes Quadrat]
+[Abbildung: Mit den aktuellen Landmarken korrigiertes schwarzes Quadrat]
+
+Das anhand der 3 Referenz-Landmarken (weiß) geteachte Quadrat wird entsprechend der Positionsänderung der 3 aktuellen Landmarken automatisch auf eine neue Position und einen neuen Winkel (schwarz) umgerechnet.
+
+[Abbildung: Anwendungsvideo 1]
+
+[Abbildung: Anwendungsvideo 2]
+
+- **Video 1**: Anhand der 3 Referenz-Landmarken (weiß) geteachtes Quadrat: vor Anwendung der Landmarken
+- **Video 2**: Aus der Positionsänderung der 3 aktuellen Landmarken (schwarz) automatisch berechnete neue Position und neuer Winkel: nach Anwendung der Landmarken automatisch korrigiert
+
+### 2.3 Bei um 30 Grad gedrehtem Werkstück
+
+[Abbildung: Positionen der Landmarken vor und nach der Drehung um 30 Grad]
+
+Drehen Sie das Werkstück um etwa 30 Grad und teachen Sie die 3 aktuellen Landmarken, die den bisherigen Positionen der Referenz-Landmarken entsprechen, erneut.
+
+Dadurch wird auch bei gedrehtem Werkstück automatisch dieselbe Arbeitsbahn wie vor der Drehung erzeugt.
+
+- **Referenz-Landmarken**: My_p1, My_p2, My_p3
+- **Aktuelle Landmarken**: My_p111, My_p222, My_p333
+
+[Abbildung: Um etwa 30 Grad gedrehtes Werkstück und die quadratische Bahn]
+
+[Abbildung: Anwendungsvideo]
+
+Drehen Sie das Werkstück um etwa 30 Grad und teachen Sie die 3 aktuellen Landmarken, die den bisherigen Positionen der Referenz-Landmarken entsprechen, erneut.
+
+Dadurch wird auch bei gedrehtem Werkstück automatisch dieselbe Arbeitsbahn wie vor der Drehung erzeugt. (Drehung um 30 Grad)
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting).

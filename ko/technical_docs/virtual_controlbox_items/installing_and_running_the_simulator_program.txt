@@ -1,0 +1,52 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/virtual_controlbox_items/installing_and_running_the_simulator_program
+
+# 가상 컨트롤 박스 프로그램 설치 및 실행하기
+
+**버추얼박스를 통해 가상 컨트롤 박스 실행하기**
+
+(1) **도구 → 네트워크** 설정으로 진입합니다.
+
+[그림]
+
+(2)	도구(Tool) -> 네트워크(Network) 하단 어댑터(Adapter)에 네트워크 주소를 다음과 같이 설정합니다. 예를 들어 ‘_10.0.2.100_’을 입력합니다.
+만약 _10.0.2.100_ 대역대의 IP 주소를 사용 하고 계신다면 겹치지 않은 다른 대역대의 IP를 설정 해주셔도 무방합니다. 작성 이후 하단의 ‘OK’ (확인)  버튼을 눌러야 합니다.
+
+[그림]
+
+(3)	RainbowRobotics 공식홈페이지에서 __기술지원-> 협동로봇__ 기술자료를 클릭합니다.
+
+[그림]
+
+(4)	RainbowRobotics 협동로봇 기술자료실의 상단 다운로드탭을 클릭합니다.
+
+[그림]
+
+(5)	[다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download#software-simulator) 페이지의 '소프트웨어 > 가상 컨트롤 박스'에서 '가상 컨트롤 박스 8.4.4'의 'OVA'를 클릭하여 다운로드합니다.
+
+(6)	다시 버추얼박스로 돌아가서, 파일 – 가상 시스템 가져오기를 합니다.
+
+[그림]
+
+(7)	(5)번에서 다운로드 된 RBVirtualSimulator.ova를 불러옵니다.
+
+[그림]
+
+(8)	하단의 설정 부분에서 아래 사진과 같이 되어있는지 확인하고 하단의 완료를 클릭합니다.
+
+[그림]
+
+(9) 우측에 가상시스템이 추가가 완료되면, 좌측에 RBVirtualSimulator가 등록됩니다.
+
+[그림]
+
+(10) 실행 시 만약 다음과 같은 에러가 발생한다면, 네트워크 설정 변경 버튼을 클릭합니다.
+
+[그림]
+
+(11) 좌측의 RBVirtualSimulator를 클릭해주시고 상단 설정 클릭 후, 네트워크를 클릭합니다. 어댑터1의 “다음에 연결됨: ” 에 ‘호스트 전용 어댑터’, 를 넣어주시고, 아래 칸 “이름:” 에 ‘VirtualBox-  Host-Only Ethernet Adapter’ 로 설정한 후, 하단의 확인을 클릭합니다.
+
+[그림]
+
+(12) 설정을 완료 후 다시 RBVirtualSimulator를 실행시키면 정상적으로 가상 컨트롤 박스가 부팅되는 것을 확인할 수 있습니다. 다음 화면에서 아래의 *** daemon started successfully** 라는 메시지가 나올 때까지 기다립니다.
+
+[그림]

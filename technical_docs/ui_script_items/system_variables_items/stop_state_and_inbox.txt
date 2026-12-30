@@ -1,0 +1,66 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_variables_items/stop_state_and_inbox
+
+# Stop State and Inbox
+
+## 12.6.20 SD_OP_STAT_COLLISION_OCCUR
+
+A variable indicating whether an external collision detected.
+
+- 0 = Idle
+- 1 = External collision detected
+
+## 12.6.21 SD_OP_STAT_SOS_FLAG
+
+A variable indicating if a control box power problem / robot joint controller / other problem has occurred.
+
+- 0 = Idle
+
+## 12.6.22 SD_OP_STAT_SELF_COLLISION
+
+A variable indicating just before self-collision during robot motion.
+
+- 0 = Idle
+- 1 = Entering self-collision range
+
+## 12.6.23 SD_OP_STAT_ESTOP_OCCUR
+
+This is a variable indicating whether the program/robot is in the paused state.
+
+- 0 = Idle
+- 1 = Pause state
+
+## 12.6.24 SD_OP_STAT_EMS_FLAG
+
+This variable tells the user whether or not a singularity (= there is no solution for the robot control algorithm) is present.
+
+- 0 = Idle
+
+## 12.6.25 SD_DIGITAL_IN_CONFIG_\#
+
+SD_DIGITAL_IN_CONFIG_0
+
+SD_DIGITAL_IN_CONFIG_1
+
+Shows the information of the two protective stop terminals. (Din 16/17)
+
+## 12.6.26 SD_INBOX_TRAP_FLAG_\#
+
+SD_INBOX_TRAP_FLAG_0
+
+SD_INBOX_TRAP_FLAG_1
+
+This is a variable that checks whether a specific part of the robot has entered a specific area (Inbox).
+
+## 12.6.27 SD_INBOX_CHECK_MODE_\#
+
+SD_INBOX_CHECK_MODE_0
+
+SD_INBOX_CHECK_MODE_1
+
+Inbox Check mode.
+
+- 0: No checking
+- 1: Check Tool Flange Center (check whether the TFC is in the Inbox area)
+- 2: Check Tool Center Point (check whether the TCP is in the Inbox area)
+- 3: Check Tool Box (Check whether the virtual box set at the end of the robot arm has entered in Inbox area.)
+- 4: Check All (1,2,3)

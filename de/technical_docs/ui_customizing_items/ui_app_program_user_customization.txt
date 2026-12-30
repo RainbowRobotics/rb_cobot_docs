@@ -1,0 +1,70 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_customizing_items/ui_app_program_user_customization
+
+# Benutzerdefinierte Anpassung des UI-App-Programms
+
+VORSICHT
+
+- Mit diesem Verfahren können Sie das UI-App-Programm für kollaborative Roboter von Rainbow Robotics individuell gestalten.
+
+- Diese Funktion ist ab der offiziellen Update-Version nach Juni 2020 verfügbar.
+
+1. Installieren oder aktualisieren Sie die UI-App.
+
+Zur Installation/Aktualisierung lesen Sie bitte die separate Anleitung zum Update.
+
+2. Nach der Installation sind Ladebildschirm / Startbildschirm / Bildschirm Make wie folgt aufgebaut.
+
+[Abbildung]
+
+[ Ladebildschirm – Standard ]
+
+[Abbildung]
+
+[ Startbildschirm – Standard ]
+
+[Abbildung]
+
+[ Bildschirm Make – Standard ]
+
+3. Passen Sie nun den Bildschirm an.
+
+- Für die Anpassung werden 3 Dateien benötigt.
+- Es werden nur die unten definierten Dateinamen erkannt.
+- Sind die Bilder zu groß, wird die UI langsam geladen.
+- Für eine gute Ladegeschwindigkeit empfehlen wir eine kleinere als die empfohlene Größe.
+- Empfohlen wird das Format „png“ mit transparentem Hintergrund.
+
+| Dateiname | Zweck | Format / empfohlene Größe |
+| Intro.png | Bild des Ladebildschirms | png, (Höhe 120px, z. B. 450x120 Pixel) |
+| Home.png | Logo für die Ecke oben links | png, (Höhe 70px, z. B. 70x70 Pixel) |
+| HomeTitle.txt | Text des Startbildschirms | txt |
+
+4. Verbinden Sie das Tablet mit Ihrem Arbeits-PC und öffnen Sie den folgenden Pfad.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. Derzeit befinden sich unter diesem Pfad keine Dateien.
+
+- Ist keine Datei vorhanden, wird der Standard (Logo und Text) von Rainbow Robotics verwendet.
+
+[Abbildung]
+
+6. Legen Sie die in Schritt 3 vorbereiteten 3 Dateien in diesem Pfad ab.
+
+[Abbildung]
+
+7. Die Anpassung ist abgeschlossen. Wenn Sie die UI-App erneut starten, sehen Sie einen Bildschirm wie unten.
+
+[Abbildung]
+
+[ „Intro.png“ auf dem Ladebildschirm ]
+
+[Abbildung]
+
+[ „HomeTitle.txt“ auf dem Startbildschirm ]
+
+[Abbildung]
+
+[ „Home.png“ als Symbol oben links ]

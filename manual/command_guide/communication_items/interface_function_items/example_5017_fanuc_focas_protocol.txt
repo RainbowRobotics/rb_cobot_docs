@@ -1,0 +1,175 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/example_5017_fanuc_focas_protocol
+
+# Example 5017. FANUC (Focas Protocol)
+
+This manual explains how to connect the FANUC Focas Protocol and the RB control box.
+
+**Features used:** Make › Interface › FANUC (Focas Protocol)
+
+Set up Focas Protocol communication between the RBC system and FANUC.
+
+## 1. Details
+
+### 1.1 Install RB Driver and connect the control box
+
+[Figure: Rainbow Robotics Driver Manager screen with the steps Connect, Select, Download and Install]
+
+1. **Install the RB Driver app**
+Download [RB_Driver.apk] from the [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download#software-driver) page and install it. The app icon is shown below.
+
+[Figure: RB Driver app icon]
+
+2. **Connect the driver app and the control box**
+Click Step 1 [Connect] to connect the driver app to the control box. The connection uses USB.
+3. **Download and install the driver**
+Select Fanuc (Focas) in Step 2 [Select] → Step 3 [Download] → Step 4 [Install]. When the installation notice appears, click [OK] and reboot the control box.
+
+**RB Driver installation video**
+
+[Figure: Video]
+
+The installation order is as follows.
+
+1. **Step 1**: Connect
+2. **Step 2**: Select Fanuc (Focas)
+3. **Step 3**: Download
+4. **Step 4**: Reboot the control box after Install
+
+### 1.2 Connect to FANUC in a program
+
+Make → Interface → FANUC (Focas Protocol)
+
+[Figure: Interface icon on the Make page and items 1 to 3 in the FANUC (Focas Protocol) window]
+
+1. **Go to the Make page**
+Click the Interface icon on the Make page.
+2. **FANUC (Focas Protocol)**
+Select FANUC (Focas Protocol) in Device Type.
+3. **Connect**
+Select [Connection Configure] in Function, then enter a FANUC IP address in the same network range as the control box.
+
+### 1.3 Check the IP range of the control box and FANUC
+
+[Figure: Where to check the IP address on the Socket/Serial screen of RB UI (left) and the common settings screen of FANUC (right)]
+
+1. **Go to the Set-up page**
+Check the IP address of the control box in Set-up → Socket/Serial. (Control box IP: 10.36.15.111)
+2. **Match the IP range**
+The IP address of FANUC must be in the same range as the control box. This manual uses the IPs below.
+
+| Device | IP address |
+|---|---|
+| Control box | 10.36.15.111 |
+| FANUC | 10.36.15.200 |
+
+### 1.4 Check the connection with Ping Test
+
+[Figure: Socket/Serial screen with the Ping Test success notice]
+
+1. **Go to Socket/Serial**
+Go to Set-up → Socket/Serial.
+2. **Run Ping Test**
+Enter the FANUC IP address in Ping Test and press [Test].
+3. **Check the connection**
+When the “Ping Test to 10.36.15.200 success” notice appears, FANUC and the control box are connected.
+
+### 1.5 PMC Type reference table
+
+| Address Area | D | Example use |
+|---|---|---|
+| R — Internal relay | Bit signals inside the PMC | Exchange status and request signals such as robot ready, machine tool work complete, robot work request and machine tool operation permit |
+| T — Timer | PMC timer data | Handle time conditions such as response waiting time after a request and motion delay time |
+| C — Counter | PMC counter data | Manage running totals such as the number of finished parts and the number of loadings |
+| D — Data table | Values in the PMC data table | Exchange numeric data such as part number, job number, quantity and status code |
+
+For a description of the Address areas, see the official FOCAS manual.
+
+Example 5017
+
+## 2. Try it: Exchange data with FANUC
+
+After checking the connection, write example programs that exchange data. The FANUC connection setting is common to all three examples. Each example uses different addresses and values.
+
+### 2.1 Common: FANUC connection settings
+
+[Figure: Entering the FANUC IP address and port number in Connection Configure]
+
+1. **FANUC IP address**
+Enter the IP address of FANUC in FANUC IP Addr. It is in the same range as the control box. (FANUC IP: 10.36.15.200, control box IP: 10.36.15.111)
+2. **Port number**
+FANUC Port Num is fixed at 8193. (Port Num: 8193)
+
+### 2.2 Example 1: Write one value to an R address
+
+This example writes the value 10 to R address 0.
+
+[Figure: Write Single variable settings that write the value 10 to R address 0]
+
+1. **FANUC connection setting**
+Connects to FANUC with [Socket Number 0] when the program starts.
+2. **Write the value 10 to R address 0**
+Write Variable writes the value to PMC address R 0 of FANUC. (Value to send: 10, address: PMC R · 0, type: Byte (1))
+
+**Screen while the robot program is running**
+
+[Figure: Video]
+
+1. FANUC connection: **Socket 0**
+2. R address 0: **write the value 10**
+
+**Video of the actual FANUC screen**
+
+[Figure: Video]
+
+Check the following address on the screen.
+
+1. PMC address: **R0000**
+2. Written value (DEC): **10**
+3. Displayed value (HEX): **0A**
+
+### 2.3 Example 2: Write one value to a D address
+
+This example writes the value 255 to D address 7.
+
+[Figure: Write Single variable settings that write the value 255 to D address 7]
+
+1. **FANUC connection setting**
+Connects to FANUC with Socket 0 when the program starts.
+2. **Write the value 255 to D address 7**
+Write Variable writes the value to PMC address D 7 of FANUC. (Value to send: 255, address: PMC D · 7, type: Byte (1))
+
+**Video of the actual FANUC screen**
+
+[Figure: Video]
+
+Check the following address on the screen.
+
+1. PMC address: **D0007**
+2. Written value (DEC): **255**
+3. Displayed value (HEX): **FF**
+
+### 2.4 Example 3: Write an array to R addresses
+
+This example writes the array values {10, 11} to two addresses starting from R address 1.
+
+[Figure: Write Array settings that write an array starting from R address 1]
+
+1. **FANUC connection setting**
+Connects to FANUC with [Socket Number 0] when the program starts.
+2. **Assign the variable**
+Assign {10, 11} to the array my_arr1
+
+3. **Write the array values starting from R address 1**
+Select [Write Array] to write the values starting from PMC address R 1. (Array · length: my_arr1 · 2, start address: PMC R · 1, type: Byte (1))
+
+**Video of the actual FANUC screen**
+
+[Figure: Video]
+
+Check the following address on the screen.
+
+1. PMC addresses: **R0001, R0002**
+2. R0001 value: **10 (0A)**
+3. R0002 value: **11 (0B)**
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/focas_protocol).

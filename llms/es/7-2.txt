@@ -1,0 +1,666 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/changing_move_function_commands
+7.3.8 Cambio del atributo de movimiento de Move
+
+# Cambio del atributo de movimiento de Move
+
+Al insertar por primera vez la función Move en el programa, esta se crea en el tree del programa, como en la siguiente figura. De forma predeterminada se crea con la opción Move J.
+
+[Figura]
+
+Para seleccionar otra de las opciones de Move descritas anteriormente, haga doble clic en el Move J creado; aparece la siguiente ventana emergente.
+
+[Figura]
+
+Al seleccionar y configurar el atributo/opción deseado, cambia el atributo de movimiento de Move.
+
+A continuación se muestra un ejemplo de programa en el que se enseñan movimientos con estas funciones.
+
+[Figura]
+
+| Move J, Move JB |
+| Como estos movimientos se basan en las articulaciones, en el elemento subordinado Point se configuran los ángulos de las articulaciones de la postura de destino. / ※ El brazo robótico consta de 6 articulaciones, por lo que en los Point subordinados de Move J y JB se configuran los valores de 6 articulaciones. |
+| Move L, Move PB (antes Move LB), Move JL, Move ITPL, Move Pro |
+| Como estos movimientos toman como referencia o destino valores del sistema de coordenadas cartesianas, en el elemento subordinado Point se configuran las coordenadas cartesianas del punto de destino o de paso. / ※ Las coordenadas cartesianas constan de 6 valores (x, y, z, Rx, Ry, Rz), por lo que en los puntos subordinados de Move L, PB, JL, ITPL y Pro se configuran 6 valores de coordenadas cartesianas. |
+
+## 1. Descripción detallada
+
+### 1.1 Finalizar un movimiento a mitad con Finish At
+
+<Finish At> se utiliza para terminar un movimiento según una condición determinada antes de que se complete el comando de movimiento.
+
+[Figura: Cambio del atributo de movimiento de Move]
+
+En la función [Point] hay un campo para introducir la función <Finish At>.
+
+Si este campo se deja vacío, la función <Finish At> no se utiliza; si se introduce una expresión condicional, la función <Finish At> se activa.
+
+**Si no se utiliza la función Finish At**
+
+(campo vacío)
+
+El movimiento termina al llegar al punto de destino configurado y, a continuación, se ejecuta el siguiente comando.
+
+[Figura: Cambio del atributo de movimiento de Move]
+
+**Si se utiliza la función Finish At**
+
+(se ha introducido una expresión condicional)
+
+Si se cumple la condición de Finish At, el movimiento termina aunque no se haya llegado al punto de destino y se ejecuta el siguiente comando.
+
+Si la condición no se cumple durante el movimiento, se llega con normalidad al punto de destino y se ejecuta el siguiente comando.
+
+[Figura: Cambio del atributo de movimiento de Move]
+
+**<Finish at>**
+
+Campo en el que se introduce la expresión condicional para utilizar la función <Finish At>.
+
+[Figura: Cambio del atributo de movimiento de Move]
+
+Pueden configurarse expresiones condicionales con diversos elementos, como entradas/salidas digitales y variables.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+**<Stopping time>**
+
+Configura el tiempo que tarda en terminar el movimiento cuando se produce el evento <Finish At>.
+
+Por ejemplo, si se introduce 0 segundos, el robot se detiene de inmediato (parada brusca).
+
+Ejemplo 1007
+
+## 2. Paso a paso: terminar el movimiento al recibir una señal
+
+Introduzca en Point la expresión condicional anterior, ejecute el programa y compruebe que el movimiento termina antes de llegar al punto de destino.
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_finishat).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/point_function
+7.3.9 Función Point
+
+# Función Point
+
+[Figura]
+
+Como se ha explicado en la función Move, Point es una función subordinada de Move.
+
+Move especifica el atributo del movimiento, y Point configura la información del punto de destino al que se moverá el brazo robótico según dicho atributo.
+
+El valor de destino que se configura en Point depende del atributo de movimiento configurado en Move.
+
+- Puntos subordinados de la familia de movimiento articular (Move J, Move JB):
+
+se configuran los ángulos de las 6 articulaciones de la postura de destino
+
+- Puntos subordinados de la familia de movimiento lineal (Move L, Move PB (antes Move LB), Move JL, Move ITPL, Move Pro):
+
+se configuran las coordenadas cartesianas del punto de destino o de paso
+
+La estructura básica de la ventana emergente de configuración de Point es la siguiente.
+
+[Figura]
+
+Cada zona se describe en la siguiente tabla.
+
+|  | Descripción |
+| ① | Permite asignar un nombre al punto. / No es obligatorio. / Si se asigna un nombre, la información de posición del punto puede utilizarse después como una variable. |
+| ② | Opción para elegir el tipo de configuración del punto. / Los puntos subordinados de Move J tienen tres opciones de configuración, / y los de Move L, cuatro. / Al crear un punto, el tipo predeterminado es ‘Absolute’. |
+| ③ | Configura la velocidad y la aceleración hasta el punto de destino. |
+| ④ | Obtiene la información de la postura/los ángulos actuales del robot. / Tras llevar el robot al punto/postura deseado con el jog o el guiado manual, pulse Obtener (Get) para incorporar esa información al punto. / Para guardar la nueva información, debe pulsarse el botón Aplicar (Set) (n.º 8). / Según el tipo de punto (n.º 2), este botón puede estar disponible o no. |
+| ⑤ | Función para moverse a la postura especificada. / El robot se mueve a la postura guardada mientras se mantiene pulsado el botón. / El desplazamiento es de tipo Joint movement. Al completarse, aparece un mensaje emergente que lo indica. / Según el tipo de punto (n.º 2), este botón puede estar disponible o no. |
+| ⑥ | Función para moverse a la postura especificada. / El robot se mueve a la postura guardada mientras se mantiene pulsado el botón. / El desplazamiento es de tipo Linear Movement. Al completarse, aparece un mensaje emergente que lo indica. / Según el tipo de punto (n.º 2), este botón puede estar disponible o no. |
+| ⑦ | Especifica la condición de salida del movimiento (se introduce en Finish at) y el tiempo de salida (se introduce en Stopping time). No es obligatorio. / Si no se introduce, el movimiento termina con normalidad al llegar al punto/postura de destino. / Si se configuran una condición y un tiempo de salida, aunque no se haya llegado al punto/postura de destino, / al cumplirse la condición el movimiento se detiene en el tiempo de salida configurado y se pasa al siguiente movimiento. / El valor mínimo del tiempo de salida es 0 segundos. |
+| ⑧ | Guarda los ajustes modificados. |
+| ⑨ | Cierra la ventana de configuración. Si hay ajustes modificados, debe pulsarse el botón Set (n.º 8). |
+
+※ El siguiente esquema muestra la función del elemento n.º 4 de la tabla anterior, Obtener (Get).
+
+1. Moverse a la postura/posición deseada con el jog o el guiado manual
+
+    [Figura]
+
+2. Pulsar el botón Obtener (Get) para cargar la información de la postura/posición actual
+
+    [Figura]
+
+3. Comprobar que se haya aplicado y guardar
+
+    [Figura]
+
+※ El siguiente esquema muestra la función del elemento n.º 7 de la tabla anterior, Finish at/Stopping time.
+
+1. Si no se utiliza la función Finish at (campo vacío)
+
+El movimiento termina al llegar al punto de destino configurado y se ejecuta el siguiente comando
+
+    [Figura]
+
+2. Si se utiliza la función Finish at (se introduce una expresión condicional)
+
+Al cumplirse la condición de Finish at, el movimiento termina aunque no se haya llegado al punto de destino y se ejecuta el siguiente comando
+
+Si la condición no se cumple durante el movimiento, se llega con normalidad al punto de destino y se ejecuta el siguiente comando
+
+    [Figura]
+
+## 1. Opciones de configuración según el tipo de Move
+
+Según el tipo de Move, existen las siguientes opciones de configuración.
+
+| Puntos subordinados de la familia de movimiento articular |
+| Opción | Absolute | Ángulos de destino de las articulaciones; se utilizan valores fijos. / Lleve el robot a la postura deseada con el jog o el guiado manual y utilice la función Get (obtener) / para configurar los ángulos de las articulaciones. |
+| Variable | El usuario puede introducir libremente los ángulos de destino de las articulaciones. / Lleve el robot a la postura deseada con el jog o el guiado manual y utilice la función Get (obtener) / para configurar los ángulos de las articulaciones. / Admite variables y operaciones matemáticas. |
+| Relative | Configura la variación de los ángulos respecto a la postura anterior. / Si se introduce 0 en la variación de todas las articulaciones, el comando indica al robot / que se mueva a la misma postura angular que la anterior. / Admite variables y operaciones matemáticas. |
+
+| Puntos subordinados de la familia de movimiento lineal |
+| Opción | Absolute | Coordenadas cartesianas de destino; se utilizan valores fijos. / Mueva el TCP del robot con el jog o el guiado manual y utilice la función Get (obtener) / para configurar las coordenadas cartesianas. / El sistema de coordenadas de referencia es el sistema de coordenadas Base del brazo robótico / (sistema de coordenadas predeterminado del fabricante). |
+| Variable | El usuario puede introducir libremente las coordenadas cartesianas de destino. / El sistema de coordenadas de referencia es el sistema de coordenadas Base del brazo robótico / (sistema de coordenadas predeterminado del fabricante). / Mueva el TCP del robot con el jog o el guiado manual y utilice la función Get (obtener) / para configurar las coordenadas cartesianas. / Admite variables y operaciones matemáticas. |
+| Relative | Permite especificar el punto de destino mediante una distancia/un ángulo relativos (offset) / respecto al punto anterior o a un punto determinado. / En Reference Point (punto de referencia) se elige el punto a partir del cual se realiza el desplazamiento relativo. / El valor predeterminado es PT_LAST_TCP, que representa el último punto de llegada. / También puede tomarse como referencia cualquier otro point. / En Reference Frame (sistema de coordenadas de referencia) se elige el sistema de coordenadas / respecto al que se especifica el desplazamiento relativo. / El valor predeterminado es Frame_Base, que representa el sistema de coordenadas Base del brazo robótico. / Puede cambiarse al sistema de coordenadas del usuario o al sistema local de la herramienta. / Admite variables y operaciones matemáticas. |
+| User / Coordinate | Es similar a Variable, pero configura el punto de destino respecto a un sistema de coordenadas / del usuario. / En Reference Frame (sistema de coordenadas de referencia) puede seleccionarse / el sistema de coordenadas del usuario que se tomará como referencia. / Al seleccionar el sistema de referencia y utilizar la función Get (obtener), / la información de postura/posición actual del robot se introduce automáticamente respecto al sistema seleccionado. / Por ejemplo, si se selecciona el sistema de coordenadas del usuario n.º 0 y se introduce 0 en todas las coordenadas cartesianas, / el TCP se mueve al origen de ese sistema de coordenadas. / Admite variables y operaciones matemáticas. |
+
+La composición de la UI según el tipo de punto es la siguiente.
+
+## 2. Composición de la UI de la familia de movimiento articular
+
+- Familia de movimiento articular - Absolute
+
+[Figura]
+
+① Opción Absolute.
+
+② Con el botón Obtener (Get) se guardan los valores de postura/ángulo del robot.
+
+- Familia de movimiento articular - Variable
+
+[Figura]
+
+① Opción Variable.
+
+② El usuario puede introducir directamente los ángulos de las articulaciones de la postura de destino o introducir variables en forma de expresiones.
+
+- Familia de movimiento articular - Relative
+
+[Figura]
+
+① Opción Relative.
+
+② Se introduce en unidades de ángulo cuánto se moverá cada articulación respecto al ángulo anterior. Admite variables y expresiones.
+
+## 3. Composición de la UI de la familia de movimiento lineal
+
+- Familia de movimiento lineal - Absolute
+
+[Figura]
+
+① Opción Absolute.
+
+② Con el botón Obtener (Get) se guardan los valores de postura/posición del robot. El sistema de referencia de las coordenadas cartesianas es el de la base del robot.
+
+- Familia de movimiento lineal - Variable
+
+[Figura]
+
+① Opción Variable.
+
+② El usuario puede introducir libremente las coordenadas cartesianas de destino. También puede introducir variables en forma de expresiones.
+
+El sistema de referencia de las coordenadas cartesianas es el de la base del brazo robótico.
+
+- Familia de movimiento lineal - Relative
+
+[Figura]
+
+① Opción Relative.
+
+② Se introduce el offset de distancia/ángulo del desplazamiento relativo. También pueden utilizarse variables.
+
+③ Permite elegir el punto a partir del cual se realiza el desplazamiento relativo. El valor predeterminado es PT_LAST_TCP, que representa el último punto de llegada. También puede tomarse como referencia cualquier otro punto.
+
+④ Permite elegir el sistema de coordenadas respecto al que se especifica el desplazamiento relativo.
+
+El valor predeterminado es Frame_Base, que representa el sistema de coordenadas Base del brazo robótico. Puede cambiarse al sistema de coordenadas del usuario o al sistema local de la herramienta.
+
+- Familia de movimiento lineal - User coordinate
+
+[Figura]
+
+① Opción User Coordinate (sistema de coordenadas del usuario).
+
+② Es similar a Variable, pero configura el punto de destino respecto a un sistema de coordenadas del usuario. También pueden introducirse variables.
+
+③ Permite seleccionar el sistema de coordenadas del usuario que se tomará como referencia.
+
+④ Al seleccionar el sistema de referencia y utilizar la función Obtener (Get), la información de postura/posición actual del robot se introduce automáticamente respecto al sistema seleccionado.
+
+PRECAUCIÓN
+
+- El sistema de coordenadas del usuario (User-Coordinate) puede configurarse en el menú Coordinate de la pantalla Setup o con la función de configuración (Setting) de la pantalla Make.
+
+- Pueden configurarse y utilizarse hasta 3 sistemas de coordenadas del usuario.
+
+- De fábrica, el sistema de coordenadas del usuario está configurado igual que el sistema de coordenadas de la base del robot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/changing_movement_properties
+7.3.10 Conversión del atributo de movimiento
+
+# Conversión del atributo de movimiento
+
+Al cambiar el atributo de movimiento (tipo de Move) de un Move ya configurado, se aplican las siguientes condiciones.
+
+- La conversión dentro de la misma familia es posible sin ninguna restricción.
+- La conversión entre familias distintas (familia de movimiento articular -> familia de movimiento lineal / familia de movimiento lineal -> familia de movimiento articular) solo es posible si el tipo (opción) de la función Point subordinada es Absolute.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/example_of_basic_program_creation
+7.3.11 Ejemplo de enseñanza/creación de un programa de movimiento
+
+# Ejemplo de enseñanza/creación de un programa de movimiento
+
+A continuación se muestra un ejemplo en el que se crea y ejecuta un programa sencillo con las funciones Move y Point descritas anteriormente.
+
+1. **[Step 1]** Cree un proyecto nuevo.
+
+    [Figura]
+
+2. **[Step 2]** Añada la función Move al tree del programa.
+
+En el Tree se crea un punto con el atributo de movimiento Move J, como se muestra a continuación.
+
+    [Figura]
+
+3. **[Step 3]** Lleve el robot a una postura determinada con el jog.
+
+En este ejemplo, los ejes se mueven hasta que los ángulos de las articulaciones son [Base:0’, Shoulder:0’, Elbow:90’, Wrist1:-90’, Wrist2:90’, Wrist3:0’].
+
+Al hacer clic en la función Point del tree del programa, aparece la siguiente ventana emergente de configuración del punto.
+
+    [Figura]
+
+4. **[Step 4]** En la ventana emergente del punto, pulse el botón Obtener (Get) para cargar la postura/los ángulos actuales del robot.
+
+Se cargan los ángulos de la última postura. Pulse Aplicar (Set) para guardar esta configuración en el punto.
+
+    [Figura]
+
+5. **[Step 5]** El resultado del procedimiento anterior es el siguiente.
+
+    [Figura]
+
+6. **[Step 6]** Repita varias veces los Step 1~4 para enseñar el movimiento deseado.
+
+La estructura del programa de ejemplo terminado es la siguiente.
+
+    [Figura]
+
+7. **[Step 7]** Una vez terminada la enseñanza, puede ejecutar el proyecto en la pantalla de trabajo para mover el brazo robótico real.
+
+Utilice el modo Simulation para probar el movimiento en simulación o el modo Real Robot para mover el robot real.
+
+Al hacer clic en el botón de reproducción (▷) de la parte inferior de la pantalla, aparece una pantalla para llevar el brazo robótico a la postura definida como postura inicial (begin), como en la siguiente figura.
+
+    [Figura]
+
+Mientras se mantiene pulsado el botón de aproximación, el brazo robótico se mueve hacia la postura inicial. Al finalizar, aparece un mensaje emergente que indica que se ha alcanzado la postura inicial.
+
+    [Figura]
+
+8. **[Step 8]** Cuando el robot ha alcanzado la postura inicial, el programa está listo para ejecutarse.
+
+Vuelva a hacer clic en el botón de reproducción de la parte inferior para ejecutarlo.
+
+    [Figura]
+
+A continuación se muestra el programa en ejecución.
+
+    [Figura]
+
+PRECAUCIÓN
+
+- La parte que se está ejecutando se muestra en amarillo en la UI.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/initial_movement_position
+7.3.12 Postura inicial del movimiento
+
+# Postura inicial del movimiento
+
+La postura inicial se especifica en el elemento de inicio (Begin) del programa.
+
+Al accionar el robot con la UI de la tablet, este siempre se mueve a la postura Begin (postura inicial) antes de iniciar el programa por primera vez.
+
+La postura inicial puede cambiarse de la siguiente manera.
+
+1.  Mueva el robot a la postura inicial deseada con el jog o el guiado manual.
+2.  Haga clic en el elemento de inicio (Begin) del árbol del programa.
+3.  Haga clic en el botón Obtener (Get) para introducir los ángulos actuales del robot y pulse el botón Aplicar (Set); esta postura pasa a ser la postura inicial.
+4.  Con la función de no utilizar, situada en la parte inferior derecha, también puede iniciarse el programa sin moverse a la postura de inicio (Begin).
+
+[Figura]
+
+PRECAUCIÓN
+
+- Al crear un programa, la postura inicial predeterminada (los ángulos configurados en Begin) es aquella en la que todos los ángulos de las articulaciones son 0.
+
+- La función de no utilizar la posición inicial permite iniciar el programa desde cualquier postura, por lo que debe utilizarse con precaución.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/collision_detection_during_operation
+7.3.13 Detección de colisiones durante el movimiento
+
+# Detección de colisiones durante el movimiento
+
+Este producto incorpora dos funciones de detección de colisiones.
+
+- Función de detección de colisiones externas (Out-Collision Detection)
+- Función de detección de autocolisiones (Self-Collision Detection)
+
+[Figura]
+
+[ (Izq.) Colisión externa: External Collision / (Der.) Autocolisión: Self Collision ]
+
+## 1. Descripción detallada
+
+### 1.1 Función de detección de colisiones externas (Out Collision Detection)
+
+- Detecta impactos/colisiones externos no definidos previamente.
+- Detecta colisiones inesperadas con personas o con el entorno.
+- La sensibilidad de colisión puede modificarse en Setup.
+- Durante la ejecución del programa, la sensibilidad de colisión puede modificarse en tiempo real con la función Set.
+- Para que la detección de colisiones sea precisa, deben configurarse con exactitud la carga, el centro de gravedad, etc., de la Tool.
+- Si se trabaja con una detección de colisiones muy sensible, los movimientos con aceleraciones o deceleraciones bruscas pueden interpretarse como colisiones.
+
+Si se detecta una colisión externa mientras el brazo robótico se mueve realmente en modo Real, aparece la siguiente ventana emergente.
+
+[Figura]
+
+- Botón Continuar (Resume): continúa el movimiento después de comprobar la situación.
+- Botón Detener (Halt): finaliza el programa.
+
+En esta ventana emergente, pulse el botón Continuar (Resume) para proseguir con el movimiento del robot o el botón Detener (Halt) para finalizar el programa.
+
+También puede golpear suavemente el robot dos veces con la mano (‘toc, toc’) para que el movimiento continúe, igual que al pulsar el botón Continuar (Resume).
+
+[Figura]
+
+### 1.2 Función de detección de autocolisiones (Self-Collision Detection)
+
+- Cuando el usuario ordena un movimiento, el robot predice si va a chocar consigo mismo y se detiene.
+- El robot también se detiene por sí mismo si va a salir del área de trabajo (Workspace) configurada previamente. El área de trabajo se configura en la pantalla Setup.
+- Además, puede configurarse en la herramienta una caja virtual de detección de colisiones; el robot se detiene si se prevé que esta caja vaya a chocar con el propio robot o a salir del área del entorno.
+
+La caja virtual de la herramienta se configura en Setup-Tool.
+
+La siguiente figura muestra una situación en la que el usuario ha provocado una autocolisión del robot por un uso erróneo del jog. Justo antes de la colisión, el robot la predice, se detiene y muestra una advertencia en rojo en la UI.
+
+[Figura]
+
+La siguiente figura muestra un caso en el que el usuario intenta salir del área de trabajo configurada durante el accionamiento o la enseñanza del robot. Este se detiene justo antes de salir del área y muestra una advertencia en rojo en la UI.
+
+[Figura]
+
+La siguiente figura muestra un caso en el que se ha configurado en la herramienta una caja virtual para evitar colisiones y, durante el movimiento, dicha caja está a punto de chocar con el robot.
+
+El robot predice la colisión, se detiene y muestra una advertencia en rojo en la UI.
+
+[Figura]
+
+Si el robot se detiene por la detección de una autocolisión mientras funciona en modo Real Robot, llévelo a una posición segura con el guiado manual antes de seguir utilizándolo.
+
+### 1.3 Tres modos de parada tras una colisión
+
+Permite elegir cómo actúa el robot después de detectar una colisión externa. Hay tres opciones.
+
+1. **General Stop**: el robot se pone en pausa al detectar una colisión.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: tras detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+#### General Stop
+
+El robot se pone en pausa al detectar una colisión.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Al detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+[Figura: Detección de colisiones durante el movimiento]
+
+Es imprescindible configurar el peso; de lo contrario, es muy probable que el robot caiga en la dirección de la gravedad.
+
+### 1.4 Modo de protección tras detectar una colisión
+
+Función que configura cómo se detiene el robot al detectar una colisión.
+
+Según el entorno de uso, puede configurarse para que el robot **se detenga inmediatamente**, se aleje una distancia determinada en la **dirección contraria** a la colisión y se detenga, o **cambie al modo de guiado manual**.
+
+- **Ruta de configuración**: Set-up → Cobot → modo de protección de la detección de colisiones
+- **Tipos**: parada normal, parada con evasión, parada con guiado manual
+
+### 1.5 Guía para elegir el modo de protección
+
+| Modo | Características | Entorno recomendado |
+|---|---|---|
+| Parada normal | Parada inmediata | Tareas de automatización generales |
+| Parada con evasión | Se detiene después de moverse en la dirección contraria | Espacios no estrechos en los que deba eliminarse la interferencia tras la colisión |
+| Parada con guiado manual | Cambio a Free Drive | Cuando el operario debe ajustar la posición manualmente |
+
+Ejemplo 1017
+
+## 2. Paso a paso: cambiar el modo de parada tras una colisión
+
+Los tres modos anteriores pueden elegirse en dos lugares: en Setup y en el programa. En Setup se define el valor predeterminado; en el programa, el cambio solo se aplica durante la ejecución.
+
+### 2.1 Configuración en Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figura: Detección de colisiones durante el movimiento]
+
+### 2.2 Configuración en el programa
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figura: Detección de colisiones durante el movimiento]
+
+[CONSEJO]
+Al finalizar el programa, se restablece la configuración predeterminada.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Ejemplo 5016
+
+## 3. Paso a paso: comprobar la reacción del robot en cada modo de protección
+
+**Función utilizada:** Set-up › Cobot
+
+En la pantalla Cobot de Set-up, cambie el modo de protección de la detección de colisiones y compruebe cómo se detiene el robot en caso de colisión.
+
+### 3.1 Parada normal (General Stop)
+
+Al detectar una colisión, el robot se detiene en la posición actual.
+
+- Es el modo de protección más básico
+
+[Figura: Vídeo del movimiento]
+
+### 3.2 Parada con evasión (Evasion Stop)
+
+Al detectar una colisión, el robot se mueve una distancia determinada en la **dirección contraria** a la colisión y se detiene.
+
+- Smallest: evasión mínima
+- Small: evasión pequeña
+- Normal: evasión predeterminada
+- Big: evasión grande
+- Biggest: evasión máxima
+
+※ Cuanto mayor es la distancia de evasión, más se aleja el robot del punto de colisión antes de detenerse.
+
+[Figura: Vídeo del movimiento]
+
+### 3.3 Parada con guiado manual (Free Drive Stop)
+
+Al detectar una colisión, transcurrido un tiempo determinado, el robot cambia al modo de guiado manual.
+
+En este modo, el operario puede mover el robot con la mano para cambiar su posición.
+
+- Parada con guiado manual (0.8 sec)
+- Parada con guiado manual (1.6 sec)
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+Ejemplo 1009
+
+## 4. Paso a paso: reanudar el movimiento con dos golpes en el robot (Hand TokTok)
+
+La función de los dos golpes descrita anteriormente sirve no solo para reanudar un robot detenido por una colisión, sino también para recibir la confirmación del operario.
+
+### 4.1 Activación del sensor de vibración
+
+Debe configurarse 'TFB Vibration Sensor' en On, como se muestra a continuación.
+
+De lo contrario, la función TokTok no funciona. Este ajuste puede modificarse en el menú 'Setup'.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+### 4.2 Reanudación de un programa detenido por una colisión externa
+
+Cuando el robot RB detecta una colisión externa, se ponen en pausa el movimiento y el flujo del programa.
+
+En ese momento, al golpear dos veces la última articulación del robot, se reanudan el movimiento y el programa.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+### 4.3 Espera de la confirmación del operario
+
+La variable del sistema **SD_HAND_TOKTOK** guarda si el usuario ha golpeado dos veces el robot.
+
+Puede utilizarse cuando se necesite la confirmación del usuario o la interacción con el robot.
+
+Si el usuario golpea suavemente dos veces el extremo del robot, el valor de **SD_HAND_TOKTOK** cambia a **True**.
+
+En el siguiente ejemplo, el comando [Wait] pone en pausa el flujo del programa y espera; al recibirse la señal Hand TokTok, el flujo se reanuda.
+
+[Figura: Detección de colisiones durante el movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_hand_toktok).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/editing_the_program
+7.4 Edición de programas
+
+# Edición de programas
+
+Permite cambiar el orden o la estructura de los comandos introducidos en la lista de enseñanza del programa.
+
+Para la descripción de los iconos de edición, consulte 6.1. A continuación se explica con ejemplos cómo editar un programa.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/editing_the_program_items/cut_paste
+7.4.1 Cortar / pegar
+
+# Cortar / pegar
+
+[Figura]
+[Figura]
+
+1. Seleccione el comando que desea cortar. El comando seleccionado se muestra en azul. En el ejemplo se ha seleccionado la línea Move L.
+
+    [Figura]
+
+2. Pulse el botón Cut (cortar). Al pulsarlo, la línea desaparece del Tree del programa.
+
+    [Figura]
+
+3. Haga clic en la posición en la que desea pegarlo y, a continuación, en el botón Paste (pegar). En el ejemplo, el comando cortado se ha vuelto a pegar dentro de Folder.
+
+    [Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/editing_the_program_items/copy_paste
+7.4.2 Copiar / pegar
+
+# Copiar / pegar
+
+[Figura]
+[Figura]
+
+1. Seleccione el comando que desea copiar. El comando seleccionado se muestra en azul. En el ejemplo se ha seleccionado la línea Move J.
+
+    [Figura]
+
+2. Pulse el botón Copy (copiar).
+3. Haga clic en la posición en la que desea pegarlo y, a continuación, en el botón Paste (pegar).
+
+En el ejemplo se ha seleccionado Move L, dentro de Folder, y el comando copiado se ha pegado debajo.
+
+    [Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/editing_the_program_items/delete
+7.4.3 Eliminar
+
+# Eliminar
+
+[Figura]
+
+1. Seleccione el comando que desea eliminar. El comando seleccionado se muestra en azul. En este ejemplo se ha seleccionado el comando Wait.
+
+    [Figura]
+
+2. Haga clic en el botón Del (eliminar). El comando se ha eliminado, como se muestra a continuación.
+
+    [Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/editing_the_program_items/move
+7.4.4 Mover
+
+# Mover
+
+[Figura]
+
+1. Seleccione el comando que desea mover. El comando seleccionado se muestra en azul. En este ejemplo se ha seleccionado el Move J superior.
+
+    [Figura]
+
+2. Al hacer clic en el botón Down (bajar), el Move J seleccionado se desplaza hacia abajo, como se muestra a continuación.
+
+    [Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/editing_the_program_items/pass
+7.4.5 Desactivar
+
+# Desactivar
+
+[Figura]
+
+1. Seleccione la función cuya ejecución desea suspender o bloquear temporalmente. El comando seleccionado se muestra en azul. En este ejemplo se ha seleccionado el comando Move J.
+
+2. Haga clic en el icono Pass (comentar). El comando se oscurece, como se muestra a continuación. Los comandos comentados no se ejecutan durante el programa.
+
+Para anular el comentario, vuelva a seleccionar el comando y pulse otra vez el botón Pass.
+
+    [Figura]

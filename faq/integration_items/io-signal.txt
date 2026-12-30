@@ -1,0 +1,118 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/io-signal
+
+# Digital I/O signals do not work
+
+Signals from a gripper, device, sensor, or button connected to digital I/O do not work. Go through the checks below in order.
+
+## Check 1. Device that does not work
+
+Check how the device that does not work is connected.
+
+### If it is a gripper connected over RS485
+
+See [RS485 gripper does not work](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/gripper-rs485).
+
+### If it is a gripper, device, sensor, or button connected to digital I/O
+
+Go to Check 2.
+
+## Check 2. Several ports at once
+
+Check whether several ports stopped working at once, or A53 or A132 appeared.
+
+[Figure: A53 error screen, and the location of the fuse and external power terminals]
+
+### If several ports stopped working or a code appeared
+
+See [24V fuse check (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/fuse-a132).
+
+### If neither applies
+
+Go to Check 3.
+
+## Check 3. Signal change in the RB UI
+
+Look at whether the signal changes on the RB UI screen.
+
+You can see it in Input Signal View and Output Signal View in Utility.
+
+[Figure: Utility > Output Signal View]
+
+### If the output changes but the device does not move
+
+The cause may be the wiring, the voltage, or the current capacity.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Check that one side of the device is connected to DO and the other side to GND. The control box outputs are PNP type.
+
+[Figure: Digital output wiring example. Connect one side of the device to DO and the other side to GND.]
+
+3. Check the current the device uses. The limit is 1A per port and 2A in total.
+
+4. If it is connected to the tool flange, check the output voltage (0V, 12V, 24V) in Setup > Cobot.
+
+[Figure: Tool flange settings in Setup > Cobot (No. 5), including the output voltage and vibration sensor.]
+
+5. The tool flange output is NPN on N (Non-E) robots and PNP on E and U robots. Check that the device is the same type and uses no more than 2A. For the generation, see [How to tell the robot generation](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation).
+
+Related manuals: [Control Box Digital Output](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/cbox_digital_output)
+
+### If the input does not change when you trigger the sensor or button
+
+The sensor type or wiring may not match.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Connect one side of the switch to +24V and the other side to DI.
+
+[Figure: Digital input wiring example. Connect one side of the switch to +24V and the other side to DI.]
+
+3. Check that the sensor is PNP type and that 24V and GND are connected. The input is recognized as on at 11V or higher.
+
+[Figure: PNP sensor wiring example]
+
+4. Turn on the power and check again in Input Signal View in Utility.
+
+[Figure: Utility > Input Signal View. Green means the signal is on.]
+
+Related manuals: [Control Box Digital Input](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/cbox_digital_input)
+
+### If the output does not change
+
+See [Program does not run](https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-start).
+
+## Check 4. Working on another port
+
+If the steps above do not solve it, move the same wiring to another port and check whether it works.
+
+[Turn off the power](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down) before you move it.
+
+[Figure: Control box terminal layout]
+
+### If it works on another port
+
+The original port may be damaged.
+
+1. Connect it to the port that works.
+2. Change the port number in the program.
+3. If you need a repair, request service from your distributor.
+
+### If it does not work on another port either
+
+The problem may be in the connected device or cable.
+
+1. Check that the device works on its own, using the method given by its manufacturer.
+2. Check that the cable is not broken.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#io-signal-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

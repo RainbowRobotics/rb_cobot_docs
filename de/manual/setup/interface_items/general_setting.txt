@@ -1,0 +1,100 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface_items/general_setting
+
+# General Setting (Allgemeine Einstellungen)
+
+[Abbildung]
+
+1. Geben Sie die Anzahl der Wiederholungen auf dem Bildschirm Play ein.
+2. Legt fest, ob die Funktion Sicherheitsschieberegler auf dem Bildschirm Make verwendet wird.
+
+Bei aktiviertem Sicherheitsschieberegler kehrt die Speed-Bar auf 0 zurück, sobald die Hand vom Bildschirm genommen wird.
+
+Bei deaktiviertem Sicherheitsschieberegler kann die Speed-Bar auf den gewünschten Wert eingestellt werden. Die Einstellung bleibt auch dann erhalten, wenn die Hand vom Bildschirm genommen wird.
+3. Stellt die Geschwindigkeit ein, die bei aktivierter Option Smooth der Funktion Jog auf dem Bildschirm Make verwendet wird.
+4. Legt fest, ob die Schaltfläche für die automatische Rotationsausrichtung unten in der Funktion Jog auf dem Bildschirm Make angezeigt wird.
+5. Stellt den Bewegungsbetrag bei aktivierter Option Tick der Funktion Jog auf dem Bildschirm Make ein.
+6. Begrenzt den oberen Wert der Speed-Bar der UI.
+7. Stellt die Empfindlichkeit der Handführung für jedes Gelenk ein. Je höher die Empfindlichkeit, desto weniger Kraft ist zum manuellen Bewegen des Roboters nötig.
+8. Legt die Funktion der Play-Taste an dem vom Hersteller gelieferten Jog-/Not-Halt-Gerät fest.
+9. Legt die Standardeinstellungen für Bewegungen auf dem Bildschirm Make fest.
+10. Legt fest, ob die Schaltfläche für die automatische Rotationsausrichtung unten in der Funktion Jog auf dem Bildschirm Make angezeigt wird.
+11. Aktiviert oder deaktiviert die Schaltfläche No Arc auf dem Bildschirm Make.
+12. Speichert die geänderten Einstellungen.
+
+Beispiel 2017
+
+## 1. Schritt für Schritt: Werkzeug mit der Schaltfläche Auto Orientation ausrichten
+
+Verwenden Sie diese Schaltfläche, wenn sich der Werkzeugwinkel mit dem Jog nur schwer genau einstellen lässt. Aktivieren Sie die Schaltfläche auf dem Bildschirm Interface und prüfen Sie, wie sich der Winkel ändert.
+
+**Verwendete Funktionen:** Set-up › Interface
+
+### 1.1 Schaltfläche aktivieren
+
+[Abbildung: Bildschirm der Schaltfläche für die automatische Ausrichtung]
+
+Diese Schaltfläche richtet den Roboterarm automatisch auf das nächstgelegene Vielfache von 45° (0°, 45°, 90°, 135° ..) im globalen Koordinatensystem aus.
+
+[Abbildung: Bildschirm der Schaltfläche für die automatische Ausrichtung]
+
+Wenn Sie die Schaltfläche für die automatische Ausrichtung unter Set-up › Interface aktivieren, steht sie auf der Seite Make zur Verfügung.
+
+### 1.2 Vor und nach dem Drücken der Schaltfläche vergleichen
+
+Die Orientierung wird automatisch auf das nächstgelegene Vielfache von 45° ausgerichtet, etwa 0°, 45°, 90° und 135°. Jedes Beispiel zeigt den Bildschirm vor (links) und nach (rechts) dem Drücken der Schaltfläche.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RX = 85.37° und RZ = 89.81° innerhalb des Toleranzbereichs von 10° um 90° und wurden daher auf 90° ausgerichtet. RY = 12.15° liegt außerhalb des Toleranzbereichs von 10° und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RY = -7.20° und RZ = 82.39° innerhalb des Toleranzbereichs von 10° um 0° bzw. 90° und wurden daher ausgerichtet. RX = 56.48° liegt außerhalb des Toleranzbereichs und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RX = 83.30° und RZ = 133.87° innerhalb des Toleranzbereichs von 10° um 90° bzw. 135° und wurden daher ausgerichtet. RY = 11.79° liegt außerhalb des Toleranzbereichs und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RX = 80.02° und RZ = 92.07° innerhalb des Toleranzbereichs von 10° um 90° und wurden daher ausgerichtet. RY = 15.52° liegt außerhalb des Toleranzbereichs und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegen RY = -5.41° und RZ = 86.91° innerhalb des Toleranzbereichs von 10° um 0° bzw. 90° und wurden daher ausgerichtet. RX = 114.37° liegt außerhalb des Toleranzbereichs und wurde nicht ausgerichtet.
+
+[Abbildung: Beispielbildschirm der Schaltfläche für die automatische Ausrichtung]
+
+In diesem Beispiel liegt RX = 50.69° innerhalb des Toleranzbereichs von 10° um 45° und wurde daher ausgerichtet. RY = -12.50° und RZ = 74.24° liegen außerhalb des Toleranzbereichs und wurden nicht ausgerichtet.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_auto_orientation_alignment_button).
+
+Beispiel 3008
+
+## 2. Schritt für Schritt: Orientierungs-Jog sperren (Orientation Jog Lock)
+
+Damit bleibt die Werkzeugorientierung unverändert, wenn nur die Position bewegt werden soll. Aktivieren Sie die Funktion auf dem Bildschirm Interface und sperren Sie die Orientierung dann auf dem Jog-Bildschirm.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Bei aktiviertem Orientation Jog Lock ist der Orientierungs-Jog gesperrt.
+
+So verwenden Sie Orientation Jog Lock:
+
+1. Öffnen Sie Setup › Interface.
+2. Aktivieren Sie die Schaltfläche Orientation Jog Lock.
+3. Klicken Sie auf die Schaltfläche Save.
+
+Diese Funktion schränkt Orientierungsänderungen in Global, Local und User Jog ein.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Bei aktivierter Funktion erscheint links vom Orientierungs-Jog ein Schlosssymbol.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Klicken Sie auf das Schlosssymbol, um den Rotations-Jog zu sperren.
+
+Rechts in der obigen Abbildung ist der Bildschirm im gesperrten Zustand zu sehen.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_jog_lock).

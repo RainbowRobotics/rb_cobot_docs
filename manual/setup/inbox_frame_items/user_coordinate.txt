@@ -1,0 +1,93 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/inbox_frame_items/user_coordinate
+
+# User Coordinate
+
+This section is for configuring a user-defined coordinate system (User-Coordinate).
+
+[Figure]
+
+1. Displays the Current User-Defined Coordinate System Information. The information is displayed relative to the manufacturer’s robot base coordinate system.
+2. There are two methods to set the user coordinate system.
+## 1. Details
+
+### 1.1 Method 1
+
+Change the settings of the user-defined coordinate system. You can set 3 user coordinate systems in total.
+
+Each coordinate is set with the reference coordinate system of the robot arm base as the origin.
+
+Set the coordinate system with the 3-point setting.
+
+- Point 1 (P1) is the origin of the user coordinate system.
+
+- Point 2 (P2) is any point on the X axis of the user coordinate system. It is better to set P2 as far from P1 as possible.
+
+- Point 3 (P3) is any point on the XY plane of the user coordinate system. Point 3 determines the direction of the Z axis.
+
+### 1.2 Method 2
+
+This function lets you enter the values of a user coordinate system directly.
+
+In other words, you can specify the values you want directly, without teaching the user coordinate system.
+
+### 1.3 What is a User Coordinate system?
+
+[Figure: Screen for moving the TCP relative to the user coordinate system in User jog]
+
+You can move the TCP position relative to a user-defined coordinate system (User Coordinate).
+
+The User Coordinate system can be changed to suit the user's settings.
+
+By default, the user coordinate system is the same as the robot's Base coordinate system.
+
+[Figure: Coordinate screen in Setup]
+
+- The User Coordinate system can be set from the Coordinate menu on the Setup screen or with the Setting function on the Make screen.
+- Up to three user coordinate systems can be set and used.
+
+### 1.4 Set it in Setup
+
+**Set up - Coordinate**
+
+[Figure: Coordinate screen: ① current settings and ② change settings]
+
+- **①**: Shows the user coordinate systems that are currently set.
+
+These coordinates are based on the manufacturer's Base coordinate system.
+- **②**: Sets a user coordinate system.
+
+A user coordinate system can be defined with the three-point method (Method 1) or with the position and orientation method (Method 2).
+
+### 1.5 Set it in a program
+
+**Make – Setting – User Coordinate**
+
+[Figure: User Coordinate window in Setting]
+
+If the three points are close together, errors accumulate and the user coordinate system is not set accurately.
+
+To set an accurate user coordinate system, we recommend keeping the three points as far apart as possible.
+
+Use the 'Get' button to save each point.
+
+[Figure: Comparison of points that are close together and points that are far apart]
+
+[Figure: Point window with the User Coordinate type]
+
+User Coordinate option of Point
+
+Press the Get button to load the current posture and position of the robot relative to the selected coordinate system.
+
+Use this selection box to choose the user coordinate system to use as the reference.
+
+The User Coordinate option is similar to Variable, but it lets you set target points relative to a predefined user coordinate system. You can also enter variables.
+
+Example 1015
+
+## 2. Try it: Move based on a user coordinate system
+
+Save points relative to the user coordinate system you set above, then run the program and watch how the robot moves.
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_coordinate).

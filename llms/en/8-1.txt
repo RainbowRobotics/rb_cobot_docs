@@ -1,0 +1,750 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion
+8.1 Motion Functions
+
+# Motion Functions
+
+[Figure]
+
+Move sets the robot arm's motion properties.
+
+The two primary types of movements are **Joint** and **Linear**.
+
+These types are further broken down into commands, as shown in the figure above.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/home_function
+8.1.1 Home Function
+
+# Home Function
+
+[Figure]
+
+[Figure]
+
+Home function is a function to move the robot with Project Home Posture or Joint Zero Posture. At this time, user can select the movement type.
+
+When going to the Project Home Posture, user can select Project Home Posture of the main program and Project Home Posture of the subprogram.
+
+The diagram below shows the difference between the case of going to the Project Home Posture of the main project and the case of going to the Project Home Posture of the subproject when using the home function within the subprogram.
+
+[Figure]
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/joint_movement_type
+8.1.2 Joint Movement Type
+
+# Joint Movement Type
+
+The Joint Movement Commands generate movement by setting the angular value of each individual joint (in degrees). The sub-elements are Move J and Move JB.
+
+- Move J (Move Joint):
+
+Sets each joint angle to the values contained within the target Point.
+
+The movement speeds for all joints are slowed relative to the joint that requires the most movement time.
+
+- Move JB (Move Joint Blend):
+
+Starting from the initial arm configuration, the arm will move smoothly between each Point without stopping by using the Move J method.
+
+Move JB has two modes: time-based blend and direction-based blend.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/linear_movement_type
+8.1.3 Linear Movement Type
+
+# Linear Movement Type
+
+The Linear Movement Commands generate movement by setting the position of the TCP in the Cartesian coordinate system.
+
+These commands use Cartesian coordinates (x,y,z coordinate values and rotations) as the target values for the movement.
+
+Sub-elements include Move L, Move PB (formerly Move LB), Move JL, Move ITPL, and Move Pro.
+
+- Move L (Move Linear):
+
+The TCP moves in a straight line from the starting point (current position) to the target point (set position).
+
+The tool's orientation rotates with the least possible angle.
+
+For tasks where the TCP movement and orientation change take a significant amount of time, the speed of other tasks is adjusted accordingly.
+
+- Move PB (Move Point Blend, Old Move LB):
+
+The TCP moves smoothly from the starting point (current position) between points using the Move L method without stopping.
+
+A blend distance is assigned to each point, cutting and connecting the previous and next paths with an arc, allowing the TCP to follow a smooth trajectory.
+
+If the designated blend distance is larger than half the length of the adjacent paths, it is automatically adjusted to half the length of the shorter path.
+
+The blend ratio at each via point can be set in distance units or as a percentage (%). Additionally, the speed can be configured individually for each via point.
+
+Move PB has three modes:
+
+Constant Mode: The tool’s orientation remains the same as it was at the starting point (current position) during movement.
+
+Intended Mode: The tool’s orientation changes according to the saved orientation at each point.
+
+Smooth Mode: Unlike Intended Mode, where the rate of change in X, Y, Z, and orientation remains constant, Smooth Mode has a lower rate of change in orientation as it approaches the start and end points.
+
+- Move JL (Move J with Linear Input):
+
+Like Move L, the Cartesian value of the target point is used as input.
+
+However, instead of going straight to the point, it uses Move J's method.
+
+When the Cartesian coordinate system input is received, it is converted into the target joint angle through inverse kinematics and inputted again to Move J.
+
+- Move ITPL (Move Interpolation):
+
+The TCP moves smoothly from the starting point (current position) between points using the Move L method without stopping.
+
+While Move PB blends paths without passing through each waypoint exactly, Move ITPL moves along a trajectory that passes through each waypoint precisely, and thus does not require a separate blend setting.
+
+Move ITPL has six modes:
+
+Constant Mode: The tool’s orientation remains the same as it was at the starting point (current position) during movement.
+
+Intended Mode: The tool’s orientation changes according to the saved orientation at each point.
+
+Smooth Mode: Unlike Intended Mode, where the rate of change in X, Y, Z, and orientation remains constant, Smooth Mode has a lower rate of change in orientation as it approaches the start and end points.
+
+Additionally, the speed can be configured individually for each intermediate waypoint.
+
+- Move Pro (Move Process):
+
+The TCP moves smoothly from the starting point (current position) between points using the Move L method without stopping.
+
+Cartesian coordinate values (X, Y, Z, etc.) are used as input values, and blend radii or blend ratios can be set at intermediate waypoints. The speed can also be configured individually for each waypoint.
+
+By using general points and corner points, the TCP moves smoothly along a trajectory that precisely passes through each waypoint.
+
+Move Pro has three modes, similar to Move PB: Constant, Intended, and Smooth Modes.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/pinpoint_function
+8.1.4 PinPoint Function
+
+# PinPoint Function
+
+[Figure]
+
+[Figure]
+
+This is a special function for storing posture information only. This is a function to save information of a specific posture/position as a Point variable.
+
+If you create a PinPoint while teaching a specific posture and give it a PinPoint name, the posture information is converted into a Point variable.
+
+The information saved as Point variable can be used in other operation commands/settings.
+
+## 1. Details
+
+### 1.1 Why use Pin Point
+
+- When you use the 'Move' function, the 'Point' for each position must be included in the 'Move'.
+- The more complex the work, the more 'Points' you need.
+- This increases the number of lines in the program.
+- If you save a work position as a Pin Point, you can use the position like a variable, which makes the program easier to manage.
+- Unlike 'Pin Joint', 'Pin Point' can be used only in 'MoveL'. Also, a 'Pin Point' can remember the information of the 'Global' jog.
+
+### 1.2 What is a Global Pin Point?
+
+- A global point is non-volatile, so the point data is kept even when the program stops.
+- Global Pin-Points can be used in all programs in the controller without a separate declaration.
+- You can edit and save the point data in the “Make” → “Setting” → “Global Pin Point” menu.
+    - The non-volatile data can be edited only in the path above.
+    - While a program is running, you can change the point data temporarily with Script.
+- Global Pin Points are not shown in the list. Therefore, you must type the name directly.
+- You can use a Global Pin Point with two kinds of variable names.
+    - Default name: `Global_Pin_0~39`
+    - Custom name: `G_Pin_0~39` (can be changed)
+
+Example 1019
+
+## 2. Try it: Create a Pin Point and use it in Move L
+
+Save a work position as a Pin Point, then put it in Move L like a variable.
+
+### 2.1 Declare
+
+[Figure: Window for setting the name and position of a Pin Point]
+
+[Figure: Pin Point declared in the program tree]
+
+1. After you name a 'Pin Point', you can use it like a variable.
+2. You can teach a Point with 'Get'. The robot can move to that Point with 'MoveJ' or 'MoveL'.
+3. The 'Point' can be used like a variable.
+
+### 2.2 Use
+
+[Figure: Window that uses a Pin Point with the Variable method]
+
+[Figure: Window that uses a Pin Point with the Relative method]
+
+- **4, 5**: The 'Point' can be used in 'MoveL' with the 'Variable' and 'Relative' methods.
+
+### 2.3 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/pin_point).
+
+Example 1013
+
+## 3. Try it: Save and use a Global Pin Point
+
+If several programs need the same position, save it in a Global Pin Point. Then use the saved position as the reference point of the Relative type.
+
+[Figure: Global Pin Point screen in the Setting menu]
+
+- **1, 2**: Setting - Global Pin Point
+- **3**: You can check the declaration state and update the information.
+- **4**:
+    - Name Change: Changes the custom name
+    - Posture Change: Saves the current robot position.
+    - [Move]: Moves to the saved position.
+    - [Info]: Shows the saved position data.
+
+[Figure: Point settings window with a Global Pin Point typed in directly in the Relative type]
+
+- **1**: Type : Relative
+- **2**: Reference Point : Not In List
+
+Global Pin Points are not shown in the list. Therefore, you must type the name directly.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/global_pin_point).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/circle_function
+8.1.5 Circle Function
+
+# Circle Function
+
+[Figure]
+
+The Circle Function provides a movement method for circular motion.
+
+There is a type that draws an arc that passes three points by taking a starting point and two points, and there is a type that can draw a circle by setting the center point and the axis of rotation.
+
+[Figure]
+
+1. Three Point Circle Type : A mode of drawing an arc with three points of information
+2. Axis/Center Circle Type: Mode of drawing an arc/circle with rotation center and rotation axis information
+
+Apart from the type of circle drawing, the original operation feature provides four rotation options as follows.
+
+[Figure]
+
+- Constant: Maintains the initial TCP orientation (Rx, Ry, and Rz) of the TCP through the movements.
+- Intended: The TCP rotation set by the user is followed.
+
+- Smooth: The turn changes immediately from the start point to the destination point. The rotation information of the waypoint is ignored.
+
+## 1. Details
+
+How to make a circle and how to set the tool orientation are explained in turn.
+
+### 1.1 Two ways to make a circle
+
+[Figure: Circle icon]
+
+[Figure: Property list in the Circle settings window]
+
+This function provides circular motion of the TCP.
+
+There are two ways to define the motion.
+
+1. Using 3 points
+2. Using a rotation axis and a rotation angle
+
+### 1.2 3-Point method
+
+This type draws an arc that connects three points: the start point, the via point and the destination point.
+
+[Figure]
+[Figure]
+
+1. Type for circular motion (3-point setting type)
+2. Point property (Absolute / Variable / Relative / UserCoord.)
+3. Rotation option (Constant / Radial / Intended / Smooth)
+4. Information on the via point
+5. Information on the destination point
+
+[Figure: Path of the 3-Point method and the Absolute type settings window]
+
+When you use 3 points, the TCP starts from the current position and moves along a circular path.
+
+The circle is defined by the Current Pose, Via Pose and Destination Pose.
+
+You can set the Via Pose and Destination Pose by clicking the Get button.
+
+Click the Set button to save the changes.
+
+[Figure: Variable type settings window of the 3-Point method]
+
+If you set Type to Variable, you can set the Via Pose and Destination Pose manually.
+
+[Figure: Relative type settings window of the 3-Point method]
+
+If you set Type to Relative, you can set the Via Pose and Destination Pose with Delta values.
+
+The Delta values are applied based on the reference coordinate system of the reference point.
+
+[Figure: User Coor. type settings window of the 3-Point method]
+
+If you set Type to User Coor., you can set the Via Pose and Destination Pose based on the reference coordinate system.
+
+### 1.3 Axis method
+
+This type makes a circular motion when you set the center point, the rotation axis and the angle to rotate.
+
+[Figure]
+[Figure]
+
+1. Type for circular motion (axis/center setting type)
+2. Point property (Absolute / Variable / Relative / UserCoord)
+3. Rotation option (Constant / Radial / Intended / Smooth)
+4. Information on the center point
+5. Information on the rotation axis
+6. Information on the rotation angle (degree)
+
+[Figure: Path of the Axis method and the Absolute type settings window]
+
+When you use a rotation axis and a rotation angle, the TCP also starts from the current position and moves along a circular path.
+
+The circle is defined by the Current Pose, the Center Point and the Axial Direction.
+
+You can set the center point by clicking the Get button or by entering the point values directly.
+
+You can set the axial direction by entering direction values.
+
+You can set the rotation angle by entering a value.
+
+Click the Set button to save the changes.
+
+[Figure: Variable type settings window of the Axis method]
+
+If you set Type to Variable, you can set the Center Point and Axial Direction manually.
+
+[Figure: Relative type settings window of the Axis method]
+
+If you set Type to Relative, you can set the Center Point and Axial Direction with Delta values.
+
+The Delta values are applied based on the reference coordinate system of the reference point.
+
+[Figure: User Coor. type settings window of the Axis method]
+
+If you set Type to User Coor., you can set the Center Point and Axial Direction based on the reference coordinate system.
+
+The Delta values are applied based on the reference coordinate system of the reference point.
+
+### 1.4 Tool orientation options
+
+[Figure: Ori. Type list and how the tool orientation changes for each type]
+
+There are four ways to define the tool orientation.
+
+Constant keeps the current orientation while moving.
+
+Radial keeps the Z axis of the TCP parallel to the direction of movement.
+
+Intended follows the orientation of the Via Pose and the Destination Pose while moving.
+
+Smooth ignores the orientation of the Via Pose and follows only the orientation of the Destination Pose.
+
+Example 1024
+
+## 2. Try it: Draw a circle in two ways
+
+Compare in the videos the circular motions made with the two methods explained above.
+
+### 2.1 Draw with 3 Points
+
+- Green point : via point
+- Red point : destination point
+
+[Figure: Example video]
+
+### 2.2 Draw with Axis
+
+- Green point : center point
+- Red arrow : axis
+- Degree : 360
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_circle).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/pinjoint_function
+8.1.6 PinJoint Function
+
+# PinJoint Function
+
+[Figure]
+
+[Figure]
+
+This is a function to save information of a specific posture/position as a Joint variable.
+
+If you create a PinJoint while teaching a specific posture and give it a PinJoint name, the posture information is converted into a Joint variable.
+
+The information saved as Joint variable can be used in other operation commands/settings.
+
+## 1. Details
+
+### 1.1 Why use Pin Joint
+
+- When you use the 'Move' function, the 'Joint' for each position must be included in the 'Move'.
+- The more complex the work, the more 'Joints' you need.
+- This increases the number of lines in the program.
+- If you save a work position as a 'Pin Joint', you can use the position like a variable, which makes the program easier to manage.
+- Unlike 'Pin Point', 'Pin Joint' can be used only in 'MoveJ'.
+
+Also, a 'Pin Joint' can remember the information of the 'Joint' jog.
+
+Example 1020
+
+## 2. Try it: Create a Pin Joint and use it in Move J
+
+Save a work position as a Pin Joint, then put it in Move J like a variable.
+
+### 2.1 Declare
+
+[Figure: Window for setting the name and position of a Pin Joint]
+
+[Figure: Pin Joint declared in the program tree]
+
+1. After you name a 'Pin Joint', you can use it like a variable.
+2. You can add a Joint with 'Get'. The robot can move to that position with 'MoveJ' or 'MoveL'.
+3. The 'Joint' can be used like a variable.
+
+### 2.2 Use
+
+[Figure: Window that uses a Pin Joint with the Variable method]
+
+- **4**: The 'Joint' can be used in 'MoveJ' with the 'Variable' method.
+
+### 2.3 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/pin_joint).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion
+8.2 Advanced Motion Functions
+
+# Advanced Motion Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/pattern_function
+8.2.1 Pattern Function
+
+# Pattern Function
+
+[Figure]
+
+This function allows the user to define repetitive behavior.
+
+By defining information about the operation space, and by defining which actions to be performed at each location, the user can set the robot to perform the same action at every point in space.
+
+The user can implement palletizing through this function. There are three sub settings.
+
+- Pattern Property:
+Define the target space for the repetitive motion.
+The property supports various shapes such as straight line, plane, 3D cube, and arbitrary point.
+- Pattern Anchor:
+The Reference point of the action defined in the Pattern Action.
+- Pattern Action:
+This setting defines the motion relative to the reference point set in the Pattern Anchor. The defined relative behavior is repeated at every pattern point set in the Pattern Property.
+
+1. **[Step 1]** Set the Pattern Property as shown below.
+
+[Figure]
+
+With the above settings, the following repeat points are formed in space.
+
+[Figure]
+
+2. **[Step 2]** Using the Pattern Anchor and the Pattern Action, define the relative movement as below.
+
+[Figure]
+
+3. **[Step 3]** Finally, the relative movement set in Step-2 is reflected in all of the pattern points set in Step-1, completing the action of repeating the same action.
+
+[Figure]
+
+## 1. Details
+
+### 1.1 Icon and sub-options
+
+The [Pattern] function is used for repetitive tasks such as palletizing. Define the workspace and set the action for each position, and the robot performs the same task at every point in the space.
+
+The [Pattern] icon is shown below.
+
+Click the icon to add [Pattern] to the program tree as shown below.
+
+[Pattern] has the following sub-options.
+
+- Pattern Property
+- Pattern Anchor
+- Pattern Action
+
+[Figure: Pattern icon]
+
+[Figure: Pattern added to the program tree]
+
+### 1.2 Roles of Property, Anchor and Action
+
+[Pattern] has the following sub-options.
+
+**Pattern Property:**
+
+Defines the space where the action is repeated.
+
+Supports various shapes such as lines, planes, 3D cubes and random points.
+
+**Pattern Anchor:**
+
+The reference point of the action defined in Pattern Action.
+
+**Pattern Action:**
+
+Defines the action (motion) to perform relative to the reference point set in Pattern Anchor.
+
+The relative motion defined here is repeated at every pattern point set in Pattern Property.
+
+[Figure: Program tree with Pattern Property, Anchor and Action]
+
+**[Pattern Property]**
+
+Defines the space where the action is repeated.
+
+This function supports various shapes such as lines, planes, 3D cubes and random points.
+
+[Figure: Pattern Property window]
+
+Sets the shape of the pattern and the number of points placed in that shape.
+
+With the settings in the picture above, the points to repeat on the plane are formed as shown below.
+
+[Figure: Point layout of a 3×4 plane pattern]
+
+**[Pattern Anchor]**
+
+The reference point of the action defined in Pattern Action.
+
+[Figure: Pattern Anchor point window]
+
+**[Pattern Action]**
+
+The action defined in the 'Pattern Action' section is a motion relative to the reference point set in Pattern Anchor.
+
+This relative motion is repeated at every pattern point set in Pattern Property.
+
+Define the relative motion with Pattern Anchor and Pattern Action as shown below.
+
+[Figure: Relationship between the Anchor Point and Pattern Action]
+
+[Figure: Relative motion applied to all pattern points]
+
+Finally, the relative motion set in Pattern Anchor and Pattern Action is applied to every pattern point set in Pattern Property.
+
+As a result, the same task is repeated at every point.
+
+Example 1011
+
+## 2. Try it: Repeat a motion on a 3×4 plane
+
+Use all three options described above to create a program that repeats the same action at 12 points on a plane.
+
+### 2.1 Create the program
+
+[Figure: Plane pattern example program with a description of each item]
+
+- **Repeat**: The plane pattern is set to 3×4 points, so 12 repetitions are needed to complete one cycle.
+- **Pattern**: Set the 4 corner points that define the plane pattern.
+- **Pattern Anchor**: Set the Pattern Anchor Point. (This point is normally set to the same position as one of the corner points.)
+- **MoveJ**: Set any motion other than the action performed in the pattern.
+
+### 2.2 Run and check
+
+[Figure: Pattern example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_pattern).
+
+Example 5003
+
+## 3. Try it: Palletize in an irregular layout
+
+If the layout differs from layer to layer, it is hard to build with the pattern function alone. This example calculates the positions of odd and even layers separately and stacks them. Compare it with the next examples and choose the method that suits your task.
+
+### 3.1 Concept
+
+- This is the most basic palletizing program sequence.
+- This program is written for a PLC with physical wiring.
+- There are two concepts each for Pick and Place.
+
+[Figure: Concept screen]
+
+- (Pick-Concept1) Uses a mechanical stopper
+- (Pick-Concept2) Uses vision to get the product position
+- (Place-Concept1) Teaches odd and even layers individually (10 points in total)
+- (Place-Concept2) No teaching (all teaching points are calculated)
+
+Uses a User coordinate system. It is set in the same direction as the base frame to make teaching easy and to respond easily when the pallet position changes.
+
+### 3.2 Concept 1: Teach all positions
+
+- Pick : Uses a mechanical stopper
+- Place : Teaches every point individually
+
+**Main**
+
+[Figure: Example program : Concept 1 screen]
+
+- PreProgram : Runs only once at the start of the program (teaching points, variable values, initialization : digital I/O signals)
+- Repeat : Pick & Place
+- PostProgram : Runs only once at the end of the program
+
+**PreProgram – Teaching Points**
+
+[Figure: Example program : Concept 1 screen]
+
+**Repeat – Pick & Place**
+
+[Figure: Example program : Concept 1 screen]
+
+- Pick folder : Waits for the pick-ready signal, moves to the Pick Point (Type: Relative, pPick), then runs the Vacuum On folder.
+- Place folder : The Calc_count folder calculates the position and layer to put the product down, and the Calc_Offset folder calculates offset values to avoid collisions.
+- Place point : Type-Relative, reference point Place, reference coordinate system User0
+- Runs the Vacuum Off folder, then updates Count.
+
+**Repeat – Calculate**
+
+[Figure: Example program : Concept 1 screen]
+
+- Calc_count folder : Calculates the position and layer, and determines the height of the calculated layer.
+- Odd layer : Temporarily saves the odd teaching point to pPlace / Even layer : Temporarily saves the even teaching point to pPlace
+- If the product is put down right away, it may hit the products already there, so a certain offset is applied. If a user coordinate system is set, the offset values are easier to calculate.
+
+### 3.3 Concept 2: Use vision and calculation
+
+- Pick : Uses vision to get the product position
+- Place : Odd/even layers, teaches only 1 point (the other teaching points are calculated)
+
+**Main**
+
+[Figure: Example program : Concept 2 screen]
+
+**PreProgram – Teaching Points**
+
+[Figure: Example program : Concept 2 screen]
+
+**Repeat – Pick & Place**
+
+[Figure: Example program : Concept 2 screen]
+
+**Repeat – Receive vision data & Calculate**
+
+[Figure: Example program : Concept 2 screen]
+
+- Get_Vision_Data : Receives the vision data as an array and saves it in each variable.
+- Calc_count folder : Calculates the position and layer to put the product down.
+
+**Repeat – Calculate**
+
+[Figure: Example program : Concept 2 screen]
+
+- Odd layer and even layer : Calculates each teaching point based on user-coordinate0.
+- If the product is put down right away, it may hit other products, so a certain offset is applied.
+
+### 3.4 Run and check
+
+[Figure: Video]
+
+The left video shows the odd layer, and the right video shows the even layer.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/palletizing_irregular).
+
+Example 5002
+
+## 4. Try it: Palletize with Pattern
+
+For regular stacking, one Pattern is enough. Use the Property, Anchor and Action you learned above to create a program that stacks boxes.
+
+### 4.1 Concept
+
+- This is a palletizing program that uses the pattern command.
+- This program is written for a PLC with physical wiring.
+
+[Figure: Concept screen]
+
+The left picture is the Lay-out (Top view), and the right picture is the Lay-out (Side view).
+
+### 4.2 Create the program
+
+[Figure: Example program screen]
+
+- **PreProgram** : Runs only once at the start of the program (teaching points, variable values, initialization : digital I/O signals)
+- **Repeat** : Pick & Place
+- **PostProgram** : Runs only once at the end of the program
+
+[Figure: Example program screen]
+
+- **Pin-Point** : Saves the teaching points
+- **Assign** : Declares variables
+- **Initialize** : Sets the robot speed and initializes the I/O signals
+
+[Figure: Example program screen]
+
+- **Pick folder** : Moves to the pick position, turns on the vacuum (Vaccum_On) and checks the suction.
+- **Place folder** : Moves to the place position and stacks with the Pattern command.
+
+[Figure: Example program screen]
+
+- **Pattern Property** : Sets the pattern shape and the number of points (Cube, Point Num p1–p2 = 3, p2–p3 = 3, p1–p5 = 4)
+- **PatternAnchor** : Sets the reference point of the pattern
+- **PatternAction** : Runs actions and commands based on the reference point
+
+### 4.3 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/palletizing_pattern).
+
+Example 5010
+
+## 5. Try it: Skip selected points in a pattern
+
+Use this method when only some of the pattern points need an action. The pattern counter is used to skip the odd points.
+
+### 5.1 Concept
+
+- This manual explains how to teach the points of the following layout using only 'Pattern'.
+- It does not use many variables, so the program is very simple.
+- It is a good reference when you want to skip certain points in the pattern area.
+
+[Figure: Concept screen]
+
+(Layout)
+
+### 5.2 Create the program and check it
+
+[Figure: Example program screen]
+
+- Teaching points: Uses only 4 points.
+- Set the Pattern / Pattern Property: Plane, Point Num p1–p2 = 7, Point Num = 9
+- Reference point of the pattern: We recommend using PatternPoint1.
+- Set the action to repeat for each point.
+① Save the pattern counter in p_cnt.
+② Repeat the action only when the remainder of p_cnt is even. If the result of p_cnt % is 1, the remainder of p_cnt is odd.
+- The red points are odd, so there is no action at them.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/pattern_advanced).

@@ -1,0 +1,280 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/pb_itpl_and_pro_moves
+
+# Movimientos PB, ITPL y PRO
+
+## 12.7.7 move_pb_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move PB.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_pb_clear()   # Initialize (Clear) the point list to be used in Move PB.
+```
+
+## 12.7.8 move_pb_add(P, v, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move PB.
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: opción de mezcla
+
+- 0 = mezcla basada en la relación (Ratio).
+- 1 = mezcla basada en la distancia (Distance).
+
+v: valor de mezcla (0 ~ 1 / distancia (mm))
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move PB list with speed=50mm + 50% blending option
+move_pb_add(my_point1, 50, 0, 0.5)
+
+# add ‘my_point2’ to the Move PB list with speed=100mm + 50mm blending option
+move_pb_add(my_point2, 100, 1, 50)
+```
+
+## 12.7.9 move_pb_run(v, v, v=1)
+
+Esta función ejecuta Move PB con los puntos añadidos mediante move_pb_add.
+
+- Entrada:
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐 )
+
+v: opción de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_pb_clear()                     # Clear the Move PB list.
+move_pb_add(my_point1, 50, 0, 0.5)  # add the desired point to the list (my_point1)
+move_pb_add(my_point2, 100, 1, 50)  # add the desired point to the list (my_point2)
+
+move_pb_run(200, 1)                 # Move to my_point2 using the previously set blending options.
+                                    # At this time, the rotation value maintains the same value as the starting position.
+```
+
+## 12.7.10 move_itpl_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move ITPL.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_itpl_clear()   # Initialize (Clear) the point list to be used in Move ITPL.
+```
+
+## 12.7.11 move_itpl_add(P, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move ITPL.
+
+- Entrada:
+
+P: postura del TCP de destino.
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move ITPL list with speed=50mm
+move_itpl_add(my_point1, 50)
+
+# add ‘my_point2’ to the Move ITPL list with speed=100mm
+move_itpl_add(my_point2, 100)
+```
+
+## 12.7.12 move_itpl_run(v, v, v=1)
+
+Esta función ejecuta Move ITPL con los puntos añadidos mediante move_itpl_add.
+
+- Entrada:
+
+v: aceleración
+
+v: opción de orientación/movimiento
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+- 2 = reservado (N/A)
+- 3 = Smooth (similar a Intended, pero con un cambio de rotación suave)
+- 4 = reservado (N/A)
+- 5 = CA-Intended (Intended en modo CA)
+- 6 = CA-Constant (Constant en modo CA)
+- 7 = reservado (N/A)
+- 8 = CA-Smooth (Smooth en modo CA)
+
+    CA: modo de arco combinado (Combined Arc)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_itpl_clear()               # Clear the Move ITPL list
+
+move_itpl_add(my_point1, 50)    # add ‘my_point1’ to the Move ITPL list with speed = 50mm/s
+move_itpl_add(my_point2, 100)   # add ‘my_point2’ to the Move ITPL list with speed = 100mm/s
+
+move_itpl_run(200, 1)           # Move to ‘my_point2’ with move_itpl type movement.
+                                # In this case, the rotation value taught by the user is used.
+```
+
+## 12.7.13 move_pro_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move Pro.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# Initialize (Clear) the point list to be used in Move Pro.
+move_pro_clear()
+```
+
+## 12.7.14 move_pro_add(P, v, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move Pro.
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: tipo de punto
+
+- 0 = Linear (lineal)
+- 1 = Corner (círculo)
+- 2 = Blend(dist)
+- 3 = Blend (mezcla) (%)
+
+v: valor de mezcla (se utiliza en los tipos 2 y 3)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move Pro list with speed=50mm as Linear-Waypoint
+move_pro_add(my_point1, 50, 0, 0)
+
+# add ‘my_point2’ to the Move PB list with speed=100mm as Circular(Corner)-Waypoint
+move_pro_add(my_point2, 100, 1, 0)
+```
+
+## 12.7.15 move_pro_run(v, v, v=1)
+
+Esta función ejecuta Move Pro con los puntos añadidos mediante move_pro_add.
+
+- Entrada:
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐 )
+
+v: opción de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# Clear the Move Pro list.
+move_pro_clear()
+
+# add the desired point to the list (my_point1) - Linear
+move_pro_add(my_point1, 50, 0, 0)
+
+# add the desired point to the list (my_point2) - Circular (Corner)
+move_pro_add(my_point2, 100, 1, 0)
+
+# add the desired point to the list - Linear
+move_pro_add(pnt[150, 0, 400,0,0,0], 100, 0, 0)
+
+move_pro_run(200, 0)
+```

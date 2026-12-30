@@ -1,0 +1,36 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/stop_freedrive_block_and_reset
+
+# Parada, bloqueo del guiado manual e inicialización
+
+## 10.16.1.54 F=Pause Program
+
+Pone en pausa el programa.
+
+(flanco descendente)
+
+## 10.16.1.55 H=Block Freedrive Button
+
+Cuando está en High, bloquea el guiado manual.
+
+## 10.16.1.56 L=Block Freedrive Button
+
+Cuando está en Low, bloquea el guiado manual.
+
+## 10.16.1.57 Duplex for Safety
+
+Implementa una función de entrada redundante. La entrada solo se reconoce cuando ambas señales de entrada están en High.
+
+## 10.16.1.58 F=Stop Program
+
+Detiene el programa.
+
+(flanco descendente)
+
+## 10.16.1.59 F=Reset SOS / EMS State
+
+Restablece la alarma SOS.
+Corta la alimentación del brazo robótico, igual que cuando se acciona el interruptor de parada de emergencia.
+
+## 10.16.1.60 F=Reset Modbus Server
+
+Restablece el servidor Modbus.

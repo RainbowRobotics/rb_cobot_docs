@@ -1,0 +1,50 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_variables_items/robot_state_and_initialization
+
+# 로봇 상태·초기화
+
+## 12.6.9 SD_ROBOT_STATE
+
+로봇 동작 명령 수행 중 여부를 나타냅니다.
+
+- 1 = Idle
+- 3 = Moving
+
+## 12.6.10 SD_POWER_STATE
+
+컨트롤 박스의 파워 관리 정보를 비트 단위로 가지고 있습니다.
+
+- SD_POWER_STATE >> 0 & 0x01 : 48V SMPS 작동 여부
+- SD_POWER_STATE >> 1 & 0x01 : 파워 스위칭 회로 작동 정보
+- SD_POWER_STATE >> 2 & 0x01 : 24V SMPS 작동 여부
+- SD_POWER_STATE >> 3 & 0x01 : 48V 스위치 라인 여부
+- SD_POWER_STATE >> 4 & 0x01 : PC 파워 스위칭 작동 여부
+- SD_POWER_STATE >> 5 & 0x01 : 비상정지 스위치 작동 여부
+
+## 12.6.11 SD_COLLISION_DETECT_STATE
+
+외부 충돌 감지 기능 on/off 여부
+
+- 0 = 외부 충돌 감지 off 설정 상태
+- 1 = 외부 충돌 감지 on 설정 상태
+
+## 12.6.12 SD_IS_FREE_DRIVE_MODE
+
+직접 교시 사용 여부
+
+- 0 = 직접 교시 off
+- 1 = 직접 교시 on
+
+## 12.6.13 SD_PG_MODE
+
+로봇의 동작 모드를 나타내는 변수입니다.
+
+- 0 = 리얼 모드
+- 1 = 시뮬레이션 모드
+
+## 12.6.14 SD_INIT_STATE_INFO
+
+로봇의 활성화 단계 정보를 나타내는 시스템 변수입니다.
+
+## 12.6.15 SD_INIT_ERR
+
+로봇의 활성화 에러 정보를 나타내는 시스템 변수입니다.

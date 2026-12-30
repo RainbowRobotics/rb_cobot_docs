@@ -1,0 +1,45 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/sub_p_sub_program_function
+
+# Función Sub.P (subrutina)
+
+[Figura]
+
+Función que inserta en el documento actual, en forma editable, otro archivo de programa (archivo de enseñanza) creado previamente.
+
+‘Llamar a un subprograma’ se limita a llamar a otro programa, mientras que ‘Copiar el contenido de los comandos’ copia los comandos de otro programa y los añade al programa principal.
+
+‘Llamar cambiando de programa’ hace que, en el momento de la llamada, la ventana cambie al subprograma y este se ejecute.
+
+[Figura]
+
+Cree un archivo con el nombre “sample_prog”, como se muestra a continuación.
+
+[Figura]
+
+Ejemplo 1) Cargar sample_prog en un programa nuevo con la función de llamar a un subprograma.
+
+[Figura]
+
+Ejemplo 2) Cargar sample_prog en un programa nuevo con la función de copiar el contenido de los comandos.
+
+[Figura]
+
+Ejemplo 3) Cargar sample_prog en un programa nuevo con la función de llamar cambiando de programa.
+
+[Figura]
+
+Si se carga con la función de llamar a un subprograma, como en el ejemplo 1), el proyecto se ejecuta, pero no puede modificarse desde el programa superior.
+
+Además, si se modifica el subproyecto cargado, cambia también el funcionamiento del programa superior.
+
+Si se carga con la función de copiar el contenido de los comandos, como en el ejemplo 2), el contenido puede modificarse en el programa superior.
+
+Una vez copiado, el contenido no cambia aunque se modifique el subprograma original.
+
+Si se carga con la función de llamar **cambiando de programa**, como en el ejemplo 3), puede especificarse si se ejecuta el subprograma y el número de repeticiones; la UI entra en el subprograma y muestra el código que se está ejecutando.
+
+PRECAUCIÓN
+
+- Los subproyectos a los que se llama con la función Sub.P desde el proyecto actual pueden verse, pero no modificarse. Para modificarlos, hay que abrir ese proyecto por separado.
+
+- La función Sub.P admite llamadas de hasta 10 niveles de profundidad; no se recomienda crear árboles de enseñanza con llamadas recursivas.

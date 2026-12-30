@@ -1,0 +1,742 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting
+Find by Symptom
+
+# Find by Symptom
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection
+Connection and Booting
+
+# Connection and Booting
+
+Select the item you want to check below.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/no-power
+Power does not turn on
+
+# Power does not turn on
+
+The control box power does not turn on. First, use the LCD and the fan sound to check whether the control box is getting power.
+
+## Check first: LCD and fan sound
+
+Turn the power on, look at whether the LCD lights up, and listen for the fan in the control box.
+
+[Figure: LCD screen. Line 1 shows the system status, and line 2 shows the robot motion and status.]
+
+### If the LCD turns on or you can hear the fan
+
+See [Stuck at "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/please-wait).
+
+### If neither happens
+
+The control box may not be getting power.
+
+1. Check that the power switch at the bottom of the control box is ON.
+
+[Figure: Power switch at the bottom of the control box]
+
+2. Line up the power cable and plug it all the way in.
+
+[Figure: Line up the power cable connector and plug it all the way in.]
+
+3. Check that the breaker and the outlet have power. For DC models, check the battery and the power supply.
+
+Related manuals: [Robot Control Box On/Off](https://rainbowrobotics.github.io/rb_cobot_docs/manual/start/control_box_on_off)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-boot-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/please-wait
+Stuck at "Please Wait"
+
+# Stuck at "Please Wait"
+
+The control box LCD keeps showing "Please Wait" and does not move on. Go through the checks below in order.
+
+## Check 1. Light on the main power switch
+
+Look at whether the main power switch on the top of the control box is lit.
+
+### If the switch is not lit
+
+The internal PC may not be on.
+
+1. Press the main power switch on the top to turn it on. On some models you need to press this switch separately after turning on the power at the bottom.
+
+[Figure: Main power switch on the top. Booting is complete when the LCD changes from "Please Wait" to "default".]
+
+2. Wait until the LCD changes to "default" or the name of the work file.
+
+### If the switch is lit
+
+Go to Check 2.
+
+## Check 2. Boot time
+
+Wait about 10 minutes and see whether the LCD changes to "default" or the name of the work file.
+
+When you turn on the power, the LCD shows "Please Wait" while the internal PC boots, and changes to "default" or the name of the work file when it is ready. This can take a few minutes.
+
+### If it changes after a while
+
+It boots, but it takes a long time.
+
+1. You can keep using it.
+2. If it has become clearly slower than before, the internal battery or storage device may need to be inspected.
+
+### If it stays at "Please Wait"
+
+Go to Check 3.
+
+## Check 3. Booting without USB and LAN cables
+
+See whether it boots when you unplug all USB and LAN cables and turn it on again.
+
+[Turn off the power](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down), unplug the cables, wait a moment, and turn it on again.
+
+### If it boots
+
+A connected peripheral or cable may be the cause.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+2. Connect just one cable and turn it on again.
+3. Add the cables one at a time in the same way to find the device or cable that causes the problem, and remove it.
+
+### If nothing changes
+
+See [Checking the boot screen on a monitor](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/boot-monitor). If you do not have a monitor, go to Check 4.
+
+## Check 4. What happened just before
+
+Follow the steps that match what happened just before the problem started.
+
+### If it was off for a long time or there was a power outage
+
+The battery that keeps the internal PC settings may be empty.
+
+CAUTION
+
+This can happen on older control boxes (CB02, CB03).
+
+1. Connect a keyboard to a USB port on the control box.
+2. Press F1 and check whether the LCD changes.
+3. If the LCD does not change, press F10 to save and exit. Do not change any other settings.
+4. Check that the LCD changes to "default" or the name of the work file.
+5. Even after it boots, the same problem can happen each time you turn on the power. If the internal battery needs to be replaced, request service from your distributor.
+
+### If you updated the software
+
+The update may not have finished normally.
+
+Do not turn the power off and on repeatedly. Tell us which version you updated to. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If nothing in particular happened
+
+The internal storage device, board, and communication cables need to be inspected.
+
+Send a photo of the LCD, and tell us whether the switch lamp was on and the fan could be heard. Include the serial numbers of the robot arm and the control box. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-boot-q2).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/boot-monitor
+Checking the boot screen on a monitor
+
+# Checking the boot screen on a monitor
+
+When the control box is stuck at "Please Wait", you can connect an HDMI monitor to it and check the boot screen.
+
+## Check first: what the monitor shows
+
+[Turn off the power](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down) and connect an HDMI monitor. Turn on the monitor first, then the control box.
+
+### If a message telling you to press F1 or a setup screen (BIOS) is shown
+
+The battery that keeps the internal PC settings may be empty.
+
+CAUTION
+
+This can happen on older control boxes (CB02, CB03).
+
+1. Connect a keyboard to a USB port on the control box.
+
+2. Press F1 and check whether the LCD changes.
+
+3. If the LCD does not change, press F10 to save and exit. Do not change any other settings.
+
+4. Check that the LCD changes to "default" or the name of the work file.
+
+[Figure: Main power switch on the top. Booting is complete when the LCD changes from "Please Wait" to "default".]
+
+5. Even after it boots, the same problem can happen each time you turn on the power. If the internal battery needs to be replaced, request service from your distributor.
+
+### If other text or an error screen is shown
+
+We need to check what the monitor shows.
+
+Prepare a photo of the monitor screen. Include the serial number of the control box. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If nothing is shown
+
+The internal PC may not be turning on.
+
+Send a photo of the LCD, and tell us whether the switch lamp was on and the fan could be heard. Include the serial number of the control box. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If you do not have a monitor
+
+Go to Check 4 of [Stuck at "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/please-wait).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-boot-hdmi).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/usb-connection
+Tablet USB connection fails
+
+# Tablet USB connection fails
+
+The tablet does not connect to the control box over USB. Go through the checks below in order.
+
+## Check 1. Control box LCD
+
+Check on the LCD whether the control box has finished booting.
+
+[Figure: Main power switch on the top. Booting is complete when the LCD changes from "Please Wait" to "default".]
+
+### If a message about "USB Permission" is shown
+
+The tablet may not have allowed USB debugging.
+
+1. Unplug the USB cable from the tablet and press "Revoke USB debugging authorizations" in Developer options.
+
+[Figure: "Revoke USB debugging authorizations"]
+
+2. Turn USB debugging off and on again.
+
+[Figure: "USB debugging" in Developer options]
+
+3. Plug the cable back in. When the dialog appears, check "Always allow from this computer" and tap Allow.
+
+[Figure: Check "Always allow from this computer" and tap Allow.]
+
+Related manuals: [Android Tablet Setting](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/android_tablet_setting)
+
+### If "Please Wait" is shown
+
+See [Stuck at "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/please-wait).
+
+### If "default" or the name of the work file is shown
+
+Go to Check 2.
+
+## Check 2. When the connection fails
+
+Check whether it does not connect at all or connects and then drops during use.
+
+### If it does not connect at all
+
+Go to Check 3.
+
+### If it connects but drops during use
+
+See [Connection drops during use](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/connection-drop).
+
+## Check 3. USB cable connection
+
+Check that the USB cable is plugged all the way in at both ends and stays firm when you move it.
+
+### If it is loose or you are not sure
+
+The USB cable connection may be loose.
+
+1. Unplug the USB cable at both the tablet and the control box, and plug it all the way back in.
+
+[Figure: Connect the tablet to the USB port inside the control box.]
+
+2. Check that the cable is not bent, crushed, or loose.
+
+3. If you use an extension cable or USB hub, remove it and connect directly.
+
+4. Some cables can only charge. Try another cable that supports data transfer.
+
+### If it is plugged in firmly
+
+Go to Check 4.
+
+## Check 4. USB settings on the tablet
+
+In Developer options, "Default USB configuration" must be MIDI and "USB debugging" must be on.
+
+### If the settings differ or you are not sure
+
+Check the USB settings on the tablet.
+
+1. Check that the connection mode in the RB UI is "USB connection".
+
+[Figure: Select "USB connection" as the connection mode.]
+
+2. If the tablet settings do not show Developer options, tap "Build number" at least 7 times in About tablet > Software information.
+
+[Figure: "Build number" in Software information]
+
+3. Open tablet Settings > Developer options > "Default USB configuration".
+
+[Figure: "Default USB configuration" in Developer options]
+
+4. Select MIDI. If it is already MIDI, select another item and then MIDI again.
+
+[Figure: Select MIDI.]
+
+5. Turn USB debugging off and on again.
+
+6. Unplug and replug the USB cable. When the dialog appears, select "Always allow". This dialog appears only once, on the first connection.
+
+7. If it does not connect right away, repeat these steps 2 to 3 times.
+
+Related manuals: [Android Tablet Setting](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/android_tablet_setting), [Ui Connection (USB)](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_connection_usb)
+
+### If the settings are the same
+
+Go to Check 5.
+
+## Check 5. Another cable or tablet
+
+Check whether it connects with another cable or another tablet.
+
+### If it connects
+
+The original cable or tablet may be the problem.
+
+1. Use the cable or tablet that connects.
+
+### If it still does not connect
+
+The problem may be in the tablet settings or the USB port on the control box.
+
+1. Try another USB port on the control box.
+
+2. [Turn off the power](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down) and turn it on again. When the LCD changes to "default", try connecting.
+
+3. Check the tablet settings again from the beginning.
+
+4. If the UI and control box versions are far apart, the connection can be unstable. If you have a tablet that connects, compare the two versions.
+
+[Figure: Versions on the main screen. System is the control box version, and UI is the app version.]
+
+Related manuals: [Android Tablet Setting](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/android_tablet_setting), [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-connection-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/connection-drop
+Connection drops during use
+
+# Connection drops during use
+
+The tablet connects, but the connection drops during use.
+
+## What to do
+
+The cable contact may be unstable, or you may have switched to another app.
+
+1. Unplug the USB cable at both the tablet and the control box, and plug it all the way back in.
+
+[Figure: Connect the tablet to the USB port inside the control box.]
+
+2. Check that the cable is not bent, crushed, or loose.
+
+3. If you use an extension cable or USB hub, remove it and connect directly.
+
+4. Some cables can only charge. Try another cable that supports data transfer.
+
+5. If you use wireless or LAN, check the LAN cable and the router power in the same way.
+
+6. Keep the RB UI open on the screen while you work.
+
+Related manuals: [Tablet PC Disconnection](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating_items/tablet_pc_disconnection)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-connection-q2).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power
+Power and Control Box
+
+# Power and Control Box
+
+Select the item you want to check below.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-off
+Power turns off during use
+
+# Power turns off during use
+
+The power turns off suddenly while you use the robot. Go through the checks below in order.
+
+## Check 1. What turned off
+
+Look at whether only the robot arm turned off or the control box LCD turned off as well.
+
+[Figure: LCD screen. Line 1 shows the system status, and line 2 shows the robot motion and status.]
+
+### If everything turned off, including the LCD
+
+The power supply to the control box may have been cut.
+
+1. Check that the power cable is plugged all the way in.
+
+[Figure: Line up the power cable connector and plug it all the way in.]
+
+2. Check whether the breaker has tripped.
+
+3. Check whether it turns off when another machine on the same power line turns on.
+
+### If only the robot arm turned off
+
+Go to Check 2.
+
+## Check 2. Error code in the RB UI
+
+Check which error code is shown in the RB UI.
+
+M0 is a notice that the robot arm power turned off.
+
+### If only M0 appeared or there is no code
+
+Go to Check 3.
+
+### If A97 or M58 appeared
+
+See [Power supply error (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/smps-error).
+
+### If a JAM, BIG, or CUR error appeared
+
+See [Joint overcurrent error (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/cur-error).
+
+### If an HCT error appeared
+
+See [Control box overheating (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/hct-error).
+
+### If a different code appeared
+
+See [Robot arm does not activate (A codes)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/no-activation).
+
+## Check 3. Connected emergency stop and safety devices
+
+Check whether an emergency stop switch, a safety device, or an external power-off signal is connected to the control box.
+
+### If a device is connected
+
+Poor contact in a switch or wiring may have cut the power.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off. If your equipment uses a safety device such as a door switch, do not replace it with a shorting bar.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Check that the screws on the safety terminals are tight, and check the wiring.
+
+[Figure: Example of a connected door switch]
+
+3. Check that no switch connector is loose and no cable is broken.
+
+4. If a power-off function is assigned to a digital input, check whether that signal is coming in.
+
+Related manuals: [Safety Input Configuration](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/config_safety_input)
+
+### If no device is connected
+
+Go to Check 4.
+
+## Check 4. Motion when it turns off
+
+Check whether it turns off only during a certain motion, such as screw tightening, pressing, or tool operation.
+
+### If it turns off only during a certain motion
+
+The impact or load of that motion may be the cause.
+
+1. Reduce the pressing force and the speed.
+2. Check that the current used by the tool is within the limit of the control box.
+3. Run the same motion again to check.
+
+### If it can turn off at any time
+
+The logs need to be checked.
+
+Logs are erased over time. Send the logs right after it turns off, and write down when it happened. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#power-off-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/smps-error
+Power supply error (A97, M58)
+
+# Power supply error (A97, M58)
+
+An A97 or M58 error appears in the RB UI.
+
+## A97, A127~A129: Power supply (SMPS) fault history
+
+[See the description of each code]
+- **A97** The history of overcurrent or undervoltage remains in the control box SMPS power supply. A control box reboot is required. If the problem persists, contact the manufacturer.
+- **A127** The history of overcurrent or undervoltage remains in the control box SMPS SWE12. There may be a problem with the control box grounding. If the problem persists, contact the manufacturer.
+- **A128** The history of overcurrent or undervoltage remains in the control box SMPS SWE1. There may be a problem with the control box grounding. If the problem persists, contact the manufacturer.
+- **A129** The history of overcurrent or undervoltage remains in the control box SMPS SWE2. There may be a problem with the control box grounding. If the problem persists, contact the manufacturer.
+- **M58** Control Box SMPS Error Check cable connection. Fuse may have been disconnected.
+
+An overcurrent or undervoltage may have occurred in the power supply (SMPS).
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Leave the power off for at least 30 minutes.
+
+3. Check that the 24V wiring connected to the control box is not shorted.
+
+[Figure: Control box terminal layout]
+
+4. Turn on the power and activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a97).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/hct-error
+Control box overheating (HCT)
+
+# Control box overheating (HCT)
+
+The control box is hot and an HCT error appears in the RB UI.
+
+## HCT: Control box overheating
+
+- **HCT** This error shows HCT in the RB UI or in the logs.
+
+The control box may have overheated.
+
+CAUTION
+
+This can happen when the surrounding temperature is high or after a strong collision.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down). Turn off the power switch at the bottom as well.
+
+[Figure: Turn off the power switch at the bottom of the control box.]
+
+2. Leave the power off for 30 to 40 minutes.
+
+3. Check the temperature around the control box. The maximum allowed operating temperature is 50°C.
+
+4. Turn it on again and activate the robot.
+
+[Figure: Activation (Control) button]
+
+Related manuals: [Operating Environment](https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/operating_environment)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-hct).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/fuse-a132
+24V fuse check (A132)
+
+# 24V fuse check (A132)
+
+This is how to check the 24V fuse in the control box when an A132 error appears.
+
+## A52~A55, A132: Control box internal power or fuse
+
+[See the description of each code]
+- **A52** Control Box 48 SMPS Error. Check cable connection Fuse may have been disconnected.
+- **A53** Control Box 24 SMPS Error. Check cable connection Fuse may have been disconnected.
+- **A54** Control Box 12 SMPS Error. Check cable connection Fuse may have been disconnected.
+- **A55** Control Box 5 SMPS Error. Check cable connection Fuse may have been disconnected.
+- **A132** Fail to get IO Board state data. Check IO board cable connection state. 24V IO Fuse may have been disconnected or broken. Control Box 24V SMPS may be damaged.
+- **M68** Control Box 48 SMPS Error Check cable connection. Fuse may have been disconnected.
+- **M69** Control Box 24 SMPS Error Check cable connection. Fuse may have been disconnected.
+- **M70** Control Box 12 SMPS Error Check cable connection. Fuse may have been disconnected.
+- **M71** Control Box 5 SMPS Error Check cable connection. Fuse may have been disconnected.
+
+The 24V wiring may be shorted, or the fuse may be blown.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off. Do not use a fuse with a different rating.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Find and fix any short in the wiring connected to the 24V terminals. Start with the wiring you added or changed most recently.
+
+3. Check that the shorting bars on the FUSE and external power terminals have not come out.
+
+[Figure: A53 error screen, and the location of the fuse and external power terminals]
+
+4. With the power off, check whether the 3A fuse in the FUSE holder is blown.
+
+[Figure: FUSE (24V, 3A) and external power terminals]
+
+5. If it is blown, fix the shorted wiring first, then replace it with the same 3A fuse. If the short remains, the new fuse can blow again.
+
+6. Turn on the power and check again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a132).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/inner-comm
+Control box internal communication error (A50, A51)
+
+# Control box internal communication error (A50, A51)
+
+An A50 or A51 error appears in the RB UI.
+
+## A50, A51: Control box internal communication
+
+- **A50** Control Box L2C Error Check the LAN cable between the Control-PC and the communication-interface-board.
+- **A51** Control Box SafetyMCU connection error Contact the manufacturer.
+- **M72** Control Box L2C Error Check the LAN cable between the Control-PC and the communication-interface-board.
+- **M73** Control Box SafetyMCU connection error. Contact the manufacturer.
+
+There may be a problem in the internal communication of the control box.
+
+1. [Turn the power completely off](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down) and turn it on again.
+
+2. Activate the robot again after the LCD changes to "default".
+
+[Figure: Main power switch on the top. Booting is complete when the LCD changes from "Please Wait" to "default".]
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a50).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/split-check
+Checking the arm and control box separately
+
+# Checking the arm and control box separately
+
+This is how to tell whether the robot arm or the control box needs to be inspected.
+
+## Check first: the error with the robot cable unplugged
+
+See whether the same error appears when you unplug the robot cable and turn on only the control box.
+
+[Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down), unplug the main cable at the control box side, and turn on only the control box to check.
+
+[Figure: Control box side of the main cable. This connector has pins.]
+
+### If the same error appears
+
+The control box may need to be inspected.
+
+Prepare a photo of the error screen and the serial number of the control box. Turn off the power before you plug the cable back in. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If that error does not appear
+
+The robot arm or the main cable may need to be inspected.
+
+Prepare the serial numbers of the robot arm and the control box, and tell us if there was a collision. Do not plug the cable back in until it has been inspected. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If a different error appears
+
+More checks are needed to find which side has the problem.
+
+Write down the new error code. A communication error can appear when the robot arm is unplugged. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If it is hard to check
+
+We need to find out whether the problem is in the robot arm or the control box.
+
+Prepare the error code and the serial numbers of both products. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#power-off-split).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/smoke
+Smoke or burning smell
+
+# Smoke or burning smell
+
+There is smoke or a burning smell from the control box. Cut the power right away and stop using the robot.
+
+## What to do
+
+CAUTION
+
+If there is still smoke or a flame, do not go near it. If you suspect an electric shock, do not touch the robot or any connected device. Cut the power first.
+
+1. Press the emergency stop switch and turn off the building breaker to cut the power.
+2. After confirming that the power is off, unplug the control box power cable.
+3. Do not turn it on again until the cause is found. Do not replace fuses or parts and try to turn it on.
+4. Take photos of the burn marks and wiring, write down the serial numbers of the robot arm and the control box, and request service from your distributor.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#power-off-smoke).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down
+Power-off order
+
+# Power-off order
+
+Turn off the robot arm power first, then turn off the control box.
+
+## Steps
+
+1. Press the connection icon at the top right of the RB UI.
+
+[Figure: Press the connection icon at the top right.]
+
+2. Press Powerdown to turn off the robot arm power first. You will hear the brakes lock one after another.
+
+[Figure: Pressing Powerdown locks the joint brakes.]
+
+3. Press and hold the power button on the top of the control box for at least 3 seconds.
+
+[Figure: Press and hold the power button on the top of the control box for at least 3 seconds.]
+
+4. Turn off the power switch at the bottom of the control box.
+
+[Figure: Turn off the power switch at the bottom of the control box.]
+
+Related manuals: [Operating the Robot](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/start_user_guide_items/operating_the_robot)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#arm-drop).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation
+Robot Operation and Alarms
+
+# Robot Operation and Alarms
+
+Select the item you want to check below.

@@ -1,0 +1,1545 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script
+Descripción general de RB/UI Script
+
+# RB UI Script v6.10
+
+Ejemplo 2015
+
+## Paso a paso: ejecutar un script con una entrada digital
+
+[Figura: slides]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/variable_types_and_declaration
+12.1 Declaración de variables y conceptos básicos
+
+# Declaración de variables y conceptos básicos
+
+UI Script de Rainbow Robotics admite los siguientes tipos de datos.
+
+- **var** : guarda un único número.
+- **arr** : guarda una matriz de varios números. (hasta 20 elementos)
+- **str** : guarda una cadena.
+- **point, pnt** : guarda la información de una postura (x, y, z, Rx, Ry, Rz).
+- **joint, jnt** : guarda los ángulos de las articulaciones (J0, J1, J2, J3, J4, J5).
+- **vec** : vector que gestiona números.
+
+(Para los vectores de números y cadenas, consulte aparte el **capítulo 10**.)
+
+A continuación se muestra un ejemplo de declaración de variables.
+
+## 1. var
+
+Ejemplo:
+
+```
+var my_val          # Assign variable without initial value (initial value is 0)
+var my_val = 1      # Assign variable with initial value
+```
+
+## 2. arr
+
+Ejemplo:
+
+```
+arr my_arr              # Assign array without initial value (initial value is {0, 0, … , 0})
+arr my_arr = {1, 2, 3}  # Assign array with initial value
+```
+
+## 3. str
+
+Ejemplo:
+
+```
+str my_str              # Assign string without initial value (initial value is “”)
+str my_str = “Hello”    # Assign string with initial value
+```
+
+## 4. point, pnt
+
+Ejemplo:
+
+```
+point my_point          # Assign point without initial value (initial value is {0, 0, 0, 0, 0, 0})
+point my_point = {100, 200, 300, 90, 0, 90}   # Assign point with initial value
+pnt my_point = {50, 100, 100, 90, 0, 0}       # Assign point with initial value
+```
+
+## 5. joint, jnt
+
+Ejemplo:
+
+```
+joint my_joint          # Assign joint without initial value (initial value is {0, 0, 0, 0, 0, 0})
+joint my_joint = {0, 0, 0, 90, 0, 0}    # Assign joint with initial value
+jnt my_joint = {30,0,0,90,0,0}          # Assign joint with initial value
+```
+
+## 6. Abreviaturas
+
+En este documento se utilizan las siguientes abreviaturas.
+
+| Abreviatura |  |
+| v | tipo variable (var) |
+| a | tipo matriz (arr) |
+| s | tipo cadena (str) |
+| P | tipo Point (pnt) |
+| J | tipo Joint (jnt) |
+
+## 7. Tipo Point y tipo Joint
+
+Las variables de tipo Point y Joint pueden utilizarse como variables temporales sin nombre.
+
+- Point temporal: pnt[x, y, z, Rx, Ry, Rz]
+- Joint temporal: jnt[J0, J1, J2, J3, J4, J5]
+
+Estas variables temporales pueden utilizarse directamente sin declarar un nombre y
+se emplean de la siguiente manera.
+
+- **Método 1** : ejemplo en el que se declara una variable y se utiliza en una función.
+- **Método 2** : ejemplo en el que se utiliza la variable temporal como argumento de la función sin declarar una variable.
+
+Método 1:
+
+```
+jnt my_angle = {0,0,90,0,90,0}  # Assign joint type with name ‘my_angle’.
+move_j(my_angle, 60, 80)        # Use ‘my_angle’ as an input argument of function ‘move_j’.
+
+pnt my_point = {100, 200, 300, 90, 0, 0}  # Assign point type with name ‘my_point’.
+move_l(my_point, 20, 5)                   # Use ‘my_point’ as an input argument of function ‘move_l’
+```
+
+Método 2:
+
+```
+move_j(jnt[0,0,90,0,90,0], 60, 80)       # temporary joint type is used as an input argument of function ‘move_j’.
+move_l(pnt[100,200,300,90,0,0], 60, 80)  # temporary point type is used as an input argument of function ‘move_l’.
+```
+
+Los ejemplos anteriores utilizan las funciones move_j(J, v, v) y move_l(P, v, v).
+
+Para obtener más información sobre estas funciones, consulte el capítulo 7. Funciones de movimiento.
+
+## 8. Ejemplos de UI Script
+
+Rainbow UI Script puede utilizarse de la siguiente manera
+
+Ejemplo 1. Operación matemática sencilla
+
+```
+var a = 1                # Assign variable, name is ‘a’ and init-value 1
+var b = 2                # Assign variable, name is ‘b’ and init-value 2
+var c                    # Assign variable, name is ‘c’
+c = a *b + 5 + sqrt(4)   # ‘c’ stores the result value of 9
+```
+
+Ejemplo 2. Movimiento básico
+
+```
+joint target_angle = {0, 0, 90, 0, 90, 0}   # Assign joint type, name is ‘target_angle’
+
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+target_angle[0] = target_angle[0] + 45      # Add 45 degrees to the axis-0 value from the previous value.
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+target_angle[0] = target_angle[0] + 45      # Add 45 degrees to the axis-0 value from the previous value.
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+
+move_j(jnt[0, 0, 0, 0, 0, 0], 60, 80)       # move arm with ‘move_j’ to zero-home posture
+```
+
+Ejemplo 3. Función de cadenas
+
+```
+str my_text = “123.78”                  # Assign string with name ‘my_text’
+
+var result_1 = to_num_int(my_text)      # 123 is stored in variable ‘result_1’
+var result_2 = to_num(my_text)          # 123.78 is stored in variable ‘result_2’
+var result_3 = round( to_num(my_text) ) # 124 is stored in variable ‘result_3’
+
+str my_text2 = “abc”                    # Assign string with name ‘my_text2’
+str my_text3 = my_text + my_text2       # “123.78abc” is stored in string ‘my_text3’
+```
+
+## 9. Operadores
+
+Pueden utilizarse los siguientes operadores de comparación y lógicos.
+
+### 9.1 Operadores de comparación
+
+1. A >= B
+- 1 (True) si el lado izquierdo es mayor o igual que el derecho; de lo contrario, 0 (False)
+2. A <= B
+- 1 (True) si el lado derecho es mayor o igual que el izquierdo; de lo contrario, 0 (False)
+3. A == B
+- 1 (True) si ambos lados son iguales; de lo contrario, 0 (False)
+4. A != B
+-1 (True) si ambos lados no son iguales; de lo contrario, 0 (False)
+
+### 9.2 Operadores lógicos
+
+A && B
+
+A and B
+
+A AND B
+
+A And B
+
+- 1 (True) solo si ambos lados son True; de lo contrario, 0 (False)
+
+A || B
+
+A or B
+
+A OR B
+
+A Or B
+
+- 1 (True) si alguno de los lados es True; 0 (False) si ambos son False
+
+### 9.3 True y False
+
+Los valores TRUE y FALSE utilizados en las operaciones de comparación/lógicas corresponden a los siguientes valores.
+
+True = TRUE = true = 1
+
+False = FALSE = false = 0
+
+Por lo tanto, los dos ejemplos siguientes son la **misma expresión**.
+
+Ejemplo 1.
+
+```
+if (SD_SOCK_IS_OPEN_0 == True){
+    // something to do
+}
+```
+
+Ejemplo 2.
+
+```
+if (SD_SOCK_IS_OPEN_0 == 1){
+    // something to do
+}
+```
+
+## 10. Unidades
+
+La sintaxis de Script de Rainbow Robotics utiliza las siguientes unidades.
+
+- Ángulo: grados
+- Posición: mm (0.001m)
+
+En la sintaxis de Script de Rainbow Robotics se utiliza la siguiente notación de rotación.
+
+- Ángulos de Euler Z-Y’-X’’ (grados)
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions
+12.2 Funciones y constantes matemáticas
+
+# Funciones matemáticas
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions_items/trigonometric_functions
+12.2.1~12.2.6 Funciones trigonométricas
+
+# Funciones trigonométricas
+
+## 12.2.1 v = cos(v)
+
+Función trigonométrica coseno.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número (unidad: radianes)
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = cos(45*D2R)     # my_result = 0.7071
+```
+
+## 12.2.2 v = cosd(v)
+
+Función trigonométrica coseno.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número **(unidad: grados)**
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = cosd(45)    # my_result= 0.7071
+```
+
+## 12.2.3 v = sin(v)
+
+Función trigonométrica seno.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número **(unidad: radianes)**
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = sin(30*D2R)   # my_result= 0.5
+```
+
+## 12.2.4 v = sind(v)
+
+Función trigonométrica seno.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número **(unidad: grados)**
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = sind(30)    # my_result= 0.5
+```
+
+## 12.2.5 v = tan(v)
+
+Función trigonométrica tangente.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número **(unidad: radianes)**
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = tan(45*D2R)   # my_result=1
+```
+
+## 12.2.6 v = tand(v)
+
+Función trigonométrica tangente.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número **(unidad: grados)**
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = tand(45)    # my_result=1
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions_items/inverse_trigonometric_functions
+12.2.7~12.2.14 Funciones trigonométricas inversas
+
+# Funciones trigonométricas inversas
+
+## 12.2.7 v = acos(v)
+
+Función trigonométrica arcocoseno.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número **(unidad: radianes)**
+
+Ejemplo:
+
+```
+var my_result = acos(-1)    # my_result= PI (3.141592)
+```
+
+## 12.2.8 v = acosd(v)
+
+Función trigonométrica arcocoseno.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número **(unidad: grados)**
+
+Ejemplo:
+
+```
+var my_result = acosd(-1)    # my_result=180
+```
+
+## 12.2.9 v = asin(v)
+
+Función trigonométrica arcoseno.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número **(unidad: radianes)**
+
+Ejemplo:
+
+```
+var my_result = asin(1)    # my_result= 1.5708
+```
+
+## 12.2.10 v = asind(v)
+
+Función trigonométrica arcoseno.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número **(unidad: grados)**
+
+Ejemplo:
+
+```
+var my_result = asind(1)    # my_result= 90
+```
+
+## 12.2.11 v = atan(v)
+
+Función trigonométrica arcotangente.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número **(unidad: radianes)**
+
+Ejemplo:
+
+```
+var my_result = atan(1)    # my_result= 0.7854
+```
+
+## 12.2.12 v = atand(v)
+
+Función trigonométrica arcotangente.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número **(unidad: grados)**
+
+Ejemplo:
+
+```
+var my_result = atand(1)    # my_result= 45
+```
+
+## 12.2.13 v = atan2(v, v)
+
+Función trigonométrica inversa que calcula la arcotangente teniendo en cuenta el cuadrante.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: variable o número de la dirección y
+
+v: variable o número de la dirección x
+
+- Devuelve:
+
+v : devuelve un único número **(unidad: radianes)**
+
+Ejemplo:
+
+```
+var my_result = atan2(1, 1)    # my_result= 0.7854
+```
+
+## 12.2.14 v = atan2d(v, v)
+
+Función trigonométrica inversa que calcula la arcotangente teniendo en cuenta el cuadrante.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: variable o número de la dirección y
+
+v: variable o número de la dirección x
+
+- Devuelve:
+
+v : devuelve un único número **(unidad: grados)**
+
+Ejemplo:
+
+```
+var my_result = atan2d(1, 1)    # my_result= 45
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions_items/constants
+12.2.15~12.2.17 Constantes
+
+# Constantes
+
+## 12.2.15 PI
+
+Constante que representa el número pi (π).
+
+Ejemplo:
+
+```
+var my_val = PI    # my_val = 3.142
+```
+
+## 12.2.16 R2D
+
+Constante (180/PI) para convertir de radianes a grados.
+
+Ejemplo:
+
+```
+var my_val= PI*R2D    # my_val=180
+```
+
+## 12.2.17 D2R
+
+Constante (PI/180) para convertir de grados a radianes.
+
+Ejemplo:
+
+```
+var my_val= 180*D2R    # my_val=3.142
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions_items/general_math_functions
+12.2.18~12.2.26 Funciones matemáticas generales
+
+# Funciones matemáticas generales
+
+## 12.2.18 v = abs(v)
+
+Calcula el valor absoluto del argumento de entrada
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = abs(-5.2)    # my_result= 5.2
+```
+
+## 12.2.19 v = sqrt(v)
+
+Función de raíz cuadrada.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = sqrt(4)    # my_result= 2
+```
+
+## 12.2.20 v = cell(v)
+
+Función de redondeo hacia arriba.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = cell(4.2)    # my_result= 5
+```
+
+## 12.2.21 v = floor(v)
+
+Función de redondeo hacia abajo.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = floor(4.8)    # my_result= 4
+```
+
+## 12.2.22 v = round(v)
+
+Función de redondeo.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = round(4.2)    # my_result= 4
+var my_result = round (4.8)   # my_result= 5
+```
+
+## 12.2.23 v = log(v)
+
+Función de logaritmo natural (ln).
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = log(4)  # my_result= 1.3862
+```
+
+## 12.2.24 v = log10(v)
+
+Función de logaritmo (log10).
+
+- Entrada:
+
+Una variable o un número constante
+
+v: variable o número
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = log10(3)    # my_result= 0.4771
+```
+
+## 12.2.25 v = pow(v, v)
+
+Función de potencia.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: variable o constante que es la base de la potencia
+
+v: variable o constante que es el exponente de la potencia
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = pow(2,3)    # my_result= 8
+```
+
+## 12.2.26 v = rand()
+
+Función que genera un número aleatorio con distribución uniforme entre 0 y 1.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+v : devuelve un único número
+
+Ejemplo:
+
+```
+var my_result = rand()    # my_result= 0.1315
+var my_result = rand()    # my_result= 0.7869
+var my_result = rand()    # my_result= 0.4277
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions_items/array_functions
+12.2.27~12.2.29 Funciones de matrices
+
+# Funciones de matrices
+
+## 12.2.27 v = arr_size(a)
+
+Devuelve el tamaño de una variable de tipo matriz
+
+- Entrada:
+
+a: variable de tipo matriz
+
+- Devuelve:
+
+v: devuelve un único número
+
+Ejemplo:
+
+```
+var my_size
+arr my_arr = {1,2,3,4}
+my_size = arr_size(my_arr)    # my_size= 4
+```
+
+## 12.2.28 a = arr_sub(a, v)
+
+Recorta la matriz de origen a la longitud indicada, contando desde el principio.
+
+- Entrada:
+
+a: variable de tipo matriz
+
+v: tamaño deseado
+
+- Devuelve:
+
+a: matriz recortada
+
+## 12.2.29 a = arr_sub(a, v, v)
+
+Recorta la matriz de origen a la longitud indicada, contando desde el punto inicial indicado.
+
+- Entrada:
+
+a: variable de tipo matriz
+
+v: índice del punto inicial
+
+v: tamaño deseado
+
+- Devuelve:
+
+a: matriz recortada
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions_items/rotation_and_coordinate_conversion
+12.2.30~12.2.38 Rotación y conversión de coordenadas
+
+# Rotación y conversión de coordenadas
+
+## 12.2.30 a = zyzE_to_zyxE(a), a = xyzE_to_zyxE(a), a = xyxE_to_zyxE(a), a = xzxE_to_zyxE(a), a = yzyE_to_zyxE(a), a = yxyE_to_zyxE(a), a = zxzE_to_zyxE(a)
+
+Convierte ángulos de Euler en 3x1 en ángulos de Euler ZY'X'' en 3x1.
+
+- Entrada:
+
+a: matriz de ángulos de Euler de origen (la longitud debe ser 3)
+
+- Devuelve:
+
+a: matriz de ángulos de Euler convertidos (ZY’X’’) (longitud = 3)
+
+## 12.2.31 a = zyzE_to_R(a), a = xyzE_to_R(a), a = xyxE_to_R(a), a = xzxE_to_R(a), a = yzyE_to_R(a), a = yxyE_to_R(a), a = zxzE_to_R(a), a = zyxE_to_R(a)
+
+Convierte ángulos de Euler de 3x1 en una matriz de rotación.
+
+- Entrada:
+
+a: matriz de ángulos de Euler de origen (la longitud debe ser 3)
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.32 a = RxMat(v), a = RyMat(v), a = RzMat(v)
+
+Genera una matriz de rotación a partir de los ángulos introducidos. Rx, Ry y Rz representan los respectivos ejes de rotación.
+
+- Entrada:
+
+v: ángulo en grados
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.33 a = R_TCP
+
+Devuelve la matriz de rotación del TCP actual.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.34 a = point_to_R(P, v)
+
+Extrae la matriz de rotación de la variable Point introducida.
+
+- Entrada:
+
+P: variable Point
+
+v: opción
+
+- 0 : X,Y,Z,Rx,Ry,Rz Point -> R
+- 1 : X,Y,Z,Rz,Ry,Rx Point -> R
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.35 a = Rinverse(a), a = Rtranspose(a)
+
+Calcula la inversa (transpuesta) de la matriz de rotación.
+
+- Entrada:
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.36 a = R_x_R(a, a)
+
+Multiplicación de matrices de rotación
+
+- Entrada:
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.37 a = R_x_V(a, a)
+
+Multiplicación de una matriz de rotación por un vector (3x1)
+
+- Entrada:
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+a: vector de origen (la longitud debe ser 3)
+
+- Devuelve:
+
+a: vector multiplicado (longitud = 3)
+
+## 12.2.38 a = R_to_zyxE(a)
+
+Convierte una matriz de rotación en ángulos de Euler ZY’X’’
+
+- Entrada:
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+- Devuelve:
+
+a: matriz de ángulos de Euler convertidos (longitud = 3)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/string_functions
+12.3 Funciones de cadenas
+
+# Funciones de cadenas
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/string_functions_items/string_handling
+12.3.1~12.3.6 Tratamiento de cadenas
+
+# Tratamiento de cadenas
+
+## 12.3.1 v = str_empty(s)
+
+Función que indica si una cadena contiene datos.
+
+- Entrada:
+
+Una variable de tipo cadena o una cadena constante.
+
+s: variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+v : devuelve un único número, 0 o 1 **(si la cadena está vacía, 1; si no está vacía, 0)**
+
+Ejemplo:
+
+```
+string my_str1 = “rainbow”
+string my_str2
+
+var my_result1 = str_empty(my_str1)    # my_result1= 0
+var my_result2 = str_empty(my_str2)    # my_result2= 1
+```
+
+## 12.3.2 v = str_find(s, s)
+
+Función que devuelve el índice de la posición de una cadena dentro de otra.
+
+- Entrada:
+
+Dos variables de tipo cadena o cadenas constantes.
+
+s: cadena de referencia
+
+s: cadena que se busca (objetivo)
+
+- Devuelve:
+
+v: devuelve un único número correspondiente al índice.
+
+: si no existe, devuelve -1.
+
+Ejemplo:
+
+```
+string my_str1 = “rainbow_robotics”
+string my_str2 = “robotics”
+
+var my_result = str_find(my_str1, my_str2)  # my_result= 8
+```
+
+## 12.3.3 v = str_len(s)
+
+Función que devuelve la longitud de una cadena.
+
+- Entrada:
+
+Una variable de tipo cadena o una cadena constante.
+
+s: variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+v: devuelve un único número (longitud de la cadena)
+
+Ejemplo:
+
+```
+string my_str = “rainbow_robotics”
+var my_result = str_len(my_str)    # my_result= 16
+```
+
+## 12.3.4 s = str_sub(s, v, v)
+
+Función que recorta una cadena y devuelve una parte de ella.
+
+- Entrada:
+
+Una variable de tipo cadena o cadena constante y dos variables.
+
+s: cadena de referencia
+
+v: índice inicial del recorte (variable o número)
+
+v: longitud del recorte (variable o número)
+
+- Devuelve:
+
+s: cadena recortada devuelta
+
+Ejemplo:
+
+```
+string my_str = “rainbow_robotics”
+string my_result = str_sub(my_str, 3, 7)    # my_result= “nbow_ro”
+```
+
+## 12.3.5 s = str_cat(s, s)
+
+Función que une cadenas.
+
+- Entrada:
+
+Dos variables de tipo cadena o cadenas constantes.
+
+s: primera cadena
+
+s: segunda cadena
+
+- Devuelve:
+
+s: cadena unida devuelta
+
+Ejemplo:
+
+```
+string my_str1 = “hi”
+string my_str2 = “rainbow”
+
+string my_res = str_cat(my_str1, my_str2)     # my_res= “hirainbow”
+string my_res2 = my_str1 + my_str2            # ’+’ operator returns same result
+string my_res3 = “My name” + “ is “ + “RB!”   # my_res3= “My name is RB!”
+```
+
+## 12.3.6 v = str_cmp(s, s)
+
+Función que compara cadenas entre sí.
+
+- Entrada:
+
+Dos variables de tipo cadena o cadenas constantes.
+
+s: cadena de referencia
+
+s: cadena que se compara
+
+- Devuelve:
+
+v: devuelve 0 si las cadenas son iguales, o un número distinto de cero si son diferentes.
+
+Si las cadenas no son iguales, compara el primer carácter diferente y devuelve un número mayor
+que cero si la cadena de referencia es mayor que la comparada, y menor que cero si es menor.
+
+Ejemplo:
+
+```
+string my_str1 = “hello”
+string my_str2 = “hello”
+string my_str3 = “hgello”
+string my_str4 = “Hello”
+
+var my_result1 = str_cmp(my_str1, my_str2)  # my_result1= 0
+var my_result2 = str_cmp(my_str2, my_str3)  # my_result2= -2  … compare e(101) and g(103)
+var my_result3 = str_cmp(my_str3, my_str2)  # my_result3= 2   … compare g(103) and e(101)
+var my_result4 = str_cmp(my_str1, my_str4)  # my_result4= 32  … compare h(104) and (72)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/string_functions_items/string_conversion_and_parsing
+12.3.7~12.3.11 Conversión y separación de cadenas
+
+# Conversión y separación de cadenas
+
+## 12.3.7 v = to_num(s)
+
+Convierte los números en forma de caracteres (cadena) en números reales
+
+- Entrada:
+
+Una variable de tipo cadena o una cadena constante.
+
+s: variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+v: devuelve un único número
+
+Ejemplo:
+
+```
+str my_string = “123.45”
+var my_result = to_num(my_string)   # my_result= 123.45
+```
+
+## 12.3.8 s = to_str (v), s = to_str (a), s = to_str (P), s = to_str (J)
+
+## 12.3.9 s = to_str_raw (v), s = to_str_raw (a), s = to_str_raw (P), s = to_str_raw (J)
+
+Convierte los tipos variable/point/joint en una expresión de tipo cadena
+
+- Entrada:
+
+Una variable de tipo variable, matriz, point o joint
+
+v/a/P/J: variable, matriz, número, point o joint
+
+- Devuelve:
+
+s: cadena devuelta
+
+Ejemplo:
+
+```
+var my_value = 123.45
+str my_result = to_str(my_value)        # my_result= “123.45”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str(my_point)        # my_result=“{100,200,300,90,0,0}”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str(my_joint)        # my_result= “{90,0,0,90,0,0}”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str_raw(my_point)    # my_result=“100,200,300,90,0,0”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str_raw(my_joint)    # my_result= “90,0,0,90,0,0”
+```
+
+## 12.3.10 s = to_str_int(v)
+
+Convierte un número en una cadena de números enteros.
+
+- Entrada:
+
+Una variable de tipo cadena o una cadena constante.
+
+s: variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+s: cadena devuelta
+
+Ejemplo:
+
+```
+var my_value = 123.45
+str my_result = to_str_int(my_value)    # my_result= “123”
+```
+
+## 12.3.11 a = str_parse(s, s, s, s)
+
+Analiza una cadena con encabezado (header) y final (tail) y la guarda en forma de matriz numérica.
+
+- Entrada:
+
+s: cadena de origen. Variable de tipo cadena o cadena constante
+
+s: cadena de encabezado (header). Variable de tipo cadena o cadena constante
+
+s: cadena final (tail). Variable de tipo cadena o cadena constante
+
+s: cadena separadora. Variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+a: matriz devuelta
+
+Ejemplo:
+
+```
+str my_source_str = “S43,22,31,44,-5”
+var my_result = str_parse(my_source_str, “S”, “”, “,”)
+# my_result[0] = 5 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44, my_result[5] = -5
+
+str my_source_str = “S{43/22/31/44}E”
+var my_result = str_parse(my_source_str, “S{”, “}E”, “/”)
+# my_result[0] = 4 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44
+
+str my_source_str = “-100,200,-300”
+var my_result = str_parse(my_source_str, “”, “”, “,”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+
+str my_source_str = “STX-100$200$-300ETX”
+var my_result = str_parse(my_source_str, “STX”, “ETX”, “$”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/bit_functions
+12.4 Funciones de bits
+
+# Funciones de bits
+
+## 1. v = get_bit(v, v)
+
+Función que obtiene el bit de una posición determinada de una variable o constante.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: variable o número del que se obtiene el bit.
+
+v: índice (posición) del bit de destino. El índice empieza en 0.
+
+- Devuelve:
+
+v: valor del bit (0 o 1)
+
+Ejemplo:
+
+```
+                                # 1234 = 0b10011010010
+var my_bit = get_bit(1234, 3)   # my_bit= 0
+```
+
+## 2. set_bit(v, v)
+
+Función que cambia a 1 el bit de una posición determinada de la variable.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: variable o número en el que se activa el bit
+
+v: índice (posición) del bit de destino. El índice empieza en 0.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+var my_var = 1234    # 1234 = 0b10011010010
+set_bit(my_var, 3)   # my_var= 1242
+```
+
+## 3. clear_bit(v, v)
+
+Función que cambia a 0 el bit de una posición determinada de la variable.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: variable o número en el que se borra el bit
+
+v: índice (posición) del bit de destino. El índice empieza en 0.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+var my_var = 1234       # 1234 = 0b10011010010
+clear_bit(my_var, 1)    # my_var= 1232
+```
+
+## 4. <<, >>, &, |
+
+Operadores de desplazamiento de bits y operadores and/or de bits
+
+Pueden utilizarse para desplazar bits o realizar operaciones and/or de bits.
+
+Ejemplo:
+
+```
+Var my_num = 12             # my_num = 0b1100
+Var my_num2 = my_num << 2   # my_num2 = 48 (0b110000)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions
+12.5 Funciones del sistema
+
+# Funciones del sistema
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/halt_initialization_and_mode_change
+12.5.1~12.5.5 Parada, inicialización y cambio de modo
+
+# Parada, inicialización y cambio de modo
+
+## 12.5.1 halt
+
+Detiene cualquier flujo de programa o acción/movimiento.
+
+Ejemplo:
+
+```
+halt
+```
+
+## 12.5.2 task stop
+
+Detiene cualquier flujo de programa o acción/movimiento.
+
+Ejemplo:
+
+```
+task stop
+```
+
+## 12.5.3 mc jall init
+
+Aplica la alimentación de CC al brazo robótico, conecta los servos y lo activa. (activación)
+
+## 12.5.4 pgmode real
+
+Cambia el modo de funcionamiento del robot a 'Real-Robot'.
+
+## 12.5.5 pgmode simulation
+
+Cambia el modo de funcionamiento del robot a 'Simulation'.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/program_load_and_run
+12.5.6~12.5.12 Carga y ejecución de programas
+
+# Carga y ejecución de programas
+
+## 12.5.6 program_load_and_run(s)
+
+Carga y ejecuta el proyecto/programa indicado
+
+- Entrada:
+
+s: nombre del proyecto en forma de cadena.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+program_load_and_run(“my_project”)
+program_load_and_run(“hello_world_v90”)
+```
+
+## 12.5.7 task load your_project_name
+
+Carga el archivo de proyecto guardado
+
+- Entrada:
+
+Nombre wsl del proyecto/programa
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+task load hello_world
+task load my_project_123
+```
+
+## 12.5.8 task play once
+
+Ejecuta el programa cargado.
+
+## 12.5.9 task stop
+
+Detiene cualquier flujo de programa o acción/movimiento.
+
+## 12.5.10 task pause
+
+Pone en pausa el programa/movimiento en ejecución.
+
+## 12.5.11 task resume_a
+
+Reanuda tras una “pausa general”
+
+## 12.5.12 task resume_b
+
+Reanuda tras una “detección de colisión”
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/pattern_and_kinematics
+12.5.13~12.5.16 Patrones y cálculo cinemático
+
+# Patrones y cálculo cinemático
+
+## 12.5.13 v = pattern_get_count(v)
+
+Función que obtiene el índice actual de la cuadrícula que está ejecutando la función Pattern.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: número de Pattern (es necesario comprobar el número asignado)
+
+: el número único del patrón se configura en Pattern Action.
+
+- Devuelve:
+
+v: devuelve el índice actual de la cuadrícula.
+
+Ejemplo:
+
+```
+var current_count = pattern_get_count(6691)   # Get the current grid index of pattern number 6691.
+```
+
+## 12.5.14 pattern_set_count(v, v)
+
+Función que fuerza el índice de la cuadrícula en el que trabaja la función Pattern.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: número de Pattern (es necesario comprobar el número asignado)
+
+: el número único del patrón se configura en Pattern Action.
+
+v: índice de cuadrícula deseado
+
+: si es un patrón plano 2D con 3x5 = 15 puntos de cuadrícula, los índices configurables son de 0 a 14.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+pattern_set_count(6691, 3)  # Set the grid index of pattern number 6691 to 3.
+```
+
+## 12.5.15 P = calc_fk_tcp(v, v, v, v, v, v), P = calc_fk_tcp(J)
+
+Calcula la postura del TCP respecto a las coordenadas globales (base) a partir de los ángulos de las seis articulaciones.
+
+- Tipo de entrada 1:
+
+Seis variables o números constantes.
+
+v, v, v, v, v, v: ángulos de las seis articulaciones (unidad: grados)
+
+- Tipo de entrada 2:
+
+J: una variable de tipo Joint que contiene los ángulos de las seis articulaciones.
+
+- Devuelve:
+
+P: variable de tipo Point que contiene la postura del TCP respecto a las coordenadas globales (base)
+
+Ejemplo:
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tcp(my_joint)     # my_result= {0, -207.62, 1100.59, 0, 0, 0}
+                                            # Depending on the TCP setting or robot model, the result may be different.
+
+point my_result = calc_fk_tcp(0,0,0,0,0,0)  # Same result will be return to ‘my_result’
+```
+
+## 12.5.16 P = calc_fk_tfc(v, v, v, v, v, v), P = calc_fk_tfc(J)
+
+Calcula la postura del TFC (centro de la brida de herramienta) respecto a las coordenadas globales (base) a partir de los ángulos de las seis articulaciones.
+
+**※ La brida de herramienta es la parte del robot en la que se monta la pinza/herramienta.**
+
+- Tipo de entrada 1:
+
+Seis variables o números constantes.
+
+v, v, v, v, v, v: ángulos de las seis articulaciones (unidad: grados)
+
+- Tipo de entrada 2:
+
+J: una variable de tipo Joint que contiene los ángulos de las seis articulaciones.
+
+- Devuelve:
+
+P: variable de tipo Point que contiene la postura del TFC respecto a las coordenadas globales (base)
+
+Ejemplo:
+
+```
+joint my_joint = {0,0,0,0,0,0}
+point my_result = calc_fk_tfc(my_joint)     # my_result= {0, -207.62,1100.59,0,0,0}
+
+point my_result = calc_fk_tfc(0,0,0,0,0,0)  # Same result will be return to ‘my_result’
+```

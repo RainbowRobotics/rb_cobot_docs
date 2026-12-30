@@ -1,0 +1,84 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/tool_tcp_items/tool_list
+
+# Tool List
+
+5개의 Tool 값(TCP, CoG, payload)을 저장할 수 있습니다.
+
+[그림]
+
+- **저장된 Tool List** : 현재 세팅 된 TCP 값을 나타냅니다.
+- **Tool List 수정** : 수정하고자 하는 TCP 번호를 선택합니다. 이름, TCP 위치 및 무게 중심 등을 설정한 뒤 저장합니다.
+- **저장** : 변경된 설정을 저장할 수 있습니다.
+
+## 1. 세부 설명
+
+### 1.1 툴 목록 만들고 선택하기
+
+[그림: Setup의 Tool/TCP 화면]
+
+사용자는 Setup > Tool/TCP에서 TCP 및 페이로드 설정을 할 수 있습니다.
+
+여러 개의 툴을 사용하는 경우 Tool List를 사용할 수 있습니다.
+
+사용자는 최대 5개의 TCP와 Payload를 설정할 수 있습니다.
+
+[그림: Setup의 Tool List 화면]
+
+1. Setup > Tool List로 이동합니다.
+2. 툴 번호를 선택하고 이름을 지정합니다.
+3. TCP 및 Payload 값을 설정합니다.
+4. Save를 클릭하여 설정을 저장하고 내용을 확인합니다.
+
+[그림: Setting의 Tool List Select 화면]
+
+5. Make > Setting으로 이동합니다.
+6. Function list를 Tool List Select로 설정합니다.
+7. Tool List에서 사용할 툴을 선택합니다.
+8. Select 버튼을 클릭하여 TCP 및 Payload 설정을 적용합니다.
+
+(이 설정은 한 번만 적용됩니다.)
+
+(선택 후 현재 TCP 이름이 변경됩니다.)
+
+(모든 티칭 포인트는 올바른 TCP 설정 상태에서 생성해야 합니다.)
+
+[그림: Make 화면의 TCP Set 아이콘]
+
+9. Make > TCP Set으로 이동합니다.
+
+[그림: Tool Changer 설정 창의 List와 Option]
+
+10. 목록에서 사용할 툴을 선택합니다.
+11. 옵션을 선택한 후 Set 버튼을 클릭합니다.
+
+(저장된 툴 정보를 사용하여 코드에서 툴 설정을 변경할 수 있습니다.)
+
+예제 1025
+
+## 2. 따라 하기: 툴을 바꿔 가며 같은 위치로 움직이기
+
+위에서 저장한 툴을 프로그램에서 바꿔 사용해 봅니다.
+
+### 2.1 프로그램 살펴보기
+
+[그림: 기본 TCP와 Tool_1을 사용하는 예제 프로그램]
+
+이 예시는 두 가지 툴 설정의 차이를 보여줍니다.
+
+2, 5번 동작은 동일한 포인트를 목표로 합니다.
+
+3, 6번 동작도 동일한 포인트를 목표로 합니다.
+
+하지만 2, 3번 동작은 기본 TCP를 사용하고, 5, 6번 동작은 Tool_1을 사용합니다.
+
+즉, 2, 3번 동작은 기본 TCP 설정으로 티칭되었고, 5, 6번 동작은 Tool_1 TCP 설정으로 티칭되었습니다.
+
+아래는 예시에서 사용된 Tool_1의 설정입니다.
+
+[그림: Tool_1의 설정 값]
+
+### 2.2 실행해서 확인하기
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_tool_list)에서 볼 수 있습니다.

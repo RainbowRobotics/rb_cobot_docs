@@ -1,0 +1,39 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection_items/e_version_u_version_usage_examples
+
+# Anwendungsbeispiele für E-Version und U-Version
+
+- Um den Digitalausgang am Werkzeug zu nutzen, wird die Last wie unten gezeigt mit einer 12V- oder 24V-Versorgung eingeschaltet.
+
+Die Ausgangsspannung legen Sie im Block Tool Out fest.
+
+[Abbildung]
+
+[TIPP]
+Bei Werkzeugen mit induktiver Last wird dringend empfohlen, zum Schutz eine Diode zu verwenden.
+
+[Abbildung]
+
+- Der Digitaleingang am Werkzeug arbeitet nach dem PNP-Prinzip. Ist an der Eingangsklemme nichts angeschlossen (Floating), wird der Eingang daher als Low (0) gelesen. Die elektrischen Daten lauten wie folgt.
+
+| - | Min. | Nennwert | Max. | Einheit |
+| Eingangsspannung | 0 | - | 24 | V |
+| Low-Pegel | - | - | 3 | V |
+| High-Pegel | 4 | - | - | V |
+
+- Die folgende Abbildung zeigt, wie einfache Taster an den Digitaleingang am Werkzeug angeschlossen werden.
+
+[Abbildung]
+
+- E-Version und U-Version unterstützen keinen Analogeingang am Werkzeug.
+
+VORSICHT
+
+- Weitere Einzelheiten zu technischen Daten und Verdrahtung finden Sie in Anhang D.
+
+- Die Schnittzeichnung des Werkzeugflansches finden Sie in Anhang C.
+
+Der Werkzeugflansch unterstützt die serielle Kommunikation über RS485 mit den folgenden Einstellungen.
+
+| Baudrate | 9600, 19200, 38400, 57600, 115200, 1M |
+| Stoppbit | 1,2 |
+| Parität | None, Even, Odd |

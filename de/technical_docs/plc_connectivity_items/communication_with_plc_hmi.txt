@@ -1,0 +1,1255 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/plc_connectivity_items/communication_with_plc_hmi
+
+# Kommunikation mit SPS/HMI
+
+Für die Verbindung von Produkten von Rainbow Robotics mit SPS-/HMI-Produkten stehen die folgenden Kommunikationsarten zur Verfügung.
+
+Mit Systemupdates kann die Zahl der unterstützten Kommunikationsarten zunehmen.
+
+| Hersteller | Kommunikation | Funktion |
+| SIEMENS | S7-Protokoll | Server = SPS, Client = Roboter |
+| Modbus TCP Master | Client (Master) = Roboter, Server (Slave) = SPS |
+| Modbus TCP Slave | Client (Master) = SPS, Server (Slave) = Roboter |
+| RS232/485 | Allgemeine serielle Kommunikation |
+| TCP/IP | Allgemeine TCP/IP-Kommunikation |
+| OMRON | FINS | Server = SPS, Client = Roboter |
+| Modbus TCP Master | Client (Master) = Roboter, Server (Slave) = SPS |
+| Modbus TCP Slave | Client (Master) = SPS, Server (Slave) = Roboter |
+| RS232/485 | Allgemeine serielle Kommunikation |
+| TCP/IP | Allgemeine TCP/IP-Kommunikation |
+| MITSUBISHI | MC-Protokoll 1E-Binary | Server = SPS, Client = Roboter |
+| MC-Protokoll 3E-Binary | Server = SPS, Client = Roboter |
+| Modbus TCP Master | Client (Master) = Roboter, Server (Slave) = SPS |
+| Modbus TCP Slave | Client (Master) = SPS, Server (Slave) = Roboter |
+| RS232/485 | Allgemeine serielle Kommunikation |
+| TCP/IP | Allgemeine TCP/IP-Kommunikation |
+| LS ELEC. | XGT-Protokoll | Server = SPS, Client = Roboter |
+| Modbus TCP Master | Client (Master) = Roboter, Server (Slave) = SPS |
+| Modbus TCP Slave | Client (Master) = SPS, Server (Slave) = Roboter |
+| RS232/485 | Allgemeine serielle Kommunikation |
+| TCP/IP | Allgemeine TCP/IP-Kommunikation |
+| PROFACE | Memory Link | Server = HMI, Client = Roboter |
+| M2I-TOP | Memory Link | Server = HMI, Client = Roboter |
+
+Beispiel 2004
+
+## 1. Schritt für Schritt: Daten mit einem HMI austauschen (Memory Link)
+
+Verbinden Sie den Roboter mit einem HMI, einem Touchscreen-Gerät. Richten Sie zuerst das HMI ein und lesen und schreiben Sie dann Werte in einem Roboterprogramm.
+
+**Verwendete Funktionen:** Interface
+
+### 1.1 HMI und Memory Link
+
+HMI steht für **Human-Machine Interface** (Mensch-Maschine-Schnittstelle). Es handelt sich um ein Touchscreen-Gerät, auf dem Benutzer Bildschirme gestalten und Programme schreiben können. Produkte gibt es von verschiedenen Herstellern wie Proface und M2I-TOP.
+
+Die meisten HMI-Geräte unterstützen eine Kommunikationsart namens „**Memory Link**“. Das RB-System kann über Memory-Link-Kommunikation direkt mit HMI-Geräten zusammenarbeiten. Das HMI-Gerät arbeitet als Server, der Roboter als Client.
+
+[Abbildung: Bildschirm Symbol und Merkmale]
+
+### 1.2 HMI einrichten (Proface)
+
+1. Erstellen Sie ein neues Projekt.
+2. Wählen Sie Create New Project und klicken Sie auf OK.
+
+[Abbildung: Bildschirm Proface-HMI konfigurieren]
+
+3. Wählen Sie das Gerätemodell.
+4. Stellen Sie die Optionen wie unten gezeigt ein. (Manufacturer: Digital Electronics Corporation / Series: Memory-Link / Port: Ethernet (TCP))
+
+[Abbildung: Bildschirm Proface-HMI konfigurieren]
+
+5. Klicken Sie auf die Registerkarte Project.
+6. Gehen Sie zu „Connection Device Setting“.
+
+[Abbildung: Bildschirm Proface-HMI konfigurieren]
+
+7. Geben Sie die gewünschte Portnummer ein und deaktivieren Sie „User Demand Polling“.
+8. Klicken Sie auf Option.
+
+[Abbildung: Bildschirm Proface-HMI konfigurieren]
+
+9. Sie können eine der drei folgenden Einstellungen verwenden.
+
+[Abbildung: Bildschirm Proface-HMI konfigurieren]
+
+10. Stellen Sie die IP-Adresse des HMI-Geräts ein.
+
+[Abbildung: Bildschirm Proface-HMI konfigurieren]
+
+### 1.3 HMI einrichten (M2I-TOP)
+
+Geben Sie den Projektnamen ein, wählen Sie das Zielgerätemodell und doppelklicken Sie auf „Ethernet“.
+
+[Abbildung: Bildschirm M2I-TOP-HMI konfigurieren]
+
+Wählen Sie Folgendes: Digital Electronics Corporation > Memory Link Slave
+
+Stellen Sie Ethernet Protocol auf „TCP“ und geben Sie die gewünschte Portnummer ein. Klicken Sie dann auf „OK“.
+
+[Abbildung: Bildschirm M2I-TOP-HMI konfigurieren]
+
+Stellen Sie die IP-Adresse des HMI-Geräts ein.
+
+[Abbildung: Bildschirm M2I-TOP-HMI konfigurieren]
+
+### 1.4 Interface – HMI (Memory Link)
+
+Im RB-System können Sie die Memory-Link-Kommunikation über eine Unterfunktion von [Interface] verwenden. Klicken Sie auf das Symbol [Interface], um die Funktion [Interface] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm Interface – HMI (Memory Link)]
+
+Die Funktion [Interface] hat die folgenden Unteroptionen.
+
+- Connection Configure (Verbindung einrichten)
+- Write Single variable (einzelne Variable schreiben)
+- Read Single variable (einzelne Variable lesen)
+- Write Array (Array schreiben)
+- Read Array (Array lesen)
+
+**Connection Configure**
+
+[Abbildung: Bildschirm Interface – HMI (Memory Link)]
+
+Diese Funktion stellt für die Memory-Link-Kommunikation eine Verbindung zum HMI-Server her. Geben Sie IP-Adresse und Portnummer des HMI ein.
+
+**Write Single Variable**
+
+[Abbildung: Bildschirm Interface – HMI (Memory Link)]
+
+Diese Funktion sendet die gewünschte Zahl an eine bestimmte Adresse des HMI. An das HMI-Gerät können Werte von 0 bis 65535 gesendet werden.
+
+**Read Single Variable**
+
+[Abbildung: Bildschirm Interface – HMI (Memory Link)]
+
+Diese Funktion liest die an einer bestimmten Adresse des HMI gespeicherten Daten und speichert sie in einer Benutzervariablen des Roboterprogramms.
+
+**Write Array**
+
+[Abbildung: Bildschirm Interface – HMI (Memory Link)]
+
+Diese Funktion sendet die gewünschten Zahlen an bestimmte Adressen des HMI. An das HMI-Gerät können Werte von 0 bis 65535 gesendet werden.
+
+**Read Array**
+
+[Abbildung: Bildschirm Interface – HMI (Memory Link)]
+
+Diese Funktion liest mehrere an bestimmten Adressen des HMI gespeicherte Datenwerte und speichert sie in einem Benutzer-Array des Roboterprogramms.
+
+### 1.5 Beispielprogramm für Proface erstellen
+
+Das Beispiel verwendet ein Proface-HMI. Gestalten Sie den HMI-Bildschirm wie unten gezeigt.
+
+- Lampe zum Initialisieren der Daten
+- 20 Datenanzeigen (Adressen: 6000 ~ 6019)
+- Skripte zum Initialisieren der Daten (DS_0000, DS_0001)
+
+[Abbildung: Bildschirm Beispiel mit Proface]
+
+Schreiben Sie für den Test die folgenden Skripte.
+
+- DS_0000: Wenn der Schalter auf ON geht, werden an den einzelnen Adressen die folgenden Werte eingetragen.
+- DS_0001: Wenn der Schalter auf OFF geht, werden an den einzelnen Adressen die folgenden Werte eingetragen.
+
+[Abbildung: Bildschirm Beispiel mit Proface]
+
+[Abbildung: Bildschirm Beispiel mit Proface]
+
+- Deklariert das Array „myarr“.
+- Erstellt ein Dummy-Programm.
+- Richtet einen Non-stop Thread ein.
+- Stellt die Verbindung zum HMI-Gerät her.
+- Deklariert die Variable „ii“.
+- Read Array: Liest Werte aus dem HMI und speichert sie in „myarr“.
+- Write Array: Sendet die Werte von „myarr“ an das HMI.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_hmi).
+
+Beispiel 2010
+
+## 2. Schritt für Schritt: Ein Programm mit einer LS-HMI-Schaltfläche ausführen
+
+Verbinden Sie ein LS-HMI über Modbus und starten und stoppen Sie das Roboterprogramm dann mit Schaltflächen auf dessen Bildschirm.
+
+**Verwendete Funktionen:** Assign, Script
+
+### 2.1 HMI einrichten
+
+1. **PROJECT – New Project**
+
+[Abbildung: Einstellungsbildschirm]
+
+2. **Vendor : MODBUS STANDARD, Product : MODBUS STANDARD TCP/IP Master**
+3. **Auf Communication Settings klicken**
+
+[Abbildung: Einstellungsbildschirm]
+
+4. **Auf Detail Settings klicken**
+
+[Abbildung: Einstellungsbildschirm]
+
+5. **Ethernet Settings (IP-Adresse) einstellen → OK**
+
+[Abbildung: Einstellungsbildschirm]
+
+### 2.2 Schaltflächen erstellen und prüfen
+
+1. **Device Select 4(Holding Register Device) – OK**
+Word: (400001~465536), 400129 = RB ADDRESS128
+
+[Abbildung: Beispielbildschirm]
+
+2. **400101 = RB ADDRESS100 = Start Program Once**
+
+[Abbildung: Beispielbildschirm]
+
+3. **400104 = RB ADDRESS103 = Stop Program**
+
+[Abbildung: Beispielbildschirm]
+
+4. **COMMUNICATION – Send**
+
+[Abbildung: Beispielbildschirm]
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ls_hmi).
+
+Beispiel 2003
+
+## 3. Schritt für Schritt: Mit einer LS-SPS kommunizieren (XGT Server)
+
+**Verwendete Funktionen:** Interface
+
+In diesem Beispiel werden eine einzelne Zahl und mehrere Zahlen mit einer SPS von LS-electric ausgetauscht. Richten Sie zuerst die SPS ein und stellen Sie dann vom Roboter aus mit dem Befehl Interface die Verbindung her.
+
+### 3.1 Was ist XGT Server?
+
+XGT Server ist eine Kommunikationsart, die von SPS von LS-electric bereitgestellt wird.
+
+Die SPS von LS-electric arbeitet als Server, das RB-System als Client.
+
+Im RB-System können Sie die XGT-Server-Kommunikation über eine Unterfunktion von [Interface] verwenden.
+
+Das Symbol [Interface] ist unten dargestellt.
+
+[Abbildung: Symbol Interface]
+
+Klicken Sie auf das Symbol, um die Funktion [Interface] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: In den Programmbaum eingefügter Befehl Interface]
+
+### 3.2 LS-SPS einrichten
+
+1. Erstellen Sie ein neues Projekt passend zur CPU.
+
+[Abbildung: Fenster zum Auswählen der CPU und Erstellen eines neuen Projekts (links) und das erstellte Projekt (rechts)]
+
+2. Greifen Sie auf die SPS zu. (Online > Access)
+
+[Abbildung: Auswahl von Access im Menü Online]
+
+3. Prüfen Sie die Steckplatzverbindung. (Online > Diagnostics > I/O Information)
+
+[Abbildung: Auswahl von I/O Information im Menü Online]
+
+4. Klicken Sie auf Synchronize I/O.
+
+[Abbildung: Schaltfläche Synchronize I/O im Fenster I/O Information]
+
+5. Doppelklicken Sie auf Default Network > XGL-EFMT.
+
+[Abbildung: Auswahl von XGL-EFMT in der Projektliste]
+
+6. Stellen Sie IP Band auf Use und legen Sie das Timeout fest. (255 Sekunden empfohlen)
+
+[Abbildung: Fenster XGL-EFMT]
+
+7. Schreiben Sie Ihr Kontaktplanprogramm.
+
+[Abbildung: Bereich zum Schreiben des Kontaktplanprogramms]
+
+8. Schreiben Sie das Programm in die SPS. (Online > Write)
+
+[Abbildung: Auswahl von Write im Menü Online]
+
+9. Aktivieren Sie alle Kontrollkästchen und drücken Sie OK.
+
+[Abbildung: Fenster mit allen ausgewählten Schreibobjekten]
+
+### 3.3 Unteroptionen von Interface
+
+Die Funktion [Interface] hat die folgenden Unteroptionen.
+
+- Connection Configure (Verbindung einrichten)
+- Write Single variable (einzelne Variable schreiben)
+- Read Single variable (einzelne Variable lesen)
+- Write Array (Array schreiben)
+- Read Array (Array lesen)
+
+**Connection Configure**
+
+Diese Funktion stellt für die XGT-Server-Kommunikation eine Verbindung zum SPS-Server her.
+
+Geben Sie IP-Adresse und Portnummer der SPS ein.
+
+Wählen Sie das CPU-Modell (XGK, XBC, XGI, XEC).
+
+[Abbildung: Fenster zum Einstellen von IP-Adresse, Port und CPU-Modell der SPS]
+
+**Write Single Variable**
+
+Diese Funktion sendet die gewünschte Zahl an eine bestimmte Adresse der SPS.
+
+Unter den SPS-Adressen sind die Bereiche M und P Bit-Datenbereiche, daher dürfen dort nur 0 oder 1 gesendet werden. Der Bereich D ist ein Wort-Datenbereich, dort können Werte von 0 bis 65535 gesendet werden.
+
+[Abbildung: Einstellungsfenster zum Schreiben eines Werts in eine SPS-Adresse]
+
+**Read Single Variable**
+
+Diese Funktion liest die an einer bestimmten Adresse der SPS gespeicherten Daten und speichert sie in einer Variablen des Robotersystems.
+
+[Abbildung: Einstellungsfenster zum Lesen eines Werts einer SPS-Adresse in eine Variable]
+
+**Write Array**
+
+Diese Funktion sendet die gewünschten Zahlen an bestimmte Adressen der SPS.
+
+Unter den SPS-Adressen sind die Bereiche M und P Bit-Datenbereiche, daher dürfen dort nur 0 oder 1 gesendet werden. Der Bereich D ist ein Wort-Datenbereich, dort können Werte von 0 bis 65535 gesendet werden.
+
+[Abbildung: Einstellungsfenster zum Schreiben eines Arrays in SPS-Adressen]
+
+**Read Array**
+
+Diese Funktion liest mehrere an bestimmten Adressen der SPS gespeicherte Datenwerte und speichert sie in einem Array des Robotersystems.
+
+[Abbildung: Einstellungsfenster zum Lesen mehrerer Werte von SPS-Adressen in ein Array]
+
+### 3.4 Beispielprogramm erstellen
+
+[Abbildung: Programm, das Werte in die SPS schreibt und wieder ausliest]
+
+- **Assign**: Deklariert die Variablen und Arrays zum Senden und Empfangen.
+- **Connection Configure**: Stellt die Verbindung zur SPS her.
+- **Write Variable**: Sendet den in „write_single“ gespeicherten Wert an D0 der SPS.
+- **Write Array**: Sendet die in „write_array“ gespeicherten Werte an D10 ~ D14 der SPS.
+- **Script**: Ändert die Daten.
+- **Read Variable**: Liest den Wert von D0 der SPS und speichert ihn in „read_single“.
+- **Read Array**: Liest die Werte von D10 ~ D14 der SPS und speichert sie in „read_array“.
+
+### 3.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Sie sehen, dass die aus D0 und D10 ~ D14 gelesenen Werte in „read_single“ und „read_array“ gespeichert sind.
+
+[Abbildung: Video]
+
+Sie sehen, dass der Wert von „write_single“ an D0 und die Werte von „write_array“ an D10 ~ D14 gesendet wurden.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ls_xgt_server).
+
+Beispiel 2002
+
+## 4. Schritt für Schritt: Mit einer Mitsubishi-SPS kommunizieren (MC Protocol)
+
+Richten Sie die Kommunikation für Ihre SPS-Serie ein und lesen und schreiben Sie dann Bit- und Wortdaten.
+
+**Verwendete Funktionen:** Interface (PLC – MC Protocol)
+
+### 4.1 MC Protocol und unterstützte SPS
+
+MC Protocol ist eine Kommunikationsart, die von Mitsubishi-SPS bereitgestellt wird. Die Mitsubishi-SPS ist der Server, das RB-System der Client. Im RB-System können Sie die MC-Protocol-Kommunikation über eine Unterfunktion von [Interface] verwenden.
+
+Klicken Sie auf das Symbol [Interface], um die Funktion [Interface] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm Symbol und Merkmale]
+
+Die Funktion [Interface – MC Protocol] hat die folgenden Unteroptionen.
+
+- Connection Configure (Verbindung einrichten)
+- Write Single variable (einzelne Variable schreiben)
+- Read Single variable (einzelne Variable lesen)
+- Write Array (Array schreiben)
+- Read Array (Array lesen)
+
+MC Protocol umfasst verschiedene Unterprotokolle, die je nach Mitsubishi-SPS-Modell unterschiedlich unterstützt werden. Einzelheiten finden Sie in den technischen Dokumenten von Mitsubishi.
+
+| SPS-Serie | Unterstütztes Protokoll |
+|---|---|
+| FX3U-Serie | 1E Protocol |
+| Q-Serie | 1E Protocol, 3E Protocol |
+| FX5U-Serie | 3E Protocol |
+
+### 4.2 SPS einrichten (FX3U-Serie)
+
+[Abbildung: Bildschirm MC-Protocol-Einstellungen für die FX3U-Serie]
+
+In diesem Beispiel wird Module 2 gewählt, da es das dritte Modul ab der CPU ist. (Erstes Modul = Module 0)
+
+[Abbildung: Mit Operational Settings geöffnetes Fenster der Kommunikationseinstellungen (FX3U-Serie)]
+
+Wählen Sie Operational Settings. Die IP-Adresse können Sie frei festlegen. Stellen Sie die übrigen Punkte wie im rechten Fenster der obigen Abbildung ein.
+
+[Abbildung: Bildschirm MC-Protocol-Einstellungen für die FX3U-Serie]
+
+Wählen Sie Open Settings. MC Protocol kann über Connection 3 oder 4 verwendet werden. Stellen Sie TCP > Unpassive(MC) ein und geben Sie die gewünschte Portnummer ein. (Empfohlen wird eine Nummer ab 6000.)
+
+### 4.3 SPS einrichten (Q-Serie)
+
+[Abbildung: Bildschirm MC-Protocol-Einstellungen für die Q-Serie]
+
+Gehen Sie zu Project > Parameter > PLC Parameter > Built-in Ethernet Port Setting. Die IP-Adresse können Sie frei festlegen. Stellen Sie die übrigen Punkte wie in der Abbildung ein.
+
+[Abbildung: Bildschirm MC-Protocol-Einstellungen für die Q-Serie]
+
+Gehen Sie zu Project > Parameter > PLC Parameter > Built-in Ethernet Port Setting > Open Setting. Stellen Sie TCP > MC Protocol ein und geben Sie die gewünschte Portnummer ein. (Empfohlen wird eine Nummer ab 6000.)
+
+### 4.4 SPS einrichten (FX5U-Serie)
+
+[Abbildung: Bildschirm MC-Protocol-Einstellungen für die FX5U-Serie]
+
+Gehen Sie zu Navigation > Parameter > FX5UCPU > Module Parameter > Ethernet Port. Die IP-Adresse können Sie frei festlegen. Stellen Sie die übrigen Punkte wie in der Abbildung ein.
+
+[Abbildung: Bildschirm MC-Protocol-Einstellungen für die FX5U-Serie]
+
+Gehen Sie zu Navigation > Parameter > FX5UCPU > Module Parameter > Ethernet Port > External Device Configuration. Wählen Sie rechts in der Module List Ethernet Device (General) > SLMP connection module. Wählen Sie als Protocol TCP und geben Sie unter Port den gewünschten Wert ein. (Empfohlen wird eine Nummer ab 6000.)
+
+### 4.5 Interface – MC Protocol
+
+**Connection Configure**
+
+[Abbildung: Bildschirm Interface – MC Protocol]
+
+Diese Funktion stellt für die MC-Protocol-Kommunikation eine Verbindung zum SPS-Server her. Geben Sie IP-Adresse und Portnummer der SPS ein und wählen Sie das Protokoll des SPS-Modells. (FX3U: 1E, Q: 1E oder 3E, FX5U: 3E)
+
+**Write Single Variable**
+
+[Abbildung: Bildschirm Interface – MC Protocol]
+
+Diese Funktion sendet die gewünschte Zahl an eine bestimmte Adresse der SPS. Unter den SPS-Adressen sind die Bereiche X, Y und M Bit-Datenbereiche, daher dürfen dort nur 0 oder 1 gesendet werden. Der Bereich D ist ein Wort-Datenbereich, dort können Werte von 0 bis 65535 gesendet werden.
+
+**Read Single Variable**
+
+[Abbildung: Bildschirm Interface – MC Protocol]
+
+Diese Funktion liest die an einer bestimmten Adresse der SPS gespeicherten Daten und speichert sie in einer Variablen des Robotersystems.
+
+**Write Array**
+
+[Abbildung: Bildschirm Interface – MC Protocol]
+
+Diese Funktion sendet mehrere Zahlen an bestimmte Adressen der SPS. Unter den SPS-Adressen sind die Bereiche X, Y und M Bit-Datenbereiche, daher dürfen dort nur 0 oder 1 gesendet werden. Der Bereich D ist ein Wort-Datenbereich, dort können Werte von 0 bis 65535 gesendet werden.
+
+**Read Array**
+
+[Abbildung: Bildschirm Interface – MC Protocol]
+
+Diese Funktion liest mehrere an bestimmten Adressen der SPS gespeicherte Datenwerte und speichert sie in einem Array des Robotersystems.
+
+### 4.6 Beispiel 1: Einzelne Bit-Daten lesen/schreiben
+
+[Abbildung: Bildschirm Beispiel 1: Einzelne Bit-Daten lesen/schreiben]
+
+1. Stellt die Verbindung zur SPS her.
+2. Deklariert die Variable „myvar“.
+3. Liest den Wert von Y0 der SPS und speichert ihn in der Variablen „myvar“.
+4. Sendet den in „myvar“ gespeicherten Wert an Y0 der SPS.
+
+[Abbildung: Video]
+
+### 4.7 Beispiel 2: Einzelne Wortdaten lesen/schreiben
+
+[Abbildung: Bildschirm Beispiel 2: Einzelne Wortdaten lesen/schreiben]
+
+1. Stellt die Verbindung zur SPS her.
+2. Deklariert die Variablen „readvar“ und „writevar“.
+3. Liest den Wert von D0 der SPS und speichert ihn in der Variablen „readvar“.
+4. Sendet den in „writevar“ gespeicherten Wert an D0 der SPS.
+
+[Abbildung: Video]
+
+### 4.8 Beispiel 3: Mehrere Bit-Daten lesen/schreiben
+
+[Abbildung: Bildschirm Beispiel 3: Mehrere Bit-Daten lesen/schreiben]
+
+1. Stellt die Verbindung zur SPS her.
+2. Deklariert das Array „myarr“.
+3. Sendet das Array „myarr“ an Y3 ~ Y6 der SPS.
+4. Liest die Werte von Y3 ~ Y6 der SPS und speichert sie im Array „myarr“.
+5. Sendet das Array „myarr“ an Y3 ~ Y6 der SPS.
+
+[Abbildung: Video]
+
+### 4.9 Beispiel 4: Mehrere Wortdaten lesen/schreiben
+
+[Abbildung: Bildschirm Beispiel 4: Mehrere Wortdaten lesen/schreiben]
+
+1. Stellt die Verbindung zur SPS her.
+2. Deklariert die Arrays „readarr“ und „writearr“.
+3. Liest die Werte von D3 ~ D6 der SPS und speichert sie im Array „readarr“.
+4. Sendet die in „writearr“ gespeicherten Werte an D3 ~ D6 der SPS.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_mitsubishi).
+
+Beispiel 2008
+
+## 5. Schritt für Schritt: Mit einer OMRON-SPS kommunizieren (FINS Protocol)
+
+Stellen Sie mit der Funktion FINS von Interface eine Verbindung zu einer OMRON-SPS her und lesen und schreiben Sie dann einen Wert oder ein Array.
+
+**Verwendete Funktionen:** Interface
+
+### 5.1 FINS Protocol und Interface
+
+Im RB-System können Sie die Kommunikation über **FINS Protocol** mit einer Unterfunktion von [Interface] verwenden.
+
+**FINS Protocol** ist ein von **OMRON** entwickeltes Protokoll zur Kommunikation mit OMRON-SPS.
+
+Klicken Sie auf das Symbol [Interface], um die Funktion [Interface] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Die Funktion [Interface – FINS] hat die folgenden Unteroptionen.
+
+- Connection Configure (Verbindung einrichten)
+- Write Single variable (einzelne Variable schreiben)
+- Read Single variable (einzelne Variable lesen)
+- Write Array (Array schreiben)
+- Read Array (Array lesen)
+
+### 5.2 Mit dem Server verbinden: Connection Configure
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-FINS]
+
+Diese Funktion stellt für die FINS-Kommunikation eine Verbindung zu einer OMRON-SPS her.
+
+Geben Sie IP-Adresse und Portnummer der OMRON-SPS ein.
+
+### 5.3 Einen Wert senden und empfangen
+
+**Write Single Variable**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-FINS]
+
+Diese Funktion sendet die gewünschte Zahl an eine bestimmte Adresse der OMRON-SPS.
+
+Geben Sie den Adresstyp (z. B. DM, CIO usw.) und den Adresswert ein.
+
+**Read Single Variable**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-FINS]
+
+Diese Funktion liest die an einer bestimmten Adresse der OMRON-SPS gespeicherten Daten und speichert sie in einer Benutzervariablen des Roboterprogramms.
+
+Geben Sie den gewünschten Adresstyp (z. B. DM, CIO usw.) und den Adresswert ein.
+
+### 5.4 Arrays senden und empfangen
+
+**Write Array**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-FINS]
+
+Diese Funktion sendet die gewünschten Zahlen an bestimmte Adressen der OMRON-SPS.
+
+Geben Sie den gewünschten Adresstyp (z. B. DM, CIO usw.) und den Adresswert ein.
+
+**Read Array**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-FINS]
+
+Diese Funktion liest mehrere an bestimmten Adressen der OMRON-SPS gespeicherte Datenwerte und speichert sie in einem Benutzer-Array des Roboterprogramms.
+
+Geben Sie den gewünschten Adresstyp (z. B. DM, CIO usw.) und den Adresswert ein.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_omron_fins).
+
+Beispiel 2011
+
+## 6. Schritt für Schritt: Mit einer Siemens-SPS kommunizieren (PROFINET)
+
+Richten Sie die SPS und die Robotersteuerung ein und tauschen Sie dann anhand der Adresstabelle Daten aus.
+
+**Verwendete Funktionen:** Interface (PROFINET)
+
+### 6.1 Was ist PROFINET?
+
+PROFINET ist eine Kommunikationsart zur Anbindung von Peripheriegeräten. Es definiert die Kommunikation mit im Feld angeschlossenen Peripheriegeräten und beruht auf einem mehrstufigen Echtzeitkonzept. Es definiert den gesamten Datenaustausch zwischen PROFINET-Controllern („IO-Controller“) und Geräten („IO-Devices“) sowie Parametrierung und Diagnose.
+
+Ein IO-Controller ist in der Regel eine SPS, ein DCS oder ein IPC; ein IO-Device kann eines von vielen Geräten sein, z. B. E/A-Blöcke, Antriebe, Sensoren und Aktoren.
+
+Das PROFINET-Protokoll ist für den schnellen Datenaustausch zwischen Ethernet-basierten Feldgeräten ausgelegt und folgt dem Provider-Consumer-Modell.
+
+[Abbildung: Bildschirm Symbol und Merkmale]
+
+### 6.2 SPS einrichten (Serie SIMATIC S7-1200)
+
+**Neues Projekt erstellen**
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+**Neues Gerät hinzufügen**
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+Diese Anleitung bezieht sich auf das Modell Siemens CPU1212C DC/DC/DC (6ES7-212-1AE40-0XB0).
+
+**GSD-Datei hinzufügen**
+
+Verwalten Sie die GSD-Dateien (General Station Description). (Fügen Sie die von Rainbow Robotics bereitgestellte GSD-Datei hinzu.)
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+1. Geben Sie den Pfad der von der Rainbow-Robotics-Seite heruntergeladenen Datei an.
+2. Wählen Sie die Datei aus und installieren Sie sie.
+
+**Robotergerät verbinden**
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+1. Klicken Sie auf „Topology view“.
+2. Fügen Sie „RB PNET GSDML“ hinzu.
+→ Hardware catalog – Other field device – PROFINET IO – I/O – RB-PNET – P-Net Samples – Head module – RB PNET GSDML
+3. Verbinden Sie PLC1 mit rb-pnet-XXXX.
+→ Auf „Network view“ klicken – Rechtsklick auf „rb-pnet-XXXX“ – Auf „Assign to new IO controller“ klicken
+4. Wählen Sie interface_1.
+5. Die Verbindung zwischen PLC1 und rb-pnet-1234 ist hergestellt.
+
+[TIPP]
+Wenn Sie mehrere Roboter verwenden, können Sie den Wert „rb-pnet-XXXX“ ändern, um die Roboter zu unterscheiden. Die System ID der Steuerung (Setup → System) muss mit dem Wert „rb-pnet-XXXX“ übereinstimmen.
+
+**Daten RB Input / RB Output hinzufügen**
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+1. Klicken Sie auf „Device View“.
+
+2. Wählen Sie „rb-pnet-1234“.
+
+3. Fügen Sie die Daten RB Input und RB Output hinzu.
+
+4. Prüfen Sie die Lead Address.
+
+- Input : %I68.0
+
+- Output : %Q1.0
+
+※ Die Adressen von Input und Output werden automatisch zugewiesen.
+
+**IP-Protokolleinstellungen – PLC_1 / Haupt-SPS**
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+1. Klicken Sie auf „Device View“.
+2. Wählen Sie „PLC_1 [CPU 1212C]“.
+3. Doppelklicken Sie auf das Port-Symbol.
+4. Stellen Sie das IP-Protokoll ein.
+
+**IP-Protokolleinstellungen – rb-pnet-1234 [RB PNET GSDML] / Robotersteuerung**
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+1. Klicken Sie auf „Device View“.
+2. Wählen Sie „rb-pnet-1234“.
+3. Doppelklicken Sie auf das Port-Symbol.
+4. Stellen Sie das IP-Protokoll ein.
+5. Stellen Sie die Update time ein. (Empfohlene Zeit: 32 ms)
+
+VORSICHT
+
+Die IP von rb-pnet-XXXX muss mit der IP der RB-Steuerung übereinstimmen.
+
+**Gerät kompilieren und laden – PLC_1 und rb-pnet-1234**
+
+Kompilieren Sie das Device und laden Sie es in das Gerät.
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+**External source file hinzufügen**
+
+Fügen Sie die External source file (RB_datastructure.udt) hinzu.
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+1. Klicken Sie mit der rechten Maustaste auf RB_datastructure.udt.
+2. Klicken Sie auf „Generate blocks from source“.
+
+**Zur Default tag table hinzufügen**
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+1. Wählen Sie für tag_1 „RB_R2P“.
+2. Wählen Sie für tag_2 „RB_P2R“.
+
+※ Die Adressen von Input und Output werden automatisch zugewiesen. Sie können sie in Device View (rb-pnet-1234 [RB-PNET-GSDML]) prüfen.
+
+**PLC_1 kompilieren und laden**
+
+Kompilieren Sie PLC_1 und laden Sie es in das Gerät.
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+[Abbildung: Bildschirm PROFINET-Einstellungen für die Serie SIMATIC S7-1200]
+
+### 6.3 RB-Steuerung einrichten
+
+**PROFINET-Gerät einschalten (ON)**
+
+Drücken Sie auf dem Bildschirm Setup – Interface die Schaltfläche ProfiNet On, um das PROFINET-Gerät einzuschalten.
+
+[Abbildung: Bildschirm Einstellungen der RB-Steuerung]
+
+**IP der RB-Steuerung einstellen**
+
+Stellen Sie auf dem Bildschirm Setup – Socket/Serial die Control-Box IP Address ein und speichern Sie sie.
+
+[Abbildung: Bildschirm Einstellungen der RB-Steuerung]
+
+**System ID der RB-Steuerung einstellen**
+
+Stellen Sie auf dem Bildschirm Setup – System die System ID (0~3000) ein.
+
+[Abbildung: Bildschirm Einstellungen der RB-Steuerung]
+
+[TIPP]
+Wenn Sie mehrere Roboter verwenden, können Sie den Wert „rb-pnet-XXXX“ ändern, um die Roboter zu unterscheiden. Die System ID der Steuerung (Setup → System) muss mit dem Wert „rb-pnet-XXXX“ übereinstimmen.
+
+[WARNUNG]
+Nach Abschluss aller Einstellungen müssen Sie die RB-Steuerung vollständig neu starten. Die PROFINET-Kommunikation ist erst nach dem Neustart aktiv.
+
+### 6.4 PROFINET-Adresstabelle
+
+**Input Data**
+
+| Funktion | Datengröße | Bemerkungen |
+|---|---|---|
+| state_is_robot_activated | Byte (8bit) | 0 oder 1 |
+| state_is_real_mode | Byte (8bit) | 0 oder 1 |
+| state_is_coll_detected | Byte (8bit) | 0 oder 1 |
+| state_is_arm_power_engaged | Byte (8bit) | 0 oder 1 |
+| state_is_direct_teach_mode | Byte (8bit) | 0 oder 1 |
+| state_is_robot_moving | Byte (8bit) | 0 oder 1 |
+| state_is_pause_state | Byte (8bit) | 0 oder 1 |
+| state_is_tp_connected | Byte (8bit) | 0 oder 1 |
+| state_is_program_run | Byte (8bit) | 0 oder 1 |
+| state_is_no_arc_on | Byte (8bit) | 0 oder 1 |
+| state_is_emg_btn_pressed | Byte (8bit) | 0 oder 1 |
+| state_is_first_program | Byte (8bit) | 0 oder 1 |
+| state_speed_bar_percentage | Byte (8bit) | 0 oder 1 |
+| tool_voltage | Byte (8bit) | 0, 12, 24 V |
+| tool_digital_in_comb | Byte (8bit) | [TTxx xxxx xxxx xxxx] |
+| tool_digital_out_combi | Byte (8bit) | [TTxx xxxx xxxx xxxx] |
+| box_digital_in_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_digital_out_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_analog_in[4] | Word (16bit) | Einheit 1mV |
+| box_analog_out[4] | Word (16bit) | Einheit 1mV |
+| ex_digital_in_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_digital_out_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_analog_in[4] | Word (16bit) | Einheit 1mV |
+| ex_analog_out[4] | Word (16bit) | Einheit 1mV |
+| robot_joint_current[6] | Word (16bit) | Einheit 10mA / vorzeichenbehaftet |
+| robot_joint_temperature[6] | Word (16bit) | Einheit Celsius |
+| user_sint_area[20] | Word (16bit) | Benutzerdefinierter Bereich (nur Int) |
+| box_software_version | Double word (32bit) | |
+| box_robot_type_number | Double word (32bit) | |
+| robot_tcp_ref[6] | Double word (32bit) | Einheit 1mm / vorzeichenbehaftet |
+| robot_joint_ref[6] | Double word (32bit) | Einheit 1deg / vorzeichenbehaftet |
+| robot_tcp_vel | Double word (32bit) | Einheit 1mm/s / vorzeichenbehaftet |
+| user_real_area[20] | Double word (32bit) | Benutzerdefinierter Bereich (Float) |
+
+**Output Data**
+
+| Funktion | Datengröße | Bemerkungen |
+|---|---|---|
+| ctrl_start_prog_once | Byte (8bit) | Steigende Flanke mit 100 ist der Befehl |
+| ctrl_start_prog_repeat | Byte (8bit) | Steigende Flanke mit 101 ist der Befehl |
+| ctrl_pause_prog | Byte (8bit) | Steigende Flanke mit 102 ist der Befehl |
+| ctrl_stop_prog | Byte (8bit) | Steigende Flanke mit 103 ist der Befehl |
+| ctrl_resume_pause | Byte (8bit) | Steigende Flanke mit 104 ist der Befehl |
+| ctrl_resume_collision | Byte (8bit) | Steigende Flanke mit 105 ist der Befehl |
+| ctrl_load_default_prog | Byte (8bit) | Steigende Flanke mit 106 ist der Befehl |
+| ctrl_arm_activation | Byte (8bit) | Steigende Flanke mit 107 ist der Befehl |
+| ctrl_change_to_real | Byte (8bit) | Steigende Flanke mit 108 ist der Befehl |
+| ctrl_arm_power_off | Byte (8bit) | Steigende Flanke mit 109 ist der Befehl |
+| ctrl_dummy_1 | Byte (8bit) | 0 oder 1 |
+| ctrl_dummy_2 | Byte (8bit) | 0 oder 1 |
+| box_digital_out_mask_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_digital_out_select_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_analog_out_mask[4] | Word (16bit) | Einheit 1mV |
+| box_analog_out_value[4] | Word (16bit) | Einheit 1mV |
+| ex_digital_out_mask_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_digital_out_select_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_analog_out_mask[4] | Word (16bit) | Einheit 1mV |
+| ex_analog_out_value[4] | Word (16bit) | Einheit 1mV |
+| user_sint_area[20] | Word (16bit) | Benutzerdefinierter Bereich (nur Int) |
+| user_real_area[20] | Double word (32bit) | Benutzerdefinierter Bereich (Float) |
+
+### 6.5 Ausführen und prüfen
+
+**RB-TCP-Daten auf der SPS lesen**
+
+[Abbildung: Video]
+
+**SPS-Daten auf dem RB lesen**
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_profinet).
+
+Beispiel 2009
+
+## 7. Schritt für Schritt: Mit einer Siemens-SPS kommunizieren (S7 Protocol)
+
+Richten Sie die SPS im TIA Portal ein und lesen und schreiben Sie dann einen Wert und ein Array.
+
+**Verwendete Funktionen:** Interface (Siemens PLC – S7 Protocol)
+
+### 7.1 S7 Protocol und Interface
+
+S7 Protocol ist eine Kommunikationsart, die von Siemens-SPS bereitgestellt wird. Die Siemens-SPS arbeitet als Server, das RB-System als Client. Im RB-System können Sie die S7-Protocol-Kommunikation über eine Unterfunktion von [Interface] verwenden.
+
+Klicken Sie auf das Symbol [Interface], um die Funktion [Interface] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm Symbol und Merkmale]
+
+Die Funktion [Interface – Siemens PLC(S7 Protocol)] hat die folgenden Unteroptionen.
+
+- Connection Configure (Verbindung einrichten)
+- Write Single variable (einzelne Variable schreiben)
+- Read Single variable (einzelne Variable lesen)
+- Write Array (Array schreiben)
+- Read Array (Array lesen)
+
+### 7.2 SPS einrichten (TIA Portal)
+
+※ In diesem Beispiel werden CPU 1212C DC/DC/DC und TIA Portal V16 verwendet.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Um die IP-Adresse zu ändern, müssen Sie zuerst diesen Punkt bearbeiten. Im Beispiel ist die IP-Adresse der SPS auf 192.168.0.100 eingestellt.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Aktivieren Sie für die Kommunikation mit der Robotersteuerung das Kontrollkästchen „Permit access with PUT/GET communication from remote partner“.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Fügen Sie unter „Watch and force tables“ eine neue Tabelle hinzu (Add new watch table), um die Änderungen der Adressen zu beobachten.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Geben Sie die Adressen ein, die Sie beobachten möchten.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+VORSICHT
+
+Verwenden Sie in einem DB nicht gleichzeitig Bytes und Wörter. Verwenden Sie für beide jeweils einen eigenen DB.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Wählen Sie „Extended download to device...“.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Drücken Sie die Schaltfläche Start search, um nach verbindbaren SPS zu suchen. Wählen Sie die gewünschte SPS und drücken Sie unten die Schaltfläche Load. Die aktuelle IP-Adresse der SPS darf von der für die Kommunikation verwendeten IP-Adresse abweichen.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Sie können die Inhalte ändern. Fahren Sie so fort, dass das Programm geladen wird.
+
+### 7.3 Interface – S7 Protocol
+
+**Connection Configure**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion stellt für die S7-Protocol-Kommunikation eine Verbindung zum SPS-Server her. Geben Sie die IP-Adresse der SPS ein.
+
+**Write Single Variable**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion sendet die gewünschte Zahl an eine bestimmte Adresse der SPS. Von den SPS-Adressen können M.B, M.W, D.B und D.W verwendet werden.
+
+**Read Single Variable**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion liest die an einer bestimmten Adresse der SPS gespeicherten Daten und speichert sie in einer Variablen des Robotersystems. Die Daten können in einem festgelegten Intervall gelesen werden, bis der gewünschte Wert eintrifft (Continue reading to target), oder nur einmal (Simple read).
+
+**Write Array**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion sendet die gewünschten Zahlen an bestimmte Adressen der SPS. Von den SPS-Adressen können M.B, M.W, D.B und D.W verwendet werden. Bei Verwendung von DB-Daten gilt die folgende Regel. (Adresse N von DB #: Adresse = # x 1000 + N)
+
+**Read Array**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion liest mehrere an bestimmten Adressen der SPS gespeicherte Datenwerte und speichert sie in einem Array des Robotersystems.
+
+### 7.4 Beispiel 1: Einzelne Daten lesen/schreiben
+
+[Abbildung: Bildschirm Beispiel 1: Einzelne Daten lesen/schreiben]
+
+1. Stellt die Verbindung zur SPS her.
+2. Deklariert die Variablen zum Lesen/Schreiben.
+3. Schreibt den Wert von „mw_send“ in MW0 der SPS.
+4. Schreibt den Wert von „dbw_send“ in DB2 Offset 0 der SPS.
+5. Liest den Wert von MW2 der SPS und speichert ihn in der Variablen „mw_read“.
+6. Liest den Wert von DB2 Offset 2 der SPS und speichert ihn in der Variablen „dbw_read“.
+7. Ändert die in die SPS geschriebenen Datenwerte.
+
+[Abbildung: Bildschirm Beispiel 1: Einzelne Daten lesen/schreiben]
+
+Schreiben Sie den Wert von „dbw_send“ in DB2 Offset 0 der SPS. Wählen Sie den Datentyp Word (DB_W). Der Offset ist 0, die Adresse also 2000 + 0 = 2000. Da es sich um DB2 handelt, wird die Adresse 2 × 1000 = 2000 verwendet.
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+### 7.5 Beispiel 2: Array-Daten lesen/schreiben
+
+[Abbildung: Bildschirm Beispiel 2: Array-Daten lesen/schreiben]
+
+1. Stellt die Verbindung zur SPS her.
+2. Deklariert die Arrays zum Lesen/Schreiben.
+3. Schreibt die Werte von „mw_send“ in MW0 und MW2 der SPS.
+4. Schreibt die Werte von „dbw_send“ in DB2 Offset 0 ~ 2 der SPS.
+5. Liest die Werte von MW4 und MW6 der SPS und speichert sie im Array „mw_read“.
+6. Liest die Werte von DB2 Offset 4 ~ 6 der SPS und speichert sie im Array „dbw_read“.
+7. Ändert die in die SPS geschriebenen Datenwerte.
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_siemens_s7).
+
+Beispiel 2014
+
+## 8. Schritt für Schritt: Logik ohne externe SPS erstellen (Software PLC)
+
+**Verwendete Funktionen:** Set-up › Software PLC
+
+Sie können im Roboter eine einfache SPS-Logik erstellen, ohne eine externe SPS anzuschließen. Sehen Sie sich zuerst die Einrichtung an und prüfen Sie dann, ob sich Werte und Ausgänge mit den Eingängen ändern.
+
+### 8.1 Software PLC einrichten
+
+- Mit dieser Funktion können Sie auch ohne externe SPS einfach eine SPS in der UI erstellen.
+- Sie befindet sich unter Set-up > System > Software PLC.
+
+[Abbildung: Menü Set-up (links) und Registerkarte Software PLC auf dem Bildschirm System (rechts)]
+
+1. Registrieren Sie den gewünschten Zustand.
+- On (Always): Arbeitet immer, unabhängig davon, ob ein Programm läuft.
+- On (Idle): Arbeitet, wenn kein Programm läuft.
+- On (Non-Idle): Arbeitet, während ein Programm läuft.
+
+[Abbildung: Bildschirm zur Auswahl des Zustands aus On (Always), On (Idle) und On (Non-Idle)]
+
+2. Tragen Sie die gewünschte Logik in Input1, Operator und Input2 ein.
+3. Erfüllen Input1 und Input2 die Bedingung von Operator, wird Output ausgeführt.
+
+[Abbildung: Liste von Input 1 (links) und Liste von Operator (rechts)]
+
+4. Wird zum Beispiel Digitaleingang 0 High (True), wird Digitalausgang 0 High, unabhängig davon, ob ein Programm läuft.
+
+[Abbildung: Einstellungen, die DIGITAL_OUT_0 auf High setzen, wenn DIGITAL_IN_0 High ist]
+
+### 8.2 Ausführen und prüfen
+
+In diesem Beispiel wird der Wert einer Benutzervariablen (MOD_USER) geändert, wenn ein Digitaleingang eingeht.
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+### 8.3 Zwei Eingänge mit einem Dummy kombinieren
+
+Ein Dummy ist ein Signal, das ein Zwischenergebnis kurzzeitig hält.
+
+[Abbildung: Einstellungen, die DO 12 ausgeben, wenn Dummy 0 oder Dummy 1 eingeschaltet wird]
+
+- DI 13 = High → Dummy 0
+- DI 14 = High → Dummy 1
+- Dummy 0 oder Dummy 1 → DO 12
+
+Wird Dummy0 oder Dummy1 High, wird Ausgang 12 eingeschaltet.
+
+[Abbildung: Video]
+
+### 8.4 Mehrere Ausgänge mit einem Dummy ausgeben
+
+[Abbildung: Einstellungen, die mit DI 15 Dummy 0 einschalten, um DO 12 und DO 13 gemeinsam auszugeben]
+
+Mit Dummy 0 werden Digital_Out_12 und Digital_Out_13 High, wenn Digital_In_15 High wird.
+
+Mit einem Dummy erhalten Sie also aus einem Eingangssignal mehrere Ausgangssignale.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_sw_plc).
+
+Beispiel 3012
+
+## 9. Schritt für Schritt: Mit einer Allen-Bradley-SPS kommunizieren (EtherNet/IP)
+
+Richten Sie die SPS in Studio5000 ein und fügen Sie die EDS-Datei des RB hinzu. Lesen Sie dann den Roboterstatus und senden Sie Befehle.
+
+**Verwendete Funktionen:** Set-up › Interface › EtherNet/IP
+
+### 9.1 Studio5000 verbinden (PC – SPS, USB-Verbindung)
+
+1. Communications → Who Active
+2. Wählen Sie den gewünschten Port und klicken Sie auf Go online.
+
+[Abbildung: Bildschirm Studio5000 verbinden (PC – SPS, USB-Verbindung)]
+
+3. Download → Download → Downloading (Online Mode)
+
+[Abbildung: Bildschirm Studio5000 verbinden (PC – SPS, USB-Verbindung)]
+
+### 9.2 IP der SPS einstellen
+
+1. Ethernet → module properties
+2. Geben Sie die IP-Adresse ein und klicken Sie auf Apply.
+
+[Abbildung: Bildschirm IP der SPS einstellen]
+
+### 9.3 EDS (RB) hinzufügen
+
+1. EDS Hardware Installation Tool ausführen → Auf Add klicken → Browse... (Datei RainbowRobotics_EDS hinzufügen)
+
+[Abbildung: Bildschirm EDS (RB) hinzufügen]
+
+2. Next → Next → Next → Finish
+
+[Abbildung: Bildschirm EDS (RB) hinzufügen]
+
+3. Ethernet → New Module
+4. Auf Rainbow-Robotics klicken → Create
+
+[Abbildung: Bildschirm EDS (RB) hinzufügen]
+
+5. IP einstellen → OK
+
+[Abbildung: Bildschirm EDS (RB) hinzufügen]
+
+### 9.4 Tags Data prüfen
+
+1. Logic → Monitor Tags
+2. Tag – Expand All "Data" Members
+
+[Abbildung: Bildschirm Tags Data]
+
+3. Monitor Tags
+
+[Abbildung: Bildschirm Tags Data]
+
+### 9.5 Ethernet-IP des RB einstellen
+
+1. Set up → Socket/Serial → Control-Box Address
+
+[Abbildung: Bildschirm Ethernet-IP des RB einstellen]
+
+2. Set up → Interface → EtherNet/IP, ProfiNet, OPC-UA → EtherNet/IP On
+
+[Abbildung: Bildschirm Ethernet-IP des RB einstellen]
+
+### 9.6 Ausführen und prüfen
+
+**Roboter → SPS, I.Data** (2~3 : BOX_DIGITAL_OUT_0~15)
+
+[Abbildung: Video]
+
+**Roboter → SPS, I.Data** (50 : STATE_IS_TP_CONNECTED, 51 : STATE_IS_PROGRAM_RUN)
+
+[Abbildung: Video]
+
+**SPS → Roboter, O.Data** (1 : BOX_DIGITAL_OUT_MASK_0~15, 2 : BOX_DIGITAL_OUT_0~15)
+
+[Abbildung: Video]
+
+**SPS → Roboter, O.Data** (40 : CTRL_START_PROG_ONCE, 41 : CTRL_START_PROG_REPEAT, 42 : CTRL_PAUSE_PROG, 43 : CTRL_STOP_PROG)
+
+[Abbildung: Video]
+
+VORSICHT
+
+In die Werte von Data 40~49 müssen Sie 100~109 eintragen.
+
+### 9.7 RB EDS Tags Map
+
+**I.Data**
+
+[Abbildung: Bildschirm RB EDS Tags Map]
+
+[Abbildung: Bildschirm RB EDS Tags Map]
+
+**O.Data**
+
+[Abbildung: Bildschirm RB EDS Tags Map]
+
+[Abbildung: Bildschirm RB EDS Tags Map]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_allen_bradley).
+
+Beispiel 3013
+
+## 10. Schritt für Schritt: Mit einer KEYENCE-SPS kommunizieren (MC Protocol)
+
+Richten Sie die SPS in KV STUDIO ein und erstellen Sie dann ein Programm, das die Werte des DM-Bereichs liest und schreibt.
+
+**Verwendete Funktionen:** Interface (Mitsubishi PLC (MC Protocol))
+
+### 10.1 KEYENCE-SPS einrichten (KV STUDIO)
+
+1. Erstellen Sie ein neues Projekt. (Create New Project)
+2. Create New Project → OK. Geben Sie den Projektnamen ein und wählen Sie das Zielgerätemodell.
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+3. setting → Yes
+4. Confirm unit setting information → Read unit setting(U)
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+5. Unit editor
+6. Leading DM No. einstellen
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+7. IP address, MC protocol(Enable, Binary, port) einstellen
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+8. Online edit mode
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+9. Online edit mode: Device default – Set, Set – Setup device – OK
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+10. Device value window einstellen: Monitor/Simulator – Device value batch edit/read window, Add device – Batch insert
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+11. Device value window einstellen: Batch insert Set (Select device: DM) – OK
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+### 10.2 RB einrichten
+
+[Abbildung: Bildschirm RB einrichten]
+
+- Set up – Socket/Serial
+- Control box IP address: passend zur IP der SPS einstellen
+
+### 10.3 DM-Werte lesen (Read)
+
+**Programm DM Read**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+- Assign – Variable, Array
+- Interface – Function: Connection Configure
+- Interface – Function: Read Single variable (D305 -> var1)
+- Interface – Function: Read Array (D300 ~ D319 -> arr1)
+- Debug: var1, arr1
+
+**Interface – Function : Connection Configure**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+- Device Type: Mitsubishi PLC(MC Protocol)
+- Function: Connection Configure
+Diese Funktion stellt für die MC-Protocol-Kommunikation eine Verbindung zum SPS-Server her.
+- Geben Sie IP-Adresse und Portnummer der SPS ein.
+- Protocol Type: MC3-E Binary
+
+**Interface – Function : Read Single variable**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+- Function : Read Single variable
+Diese Funktion liest die an einer bestimmten Adresse der SPS gespeicherten Daten und speichert sie in einer Variablen des Robotersystems.
+- RB Variable Name : var1
+- PLC D Address : D305
+- D305 → var1
+
+**Interface – Function : Read Array**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+- Function : Read Array
+Diese Funktion liest die an bestimmten Adressen der SPS gespeicherten Daten und speichert sie in einer Array-Variablen des Robotersystems.
+- RB Array Name : arr1
+- PLC Start Address(DM) : D300, Length : 20
+- D300 ~ D319 → arr1
+
+**Werte von DM Read**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+### 10.4 DM-Werte schreiben (Write)
+
+**Programm DM Write**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+- Assign – Variable : var1 = 317
+- Assign – Array : arr1 = {0,1,2,3,4,5,6,7,8,9}
+- Interface – Function: Connection Configure
+- Interface – Function : Write Single variable (var1 : 317 -> D317)
+- Interface – Function : Write Array (arr1 = {0,1,2,3,4,5,6,7,8,9} -> D300 ~ D309)
+
+**Interface – Function : Connection Configure**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+- Device Type: Mitsubishi PLC(MC Protocol)
+- Function: Connection Configure
+Diese Funktion stellt für die MC-Protocol-Kommunikation eine Verbindung zum SPS-Server her.
+- Geben Sie IP-Adresse und Portnummer der SPS ein.
+- Protocol Type: MC3-E Binary
+
+**Interface – Function : Write Single variable**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+- Function : Write Single variable
+Diese Funktion sendet die gewünschte Zahl an eine bestimmte Adresse der SPS.
+- RB Trans. Value Name : var1
+- PLC D Address : D317
+- var1 → D317
+
+**Interface – Function : Write Array**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+- Function : Write Array
+Diese Funktion sendet das gewünschte Zahlen-Array an bestimmte Adressen der SPS.
+- RB Array Name : arr1, Length : 10
+- PLC Start Address : D300
+- arr1 = {0,1,2,3,4,5,6,7,8,9} → D300 ~ D309
+
+**Werte von DM Read**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_keyence_mc_protocol).

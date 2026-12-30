@@ -1,0 +1,130 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/stop_state_and_inbox
+
+# 정지 상태·인박스
+
+## 11.2.33 int op_stat_collisioin_occur
+
+외부 충돌 감지 여부 (값: 0 또는 1)
+
+※ 하위 2비트만 유효합니다.
+
+## 11.2.34 int op_stat_sos_flag
+
+로봇 팔 동작 중 발생한 디바이스 오류 코드
+
+> 0 = None
+
+> 1 = Encoder err (PVL)
+
+> 2 = CPU err
+
+> 3 = Big err
+
+> 4 = Input err
+
+> 5 = JAM err
+
+> 6 = Over current err
+
+> 7 = Position bound err
+
+> 8 = Mode err
+
+> 9 = Match err
+
+> 10 = Over current/Low voltage err
+
+> 11 = Temperature err
+
+> 12 = Speed over err
+
+※ 하위 6비트만 유효합니다.
+
+## 11.2.35 int op_stat_self_collision
+
+자체 충돌(Self-Collision) 감지 여부 (값: 0 또는 1)
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(op_stat_self_collsion & 0b11) = Whether self-collision is detected (0 or 1)
+(op_stat_self_collsion>>2 & 0b11) = Last Out-collision State
+                                    1 : Out-Collision caused by motor torque
+                                    2 : Out-Collision caused by Accelerometer
+                                    3 : Out-Collision caused by Gyro sensor
+```
+
+**나머지 28비트: 컨트롤 박스의 시간대(Time Zone) 정보
+
+## 11.2.36 int op_stat_soft_estop_occur
+
+일시 정지 상태 플래그 (값: 0 또는 1)
+
+## 11.2.37 int op_stat_ems_flag
+
+소프트웨어(기구학) 기반 비상 정지 상황
+
+> 0 = None
+
+> 1 = Arm Stretch
+
+> 2 = Cartesian Limit
+
+> 3 = Joint Limit
+
+> 4 = Un-solvable
+
+※ 하위 6비트만 유효합니다.
+
+## 11.2.38 int information_chunk_2
+
+다양한 상태 정보를 전달하는 정보 청크입니다.
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(information_chunk_2 >> 0) & 0b11 = Config digital input 16 (0 or 1) (Not for user)
+(information_chunk_2 >> 2) & 0b1111111111111111 = Target welding voltage * 100
+(information_chunk_2 >> 18) & 0b11 = Is Under Robot Arm activating
+(information_chunk_2 >> 20) & 0b11 = PFL Mode
+(information_chunk_2 >> 22) & 0b11111111 = Robot Components Connection Ino
+```
+
+## 11.2.39 int information_chunk_3
+
+다양한 상태 정보를 전달하는 정보 블록입니다.
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(information_chunk_3 >> 0) & 0b11 = Config digital input 17 (0 or 1) (Not for user)
+(information_chunk_3 >> 2) & 0b1111111111111111 = TCP Speed(Velocity) * 10
+(information_chunk_3 >> 18) & 0b11 = Task Load Flag
+(information_chunk_3 >> 20) & 0b11 = LAN Cable Connection Info
+(information_chunk_3 >> 22) & 0b01 = is Safety EMS2 Pressed
+(information_chunk_3 >> 23) & 0b01 = is Safety PRS Pressed
+(information_chunk_3 >> 24) & 0b01 = is Safety HSS Pressed
+(information_chunk_3 >> 25) & 0b01 = is Safety SSS Pressed
+```
+
+## 11.2.40 int inbox_trap_flag[2]
+
+Inbox # 확인 기능에 의해 감지되었는지 여부 (\# = In Box number: 0 or 1)
+
+※ 하위 4비트만 유효합니다.
+
+## 11.2.41 int inbox_check_mode[2]
+
+Inbox #의 확인 기능 모드 (\# = In Box number: 0 or 1)
+
+> 0 = None
+
+> 1 = Check Tool Flange center
+
+> 2 = Check TCP
+
+> 3 = Check Tool Box
+
+> 4 = Check all
+
+※ 하위 4비트만 유효합니다.

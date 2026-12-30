@@ -1,0 +1,135 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/welding_items/weaving2_function
+
+# Función Weaving2 (oscilación 2)
+
+[Figura]
+
+[Figura]
+
+La diferencia entre Weaving y Weaving2 es que Weaving toma como referencia las superficies que se van a soldar, configuradas como set point, mientras que Weaving2 oscila respecto al frame del TCP.
+
+## 1. Descripción detallada
+
+### 1.1 Diferencia entre Weaving y Weaving2
+
+Weaving y Weaving2 se diferencian en la referencia con la que se genera la trayectoria de oscilación.
+
+- **Weaving** genera la trayectoria de oscilación tomando como puntos de referencia (Set Point) las superficies de la pieza que se va a soldar.
+- **Weaving2** genera la trayectoria de oscilación respecto al sistema de coordenadas del TCP.
+
+Por ello, antes de utilizar Weaving2 debe configurarse correctamente el TCP.
+
+### 1.2 Anchura y velocidad de oscilación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **Trapezoidal**: genera una trayectoria de oscilación trapezoidal. (Es la más utilizada para obtener la forma habitual del cordón de soldadura.)
+- **L1(mm)**: amplitud hacia arriba respecto a la línea central de la oscilación. Cuanto mayor es el valor, mayor es la anchura de oscilación.
+- **L2(mm)**: amplitud hacia abajo respecto a la línea central de la oscilación. Cuanto mayor es el valor, mayor es la anchura de oscilación.
+Si L1 y L2 son distintos, se genera una oscilación asimétrica.
+- **Vel 1(mm/s)**: velocidad en el tramo ascendente. Cuanto mayor es el valor, mayor es la frecuencia de oscilación.
+- **Vel 2(mm/s)**: velocidad en el tramo descendente. Cuanto mayor es el valor, mayor es la frecuencia de oscilación.
+Si Vel1 y Vel2 son distintos, se genera una oscilación asimétrica.
+
+### 1.3 Tiempos de oscilación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **△T1(sec)**: tiempo de permanencia en la parte superior. (Tiempo que la antorcha permanece arriba.)
+- **△T2(sec)**: tiempo de transición de la parte superior a la inferior.
+- **△T3(sec)**: tiempo de permanencia en la parte inferior.
+- **△T4(sec)**: tiempo de transición de la parte inferior a la superior.
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+Si se introduce un valor negativo en ΔT1 ~ ΔT4, en ese tramo no se realiza el avance y el robot permanece parado durante el tiempo especificado.
+
+### 1.4 Tamaño y forma de la oscilación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **Scale**: factor de escala de toda la oscilación.
+100 = tamaño original / 50 = mitad del tamaño / 200 = 2 veces el tamaño
+- **Offset(mm)**: desplaza la propia línea central de la oscilación. Se utiliza para ajustar con precisión la posición del cordón de soldadura. (No puede superar la amplitud máxima (L1, L2).)
+- **Bending**: configura la trayectoria de oscilación para que se curve hacia el interior de la superficie de soldadura.
+- **Swing**: gira el ángulo de oscilación de la antorcha.
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+### 1.5 Ejes y ángulos
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **Torch Axis**: especifica el eje del TCP que se utiliza como dirección de la antorcha.
+- **Weaving Axis**: eje en el que se produce realmente la oscilación.
+- **Tilt(deg)**: añade un ángulo de inclinación respecto al eje de la antorcha.
+- **Rotation(deg)**: ángulo de rotación respecto a la dirección de avance.
+- **Distortion(deg)**: tuerce el eje de oscilación para generar una oscilación asimétrica.
+
+### 1.6 Plano de oscilación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **Weaving Plane**
+- Real time TCP based: genera el plano de oscilación a partir de la orientación actual del TCP. Se utiliza principalmente cuando la oscilación debe realizarse respecto a la dirección de la antorcha.
+- Trajectory based: genera el plano a partir de la trayectoria del robot. Se utiliza principalmente cuando debe mantenerse una anchura de oscilación constante en trayectorias rectas o curvas.
+- **Drag Rate(%)**: corrige la distorsión de la trayectoria de oscilación debida a la velocidad del robot en la dirección de avance.
+- User Euler Ang: los Euler Angled introducidos se convierten internamente en una Rotation Matrix y se utilizan para calcular el plano de oscilación.
+Si se utiliza esta función, Tilt, Rotation y Distortion deben ser 0.
+
+Ejemplo 5014
+
+## 2. Paso a paso: ajustar el TCP y crear una trayectoria de soldadura con Weaving2
+
+**Funciones utilizadas:** Make › Setting › Auto TCP, Cambio de orientación del TCP, Weaving2
+
+Como se ha explicado, Weaving2 se mueve respecto al sistema de coordenadas del TCP. Por ello, primero se ajusta el TCP y después se crea el programa.
+
+### 2.1 Orden de configuración del TCP
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+1. Configure la posición del TCP respecto al extremo de la antorcha.
+2. Configure la orientación (Orientation) del TCP en la misma dirección que el sistema de coordenadas Base.
+
+PRECAUCIÓN
+
+Si la posición o la orientación del TCP no se configuran correctamente, puede generarse una trayectoria de oscilación en una dirección distinta de la deseada.
+
+### 2.2 Configuración de la posición del TCP
+
+1. Seleccione [Setting] → [Auto TCP], a la derecha de la pantalla [Make].
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+2. Fije un objeto puntiagudo que sirva de punto de referencia del TCP, de modo que no se mueva.
+3. Mueva el robot, toque el mismo punto 4 veces en total con posturas distintas y obtenga cada postura.
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+4. Una vez medidos los 4 puntos, la posición del Auto TCP se calcula y se aplica automáticamente.
+
+### 2.3 Configuración de la orientación del TCP
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+Antes de modificar la orientación del TCP, alinee el TCP de modo que la dirección de la antorcha coincida con el eje Z del sistema de coordenadas Base.
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+La parte derecha de la figura anterior muestra un ejemplo en el que la orientación del sistema de coordenadas del TCP es la misma que la del sistema de coordenadas Base.
+
+### 2.4 Creación del programa
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- Antes de ejecutar la función de soldadura, reduzca suficientemente la velocidad del robot. (Parte izquierda de la figura anterior)
+- La parte derecha de la figura anterior muestra valores de ejemplo de los parámetros de Weaving2.
+
+### 2.5 Ejecución y comprobación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/weaving2).

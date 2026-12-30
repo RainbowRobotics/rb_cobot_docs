@@ -1,0 +1,113 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog
+
+# Servo·Speed·Jog
+
+## 12.7.34 Servo J
+
+move_servo_j(jnt[j0, j1, j2, j3, j4, j5], t1, t2, gain, alpha)
+
+- j0 ~ j5 : Desired Joint angle in degree (-360 ~ 360)
+- t1 : 목표 지점까지 도착 시간 (t1 >= 0.002)
+- t2 : 도착한 후, 해당 동작을 유지할 시간 (0.02 < t2 < 0.2)
+- gain : 속도 추종률 (gain > 0)
+- alpha : low-pass-filter gain. 작을수록 동작이 부드러워짐 (0 < alpha < 1)
+
+## 12.7.35 Servo L
+
+move_servo_l(pnt[x, y, z, rx, ry, rz], t1, t2, gain, alpha)
+
+- x,y,z,rx,ry,rz : Desired Cartesian posture in mm,deg unit (ZY'X'' Euler)
+- t1 : 목표 지점까지 도착 시간 (t1 >= 0.002)
+- t2 : 도착한 후, 해당 동작을 유지할 시간 (0.02 < t2 < 0.2)
+- gain : 속도 추종률 (gain > 0)
+- alpha : low-pass-filter gain. 작을수록 동작이 부드러워짐 (0 < alpha < 1)
+
+## 12.7.36 Servo T
+
+move_servo_t(jnt[jt0, jt1, jt2, jt3, jt4, jt5], t1, t2, mode)
+
+- jt0 ~ jt5 : Torque values in Nm unit
+- t1 : 목표 지점까지 도착 시간 (t1 >= 0.002)
+- t2 : 도착한 후, 해당 동작을 유지할 시간 (0.02 < t2 < 0.3)
+- mode :
+
+0 = 절대값 모드 : 제어 토크 = 입력된 토크
+
+1 = 상대값 모드 1 : 제어 토크 = 입력된 토크 + 로봇 팔 자중
+
+2 = 상대값 모드 2 : 제어 토크 = 입력된 토크 + 마찰보상30%
+
+3 = 상대값 모드 3 : 제어 토크 = 입력된 코드 + 로봇 팔 자중 + 마찰보상30%
+
+## 12.7.37 Speed J
+
+move_speed_j(jnt[dj0, dj1, dj2, dj3, dj4, dj5], t1, t2, gain, alpha)
+
+- dj0 ~ dj5 : Desired Joint angle speed in degree / sec(deg/s)
+- t1 : 목표 지점까지 도착 시간 (t1 >= 0.002)
+- t2 : 도착한 후, 해당 동작을 유지할 시간 (0.02 < t2 < 0.2)
+- gain : 속도 추종률 (gain = 1)
+- alpha : Low-pass-filter gain. 작을수록 동작이 부드러워짐 (0 < alpha < 1)
+
+## 12.7.38 Speed L
+
+move_speed_l(pnt[dx, dy, dz, drx, dry, drz], t1, t2, gain, alpha)
+
+- dx,dy,dz,drx,dry,drz : Desired Cartesian posture speed in mm/s, deg/s unit (ZY'X'' Euler)
+- t1 : 목표 지점까지 도착 시간 (t1 >= 0.002)
+- t2 : 도착한 후, 해당 동작을 유지할 시간 (0.02 < t2 < 0.2)
+- gain : 속도 추종률 (gain > 0)
+- alpha : low-pass-filter gain. 작을수록 동작이 부드러워짐 (0 < alpha < 1)
+
+## 12.7.39 Jog-L
+
+jog_robot_l(모드, x속도, y속도, z속도, rx속도, ry속도, rz속도)
+
+jog_robot_l(모드, x속도, y속도, z속도, rx속도, ry속도, rz속도, 가속비율, 감속비율)
+
+- 모드
+
+0: 정지
+
+1: Global 좌표계
+
+2: Tool 좌표계
+
+3 ~ 5: User 좌표계 0~2
+- x,y,z 속도
+
+mm/s 단위 (-250 ~ 250)
+- rx,ry,rz 속도
+
+deg/s 단위 (-45 ~ 45)
+- 가/감속비율
+
+기본값1.0
+
+범위: 0~10.0
+
+크게주면 더 빠르게 가/감속, 작은값주면 천천히 가/감속
+
+## 12.7.40 Jog-J
+
+jog_robot_j(모드, 0속도, 1속도, 2속도, 3속도, 4속도, 5속도)
+
+jog_robot_j(모드, 0속도, 1속도, 2속도, 3속도, 4속도, 5속도, 가속비율, 감속비율)
+
+- 모드
+
+0: 정지
+
+1: 로봇 팔 관절
+
+2: 부가축
+- 0~5 속도
+
+deg/s 단위 (각 축의 속도 제한 범위에 따라 다름)
+- 가/감속비율
+
+기본값1.0
+
+범위: 0~10.0
+
+크게주면 더 빠르게 가/감속, 작은값주면 천천히 가/감속

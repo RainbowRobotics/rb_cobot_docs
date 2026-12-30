@@ -1,0 +1,191 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/basic_moves_l_j_jl
+
+# Movimientos básicos (L, J, JL)
+
+## 12.7.1 move_finish_wait()
+
+Función que espera a que finalice el movimiento en ejecución.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# Wait for the movement to complete until my_destination.
+point my_destination = {100,200,300,0,0,0}
+move_l(my_destination, 20, 5, 0)
+move_finish_wait()
+```
+
+## 12.7.2 move_l(P, v, v, v=1)
+
+Función que mueve el TCP en línea recta hasta el punto de destino.
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (𝒎𝒎/𝒔)
+
+v: aceleración (𝒎𝒎/𝒔𝟐)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2= {100,150,100,0,90,0}
+
+move_l(my_point1, 20, 5)    # Move L method to move to my_point1.
+move_l(my_point2, 20, 5)    # Move L method to move to my_point2.
+```
+
+## 12.7.3 move_l_rel(P, v, v, v, v=1)
+
+Función que mueve el TCP en línea recta hasta el punto de destino.
+
+El punto de destino se introduce como un valor relativo a la posición actual del TCP.
+
+- Entrada:
+
+P: posición y orientación relativas.
+
+v: velocidad (𝒎𝒎/𝒔)
+
+v: aceleración (𝒎𝒎/𝒔𝟐)
+
+v: sistema de referencia del valor relativo P.
+
+- 0: coordenadas de la base (Global).
+- 1: coordenadas de la herramienta (Local).
+- 2: User coordinate 0
+- 3: User coordinate 1
+- 4: User coordinate 2
+
+    v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# move TCP (0,100,-200) w.r.t. Base coordinate (speed/acceleration = 300 / 400)
+move_l_rel(pnt[0,100,-200,0,0,0], 300, 400, 0)
+
+# move TCP 50 mm w.r.t. x axis of User coordinate 2 (speed/acceleration = 100 / 300)
+move_l_rel(pnt[50,0,0,0,0,0], 100, 300, 4)
+```
+
+## 12.7.4 move_j(J, v, v, v=1)
+
+Mueve el brazo robótico hasta el ángulo de destino de las articulaciones.
+
+- Entrada:
+
+J: ángulos de destino de las articulaciones
+
+v: velocidad (unidad: 𝒅𝒆𝒈/𝒔)
+
+v: aceleración (unidad: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_j (jnt[0,0,90,0,90,0], 60, 80)   # move joint angles to (0,0,90,0,90,0) degree with speed/acceleration = 60/80.
+
+jnt my_joint_angle = {0,0,90,0,90,0}
+move_j (my_joint_angle, 60, 80)       # move joint angles to (0,0,90,0,90,0) degree with speed/acceleration = 60/80.
+```
+
+## 12.7.5 move_j_rel(J, v, v, v=1)
+
+Mueve las articulaciones de forma relativa desde la postura actual.
+
+- Entrada:
+
+J: incremento de los ángulos de las articulaciones
+
+v: velocidad (unidad: 𝒅𝒆𝒈/𝒔)
+
+v: aceleración (unidad: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# move joints (0,0,90,0,90,0) degree with speed/acceleration = 60/80. w.r.t. current posture
+move_j_rel (jnt[0,0,90,0,90,0], 60, 80)
+
+# move joints (0,0,90,0,90,0) degree with speed/acceleration = 60/80. w.r.t. current posture
+jnt del_joint_angle = {0,0,90,0,90,0}
+move_j_rel (del_joint_angle, 60, 80)
+```
+
+## 12.7.6 move_jl(P, v, v, v=1)
+
+(movimiento articular con entrada cartesiana)
+
+Esta función se mueve hasta el punto de destino con el método move_j, no en línea recta.
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (unidad: 𝒅𝒆𝒈/𝒔)
+
+v: aceleración (unidad: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2 = {100,150,100,0,90,0}
+
+move_jl(my_point1, 20, 5)   # Move TCP to ‘my_point1’ via Move J method.
+move_jl(my_point2, 20, 5)   # Move TCP to ‘my_point2’ via Move J method.
+```

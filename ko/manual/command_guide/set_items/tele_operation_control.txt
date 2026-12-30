@@ -1,0 +1,104 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tele_operation_control
+
+# Tele-operation Control
+
+[그림]
+
+Tele-operation을 위한 기능입니다.
+해당 기능에 대한 자세한 매뉴얼은 [How to use Teleoperation]을 참고해주세요.
+
+예제 3015
+
+## 1. 따라 하기: 두 로봇을 원격으로 함께 움직이기
+
+**사용 기능:** Make › Set › Tele-operation, Gravity Compensation
+
+중력 보상 모드를 원격 조작(Tele-operation)에 활용합니다. 작업자가 손으로 움직이는 로봇이 Master, 그 움직임을 따라 하는 로봇이 Slave입니다. Master 로봇에 중력 보상 모드를 켜면 손으로 가볍게 움직일 수 있습니다.
+
+### 1.1 Tele-operation 세팅
+
+Tele-operation 기능을 실행하기 전에 **Master 로봇과 Slave 로봇**의 자세를 동일하게 정렬해야 합니다.
+
+[그림: 자세를 똑같이 맞춘 RB1 Master 로봇(왼쪽)과 RB20 Slave 로봇(오른쪽)]
+
+경고
+
+두 로봇의 초기 자세가 상이한 상태에서 Tele-operation을 수행할 경우, Slave 로봇이 비정상적으로 급격한 동작을 보일 수 있으며, 이로 인해 충돌 등의 안전 위험이 발생할 수 있습니다.
+
+1. 두 로봇의 컨트롤 박스를 Lan 케이블로 연결합니다.
+
+[그림: 바닥의 LAN 케이블(왼쪽)과 두 컨트롤 박스의 LAN 포트(가운데, 오른쪽)]
+
+2. 각 컨트롤 박스의 IP 주소를 동일한 네트워크 대역으로 설정합니다.
+예) 컨트롤 박스1(Master) : 10.0.2.7 / 컨트롤 박스2(Slave) : 10.0.2.8
+
+### 1.2 두 로봇의 프로그램
+
+[그림: Master 로봇에서 실행하는 Teleoperation_ex 프로그램]
+
+Master 로봇에서의 프로그램 실행 화면입니다. 프로그램 설정은 Master 로봇에서만 실행합니다.
+
+[그림: Slave 로봇에서 실행하는 관절 임피던스 제어 프로그램]
+
+Slave 로봇에서의 프로그램 실행 화면입니다. Slave 로봇에서는 관절 임피던스 제어 기능만 활성화합니다.
+
+### 1.3 Master 로봇 설정하기
+
+**① Slave 컨트롤 박스와 연결하기**
+
+소켓 통신을 통해 Tele-operation 기능을 수행하기 위한 **Slave** 컨트롤 박스와 연결합니다.
+
+[그림: Socket Open으로 Slave 컨트롤 박스의 IP 주소에 연결하는 설정]
+
+**② Real Robot 모드로 전환하기**
+
+Slave 로봇의 동작 모드를 Simulation 모드에서 Real Robot 모드로 전환합니다.
+
+[그림: Socket Send String으로 pgmode real을 보내는 설정]
+
+**③ Tele-operation 기능 켜기**
+
+Slave 로봇의 IP 를 입력한 후, Tele-operation 기능을 활성화합니다.
+
+[그림: Tele-operation Control의 On/Off, IP, Data Frequency 등을 설정하는 화면]
+
+- **Data Frequency(Hz)**: 1초 동안 Slave 로봇으로 전송할 위치 데이터의 송신 횟수를 설정합니다.
+- **Speed Gain**: Master 로봇과 Slave 로봇 간의 위치 동기화 속도를 설정하는 파라미터 입니다.
+- **Filtering**: 동작 중 발생할 수 있는 신호 노이즈를 어느 수준까지 제거할지 결정하여, 로봇이 보다 안정적이고 부드럽게 동작하도록 하는 파라미터입니다. Low pass Filter 값이 작을수록 더 부드러운 동작을 제공합니다.
+- **Torque Reflection**: Slave 로봇에 외부 힘이나 충돌이 발생했을 때, 해당 반발력을 Master 로봇으로 전달할지 여부를 파라미터 값으로 환산하여 설정합니다.
+
+**④ Slave 로봇의 속도 낮추기**
+
+Slave 로봇의 속도 조절바를 낮은 값으로 설정하여, 현재 Master 로봇의 자세로 저속으로 이동하도록 합니다.
+
+[그림: Socket Send String으로 set_speed_bar(0.2)를 보내는 설정]
+
+**⑤ 중력 보상 모드 켜기**
+
+Master 로봇의 중력 보상 모드(전류 제어)를 활성화합니다.
+
+이 기능은 로봇의 자체 중량으로 인해 발생하는 중력 토크를 자동으로 보상하여, 로봇이 처지거나 쓰러지지 않도록 안정적인 상태를 유지하도록 합니다.
+
+[그림: Gravity Compensation Mode (Current Control)를 설정하는 화면]
+
+- **Additional Force**: 외부에서 가해지는 힘을 적용할지 여부를 설정합니다.
+- **Execution time**: 명령을 즉시 실행할지, 또는 직접 교시 버튼을 통해 실행할지 선택합니다.
+
+### 1.4 Slave 로봇 설정하기
+
+Slave 로봇에서 관절 임피던스 제어를 활성화합니다.
+
+이 기능은 각 관절에 탄성 요소(스프링 특성)를 적용하여, 외력이 가해질 경우 관절이 탄성 있게 반응하도록 제어합니다.
+
+[그림: Joint Impedance Control의 관절별 Stiffness와 Torque Limitation 설정]
+
+- **Stiffness**: 강성 값을 낮출 경우 외력이 가해졌을 때 로봇이 쉽게 움직이며, 강성 값을 높일 경우 외력에 대한 변위가 거의 발생하지 않습니다.
+- **Torque Limitation**: 외력으로 인해 관절이 밀렸을 때, 원래 위치로 복원하려는 토크의 크기를 의미합니다. 각 관절이 외력에 대해 어느 정도까지 버틸 수 있는지(허용 토크 수준)를 백분율로 설정하는 파라미터 입니다.
+
+강성과 토크제한 값은 로봇 모델의 특성에 따라 사용자가 적절히 설정해야 합니다. 해당 예시는 RB20-1900 모델에 적용된 설정 값입니다.
+
+### 1.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_teleoperation)에서 볼 수 있습니다.

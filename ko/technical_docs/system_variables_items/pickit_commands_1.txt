@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/pickit_commands_1
+
+# Pickit 명령 (1)
+
+## 8.11.158 PICKIT_POS
+
+(PICK-IT사) 비전카메라에서 받은 Object 위치 값을 저장하고 있는 Point 변수입니다.
+
+(타입: Point)
+
+## 8.11.159 RC_PICKIT_NO_COMMAND
+
+(PICK-IT사 명령어 Robot>PickIt) 현 로봇 플렌지의 위치 값을 PICK-IT 비전시스템에 보내는 변수입니다.
+
+로봇의 연결상태를 확인하고 웹 인터페이스 상의 3D 보기를 업데이트 하기 위해 사용됩니다.
+
+## 8.11.160 RC_PICKIT_CHECK_MODE
+
+(PICK-IT사 명령어 Robot>PickIt) 비전 시스템의 모드를 나타내는 변수입니다.
+
+## 8.11.161 RC_PICKIT_CAPTURE_IMAGE
+
+(PICK-IT사 명령어 Robot>PickIt) 해당 변수를 사용하면 현 카메라 이미지를 캡처합니다.
+
+## 8.11.162 RC_PICKIT_PROCESS_IMAGE
+
+(PICK-IT사 명령어 Robot>PickIt) **RC_PICKIT_CAPTURE_IMAGE**를 통해 캡처한 카메라 이미지를 개체 감지를 트리거 합니다.
+
+## 8.11.163 RC_PICKIT_LOOK_FOR_OBJECTS
+
+(PICK-IT사 명령어 Robot>PickIt) 현재 스크린에서 Object를 찾기 요청을 하기 위한 명령어입니다.
+
+## 8.11.164 RC_PICKIT_LOOK_FOR_OBJECTS_WITH_RETRIES
+
+(PICK-IT사 명령어 Robot>PickIt) 현재 스크린에서 Object를 찾기 요청을 하기 위한 명령어입니다.
+
+RC_PICKIT_LOOK_FOR_OBJECTS 명령어와 유사하나 Object를 못 찾았을 경우 일정 시간 후에 재시도 합니다.
+
+## 8.11.165 RC_PICKIT_NEXT_OBJECT
+
+(PICK-IT사 명령어 Robot>PickIt) 다음으로 감지된 Object를 Object 테이블로 리턴 하도록 요청하는 명령어입니다.
+
+단일 Object 검색 실행으로 여러 개체가 검색된 경우에 사용되는 명령어입니다.
+
+## 8.11.166 RC_PICKIT_GET_PICK_POINT_DATA
+
+(PICK-IT사 명령어 Robot>PickIt) 마지막으로 요청된 Object의 Pick point ID와 Offset 값을 요청하는 명령어입니다.
+
+이 명령어를 통해 로봇은 유연하고 다양한 Pick point들을 얻을 수 있습니다.

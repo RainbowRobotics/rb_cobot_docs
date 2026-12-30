@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/joint_impedance_control
+
+# Joint Impedance Control
+
+[Figure]
+
+Applies impedance control to each joint individually.
+
+Example 3015
+
+## 1. Try it: Move two robots together by teleoperation
+
+**Features used:** Make › Set › Tele-operation, Gravity Compensation
+
+Gravity compensation mode is used for teleoperation (Tele-operation). The robot that a worker moves by hand is the Master, and the robot that follows its motion is the Slave. When gravity compensation mode is on in the Master robot, you can move it lightly by hand.
+
+### 1.1 Tele-operation setup
+
+Before running the Tele-operation function, you must align the **Master robot and the Slave robot** to the same posture.
+
+[Figure: RB1 Master robot (left) and RB20 Slave robot (right) in exactly the same posture]
+
+WARNING
+
+If you run Tele-operation while the initial postures of the two robots differ, the Slave robot may make an abnormally sudden motion, which may cause safety hazards such as a collision.
+
+1. Connect the control boxes of the two robots with a LAN cable.
+
+[Figure: LAN cable on the floor (left) and the LAN ports of the two control boxes (center, right)]
+
+2. Set the IP addresses of the control boxes in the same network range.
+Ex) Control box 1 (Master) : 10.0.2.7 / Control box 2 (Slave) : 10.0.2.8
+
+### 1.2 Programs of the two robots
+
+[Figure: Teleoperation_ex program run on the Master robot]
+
+This is the program screen of the Master robot. The program settings are run only on the Master robot.
+
+[Figure: Joint impedance control program run on the Slave robot]
+
+This is the program screen of the Slave robot. On the Slave robot, only the joint impedance control function is enabled.
+
+### 1.3 Set up the Master robot
+
+**① Connect to the Slave control box**
+
+Connect to the **Slave** control box through socket communication to use the Tele-operation function.
+
+[Figure: Settings that connect to the IP address of the Slave control box with Socket Open]
+
+**② Switch to Real Robot mode**
+
+Switch the operation mode of the Slave robot from Simulation mode to Real Robot mode.
+
+[Figure: Settings that send pgmode real with Socket Send String]
+
+**③ Turn on the Tele-operation function**
+
+Enter the IP of the Slave robot, then enable the Tele-operation function.
+
+[Figure: Screen for setting On/Off, IP, Data Frequency and other items of Tele-operation Control]
+
+- **Data Frequency(Hz)**: Sets how many times per second position data is sent to the Slave robot.
+- **Speed Gain**: Sets the speed of position synchronization between the Master robot and the Slave robot.
+- **Filtering**: Decides how much of the signal noise that may occur during motion is removed, so that the robot moves more stably and smoothly. The smaller the Low pass Filter value, the smoother the motion.
+- **Torque Reflection**: Sets, as a parameter value, whether the reaction force is passed to the Master robot when an external force or collision occurs on the Slave robot.
+
+**④ Lower the speed of the Slave robot**
+
+Set the speed control bar of the Slave robot to a low value so that it moves slowly to the current posture of the Master robot.
+
+[Figure: Settings that send set_speed_bar(0.2) with Socket Send String]
+
+**⑤ Turn on gravity compensation mode**
+
+Enable gravity compensation mode (current control) of the Master robot.
+
+This function automatically compensates for the gravity torque caused by the robot's own weight, and keeps the robot stable so that it does not sag or fall.
+
+[Figure: Screen for setting Gravity Compensation Mode (Current Control)]
+
+- **Additional Force**: Sets whether to apply forces added from outside.
+- **Execution time**: Selects whether to run the command immediately or with the direct teaching button.
+
+### 1.4 Set up the Slave robot
+
+Enable joint impedance control on the Slave robot.
+
+This function applies an elastic element (spring characteristic) to each joint, so that the joint responds elastically when an external force is applied.
+
+[Figure: Stiffness and Torque Limitation settings for each joint in Joint Impedance Control]
+
+- **Stiffness**: If you lower the stiffness, the robot moves easily when an external force is applied. If you raise it, the external force causes almost no displacement.
+- **Torque Limitation**: The size of the torque that tries to return a joint to its original position when an external force pushes it. This parameter sets, in percent, how much external force each joint can withstand (allowable torque level).
+
+Set the stiffness and torque limitation values appropriately for the characteristics of the robot model. The values in this example are for the RB20-1900 model.
+
+### 1.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).

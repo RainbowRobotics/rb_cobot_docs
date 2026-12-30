@@ -1,0 +1,122 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/string_functions_items/string_conversion_and_parsing
+
+# 문자열 변환·분리
+
+## 12.3.7 v = to_num(s)
+
+문자열을 단일 숫자로 변환하는 함수입니다.
+
+- Input :
+
+하나의 string 또는 문자열을 입력 인자로 가집니다.
+
+s: string 또는 문자열
+
+- Return :
+
+v: 문자열에서 변환된 단일 숫자를 return 합니다.
+
+Example :
+
+```
+str my_string = “123.45”
+var my_result = to_num(my_string)   # my_result 에는 123.45가 저장됩니다.
+```
+
+## 12.3.8 s = to_str (v), s = to_str (a), s = to_str (P), s = to_str (J)
+
+## 12.3.9 s = to_str_raw (v), s = to_str_raw (a), s = to_str_raw (P), s = to_str_raw (J)
+
+variable(point, joint)를 문자열로 변환하는 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다. (array 변수, point 변수, joint 변수)
+
+v/a/P/J: variable 또는 상수 (array 변수, point 변수, joint 변수)
+
+- Return :
+
+s: 문자열을 return 합니다.
+
+Example :
+
+```
+var my_value = 123.45
+str my_result = to_str(my_value)        # my_result에는 “123.45”가 저장됩니다.
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str(my_point)        # my_result에는 “{100,200,300,90,0,0}”가 저장됩니다.
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str(my_joint)        # my_result에는 “{90,0,0,90,0,0}”가 저장됩니다.
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str_raw(my_point)    # my_result에는 “100,200,300,90,0,0”가 저장
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str_raw(my_joint)    # my_result에는 “90,0,0,90,0,}”가 저장
+```
+
+## 12.3.10 s = to_str_int(v)
+
+단일 숫자를 정수 문자열로 변환하는 함수입니다.
+
+- Input :
+
+하나의 variable 또는 상수를 입력 인자로 가집니다.
+
+v: variable 또는 상수
+
+- Return :
+
+s: 문자열을 return 합니다.
+
+Example :
+
+```
+var my_value = 123.45
+str my_result = to_str_int(my_value)    # my_result 에는 “123”이 저장됩니다.
+```
+
+## 12.3.11 a = str_parse(s, s, s, s)
+
+헤더 및 테일이 포함된 문자열을 파싱하여 숫자 배열 형태로 저장합니다.
+
+- Input :
+
+s: 소스 문자열 변수 혹은 문자열
+
+s: 헤더 문자열 변수 혹은 문자열
+
+s: 테일 문자열 변수 혹은 문자열
+
+s: 구분자 문자열 변수 혹은 문자열
+
+- Return :
+
+a: 배열 변수를 return 합니다.
+
+Example :
+
+```
+str my_source_str = “S43,22,31,44,-5”
+var my_result = str_parse(my_source_str, “S”, “”, “,”)
+# my_result[0] = 5 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44, my_result[5] = -5
+
+str my_source_str = “S{43/22/31/44}E”
+var my_result = str_parse(my_source_str, “S{”, “}E”, “/”)
+# my_result[0] = 4 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44
+
+str my_source_str = “-100,200,-300”
+var my_result = str_parse(my_source_str, “”, “”, “,”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+
+str my_source_str = “STX-100$200$-300ETX”
+var my_result = str_parse(my_source_str, “STX”, “ETX”, “$”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+```

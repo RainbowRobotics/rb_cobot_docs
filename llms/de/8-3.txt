@@ -1,0 +1,745 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/example_time_condition
+Wait (Time Condition)
+
+# Wait (Time Condition)
+
+Wählen Sie den Modus „Wait (Time Condition)“.
+
+[Abbildung: Eingabefeld für die Wartezeit im Modus Time Condition]
+
+Geben Sie die Wartezeit im zweiten roten Feld ein.
+
+Die Zeit (Einheit: Sekunden) kann auch in Schritten von 0.01 Sekunden eingestellt werden.
+
+## Video
+
+[Abbildung: Video Wait (Time Condition)]
+
+Das Programm wartet 10 Sekunden bei [Wait].
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/example_holding_condition
+Wait (Holding Condition)
+
+# Wait (Holding Condition)
+
+Wählen Sie den Modus „Wait (Holding Condition)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Holding Condition]
+
+In diesem Modus wird gewartet, solange die Bedingung True ist. Wird sie False, endet das Warten.
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## Video
+
+[Abbildung: Video Wait (Holding Condition)]
+
+Solange die Variable SD_TIME kleiner als 5 ist, ist die Bedingung „True“.
+
+Das Programm wartet 5 Sekunden bei [Wait].
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/example_exit_condition
+Wait (Exit Condition)
+
+# Wait (Exit Condition)
+
+Wählen Sie den Modus „Wait (Exit Condition)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Exit Condition]
+
+In diesem Modus endet das Warten, wenn die Bedingung True wird. Solange sie False ist, wird gewartet.
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## Video
+
+[Abbildung: Video Wait (Exit Condition)]
+
+Solange die Variable SD_TIME kleiner als 2 ist, ist die Bedingung „False“ und es wird gewartet.
+
+Sobald SD_TIME größer als 2 wird (= Bedingung wird True), endet das Warten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/example_holding_condition_for_digital_input
+Wait (Holding Condition(for Digital Input))
+
+# Wait (Holding Condition(for Digital Input))
+
+Wählen Sie den Modus „Wait (Holding Condition for Digital Input)“.
+
+In diesem Modus wird gewartet, solange die Bedingung True ist. Wird sie False, endet das Warten.
+
+[Abbildung: Fenster Holding Condition(for Digital Input)]
+
+Drücken Sie die Schaltfläche neben der Nummer des „Digital Input“, um sie auf „Low“ oder „High“ zu ändern.
+
+Mit „And Condition“ oder „Or Condition“ unter „Logical Operator“ können Sie verschiedene Bedingungen einfach zusammenstellen.
+
+Wenn Sie „Time Out“ auf „Use“ stellen, wird nach Ablauf der eingestellten Zeit der nächste Schritt ausgeführt, auch wenn die Bedingung nicht erfüllt ist.
+
+## Video
+
+[Abbildung: Video Wait (Holding Condition(for Digital Input))]
+
+Mit „Logical Operator“ und „Time Out“ können Sie verschiedene Bedingungen erstellen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/example_exit_condition_for_digital_input
+Wait (Exit Condition(for Digital Input))
+
+# Wait (Exit Condition(for Digital Input))
+
+Wählen Sie den Modus „Wait (Exit Condition for Digital Input)“.
+
+In diesem Modus endet das Warten, wenn die Bedingung True wird. Solange sie False ist, wird gewartet.
+
+[Abbildung: Fenster Exit Condition(for Digital Input)]
+
+Drücken Sie die Schaltfläche neben der Nummer des „Digital Input“, um sie auf „Low“ oder „High“ zu ändern.
+
+Mit „And Condition“ oder „Or Condition“ unter „Logical Operator“ können Sie verschiedene Bedingungen einfach zusammenstellen.
+
+Wenn Sie „Time Out“ auf „Use“ stellen, wird nach Ablauf der eingestellten Zeit der nächste Schritt ausgeführt, auch wenn die Bedingung nicht erfüllt ist.
+
+## Video
+
+[Abbildung: Video Wait (Exit Condition(for Digital Input))]
+
+Mit „Logical Operator“ und „Time Out“ können Sie verschiedene Bedingungen festlegen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/sync_with_speed_bar
+Sync with Speed-bar
+
+# Sync with Speed-bar
+
+Wählen Sie den Modus „Wait (Time Condition)“.
+
+[Abbildung: Einstellung Sync im Modus Time Condition]
+
+Geben Sie die Wartezeit im zweiten roten Feld ein.
+
+Die Zeit (Einheit: Sekunden) kann auch in Schritten von 0.01 Sekunden eingestellt werden.
+
+Im Sync-Modus wird die Wartezeit mit dem Geschwindigkeitsregler synchronisiert.
+
+```text
+Wait time 3 sec + Speed bar 100% => Wait 3 seconds
+Wait time 1.5 sec + Speed bar 30% => Wait 4.5 seconds
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/time_out
+Time out
+
+# Time out
+
+Wählen Sie den Modus „Wait (Exit Condition)“ oder „Wait (Holding Condition)“.
+
+[Abbildung: Fenster Time Out]
+
+Mit Timeout können Sie die maximale Wartezeit begrenzen, unabhängig davon, ob die Bedingung wahr oder falsch ist.
+
+[Abbildung: Beispiel für ein Wait-Programm mit Time Out]
+
+Wartet, bis Digitaleingang 3 High wird.
+
+Wechselt das Signal nicht auf High, endet das Warten nach 5 Sekunden.
+
+Beispiel 1001
+
+## 1. Schritt für Schritt: Nach 5 Sekunden einen Alarm anzeigen
+
+Stellen Sie das oben erklärte Time out auf 5 Sekunden und prüfen Sie, was geschieht, wenn die Zeit abläuft, ohne dass die Bedingung erfüllt ist.
+
+[Abbildung: Video Time out]
+
+Nach Ablauf der eingestellten Wartezeit (5 Sekunden) endet das Warten und ein Alarmfenster erscheint.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_wait).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/time_condition
+Eine festgelegte Zeit warten (Time Condition)
+
+# Eine festgelegte Zeit warten (Time Condition)
+
+[Abbildung]
+
+- Bsp.) Wartet eine festgelegte Zeit (z. B. 3.0 Sekunden) und führt dann den nächsten Befehl aus
+
+Mit der Sync-Funktion „sync speed control bar“ wird die Wartezeit umgekehrt proportional zum Wert des Geschwindigkeitsreglers angepasst.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/holding_condition
+Warten, solange eine Bedingung wahr ist (Holding Condition)
+
+# Warten, solange eine Bedingung wahr ist (Holding Condition)
+
+[Abbildung]
+
+- Bsp.) Solange die Bedingung wahr ist, wird weiter gewartet
+
+Die Funktion Time Out verhindert, dass endlos gewartet wird, wenn die Bedingung nicht False werden kann.
+
+Nach Ablauf der eingegebenen Zeit wird das Warten beendet.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/exit_condition
+Warten, bis die Bedingung wahr wird (Exit Condition)
+
+# Warten, bis die Bedingung wahr wird (Exit Condition)
+
+[Abbildung]
+
+- Bsp.) Ist die Bedingung wahr, wird das Warten beendet und die nächste Aufgabe ausgeführt.
+
+Die Funktion Time Out verhindert, dass endlos gewartet wird, wenn die Bedingung nicht True werden kann.
+
+Nach Ablauf der eingegebenen Zeit wird das Warten beendet.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/holding_condition_for_digital_input
+Warten, solange die Eingangsbedingungen wahr sind (Holding Condition(for Digital Input))
+
+# Warten, solange die Eingangsbedingungen wahr sind (Holding Condition(for Digital Input))
+
+[Abbildung]
+
+- Bsp.) Wartet weiter, solange die Bedingungen im Fenster für Digitaleingänge wahr sind.
+
+Die Funktion Time Out verhindert endloses Warten, wenn die Eingangsbedingungen niemals falsch werden können.
+
+Nach Ablauf der festgelegten Zeit wird das Warten beendet.
+
+Als logischer Operator können sowohl And als auch Or verwendet werden.
+
+(Im obigen Bild gilt eine And-Bedingung. Es wird nur gewartet, wenn Digitaleingang 0 High und Digitaleingang 1 Low ist.)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/exit_condition_for_digital_input
+Warten beenden, wenn die Eingangsbedingungen wahr sind (Exit Condition(for Digital Input))
+
+# Warten beenden, wenn die Eingangsbedingungen wahr sind (Exit Condition(for Digital Input))
+
+[Abbildung]
+
+- Bsp.) Beendet das Warten und führt den nächsten Befehl aus, wenn die Bedingungen im Fenster für Digitaleingänge wahr werden.
+
+Die Funktion Time Out verhindert endloses Warten, wenn die Bedingung niemals wahr werden kann.
+
+Nach Ablauf der festgelegten Zeit wird das Warten beendet.
+
+Als logischer Operator können sowohl And als auch Or verwendet werden.
+
+(Im obigen Bild gilt eine And-Bedingung. Das Warten endet und der nächste Befehl wird ausgeführt, wenn Digitaleingang 0 High und Digitaleingang 1 Low ist.)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/text_function
+8.3.6 Funktion Text
+
+# Funktion Text
+
+[Abbildung]
+
+Mit der Funktion Text schreiben Sie Notizen/Kommentare in den Programmbaum.
+
+Der Text erscheint im Programmbaum grün und beeinflusst die Funktion des Programms nicht.
+
+Klicken Sie auf das Symbol Text, um ihn in den Programmbaum einzufügen.
+
+[Abbildung]
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/alarm_halt_function
+8.3.7 Funktion Alarm/Halt
+
+# Funktion Alarm/Halt
+
+[Abbildung]
+
+## 1. Alarm
+
+Mit der Funktion Alarm zeigen Sie eine Popup-Meldung an. Bei bestimmten Bedingungen oder an bestimmten Programmstellen können Sie so eine Bestätigung des Benutzers einholen.
+
+Wenn Sie die Funktion Alarm in das Programm einfügen und darauf klicken, erscheint das folgende Einstellungsfenster.
+
+[Abbildung]
+
+Hier geben Sie Titel und Inhalt der Alarmmeldung ein.
+
+Nach der obigen Einstellung erscheint beim Ausführen des Programms das folgende Popup, sobald der Befehl Alarm ausgeführt wird.
+
+[Abbildung]
+
+- Resume: Fährt mit dem nächsten Befehl fort.
+- Halt: Beendet das Programm an dieser Stelle.
+
+Solange der Alarm aktiv ist, ist der Programmablauf angehalten.
+
+Mit der Schaltfläche Resume im Popup-Fenster wird der nächste Befehl ausgeführt, mit Halt endet das Programm an dieser Stelle.
+
+Bei der Funktion Alarm wird das Hauptprogramm vorübergehend angehalten. Laufende Threads werden gleichzeitig ebenfalls angehalten.
+
+## 2. Halt
+
+Mit der Funktion Halt wird das Programm beendet.
+
+Verwenden Sie diese Funktion, wenn das Programm unter bestimmten Bedingungen beendet werden soll.
+
+Die Funktion Halt ist unterteilt in Halt, Sub.P Halt (Sub Program Halt) und Folder Halt.
+
+- Halt: Beendet das Hauptprogramm, unabhängig davon, ob der Befehl im Haupt- oder Unterprogramm ausgeführt wird.
+- Sub.P Halt: Muss in einem Unterprogramm verwendet werden. Beendet das Unterprogramm und kehrt zum Hauptprogramm zurück.
+- Folder Halt: Muss in einem Ordner verwendet werden. Beendet den Ordner und führt dann die Befehle nach dem Ordner aus.
+
+Die folgende Abbildung verdeutlicht den Ablauf.
+
+[Abbildung]
+
+Im folgenden Beispiel prüft If eine Bedingung. Ist sie erfüllt, wird die Funktion Halt aufgerufen.
+
+Ist die Bedingung wahr, endet das Programm an dieser Stelle und die folgenden Befehle werden nicht ausgeführt.
+
+[Abbildung]
+
+WARNUNG
+
+- Wird Halt ausgeführt, endet das Hauptprogramm einschließlich aller zusätzlichen Threads.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/switch_function
+8.3.8 Funktion Switch
+
+# Funktion Switch
+
+[Abbildung]
+
+Switch-Anweisung. Je nach Bedingung können Verzweigungen eingerichtet werden, damit der Roboter unterschiedliche Befehle ausführt. Möglich sind Switch-/case-Anweisungen.
+
+Klicken Sie auf die im Programmbaum eingefügte Funktion Switch. Das folgende Popup-Fenster erscheint. Geben Sie hier das Kriterium für die Switch-Anweisung ein.
+
+[Abbildung]
+
+Beim Erstellen einer Switch-Anweisung wird automatisch „default“ angelegt. Weitere Fälle fügen Sie mit der Schaltfläche (+ Add case) hinzu.
+
+Nach dem Klicken auf (+ Add case) erscheint das folgende Fenster. Geben Sie den Bedingungswert in das Feld ein und speichern Sie mit Set.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Verwendung von Switch Schritt für Schritt
+
+[Abbildung: Symbol Switch]
+
+Diese Funktion verzweigt je nach Wert einer Variablen.
+
+Stimmt der Wert der Switch-Variablen mit der Nummer eines Case überein, wird dieser Case ausgeführt.
+
+Die Funktion Switch wird in den folgenden Schritten verwendet.
+
+1. Variable deklarieren. (Bsp.: switch_var = 0)
+2. Switch-Variable auswählen. (Bsp.: switch_var)
+3. Case hinzufügen.
+4. Case-Nummer festlegen.
+
+[Abbildung: In den Programmbaum eingefügtes Switch]
+
+[Abbildung: Eingabefeld Switch Variable und Schaltfläche Add case]
+
+[Abbildung: Fenster Case Number]
+
+Beim Hinzufügen eines Case wird ein Case-Ordner angelegt.
+
+Doppeltippen Sie auf den Case-Ordner, um die Case-Nummer festzulegen.
+
+Erreicht das Programm die Switch-Anweisung, wird der Case ausgeführt, der dem Wert der Switch-Variablen entspricht.
+
+[Abbildung: Switch-Programm, das für jeden Case einen Alarm ausführt]
+
+Ist der Wert der Switch-Variablen 1, wird Case 1 ausgeführt.
+
+Ist der Wert 2, wird Case 2 ausgeführt.
+
+Andernfalls wird Case Default ausgeführt.
+
+Beispiel 1021
+
+## 2. Schritt für Schritt: Zur Variablen passenden Case ausführen
+
+Führen Sie das oben erstellte Programm aus und prüfen Sie, ob der zum Variablenwert passende Case ausgeführt wird.
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_switch).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/pre_post_program_function
+8.3.9 Funktion Pre/Post Program
+
+# Funktion Pre/Post Program
+
+[Abbildung]
+
+Sie können Funktionen festlegen, die nur einmal vor dem Programmstart ausgeführt werden (Pre-Program), und Funktionen für Abschlussarbeiten nach dem Programmende (Post-Program).
+
+Läuft ein Programm wiederholt, etwa im Modus Play, wird der Inhalt von Pre-Program nur einmal am Anfang ausgeführt.
+
+Einmalige Befehle wie Variablendeklarationen oder Kommunikationsverbindungen können Sie unter Pre-Program verwalten.
+
+Die folgende Abbildung zeigt den normalen Befehlsablauf ohne Pre-Program:
+
+[Abbildung]
+
+[ (L) Bildschirm Make / (R) Bildschirm Play ]
+
+Links ist die Programmausführung auf dem Bildschirm Make zu sehen, rechts auf dem Bildschirm Play.
+
+Auf dem Bildschirm Make wird das Programm zwischen Begin und End einmal ausgeführt. Auf dem Bildschirm Play wird es wiederholt.
+
+Die nächste Abbildung zeigt den Befehlsablauf mit Pre-Program:
+
+[Abbildung]
+
+[ (L) Bildschirm Make / (R) Bildschirm Play ]
+
+Auf dem Bildschirm Make werden die Befehle zwischen Begin und End der Reihe nach ausgeführt, unabhängig davon, ob Pre-Program verwendet wird.
+
+Auf dem Bildschirm Play wird das Programm zwischen Begin und End wiederholt, die Befehle unter Pre-Program werden jedoch nur einmal ausgeführt.
+
+Vorgänge, die nur einmal nötig sind, wie Variablendeklarationen oder Kommunikationsverbindungen, können mit Pre-Program eingerichtet werden.
+
+Das folgende Beispiel zeigt, wie Pre-Program in ein Projekt eingefügt wird.
+
+Pre-Program wird grundsätzlich nur unter Begin eingefügt und kann nicht an andere Stellen kopiert werden.
+
+[Abbildung]
+
+WARNUNG
+
+- Verwendet ein mit Sub.P aufgerufenes Unterprogramm Pre-Program, gelten nur die Pre-Program-Befehle des Hauptprogramms.
+
+- Mit Post-Program legen Sie Befehle fest, die nach dem Programmende ausgeführt werden. Die Funktion ist für Abschlussarbeiten gedacht.
+
+      - Die Befehle unter Post-Program werden nach dem Programmende der Reihe nach ausgeführt.
+
+      - Post-Program wird wie in der folgenden Abbildung ausgeführt:
+
+       [Abbildung]
+
+- Beispiel 1 für Post-Program:
+
+Das folgende Beispiel zeigt die Verwendung von Post-Program. Direkt nach dem Programmstart (unter Begin) wird mit D.Output ein High-Signal an Anschluss 1 gesendet.
+
+Obwohl vor dem Programmende kein D.Output zum Ausschalten von Anschluss 1 eingefügt wurde, sendet Anschluss 1 am Programmende automatisch ein Low-Signal, weil unter Post-Program D.Output 1=L steht.
+
+[Abbildung]
+
+Wie das Beispiel zeigt, kann Post-Program auch für Schutzmaßnahmen genutzt werden.
+
+- Beispiel 2 für Post-Program:
+
+Dieses Beispiel zeigt die Verwendung von Post-Program. Endet das Programm normal, leuchtet die Signalleuchte (an D.Output 0) nicht. Endet das Programm abnormal, wird die Signalleuchte eingeschaltet.
+
+[Abbildung]
+
+Die Variable SD_IS_INTENDED_STOP in diesem Beispiel ist eine interne Systemvariable, die beim Programmstart immer auf 0 (false) gesetzt wird.
+
+Wird das Programm vom Benutzer absichtlich beendet, wird diese Variable auf 1 (true) gesetzt.
+
+Endet das Programm aus irgendeinem Grund abnormal, bleibt diese Variable false.
+
+Als normales Ende gelten die Stopp-Schaltfläche der Benutzeroberfläche, E/A-Stoppsignale und andere vom Benutzer ausgelöste Stoppsignale (SD_IS_INTENDED_STOP = true).
+
+Als abnormales Ende gelten zum Beispiel ein Stopp wegen Annäherung an eine Singularität oder Syntaxfehler (SD_IS_INTENDED_STOP = false).
+
+- Auch wenn das Programm abnormal endet (z. B. durch Drücken von Halt bei einem Alarm), werden die Funktionen unter Post-Program ausgeführt.
+- Befehle zur Bewegung des Roboterarms wie Move J oder Move L können unter Post-Program nicht verwendet werden.
+- Post-Program funktioniert nur im obersten Programm. In einem Unterprogramm wird es nicht ausgeführt.
+
+## 1. Einzelheiten
+
+### 1.1 Symbol und Funktionen
+
+[Post.P] richtet einen besonderen Abschnitt für Befehle ein, die am Ende des Programmablaufs ausgeführt werden müssen.
+
+In diesem Abschnitt legen Sie die am Programmende nötigen Digitalausgaben, Kommunikationsvorgänge, Greifereinstellungen usw. fest.
+
+Das Symbol [Post.P] ist unten abgebildet.
+
+Klicken Sie auf das Symbol, um den Abschnitt [Post.P] wie unten gezeigt am Ende des Hauptprogramms einzufügen.
+
+[Abbildung: Symbol Pre/Post]
+
+[Abbildung: In den Programmbaum eingefügter Abschnitt PostProgram]
+
+In der folgenden Abbildung zeigen die roten Pfeile die Reihenfolge, in der der Roboter die Befehle ausführt.
+
+Endet das Programm normal oder wird es absichtlich beendet, werden nach allen Funktionen des Hauptprogramms auch die Befehle im Bereich [Post.P] ausgeführt.
+
+Auch wenn das Programm unterwegs abnormal endet, werden die Befehle im Abschnitt [Post.P] ausgeführt.
+
+[Abbildung: Vergleich der Befehlsreihenfolge bei normalem Ende und bei vorzeitigem Stopp (Halt)]
+
+Beispiel 1005
+
+## 2. Schritt für Schritt: Abschlussarbeiten beim Programmende ausführen
+
+Fügen Sie Befehle in den oben erklärten Abschnitt PostProgram ein und prüfen Sie anhand von drei Beispielen, wie sie beim Programmende ausgeführt werden.
+
+### 2.1 Digitalausgang ausschalten
+
+Bei dem folgenden Programm wechselt Digitalausgang 0 beim Programmende immer auf Low.
+
+[Abbildung: Programm, das Digitalausgang 0 am Ende auf Low setzt]
+
+[Abbildung: Beispielvideo Post.P]
+
+### 2.2 Normales und abnormales Ende unterscheiden
+
+Im Abschnitt [Post.P] zeigt die Systemvariable SD_IS_INTENDED_STOP an, ob Post.P wegen eines absichtlichen/normalen oder eines unerwarteten/abnormalen Programmendes ausgeführt wird.
+
+[Abbildung: Programm, das die Art des Endes mit SD_IS_INTENDED_STOP unterscheidet]
+
+[Abbildung: Beispielvideo Post.P]
+
+### 2.3 Meldung am Programmende senden
+
+In diesem Beispiel wird beim Programmende per Socket-Kommunikation (Client-Modus) eine Endmeldung an die Gegenstelle (Server) gesendet.
+
+[Abbildung: Programm, das am Ende eine Meldung über einen Socket sendet]
+
+[Abbildung: Beispielvideo Post.P 1]
+
+[Abbildung: Beispielvideo Post.P 2]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_postp).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/repeat_function
+8.3.10 Funktion Repeat
+
+# Funktion Repeat
+
+[Abbildung]
+
+Wiederholungsanweisung. Wiederholt die untergeordneten Befehle nach einer Bedingung oder Anzahl. Es gibt vier Modi.
+
+1. Eine festgelegte Anzahl von Malen wiederholen
+2. Do While: Wiederholt, solange die Bedingung wahr ist, wird aber beim ersten Mal auch dann ausgeführt, wenn die Bedingung nicht wahr ist
+3. Wiederholen, solange die Bedingung wahr ist
+4. Wiederholung beenden, wenn die Bedingung wahr ist
+
+Nach dem Klicken auf Repeat erscheint ein Popup-Menü mit den vier Modi. Wählen Sie die gewünschte Funktion.
+
+## 1. Einzelheiten
+
+Die vier Modi werden nacheinander erklärt. Sehen Sie sich zu jedem Modus zuerst die Einstellung an und prüfen Sie dann im anschließenden Video, wie er wiederholt.
+
+### 1.1 Symbol und Unteroptionen
+
+Mit der Funktion [Repeat] führen Sie einen bestimmten Programmteil wiederholt aus.
+
+Das Symbol [Repeat] ist unten abgebildet.
+
+Klicken Sie auf das Symbol, um die Funktion [Repeat] wie unten gezeigt in den Programmbaum einzufügen.
+
+Die Funktion [Repeat] hat die folgenden Unteroptionen.
+
+- Time Condition
+- Do While Method
+- Holding Condition
+- Exit Condition
+
+[Abbildung: Symbol Repeat]
+
+[Abbildung: In den Programmbaum eingefügte Funktion Repeat]
+
+### 1.2 Eine festgelegte Anzahl von Malen wiederholen (Time Condition)
+
+[Abbildung]
+
+Bsp.) Wiederholt einmal.
+
+Wählen Sie den Modus „Repeat (Time Condition)“.
+
+[Abbildung: Eingabefeld für die Anzahl der Wiederholungen im Modus Time Condition]
+
+Geben Sie im roten Bereich die Anzahl der Wiederholungen ein.
+
+Es können nur ganze Zahlen eingegeben werden.
+
+Bei -1 wird endlos wiederholt (Endlosschleife).
+
+### 1.3 Wiederholen, solange die Bedingung wahr ist, mindestens einmal (Do While)
+
+[Abbildung]
+
+Bsp.) Wiederholt, solange die unter Condition eingegebene Bedingung wahr ist, mindestens aber einmal, auch wenn sie nicht wahr ist.
+
+Wählen Sie den Modus „Repeat (Do While Method)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Do While Method]
+
+In diesem Modus wird wiederholt, solange die Bedingung True ist, und beendet, wenn sie False wird.
+
+**(Die erste Wiederholung wird unabhängig von der Bedingung immer ausgeführt.)**
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.4 Wiederholen, solange die Bedingung wahr ist (Holding Condition)
+
+[Abbildung]
+
+Bsp.) Wiederholt, solange die unter Condition eingegebene Bedingung wahr ist.
+
+Wählen Sie den Modus „Repeat (Holding Condition)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Holding Condition]
+
+In diesem Modus wird wiederholt, solange die Bedingung True ist, und beendet, wenn sie False wird.
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.5 Wiederholung beenden, wenn die Bedingung wahr ist (Exit Condition)
+
+[Abbildung]
+
+Bsp.) Beendet die Wiederholung, wenn die unter Condition eingegebene Bedingung wahr ist, und führt den nächsten Befehl aus.
+
+Wählen Sie den Modus „Repeat (Exit Condition)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Exit Condition]
+
+In diesem Modus endet die Wiederholung, wenn die Bedingung True wird. Solange sie False ist, wird wiederholt.
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+Beispiel 1004
+
+## 2. Schritt für Schritt: In vier Modi wiederholen
+
+Führen Sie die vier oben erklärten Modi nacheinander aus und vergleichen Sie, wann die Wiederholung endet.
+
+### 2.1 3 Mal wiederholen (Time Condition)
+
+[Abbildung: Video Repeat (Time Condition)]
+
+Wiederholt [Wait] und [Alarm] insgesamt 3 Mal.
+
+### 2.2 Bis 3 Sekunden wiederholen (Do While Method)
+
+[Abbildung: Video Repeat (Do While Method)]
+
+Solange SD_TIME kleiner als 3 ist, ist die Bedingung „True“ und es wird wiederholt. Sobald SD_TIME 3 überschreitet, endet die Wiederholung.
+
+### 2.3 Bis 3 Sekunden wiederholen (Holding Condition)
+
+[Abbildung: Video Repeat (Holding Condition)]
+
+Solange SD_TIME kleiner als 3 ist, ist die Bedingung „True“ und es wird wiederholt. Sobald SD_TIME 3 überschreitet, endet die Wiederholung.
+
+### 2.4 Nach 2 Sekunden beenden (Exit Condition)
+
+[Abbildung: Video Repeat (Exit Condition)]
+
+Solange SD_TIME kleiner als 2 ist, ist die Bedingung „False“ und es wird wiederholt. Sobald SD_TIME größer als 2 wird, endet die Wiederholung.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_repeat).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/break_function
+8.3.11 Funktion Break
+
+# Funktion Break
+
+[Abbildung]
+
+Diese Funktion beendet Repeat zwangsweise (break) oder springt an den Anfang von Repeat (continue).
+
+Auch wenn die Repeat-Bedingung weitere Wiederholungen vorsieht, kann Repeat mit Break verlassen werden.
+
+Continue wird innerhalb von Repeat verwendet und springt an den Anfang von Repeat, ohne die folgenden Befehle auszuführen.
+
+Neben Break gibt es weitere Funktionen zur Ablaufsteuerung: Continue springt an den Anfang der Schleife, Program Logic Jump To springt an eine mit Program Logic Jump Here markierte Stelle und Program Logic Jump to Folder springt zu einem Ordner im Programm.
+
+Break kann nur als Unterelement von Repeat verwendet werden und wirkt sich nicht auf andere Teile des Programms aus.
+
+[Abbildung]
+
+[Abbildung]
+
+Break und Continue in Repeat verhalten sich wie in der obigen Abbildung gezeigt.
+
+- Beispiel für Break
+
+Im folgenden Beispiel gibt es eine Endlosschleife. Break wird abhängig von einer If-Bedingung ausgeführt.
+
+Solange die Bedingung nicht erfüllt ist, läuft die Schleife endlos weiter. Sobald sie erfüllt ist, wird die Schleife verlassen und der nächste Befehl ausgeführt.
+
+[Abbildung]
+
+- Beispiel für Continue
+
+Im folgenden Beispiel gibt es eine Endlosschleife. Continue wird abhängig von einer If-Bedingung ausgeführt.
+
+Solange die Bedingung nicht erfüllt ist, wird der gesamte Inhalt der Schleife wiederholt. Sobald sie erfüllt ist, werden die Anweisungen unterhalb von Continue übersprungen und das Programm springt wieder nach oben.
+
+[Abbildung]
+
+- Beispiel für Program Logic Jump To und Here
+
+Im folgenden Beispiel gibt es eine Endlosschleife. Program Logic Jump To wird abhängig von einer If-Bedingung ausgeführt.
+
+Solange die Bedingung nicht erfüllt ist, wird der gesamte Inhalt der Schleife wiederholt. Sobald sie erfüllt ist, werden die Anweisungen unterhalb von Program Logic Jump To übersprungen und die Befehle nach Program Logic Jump Here ausgeführt.
+
+[Abbildung]
+
+- Beispiel für Program Logic Jump To Folder
+
+Im folgenden Beispiel gibt es eine Endlosschleife. Program Logic Jump To Folder wird abhängig von einer If-Bedingung ausgeführt.
+
+Solange die Bedingung nicht erfüllt ist, wird der gesamte Inhalt der Schleife wiederholt. Sobald sie erfüllt ist, werden die Anweisungen unterhalb von Program Logic Jump To Folder übersprungen und die Befehle im Ordner ausgeführt.
+
+[Abbildung]

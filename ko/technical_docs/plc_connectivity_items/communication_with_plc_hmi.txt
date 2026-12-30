@@ -1,0 +1,1255 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/plc_connectivity_items/communication_with_plc_hmi
+
+# PLC 통신 연결 가이드
+
+Rainbow Robotics 의 제품과 PLC/HMI 제품 연동 시, 다음과 같은 통신 방식들을 사용할 수 있습니다.
+
+지원 가능한 통신은 시스템 업데이트에 따라서 늘어날 수 있습니다.
+
+| Manufacturer | Communication | Feature |
+| SIEMENS | S7 Protocol | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| OMRON | FINS | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| MITSUBISHI | MC Protocol 1E-Binary | Server = PLC, Client = Robot |
+| MC Protocol 3E-Binary | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| LS ELEC. | XGT Protocol | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| PROFACE | Memory Link | Server = HMI, Client = Robot |
+| M2I-TOP | Memory Link | Server = HMI, Client = Robot |
+
+예제 2004
+
+## 1. 따라 하기: HMI 화면과 데이터 주고받기 (Memory Link)
+
+터치스크린 장치인 HMI와 로봇을 연결합니다. HMI를 먼저 설정하고, 로봇 프로그램에서 값을 읽고 씁니다.
+
+**사용 기능:** Interface
+
+### 1.1 HMI와 Memory Link
+
+HMI는 **Human-Machine Interface**의 약자로, 사용자가 화면을 구성하고 프로그램을 작성할 수 있는 터치스크린 장치입니다. Proface, M2I-TOP 등 다양한 회사의 제품이 있습니다.
+
+이러한 대부분의 HMI 장비는 '**Memory Link**'라는 통신 방식을 지원합니다. RB 시스템에서는 Memory Link 통신을 사용하여 HMI 장비와 직접 연동할 수 있습니다. 이때 HMI 장비는 서버(Server), 로봇은 클라이언트(Client)로 동작합니다.
+
+[그림: 아이콘 및 특징 화면]
+
+### 1.2 HMI 설정하기 (Proface)
+
+1. 새 프로젝트를 생성합니다.
+2. Create New Project를 선택한 후 OK를 클릭합니다.
+
+[그림: Configure Proface HMI 화면]
+
+3. 장치 모델을 선택합니다.
+4. 아래와 같이 옵션을 설정합니다. (Manufacturer: Digital Electronics Corporation / Series: Memory-Link / Port: Ethernet (TCP))
+
+[그림: Configure Proface HMI 화면]
+
+5. Project 탭을 클릭합니다.
+6. 'Connection Device Setting'으로 이동합니다.
+
+[그림: Configure Proface HMI 화면]
+
+7. 원하는 포트 번호를 입력하고 'User Demand Polling'을 비활성화합니다.
+8. Option을 클릭합니다.
+
+[그림: Configure Proface HMI 화면]
+
+9. 아래 세 가지 설정 중 하나를 사용할 수 있습니다.
+
+[그림: Configure Proface HMI 화면]
+
+10. HMI 장비의 IP 주소를 설정합니다.
+
+[그림: Configure Proface HMI 화면]
+
+### 1.3 HMI 설정하기 (M2I-TOP)
+
+프로젝트 이름을 입력하고 대상 장치 모델을 선택한 후, 'Ethernet'을 더블 클릭합니다.
+
+[그림: Configure M2I-TOP HMI 화면]
+
+다음을 선택합니다. Digital Electronics Corporation > Memory Link Slave
+
+Ethernet Protocol을 'TCP'로 설정하고 원하는 포트 번호를 입력합니다. 그 후 'OK'를 클릭합니다.
+
+[그림: Configure M2I-TOP HMI 화면]
+
+HMI 장비의 IP 주소를 설정합니다.
+
+[그림: Configure M2I-TOP HMI 화면]
+
+### 1.4 Interface – HMI (Memory Link)
+
+RB 시스템에서는 [Interface]의 하위 기능을 통해 Memory-Link 통신을 사용할 수 있습니다. [Interface] 아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Interface] 기능이 삽입됩니다.
+
+[그림: Interface – HMI (Memory Link) 화면]
+
+[Interface] 기능에는 다음과 같은 하위 옵션이 있습니다.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+**Connection Configure**
+
+[그림: Interface – HMI (Memory Link) 화면]
+
+Memory Link 통신을 위해 HMI 서버와 연결하는 기능입니다. HMI의 IP 주소와 포트 번호를 입력합니다.
+
+**Write Single Variable**
+
+[그림: Interface – HMI (Memory Link) 화면]
+
+HMI의 특정 주소 값에 원하는 숫자 데이터를 전송하는 기능입니다. HMI 장비에는 0 ~ 65535 범위의 값을 전송할 수 있습니다.
+
+**Read Single Variable**
+
+[그림: Interface – HMI (Memory Link) 화면]
+
+HMI의 특정 주소에 저장된 데이터를 읽어 로봇 프로그램의 사용자 변수에 저장하는 기능입니다.
+
+**Write Array**
+
+[그림: Interface – HMI (Memory Link) 화면]
+
+HMI의 특정 주소들에 원하는 숫자 데이터들을 전송하는 기능입니다. HMI 장비에는 0 ~ 65535 범위의 값을 전송할 수 있습니다.
+
+**Read Array**
+
+[그림: Interface – HMI (Memory Link) 화면]
+
+HMI의 특정 주소들에 저장된 여러 데이터를 읽어 로봇 프로그램의 사용자 배열(Array)에 저장하는 기능입니다.
+
+### 1.5 Proface 예제 프로그램 만들기
+
+예제에서는 Proface HMI를 사용합니다. 아래와 같이 HMI 화면을 구성합니다.
+
+- 데이터 초기화를 위한 램프
+- 데이터 표시 20개 (주소 : 6000 ~ 6019)
+- 데이터 초기화를 위한 스크립트 (DS_0000, DS_0001)
+
+[그림: Example with Proface 화면]
+
+테스트를 위해 다음과 같은 스크립트를 구성합니다.
+
+- DS_0000 : 스위치가 ON이 되면 각 주소에 다음 값을 입력합니다.
+- DS_0001 : 스위치가 OFF가 되면 각 주소에 다음 값을 입력합니다.
+
+[그림: Example with Proface 화면]
+
+[그림: Example with Proface 화면]
+
+- 배열 'myarr'를 선언합니다.
+- 더미 프로그램을 구성합니다.
+- Non-stop Thread를 설정합니다.
+- HMI 장비에 연결합니다.
+- 변수 'ii'를 선언합니다.
+- Read Array: HMI에서 값을 읽어 'myarr'에 저장합니다.
+- Write Array: 'myarr'의 값을 HMI로 전송합니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_hmi)에서 볼 수 있습니다.
+
+예제 2010
+
+## 2. 따라 하기: LS HMI 버튼으로 프로그램 실행하기
+
+LS HMI를 Modbus로 연결하고, 화면의 버튼으로 로봇 프로그램을 시작하고 정지합니다.
+
+**사용 기능:** Assign, Script
+
+### 2.1 HMI 설정하기
+
+1. **PROJECT – New Project**
+
+[그림: 설정 화면]
+
+2. **Vendor : MODBUS STANDARD, Product : MODBUS STANDARD TCP/IP Master**
+3. **Communication Settings 클릭**
+
+[그림: 설정 화면]
+
+4. **Detail Settings 클릭**
+
+[그림: 설정 화면]
+
+5. **Ethernet Settings(IP address) 설정 → OK**
+
+[그림: 설정 화면]
+
+### 2.2 버튼 만들고 확인하기
+
+1. **Device Select 4(Holding Register Device) – OK**
+Word : (400001~465536), 400129 = RB ADDRESS128
+
+[그림: 예제 화면]
+
+2. **400101 = RB ADDRESS100 = Start Program Once**
+
+[그림: 예제 화면]
+
+3. **400104 = RB ADDRESS103 = Stop Program**
+
+[그림: 예제 화면]
+
+4. **COMMUNICATION – Send**
+
+[그림: 예제 화면]
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_ls_hmi)에서 볼 수 있습니다.
+
+예제 2003
+
+## 3. 따라 하기: LS PLC와 통신하기 (XGT Server)
+
+**사용 기능:** Interface
+
+LS-electric PLC와 숫자 하나, 숫자 여러 개를 주고받는 예제입니다. PLC를 먼저 설정하고, 로봇에서 Interface 명령으로 연결합니다.
+
+### 3.1 XGT Server란
+
+XGT Server는 LS-electric PLC에서 제공하는 통신 방식입니다.
+
+LS-electric PLC가 서버 역할을 하고 RB 시스템이 클라이언트 역할을 합니다.
+
+RB 시스템에서는 [Interface]의 하위 기능을 통해 XGT Server 통신을 사용할 수 있습니다.
+
+[Interface] 아이콘은 아래와 같습니다.
+
+[그림: Interface 아이콘]
+
+아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Interface] 기능이 삽입됩니다.
+
+[그림: 프로그램 트리에 삽입된 Interface 명령]
+
+### 3.2 LS PLC 설정하기
+
+1. CPU에 맞는 새 프로젝트를 생성합니다.
+
+[그림: CPU를 골라 새 프로젝트를 만드는 창(왼쪽)과 만들어진 프로젝트(오른쪽)]
+
+2. PLC에 접속합니다. (Online > Access)
+
+[그림: Online 메뉴에서 Access를 선택하는 화면]
+
+3. 슬롯 연결을 확인합니다. (Online > Diagnostics > I/O Information)
+
+[그림: Online 메뉴에서 I/O Information을 선택하는 화면]
+
+4. Synchronize I/O를 클릭합니다.
+
+[그림: I/O Information 창의 Synchronize I/O 버튼]
+
+5. Default Network > XGL-EFMT를 더블 클릭합니다.
+
+[그림: 프로젝트 목록에서 XGL-EFMT를 선택하는 화면]
+
+6. IP Band를 Use로 설정하고 Timeout을 설정합니다. (255초 권장)
+
+[그림: XGL-EFMT 설정 창]
+
+7. 사용자의 래더 프로그램을 작성합니다.
+
+[그림: 래더 프로그램을 작성하는 영역]
+
+8. 프로그램을 작성합니다. (Online > Write)
+
+[그림: Online 메뉴에서 Write를 선택하는 화면]
+
+9. 모든 체크박스를 활성화한 후 OK를 누릅니다.
+
+[그림: 쓰기 항목을 모두 선택한 창]
+
+### 3.3 Interface의 하위 옵션
+
+[Interface] 기능에는 다음과 같은 하위 옵션이 있습니다.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+**Connection Configure**
+
+XGT Server 통신을 위해 PLC 서버와 연결하는 기능입니다.
+
+PLC의 IP 주소와 포트 번호를 입력합니다.
+
+CPU 모델(XGK, XBC, XGI, XEC)을 선택합니다.
+
+[그림: PLC의 IP 주소, 포트, CPU 모델을 설정하는 창]
+
+**Write Single Variable**
+
+PLC의 특정 주소 값에 원하는 숫자 데이터를 전송하는 기능입니다.
+
+PLC 주소 중 M, P 영역은 비트 데이터 영역이므로 0 또는 1만 전송해야 하며, D 영역은 워드 데이터 영역이므로 0부터 65535까지의 값을 전송할 수 있습니다.
+
+[그림: 값 하나를 PLC 주소에 쓰는 설정 창]
+
+**Read Single Variable**
+
+PLC의 특정 주소에 저장된 데이터를 읽어 로봇 시스템의 변수에 저장하는 기능입니다.
+
+[그림: PLC 주소의 값 하나를 변수로 읽는 설정 창]
+
+**Write Array**
+
+PLC의 특정 주소들에 원하는 숫자 데이터들을 전송하는 기능입니다.
+
+PLC 주소 중 M, P 영역은 비트 데이터 영역이므로 0 또는 1만 전송해야 하며, D 영역은 워드 데이터 영역이므로 0부터 65535까지의 값을 전송할 수 있습니다.
+
+[그림: 배열을 PLC 주소에 쓰는 설정 창]
+
+**Read Array**
+
+PLC의 특정 주소들에 저장된 여러 데이터를 읽어 로봇 시스템의 배열(Array)에 저장하는 기능입니다.
+
+[그림: PLC 주소의 여러 값을 배열로 읽는 설정 창]
+
+### 3.4 예제 프로그램 만들기
+
+[그림: PLC에 값을 쓰고 다시 읽는 프로그램]
+
+- **Assign**: 송신 및 수신용 변수와 배열을 선언합니다.
+- **Connection Configure**: PLC에 연결합니다.
+- **Write Variable**: ‘write_single’에 저장된 값을 PLC의 D0에 전송합니다.
+- **Write Array**: ‘write_array’에 저장된 값들을 PLC의 D10 ~ D14에 전송합니다.
+- **Script**: 데이터를 변경합니다.
+- **Read Variable**: PLC의 D0 값을 읽어 ‘read_single’에 저장합니다.
+- **Read Array**: PLC의 D10 ~ D14 값을 읽어 ‘read_array’에 저장합니다.
+
+### 3.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+D0 및 D10 ~ D14에서 읽어온 값이 각각 ‘read_single’과 ‘read_array’에 저장된 것을 확인할 수 있습니다.
+
+[그림: 동작 영상]
+
+‘write_single’ 값이 D0로 전송되고, ‘write_array’ 값들이 D10 ~ D14로 전송된 것을 확인할 수 있습니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_ls_xgt_server)에서 볼 수 있습니다.
+
+예제 2002
+
+## 4. 따라 하기: Mitsubishi PLC와 통신하기 (MC Protocol)
+
+PLC 시리즈에 맞게 통신을 설정한 다음, 비트와 워드 데이터를 읽고 씁니다.
+
+**사용 기능:** Interface (PLC – MC Protocol)
+
+### 4.1 MC Protocol과 지원하는 PLC
+
+MC Protocol은 Mitsubishi PLC에서 제공하는 통신 방식입니다. Mitsubishi PLC가 서버가 되고 RB 시스템이 클라이언트가 됩니다. RB 시스템에서는 [Interface]의 하위 기능을 통해 MC Protocol 통신을 사용할 수 있습니다.
+
+[Interface] 아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Interface] 기능이 삽입됩니다.
+
+[그림: 아이콘 및 특징 화면]
+
+[Interface – MC Protocol] 기능에는 다음과 같은 하위 옵션이 있습니다.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+MC Protocol에는 다양한 서브 프로토콜이 존재하며, 지원되는 서브 프로토콜은 Mitsubishi PLC 모델에 따라 다릅니다. 자세한 내용은 Mitsubishi의 기술 문서를 참고하시기 바랍니다.
+
+| PLC 시리즈 | 지원 프로토콜 |
+|---|---|
+| FX3U Series | 1E Protocol |
+| Q Series | 1E Protocol, 3E Protocol |
+| FX5U Series | 3E Protocol |
+
+### 4.2 PLC 설정하기 (FX3U 시리즈)
+
+[그림: FX3U 시리즈에서 MC Protocol 설정 화면]
+
+이 예제에서는 CPU로부터 세 번째로 연결된 모듈이기 때문에 Module 2가 선택되었습니다. (첫 번째 모듈 = Module 0)
+
+[그림: Operational Settings를 누르면 열리는 통신 설정 창 (FX3U 시리즈)]
+
+Operational Settings를 선택합니다. IP 주소는 사용자가 원하는 주소로 설정할 수 있습니다. 나머지 항목은 위 그림의 오른쪽 창과 같이 설정합니다.
+
+[그림: FX3U 시리즈에서 MC Protocol 설정 화면]
+
+Open Settings를 선택합니다. MC Protocol은 Connection 3 또는 4를 통해 사용할 수 있습니다. TCP > Unpassive(MC)로 설정한 후, 사용자가 원하는 포트 번호를 입력합니다. (6000 이상의 번호 사용을 권장합니다.)
+
+### 4.3 PLC 설정하기 (Q 시리즈)
+
+[그림: Q 시리즈에서 MC Protocol 설정 화면]
+
+Project > Parameter > PLC Parameter > Built-in Ethernet Port Setting으로 이동합니다. IP 주소는 사용자가 원하는 주소로 설정할 수 있습니다. 나머지 항목은 그림과 같이 설정합니다.
+
+[그림: Q 시리즈에서 MC Protocol 설정 화면]
+
+Project > Parameter > PLC Parameter > Built-in Ethernet Port Setting > Open Setting으로 이동합니다. TCP > MC Protocol로 설정한 후, 사용자가 원하는 포트 번호를 입력합니다. (6000 이상의 번호 사용을 권장합니다.)
+
+### 4.4 PLC 설정하기 (FX5U 시리즈)
+
+[그림: FX5U 시리즈에서 MC Protocol 설정 화면]
+
+Navigation > Parameter > FX5UCPU > Module Parameter > Ethernet Port로 이동합니다. IP 주소는 사용자가 원하는 주소로 설정할 수 있습니다. 나머지 항목은 그림과 같이 설정합니다.
+
+[그림: FX5U 시리즈에서 MC Protocol 설정 화면]
+
+Navigation > Parameter > FX5UCPU > Module Parameter > Ethernet Port > External Device Configuration으로 이동합니다. 오른쪽 Module List에서 Ethernet Device (General) > SLMP connection module을 선택합니다. Protocol은 TCP를 선택하고, Port에는 사용자가 원하는 값을 입력합니다. (6000 이상의 번호 사용을 권장합니다.)
+
+### 4.5 Interface – MC Protocol
+
+**Connection Configure**
+
+[그림: Interface – MC Protocol 화면]
+
+MC Protocol 통신을 위해 PLC 서버와 연결하는 기능입니다. PLC의 IP 주소와 포트 번호를 입력하고, PLC 모델에 따라 사용할 프로토콜을 선택합니다. (FX3U : 1E, Q : 1E 또는 3E, FX5U : 3E)
+
+**Write Single Variable**
+
+[그림: Interface – MC Protocol 화면]
+
+PLC의 특정 주소 값에 원하는 숫자 데이터를 전송하는 기능입니다. PLC 주소 중 X, Y, M 영역은 비트 데이터 영역이므로 0 또는 1만 전송해야 하며, D 영역은 워드 데이터 영역이므로 0부터 65535까지의 값을 전송할 수 있습니다.
+
+**Read Single Variable**
+
+[그림: Interface – MC Protocol 화면]
+
+PLC의 특정 주소에 저장된 데이터를 읽어 로봇 시스템의 변수에 저장하는 기능입니다.
+
+**Write Array**
+
+[그림: Interface – MC Protocol 화면]
+
+PLC의 특정 주소 값에 여러 개의 숫자 데이터를 전송하는 기능입니다. PLC 주소 중 X, Y, M 영역은 비트 데이터 영역이므로 0 또는 1만 전송해야 하며, D 영역은 워드 데이터 영역이므로 0부터 65535까지의 값을 전송할 수 있습니다.
+
+**Read Array**
+
+[그림: Interface – MC Protocol 화면]
+
+PLC의 특정 주소들에 저장된 여러 데이터를 읽어 로봇 시스템의 배열(Array)에 저장하는 기능입니다.
+
+### 4.6 예제 1: 단일 비트 데이터 읽기/쓰기
+
+[그림: 예제 1: 단일 비트 데이터 읽기/쓰기 화면]
+
+1. PLC에 연결합니다.
+2. 변수 'myvar'를 선언합니다.
+3. PLC의 Y0 값을 읽어 변수 'myvar'에 저장합니다.
+4. 'myvar'에 저장된 값을 PLC의 Y0로 전송합니다.
+
+[그림: 동작 영상]
+
+### 4.7 예제 2: 단일 워드 데이터 읽기/쓰기
+
+[그림: 예제 2: 단일 워드 데이터 읽기/쓰기 화면]
+
+1. PLC에 연결합니다.
+2. 변수 'readvar'와 'writevar'를 선언합니다.
+3. PLC의 D0 값을 읽어 변수 'readvar'에 저장합니다.
+4. 'writevar'에 저장된 값을 PLC의 D0로 전송합니다.
+
+[그림: 동작 영상]
+
+### 4.8 예제 3: 다중 비트 데이터 읽기/쓰기
+
+[그림: 예제 3: 다중 비트 데이터 읽기/쓰기 화면]
+
+1. PLC에 연결합니다.
+2. 배열 'myarr'를 선언합니다.
+3. 배열 'myarr'를 PLC의 Y3 ~ Y6에 전송합니다.
+4. PLC의 Y3 ~ Y6 값을 읽어 배열 'myarr'에 저장합니다.
+5. 배열 'myarr'를 PLC의 Y3 ~ Y6에 전송합니다.
+
+[그림: 동작 영상]
+
+### 4.9 예제 4: 다중 워드 데이터 읽기/쓰기
+
+[그림: 예제 4: 다중 워드 데이터 읽기/쓰기 화면]
+
+1. PLC에 연결합니다.
+2. 배열 'readarr'와 'writearr'를 선언합니다.
+3. PLC의 D3 ~ D6 값을 읽어 배열 'readarr'에 저장합니다.
+4. 'writearr'에 저장된 값을 PLC의 D3 ~ D6으로 전송합니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_mitsubishi)에서 볼 수 있습니다.
+
+예제 2008
+
+## 5. 따라 하기: OMRON PLC와 통신하기 (FINS Protocol)
+
+Interface의 FINS 기능으로 OMRON PLC에 연결하고, 값 하나 또는 배열을 읽고 씁니다.
+
+**사용 기능:** Interface
+
+### 5.1 FINS Protocol과 Interface
+
+RB 시스템에서는 [Interface]의 하위 기능을 통해 **FINS Protocol** 통신을 사용할 수 있습니다.
+
+**FINS Protocol** 통신은 OMRON PLC와의 통신을 위해 **OMRON**에서 개발한 프로토콜입니다.
+
+[Interface] 아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Interface] 기능이 삽입됩니다.
+
+[그림: 특징 화면]
+
+[Interface – FINS] 기능에는 다음과 같은 하위 옵션이 있습니다.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+### 5.2 서버 연결하기: Connection Configure
+
+[그림: 기능 설명 : Interface-FINS 화면]
+
+FINS 통신을 위해 OMRON PLC와 연결하는 기능입니다.
+
+OMRON PLC의 IP 주소와 포트 번호를 입력합니다.
+
+### 5.3 값 하나 주고받기
+
+**Write Single Variable**
+
+[그림: 기능 설명 : Interface-FINS 화면]
+
+OMRON PLC의 특정 주소에 원하는 숫자 데이터를 전송하는 기능입니다.
+
+사용자는 주소 타입(예: DM, CIO 등)과 주소 값을 입력해야 합니다.
+
+**Read Single Variable**
+
+[그림: 기능 설명 : Interface-FINS 화면]
+
+OMRON PLC의 특정 주소에 저장된 데이터를 읽어 로봇 프로그램의 사용자 변수에 저장하는 기능입니다.
+
+사용자는 원하는 주소 타입(예: DM, CIO 등)과 주소 값을 입력해야 합니다.
+
+### 5.4 배열 주고받기
+
+**Write Array**
+
+[그림: 기능 설명 : Interface-FINS 화면]
+
+OMRON PLC의 특정 주소들에 원하는 숫자 데이터들을 전송하는 기능입니다.
+
+사용자는 원하는 주소 타입(예: DM, CIO 등)과 주소 값을 입력해야 합니다.
+
+**Read Array**
+
+[그림: 기능 설명 : Interface-FINS 화면]
+
+OMRON PLC의 특정 주소들에 저장된 여러 데이터를 읽어 로봇 프로그램의 사용자 배열(Array)에 저장하는 기능입니다.
+
+사용자는 원하는 주소 타입(예: DM, CIO 등)과 주소 값을 입력해야 합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_omron_fins)에서 볼 수 있습니다.
+
+예제 2011
+
+## 6. 따라 하기: Siemens PLC와 통신하기 (PROFINET)
+
+PLC와 로봇 컨트롤러를 각각 설정하고, 주소 표를 보며 데이터를 주고받습니다.
+
+**사용 기능:** Interface (PROFINET)
+
+### 6.1 PROFINET이란
+
+PROFINET은 주변 장치와의 인터페이스를 구현하는 통신 방식입니다. 필드에 연결된 주변 장치들과의 통신을 정의하며, 계층형 실시간(real-time) 개념을 기반으로 합니다. PROFINET 컨트롤러("IO-Controller")와 장치("IO-Device") 간의 전체 데이터 교환뿐만 아니라 파라미터 설정 및 진단 기능까지 정의합니다.
+
+IO-Controller는 일반적으로 PLC, DCS 또는 IPC이며, IO-Device는 I/O 블록, 드라이브, 센서, 액추에이터 등 다양한 장치가 될 수 있습니다.
+
+PROFINET 프로토콜은 Ethernet 기반 필드 장치 간의 빠른 데이터 교환을 위해 설계되었으며, Provider-Consumer 모델을 따릅니다.
+
+[그림: 아이콘 및 특징 화면]
+
+### 6.2 PLC 설정하기 (SIMATIC S7-1200 시리즈)
+
+**새 프로젝트 생성**
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+**새 장치 추가**
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+이 매뉴얼은 Siemens CPU1212C DC/DC/DC (6ES7-212-1AE40-0XB0) 모델을 기준으로 작성되었습니다.
+
+**GSD 파일 추가**
+
+General Station Description 파일을 관리합니다. (Rainbow Robotics에서 제공하는 GSD 파일을 추가합니다.)
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+1. Rainbow Robotics 링크 사이트에서 다운로드한 파일의 경로를 지정합니다.
+2. 해당 파일을 선택하여 설치합니다.
+
+**로봇 장치 연결**
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+1. "Topology view"를 클릭합니다.
+2. "RB PNET GSDML"을 추가합니다.
+→ Hardware catalog – Other field device – PROFINET IO – I/O – RB-PNET – P-Net Samples – Head module – RB PNET GSDML
+3. PLC1을 rb-pnet-XXXX에 연결합니다.
+→ Click "Network view" – Right-click "rb-pnet-XXXX" – Click "Assign to new IO controller"
+4. interface_1을 선택합니다.
+5. PLC1과 rb-pnet-1234의 연결이 완료됩니다.
+
+[TIP]
+여러 대의 로봇을 사용하는 경우 로봇을 구분하기 위해 "rb-pnet-XXXX" 값을 변경할 수 있습니다. 컨트롤러의 System ID (Setup → System)는 "rb-pnet-XXXX" 값과 동일해야 합니다.
+
+**RB Input / RB Output 데이터 추가**
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+1. "Device View"를 클릭합니다.
+
+2. "rb-pnet-1234"를 선택합니다.
+
+3. RB Input 데이터와 RB Output 데이터를 추가합니다.
+
+4. 시작 주소(Lead Address)를 확인합니다.
+
+- Input : %I68.0
+
+- Output : %Q1.0
+
+※ Input과 Output 주소는 자동으로 할당됩니다.
+
+**IP 프로토콜 설정 – PLC_1 / Main PLC**
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+1. "Device View"를 클릭합니다.
+2. "PLC_1 [CPU 1212C]"를 선택합니다.
+3. 포트 아이콘을 더블 클릭합니다.
+4. IP 프로토콜을 설정합니다.
+
+**IP 프로토콜 설정 – rb-pnet-1234 [RB PNET GSDML] / 로봇 컨트롤러**
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+1. "Device View"를 클릭합니다.
+2. "rb-pnet-1234"를 선택합니다.
+3. 포트 아이콘을 더블 클릭합니다.
+4. IP 프로토콜을 설정합니다.
+5. Update time을 설정합니다. (권장 시간: 32 ms)
+
+주의
+
+rb-pnet-XXXX의 IP는 RB 컨트롤러의 IP와 동일해야 합니다.
+
+**장치 Compile 및 다운로드 – PLC_1 및 rb-pnet-1234**
+
+Device를 Compile한 후 장치로 다운로드합니다.
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+**External source 파일 추가**
+
+External source 파일(RB_datastructure.udt)을 추가합니다.
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+1. RB_datastructure.udt를 마우스 오른쪽 클릭합니다.
+2. "Generate blocks from source"를 클릭합니다.
+
+**Default tag table 추가**
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+1. tag_1에는 "RB_R2P"를 선택합니다.
+2. tag_2에는 "RB_P2R"을 선택합니다.
+
+※ Input과 Output 주소는 자동으로 할당되며, Device View (rb-pnet-1234 [RB-PNET-GSDML])에서 확인할 수 있습니다.
+
+**PLC_1 Compile 및 다운로드**
+
+PLC_1을 Compile한 후 장치로 다운로드합니다.
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+[그림: SIMATIC S7-1200 시리즈에서 PROFINET 설정 화면]
+
+### 6.3 RB 컨트롤러 설정하기
+
+**PROFINET 장치 ON**
+
+Setup – Interface 화면에서 ProfiNet On을 눌러 PROFINET 장치를 ON으로 설정합니다.
+
+[그림: RB 컨트롤러 설정 화면]
+
+**RB 컨트롤러 IP 설정**
+
+Setup – Socket/Serial 화면에서 Control-Box IP Address를 설정하고 저장합니다.
+
+[그림: RB 컨트롤러 설정 화면]
+
+**RB 컨트롤러 System ID 설정**
+
+Setup – System 화면에서 시스템 ID(0~3000)를 설정합니다.
+
+[그림: RB 컨트롤러 설정 화면]
+
+[TIP]
+여러 대의 로봇을 사용하는 경우 로봇을 구분하기 위해 "rb-pnet-XXXX" 값을 변경할 수 있습니다. 컨트롤러의 System ID (Setup → System)는 "rb-pnet-XXXX" 값과 동일해야 합니다.
+
+[경고]
+모든 설정을 완료한 후에는 RB 컨트롤러를 완전히 재부팅해야 합니다. 재부팅 후 PROFINET 통신이 활성화됩니다.
+
+### 6.4 PROFINET Address Map
+
+**Input Data**
+
+| Function | Data size | Comments |
+|---|---|---|
+| state_is_robot_activated | Byte (8bit) | 0 or 1 |
+| state_is_real_mode | Byte (8bit) | 0 or 1 |
+| state_is_coll_detected | Byte (8bit) | 0 or 1 |
+| state_is_arm_power_engaged | Byte (8bit) | 0 or 1 |
+| state_is_direct_teach_mode | Byte (8bit) | 0 or 1 |
+| state_is_robot_moving | Byte (8bit) | 0 or 1 |
+| state_is_pause_state | Byte (8bit) | 0 or 1 |
+| state_is_tp_connected | Byte (8bit) | 0 or 1 |
+| state_is_program_run | Byte (8bit) | 0 or 1 |
+| state_is_no_arc_on | Byte (8bit) | 0 or 1 |
+| state_is_emg_btn_pressed | Byte (8bit) | 0 or 1 |
+| state_is_first_program | Byte (8bit) | 0 or 1 |
+| state_speed_bar_percentage | Byte (8bit) | 0 or 1 |
+| tool_voltage | Byte (8bit) | 0, 12, 24 V |
+| tool_digital_in_comb | Byte (8bit) | [TTxx xxxx xxxx xxxx] |
+| tool_digital_out_combi | Byte (8bit) | [TTxx xxxx xxxx xxxx] |
+| box_digital_in_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_digital_out_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_analog_in[4] | Word (16bit) | 1mV unit |
+| box_analog_out[4] | Word (16bit) | 1mV unit |
+| ex_digital_in_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_digital_out_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_analog_in[4] | Word (16bit) | 1mV unit |
+| ex_analog_out[4] | Word (16bit) | 1mV unit |
+| robot_joint_current[6] | Word (16bit) | 10mA unit / Signed |
+| robot_joint_temperature[6] | Word (16bit) | Celsius unit |
+| user_sint_area[20] | Word (16bit) | User Define Area (Only Int) |
+| box_software_version | Double word (32bit) | |
+| box_robot_type_number | Double word (32bit) | |
+| robot_tcp_ref[6] | Double word (32bit) | 1mm unit / Signed |
+| robot_joint_ref[6] | Double word (32bit) | 1deg unit / Signed |
+| robot_tcp_vel | Double word (32bit) | 1mm/s unit / Signed |
+| user_real_area[20] | Double word (32bit) | User Define Area (Float) |
+
+**Output Data**
+
+| Function | Data size | Comments |
+|---|---|---|
+| ctrl_start_prog_once | Byte (8bit) | 100 Rising Edge is command |
+| ctrl_start_prog_repeat | Byte (8bit) | 101 Rising Edge is command |
+| ctrl_pause_prog | Byte (8bit) | 102 Rising Edge is command |
+| ctrl_stop_prog | Byte (8bit) | 103 Rising Edge is command |
+| ctrl_resume_pause | Byte (8bit) | 104 Rising Edge is command |
+| ctrl_resume_collision | Byte (8bit) | 105 Rising Edge is command |
+| ctrl_load_default_prog | Byte (8bit) | 106 Rising Edge is command |
+| ctrl_arm_activation | Byte (8bit) | 107 Rising Edge is command |
+| ctrl_change_to_real | Byte (8bit) | 108 Rising Edge is command |
+| ctrl_arm_power_off | Byte (8bit) | 109 Rising Edge is command |
+| ctrl_dummy_1 | Byte (8bit) | 0 or 1 |
+| ctrl_dummy_2 | Byte (8bit) | 0 or 1 |
+| box_digital_out_mask_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_digital_out_select_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_analog_out_mask[4] | Word (16bit) | 1mV unit |
+| box_analog_out_value[4] | Word (16bit) | 1mV unit |
+| ex_digital_out_mask_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_digital_out_select_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_analog_out_mask[4] | Word (16bit) | 1mV unit |
+| ex_analog_out_value[4] | Word (16bit) | 1mV unit |
+| user_sint_area[20] | Word (16bit) | User Define Area (Only Int) |
+| user_real_area[20] | Double word (32bit) | User Define Area (Float) |
+
+### 6.5 실행해서 확인하기
+
+**PLC에서 RB TCP 데이터 읽기**
+
+[그림: 동작 영상]
+
+**RB에서 PLC 데이터 읽기**
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_profinet)에서 볼 수 있습니다.
+
+예제 2009
+
+## 7. 따라 하기: Siemens PLC와 통신하기 (S7 Protocol)
+
+TIA Portal에서 PLC를 설정한 다음, 값 하나와 배열을 각각 읽고 씁니다.
+
+**사용 기능:** Interface (Siemens PLC – S7 Protocol)
+
+### 7.1 S7 Protocol과 Interface
+
+S7 Protocol은 Siemens PLC에서 제공하는 통신 방식입니다. Siemens PLC가 서버 역할을 하고 RB 시스템이 클라이언트 역할을 합니다. RB 시스템에서는 [Interface]의 하위 기능을 통해 S7 Protocol 통신을 사용할 수 있습니다.
+
+[Interface] 아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Interface] 기능이 삽입됩니다.
+
+[그림: 아이콘 및 특징 화면]
+
+[Interface – Siemens PLC(S7 Protocol)] 기능에는 다음과 같은 하위 옵션이 있습니다.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+### 7.2 PLC 설정하기 (TIA Portal)
+
+※ 본 예제에서는 CPU 1212C DC/DC/DC와 TIA Portal V16을 사용합니다.
+
+[그림: TIA Portal에서 S7 Protocol 설정 화면]
+
+IP 주소를 변경하려면 먼저 해당 내용을 수정해야 합니다. 예제에서는 PLC의 IP 주소를 192.168.0.100으로 설정합니다.
+
+[그림: TIA Portal에서 S7 Protocol 설정 화면]
+
+로봇 컨트롤러와 통신하기 위해 "Permit access with PUT/GET communication from remote partner" 체크박스를 선택합니다.
+
+[그림: TIA Portal에서 S7 Protocol 설정 화면]
+
+Address의 변화를 확인하기 위해 'Watch and force tables'에 새로운 테이블(Add new watch table)을 추가합니다.
+
+[그림: TIA Portal에서 S7 Protocol 설정 화면]
+
+확인하려는 주소를 입력합니다.
+
+[그림: TIA Portal에서 S7 Protocol 설정 화면]
+
+주의
+
+DB를 사용할 때는 바이트와 워드를 하나의 DB에서 함께 사용하지 말고, 각각 별도의 DB로 분리하여 사용해야 합니다.
+
+[그림: TIA Portal에서 S7 Protocol 설정 화면]
+
+'Extended download to device...'를 선택합니다.
+
+[그림: TIA Portal에서 S7 Protocol 설정 화면]
+
+Start search 버튼을 눌러 연결 가능한 PLC 목록을 검색합니다. 사용할 PLC를 선택한 후 하단의 Load 버튼을 누릅니다. 이때 현재 PLC의 IP 주소가 통신에 사용할 IP 주소와 달라도 문제가 없습니다.
+
+[그림: TIA Portal에서 S7 Protocol 설정 화면]
+
+내용을 변경할 수 있으며, 프로그램 다운로드 방향으로 진행하면 됩니다.
+
+### 7.3 Interface – S7 Protocol
+
+**Connection Configure**
+
+[그림: Interface – S7 Protocol 화면]
+
+S7 Protocol 통신을 위해 PLC 서버와 연결하는 기능입니다. PLC의 IP 주소를 입력합니다.
+
+**Write Single Variable**
+
+[그림: Interface – S7 Protocol 화면]
+
+PLC의 특정 주소에 원하는 숫자 데이터를 전송하는 기능입니다. PLC 주소 중 M.B, M.W, D.B, D.W를 사용할 수 있습니다.
+
+**Read Single Variable**
+
+[그림: Interface – S7 Protocol 화면]
+
+PLC의 특정 주소에 저장된 데이터를 읽어 로봇 시스템의 변수에 저장하는 기능입니다. 원하는 값이 들어올 때까지 일정 주기로 데이터를 읽는 방식(Continue reading to target)과, 한 번만 읽는 방식(Simple read)이 있습니다.
+
+**Write Array**
+
+[그림: Interface – S7 Protocol 화면]
+
+PLC의 특정 주소들에 원하는 숫자 데이터들을 전송하는 기능입니다. PLC 주소 중 M.B, M.W, D.B, D.W를 사용할 수 있습니다. DB의 데이터를 사용할 때는 다음 규칙을 따라야 합니다. (DB #'s address N : Address = # x 1000 + N)
+
+**Read Array**
+
+[그림: Interface – S7 Protocol 화면]
+
+PLC의 특정 주소들에 저장된 여러 데이터를 읽어 로봇 시스템의 배열(Array)에 저장하는 기능입니다.
+
+### 7.4 예제 1: 단일 데이터 읽기/쓰기
+
+[그림: 예제 1: 단일 데이터 읽기/쓰기 화면]
+
+1. PLC에 연결합니다.
+2. 읽기/쓰기를 위한 변수를 선언합니다.
+3. 'mw_send'의 값을 PLC의 MW0에 씁니다.
+4. 'dbw_send'의 값을 PLC의 DB2 offset 0에 씁니다.
+5. PLC의 MW2 값을 읽어 변수 'mw_read'에 저장합니다.
+6. PLC의 DB2 offset 2 값을 읽어 변수 'dbw_read'에 저장합니다.
+7. PLC에 기록된 데이터 값을 변경합니다.
+
+[그림: 예제 1: 단일 데이터 읽기/쓰기 화면]
+
+'dbw_send' 값을 PLC의 DB2 offset 0에 기록합니다. Word 데이터 타입(DB_W)을 선택하고 Offset이 0이므로 2000 + 0 = 2000이 됩니다. DB2이기 때문에 2 × 1000 = 2000 주소가 사용됩니다.
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+### 7.5 예제 2: 배열 데이터 읽기/쓰기
+
+[그림: 예제 2: 배열 데이터 읽기/쓰기 화면]
+
+1. PLC에 연결합니다.
+2. 읽기/쓰기를 위한 배열을 선언합니다.
+3. 'mw_send'의 값을 PLC의 MW0과 MW2에 씁니다.
+4. 'dbw_send'의 값을 PLC의 DB2 offset 0 ~ 2에 씁니다.
+5. PLC의 MW4와 MW6 값을 읽어 배열 'mw_read'에 저장합니다.
+6. PLC의 DB2 offset 4 ~ 6 값을 읽어 배열 'dbw_read'에 저장합니다.
+7. PLC에 기록된 데이터 값을 변경합니다.
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_siemens_s7)에서 볼 수 있습니다.
+
+예제 2014
+
+## 8. 따라 하기: 외부 PLC 없이 논리 만들기 (Software PLC)
+
+**사용 기능:** Set-up › Software PLC
+
+외부 PLC를 연결하지 않고도 로봇 안에서 간단한 PLC 논리를 만들 수 있습니다. 설정 방법을 먼저 보고, 입력에 따라 값과 출력이 바뀌는지 확인합니다.
+
+### 8.1 Software PLC 설정하기
+
+- 이 기능은 외부 PLC가 없어도 간단하게 UI 상에서 PLC를 구현할 수 있는 기능입니다.
+- 위치는 Set-up > System > Software PLC 에 있습니다.
+
+[그림: Set-up 메뉴(왼쪽)와 System 화면의 Software PLC 탭(오른쪽)]
+
+1. 사용하고자 하는 상태를 등록합니다.
+- On (Always): 프로그램 실행 유무에 상관없이 항상 작동합니다.
+- On (Idle): 프로그램을 실행하지 않을 때 작동합니다.
+- On (Non-Idle): 프로그램을 실행할 때 작동합니다.
+
+[그림: On (Always), On (Idle), On (Non-Idle) 중에서 상태를 고르는 화면]
+
+2. 원하는 논리 기능을 Input1, Operator, Input2에 넣어줍니다.
+3. Input1과 input2가 Operator 조건에 충족되면 Output이 실행됩니다.
+
+[그림: Input 1의 목록(왼쪽)과 Operator의 목록(오른쪽)]
+
+4. 예를 들어, 프로그램 실행 유무에 상관 없이 Digital input 0번이 High(True)가 되면, Digital output 0 이 High 가 됩니다.
+
+[그림: DIGITAL_IN_0이 High이면 DIGITAL_OUT_0을 High로 만드는 설정]
+
+### 8.2 실행해서 확인하기
+
+디지털 입력이 들어오면 사용자 변수(MOD_USER) 값이 바뀌는 예입니다.
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+### 8.3 Dummy로 입력 두 개 묶기
+
+Dummy는 중간 결과를 잠시 담아 두는 신호입니다.
+
+[그림: Dummy 0 또는 Dummy 1이 켜지면 DO 12를 출력하는 설정]
+
+- DI 13 = High → Dummy 0
+- DI 14 = High → Dummy 1
+- Dummy 0 or Dummy 1 → DO 12
+
+Dummy0 또는 Dummy1 이 high가 되면 12번이 출력됩니다.
+
+[그림: 동작 영상]
+
+### 8.4 Dummy로 출력 여러 개 내보내기
+
+[그림: DI 15로 Dummy 0을 켜서 DO 12와 DO 13을 함께 출력하는 설정]
+
+Dummy 0을 이용하여 Digital_In_15가 High가 되면 Digital_Out_12와 Digital_Out_13이 High가 되도록 합니다.
+
+즉, Dummy를 이용하여 하나의 입력신호를 가지고 여러 개의 출력신호를 도출할 수 있습니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_sw_plc)에서 볼 수 있습니다.
+
+예제 3012
+
+## 9. 따라 하기: Allen-Bradley PLC와 통신하기 (EtherNet/IP)
+
+Studio5000에서 PLC를 설정하고 RB의 EDS 파일을 추가합니다. 그다음 로봇의 상태를 읽고 명령을 보냅니다.
+
+**사용 기능:** Set-up › Interface › EtherNet/IP
+
+### 9.1 Studio5000 연결 (PC – PLC, USB 연결)
+
+1. Communications → Who Active
+2. 사용할 포트를 선택한 후 Go online을 클릭합니다.
+
+[그림: Studio5000 연결 (PC – PLC, USB 연결) 화면]
+
+3. Download → Download → Downloading (Online Mode)
+
+[그림: Studio5000 연결 (PC – PLC, USB 연결) 화면]
+
+### 9.2 PLC IP 설정
+
+1. Ethernet → module properties
+2. IP 주소를 입력한 후 Apply를 클릭합니다.
+
+[그림: PLC IP 설정 화면]
+
+### 9.3 EDS(RB) 추가
+
+1. EDS Hardware Installation Tool을 실행 → Add 클릭 → Browse... (RainbowRobotics_EDS 파일 추가)
+
+[그림: EDS(RB) 추가 화면]
+
+2. Next → Next → Next → Finish
+
+[그림: EDS(RB) 추가 화면]
+
+3. Ethernet → New Module
+4. Rainbow-Robotics click → Create
+
+[그림: EDS(RB) 추가 화면]
+
+5. IP Set → OK
+
+[그림: EDS(RB) 추가 화면]
+
+### 9.4 Tags Data 확인하기
+
+1. Logic → Monitor Tags
+2. Tag – Expand All "Data" Members
+
+[그림: Tags Data 화면]
+
+3. Monitor Tags
+
+[그림: Tags Data 화면]
+
+### 9.5 RB Ethernet IP 설정
+
+1. Set up → Socket/Serial → Control-Box Address
+
+[그림: RB Ethernet IP 설정 화면]
+
+2. Set up → Interface → EtherNet/IP, ProfiNet, OPC-UA → EtherNet/IP On
+
+[그림: RB Ethernet IP 설정 화면]
+
+### 9.6 실행해서 확인하기
+
+**Robot → PLC, I.Data** (2~3 : BOX_DIGITAL_OUT_0~15)
+
+[그림: 동작 영상]
+
+**Robot → PLC, I.Data** (50 : STATE_IS_TP_CONNECTED, 51 : STATE_IS_PROGRAM_RUN)
+
+[그림: 동작 영상]
+
+**PLC → Robot, O.Data** (1 : BOX_DIGITAL_OUT_MASK_0~15, 2 : BOX_DIGITAL_OUT_0~15)
+
+[그림: 동작 영상]
+
+**PLC → Robot, O.Data** (40 : CTRL_START_PROG_ONCE, 41 : CTRL_START_PROG_REPEAT, 42 : CTRL_PAUSE_PROG, 43 : CTRL_STOP_PROG)
+
+[그림: 동작 영상]
+
+주의
+
+Data 40~49 값에는 100~109를 입력해야 합니다.
+
+### 9.7 RB EDS Tags Map
+
+**I.Data**
+
+[그림: RB EDS Tags Map 화면]
+
+[그림: RB EDS Tags Map 화면]
+
+**O.Data**
+
+[그림: RB EDS Tags Map 화면]
+
+[그림: RB EDS Tags Map 화면]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_allen_bradley)에서 볼 수 있습니다.
+
+예제 3013
+
+## 10. 따라 하기: KEYENCE PLC와 통신하기 (MC Protocol)
+
+KV STUDIO에서 PLC를 설정하고, DM 영역의 값을 읽고 쓰는 프로그램을 만듭니다.
+
+**사용 기능:** Interface (Mitsubishi PLC (MC Protocol))
+
+### 10.1 KEYENCE PLC 설정 (KV STUDIO)
+
+1. 새 프로젝트를 생성합니다. (Create New Project)
+2. Create New Project → OK. 프로젝트 이름을 입력하고 대상 장치 모델을 선택합니다.
+
+[그림: KEYENCE PLC 설정 (KV STUDIO) 화면]
+
+3. setting → Yes
+4. Confirm unit setting information → Read unit setting(U)
+
+[그림: KEYENCE PLC 설정 (KV STUDIO) 화면]
+
+5. Unit editor
+6. Leading DM No. set
+
+[그림: KEYENCE PLC 설정 (KV STUDIO) 화면]
+
+7. IP address, MC protocol(Enable, Binary, port) set
+
+[그림: KEYENCE PLC 설정 (KV STUDIO) 화면]
+
+8. Online edit mode
+
+[그림: KEYENCE PLC 설정 (KV STUDIO) 화면]
+
+9. Online edit mode : Device default – Set, Set – Setup device – OK
+
+[그림: KEYENCE PLC 설정 (KV STUDIO) 화면]
+
+10. Device value window set : Monitor/Simulator – 디바이스 값 일괄 수정/읽기 창, Add device – Batch insert
+
+[그림: KEYENCE PLC 설정 (KV STUDIO) 화면]
+
+11. Device value window set : Batch insert Set(Select device : DM) – OK
+
+[그림: KEYENCE PLC 설정 (KV STUDIO) 화면]
+
+### 10.2 RB 설정
+
+[그림: RB 설정 화면]
+
+- Set up – Socket/Serial
+- 컨트롤 박스 IP 주소 : PLC의 IP와 동일하게 설정
+
+### 10.3 DM 값 읽기 (Read)
+
+**DM Read Program**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Read 화면]
+
+- Assign – Variable, Array
+- Interface – Function : Connection Configure
+- Interface – Function : Read Single variable (D305 -> var1)
+- Interface – Function : Read Array (D300 ~ D319 -> arr1)
+- Debug : var1, arr1
+
+**Interface – Function : Connection Configure**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Read 화면]
+
+- Device Type : Mitsubishi PLC(MC Protocol)
+- Function : Connection Configure
+MC Protocol 통신을 위해 PLC 서버와 연결하는 기능입니다.
+- PLC의 IP 주소와 포트 번호를 입력합니다.
+- Protocol Type : MC3-E Binary
+
+**Interface – Function : Read Single variable**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Read 화면]
+
+- Function : Read Single variable
+이 기능은 PLC의 특정 주소에 저장된 데이터를 읽어 로봇 시스템의 변수에 저장합니다.
+- RB Variable Name : var1
+- PLC D Address : D305
+- D305 → var1
+
+**Interface – Function : Read Array**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Read 화면]
+
+- Function : Read Array
+이 기능은 PLC의 특정 주소에 저장된 데이터를 읽어 로봇 시스템의 배열 변수에 저장합니다.
+- RB Array Name : arr1
+- PLC Start Address(DM) : D300, Length : 20
+- D300 ~ D319 → arr1
+
+**DM Read value**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Read 화면]
+
+### 10.4 DM 값 쓰기 (Write)
+
+**DM Write Program**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Write 화면]
+
+- Assign – Variable : var1 = 317
+- Assign – Array : arr1 = {0,1,2,3,4,5,6,7,8,9}
+- Interface – Function : Connection Configure
+- Interface – Function : Write Single variable (var1 : 317 -> D317)
+- Interface – Function : Write Array (arr1 = {0,1,2,3,4,5,6,7,8,9} -> D300 ~ D309)
+
+**Interface – Function : Connection Configure**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Write 화면]
+
+- Device Type : Mitsubishi PLC(MC Protocol)
+- Function : Connection Configure
+MC Protocol 통신을 위해 PLC 서버와 연결하는 기능입니다.
+- PLC의 IP 주소와 포트 번호를 입력합니다.
+- Protocol Type : MC3-E Binary
+
+**Interface – Function : Write Single variable**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Write 화면]
+
+- Function : Write Single variable
+이 기능은 원하는 수치 데이터를 PLC의 특정 주소 값으로 전송하는 기능입니다.
+- RB Trans. Value Name : var1
+- PLC D Address : D317
+- var1 → D317
+
+**Interface – Function : Write Array**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Write 화면]
+
+- Function : Write Array
+이 기능은 원하는 수치 배열 데이터를 PLC의 특정 주소 값으로 전송하는 기능입니다.
+- RB Array Name : arr1, Length : 10
+- PLC Start Address : D300
+- arr1 = {0,1,2,3,4,5,6,7,8,9} → D300 ~ D309
+
+**DM Read value**
+
+[그림: KEYENCE PLC MC Protocol Test – DM Write 화면]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_keyence_mc_protocol)에서 볼 수 있습니다.

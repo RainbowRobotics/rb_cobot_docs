@@ -1,0 +1,41 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/noni-a11
+
+# Cómo actuar ante un error NONI (A11)
+
+Medidas que puede probar primero cuando aparece un error NONI (A11).
+
+## A11: señal del sensor de la articulación (NONI)
+
+- **A11** Póngase en contacto con el fabricante.
+
+Es posible que la señal del sensor (encoder) de la articulación sea inestable.
+
+PRECAUCIÓN
+
+Al liberar los frenos, el brazo puede descender de repente. Sujete siempre el brazo robótico y la herramienta durante la operación. Si hubo una colisión fuerte, no aplique este método y solicite servicio técnico al distribuidor donde adquirió el producto.
+
+1. Compruebe el número de la articulación en la que se produjo el error. Es el número que aparece detrás de NONI en el error o en el registro (0 base, 1 hombro, 2 codo, 3 muñeca 1, 4 muñeca 2, 5 muñeca 3). Si no ve el número, [envíe el registro](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/error-code-log) y solicite servicio técnico al distribuidor donde adquirió el producto.
+
+2. En la ventana de movimiento de emergencia, elija el método 1 para las articulaciones 0~2 y el método 2 para las articulaciones 3~5. Para abrirla, consulte [Cómo realizar el movimiento de emergencia](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/emergency-move).
+
+[Figura: Elija el método adecuado para la articulación que va a mover.]
+
+3. Sujetando el brazo robótico, pulse el botón de confirmación para liberar los frenos.
+
+[Figura: Al pulsar el botón de confirmación, los frenos se liberan de inmediato.]
+
+4. Mueva despacio la articulación correspondiente, solo 1~2 grados.
+
+5. Pulse "Robot Arm Power Off".
+
+[Figura: Al terminar, pulse Robot Arm Power Off.]
+
+6. Active de nuevo el robot.
+
+[Figura: Botón de activación (Control)]
+
+Manuales relacionados: [Movimiento de emergencia en detalle](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a11).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

@@ -1,0 +1,114 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_wifi_items/tcp_ip_ui_connection_setup_procedure
+
+# Procedimiento de configuración de la conexión de la UI por TCP/IP
+
+- Conexión de la UI por TCP/IP mediante Wi-Fi con la tablet
+
+(1)	Conecte con un cable el puerto LAN de la caja de control y el puerto LAN del router Wi-Fi.
+
+(2)	Conecte la tablet al Wi-Fi emitido por el router y compruebe el rango de IP.
+
+Ej.) Si la dirección IP asignada a la tablet es 111.222.333.☆, el rango de IP del Wi-Fi es 111.222.333. En este caso, ☆ es un ‘número aleatorio inferior a 254 y distinto de 1’ que el router ha asignado a la tablet.
+
+(3)	Mediante la conexión USB, configure la dirección IP de la caja de control para que coincida con el rango de IP del Wi-Fi.
+
+Ej.) 111.222.333.★; en este caso, la última cifra ★ debe ser ‘un número natural cualquiera inferior a 254, distinto de 1 y de ☆’.
+
+(4)	Configure la máscara de subred (subnet mask) como 255.255.255.0.
+
+(5)	Configure el gateway.
+
+Ej.) 111.222.333.1; el gateway utiliza la dirección 1 del rango de IP.
+
+(6)	Seleccione el modo de conexión TCP/IP. Introduzca la dirección IP de la caja de control y pulse el botón de conexión.
+
+(7)	Si (6) falla, revise el proceso anterior.
+
+- Conexión de la UI por TCP/IP mediante Wi-Fi con un PC Windows
+
+(1)	Conecte con un cable el puerto LAN de la caja de control y el puerto LAN del router Wi-Fi.
+
+(2)	Conecte la tablet al Wi-Fi emitido por el router y compruebe el rango de IP.
+
+Ej.) Si la dirección IP asignada a la tablet es 111.222.333.☆, el rango de IP del Wi-Fi es 111.222.333. En este caso, ☆ es un ‘número aleatorio inferior a 254 y distinto de 1’ que el router ha asignado a la tablet.
+
+(3)	Mediante la conexión USB, configure la dirección IP de la caja de control para que coincida con el rango de IP del Wi-Fi.
+
+Ej.) 111.222.333.★; en este caso, la última cifra ★ debe ser ‘un número natural cualquiera inferior a 254, distinto de 1 y de ☆’.
+
+(4)	Configure la máscara de subred (subnet mask) como 255.255.255.0.
+
+(5)	Configure el gateway.
+
+Ej.) 111.222.333.1; el gateway utiliza la dirección 1 del rango de IP.
+
+(6)	Seleccione el modo de conexión TCP/IP. Introduzca la dirección IP de la caja de control y pulse el botón de conexión.
+
+(7)	Si (6) falla, revise el proceso anterior.
+
+## 1. Configuración de la dirección IP (UI en tablet con Android OS)
+
+- Se recomienda utilizar un router por robot (1:1).
+
+(1)	Conecte el router directamente a la caja de control, como se muestra a continuación. (recomendado)
+
+[Figura]
+
+(2)	Conecte la tablet al Wi-Fi del router.
+(En este documento, el router genera un Wi-Fi llamado RB_SW_Team)
+
+[Figura]
+
+(3)	En el siguiente mensaje, pulse ‘Always connect’.
+
+[Figura]
+
+(4)	Pulse los iconos marcados con un recuadro rojo en la siguiente imagen para comprobar el rango de IP del Wi-Fi.
+
+[Figura]
+
+(5)	En el siguiente ejemplo, el router ha asignado a la tablet la dirección 192.168.0.4. Esto significa que se ha asignado la dirección 4 del rango 192.168.0.
+
+[Figura]
+
+[Figura]
+
+(6)	Conecte la caja de control y la tablet con un cable USB y vaya a ‘Setup > Socket/Serial’.
+
+[Figura]
+
+(7)	Modifique IP/Netmask/Gateway para que coincidan con el rango y la netmask del router.
+Configure la dirección IP de la caja de control con una dirección del mismo rango distinta de 4. (En este caso, la tablet tiene asignada la dirección 4).
+El gateway utiliza la dirección 1 del mismo rango de IP.
+En este ejemplo, puede realizar la prueba de ping introduciendo la dirección IP de la tablet.
+Al cabo de unos segundos aparece una ventana emergente con el resultado de la prueba.
+
+[Figura]
+
+## 2. Configuración de la dirección IP (UI en PC con Windows OS)
+
+- Se utiliza como ejemplo la conexión directa entre el PC y la caja de control.
+
+(1)	Conecte el router directamente a la caja de control, como se muestra a continuación. (recomendado)
+
+[Figura]
+
+(2)	Conecte el PC al Wi-Fi del router. Pulse ‘Propiedades’.
+
+(En este documento, el router genera un Wi-Fi llamado RB_SW_Team)
+[Figura]
+
+(3)	Cuando se abra la ventana de configuración, desplácese hasta el final y compruebe la dirección IPv4.
+
+(En este caso, se confirma que al PC se le ha asignado la dirección 5 del rango 192.168.0)
+
+[Figura]
+
+(4)	Conecte la caja de control y la tablet con un cable USB y vaya a ‘Setup > Socket/Serial’.
+[Figura]
+
+(5)	Modifique IP/Netmask/Gateway para que coincidan con el rango y la netmask del router. Configure la dirección IP de la caja de control con una dirección del mismo rango distinta de 5. (En este caso, el PC tiene asignada la dirección 5). El gateway utiliza la dirección 1 del mismo rango de IP.
+
+En este ejemplo, puede realizar la prueba de ping introduciendo la dirección IP de la tablet. Al cabo de unos segundos aparece una ventana emergente con el resultado de la prueba.
+
+[Figura]

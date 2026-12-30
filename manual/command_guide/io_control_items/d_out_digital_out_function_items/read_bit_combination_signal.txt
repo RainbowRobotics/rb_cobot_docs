@@ -1,0 +1,40 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/read_bit_combination_signal
+
+# Read a digital Bit-Combination signal
+
+For example, suppose you use a total of 4 input ports, digital inputs 0 to 3.
+
+If you use them as 1:1 signals, you can make only 4 program branches in total.
+
+[Figure: If program that uses 1:1 signals]
+
+You can use a bit combination to make more program branches with the 4 input ports.
+
+In this case, the [if] statement can be written as follows.
+
+[Figure: If condition that combines the four inputs]
+
+However, writing the if statement this way takes a lot of typing.
+
+Errors may also occur while typing, and changing the program later may be inefficient.
+
+To reduce this inconvenience and inefficiency, system variables in the form SD_BIT_#_# are provided.
+
+The first number is the digital input from which the bit combination starts to be read, and the second number is the last digital input to read.
+
+For example, SD_BIT_0_3 reads digital inputs 0 to 3 and stores the result as a bit combination.
+
+The variable names you can use are as follows.
+
+| Variable | Range |
+| SD_BIT_0_3 | 0 ~ 15 |
+| SD_BIT_0_7 | 0 ~ 255 |
+| SD_BIT_0_11 | 0 ~ 4095 |
+| SD_BIT_0_15 | 0 ~ 65535 |
+| SD_BIT_4_7 | 0 ~ 15 |
+| SD_BIT_8_11 | 0 ~ 15 |
+| SD_BIT_12_15 | 0 ~ 15 |
+
+The example below combines digital input ports 0 to 3 as bits and raises an alarm when the result is 6.
+
+[Figure: Program that raises an alarm when SD_BIT_0_3 is 6, and the input state]

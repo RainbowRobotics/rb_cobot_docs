@@ -1,0 +1,33 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/orientation_align
+
+# Move L type Orientation Align (Orientierung bei Move L ausrichten)
+
+[Abbildung]
+
+Diese Funktion legt die Zielrotationswerte von Bewegungen der L-Serie fest (z. B. Move L, Move PB, Circle). Die Drehung der L-Bewegungen wird auf den Rotationswert des gewählten Punkts fixiert.
+
+Als Unterfunktion von Set kann sie je nach Programmabschnitt ein- oder ausgeschaltet werden. Sie eignet sich, um die TCP-Drehung auf einmal zu vereinheitlichen.
+
+## 1. Einzelheiten
+
+### 1.1 Einstellung
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+1. Öffnen Sie Make › Setting.
+2. Wählen Sie Orientation Alignment.
+3. Wählen Sie die Achse des TCP (X, Y, Z).
+4. Wählen Sie das Koordinatensystem (Global, User 0~2, User Input).
+5. Wählen Sie die Zielachse (±X, ±Y, ±Z).
+6. Klicken Sie auf die Schaltfläche Alignment.
+Die gewählte TCP-Achse wird an der Zielachse ausgerichtet. Dabei bewegt sich der Roboter tatsächlich. Daher **muss sich das Programm im Real Robot Mode befinden.**
+
+Beispiel 3007
+
+## 2. Schritt für Schritt: Werkzeugrichtung an einer Zielachse ausrichten
+
+Nehmen Sie die Einstellungen in der obigen Reihenfolge vor, drücken Sie die Schaltfläche Alignment und prüfen Sie, wie sich der Roboter zum Ausrichten der Werkzeugrichtung bewegt.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_align).

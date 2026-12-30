@@ -1,0 +1,84 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/tool_tcp_items/tool_list
+
+# Tool List
+
+Permite guardar los valores de 5 Tool (TCP, CoG, payload).
+
+[Figura]
+
+- **Tool List guardada** : muestra los valores de TCP configurados actualmente.
+- **Modificar Tool List** : seleccione el número del TCP que desea modificar. Configure el nombre, la posición del TCP, el centro de gravedad, etc., y guarde.
+- **Guardar** : permite guardar los ajustes modificados.
+
+## 1. Descripción detallada
+
+### 1.1 Creación y selección de la lista de herramientas
+
+[Figura: Tool List]
+
+El usuario puede configurar el TCP y la carga útil en Setup > Tool/TCP.
+
+Si se utilizan varias herramientas, puede usarse Tool List.
+
+El usuario puede configurar hasta 5 TCP y Payload.
+
+[Figura: Tool List]
+
+1. Vaya a Setup > Tool List.
+2. Seleccione el número de herramienta y asígnele un nombre.
+3. Configure los valores de TCP y Payload.
+4. Haga clic en Save para guardar la configuración y compruebe su contenido.
+
+[Figura: Tool List]
+
+5. Vaya a Make > Setting.
+6. Configure Function list como Tool List Select.
+7. Seleccione en Tool List la herramienta que desea utilizar.
+8. Haga clic en el botón Select para aplicar la configuración de TCP y Payload.
+
+(Esta configuración se aplica una sola vez.)
+
+(Después de la selección, cambia el nombre del TCP actual.)
+
+(Todos los puntos de enseñanza deben crearse con la configuración de TCP correcta.)
+
+[Figura: Tool List]
+
+9. Vaya a Make > TCP Set.
+
+[Figura: Tool List]
+
+10. Seleccione en la lista la herramienta que desea utilizar.
+11. Seleccione la opción y haga clic en el botón Set.
+
+(La configuración de la herramienta puede cambiarse en el código con la información guardada.)
+
+Ejemplo 1025
+
+## 2. Paso a paso: moverse a la misma posición cambiando de herramienta
+
+Utilizaremos en un programa, alternándolas, las herramientas guardadas anteriormente.
+
+### 2.1 Análisis del programa
+
+[Figura: Tool List]
+
+Este ejemplo muestra la diferencia entre dos configuraciones de herramienta.
+
+Los movimientos 2 y 5 tienen como destino el mismo punto.
+
+Los movimientos 3 y 6 también tienen como destino el mismo punto.
+
+Sin embargo, los movimientos 2 y 3 utilizan el TCP predeterminado, y los movimientos 5 y 6, Tool_1.
+
+Es decir, los movimientos 2 y 3 se enseñaron con la configuración de TCP predeterminada, y los movimientos 5 y 6, con la configuración de TCP de Tool_1.
+
+A continuación se muestra la configuración de Tool_1 utilizada en el ejemplo.
+
+[Figura: Tool List]
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_list).

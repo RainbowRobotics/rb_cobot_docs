@@ -1,0 +1,58 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/error-code-log
+
+# Consulta de códigos de error y envío de registros
+
+Cómo buscar el significado del código de error mostrado en la RB UI y enviar el registro al equipo de soporte técnico.
+
+## Temas de consulta según el código de error
+
+Los códigos A se muestran al activar el brazo robótico y los códigos M, durante el funcionamiento. La descripción detallada de cada código puede consultarse en la [tabla de códigos del sistema](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table).
+
+[Figura: Pantalla del error A2]
+
+- **A2** Interruptor de parada de emergencia o cable: [Errores de parada de emergencia y de comprobación de la alimentación (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-power)
+- **A1, A3, A4** Fallo en la comprobación de la alimentación: [Errores de parada de emergencia y de comprobación de la alimentación (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-power)
+- **A7** Ajuste del peso de la herramienta: [Errores de peso de la herramienta y de comunicación con la brida (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-tool)
+- **A8, A186** Comunicación con la brida de herramienta: [Errores de peso de la herramienta y de comunicación con la brida (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-tool)
+- **A9** Ángulo de instalación: [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A10, A32~A37** Es necesario comprobar el ángulo de las articulaciones (MT/PVL): [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A11** Señal del sensor de la articulación (NONI): [Cómo actuar ante un error NONI (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/noni-a11)
+- **A12, A90~A94** Entradas de seguridad (EMS, PRS, HSS, SSS): [Error de liberación del interruptor de seguridad (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/sss-a94)
+- **A14** Botón de guiado manual durante la activación: [Error de guiado manual durante la activación (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-touch)
+- **A15, A154** Discrepancia en la información del modelo del robot: [Discrepancia en la información del modelo del robot (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Ángulo de articulación fuera del rango admisible: [Ángulo de articulación fuera de rango (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Comunicación con el brazo robótico: [Errores de comunicación con el brazo robótico (A5, A130, etc.)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** La articulación no se mueve con normalidad: [Una articulación no se mueve (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-stuck)
+- **A50, A51** Comunicación interna de la caja de control: [Error de comunicación interna de la caja de control (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/inner-comm)
+- **A52~A55, A132** Alimentación interna o fusible de la caja de control: [Revisión del fusible de 24V (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/fuse-a132)
+- **A72~A77** Comprobación del ángulo de las articulaciones (MUL): [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A97, A127~A129** Historial de anomalías de la fuente de alimentación (SMPS): [Error de la fuente de alimentación (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/smps-error)
+- **HCT** Sobrecalentamiento de la caja de control: [Error de sobrecalentamiento de la caja de control (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/hct-error)
+- **A131** Historial de apagado por sobrecarga de una articulación: [Error por historial de sobrecarga de articulaciones (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/overload-a131)
+- **A156~A161** Accionamiento de la parada de emergencia o de un interruptor de seguridad durante la activación: [Error de liberación del interruptor de seguridad (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/sss-a94)
+- **M0** Brazo robótico sin alimentación: [El equipo se apaga durante el uso](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-off)
+- **M3** Colisión externa: [Alarmas repetidas de detección de colisiones](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/collision-alarm)
+- **M106~M108** Área de trabajo y singularidad: [Alarmas de área de trabajo y de singularidad](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/singularity)
+- **M279** Señal del sensor de la articulación (NONI): [Cómo actuar ante un error NONI (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/noni-a11)
+- **M350~M355** Entrada de control externo: [Error de entrada de control externo (M350~M355)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/input-error)
+- **M362~M367** Sobrecorriente en una articulación (CUR): [Error de sobrecorriente en una articulación (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/cur-error)
+
+## Cómo enviar el registro
+
+1. Pulse Get en Setup > Log/Utility > Log.
+
+[Figura: Pulse Get en Setup > Log/Utility > Log.]
+
+2. Pulse Load y abra el registro de la fecha en que se produjo el problema.
+
+[Figura: Pulse Load y abra el registro de la fecha en que se produjo el problema.]
+
+3. Pulse Mail, escriba el asunto y pulse Send para enviarlo al equipo de soporte técnico. La tablet debe estar conectada a Internet.
+
+[Figura: Pulse Mail, escriba el asunto y pulse Send.]
+
+Por USB pueden verse los registros de unos 10 días como máximo; por TCP/IP, los de un día. Envíelos lo antes posible.
+
+Manuales relacionados: [Copia de seguridad de los registros](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/back_up_log)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#error-code-q1).

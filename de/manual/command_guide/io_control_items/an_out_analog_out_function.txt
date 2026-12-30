@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/an_out_analog_out_function
+
+# Funktion An.out (Analogausgang)
+
+[Abbildung]
+
+Die Funktion Analog Out steuert die Analogausgänge der Steuerbox. Sie gibt die gewählte Spannung über die Analoganschlüsse (0~3) aus. Jeder Anschluss kann 0~10V ausgeben.
+
+Fügen Sie An.Out in das Programm ein und klicken Sie im Programmbaum darauf, um das folgende Popup-Fenster zu öffnen.
+
+[Abbildung]
+
+① Hier wählen Sie die Funktionen von An.Out.
+
+② Zeigt den aktuellen Status der Analogausgabe der Steuerbox an.
+
+③ Die bisherige Spannungsausgabe wird beibehalten. Aktivieren Sie das Kontrollkästchen und geben Sie die gewünschte Spannung (0-10V) ein, um sie einzustellen.
+
+④ Vorschau der unter Punkt 3 gewählten Einstellungen.
+
+⑤ Übernimmt die unter Punkt 3 gewählten Einstellungen für die Funktion An. Output.
+
+## 1. Allgemeine Analogausgabe (General Analog output)
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Tablet-PC das Feld Target Signal wie in der obigen Abbildung ein und drücken Sie Preview. Die Steuerbox gibt das Analogsignal wie unten gezeigt aus. Links im Bild hat sich das Feld Current Signal geändert.
+
+## 2. Geschwindigkeitsabhängige Analogausgabe (Speed based Analog output)
+
+[Abbildung]
+
+Stellt für den Analogausgang mit der gewählten Kanalnummer eine geschwindigkeitsabhängige Ausgabe ein.
+
+Ist On/Off auf On gestellt, richtet sich die Ausgangsspannung nach der TCP-Geschwindigkeit. Ist die TCP-Geschwindigkeit niedriger als Speed Low, wird der Wert von Voltage_1 ausgegeben. Liegt sie zwischen Speed Low und Speed High, steigt die Ausgangsspannung proportional zur TCP-Geschwindigkeit bis zum Wert von Voltage_2.
+
+Die proportional zur TCP-Geschwindigkeit steigende Ausgangsspannung wird durch den Wert von Voltage_2 begrenzt.
+
+Statt mit An.Out können Sie eine Analogausgabe auch wie unten gezeigt mit der Skriptfunktion erstellen.
+
+※ Skriptfunktion: manual_analog_out(Anschlussnummer, Ausgangsspannung)
+
+[Abbildung]
+
+VORSICHT
+
+- Mit der Memo-Funktion oben rechts im Popup-Fenster können Sie einen Kommentar zur eingestellten Funktion A.out hinterlassen.
+
+- Machen Sie sich vor der Verwendung des Analogausgangs mit den vom Hersteller angegebenen elektrischen Eigenschaften des Analogausgangs vertraut.

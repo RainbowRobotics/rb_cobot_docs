@@ -1,0 +1,109 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program_items/position-shift
+
+# Desviación de las posiciones enseñadas
+
+La posición a la que va realmente el robot no coincide con la posición enseñada. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Posición inicial del programa
+
+Compruebe si el robot solo va a una posición incorrecta al iniciar el programa.
+
+### Si solo va a una posición incorrecta al iniciar
+
+Es posible que la posición de inicio (Begin) conserve un valor antiguo.
+
+1. Lleve el robot a la posición de inicio deseada.
+
+2. Abra el inicio (Begin), pulse "Obtener" (Get) y aplique los cambios.
+
+[Figura: Ventana de configuración de Begin, al inicio del programa]
+
+3. Reduzca la velocidad y vuelva a ejecutar para comprobarlo.
+
+### Si también se desvía después de iniciar
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Comparación entre Move J y Move L
+
+Compruebe si con Move J es correcta y solo se desvía con Move L.
+
+### Si solo se desvía con Move L
+
+Es posible que los ajustes del TCP sean distintos de los utilizados durante la enseñanza.
+
+1. En Setup > Tool/TCP, restablezca la posición del TCP a los valores utilizados durante la enseñanza.
+
+[Figura: Posición del TCP en Setup > Tool/TCP]
+
+2. Si cambia el TCP, la posición de llegada de Move L también cambia aunque el punto sea el mismo.
+
+3. Reduzca la velocidad y vuelva a ejecutar para comprobarlo.
+
+Manuales relacionados: [Configuración del peso de la herramienta y del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/tool_tcp)
+
+### Si también se desvía con Move J
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Reparación, sustitución o reinstalación reciente
+
+Compruebe si el robot se ha reparado, sustituido o reinstalado recientemente.
+
+### Si se ha reparado, sustituido o reinstalado
+
+Es posible que hayan cambiado la posición de referencia o el lugar de instalación del robot.
+
+1. Vuelva a enseñar los puntos del programa.
+
+### Si no se ha hecho
+
+Continúe con la comprobación 4.
+
+## Comprobación 4. Marcas de origen de las articulaciones
+
+Lleve todas las articulaciones al origen y observe si coinciden las marcas de cada una.
+
+Tras asegurarse de que no haya nada con lo que chocar, puede comprobarlo con "Move Joint to Origin" en Utility.
+
+[Figura: Utility > Move Joint to Origin. Las flechas de la figura indican la posición de las marcas de origen.]
+
+### Si alguna articulación no coincide
+
+Es posible que se haya desviado el punto de referencia (origen) de la articulación.
+
+Puede ocurrir tras una colisión fuerte o al agotarse la batería. Fotografíe la articulación que no coincide. El punto de referencia se reajusta junto con el equipo de soporte técnico. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si todas coinciden
+
+Continúe con la comprobación 5.
+
+## Comprobación 5. Holgura del brazo robótico
+
+Apague el brazo robótico, sujételo y muévalo ligeramente para comprobar si hay holgura.
+
+Sujete el brazo robótico, no la herramienta.
+
+### Si se nota holgura
+
+Puede haber desgaste o daños en el interior de la articulación, por ejemplo en el reductor.
+
+Grabe un vídeo en el que se vea el movimiento. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no se nota holgura
+
+Es posible que haya cambiado la fijación del robot, de la herramienta o de la pieza.
+
+1. Compruebe que los pernos de la base del robot no estén flojos.
+
+[Figura: Posición de los pernos de fijación de la base del robot]
+
+2. Compruebe los pernos de fijación de la herramienta y la posición de la pieza.
+
+3. Vuelva a enseñar solo los puntos necesarios.
+
+Manuales relacionados: [Fijación del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/mounting_the_robot)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#position-shift-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

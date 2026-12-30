@@ -1,0 +1,61 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/awelder_setting_basic_items/connections_and_settings
+
+# Conexiones y configuración
+
+Para conectar el robot de Rainbow Robotics y la soldadora analógica, primero deben configurarse los siguientes elementos en la sección [Devices] de la página [Setup].
+
+[Figura]
+
+## 1. ① Señal de inicio de la soldadura por arco
+
+- Configuración de la señal de salida para activar y desactivar la soldadura. Especifique el puerto de salida digital que envía la señal de inicio/fin de soldadura desde la caja de control del robot a la soldadora.
+
+## 2. ② Señal de retorno de generación de arco
+
+- Especifique el puerto de entrada por el que se recibe de la soldadora la confirmación de que la soldadura ha comenzado y el arco se ha generado correctamente.
+- Mediante la señal que llega al puerto de entrada configurado, el robot puede comprobar si la soldadura ha comenzado y si el arco se ha generado correctamente.
+- Según la soldadora, es posible que esta señal no exista. En ese caso, seleccione la opción None.
+
+## 3. ③ Señal de avance del hilo (Inching)
+
+- Configuración para hacer avanzar el hilo de soldadura durante la enseñanza y la configuración. Si se configura, el hilo puede hacerse avanzar desde la UI del robot durante la enseñanza.
+- Según la soldadora, es posible que esta señal no exista. En ese caso, seleccione la opción None.
+
+## 4. ④ Señal de retroceso del hilo (Back/Re-Inching)
+
+- Configuración para hacer retroceder el hilo de soldadura durante la enseñanza y la configuración. Si se configura, el hilo puede hacerse retroceder desde la UI del robot durante la enseñanza.
+- Según la soldadora, es posible que esta señal no exista. En ese caso, seleccione la opción None.
+
+## 5. ⑤ Puerto analógico para el ajuste de la corriente de soldadura
+
+- La caja de control del robot dispone de 4 salidas analógicas (A.Out 0 ~ A.Out 3). Seleccione cuál de ellas se utilizará para ajustar la corriente de soldadura.
+- Si las condiciones de soldadura (corriente, etc.) se ajustan manualmente en la soldadora (es decir, con el mando manual), esta configuración no es necesaria.
+
+## 6. ⑥ Puerto analógico para el ajuste de la tensión de soldadura
+
+- La caja de control del robot dispone de 4 salidas analógicas (A.Out 0 ~ A.Out 3). Seleccione cuál de ellas se utilizará para ajustar la tensión de soldadura.
+- Si las condiciones de soldadura (intensidad de corriente, etc.) se ajustan manualmente en la soldadora, esta configuración no es necesaria.
+
+## 7. ⑦ Configuración de la curva característica de la corriente de soldadura
+
+- La salida analógica de la caja de control del robot es de nivel 0~10V. Esta función establece cuántos voltios se emiten por la salida analógica cuando el usuario introduce la corriente de soldadura deseada.
+- El valor que se introduce aquí depende de las características y especificaciones de la soldadora.
+- Si las condiciones de soldadura (intensidad de corriente, etc.) se ajustan manualmente en la soldadora, esta configuración no es necesaria.
+
+## 8. ⑧ Configuración de la curva característica de la tensión de soldadura
+
+- La salida analógica de la caja de control del robot es de nivel 0~10V. Esta función establece cuántos voltios se emiten por la salida analógica cuando el usuario introduce la tensión de soldadura deseada.
+- El valor que se introduce aquí depende de las características y especificaciones de la soldadora.
+- Si las condiciones de soldadura (intensidad de corriente, etc.) se ajustan manualmente en la soldadora, esta configuración no es necesaria.
+
+## 9. ⑨ Asistente de entrada del usuario
+
+- Configuración de los valores predeterminados de la UI de la función de soldadura que se utiliza durante la enseñanza.
+
+Por ejemplo, si el robot y la soldadora están conectados como se muestra a continuación, la configuración es la siguiente.
+
+[Figura]
+[Figura]
+
+- En el ejemplo anterior, se ha configurado una salida de 10V para una corriente de soldadura de 350A.
+- Por ejemplo, si el usuario configura la soldadura a 200A, la salida analógica del robot emite unos 5.7V. (10V x 200 / 350 = 5.7V)

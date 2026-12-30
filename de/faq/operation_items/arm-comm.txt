@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/arm-comm
+
+# Kommunikationsfehler des Roboterarms (A5, A130 usw.)
+
+Ein Fehler meldet, dass Steuerbox und Roboterarm nicht kommunizieren können.
+
+## A5, A38~A43, A130, A134, A135: Kommunikation des Roboterarms
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A5** Prüfung der Motorsteuerung fehlgeschlagen. Prüfen Sie die Verbindung zum Roboter.
+- **A130** Prüfen Sie den Zustand der Kabelverbindung (zwischen Roboter und Steuerbox).
+- **A134** Die Informationen von Gelenk 0 1 2 wurden nicht normal empfangen. Es liegt ein Problem mit dem unteren Kommunikationskanal vor. Prüfen Sie den Anschluss des Hauptkabels des Roboterarms.
+- **A135** Die Informationen von Gelenk 3 4 5 wurden nicht normal empfangen. Es liegt ein Problem mit dem oberen Kommunikationskanal vor. Prüfen Sie den Anschluss des Hauptkabels des Roboterarms.
+- **M64** Prüfen Sie den Zustand der Kabelverbindung (zwischen Roboter und Steuerbox).
+- **M65** Prüfung der Verbindung zur Motorsteuerung des Roboters fehlgeschlagen.
+- **A38** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 0 (Base) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A39** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 1 (Shoulder) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A40** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 2 (Elbow) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A41** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 3 (Wrist 1) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A42** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 4 (Wrist 2) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+- **A43** Prüfung der Motorsteuerung fehlgeschlagen. Der Status von Joint 5 (Wrist 3) konnte nicht geprüft werden. Prüfen Sie die Verbindung zum Roboter.
+
+Steuerbox und Roboterarm können möglicherweise nicht miteinander kommunizieren.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Ziehen Sie das Hauptkabel an der Steuerboxseite ab und stecken Sie es wieder vollständig ein. Prüfen Sie auch, dass kein Pin verbogen ist.
+
+[Abbildung: Steuerboxseite des Hauptkabels. Dieser Stecker hat Stifte.]
+
+3. Stecken Sie die Roboterarmseite auf dieselbe Weise neu ein.
+
+[Abbildung: Roboterarmseite des Hauptkabels. Dieser Stecker hat Buchsen.]
+
+4. Haben Sie das Kabel gewechselt oder verwenden Sie das Kabel eines anderen Roboters, prüfen Sie, ob es für dieselbe [Robotergeneration](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation) bestimmt ist. N und U sind nicht kompatibel, obwohl beide 10 Pins haben.
+
+[Abbildung: Hauptkabelstecker nach Generation. N und U haben dieselbe Pin-Anzahl, aber eine andere Belegung.]
+
+5. Schalten Sie die Stromversorgung ein und aktivieren Sie den Roboter erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a5).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

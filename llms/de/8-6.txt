@@ -1,0 +1,634 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/plc_mc_protocol
+PLC(MC Protocol)
+
+# PLC(MC Protocol)
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion stellt die Kommunikation zwischen der Mitsubishi-SPS und dem RB-System her. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Write Single variable (einzelne Variable schreiben)
+
+[Abbildung]
+
+Schreibt einen Wert in eine Adresse der SPS. Geben Sie als Übertragungswert eine Zahl oder einen Variablennamen ein.
+
+## 3. Read Single variable (einzelne Variable lesen)
+
+[Abbildung]
+
+Liest den Wert einer Adresse der SPS. Der gelesene Wert wird in der angegebenen Variablen (Variable) gespeichert.
+
+## 4. Write Array (Array schreiben)
+
+[Abbildung]
+
+Schreibt Zahlen ab der Startadresse der SPS in die angegebene Anzahl von Adressen. Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+## 5. Read Array (Array lesen)
+
+[Abbildung]
+
+Liest Daten ab der Startadresse der SPS aus der angegebenen Anzahl von Adressen. Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/music_player
+Music Player
+
+# Music Player
+
+[Abbildung]
+
+Diese Funktion spielt während des Programmlaufs eine mp3-Datei ab. Der Music-Treiber muss über RB Driver installiert sein und die abzuspielende mp3-Datei muss im angegebenen Pfad vorhanden sein.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/plc_xgt_protocol
+PLC(XGT Protocol)
+
+# PLC(XGT Protocol)
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion stellt die Kommunikation zwischen der LS Electric-SPS und dem RB-System her. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Write Single variable (einzelne Variable schreiben)
+
+[Abbildung]
+
+Schreibt einen Wert in eine Adresse der SPS. Geben Sie als Übertragungswert eine Zahl oder einen Variablennamen ein.
+
+## 3. Read Single variable (einzelne Variable lesen)
+
+[Abbildung]
+
+Liest den Wert einer Adresse der SPS. Der gelesene Wert wird in der angegebenen Variablen (Variable) gespeichert.
+
+## 4. Write Array (Array schreiben)
+
+[Abbildung]
+
+Schreibt Zahlen ab der Startadresse der SPS in die angegebene Anzahl von Adressen. Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+## 5. Read Array (Array lesen)
+
+[Abbildung]
+
+Liest Daten ab der Startadresse der SPS aus der angegebenen Anzahl von Adressen. Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/csv_file
+CSV-Datei
+
+# CSV-Datei
+
+## 1. Read String (Zeichenkette lesen)
+
+[Abbildung]
+
+Diese Funktion liest eine Zeichenkette aus einer CSV-Datei. Die CSV-Datei muss im angegebenen Pfad gespeichert sein.
+
+## 2. Read Variable (Variable lesen)
+
+[Abbildung]
+
+Diese Funktion liest eine einzelne Zahl aus einer CSV-Datei. Die CSV-Datei muss im angegebenen Pfad gespeichert sein.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/pickit
+Pickit
+
+# Pickit
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Stellt die Kommunikation zwischen Pickit und dem RB-System her. Geben Sie Socketnummer und IP-Adresse ein.
+
+Außerdem können Sie wählen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder das Problem ignoriert wird.
+
+## 2. Send Command (Befehl senden)
+
+[Abbildung]
+
+Legt den an Pickit zu sendenden Befehl und die zugehörigen Daten fest.
+
+Beispiel 5006
+
+## 3. Schritt für Schritt: Teile mit Pickit finden und greifen
+
+Verwenden Sie die oben beschriebenen Optionen Connection Configure und Send Command in der tatsächlichen Arbeitsreihenfolge. Schließen Sie die Hardware an und führen Sie die Kalibrierung durch. Danach greift der Roboter das vom Bildverarbeitungssystem gefundene Produkt.
+
+### 3.1 Konzept
+
+- Dieses System greift Produkte mit PICK-IT (3D-Bildverarbeitungssystem).
+- Der Datenaustausch mit dem Bildverarbeitungssystem erfolgt über TCP-Kommunikation.
+- Die Kamera ist fest montiert. Die Koordinatensysteme von Bildverarbeitung und Roboter lassen sich mit einer Kalibrierplatte einfach abgleichen.
+
+[Abbildung: Bildschirm Konzept]
+
+### 3.2 Hardwareaufbau und Anschluss
+
+[Abbildung: Bildschirm zu Hardwareaufbau und Anschluss]
+
+[Abbildung: Bildschirm zu Hardwareaufbau und Anschluss]
+
+| Punkt | Einstellung |
+|---|---|
+| IP-Adresse des PCs | IP: 169.254.5.182 / Subnetzmaske: 255.255.255.0 |
+| IP-Adresse des Roboters | IP: 169.254.5.182 (Port 5001) / Subnetzmaske: 255.255.255.0 / Gateway: 169.254.5.1 |
+
+※ Die IP-Adresse kann je nach Kameraversion oder Spezifikation abweichen. Einzelheiten finden Sie in den entsprechenden Unterlagen oder erfahren Sie von PICK-IT.
+
+### 3.3 Kalibrierung der Bildverarbeitung
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+1. Klicken Sie auf die Schaltfläche Calibration.
+2. Klicken Sie auf die Schaltfläche Start calibration.
+3. Wählen Sie die Montageart der Kamera und den Robotertyp.
+4. Klicken Sie auf die Schaltfläche Next.
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+5. Kalibrierplatte montieren und Calib-pos teachen
+- Beim Teachen jeder Calib-pos muss die Kamera mindestens 3 Seiten der Kalibrierplatte erkennen können.
+6. Klicken Sie auf die Schaltfläche Next.
+7. Automatische Kalibrierung durch Ausführen des Roboterprogramms
+8. Klicken Sie auf die Schaltfläche Next.
+
+※ Das Kalibrierverfahren kann je nach Version des PICK-IT-Systems abweichen. Einzelheiten finden Sie in den entsprechenden Unterlagen oder erfahren Sie von PICK-IT.
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+- Teach-Punkte: Calib_Pos 1 bis 5
+- Mit dem Vision-PC verbinden
+- Automatische Kalibrierung der Bildverarbeitung
+- Kalibrieranforderung senden
+- Verbindung zwischen Vision-PC und Roboter prüfen (optional, nicht zwingend erforderlich)
+
+**Roboterprogramm**
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+Von links: Einstellungsbildschirme für das Verbinden mit dem Vision-PC und das Senden der Kalibrieranforderung.
+
+[Abbildung: Kalibrierung mit dem Bildschirm der Bildverarbeitung]
+
+### 3.4 Einstellungen des Bildverarbeitungsprogramms
+
+**Setup: ROI- und Bildverarbeitungseinstellungen**
+
+[Abbildung: Einstellungsbildschirm des Bildverarbeitungsprogramms]
+
+1. Ursprung der ROI-Box festlegen
+2. Größe der ROI-Box festlegen
+
+**Detection: Produkteinstellungen und Registrierung**
+
+[Abbildung: Einstellungsbildschirm des Bildverarbeitungsprogramms]
+
+3. Toleranz der Produkterkennung und Matching Score festlegen
+
+**Picking: Einstellungen für Werkzeug und Greifen**
+
+[Abbildung: Einstellungsbildschirm des Bildverarbeitungsprogramms]
+
+[Abbildung: Einstellungsbildschirm des Bildverarbeitungsprogramms]
+
+1. Einstellungen für Werkzeugform und TCP
+2. Einstellung des Greifpunkts
+- PICK-IT kann Produkte auf verschiedene Arten greifen. (Bsp.: horizontal, vertikal usw.)
+3. Prioritäten und weitere Einstellungen für das Greifen
+
+※ Einzelheiten finden Sie in den entsprechenden Unterlagen oder erfahren Sie von PICK-IT.
+
+### 3.5 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm des Roboterprogramms]
+
+Das PICK-IT-System berechnet die Korrekturwerte bezogen auf das Basiskoordinatensystem des Roboters. Wir empfehlen daher, die TCP-Orientierung gleich wie das Basiskoordinatensystem einzustellen.
+
+- TCP-Orientierung ändern
+1) Richten Sie den Roboter in der Richtung, in der er das Produkt greift, horizontal zum Basiskoordinatensystem aus.
+2) Setting – TCP Orientation Change – Frame Global (Base) – Change TCP Orientation Info
+
+[Abbildung: Bildschirm des Roboterprogramms]
+
+- Stellt die Verbindung zum Vision-PC her.
+- Prüft den Modus von PICK-IT. Ist er nicht „Enable robot mode“, ändern Sie ihn in der Weboberfläche.
+- Senden des Bildverarbeitungs- und Produkt-Jobmodells
+- Wiederholung: Pick(Vision) & Place
+- Empfang von Status und Daten der Bilderkennung
+- Schlägt die Produkterkennung fehl oder tritt ein Fehler auf, fährt der Roboter in die Home-Position und das Programm stoppt.
+- Greifbewegung: Offset der Warteposition vor dem Greifen einstellen – die Warteposition wird auf Basis des TCP-Zielkoordinatensystems in senkrechter Richtung zum Produkt festgelegt
+
+[Abbildung: Bildschirm des Roboterprogramms]
+
+Von links: Einstellungsbildschirme für das Verbinden mit dem Vision-PC, das Prüfen des PICK-IT-Modus und das Senden des Bildverarbeitungs- und Produkt-Jobmodells.
+
+[Abbildung: Bildschirm des Roboterprogramms]
+
+Von links: Einstellungsbildschirme für den Empfang von Status und Daten der Bilderkennung und für das Einstellen des Offsets der Warteposition vor dem Greifen.
+
+### 3.6 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/3d_vision_pickit).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/modbus_client_interrupt
+Modbus Client(Interrupt)
+
+# Modbus Client(Interrupt)
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion verbindet das RB-System als Client in der Modbus-Kommunikation. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Write Single variable (einzelne Variable schreiben)
+
+[Abbildung]
+
+Diese Funktion schreibt über Modbus-Kommunikation Daten vom Typ Word in eine Adresse. Geben Sie als Übertragungswert eine Zahl oder einen Variablennamen ein.
+
+## 3. Read Single variable (einzelne Variable lesen)
+
+[Abbildung]
+
+Diese Funktion liest über Modbus-Kommunikation einen Wert vom Typ Word aus einer Adresse. Der gelesene Wert wird in der zugewiesenen Variablen gespeichert.
+
+## 4. Write Array (Array schreiben)
+
+[Abbildung]
+
+Diese Funktion schreibt über Modbus-Kommunikation Word-Daten ab der Startadresse in die angegebene Anzahl von Adressen.
+
+Unter „Array Name“ muss dabei ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+## 5. Read Array (Array lesen)
+
+[Abbildung]
+
+Diese Funktion liest über Modbus-Kommunikation Daten ab der Startadresse aus der angegebenen Anzahl von Adressen.
+
+Unter „Array Name“ muss dabei ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/omron_plc_fins_protocol
+OMRON PLC(FINS Protocol)
+
+# OMRON PLC(FINS Protocol)
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion stellt die Kommunikation zwischen der OMRON-SPS und dem RB-System her. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Write Single variable (einzelne Variable schreiben)
+
+[Abbildung]
+
+Schreibt einen Wert in eine Adresse der SPS. Geben Sie als Übertragungswert eine Zahl oder einen Variablennamen ein.
+
+## 3. Read Single variable (einzelne Variable lesen)
+
+[Abbildung]
+
+Liest den Wert einer Adresse der SPS. Der gelesene Wert wird in der angegebenen Variablen (Variable) gespeichert.
+
+## 4. Write Array (Array schreiben)
+
+[Abbildung]
+
+Schreibt Zahlen ab der Startadresse der SPS in die angegebene Anzahl von Adressen.
+
+Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+## 5. Read Array (Array lesen)
+
+[Abbildung]
+
+Liest Daten ab der Startadresse der SPS aus der angegebenen Anzahl von Adressen.
+
+Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/siemens_plc_s7_protocol
+Siemens PLC(S7 Protocol)
+
+# Siemens PLC(S7 Protocol)
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion stellt die Kommunikation zwischen der Siemens-SPS und dem RB-System her. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Write Single variable (einzelne Variable schreiben)
+
+[Abbildung]
+
+Schreibt einen Wert in eine Adresse der SPS. Geben Sie als Übertragungswert eine Zahl oder einen Variablennamen ein.
+
+## 3. Read Single variable (einzelne Variable lesen)
+
+[Abbildung]
+
+Liest den Wert einer Adresse der SPS. Der gelesene Wert wird in der angegebenen Variablen (Variable) gespeichert.
+
+## 4. Write Array (Array schreiben)
+
+[Abbildung]
+
+Schreibt Zahlen ab der Startadresse der SPS in die angegebene Anzahl von Adressen.
+
+Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+## 5. Read Array (Array lesen)
+
+[Abbildung]
+
+Liest Daten ab der Startadresse der SPS aus der angegebenen Anzahl von Adressen.
+
+Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/onrobot_eye
+OnRobot Eye
+
+# OnRobot Eye
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion stellt die Kommunikation zwischen dem OnRobot Eye und dem RB-System her. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Send Command (Befehl senden)
+
+[Abbildung]
+
+Sie können Befehle an das OnRobot Eye senden. Dabei lässt sich ein Zeitlimit für die Kommunikation einstellen.
+
+## 3. Detect Object (Objekt erkennen)
+
+[Abbildung]
+
+[Abbildung]
+
+Führt die eingestellte Aufgabe aus. Die Aufgabennummer des OnRobot Eye muss vorab eingerichtet sein.
+
+Die mit dieser Funktion gewonnenen Daten können Sie verwenden, indem Sie auf der Tastatur als Eigenschaft Devices wählen und den Eintrag aus der Liste auswählen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/example_2013_how_to_read_csv_file
+Beispiel 2013. CSV-Datei lesen
+
+# Beispiel 2013. CSV-Datei lesen
+
+**Verwendete Funktionen:** Make › Interface › Device Type(CSV File)
+
+## 1. Einzelheiten
+
+### 1.1 Speicherort der CSV-Datei
+
+Speicherort der CSV-Datei: Galaxy › Android › data › com.rainbow.cobot › files › work
+
+[Abbildung: Einstellungsbildschirm]
+
+VORSICHT
+
+Die CSV-Datei muss sich im Ordner work befinden.
+
+### 1.2 Zahlen lesen: Read Variable
+
+Make › Interface › Device Type(CSV File) › Function(Read Variable)
+
+[Abbildung: Bildschirm CSV File – Read Variable]
+
+- Geben Sie unter File Name den Namen der CSV-Datei ein. (Bsp.: "csv_file")
+- Geben Sie mit Row (Zeile) und Column (Spalte) die zu lesende Zelle an. Die Zeilen- und Spaltennummern beginnen bei 0.
+- Geben Sie unter Variable name to store die Variable (var_csv) an, in der der Wert gespeichert wird.
+
+[Abbildung: Bildschirm CSV File – Read Variable]
+
+### 1.3 Zeichenketten lesen: Read String
+
+Make › Interface › Device Type(CSV File) › Function(String Variable)
+
+[Abbildung: Bildschirm CSV File – Read String]
+
+[Abbildung: Bildschirm CSV File – Read String]
+
+Beispiel 2013
+
+## 2. Schritt für Schritt: Roboter mit Werten aus einer CSV-Datei bewegen
+
+Teilen Sie die oben gelesene Zeichenkette in 6 Gelenkwerte auf und bewegen Sie damit den Roboter.
+
+[Abbildung: Beispielbildschirm]
+
+Lesen Sie die in einer Zelle der CSV-Datei gespeicherte Zeichenkette in str_csv ein, teilen Sie sie mit dem Skript str_parse(str_csv, "S", "E", ",") in das Array arr_csv auf und verwenden Sie dieses als Gelenkwerte von Move J.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_read_csv_file).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/example_5013_3d_vision_mech_mind
+Beispiel 5013. 3D Vision (Mech Mind)
+
+# Beispiel 5013. 3D Vision (Mech Mind)
+
+**Verwendete Funktionen:** Interface (MechMind 3D)
+
+## 1. Einzelheiten
+
+### 1.1 Systemübersicht
+
+[Abbildung: Bildschirm der Systemübersicht]
+
+- **System zum Greifen von Produkten mit Mech-Mind**: Dieses System erkennt und greift Produkte mit einer Mech-Mind-3D-Kamera, die direkt am Endeffektor des Roboters montiert ist.
+- **TCP-basierter Datenaustausch**: Der Datenaustausch zwischen Roboter und Bildverarbeitungssystem beruht auf dem Standard-Kommunikationsprotokoll TCP.
+- **Eye-in-Hand-Kalibrierung**: In der Eye-in-Hand-Konfiguration werden Roboterkoordinatensystem und Kamerakoordinatensystem mit einer Kalibrierplatte aufeinander abgeglichen. Das gewährleistet eine hohe Genauigkeit.
+
+### 1.2 Hardwareeinstellungen
+
+| Hardwarekomponenten | Softwarekomponenten |
+|---|---|
+| Kalibrierplatte (CGB-020) | Mech-Eye-Viewer |
+| Mech-Eye (Nano-GL) | Mech-Vision |
+
+[Abbildung: Bildschirm der Hardwareeinstellungen]
+
+| Gerät | IP-Adresse | Subnetzmaske |
+|---|---|---|
+| Roboter | 192.168.1.a | 255.255.255.0 |
+| PC (Mech-Eye-Viewer, Mech-Vision, Anschluss: A) | 192.168.1.b | 255.255.255.0 |
+| Mech-Eye mini-GL | 192.168.1.c | 255.255.255.0 |
+
+[Abbildung: Bildschirm der Hardwareeinstellungen]
+
+### 1.3 Grundeinstellungen des Bildverarbeitungsprogramms (Mech-Eye)
+
+[Abbildung: Bildschirm der Grundeinstellungen des Bildverarbeitungsprogramms (Mech-Eye)]
+
+1. Starten Sie „Mech-Eye“ und richten Sie die Kamera ein.
+2. Bewegen Sie den Mauszeiger über diesen Bereich.
+3. Klicken Sie auf die Schaltfläche für die Einstellungen (⚙).
+4. Stellen Sie die IP ein.
+5. Klicken Sie auf die Schaltfläche „Apply“.
+6. Klicken Sie auf die Schaltfläche „Connect“.
+
+[Abbildung: Bildschirm der Grundeinstellungen des Bildverarbeitungsprogramms (Mech-Eye)]
+
+7. Klicken Sie auf die Schaltfläche mit der Kamera (📷).
+8. Stellen Sie die Parameter passend zum Objekt ein.
+9. Klicken Sie auf die Schaltfläche „+“.
+10. Legen Sie den Parameternamen fest.
+11. Klicken Sie auf die Schaltfläche „Current“.
+12. Klicken Sie auf die Schaltfläche „Create“.
+
+### 1.4 Kalibriereinstellungen (Mech-Vision)
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+1. Starten Sie „Mech-Vision“ und richten Sie die Kalibrierung ein.
+2. Klicken Sie auf die Schaltfläche „Camera Calibration“.
+3. Klicken Sie auf die Schaltfläche „I've finished all checks“.
+4. Wählen Sie das Optionsfeld „New calibration“.
+5. Klicken Sie auf die Schaltfläche „Next“.
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+6. Wählen Sie „Hand-eye calibration for custom robot“.
+7. Wählen Sie „Z->Y'->X'' (ZYX_ROTATED)“.
+8. Wählen Sie das Optionsfeld „Right-handed“.
+9. Klicken Sie auf die Schaltfläche „Next“.
+10. Wählen Sie das Optionsfeld „6-axis robot“.
+11. Klicken Sie auf die Schaltfläche „Next“.
+12. Wählen Sie das Verfahren Eye to hand oder Eye in hand. Wählen Sie hier „Eye in hand“.
+13. Klicken Sie auf die Schaltfläche „Next“.
+14. Wählen Sie das Optionsfeld „Multiple random calibration board poses (Recommended for 6-axis or 4-axis robots.)“.
+15. Klicken Sie auf die Schaltfläche „Calibrate“.
+
+**Kalibrierung ausführen**
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+1. Klicken Sie auf die Schaltfläche zum Verbinden (🔗), um die Verbindung zur Kamera herzustellen.
+2. Klicken Sie auf die Schaltfläche „Next“.
+3. Wählen Sie die Nummer, die der verwendeten Kalibrierplatte entspricht.
+4. Klicken Sie auf die Schaltfläche „Capture continually“. Wenn sich die Kalibrierplatte innerhalb des roten Rahmens befindet, klicken Sie auf die Schaltfläche „Stop capturing and detect position“.
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+5. Prüfen Sie mit der Schaltfläche „Check intrinsic parameters“, ob die Platte richtig erkannt wird.
+6. Bei erfolgreicher Erkennung erscheint eine Meldung.
+7. Klicken Sie auf die Schaltfläche „Next“.
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+8. Klicken Sie auf die Schaltfläche „Add images and record flange poses“, um die aktuellen Roboterkoordinaten mit den Kamerakoordinaten abzugleichen.
+9. Geben Sie die aktuelle Pose ein.
+10. Klicken Sie auf die Schaltfläche „OK“.
+
+VORSICHT
+
+Der Drehwinkel muss auf z->y'->z'' eingestellt sein.
+
+[Abbildung: Bildschirm der Kalibriereinstellungen (Mech-Vision)]
+
+11. Wiederholen Sie Drehungen und lineare Bewegungen, bis die Mindestbedingungen erfüllt sind.
+12. Klicken Sie auf die Schaltfläche „Next“.
+13. Prüfen Sie, ob die Kalibrierung genau ist.
+14. Klicken Sie auf die Schaltfläche „Save“.
+
+### 1.5 Einstellungen der Lösung im Bildverarbeitungsprogramm
+
+[Abbildung: Bildschirm der Einstellungen der Lösung im Bildverarbeitungsprogramm]
+
+1. Kehren Sie zum Bildschirm von Mech-Vision zurück.
+2. Klicken Sie auf den Schritt „Capture Images from Camera“.
+3. Klicken Sie auf die Schaltfläche „Select camera“.
+4. Klicken Sie auf die Schaltfläche zum Verbinden (🔗), um die Verbindung zur Kamera herzustellen.
+5. Klicken Sie auf die Schaltfläche „OK“.
+6. Wählen Sie die zuvor erstellte Kalibrierung.
+7. Wählen Sie die zuvor erstellten Kameraparameter.
+
+[Abbildung: Bildschirm der Einstellungen der Lösung im Bildverarbeitungsprogramm]
+
+8. Richten Sie die Verbindung zwischen dem Roboter und dem Mech-Mind-Server ein. Klicken Sie zunächst auf die Schaltfläche „Robot and Communication“.
+9. Klicken Sie auf die Schaltfläche „Robot Communication Configuration“.
+10. Wählen Sie „Custom robot“.
+11. Wählen Sie „Z->Y'->X'' (ZYX_ROTATED)“.
+12. Wählen Sie das Optionsfeld „Right-handed“.
+13. Klicken Sie auf die Schaltfläche „Next“.
+14. Wählen Sie „Standard Interface“.
+15. Wählen Sie „TCP Server“ und „ASCII“.
+16. Stellen Sie die Portnummer des Mech-Mind-Servers ein.
+17. Klicken Sie auf die Schaltfläche „Apply“.
+
+Beispiel 5013
+
+## 2. Schritt für Schritt: Vom Bildverarbeitungssystem gefundenes Teil greifen
+
+Erstellen Sie nach den Einstellungen der Bildverarbeitung das Roboterprogramm. Stellen Sie mit Interface die Verbindung zu Mech-Vision her, fordern Sie eine Bildaufnahme an, fahren Sie zur zurückgegebenen Position und greifen Sie das Produkt.
+
+### 2.1 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+1. Starten Sie zuerst RB UI.
+2. Klicken Sie auf die Schaltfläche zum Erweitern der Symbole.
+3. Klicken Sie auf das Symbol „Interface“.
+4. Klicken Sie auf den erstellten Block „Interface“.
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- **Mit Mech-Vision verbinden**: Wählen Sie unter Function „Connection Configure“ und geben Sie die in Mech-Vision eingestellte IP-Adresse und Portnummer ein.
+
+- **Befehle an Mech-Vision senden**: Wählen Sie unter Function „Send Command“.
+
+- Command: Wählen Sie den an Mech-Vision zu sendenden Befehl. (Bsp.: Detect & Get Result (100))
+
+- Communication Time out (sec): Fügt eine Verzögerungszeit für die Kommunikation hinzu.
+
+- Project ID: Legt die Projekt-ID fest.
+
+- Recipe ID: Ändert die Rezept-ID des Projekts. (Wenn kein Rezept vorhanden ist, behalten Sie den Standardwert 0 bei.)
+
+- Die MechMind-Ergebnisse werden in MECHMIND_STATUS (Variable) und MECHMIND_POS (Punkt) gespeichert.
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- **Interface (Connection Configure)**: Stellt die Verbindung zu Mech-Vision her.
+- **Interface (Send Command, Detect & Get Result (100))**: Sendet einen Befehl an Mech-Vision.
+- **If → MECHMIND_STATUS**: Prüft, ob Mech-Vision das Objekt normal erkennt. (Statusinformation von Mech-Vision: MECHMIND_STATUS)
+- **Move L (Punkt auf Basis von MECHMIND_POS)**: Übernimmt die Position des erkannten Objekts und führt Pick & Place aus. (Zurückgegebene Positionsinformation: MECHMIND_POS)
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/3d_vision_mechmind).

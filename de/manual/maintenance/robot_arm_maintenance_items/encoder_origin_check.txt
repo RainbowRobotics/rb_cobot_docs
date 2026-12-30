@@ -1,0 +1,26 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/maintenance/robot_arm_maintenance_items/encoder_origin_check
+
+# Prüfung des Encoder-Nullpunkts des Roboterarms
+
+## 1. Zweck
+
+- Prüfen Sie, ob der Nullpunkt des Roboterarms verschoben ist, damit die ursprüngliche Lage wiederhergestellt werden kann.
+
+## 2. Prüfverfahren
+
+- Fahren Sie den Roboter wie in den folgenden Bildern gezeigt in die Nullstellung und prüfen Sie, ob eine Achse nicht richtig ausgerichtet ist.
+
+[Abbildung: UI-Bildschirm in der Nullpose, alle Gelenke auf 0 Grad]
+[Abbildung: Rot eingekreiste Nullpunktmarkierung eines Gelenks]
+
+## 3. Prüfintervall
+
+- 12 Monate / bei Auftreten eines Problems
+
+## 4. Fehlerbehebung und Maßnahmen
+
+- Aktivieren Sie „Set-up – Utility – Joint Maintenance/Recovery“, lösen Sie die Bremse der falsch ausgerichteten Achse und richten Sie die Achse auf den Nullpunkt aus. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/log_utility_items/utility))
+
+[Abbildung: Bereich Joint Maintenance/Recovery im Menü Utility von Setup]
+
+- Initialisieren Sie nach dem Ausrichten auf den Nullpunkt den Encoder mit der Funktion Reset. Führen Sie die Initialisierung für jede Achse zweimal durch und starten Sie dann die Steuerbox neu.

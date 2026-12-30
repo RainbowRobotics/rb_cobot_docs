@@ -1,0 +1,101 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/data_structure_items/header_time_joint_and_tcp
+
+# Header, Zeit, Gelenke und TCP
+
+## 11.2.1 char header[4]
+
+Header dieser Datenstruktur
+
+```C++
+header[0] = 0x24
+header[1] = size & 0xFF
+header[2] = (size >> 8) & 0xFF
+header[3] = 0x03; // Typ dieser Daten
+```
+
+## 11.2.2 float time
+
+Basis-Timer (Einheit: Sekunde)
+
+## 11.2.3 float jnt_ref[6]
+
+Sollwinkel der einzelnen Gelenke. (Einheit: Grad)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.4 float jnt_ang[6]
+
+Tatsächlicher (vom Encoder gemessener) Winkel der einzelnen Gelenke. (Einheit: Grad)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.5 float jnt_cur[6]
+
+Gemessener Strom der einzelnen Gelenke. (Einheit: Ampere)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.6 float tcp_ref[6]
+
+TCP-Pose, berechnet aus den Sollwinkeln der Gelenke (Einheit: mm und Grad)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+## 11.2.7 float tcp_pos[6]
+
+TCP-Pose, berechnet aus den Encoder-Winkeln der Gelenke (Einheit: mm und Grad)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+>
+> - Derzeit wird der Wert mit dem Sollwert überschrieben übertragen.

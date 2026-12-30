@@ -1,0 +1,1057 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_communication
+11.1 Basic Socket Communication
+
+# Socket Communication Basic Usage Guide v2.0
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_communication_items/basic_concept_description
+11.1.1 Basic Concept Description
+
+# Basic Concept Description
+
+There are two main methods for application development using TCP/IP socket communication provided by Rainbow Robotics.
+
+## 1. Data Exchange based on General TCP communication
+
+- The Rainbow Robotics system can be either a server or a client of TCP/IP.
+- This is a method of sending and receiving only valid data (numbers, arrays, character strings, etc.) with the other PC/system.
+- The user configures the program using the UI program of Rainbow Robotics.
+- If specific data is sent from the other party's PC/system, it is possible to perform an action/program using that data.
+
+[Figure]
+
+## 2. Robot control via External Script command
+
+- Rainbow Robotics system acts as a server for TCP/IP. (using ports 5000/5001)
+- Rather than using Rainbow Robotics' UI program, it is a way for users to create their own operating programs in their preferred development language.
+- In accordance with the dedicated script grammar stipulated by Rainbow Robotics, the user just needs to send a string.
+- User development language is irrelevant. (Java, C++, Python, etc.)
+- All user need to do is to send the script string that conforms to the RB grammar. (to the specified port.)
+
+[Figure]
+
+For TCP/IP socket communication, the IP address of the Rainbow Robotics control box must be set in advance.
+
+IP address and Netmask can be set through UI Program.
+
+It can be set and checked in the ‘System’ menu of the ‘Setup’ page.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_communication_items/method_1_data_exchange_based_on_general_tcp
+11.1.2 [Method 1] Data Exchange Based on General TCP Communication
+
+# [Method 1] Data Exchange Based on General TCP Communication
+
+[Figure]
+
+- RB system can be either a server or a client of TCP/IP.
+- If RB system is the server, the user system is the client and if the RB system is a client, user can make user’s system act as a server.
+
+User can choose which one to use as a server according to user’s convenience.
+- This is a method of sending and receiving only valid data (numbers, arrays, character strings, etc.) with the other party's PC/system.
+- User configures the robot program using RB's UI program.
+- If the other party's PC/system sends specific data, the operation/program can be executed using that data.
+- The format of data exchanged is basically Ascii String.
+- Both systems send and receive data in the form of strings. If necessary, string functions can be utilized to convert a string data into a number or an array, etc.
+- IP addresses of both systems are configurable by the user.
+- For communication ports, all numbers are available except for reserved port numbers (ports less than 1000, 2000, 2001, 5000, 5001).
+
+The example below is a simple example of robot program configuration when [**Method 1**] is used.
+
+This guide does not separately explain the examples below and the functions used in the examples.
+
+For a description of each function and various examples, refer to the separate ‘Socket Communication Example Document’.
+
+[Figure]
+
+[ Example: when using the RB system as a TCP client ]
+
+[Figure]
+
+[ Example: when using the RB system as a TCP server ]
+
+## 1. Details
+
+### 1.1 A look at the Socket function
+
+The [Socket] function is used to exchange data with another system over TCP/IP communication.
+
+The robot control box can operate as a server or a client in socket communication.
+
+The [Socket] icon is shown below.
+
+[Figure: Socket icon]
+
+Click the icon to insert the [Socket] function in the program tree as shown below.
+
+[Figure: Socket command inserted in the program tree]
+
+The [Socket] function has the following sub-options. You can use five socket handlers (0 ~ 4), which manage different connections.
+
+- Open
+- Close
+- Read String
+- Send String
+- Read ASCII Variable
+- Read ASCII Array
+
+### 1.2 Sub-options of Socket
+
+**Open**
+
+Opens the selected socket handler (0 ~ 4) and connects to the other server.
+
+To use this option, you must set the IP address and port number of the server you want to connect to.
+
+[Figure: Socket settings window with Type set to Open]
+
+If you enter 0.0.0.0 as the IP address, the socket handler operates as a socket **server** and opens a port with the number entered in Port.
+
+**Close**
+
+Ends communication with the other system and closes the socket handler.
+
+[Figure: Socket settings window with Type set to Close]
+
+**Read String**
+
+This function saves the ASCII string received through socket communication in the selected String variable.
+
+[Figure: Socket settings window with Type set to Read String]
+
+**Send String**
+
+This function sends the string you want to the other system through socket communication.
+
+You can type the string directly in the input box or send a predefined String variable.
+
+[Figure: Socket settings window with Type set to Send String]
+
+**Read ASCII Variable**
+
+If the string received through the socket is in number form, this function converts it to a number and saves it in the selected Variable.
+
+[Figure: Socket settings window with Type set to Read ASCII Variable]
+
+**Read ASCII Array**
+
+If the string received through the socket is in number array form, this function converts it to a number array and saves it in the selected Array variable.
+
+[Figure: Socket settings window with Type set to Read ASCII Array]
+
+### 1.3 Data format rules and system variables
+
+To use the Read ASCII Variable, ASCII Array and String options of [Socket], the data received from the other system must follow the format below.
+
+**Read ASCII Variable**
+
+If the received string consists of numbers only, you can read it with <Read ASCII Variable>.
+
+The converted number is saved in a **Variable**.
+
+- Ex) “123.456” => 123.456
+- Ex) “123.456s” : This string does not consist of numbers only, so it cannot be converted.
+
+**Read ASCII Array**
+
+If the received string is in number array form (“{#, #, #, #}”), you can read it as an array with <Read ASCII Array>. The converted number array is saved in an **Array** variable.
+
+- Ex) “{100, 200, 300}” => {100, 200, 300}
+- Ex) “{100, 200, 300s}” : This is not a pure number array form, so it cannot be converted.
+
+**System variables**
+
+RB Series provides default system variables for checking the socket status and the data coming in through the socket. The internal variables are listed below, and you can use them in Script Function or in functions that can access variables (Ex: If).
+
+- **SD_SOCK_IS_OPEN_#** (# is the socket number, 0 ~ 4)
+This variable stores whether the socket is open or connected to a server.
+After you open or connect a socket with <Socket-Open>, you can use ‘If (SD_SOCK_IS_OPEN_#)’ to check that the socket is connected (bound) normally.
+- **SD_SOCK_LAST_READ_#** (# is the socket number, 0 ~ 4)
+This variable stores the result of the last Read function, so you can check whether the Read function ran normally.
+For example, after using the ReadAsciiVariable option of the Socket function, you can use ‘If (SD_SOCK_LAST_READ_0)’ to check whether the last Read function ran normally. If no data was received from the server, the value of this variable is 0.
+
+Example 2001
+
+## 2. Try it: Exchange data as a client and as a server
+
+**Features used:** Socket, Script
+
+Create actual programs with the options and system variables explained above. First use the RB system as a client, then as a server.
+
+### 2.1 Use the RB system as a Socket Client
+
+**Create the program**
+
+[Figure: Client program that connects to a server and exchanges strings, with an explanation of each line]
+
+1. Connects to the server ‘192.168.200.50’ using port number 5555.
+2. Checks whether the socket is connected to the server normally. (True = connected, False = connection failed)
+3. Sends the string “Hello!!” to the server.
+4. Receives a string from the server, then saves it in the string variable **recv_str**.
+5. Checks that there is no problem with the reception, then shows the received string with the [Debug] function.
+The variable SD_SOCK_LAST_READ_# returns True if the Read function succeeds.
+
+**Set the socket commands**
+
+Set each socket command in the program as shown below.
+
+[Figure: Open, Send String and Read String commands of the program and their settings windows]
+
+**Run and check**
+
+[Figure: Video]
+
+### 2.2 Use the RB system as a Socket Server
+
+**Create the program**
+
+[Figure: Program that operates as a server and shows the received number, with an explanation of each line]
+
+1. If you enter 0.0.0.0 as the IP address, the RB system operates in server mode.
+2. In server mode, you can check whether a client is connected with the variable **SD_SOCK_IS_OPEN_#**.
+3. Sends the string “Hello client” to the client.
+4. Receives a number from the client, then saves it in the variable **recv_var**.
+5. Checks that there is no problem with the reception, then shows the received variable with the [Debug] function.
+The variable SD_SOCK_LAST_READ_# returns **True** if the Read function succeeds.
+
+**Set the socket commands**
+
+Set each socket command in the program as shown below.
+
+[Figure: Open, Send String and Read ASCII Variable commands of the program and their settings windows]
+
+**Run and check**
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_tcp_socket).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_communication_items/method_2_robot_control_via_external_script
+11.1.3 [Method 2] Robot Control via External Script Command
+
+# [Method 2] Robot Control via External Script Command
+
+[Figure]
+
+- RB system operates as a TCP/IP server. (Port 5000 & 5001)
+- Rather than using RB's UI program, it is a way for users to create their own operating programs in their preferred development language.
+- According to the dedicated script syntax stipulated by RB, users just need to send a string.
+- User’s development language is irrelevant. (JAVA, C#, C/C++, Python, etc.)
+- Regardless of the user's development language, just send a script string that matches the grammar. (to specific ports)
+- Port 5000 is used to send user commands to the RB system. (movement command, etc.)
+- Port 5001 is used to deliver the status information of the RB system to the user. (joint information, movement state information, etc.)
+
+[Figure]
+
+The external control script is described in [Appendix E External Script Control API](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/ext_script_api).
+There are two types of robot motion command script.
+
+- Descriptive script (described in [Appendix E External Script Control API](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/ext_script_api))
+- Function-type script (described in [12. RB/Ui Script](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script))
+
+It doesn't matter which type user use. Just send a command to port 5000.
+
+## 1. Example 1 - Move J
+
+The example below is an example of both descriptive and functional type for moving 6 joints to 0,45,90,0,90,0 degrees with Move J.
+
+### 1.1 Descriptive script Type:
+
+```
+“jointall 0.3, 0.1, 0, 45, 90, 0, 90, 0”
+```
+
+### 1.2 Functional-type script Type:
+
+```
+“move_j(jnt[0, 45, 90, 0, 90, 0], 60, 80)”
+```
+
+## 2. Example 2 - Move L
+
+The example below is an example of both descriptive and functional type for moving TCP to 100,200,300,0,90,0 with Move L.
+
+### 2.1 Descriptive script Type:
+
+```
+“movetcp 0.2, 0.1, 100, 200, 300, 0, 90, 0”
+```
+
+### 2.2 Functional-type script Type:
+
+```
+“move_l(pnt[100, 200, 300, 0, 90, 0], 100, 300)”
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_communication_items/etc
+11.1.4 ETC
+
+# ETC
+
+Rainbow Robotics provides an example program for 'External Control Script'.
+
+- The description of the example program is described in [Appendix E External Script Control API](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/ext_script_api).
+- Example programs are available in two languages. (C++ & C#)
+- The example program consists of C++ and C#, but as described above, the user-developed language is irrelevant.
+
+## 1. Example Program 1
+
+1. C++ Language
+
+2. Qt (IDE Program) 5.8 environment.
+- Get v5.8 from https://www.qt.io/
+
+## 2. Example Program 2
+
+1. C# Language
+2. Microsoft Visual Studio (VS) environment
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure
+11.2 Request Data Structure
+
+# Data Structure (reqdata) v6.10
+
+CAUTION
+
+- This document is a structure description of status data that can be acquired through port 5001.
+
+- The contents may be updated depending on the software version, and this document is based on version 4.3.1.
+
+```C++
+// --------------------------------------------------------------------
+// Based on Software Version 4.3.1
+// --------------------------------------------------------------------
+#define MAX_SHARED_DATA 145
+// --------------------------------------------------------------------
+
+typedef union{
+  struct{
+    char header[4];
+    // Byte count ~: 4
+    float time;
+    float jnt_ref[6];
+    float jnt_ang[6];
+    float jnt_cur[6];
+    // Byte count ~: 80
+    float tcp_ref[6];
+    float tcp_pos[6];
+    // Byte count ~: 128
+    float analog_in[4];
+    float analog_out[4];
+    int digital_in[16];
+    int digital_out[16];
+    // Byte count ~: 288
+    float jnt_temperature[6];
+    // Byte count ~: 312
+    int task_pc;
+    int task_repeat;
+    int task_run_id;
+    int task_run_num;
+    int task_run_time;
+    int task_state;
+    // Byte count ~: 336
+    float default_speed;
+    int robot_state;
+    int information_chunk_1;  // information bit combination
+    // Byte count ~: 348
+    float reserved_1[6];
+    int jnt_info[6];
+    // Byte count ~: 396
+    int collision_detect_onoff;
+    int is_freedrive_mode;
+    int real_vs_simulation_mode;
+    // Byte count ~: 408
+    int init_state_info;
+    int init_error;
+    // Byte count ~: 416
+    float tfb_analog_in[2];
+    int tfb_digital_in[2];
+    int tfb_digital_out[2];
+    float tfb_voltage_out;
+    // Byte count ~: 444
+
+    int op_stat_collision_occur;
+    int op_stat_sos_flag;
+    int op_stat_self_collision;
+    int op_stat_soft_estop_occur;
+    int op_stat_ems_flag;
+    // Byte count ~: 464
+    int information_chunk_2;
+    int information_chunk_3;
+    // Byte count ~: 472
+    int inbox_trap_flag[2];
+    int inbox_check_mode[2];
+    // Byte count ~: 488
+    float eft_fx;
+    float eft_fy;
+    float eft_fz;
+    float eft_mx;
+    float eft_my;
+    float eft_mz;
+    // Byte count ~: 512
+    int information_chunk_4;
+    // Byte count ~: 516
+    float extend_io1_analog_in[4];
+    float extend_io1_analog_out[4];
+    unsigned int extend_io1_digital_info;
+    // Byte count ~: 552
+    float aa_joint_ref[6];
+    // Byte count ~: 576
+    unsigned int safety_board_stat_info;
+    // Byte count ~: 580
+
+  }sdata;
+  float fdata[MAX_SHARED_DATA];
+  int idata[MAX_SHARED_DATA];
+}systemSTAT;
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/header_time_joint_and_tcp
+11.2.1~11.2.7 Header, Time, Joint and TCP
+
+# Header, Time, Joint and TCP
+
+## 11.2.1 char header[4]
+
+Header of this data structure
+
+```C++
+header[0] = 0x24
+header[1] = size & 0xFF
+header[2] = (size >> 8) & 0xFF
+header[3] = 0x03; // Type of this data
+```
+
+## 11.2.2 float time
+
+Basic Timer (unit: second)
+
+## 11.2.3 float jnt_ref[6]
+
+Reference angle of each joint. (unit: degree)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.4 float jnt_ang[6]
+
+Real-encoder (measured) angle of each joint. (unit: degree)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.5 float jnt_cur[6]
+
+Measured current of each joint. (unit: Ampere)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.6 float tcp_ref[6]
+
+TCP posture info based on reference-joint-angles (unit: mm & degree)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+## 11.2.7 float tcp_pos[6]
+
+TCP posture info based on encoder-joint-angles (unit: mm & degree)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+>
+> - It is being transmitted overwritten based on the current reference.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/control_box_i_o_and_temperature
+11.2.8~11.2.12 Control Box I/O and Temperature
+
+# Control Box I/O and Temperature
+
+## 11.2.8 float analog_in[4]
+
+Control box analog input measurement information of each channel (unit: Voltage)
+
+> Channel number: 0 ~ 3
+
+## 11.2.9 float analog_out[4]
+
+Control box analog output information of each channel (unit: Voltage)
+
+> Channel number: 0 ~ 3
+
+## 11.2.10 int digital_in[16]
+
+Control box digital input measurement information of each channel (value: 0 or 1)
+
+> Channel number: 0 ~ 15
+
+## 11.2.11 int digital_out[16]
+
+Control box digital output information of each channel (value: 0 or 1)
+
+> Channel number: 0 ~ 15
+
+## 11.2.12 float jnt_temperature[6]
+
+Measured temperature of each joint. (unit: celsius)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/task_and_robot_state
+11.2.13~11.2.21 Task and Robot State
+
+# Task and Robot State
+
+## 11.2.13 int task_pc **(Not for user)**
+
+Target program counter position during STEP function.
+
+## 11.2.14 int task_repeat **(Not for user)**
+
+Target program execution number in PLAY page.
+
+## 11.2.15 int task_run_id **(Not for user)**
+
+Running program counter position.
+
+## 11.2.16 int task_run_num **(Not for user)**
+
+Current program execution number in PLAY page.
+
+## 11.2.17 int task_run_time **(Not for user)**
+
+Time since the program started (unit: second)
+
+## 11.2.18 int task_state
+
+Basic state of ‘Program Execution’
+
+> 1 = Program not run / Idle
+
+> 3 = Program is running
+
+> 2 = Program is running + but ‘Paused’ state
+
+## 11.2.19 float default_speed
+
+Default speed multiplier value of robot motion (=speed bar in UI) (value: 0 ~ 1)
+
+## 11.2.20 int robot_state
+
+Move (motion) state
+
+```C++
+if (robot_state == 1) {
+  // no motion command, idle
+} else {
+  // robot motion command is executing
+}
+
+1 = No motion command / Idle
+3 = Executing motion command(s)
+5 = No motion (Move) command + but executing Conveyor or Force control mode
+60 + index = Under Move PB/ITPL/Pro command / index is passing waypoint number
+560 + index = Under MoveXB command / index is passing waypoint number
+```
+
+## 11.2.21 int information_chunk_1
+
+Information chunk to deliver various state information (power and others)
+
+It consists of a combination of bits.
+
+```C++
+(information_chunk_1 >> 0) & 0b01 = Control Box’s 48V input state
+(information_chunk_1 >> 1) & 0b01 = Control Box’s 48V output state
+(information_chunk_1 >> 2) & 0b01 = Control Box’s 24V input state
+(information_chunk_1 >> 3) & 0b01 = Control Box’s E-Stop state 1
+(information_chunk_1 >> 4) & 0b01 = Control Box’s User Switch state
+(information_chunk_1 >> 5) & 0b01 = Control Box’s E-Stop state 2
+(information_chunk_1 >> 6) & 0b01 = Whether DC power is applied to the robot arm
+(information_chunk_1 >> 7) & 0b01 = TFB’s Direct teaching button is pressed
+(information_chunk_1 >> 8) & 0b01 = Hand Controller Button A
+(information_chunk_1 >> 9) & 0b01 = Hand Controller Button B
+(information_chunk_1 >> 10) & 0b01 = Hand Controller Button C
+(information_chunk_1 >> 11) & 0b01 = Hand Controller Button D
+(information_chunk_1 >> 12) & 0b01 = Is SOS State
+(information_chunk_1 >> 13) & 0b01 = Is Lan2Can Connected
+(information_chunk_1 >> 14) & 0b01 = GP A Port
+(information_chunk_1 >> 15) & 0b01 = GP B Port
+(information_chunk_1 >> 16) & 0b111111 = Control Box CPU temperature x 0.5
+(information_chunk_1 >> 22) & 0b111111 = Control Box MotherBoard temperature x 0.5
+(information_chunk_1 >> 28) & 0b01 = Is ProfiNet Talking
+(information_chunk_1 >> 29) & 0b01 = Is EtherNet/IP Talking
+(information_chunk_1 >> 30) & 0b01 = Program Load state
+                                    (Whenever the Program load process is successful, 1 and 0 are continuously converted.)
+(information_chunk_1 >> 31) & 0b01 = Program Transmit state (via TCP/IP Tablet UI, not for user)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/joint_info_mode_and_initialization
+11.2.22~11.2.28 Joint Info, Mode and Initialization
+
+# Joint Info, Mode and Initialization
+
+## 11.2.22 float reserved_1[6]
+
+Reserved / Not used
+
+## 11.2.23 int jnt_info[6]
+
+Basic state of each joint.
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+Each int (4byte) consists of a combination of bits.
+
+```C++
+(jnt_info[#] >> 0) & 0b01 = Joint #’s FET state
+(jnt_info[#] >> 1) & 0b01 = Joint #’s RUN state
+(jnt_info[#] >> 2) & 0b01 = Joint #’s INIT state
+(jnt_info[#] >> 3) & 0b01 = Joint #’s MODE state
+(jnt_info[#] >> 4) & 0b01 = Joint #’s encoder state (Nonius err)
+(jnt_info[#] >> 5) & 0b01 = Joint #’s encoder state (LowBatt err)
+(jnt_info[#] >> 6) & 0b01 = Joint #’s encoder state (Calibration mode)
+(jnt_info[#] >> 7) & 0b01 = Joint #’s encoder state (Multi-turn err)
+
+(jnt_info[#] >> 8) & 0b01 = Joint #’s Error state (JAM err)
+(jnt_info[#] >> 9) & 0b01 = Joint #’s Error state (CUR err)
+(jnt_info[#] >> 10) & 0b01 = Joint #’s Error state (BIG err)
+(jnt_info[#] >> 11) & 0b01 = Joint #’s Error state (INP err)
+(jnt_info[#] >> 12) & 0b01 = Joint #’s Error state (FLT err)
+(jnt_info[#] >> 13) & 0b01 = Joint #’s Error state (TMP err)
+(jnt_info[#] >> 14) & 0b01 = Joint #’s Error state (PS1 err)
+(jnt_info[#] >> 15) & 0b01 = Joint #’s Error state (PS2 err)
+```
+
+**bits 16 ~ 31 are reserved.**
+
+Example :
+
+```
+In position control mode: RUN = 1 / MODE = 0
+In direct teaching (current control mode): RUN = 0 / MODE = 1
+```
+
+## 11.2.24 int collision_detect_onoff
+
+Out collision detection On/Off State
+
+> 0 = Off
+
+> 1 = On
+
+## 11.2.25 int is_free_drive_mode
+
+Free-drive (Gravity-compensation) On/Off State
+
+It consists of a combination of bits.
+
+```C++
+(is_free_drive_mode & 0b11) = Free Drive (Direct Teaching) On/Off 1 or 0
+```
+
+## 11.2.26 int real_vs_simulation_mode
+
+Mode of operation: Simulation mode=1 / Real Robot mode=0
+
+It consists of a combination of bits.
+
+```C++
+(real_vs_simulation_mode & 0b1111) = Real vs Simulation : Simulation = 1, Real Robot = 0
+```
+
+## 11.2.27 int init_state_info
+
+It consists of a combination of bits.
+
+(First 6 bits: init_state_info & 0b111111)
+
+Robot arm activation (Initialization) stage info (0 -> 6)
+
+> 0: default
+
+> 1: Power check
+
+> 2: Device check
+
+> 3: Servo Initialization check
+
+> 4: Parameter check
+
+> 5: Payload check
+
+> 6: Activation done
+
+## 11.2.28 int init_error **(Not for user)**
+
+Error code during the arm activation (return value for UI)
+
+It consists of a combination of bits.
+
+(First 12 bits: init_error & 0b111111111111)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/tool_flange_i_o
+11.2.29~11.2.32 Tool Flange I/O
+
+# Tool Flange I/O
+
+## 11.2.29 float tfb_analog_in[2]
+
+Robot-Tool-Flange analog input measurement information of each channel (unit: Voltage)
+
+> Channel number: 0 ~ 1
+
+## 11.2.30 int tfb_digital_in[2]
+
+Robot-Tool-Flange digital input measurement information of each channel (value: 0 or 1)
+
+Channel number: 0~1
+
+It consists of a combination of bits.
+
+```C++
+(tfb_digital_in[#] & 0b11) = Tool Flange Digital Input # Information
+```
+
+## 11.2.31 int tfb_digital_out[2]
+
+Robot-Tool-Flange digital output information of each channel (value: 0 or 1)
+
+Channel number: 0~1
+
+It consists of a combination of bits.
+
+```C++
+(tfb_digital_out[#] & 0b11) = Tool Flange Digital Output # Information
+```
+
+## 11.2.32 float tfb_voltage_out
+
+Robot-Tool-Flage output voltage level (unit: Voltage)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/stop_state_and_inbox
+11.2.33~11.2.41 Stop State and Inbox
+
+# Stop State and Inbox
+
+## 11.2.33 int op_stat_collisioin_occur
+
+Whether out-collision is detected (0 or 1)
+
+※ lower 2bits are valid
+
+## 11.2.34 int op_stat_sos_flag
+
+Robot Arm device error code during operation.
+
+> 0 = None
+
+> 1 = Encoder err (PVL)
+
+> 2 = CPU err
+
+> 3 = Big err
+
+> 4 = Input err
+
+> 5 = JAM err
+
+> 6 = Over current err
+
+> 7 = Position bound err
+
+> 8 = Mode err
+
+> 9 = Match err
+
+> 10 = Over current/Low voltage err
+
+> 11 = Temperature err
+
+> 12 = Speed over err
+
+※ lower 6bits are valid
+
+## 11.2.35 int op_stat_self_collision
+
+Whether self-collision is detected (0 or 1)
+
+It consists of a combination of bits.
+
+```C++
+(op_stat_self_collsion & 0b11) = Whether self-collision is detected (0 or 1)
+(op_stat_self_collsion>>2 & 0b11) = Last Out-collision State
+                                    1 : Out-Collision caused by motor torque
+                                    2 : Out-Collision caused by Accelerometer
+                                    3 : Out-Collision caused by Gyro sensor
+```
+
+**other 28 bits: control box time zone info
+
+## 11.2.36 int op_stat_soft_estop_occur
+
+Pause state flag (0 or 1)
+
+## 11.2.37 int op_stat_ems_flag
+
+Software (kinematics) emergency stop situation
+
+> 0 = None
+
+> 1 = Arm Stretch
+
+> 2 = Cartesian Limit
+
+> 3 = Joint Limit
+
+> 4 = Un-solvable
+
+※ lower 6bits are valid
+
+## 11.2.38 int information_chunk_2
+
+Information chunk to deliver various state information.
+
+It consists of a combination of bits.
+
+```C++
+(information_chunk_2 >> 0) & 0b11 = Config digital input 16 (0 or 1) (Not for user)
+(information_chunk_2 >> 2) & 0b1111111111111111 = Target welding voltage * 100
+(information_chunk_2 >> 18) & 0b11 = Is Under Robot Arm activating
+(information_chunk_2 >> 20) & 0b11 = PFL Mode
+(information_chunk_2 >> 22) & 0b11111111 = Robot Components Connection Ino
+```
+
+## 11.2.39 int information_chunk_3
+
+Information chunk to deliver various state information.
+
+It consists of a combination of bits.
+
+```C++
+(information_chunk_3 >> 0) & 0b11 = Config digital input 17 (0 or 1) (Not for user)
+(information_chunk_3 >> 2) & 0b1111111111111111 = TCP Speed(Velocity) * 10
+(information_chunk_3 >> 18) & 0b11 = Task Load Flag
+(information_chunk_3 >> 20) & 0b11 = LAN Cable Connection Info
+(information_chunk_3 >> 22) & 0b01 = is Safety EMS2 Pressed
+(information_chunk_3 >> 23) & 0b01 = is Safety PRS Pressed
+(information_chunk_3 >> 24) & 0b01 = is Safety HSS Pressed
+(information_chunk_3 >> 25) & 0b01 = is Safety SSS Pressed
+```
+
+## 11.2.40 int inbox_trap_flag[2]
+
+Whether or not detected by the Inbox # check-function. (\# = In Box number: 0 or 1)
+
+※ lower 4bits are valid
+
+## 11.2.41 int inbox_check_mode[2]
+
+Check-function mode of Inbox #. (\# = In Box number: 0 or 1)
+
+> 0 = None
+
+> 1 = Check Tool Flange center
+
+> 2 = Check TCP
+
+> 3 = Check Tool Box
+
+> 4 = Check all
+
+※ lower 4bits are valid
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/force_sensor_extended_i_o_and_safety_board
+11.2.42~11.2.48 Force Sensor, Extended I/O and Safety Board
+
+# Force Sensor, Extended I/O and Safety Board
+
+## 11.2.42 float eft_fx, eft_fy, eft_fz, eft_mx, eft_my, eft_mz
+
+External F/T (force/torque) sensor value
+
+> Fx, Fy, Fz (unit: N)
+
+> Mx, My, Mz (unit: Nm)
+
+## 11.2.43 int information_chunk_4
+
+Information chunk to deliver various state information.
+
+It consists of a combination of bits.
+
+```C++
+(information_chunk_4 >> 0) & 0b11 = No-Arc Function On/Off (0 or 1)
+(information_chunk_4 >> 2) & 0b111111 = Selected Tool List number
+(information_chunk_4 >> 8) & 0b11 = External Joint (External axis) Jog On/Off (0 or 1)
+(information_chunk_4 >> 10) & 0b01 = Tool Flange Digital Input 2
+(information_chunk_4 >> 11) & 0b01 = Tool Flange Digital Input 3
+(information_chunk_4 >> 12) & 0b01 = Tool Flange Digital Input 4
+(information_chunk_4 >> 13) & 0b01 = Tool Flange Digital Input 5
+(information_chunk_4 >> 14) & 0b01 = Arc Light On state (Not for user)
+(information_chunk_4 >> 15) & 0b1111111111111 = Target welding current * 10
+(information_chunk_4 >> 28) & 0b11 = Target welding voltage option (0 or 1)
+(information_chunk_4 >> 30) & 0b01 = Is Program intended stop
+(information_chunk_4 >> 31) & 0b01 = Is Home Posture
+```
+
+## 11.2.44 float extend_io1_analog_in[4]
+
+Extended I/O board analog input measurement information of each channel (unit: Voltage)
+
+> Channel number: 0 ~ 3
+
+## 11.2.45 float extend_io1_analog_out[4]
+
+Extended I/O board analog output information of each channel (unit: Voltage)
+
+> Channel number: 0 ~ 3
+
+## 11.2.46 unsigned int extend_io1_digital_info
+
+Extended I/O board digital input/output information
+
+It consists of a combination of bits.
+
+```C++
+(extend_io1_digital_info >> 0) & 0b01 = Extend I/O digital input # 0
+(extend_io1_digital_info >> 1) & 0b01 = Extend I/O digital input # 1
+.
+.
+(extend_io1_digital_info >> 15) & 0b01 = Extend I/O digital input # 15
+(extend_io1_digital_info >> 16) & 0b01 = Extend I/O digital output # 0
+(extend_io1_digital_info >> 17) & 0b01 = Extend I/O digital output # 1
+.
+.
+(extend_io1_digital_info >> 31) & 0b01 = Extend I/O digital input # 15
+```
+
+## 11.2.47 float aa_joint_ref[6]
+
+Reference angle of each external-joint (auxiliary joint). (unit: degree)
+
+> Channel number: 0 ~ 5
+
+## 11.2.48 unsigned int safety_board_stat_info **(Not for user)**
+
+Data chunk about the control box safety board
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_security
+11.3 Communication Port Security
+
+# Basic Guide to Communication Port Security v2.0
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_security_items/communication_ports_overview
+11.3.1 Communication Ports Overview
+
+# Communication Ports Overview
+
+The following network communication is provided in Rainbow Robotics' Robot-Control Box.
+
+-
+            Networks for robot control and data collection, etc.
+
+- Robot Control: Port number 5000
+
+- Robot Data/Status Acquisition: Port number 5001
+
+-
+            Network for industrial communication and general data transmission and reception
+
+- Modbus TCP: Port number 502
+
+- Mitsubishi MC Comm.: User defined port number
+
+- LS Elec. XGT Comm.: Port number 2004
+
+- OMRON FINS Comm.: User defined port number
+
+- SIEMENS S7 Comm.: Port number 102
+
+- HMI MemLink Comm.: User defined port number
+
+- General TCP/IP Comm.: User defined port number
+
+As mentioned above, ports 5000 and 5001 are _always_ open, and the rest of the data network ports are available only when the user explicitly configures/programs them.

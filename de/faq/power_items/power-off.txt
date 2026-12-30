@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-off
+
+# Stromversorgung schaltet sich während der Nutzung aus
+
+Die Stromversorgung schaltet sich während der Nutzung des Roboters plötzlich aus. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Was sich ausgeschaltet hat
+
+Sehen Sie nach, ob sich nur der Roboterarm oder auch das LCD der Steuerbox ausgeschaltet hat.
+
+[Abbildung: LCD-Anzeige. Zeile 1 zeigt den Systemstatus, Zeile 2 Bewegung und Status des Roboters.]
+
+### Wenn sich alles einschließlich des LCDs ausgeschaltet hat
+
+Die Stromzufuhr zur Steuerbox wurde möglicherweise unterbrochen.
+
+1. Prüfen Sie, ob das Netzkabel vollständig eingesteckt ist.
+
+[Abbildung: Richten Sie den Stecker des Netzkabels richtig aus und stecken Sie ihn vollständig ein.]
+
+2. Prüfen Sie, ob der Leitungsschutzschalter ausgelöst hat.
+
+3. Prüfen Sie, ob sich die Steuerbox ausschaltet, wenn eine andere Maschine am selben Stromkreis eingeschaltet wird.
+
+### Wenn sich nur der Roboterarm ausgeschaltet hat
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Fehlercode in der RB UI
+
+Prüfen Sie, welcher Fehlercode in der RB UI angezeigt wird.
+
+M0 meldet, dass sich die Stromversorgung des Roboterarms ausgeschaltet hat.
+
+### Wenn nur M0 oder kein Code angezeigt wurde
+
+Gehen Sie zu Prüfung 3.
+
+### Wenn A97 oder M58 angezeigt wurde
+
+Siehe [Netzteilfehler (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/smps-error).
+
+### Wenn ein JAM-, BIG- oder CUR-Fehler angezeigt wurde
+
+Siehe [Überstromfehler eines Gelenks (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/cur-error).
+
+### Wenn ein HCT-Fehler angezeigt wurde
+
+Siehe [Überhitzung der Steuerbox (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/hct-error).
+
+### Wenn ein anderer Code angezeigt wurde
+
+Siehe [Roboterarm lässt sich nicht aktivieren (A-Codes)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/no-activation).
+
+## Prüfung 3. Angeschlossener Not-Halt und Sicherheitseinrichtungen
+
+Prüfen Sie, ob an der Steuerbox ein Not-Halt-Schalter, eine Sicherheitseinrichtung oder ein externes Abschaltsignal angeschlossen ist.
+
+### Wenn ein Gerät angeschlossen ist
+
+Möglicherweise hat ein schlechter Kontakt an einem Schalter oder in der Verdrahtung die Stromversorgung unterbrochen.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist. Verwendet Ihre Anlage eine Sicherheitseinrichtung wie einen Türschalter, ersetzen Sie diese nicht durch eine Kurzschlussbrücke.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Prüfen Sie, ob die Schrauben der Sicherheitsklemmen fest angezogen sind, und prüfen Sie die Verdrahtung.
+
+[Abbildung: Beispiel für einen angeschlossenen Türschalter]
+
+3. Prüfen Sie, dass kein Schalterstecker locker und kein Kabel gebrochen ist.
+
+4. Ist einem Digitaleingang eine Abschaltfunktion zugewiesen, prüfen Sie, ob dieses Signal anliegt.
+
+Zugehörige Handbuchseiten: [Konfiguration der Sicherheitseingänge](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_safety_input)
+
+### Wenn kein Gerät angeschlossen ist
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Bewegung beim Ausschalten
+
+Prüfen Sie, ob das Ausschalten nur bei einer bestimmten Bewegung auftritt, zum Beispiel beim Schrauben, Andrücken oder beim Betrieb des Werkzeugs.
+
+### Wenn es nur bei einer bestimmten Bewegung auftritt
+
+Die Ursache ist möglicherweise der Stoß oder die Last dieser Bewegung.
+
+1. Verringern Sie Andruckkraft und Geschwindigkeit.
+2. Prüfen Sie, ob die Stromaufnahme des Werkzeugs innerhalb des Grenzwerts der Steuerbox liegt.
+3. Führen Sie dieselbe Bewegung zur Prüfung erneut aus.
+
+### Wenn es jederzeit auftreten kann
+
+Die Logs müssen überprüft werden.
+
+Logs werden mit der Zeit gelöscht. Senden Sie die Logs direkt nach dem Ausschalten und notieren Sie den Zeitpunkt. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#power-off-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

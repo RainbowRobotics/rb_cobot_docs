@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/grippers_and_sensors_items/dh_ag95_and_setech
+
+# DH AG95·SETECH
+
+## 12.8.24 gripper_dh_ag95_init(v)
+
+DH Robotics 사의 AG-95 그리퍼 초기화 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485 / 또는 USB
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_dh_ag95_init(1)  # 컨트롤 박스에 연결된 그리퍼 초기화
+```
+
+## 12.8.25 gripper_dh_ag95_gripforce(v, v)
+
+DH Robotics 사의 AG-95 그리퍼 안쪽 잡는 힘 제한 설정.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485 / 또는 USB
+
+v: 그리퍼 안쪽 물체를 잡는 힘을 제한합니다. (20 ~ 100 %)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_dh_ag95_gripforce(1, 30)
+# 컨트롤 박스에 연결된 그리퍼의 잡는 힘 제한을 30%로 설정합니다.
+```
+
+## 12.8.26 gripper_dh_ag95_openforce(v, v)
+
+DH Robotics 사의 AG-95 그리퍼 바깥쪽 펴는 힘 제한 설정.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485 / 또는 USB
+
+v: 그리퍼 바깥쪽 펴는 힘을 제한합니다. (20 ~ 100 %)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_dh_ag95_openforce(1, 70)
+# 컨트롤 박스에 연결된 그리퍼의 펴는 힘 제한을 70%로 설정합니다.
+```
+
+## 12.8.27 gripper_dh_ag95_go(v, v)
+
+DH Robotics 사의 AG-95 그리퍼 이동 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485 / 또는 USB
+
+v: 그리퍼의 이동 목표 위치를 설정합니다. (0 ~ 100 %)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_dh_ag95_go(1, 50)   # 컨트롤 박스에 연결된 그리퍼를 50% 위치로 보냅니다.
+```
+
+## 12.8.28 gripper_setech_cmd(v)
+
+Setech 사의 너트러너 장치 구동
+
+- Input :
+
+v: 명령어 번호
+
+- 0 = Stop
+- 1 = Reset
+- 2 = Quick Start
+- 3 = First stage
+- 4 = Second stage
+- 5 = Reverse
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_setech_cmd(#)
+```

@@ -1,0 +1,153 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_functions_items/speed_and_acceleration_settings
+
+# Geschwindigkeits- und Beschleunigungseinstellungen
+
+## 12.5.37 set_speed_multiply(v)
+
+Stellt den Faktor der Gesamtgeschwindigkeit ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Faktor **(0 ~ 2) (Standard: 1)**
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+var speed_override = 1.5
+set_speed_multiply(speed_override)  # Sollgeschwindigkeit = 1.5 x ursprüngliche Geschwindigkeit
+```
+
+## 12.5.38 set_acc_multiply(v)
+
+Stellt den Faktor der Gesamtbeschleunigung ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Faktor **(0 ~ 2) (Standard: 1)**
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+var acc_override = 0.5
+set_acc_multiply(acc_override)  # Sollbeschleunigung = 0.5 x ursprüngliche Beschleunigung
+```
+
+## 12.5.39 set_speed_acc_j(v, v)
+
+Stellt eine feste Gelenkgeschwindigkeit/-beschleunigung für Bewegungen der J-Serie (Move J, Move JB, Move JL) ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Geschwindigkeit (Einheit: 𝒅𝒆𝒈/𝒔)
+
+Bei negativer Eingabe wird die Geschwindigkeit nicht festgelegt.
+
+v: Beschleunigung (Einheit: 𝒅𝒆𝒈/𝒔𝟐)
+
+Bei negativer Eingabe wird die Beschleunigung nicht festgelegt.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_speed_acc_j(10, 3)  # Unabhängig von der für die einzelnen Move-Punkte eingestellten Geschwindigkeit/Beschleunigung
+                        # Geschwindigkeit auf 10 𝑑𝑒𝑔/𝑠 und Beschleunigung auf 3 𝑑𝑒𝑔/𝑠2 einstellen.
+
+set_speed_acc_j(-1, 5)  # Unabhängig von der für die einzelnen Move-Punkte eingestellten Beschleunigung
+                        # Beschleunigung auf 5𝑑𝑒𝑔/𝑠2 einstellen.
+```
+
+## 12.5.40 set_speed_acc_l(v, v)
+
+Stellt eine feste lineare Geschwindigkeit/Beschleunigung für Bewegungen der L-Serie (Move L, Move PB, Move LB, Move ITPL) ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+Bei negativer Eingabe wird die Geschwindigkeit nicht festgelegt.
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐)
+
+Bei negativer Eingabe wird die Beschleunigung nicht festgelegt.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_speed_acc_l(15, 5)  # Unabhängig von der für die einzelnen Move-Punkte eingestellten Geschwindigkeit/Beschleunigung
+                        # Geschwindigkeit auf 15 𝑚𝑚/𝑠 und Beschleunigung auf 5 𝑚𝑚/𝑠2 einstellen.
+
+set_speed_acc_l(5, -1)  # Unabhängig von der für die einzelnen Move-Punkte eingestellten Geschwindigkeit
+                        # Geschwindigkeit auf 5𝑚𝑚/𝑠 einstellen.
+```
+
+## 12.5.41 set_speed_bar(v)
+
+Stellt die Speed-Bar der Gesamtgeschwindigkeit ein (Speed-Bar unten in der UI).
+
+VORSICHT
+
+- Wird ein Programm auf der Seite Make der UI ausgeführt, ist diese Funktion bei eingeschaltetem Sicherheitsschieberegler nicht wirksam.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Gewünschte Position der Speed-Bar **(0 ~ 1)**
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_speed_bar(0.5)  # Speed-Bar auf 50% einstellen.
+```

@@ -1,0 +1,26 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/maintenance/robot_arm_maintenance_items/encoder_origin_check
+
+# Inspección del origen de los encoders del brazo robótico
+
+## 1. Objetivo del mantenimiento/inspección
+
+- Inspección para restablecer el origen inicial cuando el origen del brazo robótico se ha desviado
+
+## 2. Método de mantenimiento/inspección
+
+- Lleve el robot al origen, como en la siguiente foto, y compruebe si algún eje no coincide con el origen.
+
+[Figura: Inspección del origen de los encoders del brazo robótico]
+[Figura: Inspección del origen de los encoders del brazo robótico]
+
+## 3. Periodicidad del mantenimiento/inspección
+
+- 12 meses / cuando se produzca un problema
+
+## 4. Solución de problemas/medidas
+
+- Active “Set-up – Utility – Mantenimiento de articulaciones”, libere el freno del eje que no coincide con el origen y alinéelo. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/log_utility_items/utility))
+
+[Figura: Inspección del origen de los encoders del brazo robótico]
+
+- Después de alinear el origen, inicialice los encoders. Realice la inicialización 2 veces y, a continuación, reinicie la caja de control.

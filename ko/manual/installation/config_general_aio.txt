@@ -1,0 +1,17 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_general_aio
+
+# 범용 아날로그 I/O구성
+
+높은 신뢰성을 위하여 다음과 같은 방법을 권장합니다.
+
+- I/O에 가장 가까운 아날로그 GND를 사용합니다.
+- 장비 및 로봇 컨트롤 박스는 동일한 GND를 사용합니다. 아날로그 I/O는 로봇 컨트롤 박스에서 절연되지 않습니다.
+- 쉴드 또는 트위스트 페어 처리된 케이블을 사용합니다. Power(J12) 터미널의 GND 쉴드에 연결합니다.
+
+| 터미널 | 매개변수 | 최소 | 형식 | 최대 | 단위 |
+| 전압모드 입력 |
+| AIx - AG | 전압 | 0 | - | 10 | V |
+| AIx - AG | 분해능 | - | 16 | - | 비트 |
+| 전압모드 출력 |
+| AOx – AG | 전압 | 0 | - | 10 | V |
+| AOx – AG | 분해능 | - | 16 | - | 비트 |

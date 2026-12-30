@@ -1,0 +1,81 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/changing_move_function_commands
+
+# Move-Befehl ändern
+
+Wird die Funktion Move zum ersten Mal in einem Programm verwendet, sieht der Programmbaum wie unten gezeigt aus. Standardmäßig ist Move auf Move J eingestellt.
+
+[Abbildung]
+
+Klicken Sie auf Move J, um die Art des Move-Befehls zu ändern. Das folgende Popup erscheint.
+
+[Abbildung]
+
+Wählen Sie die gewünschte Bewegungsart und klicken Sie auf Close, um sie zu übernehmen.
+
+Unten ist ein Beispiel für ein Teach-Programm zu sehen.
+
+[Abbildung]
+
+| Move J, Move JB |
+| Der Arm bewegt sich in die Gelenkwinkelstellung, die in jedem Point gespeichert ist. Alle Winkel beziehen sich auf die Basisstellung. / ※ Da der Roboterarm aus sechs Gelenken besteht, bewegen Move J und Move JB alle sechs Gelenke entsprechend den Werten im jeweiligen Point. |
+| Move L, Move PB (früher Move LB), Move JL, Move ITPL, Move Pro |
+| Der Arm bewegt sich zu einer TCP-Zielposition, die in jedem Point absolut oder relativ gespeichert ist. Jeder Point legt eine Zielposition im kartesischen Koordinatensystem fest, die der TCP durchfährt. / ※ Da das kartesische Koordinatensystem aus sechs Werten (x, y, z, Rx, Ry, Rz) besteht, müssen alle sechs Werte als Unterelemente von Move L, Move PB, Move JL, Move ITPL und Move Pro festgelegt werden. |
+
+## 1. Einzelheiten
+
+### 1.1 Bewegung mit Finish At vorzeitig beenden
+
+Mit <Finish At> beenden Sie eine Bewegung bei einer bestimmten Bedingung, bevor der Bewegungsbefehl abgeschlossen ist.
+
+[Abbildung: Eingabefeld Finish at im Einstellungsfenster von Point]
+
+Unten in der Funktion [Point] befindet sich ein Eingabefeld für die Funktion <Finish At>.
+
+Bleibt dieses Feld leer, wird <Finish At> nicht verwendet. Wenn Sie eine Bedingung eingeben, ist <Finish At> aktiv.
+
+Ohne Finish At
+
+(Feld bleibt leer)
+
+Die Bewegung endet, wenn der Roboter den ursprünglich festgelegten Zielpunkt erreicht hat. Danach wird der nächste Befehl ausgeführt.
+
+[Abbildung: Bahn bis zum Zielpunkt]
+
+Mit Finish At
+
+(Bedingung ist eingegeben)
+
+Tritt die Finish-At-Bedingung ein, endet die Bewegung, auch wenn der Zielpunkt noch nicht erreicht ist, und der nächste Befehl wird ausgeführt.
+
+Tritt die Bedingung während der Bewegung nicht ein, wird der nächste Befehl nach dem normalen Erreichen des Zielpunkts ausgeführt.
+
+[Abbildung: Bahn, die wegen eines Ereignisses während der Bewegung endet]
+
+**<Finish at>**
+
+Geben Sie hier die Bedingung für <Finish At> ein.
+
+[Abbildung: Eingabefelder Finish at und Stopping time]
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+**<Stopping time>**
+
+Legt fest, in welcher Zeit die Bewegung beendet wird, wenn ein <Finish At>-Ereignis eintritt.
+
+Bei Eingabe von 0 Sekunden hält der Roboter zum Beispiel sofort an (abrupter Stopp).
+
+Beispiel 1007
+
+## 2. Schritt für Schritt: Bewegung bei Eingang eines Signals beenden
+
+Geben Sie die obige Bedingung in einem Point ein, führen Sie ihn aus und prüfen Sie, ob die Bewegung vor dem Zielpunkt endet.
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_finishat).

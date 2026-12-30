@@ -1,0 +1,190 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/coordinate_system_items/local_coordinate
+7.6.2 Lokales Koordinatensystem (Local)
+
+# Lokales Koordinatensystem (Local)
+
+Dieses Koordinatensystem ist fest mit dem TCP (Tool Center Point) des Roboters verbunden. Die Achsrichtungen ändern sich in Echtzeit durch Einstellen des TCP-Offsets oder Bewegen des TCP.
+
+Der Ursprung ist der TCP. Vom Ursprung aus zeigt die Richtung des Roboters in +Y-Richtung und die Richtung der Teach-Taste in +Z-Richtung.
+
+## 1. Einzelheiten
+
+### 1.1 Was ist ein Benutzerkoordinatensystem?
+
+[Abbildung: Bildschirm zum Bewegen des TCP bezogen auf das Benutzerkoordinatensystem in User jog]
+
+Die TCP-Position kann bezogen auf ein benutzerdefiniertes Koordinatensystem (User Coordinate) bewegt werden.
+
+Das Benutzerkoordinatensystem kann an die eigenen Einstellungen angepasst werden.
+
+Standardmäßig entspricht das Benutzerkoordinatensystem dem Basiskoordinatensystem des Roboters.
+
+[Abbildung: Bildschirm Coordinate in Setup]
+
+- Das Benutzerkoordinatensystem kann über das Menü Coordinate auf dem Bildschirm Setup oder mit der Funktion Setting auf dem Bildschirm Make eingestellt werden.
+- Es können bis zu drei Benutzerkoordinatensysteme eingestellt und verwendet werden.
+
+### 1.2 Im Setup einstellen
+
+**Set up - Coordinate**
+
+[Abbildung: Bildschirm Coordinate: ① aktuelle Einstellungen und ② Einstellungen ändern]
+
+- **①**: Zeigt die aktuell eingestellten Benutzerkoordinatensysteme.
+
+Diese Koordinaten beziehen sich auf das Basiskoordinatensystem des Herstellers.
+- **②**: Stellt ein Benutzerkoordinatensystem ein.
+
+Ein Benutzerkoordinatensystem kann mit dem Drei-Punkt-Verfahren (Method 1) oder über Position und Orientierung (Method 2) definiert werden.
+
+### 1.3 In einem Programm einstellen
+
+**Make – Setting – User Coordinate**
+
+[Abbildung: Fenster User Coordinate in Setting]
+
+Liegen die drei Punkte nah beieinander, summieren sich Fehler und das Benutzerkoordinatensystem wird nicht genau eingestellt.
+
+Für ein genaues Benutzerkoordinatensystem empfehlen wir, die drei Punkte möglichst weit voneinander entfernt zu wählen.
+
+Speichern Sie jeden Punkt mit der Schaltfläche 'Get'.
+
+[Abbildung: Vergleich von nah beieinander und weit auseinander liegenden Punkten]
+
+[Abbildung: Fenster Point mit dem Typ User Coordinate]
+
+Option User Coordinate von Point
+
+Drücken Sie die Schaltfläche Get, um die aktuelle Pose und Position des Roboters bezogen auf das gewählte Koordinatensystem zu übernehmen.
+
+Wählen Sie in diesem Auswahlfeld das als Referenz zu verwendende Benutzerkoordinatensystem.
+
+Die Option User Coordinate ähnelt Variable, ermöglicht aber das Festlegen von Zielpunkten bezogen auf ein vorab definiertes Benutzerkoordinatensystem. Auch Variablen können eingegeben werden.
+
+### 1.4 Merkmale von Shift 6D
+
+- Die Funktion **User Coordinate Shift 6D** **ändert** Position und Orientierung eines bestehenden Benutzerkoordinatensystems während des Programmlaufs **vorübergehend**.
+- Position (X, Y, Z) und Drehung (Rx, Ry, Rz) des Benutzerkoordinatensystems können bezogen auf das gewählte Referenzkoordinatensystem geändert werden.
+- Der Verschiebungswert gilt nur während des Programmlaufs. Bei Programmende wird das Benutzerkoordinatensystem auf die gespeicherten Werte **zurückgesetzt**.
+
+[Abbildung: Entlang der Z-Achse verschobene User Coordinate 0]
+
+Beispiel) User Coordinate 0 um **50 mm entlang der Z-Achse** des Basiskoordinatensystems verschieben.
+
+### 1.5 Shift 6D einstellen
+
+**Verwendete Funktionen:** set-User Coordinate Shift 6D
+
+[Abbildung: Symbol Set]
+
+Klicken Sie auf der Seite [Make] auf das Symbol [Set].
+
+Wählen Sie als Typ [User Coordinate Shift 6D].
+
+[Abbildung: Punkte 1 bis 3 im Fenster User Coordinate Shift 6D]
+
+1. Wählen Sie das Benutzerkoordinatensystem, das während des Programmlaufs verschoben werden soll.
+2. Wählen Sie das Referenzkoordinatensystem für die Verschiebung.
+3. Geben Sie die gewünschten Verschiebungswerte ein und drücken Sie zum Übernehmen die Schaltfläche [Set].
+
+### 1.6 Auto Alignment einstellen
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+1. Öffnen Sie Make › Setting.
+2. Wählen Sie User Coordinate Auto Alignment.
+3. Wählen Sie das einzustellende Koordinatensystem.
+4. Klicken Sie auf Activate.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+5. Klicken Sie auf die unten gezeigte Schaltfläche. Das gewählte Benutzerkoordinatensystem wird dann an das aktuelle TCP-Koordinatensystem angepasst.
+
+Beispiel 1015
+
+## 2. Schritt für Schritt: Bewegungen bezogen auf ein Benutzerkoordinatensystem
+
+Speichern Sie Punkte bezogen auf das oben eingestellte Benutzerkoordinatensystem, führen Sie das Programm aus und beobachten Sie, wie sich der Roboter bewegt.
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_coordinate).
+
+Beispiel 2018
+
+## 3. Schritt für Schritt: Ursprung eines Benutzerkoordinatensystems verschieben
+
+Ein Benutzerkoordinatensystem kann auf zwei Arten verschoben werden. Probieren Sie beide nacheinander aus: vorübergehend nur während des Programmlaufs und dauerhaft durch Eingabe von Werten in Setup.
+
+**Verwendete Funktionen:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 3.1 Vorübergehend verschieben: User Coordinate Shift
+
+[Abbildung: Bildschirm User Coordinate Shift (vorübergehend)]
+
+Diese Funktion verschiebt den Ursprung eines Benutzerkoordinatensystems vorübergehend.
+
+1. Wählen Sie die Nummer des zu verschiebenden Benutzerkoordinatensystems.
+2. Wählen Sie das Koordinatensystem, auf das sich die Verschiebung bezieht.
+3. Stellen Sie die Verschiebung ein.
+
+[Abbildung: Bildschirm User Coordinate Shift (vorübergehend)]
+
+Im Programm links im obigen Bild („my_project_250917“) verwenden das erste und das zweite Move L denselben Punkt. Nach dem roten Rahmen (User Coordinate Shift) ist User Coordinate 0 des zweiten Move L jedoch um +100 entlang der Z-Achse des Basiskoordinatensystems verschoben.
+
+[Abbildung: Video]
+
+### 3.2 Dauerhaft verschieben: Koordinatenwerte eingeben
+
+[Abbildung: Bildschirm User Coordinate Shift (dauerhaft)]
+
+Mit dieser Funktion geben Sie die Werte eines Benutzerkoordinatensystems direkt ein.
+
+Sie können also die gewünschten Werte festlegen, ohne das Benutzerkoordinatensystem zu teachen.
+
+Um zum Beispiel die bestehende User Coordinate 0 nur entlang der Y-Achse zu verschieben, geben Sie den gewünschten Y-Offset ein.
+
+Sie finden diese Funktion unter Set-up › Inbox/Frame › User Coordinate.
+
+[Abbildung: Bildschirm User Coordinate Shift (dauerhaft)]
+
+1. Wählen Sie Method 2.
+2. Wählen Sie das zu ändernde Benutzerkoordinatensystem.
+3. Geben Sie die einzustellenden Werte des Benutzerkoordinatensystems ein.
+
+Mit diesen Schritten geben Sie die Koordinatenwerte direkt ein, ohne das Benutzerkoordinatensystem zu teachen.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift).
+
+Beispiel 2024
+
+## 4. Schritt für Schritt: Um -100 mm in Z verschieben und dasselbe Quadrat zeichnen
+
+Wenn Sie das Benutzerkoordinatensystem mit den obigen Einstellungen verschieben, können Sie dieselbe Bewegung an einer anderen Position wiederholen, ohne die Punkte erneut zu teachen. Prüfen Sie dies mit einer quadratischen Bahn.
+
+### 4.1 Programm erstellen
+
+Erstellen Sie eine quadratische Bahn bezogen auf User Coordinate 0.
+
+Kopieren Sie dann dieselben Move-L-Befehle, fügen Sie sie ein und wenden Sie **User Coordinate Shift 6D** an. An einer **um -100 mm entlang der Z-Achse** des Benutzerkoordinatensystems **verschobenen** Position wird ein gleich großes Quadrat gezeichnet.
+
+[Abbildung: Programm mit der quadratischen Bahn (links) und Fenster Shift 6D mit -100 in ΔZ (rechts)]
+
+### 4.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d).
+
+Beispiel 3010
+
+## 5. Schritt für Schritt: Benutzerkoordinatensystem an den TCP anpassen
+
+Führen Sie das in den obigen Schritten eingerichtete Programm aus und prüfen Sie, ob das gewählte Benutzerkoordinatensystem an den aktuellen TCP angepasst wird.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_user_coord_auto_alignment).

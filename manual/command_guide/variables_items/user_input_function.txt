@@ -1,0 +1,104 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/variables_items/user_input_function
+
+# User Input Function
+
+[Figure]
+
+User input is used to change the value of a declared variable during program execution.
+
+As shown in the figure below, a variable is declared above the user input, and when user input is executed, a value is entered in the "Applied Value" field.
+
+At this point, if "Skip" is selected, the program continues without entering a value. If "Apply and Continue" is selected, the value entered in the "Applied Value" field is reflected in the variable, and the program proceeds.
+
+[Figure]
+
+## 1. Details
+
+### 1.1 Icon and options
+
+[Figure: Location of the User Input icon]
+[Figure: User Input window]
+
+- This function lets you select a button easily inside the Rainbow UI, without a separate external button.
+- The icon of this function is shown in the red box at the top.
+
+[Figure: User Input window]
+
+[Figure: Option list]
+
+[Figure: Variable Form list]
+
+- The options you can select are User Input and User Select.
+- Various variable forms are available, from Variable to the ROM form.
+
+Example 1027
+
+## 2. Try it: Act on the value the operator selects
+
+Create a program for choosing a fruit with the two options above. A different notice window appears depending on the number entered.
+
+### 2.1 Get a number typed in: User Input
+
+[Figure: Assign settings window that declares the variable fruit]
+
+1. First, declare the variable to use in User Input.
+
+[Figure: User Input icon]
+
+[Figure: User Input window with Variable Form and Variable Selection set]
+
+2. Set the option to User Input, then select the form and name of the variable declared above.
+
+[Figure: If condition settings window]
+[Figure: Alarm window]
+
+3. Use conditional statements to build the program so that the action for the number entered by the user runs.
+4. Ex) The program is written so that, for the declared variable fruit, entering 0 gives apple, 1 gives banana, 2 -> orange, 3 -> strawberry, 4 -> tomato and 5 -> watermelon.
+
+[Figure: Notice window for entering a number]
+
+5. When you run the program, a notice window appears in which the user can enter a number.
+6. When the user enters a number, the matching conditional statement runs.
+
+[Figure: orange notice window for the input value 2]
+
+7. If the user enters 2, the orange notice window for that value appears.
+
+### 2.2 Let the user choose from a list: User Select
+
+[Figure: Assign settings window that declares the variable fruit]
+
+1. First, declare the variable to use in User Select.
+
+[Figure: User Input icon]
+
+[Figure: Title, variable name and Comment settings window of User Select]
+
+2. Set the option to User Select, then enter the title of the notice window and select the name of the variable declared above.
+
+Then enter the Comment you want for each Select Number.
+
+[Figure: If condition settings window]
+[Figure: Alarm window]
+
+3. Use conditional statements to build the program so that the action for the number entered by the user runs.
+4. Ex) The program is written so that, for the declared variable fruit, entering 0 gives apple, 1 gives banana, 2 -> orange, 3 -> strawberry, 4 -> tomato and 5 -> watermelon.
+
+[Figure: Notice window for selecting an item]
+
+5. When you run the program, a notice window appears in which the user can choose.
+6. When the user enters a number, the matching conditional statement runs.
+
+[Figure: orange notice window for the selected value 2]
+
+7. When 2 is entered, the orange notice window for 2 appears.
+
+### 2.3 Run and check (User Input)
+
+[Figure: Example video]
+
+### 2.4 Run and check (User Select)
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_input).

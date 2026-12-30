@@ -1,0 +1,89 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/circular_moves
+
+# Movimientos circulares
+
+## 12.7.26 move_c_points(P, P, v, v, v, v=1)
+
+Esta función realiza un movimiento que traza un arco pasando por el punto intermedio y el de destino.
+
+- Entrada:
+
+P: postura del TCP en el punto intermedio
+
+P: postura del TCP en el punto de destino
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐)
+
+v: opciones de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+- 2 = Radial (gira el TCP según la rotación del círculo)
+- 3 = Smooth (similar a Intended, pero con un cambio de rotación suave)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,100,300,0,90,0}
+point my_point2 = {200,200,200,0,90,45}
+
+move_c_points(my_point, my_point2, 50, 10, 2)
+# Using ‘my_point1’ as a via-waypoint, it moves in an arc to ‘my_point2’.
+# Based on the center point of the rotation, the orientation of the TCP is changed together.
+```
+
+## 12.7.27 move_c_axis(P, v, v, v, v, v, v, v, v=1)
+
+Esta función realiza un movimiento en arco con la información del centro y del eje de rotación.
+
+- Entrada:
+
+P: centro de rotación **(unidad: mm)**
+
+v: componente x del vector del eje de rotación
+
+v: componente y del vector del eje de rotación
+
+v: componente z del vector del eje de rotación
+
+v: ángulo de rotación **(unidad: deg)**
+
+v: velocidad **(unidad: 𝒎𝒎/𝒔)**
+
+v: aceleración **(unidad: 𝒎𝒎/𝒔𝟐)**
+
+v: opciones de rotación
+
+- 0 = Intended **(gira igual que Constant, descrito a continuación)**
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+- 2 = Radial (gira el TCP según la rotación del círculo)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point = {200,200,200,0,0,0}
+
+move_c_axis(my_point, 1, 0, 0, 180, 50, 10, 2)
+# Rotate 180 degrees around the x-axis. Center of rotation is ‘my_point’.
+# Based on the center point of the rotation, the orientation of the TCP is changed together.
+```

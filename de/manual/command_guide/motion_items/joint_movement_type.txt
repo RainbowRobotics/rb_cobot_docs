@@ -1,0 +1,17 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/motion_items/joint_movement_type
+
+# Gelenkbewegungen (Joint)
+
+Gelenkbewegungsbefehle erzeugen eine Bewegung, indem der Winkel jedes einzelnen Gelenks (in Grad) festgelegt wird. Dazu gehören Move J und Move JB.
+
+- Move J (Move Joint):
+
+Bewegt jedes Gelenk auf den im Zielpunkt gespeicherten Winkel.
+
+Die Geschwindigkeit aller Gelenke wird an das Gelenk angepasst, das für die Bewegung am längsten braucht.
+
+- Move JB (Move Joint Blend):
+
+Der Arm bewegt sich von der Anfangsstellung aus nach der Methode von Move J ohne Halt fließend von Punkt zu Punkt.
+
+Move JB hat zwei Modi: zeitbasiertes und richtungsbasiertes Überschleifen (Blend).

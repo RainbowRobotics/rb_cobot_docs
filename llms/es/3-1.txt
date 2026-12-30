@@ -1,0 +1,350 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/introduction
+3.1 Introducción
+
+# Introducción
+
+Este capítulo presenta información de seguridad importante que los integradores de sistemas y los usuarios de los robots colaborativos RB Series deben leer y comprender antes de encender el robot.
+
+La RB Series ofrece diversas funciones de seguridad e interfaces para dispositivos de seguridad que permiten proteger a los usuarios y los equipos.
+
+Las funciones e interfaces de seguridad cumplen los requisitos de Category 3, Performance Level d (PL d), descritos en la norma ISO 13849-1, y de Hardware Fault Tolerance 1, Safety Integrity Level 2 (SIL 2), descritos en la norma IEC 62061.
+
+PRECAUCIÓN
+
+- El integrador del sistema debe realizar una evaluación de riesgos para cada instalación del robot y, según sus resultados, configurar el espacio de trabajo con las funciones de supervisión y las interfaces de seguridad.
+
+- Si se detecta un fallo en las funciones o interfaces de seguridad del robot, se inicia una parada Stop Category 0.
+
+- Algunos ejemplos de fallos son la rotura de un cable del circuito de parada de emergencia, el cableado incorrecto de un dispositivo de seguridad adicional o su cableado no redundante (véase el apartado 5 de este capítulo).
+
+- El integrador del sistema y el operador deben saber que el robot ejecuta internamente funciones de supervisión de seguridad. Durante el trabajo, estas funciones pueden detener el robot en el modo de parada especificado no solo cuando se accionan el interruptor de parada de emergencia o los dispositivos de parada de protección, sino también cuando se superan los límites físicos de posición, velocidad, cantidad de movimiento, etc., del brazo robótico (véase el apartado 3 de este capítulo).
+
+- El integrador del sistema y el operador deben tener en cuenta que transcurre un tiempo y se recorre una distancia hasta que el robot se detiene por los fallos y las funciones de supervisión de seguridad descritos anteriormente. El integrador del sistema debe realizar la evaluación de riesgos teniendo en cuenta la distancia y el tiempo de parada (véase el apartado 4 de este capítulo).
+
+- El integrador del sistema y el operador deben definir el rango de movimiento del robot teniendo en cuenta que existen funciones de supervisión de seguridad que limitan los movimientos de las articulaciones y del robot/TCP. El TCP es la posición resultante de sumar un offset al punto central del extremo del brazo robótico.
+
+ADVERTENCIA
+
+- El integrador del sistema debe realizar la evaluación de riesgos antes de encender el robot. Si se utiliza el robot o se especifican los parámetros de forma distinta a lo determinado en dicha evaluación, pueden existir riesgos que no se hayan reducido suficientemente.
+
+- Al cablear dispositivos de seguridad adicionales, la alimentación del robot y del panel de control debe estar completamente desconectada.
+
+- Al montar dispositivos de seguridad adicionales, deben tomarse medidas para que no presenten problemas mecánicos durante el uso.
+
+      Por ejemplo, si se utiliza una cortina fotoeléctrica, debe fijarse firmemente al suelo o a un soporte para evitar desplazamientos y vibraciones durante el funcionamiento del robot.
+
+- Todas las interfaces de las funciones de seguridad funcionan a 24V. Conectar dispositivos de otra tensión puede dañar los equipos o provocar un incendio.
+
+- Las señales de los dispositivos montados en la Tool Flange no están incluidas en las funciones de seguridad. No conecte dispositivos de seguridad al cable de la Tool Flange.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/stop_category
+3.2 Categorías de parada
+
+# Categorías de parada
+
+Mediante las funciones de seguridad, el robot inicia tres tipos de categorías de parada definidos en la norma IEC 60204-1.
+
+| Categoría / de parada | Descripción |
+| 0 / [STO] | El robot se detiene cortando de inmediato su alimentación. / * Puede producirse desgaste de los frenos de las articulaciones y acortarse la vida útil del robot. / Evite su uso salvo que sea inevitable. / ** Como la alimentación del robot queda cortada, hay que realizar la activación para volver a utilizarlo después de eliminar el peligro. |
+| 1 / [SS1] | Todas las articulaciones del robot se detienen con la máxima deceleración y, a continuación, se corta la alimentación. / * Como la alimentación del robot queda cortada, hay que realizar la activación para volver a utilizarlo después de eliminar el peligro. |
+| 2 / [SS2] | Todas las articulaciones del robot se detienen con la máxima deceleración y, a continuación, el robot entra en el estado SOS. / * SOS: el robot mantiene la posición actual, alimentado y activado; / si se detecta un cambio de posición, se inicia una parada Stop Category 0. / ** Como la alimentación no se corta, puede utilizarse de inmediato después de eliminar el peligro. |
+
+PRECAUCIÓN
+
+- Deben seleccionarse las categorías de parada adecuadas para la parada de emergencia y la parada de protección conforme a los apartados 5.5.2 y 5.5.3 de la norma ISO10218-1.
+
+- Para la parada de emergencia debe seleccionarse la categoría de parada 0 o 1.
+
+- Si se produce una parada de emergencia, es necesario realizar la activación.
+
+- Para la parada de protección, al menos una debe ser de categoría de parada 0 o 1.
+
+- Las paradas de protección adicionales pueden utilizar la categoría de parada 2.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/functional_safety
+3.3 Seguridad funcional
+
+# Seguridad funcional
+
+El fabricante recomienda que el lugar de instalación cumpla las siguientes condiciones. Las funciones de seguridad de los robots colaborativos RB Series se utilizan para reducir los riesgos del sistema robótico determinados en la evaluación de riesgos.
+
+Los parámetros de las funciones de seguridad vienen configurados de fábrica, y el integrador del sistema puede modificar algunos de ellos según la evaluación de riesgos. Los parámetros de posición y velocidad toman como referencia la Base del robot.
+
+A continuación se indican las especificaciones de las funciones de seguridad de la RB Series.
+
+|  | Función de seguridad | PL & Category |
+| Funciones de parada de seguridad | SF.1 STO (Safe Torque Off) | PL d, Category 3 |
+| SF.2 SS1 (Safe Stop 1) | PL d, Category 3 |
+| SF.3 SS2 (Safe Stop 2) | PL d, Category 3 |
+| Funciones de supervisión de seguridad | SF.4 SOS (Safe Operating Stop) | PL d, Category 3 |
+| SF.5 SLP (Safely-Limited Position) | PL d, Category 3 |
+| SF.6 SLS (Safely-Limited Speed) | PL d, Category 3 |
+| SF.7 SLA (Safely-Limited Acceleration) | PL d, Category 3 |
+| SF.8 SLI (Safely-Limited Increment) | PL d, Category 3 |
+| SF.9 SLT (Safely-Limited Torque) | PL d, Category 3 |
+| SF.10 RPL (Robot Position Limit) | PL d, Category 3 |
+| SF.11 TSL (TCP Speed Limit) | PL d, Category 3 |
+| SF.12 CBPL (Control Box Power Limit) | PL d, Category 3 |
+| Parada de emergencia | SF.13 EMS1 (Emergency Stop1) | PL d, Category 3 |
+| SF.14 EMS2 (Emergency Stop2) | PL d, Category 3 |
+| Parada de protección | SF.15 PRS (Protective Stop) | PL d, Category 3 |
+| SF.16 HSS (Hard Safeguard Stop) | PL d, Category 3 |
+| SF.17 SSS (Soft Safeguard Stop) | PL d, Category 3 |
+
+- **STO(Safe Torque Off)**: esta función evita que se suministre al motor la energía que genera fuerza. No se suministra al motor ninguna energía que pueda provocar su rotación. Esta subfunción de seguridad corresponde a una parada no controlada según la categoría de parada 0 de la norma IEC 60204-1.
+- **SS1(Safe Stop 1)**: esta función se define de una de las siguientes formas.
+
+a) SS1-d (parada segura 1 con control de deceleración): inicia y controla la deceleración del motor dentro de los límites seleccionados para detenerlo, y ejecuta la función STO cuando la velocidad del motor es inferior al límite especificado; o b) SS1-r (parada segura 1 con supervisión de rampa): inicia y supervisa la deceleración del motor dentro de los límites seleccionados para detenerlo, y ejecuta la función STO cuando la velocidad del motor es inferior al límite especificado; o
+c) SS1-t (parada segura 1 con control de tiempo): inicia la deceleración del motor y ejecuta la función STO tras un retardo específico de la aplicación. Esta subfunción de seguridad corresponde a una parada controlada según la categoría de parada 1 de la norma IEC 60204-1. Nuestro sistema utiliza SS1-t.
+- **SS2(Safe Stop 2)**: esta función se define de una de las siguientes formas. a) SS2-d (parada segura 2 con control de deceleración): inicia y controla la deceleración del motor dentro de los límites seleccionados para detenerlo, y ejecuta la función de parada operativa segura cuando la velocidad del motor es inferior al límite especificado. b) SS2-r (parada segura 2 con supervisión de rampa): inicia y supervisa la deceleración del motor dentro de los límites seleccionados para detenerlo, y ejecuta la función de parada operativa segura cuando la velocidad del motor es inferior al límite especificado. c) SS2-t (parada segura 2 con control de tiempo): inicia la deceleración del motor y ejecuta la función de parada operativa segura tras un retardo específico de la aplicación. La subfunción de seguridad SS2 corresponde a una parada controlada según la categoría de parada 2 de la norma IEC 60204-1. Nuestro sistema utiliza SS2-t.
+- **SOS(Safe Operating Stop)**: esta función evita que el motor se desvíe de la posición de parada más de una cantidad definida. El PDS (SR) suministra energía al motor para que pueda resistir las fuerzas externas. Esta descripción de la función de parada operativa se basa en una implementación mediante PDS (SR), sin frenos externos (p. ej., mecánicos).
+- **SLP(Safely-Limited Position)**: esta función evita que el shaft del motor (o la parte móvil, si se utiliza un motor lineal) supere el límite de posición especificado.
+- **SLS(Safely-Limited Speed)**: esta función evita que el motor supere el límite de velocidad especificado.
+- **SLA(Safely-Limited Acceleration)**: esta función evita que el motor supere el límite de aceleración o deceleración especificado.
+- **SLI(Safely-Limited Increment)**: esta función evita que el eje del motor supere el límite de incremento de posición especificado en el tiempo especificado.
+- **SLT(Safely-Limited Torque)**: esta función evita que el motor supere el límite de par especificado (o de fuerza, si se utiliza un motor lineal).
+- **RPL(Robot Position Limit)**: esta función evita que el TCP (punto central de la herramienta) o la estructura del brazo robótico salgan de la región del espacio especificada.
+- **TSL(TCP Speed Limit)**: esta función evita que la velocidad del TCP del brazo robótico supere la velocidad especificada.
+- **CBPL(Control Box Power Limit)**: esta función evita que el consumo de energía de la caja de control supere el límite especificado.
+- **EMS1(Emergency Stop1)**: esta función activa el modo de parada cuando se acciona el interruptor de parada de emergencia de la consola de enseñanza. El modo de parada es SF.2.
+- **EMS2(Emergency Stop2)**: esta función activa el modo de parada cuando se activan los puertos de E/S especiales de la caja de control. Estos puertos permiten al usuario conectar sus propios interruptores. El modo de parada es SF.2.
+- **PRS(Protective Stop)**: esta función activa el modo de parada cuando se activan los puertos de E/S especiales de la caja de control. Estos puertos permiten al usuario conectar sus propios dispositivos de protección. El modo de parada es SF.2.
+- **HSS(Hard Safeguard Stop)**: esta función activa el modo de parada cuando se activan los puertos de E/S especiales de la caja de control. Estos puertos permiten al usuario conectar sus propios dispositivos de protección. El modo de parada es SF.1.
+- **SSS(Soft Safeguard Stop)**: esta función activa el modo de parada cuando se activan los puertos de E/S especiales de la caja de control. Estos puertos permiten al usuario conectar sus propios dispositivos de protección. El modo de parada es SF.3.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/safety_device_mounting_location
+3.4 Ubicación de los dispositivos de seguridad
+
+# Ubicación de los dispositivos de seguridad
+
+Además del interruptor de parada de emergencia incluido de serie en los robots colaborativos RB Series, el integrador del sistema puede instalar los dispositivos de seguridad que requiera la evaluación de riesgos.
+
+El bloque de terminales exclusivo de Safety consta de 16 puertos. Son terminales de entrada de contacto específicos y redundantes.
+
+[Figura]
+
+Los puertos adicionales permiten instalar 4 dispositivos. El producto se entrega en un estado que permite su funcionamiento sin equipos de seguridad adicionales.
+
+Si no va a conectar dispositivos de seguridad externos, conecte las entradas de contacto suministradas de serie como se indica a continuación.
+
+[Figura]
+
+Las especificaciones de los puertos para dispositivos de seguridad son las siguientes.
+
+- **EMO**
+
+Puerto que se utiliza cuando la evaluación de riesgos requiere instalar un interruptor de parada de emergencia adicional.
+
+El interruptor de parada de emergencia debe cumplir la norma IEC 60947-5-5.
+
+La parada de emergencia activada mediante EMO está asignada a la categoría de parada 1.
+
+- **PRS**
+
+Puerto que se utiliza para conectar uno o más dispositivos de parada de protección según la evaluación de riesgos.
+
+Los dispositivos de parada de protección deben cumplir el apartado 5.3.8.3 de la norma ISO 10218-2.
+
+La parada de protección activada mediante PRS está asignada a la categoría de parada 1.
+
+- **HSS**
+
+Puerto que se utiliza para conectar uno o más dispositivos de parada de protección según la evaluación de riesgos.
+
+Los dispositivos de parada de protección deben cumplir el apartado 5.3.8.3 de la norma ISO 10218-2.
+
+La parada de protección activada mediante HSS está asignada a la categoría de parada 0.
+
+- **SSS**
+
+Puerto que se utiliza para conectar uno o más dispositivos de parada de protección según la evaluación de riesgos.
+
+Los dispositivos de parada de protección deben cumplir el apartado 5.3.8.3 de la norma ISO 10218-2.
+
+La parada de protección activada mediante SSS está asignada a la categoría de parada 2.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/emc_stop_switch
+3.5 Interruptor de parada de emergencia
+
+# Interruptor de parada de emergencia
+
+En los robots colaborativos RB Series, el operario dispone de un botón de parada de emergencia que permite detener el robot en caso de emergencia.
+
+Si se produce una emergencia, pulse el botón de parada de emergencia para detener el robot de inmediato.
+
+El interruptor de parada de emergencia está conectado a la caja de control del robot.
+
+[Figura]
+
+PRECAUCIÓN
+
+- El botón de parada de emergencia está asignado a la categoría de parada 1.
+
+- Gire el botón de parada de emergencia en el sentido de las agujas del reloj para desactivar la parada de emergencia.
+
+- Si se necesitan botones de parada de emergencia adicionales, pueden utilizarse a través de la caja de control.
+
+- La parada de emergencia no debe utilizarse como medio de reducción de riesgos, sino como dispositivo de protección secundario.
+
+## 1. Desactivación de la parada de emergencia
+
+Gire el botón de parada de emergencia en el sentido de las agujas del reloj para desactivar la parada de emergencia.
+
+[Figura]
+
+## 2. Estado de los LED del controlador de mano
+
+1.	Si de L1, L2 y L3  solo L1 está encendido en verde,
+el robot está en modo Real Robot.
+
+2.	Si de L1, L2 y L3  solo L2 está encendido en verde,
+hay un programa en ejecución en modo Simulation.
+
+3.	Si de L1, L2 y L3  L1 y L2 están encendidos en verde,
+
+hay un programa en ejecución en modo Real Robot.
+
+4.	Si de L1, L2 y L3  solo L3 está encendido en rojo,
+
+el arranque de la caja de control no ha finalizado.
+
+5.	Si de L1, L2 y L3  L1 y L2 están encendidos en verde y  L3 está encendido en rojo,
+se ha detectado una colisión.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/operation_mode
+3.6 Modos de funcionamiento
+
+# Modos de funcionamiento
+
+Los modos de funcionamiento de los robots colaborativos RB Series son los siguientes.
+
+Para entrar en el modo automático se debe utilizar una contraseña.
+
+[Figura]
+
+[Figura]
+
+PRECAUCIÓN
+
+- El producto sale de fábrica sin contraseña para entrar en el modo automático. Configure una contraseña antes de utilizarlo para evitar el acceso de otras personas.
+
+- Antes de entrar en Auto Mode, el usuario debe eliminar las situaciones de peligro del entorno y comprobar el estado del interruptor de parada de emergencia y de los dispositivos de parada de protección.
+
+- En todos los casos, el usuario debe comprobar correctamente el estado de instalación del robot y completar la configuración antes de ponerlo en movimiento.
+
+- **Initialize Mode (Set-up)**
+
+Permite configurar los dispositivos periféricos y el estado del robot antes de ponerlo en movimiento.
+
+Pueden realizarse los ajustes generales del funcionamiento del robot, como el espacio de trabajo, el offset del TCP y la carga útil.
+
+En este modo los motores no reciben alimentación; para suministrársela, hay que realizar la activación.
+
+- **Auto Mode (Play)**
+
+El robot realiza únicamente los trabajos predefinidos, sin intervención del usuario. Los motores reciben alimentación.
+
+La función Simulation permite verificar mediante simulación los movimientos programados. Después se puede cambiar al estado Real para accionar el robot con el programa verificado.
+
+En este modo se ejecutan las funciones de seguridad preconfiguradas, y el usuario puede supervisar el estado del robot y de los equipos periféricos en la ventana Play.
+
+- **Manual Mode (Make)**
+
+El robot se mueve por la acción directa del usuario. Los motores reciben alimentación.
+
+Permite realizar el guiado manual, crear y modificar programas, accionar manualmente los equipos periféricos, etc. Con la barra deslizante de velocidad segura, el robot solo puede moverse mientras el usuario maneja la tablet PC.
+
+Al soltar el deslizador de seguridad, el robot se detiene de inmediato.
+
+PRECAUCIÓN
+
+- El guiado manual debe utilizarse con la función del deslizador de seguridad configurada.
+
+- La función del deslizador de seguridad viene desactivada de fábrica.
+
+- Además, si se utiliza un interruptor de habilitación de 3 posiciones, debe cumplirse el apartado 5.8.3 de la norma ISO 10218-1.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/operating_environment
+3.7 Entorno de uso
+
+# Entorno de uso
+
+Para mantener el robot en condiciones seguras a largo plazo, debe utilizarse en el siguiente entorno.
+
+| Temperatura máxima de funcionamiento admisible | 50˚C |
+| Temperatura máxima de almacenamiento admisible | 60˚C |
+| Temperatura mínima de funcionamiento admisible | 0˚C |
+| Temperatura mínima de almacenamiento admisible | -5˚C |
+| Humedad máxima admisible | 80% |
+| Humedad mínima admisible | 20% |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/maintenance
+3.8 Mantenimiento de las funciones de seguridad
+
+# Mantenimiento de las funciones de seguridad
+
+Para mantener el robot en condiciones seguras a largo plazo, es necesario inspeccionar de forma continua las funciones de seguridad.
+
+El responsable de las inspecciones de seguridad debe inspeccionar periódicamente los siguientes elementos.
+
+Si durante la inspección detecta un problema que no pueda resolver por sí mismo, póngase en contacto con el fabricante.
+
+| Elemento de inspección | Aspectos que se deben inspeccionar | Periodicidad |
+| Consola | Función de seguridad | Compruebe que el interruptor de parada de emergencia de la consola funcione correctamente. | 1 mes |
+| Cable | Compruebe el estado del cable que une la consola y la caja de control. | 1 mes |
+| Caja de control | Interfaz | Compruebe que el puerto EMO para conectar dispositivos de seguridad funcione correctamente. | 1 mes |
+| Compruebe que el puerto PRS para conectar dispositivos de seguridad funcione correctamente. | 1 mes |
+| Compruebe que el puerto HSS para conectar dispositivos de seguridad funcione correctamente. | 1 mes |
+| Compruebe que el puerto SSS para conectar dispositivos de seguridad funcione correctamente. | 1 mes |
+| Alimentación | Compruebe que la salida de 24V para conectar dispositivos de seguridad sea correcta. | 1 mes |
+| Compruebe que el fusible de 24V esté correctamente insertado. | 1 mes |
+| Cable | Compruebe el estado de los cables que unen los dispositivos de seguridad y la caja de control. | 1 mes |
+
+- Especificaciones de la placa de funciones de seguridad
+
+La caja de control lleva integrada una placa de funciones de seguridad para accionar los robots colaborativos RB Series.
+
+La información de los LED que indican el estado de funcionamiento de la placa es la siguiente.
+
+[Figura]
+
+La información de los conectores de la placa es la siguiente.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/applied_standards
+3.9 Normas aplicadas
+
+# Normas aplicadas
+
+| Norma | Título |
+| IEC 61508-1:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 1: General requirements |
+| IEC 61508-2:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 2: Requirements for electrical/electronic/programmable electronic safetyrelated systems |
+| IEC 61508-3:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 3: Software requirements |
+| IEC 61508-4:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 4: Definitions and abbreviations |
+| IEC 61508-5:2010 | Functional safety of electrical/electronic/programmable electronic safety-related system – Part 5: Examples of methods for the determination of safety integrity levels |
+| IEC 61508-6:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 6: Guidelines on the application of IEC 61508-2 and IEC 61508-3 |
+| IEC 61508-7:2010 | Functional safety of electrical/electronic/programmable electronic safety-related systems – Part 7: Overview of techniques and measures |
+| IEC 60204-1:2016 | Safety of machinery – Electrical equipment of machines – Part 1: General requirements |
+| IEC 61000-6-1: 2016 | Electromagnetic compatibility (EMC) – Part 6-1: Generic standards – Immunity standard for residential, commercial and light-industrial environments |
+| IEC 61000-6-2: 2016 | Electromagnetic compatibility (EMC) – Part 6-2: Generic standards – Immunity standard for industrial environments |
+| IEC 61000-6-7: 2014 | Electromagnetic compatibility (EMC) – Part 6-7: Generic standards – Immunity requirements for equipment intended to perform functions in a safety-related system (functional safety) in industrial locations |
+| IEC 61326-3-1: 2017 | Electrical equipment for measurement, control and laboratory use – EMC requirements – Part 3-1: Immunity requirements for safety-related systems and for equipment intended to perform safety-related functions (functional safety) – General industrial applications |
+| IEC 61800-5-1: 2007 | Adjustable speed electrical power drive systems – Part 5-1: Safety requirements –Electrical, thermal and energy |
+| IEC 61800-5-2: 2016 | Adjustable speed electrical power drive systems – Part 5-2: Safety requirements – Functional |
+| IEC 62061:2005 | Safety of machinery – Functional safety of safety-related electrical, electronic and programmable electronic control systems |
+| ISO/TS 15066: 2016 | Robots and robotic devices — Collaborative robots |
+| ISO 10218-1: 2011 | Robots and robotic devices — Safety requirements for industrial robots — Part 1: Robots |
+| ISO 10218-2: 2011 | Robots and robotic devices — Safety requirements for industrial robots — Part 2: Robot systems and integration |
+| ISO 12100:2010 | Safety of machinery — General principles for design — Risk assessment and risk reduction |
+| ISO 13849-1: 2015 | Safety of machinery — Safety-related parts of control systems — Part 1: General principles for design |
+| ISO 13849-2: 2012 | Safety of machinery — Safety-related parts of control systems — Part 2: Validation |

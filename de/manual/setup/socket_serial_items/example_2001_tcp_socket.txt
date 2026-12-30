@@ -1,0 +1,159 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/socket_serial_items/example_2001_tcp_socket
+
+# Beispiel 2001. TCP Socket
+
+**Verwendete Funktionen:** Socket, Script
+
+## 1. Einzelheiten
+
+### 1.1 Die Funktion Socket im Überblick
+
+Mit der Funktion [Socket] werden über TCP/IP-Kommunikation Daten mit einem anderen System ausgetauscht.
+
+Die Steuerbox des Roboters kann in der Socket-Kommunikation als Server oder als Client arbeiten.
+
+Das Symbol [Socket] ist unten abgebildet.
+
+[Abbildung: Symbol Socket]
+
+Klicken Sie auf das Symbol, um die Funktion [Socket] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: In den Programmbaum eingefügter Befehl Socket]
+
+Die Funktion [Socket] hat die folgenden Unteroptionen. Sie können fünf Socket-Handler (0 ~ 4) verwenden, die jeweils eine eigene Verbindung verwalten.
+
+- Open (öffnen)
+- Close (schließen)
+- Read String (Zeichenkette lesen)
+- Send String (Zeichenkette senden)
+- Read ASCII Variable (ASCII-Variable lesen)
+- Read ASCII Array (ASCII-Array lesen)
+
+### 1.2 Unteroptionen von Socket
+
+**Open** (öffnen)
+
+Öffnet den gewählten Socket-Handler (0 ~ 4) und verbindet ihn mit dem anderen Server.
+
+Für diese Option müssen IP-Adresse und Portnummer des gewünschten Servers eingestellt werden.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Open]
+
+Geben Sie als IP-Adresse 0.0.0.0 ein, arbeitet der Socket-Handler als Socket-**Server** und öffnet einen Port mit der unter Port eingegebenen Nummer.
+
+**Close** (schließen)
+
+Beendet die Kommunikation mit dem anderen System und schließt den Socket-Handler.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Close]
+
+**Read String** (Zeichenkette lesen)
+
+Diese Funktion speichert die über Socket-Kommunikation empfangene ASCII-Zeichenkette in der gewählten String-Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read String]
+
+**Send String** (Zeichenkette senden)
+
+Diese Funktion sendet die gewünschte Zeichenkette über Socket-Kommunikation an das andere System.
+
+Sie können die Zeichenkette direkt in das Eingabefeld eingeben oder eine vorab definierte String-Variable senden.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Send String]
+
+**Read ASCII Variable**
+
+Hat die über den Socket empfangene Zeichenkette die Form einer Zahl, wandelt diese Funktion sie in eine Zahl um und speichert sie in der gewählten Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read ASCII Variable]
+
+**Read ASCII Array**
+
+Hat die über den Socket empfangene Zeichenkette die Form eines Zahlenarrays, wandelt diese Funktion sie in ein Zahlenarray um und speichert sie in der gewählten Array-Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read ASCII Array]
+
+### 1.3 Regeln für das Datenformat und Systemvariablen
+
+Für die Optionen Read ASCII Variable, ASCII Array und String von [Socket] müssen die vom anderen System empfangenen Daten dem folgenden Format entsprechen.
+
+**Read ASCII Variable**
+
+Besteht die empfangene Zeichenkette nur aus Zahlen, kann sie mit <Read ASCII Variable> gelesen werden.
+
+Die umgewandelte Zahl wird in einer **Variablen** gespeichert.
+
+- Bsp.: „123.456“ => 123.456
+- Bsp.: „123.456s“: Diese Zeichenkette besteht nicht nur aus Zahlen und kann daher nicht umgewandelt werden.
+
+**Read ASCII Array**
+
+Hat die empfangene Zeichenkette die Form eines Zahlenarrays („{#, #, #, #}“), kann sie mit <Read ASCII Array> als Array gelesen werden. Das umgewandelte Zahlenarray wird in einer **Array**-Variablen gespeichert.
+
+- Bsp.: „{100, 200, 300}“ => {100, 200, 300}
+- Bsp.: „{100, 200, 300s}“: Dies ist kein reines Zahlenarray und kann daher nicht umgewandelt werden.
+
+**Systemvariablen**
+
+Die RB-Serie stellt standardmäßig Systemvariablen bereit, mit denen sich der Socketstatus und die über den Socket eingehenden Daten prüfen lassen. Die internen Variablen sind unten aufgeführt. Sie können in Script Function oder in Funktionen mit Variablenzugriff (Bsp.: If) verwendet werden.
+
+- **SD_SOCK_IS_OPEN_#** (# ist die Socketnummer, 0 ~ 4)
+Diese Variable speichert, ob der Socket geöffnet oder mit einem Server verbunden ist.
+Nach dem Öffnen oder Verbinden eines Sockets mit <Socket-Open> können Sie mit „If (SD_SOCK_IS_OPEN_#)“ prüfen, ob der Socket normal verbunden (gebunden) ist.
+- **SD_SOCK_LAST_READ_#** (# ist die Socketnummer, 0 ~ 4)
+Diese Variable speichert das Ergebnis der letzten Read-Funktion. So können Sie prüfen, ob die Read-Funktion normal ausgeführt wurde.
+Nach Verwendung der Option ReadAsciiVariable der Funktion Socket können Sie zum Beispiel mit „If (SD_SOCK_LAST_READ_0)“ prüfen, ob die letzte Read-Funktion normal ausgeführt wurde. Wurden keine Daten vom Server empfangen, hat diese Variable den Wert 0.
+
+Beispiel 2001
+
+## 2. Schritt für Schritt: Daten als Client und als Server austauschen
+
+Erstellen Sie mit den oben erklärten Optionen und Systemvariablen tatsächliche Programme. Verwenden Sie das RB-System zuerst als Client und dann als Server.
+
+### 2.1 RB-System als Socket-Client verwenden
+
+**Programm erstellen**
+
+[Abbildung: Client-Programm, das sich mit einem Server verbindet und Zeichenketten austauscht, mit Erklärung der einzelnen Zeilen]
+
+1. Stellt über die Portnummer 5555 die Verbindung zum Server „192.168.200.50“ her.
+2. Prüft, ob der Socket normal mit dem Server verbunden ist. (True = verbunden, False = Verbindung fehlgeschlagen)
+3. Sendet die Zeichenkette „Hello!!“ an den Server.
+4. Empfängt eine Zeichenkette vom Server und speichert sie in der String-Variablen **recv_str**.
+5. Prüft, ob der Empfang fehlerfrei war, und zeigt die empfangene Zeichenkette mit der Funktion [Debug] an.
+Die Variable SD_SOCK_LAST_READ_# gibt True zurück, wenn die Read-Funktion erfolgreich war.
+
+**Socket-Befehle einstellen**
+
+Stellen Sie die einzelnen Socket-Befehle im Programm wie unten gezeigt ein.
+
+[Abbildung: Die Befehle Open, Send String und Read String des Programms und ihre Einstellungsfenster]
+
+**Ausführen und prüfen**
+
+[Abbildung: Video]
+
+### 2.2 RB-System als Socket-Server verwenden
+
+**Programm erstellen**
+
+[Abbildung: Programm, das als Server arbeitet und die empfangene Zahl anzeigt, mit Erklärung der einzelnen Zeilen]
+
+1. Geben Sie als IP-Adresse 0.0.0.0 ein, arbeitet das RB-System im Servermodus.
+2. Im Servermodus können Sie mit der Variablen **SD_SOCK_IS_OPEN_#** prüfen, ob ein Client verbunden ist.
+3. Sendet die Zeichenkette „Hello client“ an den Client.
+4. Empfängt eine Zahl vom Client und speichert sie in der Variablen **recv_var**.
+5. Prüft, ob der Empfang fehlerfrei war, und zeigt die empfangene Variable mit der Funktion [Debug] an.
+Die Variable SD_SOCK_LAST_READ_# gibt **True** zurück, wenn die Read-Funktion erfolgreich war.
+
+**Socket-Befehle einstellen**
+
+Stellen Sie die einzelnen Socket-Befehle im Programm wie unten gezeigt ein.
+
+[Abbildung: Die Befehle Open, Send String und Read ASCII Variable des Programms und ihre Einstellungsfenster]
+
+**Ausführen und prüfen**
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_tcp_socket).

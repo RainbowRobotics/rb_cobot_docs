@@ -1,0 +1,29 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/difference_between_move_l_move_pb_and_move_itpl
+
+# Unterschied zwischen Move L, Move PB und Move ITPL
+
+[Abbildung]
+
+Move L bewegt sich geradlinig zwischen Start- und Zielpunkt.
+
+Der Arm fährt die Punkte nacheinander an, hält jeweils an und bewegt sich dann zum nächsten Point.
+
+Move PB startet am ersten Point, nutzt die Zwischenpunkte als Wegpunkte und hält am letzten Point an.
+
+An den angegebenen Wegpunkten hält der Arm nicht an.
+
+Stattdessen fährt er entsprechend dem Überschleifabstand in einem Bogen um jeden Punkt und bewegt sich ohne Halt weiter.
+
+Bei Move ITPL dienen alle Punkte außer dem Zielpunkt als Wegpunkte. Die Bahn führt genau durch diese Wegpunkte.
+
+Die Bahn wird ohne Halt durchfahren. Für jeden Wegpunkt kann eine eigene Geschwindigkeit eingestellt werden.
+
+VORSICHT
+
+- Die fünf Linearbewegungsbefehle (Move L, Move PB (früher Move LB), Move JL, Move ITPL, Move Pro) bewegen den Roboter mithilfe inverser Kinematik.
+
+      In Singularitäten, in denen die inverse Kinematik nicht berechnet werden kann, ist die Bewegung daher eventuell eingeschränkt.
+
+- Im Totbereich des Roboters können sich einzelne Gelenke schneller bewegen oder in ihrer Bewegung eingeschränkt sein.
+
+      Weitere Informationen zu Totbereichen finden Sie in Abschnitt 1.7.

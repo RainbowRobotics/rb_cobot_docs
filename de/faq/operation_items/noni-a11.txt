@@ -1,0 +1,41 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/noni-a11
+
+# NONI-Fehler (A11) beheben
+
+Das können Sie zuerst versuchen, wenn ein NONI-Fehler (A11) erscheint.
+
+## A11: Signal des Gelenksensors (NONI)
+
+- **A11** Wenden Sie sich an den Hersteller.
+
+Das Signal des Gelenksensors (Encoder) ist möglicherweise instabil.
+
+VORSICHT
+
+Beim Lösen der Bremse kann der Arm plötzlich absinken. Stützen Sie dabei immer Roboterarm und Werkzeug ab. Nach einer starken Kollision dürfen Sie diese Methode nicht anwenden. Beantragen Sie stattdessen den Service bei Ihrem Vertriebspartner.
+
+1. Prüfen Sie die Nummer des fehlerhaften Gelenks. Sie steht im Fehler oder in den Logs hinter NONI (0 Base, 1 Shoulder, 2 Elbow, 3 Wrist 1, 4 Wrist 2, 5 Wrist 3). Finden Sie die Nummer nicht, [senden Sie die Logs](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/error-code-log) und beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+2. Wählen Sie im Fenster Emergency Move Method 1 für die Gelenke 0 bis 2 und Method 2 für die Gelenke 3 bis 5. Wie Sie es öffnen, erfahren Sie unter [Emergency Move verwenden](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/emergency-move).
+
+[Abbildung: Wählen Sie die Methode für das Gelenk, das bewegt werden soll.]
+
+3. Stützen Sie den Roboterarm ab und drücken Sie OK, um die Bremse zu lösen.
+
+[Abbildung: Die Bremse wird gelöst, sobald Sie OK drücken.]
+
+4. Bewegen Sie das Gelenk langsam und nur um 1 bis 2 Grad.
+
+5. Drücken Sie „Robot Arm Power Off“.
+
+[Abbildung: Drücken Sie zum Abschluss Robot Arm Power Off.]
+
+6. Aktivieren Sie den Roboter erneut.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+Zugehörige Handbuchseiten: [Emergency Move im Detail](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a11).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

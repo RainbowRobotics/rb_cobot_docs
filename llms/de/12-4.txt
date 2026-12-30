@@ -1,0 +1,1137 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_hand_e_and_2f
+12.8.1~12.8.9 Robotiq Hand-E und 2F
+
+# Robotiq Hand-E und 2F
+
+## 12.8.1 gripper_rtq_hande_init(v)
+
+Robotiq - Initialisierung des Greifers Hand-E.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_hande_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.2 gripper_rtq_hande_reset(v)
+
+Robotiq - Zurücksetzen des Greifers Hand-E.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_hande_reset(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.3 gripper_rtq_hande_go(v, v, v, v)
+
+Robotiq - Bewegung des Greifers Hand-E.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_hande_go(1, 100, 50, 100)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit 50%, Kraft 100%)
+```
+
+## 12.8.4 gripper_rtq_2f85_init(v)
+
+Robotiq – Initialisierung des Greifers 2F85.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f85_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.5 gripper_rtq_2f85_reset(v)
+
+Robotiq – Zurücksetzen des Greifers 2F85.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f85_reset(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.6 gripper_rtq_2f85_go(v, v, v, v)
+
+Robotiq – Bewegung des Greifers 2F85.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f85_go(1, 100, 50, 100)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit 50%, Kraft 100%)
+```
+
+## 12.8.7 gripper_rtq_2f140_init(v)
+
+Robotiq – Initialisierung des Greifers 2F140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f140_init(1)   # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.8 gripper_rtq_2f140_reset(v)
+
+Robotiq – Zurücksetzen des Greifers 2F140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f140_reset(1)   # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.9 gripper_rtq_2f140_go(v, v, v, v)
+
+Robotiq – Bewegung des Greifers 2F140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_2f140_go(1, 100, 50, 100)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit 50%, Kraft 100%)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_epick_and_rh_p12_rn
+12.8.10~12.8.15 Robotiq EPick und RH-P12-RN
+
+# Robotiq EPick und RH-P12-RN
+
+## 12.8.10 gripper_rtq_epick_reset(v)
+
+Robotiq – Zurücksetzen des Greifers E-pick.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_epick_reset(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.11 gripper_rtq_epick_suction(v)
+
+Robotiq – Ansaugen mit dem Greifer E-pick.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_epick_suction(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.12 gripper_rtq_epick_release(v)
+
+Robotiq – Lösen mit dem Greifer E-pick.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_epick_release(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.13 gripper_rtq_epick_hold(v)
+
+Robotiq – Halten mit dem Greifer E-pick.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rtq_epick_hold(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.14 gripper_rts_rhp12rn_init(v)
+
+Robotis – Initialisierung des Greifers RHP12RN.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rts_rhp12rn_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.15 gripper_rts_rhp12rn_go(v, v)
+
+Robotis – Bewegung des Greifers RHP12RN.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_rts_rhp12rn_go(1, 100)  # Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors_items/jrt_gripper
+12.8.16~12.8.23 JRT-Greifer
+
+# JRT-Greifer
+
+## 12.8.16 gripper_jrt_jegb485_init(v)
+
+JRT – Initialisierung des Greifers JEGB485.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb485_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.17 gripper_jrt_jegb485_go(v, v)
+
+JRT – Bewegung des Greifers JEGB485.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb485_go(1, 100)  # Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%.
+```
+
+## 12.8.18 gripper_jrt_jegb485_go(v, v, v, v)
+
+JRT – Bewegung des Greifers JEGB485 mit erweiterten Einstellungen.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielbeschleunigung % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb485_go(1, 100, 50, 50)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit und Beschleunigung 50%)
+```
+
+## 12.8.19 gripper_jrt_jegb485_set(v, v, v, v)
+
+JRT – Einstellung des Greifers JEGB485.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielbeschleunigung % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb485_set(1, 50, 30, 20)
+# Stellt die Bewegungseigenschaften Geschwindigkeit/Beschleunigung/Kraft des an die Steuerbox angeschlossenen Greifers auf 50, 30 und 20% ein
+```
+
+## 12.8.20 gripper_jrt_jegb4140_init(v)
+
+JRT – Initialisierung des Greifers JEGB4140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb4140_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.21 gripper_jrt_jegb4140_go(v, v)
+
+JRT – Bewegung des Greifers JEGB4140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb4140_go(1, 100)  # Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%.
+```
+
+## 12.8.22 gripper_jrt_jegb4140_go(v, v, v, v)
+
+JRT – Bewegung des Greifers JEGB4140 mit erweiterten Einstellungen.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielposition % (Bereich: 0~100)
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielbeschleunigung % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb4140_go(1, 100, 50, 50)
+# Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 100%. (mit Geschwindigkeit und Beschleunigung 50%)
+```
+
+## 12.8.23 gripper_jrt_jegb4140_set(v, v, v, v)
+
+JRT – Einstellung des Greifers JEGB4140.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Zielgeschwindigkeit % (Bereich: 0~100)
+
+v: Zielbeschleunigung % (Bereich: 0~100)
+
+v: Zielkraft % (Bereich: 0~100)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_jrt_jegb4140_set(1, 50, 30, 20)
+# Stellt die Bewegungseigenschaften Geschwindigkeit/Beschleunigung/Kraft des an die Steuerbox angeschlossenen Greifers auf 50, 30 und 20% ein
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors_items/dh_ag95_and_setech
+12.8.24~12.8.28 DH AG95 und SETECH
+
+# DH AG95 und SETECH
+
+## 12.8.24 gripper_dh_ag95_init(v)
+
+DH Robotics – Initialisierung des Greifers AG95.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_dh_ag95_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.25 gripper_dh_ag95_gripforce(v, v)
+
+DH Robotics – Einstellung der Greifkraft des Greifers AG95.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Greifkraft % (20 ~ 100 %)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_dh_ag95_gripforce(1, 30)
+# Stellt die Greifkraftgrenze des an die Steuerbox angeschlossenen Greifers auf 30% ein.
+```
+
+## 12.8.26 gripper_dh_ag95_openforce(v, v)
+
+DH Robotics – Einstellung der Öffnungskraft des Greifers AG95.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox oder USB
+
+v: Öffnungskraft % (20 ~ 100 %)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_dh_ag95_openforce(1, 70)
+# Stellt die Öffnungskraftgrenze des an die Steuerbox angeschlossenen Greifers auf 70% ein.
+```
+
+## 12.8.27 gripper_dh_ag95_go(v, v)
+
+DH Robotics – Bewegung des Greifers AG95.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox oder USB
+
+v: Zielposition % (0 ~ 100 %)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_dh_ag95_go(1, 50)   # Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 50%.
+```
+
+## 12.8.28 gripper_setech_cmd(v)
+
+Setech –NutRunner
+
+- Eingabe:
+
+v: Befehlsnummer
+
+- 0 = Stopp
+- 1 = Reset
+- 2 = Quick Start
+- 3 = Erste Stufe
+- 4 = Zweite Stufe
+- 5 = Rückwärts
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_setech_cmd(#)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/communication_functions
+12.9 Kommunikationsfunktionen
+
+# Kommunikationsfunktionen
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/communication_functions_items/mc_communication
+12.9.1~12.9.4 MC-Kommunikation
+
+# MC-Kommunikation
+
+## 12.9.1 mc_comm_set_bit(v, S, v, v=1)
+
+Sendet die gewünschten Bit-Daten (1 Bit) an die gewünschte Adresse der SPS. (über MC Protocol von Mitsubishi)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: Adresse der SPS (Typ String)
+
+- Der Adresswert hat die Form D...., X.... usw.
+
+v: Gewünschte Bit-Daten (0 oder 1)
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Ob von der SPS ein gültiges (Handshake-)Signal empfangen wurde
+- 0: Empfang fehlgeschlagen
+- 1: Empfang erfolgreich
+
+Beispiel:
+
+```
+str target_address = “D2000”
+var target_write_value = 1
+var is_tx_success = mc_comm_set_bit(0, target_address, target_write_value)
+# Sendet über Socket 0 den Wert 1 an die SPS-Adresse D2000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var is_tx_success = mc_comm_set_bit(0, “D2000”, 1)
+```
+
+## 12.9.2 mc_comm_set_word(v, S, v, v=1)
+
+Sendet die gewünschten Wortdaten (16 Bit) an die gewünschte Adresse der SPS. (über MC Protocol von Mitsubishi)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: Adresse der SPS (Typ String)
+
+- Der Adresswert hat die Form D...., X.... usw.
+
+v: Gewünschte Wortdaten
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Ob von der SPS ein gültiges (Handshake-)Signal empfangen wurde
+- 0: Empfang fehlgeschlagen
+- 1: Empfang erfolgreich
+
+Beispiel:
+
+```
+str target_address = “D2000”
+var target_write_value = 150
+var is_tx_success = mc_comm_set_word(0, target_address, target_write_value)
+# Sendet über Socket 0 den Wert 150 an die SPS-Adresse D2000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var is_tx_success = mc_comm_set_word(0, “D2000”, 150)
+```
+
+## 12.9.3 mc_comm_req_bit(v, S, v=1)
+
+Liest die gewünschten Bit-Daten (1 Bit) von der gewünschten Adresse der SPS. (über MC Protocol von Mitsubishi)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: Adresse der SPS (Typ String)
+
+- Der Adresswert hat die Form D...., X.... usw.
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Von der SPS empfangener Bit-Datenwert.
+- -1: Empfang fehlgeschlagen
+- 0 oder 1: Empfangener Bitwert
+
+Beispiel:
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_bit(0, target_address)
+# Liest über Socket 0 den Bitwert der SPS-Adresse D2000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var rx_data = mc_comm_req_bit(0, “D2000”)
+```
+
+## 12.9.4 mc_comm_req_word(v, S, v=1)
+
+Liest die gewünschten Wortdaten (16 Bit) von der gewünschten Adresse der SPS. (über MC Protocol von Mitsubishi)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0~4)
+
+S: Adresse der SPS (Typ String)
+
+- Der Adresswert hat die Form D...., X.... usw.
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Von der SPS empfangener Wortdatenwert.
+- -1: Empfang fehlgeschlagen
+
+Beispiel:
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_word(0, target_address)
+# Liest über Socket 0 den Wortwert der SPS-Adresse D2000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var rx_data = mc_comm_req_word(0, “D2000”)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/communication_functions_items/socket_communication
+12.9.5~12.9.9 Socket-Kommunikation
+
+# Socket-Kommunikation
+
+## 12.9.5 socket_connect(v, S, v)
+
+Öffnet einen Socket-Port für die TCP/IP-Kommunikation und stellt die Verbindung zum Server her.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: IP-Adresse des Zielservers (Typ String)
+
+- i.e. ”192.168.0.10”
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+socket_connect(0, “192.168.0.10”, 5678)
+# Verbindet über Socket 0 mit Port 5678 der Serveradresse „192.168.0.10“
+```
+
+## 12.9.6 socket_disconnect(v)
+
+Schließt den Socket-Port der TCP/IP-Kommunikation und trennt die Verbindung.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+socket_disconnect(0)    # Trennt die geöffnete Kommunikation an Socket 0 und beendet sie.
+```
+
+## 12.9.7 socket_send_str(v, S)
+
+Sendet eine Zeichenkette über TCP/IP-Kommunikation an den Server.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: Zu sendende Zeichenkette.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+socket_send_str(0, “hello world”)   # Sendet „hello world“ an den mit Socket 0 verbundenen Server.
+
+var my_var = 1234
+socket_send_str(0, to_str(my_var))  # Sendet den Variablenwert als Zeichenkette an den mit Socket 0 verbundenen Server
+```
+
+## 12.9.8 socket_read_str(v)
+
+Gibt die über TCP/IP-Kommunikation vom Server empfangene Zeichenkette zurück.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+- Rückgabewert:
+
+S: Vom Server empfangene Zeichenkette
+
+Beispiel:
+
+```
+str receive_str = socket_read_str(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_str”
+}
+
+# Empfängt eine Zeichenkette vom mit Socket 0 verbundenen Server und zeigt sie bei Empfang im Alarmfenster an.
+# Sendet der Server „rainbow“, wird „rainbow“ in der String-Variablen receivce_str gespeichert.
+```
+
+## 12.9.9 socket_read_var(v)
+
+Hat die über TCP/IP-Kommunikation vom Server empfangene Zeichenkette die Form einer Zahl, wird sie als Zahl zurückgegeben.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+- Rückgabewert:
+
+v: Vom Server empfangene Zahl
+
+Beispiel:
+
+```
+var receive_var = socket_read_var(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_var”
+}
+
+# Empfängt eine Zeichenkette vom mit Socket 0 verbundenen Server und wandelt sie in eine Zahlenvariable um. Bei Empfang wird sie im Alarmfenster angezeigt.
+# Sendet der Server „123.456“, wird 123.456 in receivce_var gespeichert.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/communication_functions_items/hmi_communication
+12.9.10~12.9.13 HMI-Kommunikation
+
+# HMI-Kommunikation
+
+## 12.9.10 hmi_set_one_word (v, v, v, v=1)
+
+Sendet die gewünschten Wortdaten (16 Bit) an die gewünschte Adresse des HMI-Geräts. (über Memory-Link von Proface/TOP)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+v: HMI-Adresswert (0 ~ 9999)
+
+v: zu sendender Wert (Variable)
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Ob vom HMI ein gültiges (Handshake-)Signal empfangen wurde.
+- 0: Empfang fehlgeschlagen
+- 1: Empfang erfolgreich
+
+Beispiel:
+
+```
+var target_address = 6000
+var target_write_value = 150
+var is_tx_success = hmi_set_one_word(0, target_address, target_write_value)
+# Sendet über Socket 0 den Wert 150 an die HMI-Adresse 6000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var is_tx_success = hmi_set_one_word(0, 6000, 150)
+```
+
+## 12.9.11 hmi_set_multi_word (v, v, v, v=1, A)
+
+Sendet die gewünschten Wortdaten (16 Bit x gewünschte Länge) an den gewünschten Adressbereich des HMI-Geräts. (über Memory-Link von Proface/TOP)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+v: Startwert der HMI-Adresse (0 ~ 9999)
+
+v: Anzahl der an das HMI-Gerät zu sendenden Daten (max. 20)
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+A: Name des zu sendenden Arrays
+
+- Rückgabewert:
+
+v: Ob vom HMI ein gültiges (Handshake-)Signal empfangen wurde.
+- 0: Empfang fehlgeschlagen
+- 1: Empfang erfolgreich
+
+Beispiel:
+
+```
+arr my_arr = {150, 160, 200, 210}
+var is_tx_success = hmi_set_multi_word(0, 6000, 4, my_arr)
+
+# Sendet über Socket 0 die 4 im Array gespeicherten Werte (150, 160, 200, 210) an die 4 Adressen (6000 ~ 6003) des HMI.
+```
+
+## 12.9.12 hmi_req_one_word (v, v, v=1)
+
+Liest die gewünschten Wortdaten (16 Bit) von der gewünschten Adresse des HMI-Geräts. (über Memory-Link von Proface/TOP)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+v: HMI-Adresswert (0 ~ 9999)
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Unter der jeweiligen HMI-Adresse gespeicherter Wert
+
+Beispiel:
+
+```
+var my_num
+my_num = hmi_req_one_word(0, 7000)
+# Liest über Socket 0 den Wert der HMI-Adresse 7000 und speichert ihn in der Variablen my_num.
+```
+
+## 12.9.13 hmi_req_multi_word (v, v, v, v=1)
+
+Liest die gewünschten Wortdaten (16 Bit x gewünschte Länge) aus dem gewünschten Adressbereich des HMI-Geräts. (über Memory-Link von Proface/TOP)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+v: Startwert der HMI-Adresse (0 ~ 9999)
+
+v: Anzahl der vom HMI-Gerät zu lesenden Daten (max. 20)
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+A: Zeitlimit des Handshake-Signals (Array)
+
+Beispiel:
+
+```
+arr my_array
+my_array = hmi_req_multi_word(0, 7000, 10)
+# Liest über Socket 0 10 Werte (Adressen 7000~7009) vom HMI und speichert sie im Array „my_array“.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/vector
+12.10 Vektor
+
+# Vektor
+
+Ein Vektor ist ein dynamisch zugewiesener Variablentyp, also ein Array ohne festgelegte Länge.
+
+In Sprachen wie C++ werden Vektoren häufig in der Form vector<float> oder vector<string> deklariert.
+
+Das Skriptsystem von Rainbow Robotics unterstützt Zahlenvektoren und String-Vektoren; nach C++-Standard entsprechen sie vector<float> und vector<string>.
+
+## 1. Zahlenvektor
+
+```
+# Zur Deklaration wird der Deklarator vec verwendet.
+vec hello_world
+
+# Die Initialisierung ist gleichzeitig mit der Deklaration möglich.
+vec hello_world = {10, 20, 30}
+
+# Die Länge des Vektors erhalten Sie mit der Funktion vec_length (oder vec_leng).
+# Eingabeargument der Funktion ist dabei der Name des Vektors.
+var num = vec_length( hello_world)
+
+# Um einem Vektor ein Element hinzuzufügen, verwenden Sie die Funktion vec_push (oder vec_push_back, vec_add).
+# Eingabeargumente der Funktion sind dabei der Name des Vektors und die hinzuzufügende Zahl.
+vec_push( hello_world, 40)
+vec_push( hello_world, 50)
+
+# Mit der Funktion vec_clear (oder vec_clr) kann der Vektor geleert werden.
+# Eingabeargument der Funktion ist dabei der Name des Vektors.
+vec_clear(hello_world)
+
+# Um auf den im Vektor gespeicherten Wert zuzugreifen, verwenden Sie die Funktion vec_at.
+# Eingabeparameter der Funktion sind dabei der Name des Vektors und der gewünschte Index.
+# Der Zugriff über den Index ist auch mit dem Operator [] möglich.
+var value = vec_at(hello_world, 2)
+var value = hello_world[2]
+```
+
+Beispiel:
+
+```
+vec mung = {10, 20}             # Vektor deklarieren. Name = mung, Anfangswerte sind 10 und 20
+var my_num = vec_length(mung)   # my_num = 2 (Länge des Vektors)
+vec_push( mung, 30)             # Die Zahl 30 am Ende des Vektors mung hinzufügen
+vec_push( mung, 40)             # Die Zahl 40 am Ende des Vektors mung hinzufügen
+var my_num = vec_length(mung)   # my_num = 4 (Länge des Vektors)
+var a = vec_at(mung, 1)         # a = 20 (Wert an Index 1 des Vektors mung)
+var b = mung[3]                 # b = 40 (Wert an Index 3 des Vektors mung)
+vec_clear(mung)                 # den Vektor mung leeren
+var my_num = vec_length(mung)   # my_num = 0 (Länge des Vektors)
+```
+
+## 2. String-Vektor
+
+Bei String-Vektoren werden die Funktionen genauso verwendet wie bei Zahlenvektoren.
+
+Wegen des begrenzten Systemspeichers können für String-Vektoren jedoch nur vordefinierte Namen verwendet werden.
+
+Im System sind wie unten gezeigt 10 String-Vektoren definiert. Sie können die String-Vektoren mit den folgenden Namen ohne eigene Deklaration direkt verwenden.
+
+Vordefinierte String-Vektoren : **str_vec_0, str_vec_1, … , str_vec_9**
+
+Für die Vektoren werden dieselben Funktionen verwendet wie für die im vorherigen Kapitel vorgestellten Zahlenvektoren.
+
+Beispiel:
+
+```
+vec_push(str_vec_3, “hello”)        # „hello“ zum String-Vektor „str_vec_3“ hinzufügen
+vec_push(str_vec_3, “world”)        # „world“ zum String-Vektor „str_vec_3“ hinzufügen
+var my_num = vec_length(str_vec_3)  # my_num = 2 (Länge des Vektors)
+vec_push(str_vec_3, “aa”)           # „aa“ zum String-Vektor „str_vec_3“ hinzufügen
+vec_push(str_vec_3, “bb”)           # „bb“ zum String-Vektor „str_vec_3“ hinzufügen
+var my_num = vec_length(str_vec_3)  # my_num = 4 (Länge des Vektors)
+str sa = vec_at(str_vec_3, 1)       # „world“ (Index 1 des Vektors str_vec_3) wird in „sa“ gespeichert.
+str sb = str_vec_3[3]               # „bb“ (Index 3 des Vektors str_vec_3) wird in „sb“ gespeichert.
+vec_clear(str_vec_3)                # den String-Vektor „str_vec_3“ leeren
+var my_num = vec_length(str_vec_3)  # my_num = 0 (Länge des Vektors)
+```

@@ -1,0 +1,346 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/variables_items/assign_function
+
+# Assign Function
+
+[Figure]
+
+Declare and designate the value of a variable. Variables can be changed through the program to allow for greater flexibility with conditionals.
+
+A variable can be one of the 5 following types:
+
+- Variable Type: Saves a single numerical (float) variable.
+- Array Type: Saves multiple values in a list. The maximum length of the array is 10.
+- Point Type: Saves position information (saves x, y, z, Rx, Ry, Rz).
+- Joint Type: Saves joint angle information(saves J0, J1, J2, J3, J4, J5).
+- String Type: Saves a string (alphabetic and numerical characters – e.g. “ASDF1234”)
+
+When the Assign function is added to the program tree, it will look as shown below.
+
+[Figure]
+
+To assign a variable, click on Assign and a popup will appear. Then, the variable can then be assigned within the popup.
+
+Multiple variables can be declared by clicking the Add button. To save the variable, click on the Set button.
+
+If multiple declarations are made, the program tree will show how many variables of each type were declared.
+
+If a declaration is made, the variable name and initial value will be displayed on the tree as shown below.
+
+[Figure]
+
+An example popup window of the Assign function is shown below.
+
+[Figure]
+
+① Declares the type of variable(Variable, Array, Point, Joint, String).
+
+② Sets the name of the variable.
+
+③ Sets the initial value during the declaration.
+
+- For the Variable Type, the initial value is set as a single number (e.g. 1).
+- For the Array type, place initial values within curly braces (e.g., {100, 200, 300}).
+- For the Point, Joint type, use curly braces around the initial values, which will be in the form of an array of six lengths, (e.g., {300, 300, 300, 0, 90, 0}).
+- For the String type, put use quotations around the string for the initial value (e.g., “hello_rb5”).
+
+④ Button for the Point/Joint type.
+
+The six coordinates (Point : x,y,z,Rx,Ry,Rz / Joint : J0, J1, J2, J3, J4, J5) of the current robot configuration are imported as initial values.
+
+## 1. Details
+
+### 1.1 Icon and variable types
+
+The [Assign] function is used to create (declare) variables or assign values to them.
+
+The [Assign] icon is shown below.
+
+Click the icon to add the [Assign] function to the program tree as shown below.
+
+With the [Assign] function you can create a new variable or assign a value. The variable can be declared as one of the following types.
+
+- Variable
+- Array
+- Point
+- Joint
+- String
+
+[Figure: Assign icon]
+
+[Figure: Assign function added to the program tree]
+
+Each variable type is defined as follows.
+
+**Variable**
+
+Single numeric element (ex. my_var = 8.15)
+
+**Array**
+
+Multiple numeric elements (ex. my_arr = {0, 1, 2, 3})
+
+**Point**
+
+These elements consist of 6 numbers.
+
+An object for saving TCP posture information. (ex. my_pnt = {100,200,300,0,90,0})
+
+**Joint**
+
+These elements consist of 6 numbers.
+
+An object for saving joint angle posture information. (ex. my_jnt = {10,20,30,40,0,90})
+
+**String**
+
+A string of ASCII characters (ex. my_str = “hello RB”)
+
+[Figure: Variable type, name, initial value and add button in the Assign settings window]
+
+1. Select the type of variable to create/declare/assign.
+2. Enter the variable name.
+3. Enter the initial value. (Not required)
+4. You can create several variables in one Assign command.
+
+[Figure: Assign settings window with variables of several types declared]
+
+Variables created with [Assign] can be used in the [Script] command and others.
+
+The [Script] command icon is shown below. In the Script window you can call expressions or functions for many purposes.
+
+[Figure: Script icon]
+
+To enter a variable name in the Script input window, you can type it on the keyboard or use the input helper on the left of the keyboard.
+
+[Figure: Script input window and the input helper on the left of the keyboard]
+
+### 1.2 Kinds of variables
+
+Variables are divided into Local Variables, Global Variables, ROM variables and System Variables.
+
+**Local variable**
+
+Variables used only in the program (project) in which they are declared.
+
+**Global variable**
+
+Common variables that can be used not only in the program in which they are declared but also in the subprograms it calls.
+
+You can declare them yourself, or use the global variables declared beforehand by the manufacturer.
+
+**ROM variable**
+
+Variables that keep their values even when the program ends or the control box reboots.
+
+The manufacturer has declared 10 ROM variables beforehand.
+
+**System variable**
+
+Variables that show the state or information of the system.
+
+They cover many items such as joint information, motion information and system state, and are declared beforehand by the manufacturer.
+
+### 1.3 ROM variables
+
+**General variable:**
+
+When the program ends or the system power is turned off, the data saved in normal variables is deleted.
+
+**ROM variable:**
+
+The data in these variables stays saved in the system even when the program ends or the system power is turned off.
+
+The names of ROM variables are predefined in the form _ROM_#.
+
+[Figure: Script window for selecting a global variable in the input helper]
+
+### 1.4 Naming rules for global variables
+
+- Like other variables, global variables have the following 5 types.
+
+Variable, Array, Point, Point, String.
+- The variable name must be declared in the set format.
+
+“_V_” + “Variable name”
+
+```text
+_V_Global_Variable
+_A_Global_Array
+_P_Global_Point
+_J_Global_Joint
+_S_Global_String
+```
+
+- Global variables are volatile, so all their data is deleted when the program stops.
+- With a subprogram, you can keep using the data without losing it.
+
+[Figure: Assign settings window that declares global variables]
+
+### 1.5 DB variables
+
+[Figure: Assign icon]
+
+[Figure: Script icon]
+
+- With this function, variable values are kept even when the control box is restarted. Variables declared in the main program can also be accessed in subprograms, so data can be shared consistently across the whole program structure.
+
+[Figure: Script example using db_write and db_read]
+
+Example 1002
+
+## 2. Try it: Create a variable and change its value
+
+Start by creating a variable, then use a local variable and a global variable.
+
+### 2.1 Create and use a variable
+
+[Figure: Icon and features video]
+
+Example of creating and using a variable
+
+### 2.2 Calculate with local variables
+
+[Figure: Program that uses the local variables a, b and c]
+
+1. Declares a, b and c with the initial values 3, 7 and 0.
+2. `c = 0`
+3. `c = a + b = 3 + 7`
+4. `c = 10`
+5. `b = a – c = 3 – 10`
+6. `b = -7`
+
+[TIP]
+The [Debug] function is used to check what value is saved in the variable name you enter.
+
+[Figure: Local variable video]
+
+### 2.3 Increase by 1 in each repeat
+
+[Figure: Program in which cnt increases by 1 in each repeat]
+
+Declares 'cnt' with the initial value 0.
+
+The value of 'cnt' increases by 1 each time the Repeat runs.
+
+[TIP]
+The [Debug] function is used to check the value saved in the variable name you enter.
+
+[Figure: Local variable video]
+
+### 2.4 Use a predefined global variable
+
+This example uses a global variable predefined in the system.
+
+The predefined variable names have the form **_GDATA_#**.
+
+[Figure: Main program and sub program that use _GDATA_0]
+
+- **Main Program**: Uses **_GDATA_0** directly without declaring a variable. (It is already declared.)
+- **Sub Program**: Uses the global variable whose value was changed in the main program.
+
+[Figure: Global variable video]
+
+### 2.5 Declare your own global variable
+
+You can declare your own global variables as follows.
+
+When you assign a variable, if you enter the variable name following a certain rule, the variable is declared as a global variable.
+
+- **Variable**: If you add _V_ in front of the variable name, it is declared as a global variable.
+- **Array**: If you add _A_ in front of the variable name, it is declared as a global array.
+- **Point**: If you add _P_ in front of the variable name, it is declared as a global point variable.
+- **Joint**: If you add _J_ in front of the variable name, it is declared as a global joint variable.
+- **String**: If you add _S_ in front of the variable name, it is declared as a global string.
+
+[Figure: Example of telling local and global variables apart by the naming rule]
+
+This example uses a global variable declared by the user.
+
+[Figure: Main program and sub program that use _V_mydata]
+
+- **Main Program**: Declares the global variable '_V_mydata'.
+- **Sub Program**: Global variables declared or used in the main program can also be used in the subprogram.
+
+[Figure: Global variable video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_assign).
+
+Example 1012
+
+## 3. Try it: Share variables with a subprogram
+
+Use the global variables declared with the naming rules above in both the main program and the sub program.
+
+### 3.1 Data variables (Variable, Array, String)
+
+[Figure: Example 1 : Data variables (Variable, Array, String) video]
+
+[Figure: Main program and sub program that use global variables]
+
+### 3.2 Point variables (Point & Joint)
+
+[Figure: Example 2 : Point variables (Point & Joint) video]
+
+[Figure: Main program and sub program that use global point variables]
+
+[Figure: Point settings window with the Relative type and Not in List selected]
+
+- **Type**: Relative
+- **Reference Point**: Not In List
+
+Global variables are not shown in the reference points of the sub program. Therefore, you must type the name directly.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/global_variable).
+
+Example 1026
+
+## 4. Try it: Keep a variable after power off
+
+The number and names of ROM variables are fixed, but a DB variable can be saved with any name you want. Save a value in the DB and load it again.
+
+### 4.1 DB commands
+
+**About the DB commands**
+
+db_write: Saves the value of a variable in the database (DB).
+
+db_read: Reads the value of a variable saved earlier in the DB.
+
+[Figure: Script example using db_write and db_read]
+
+### 4.2 Create the program
+
+1. Declare the variables to use.
+2. Save the declared variables in the DB with the db_write command.
+3. Load the saved variables with the db_read command.
+4. Check the loaded variables with the debug function.
+
+(Only the Variable and String types are supported when using the DB.)
+
+[Figure: Assign settings window that declares the variables in step 1]
+
+[Figure: Script window for entering db_write in step 2]
+
+1. Declare the variables with the [Assign] function.
+2. Save the variable values in the DB with the db_write command in the [Script] function.
+
+[ ex: db_write(“user-defined name”, user-defined value) ]
+
+[Figure: Script window for entering db_read in step 3]
+
+[Figure: Debug settings window for checking the variables in step 4]
+
+3. With the db_read command in the [Script] function, assign the values saved in the DB to the variables declared in step 1.
+4. Check with the [Debug] function that the variable values were updated normally.
+
+[Figure: Variable values shown in the Debug alarm]
+
+[Figure: Example of using a DB variable in the main program and a subprogram]
+
+As the example shows, the variable values can also be accessed in a subprogram.
+
+### 4.3 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_db_variable).

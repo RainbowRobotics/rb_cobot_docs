@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/interface_function_items/example_2013_how_to_read_csv_file
+
+# Ejemplo 2013. How to read CSV FILE
+
+**Función utilizada:** Make › Interface › Device Type(CSV File)
+
+## 1. Descripción detallada
+
+### 1.1 Ubicación del archivo CSV
+
+Ubicación del archivo CSV: Galaxy › Android › data › com.rainbow.cobot › files › work
+
+[Figura: Ejemplo 2013. How to read CSV FILE]
+
+PRECAUCIÓN
+
+El archivo CSV debe colocarse obligatoriamente en la carpeta work.
+
+### 1.2 Lectura de números: Read Variable
+
+Make › Interface › Device Type(CSV File) › Function(Read Variable)
+
+[Figura: Ejemplo 2013. How to read CSV FILE]
+
+- Introduzca el nombre del archivo CSV en File Name. (Ej.: "csv_file")
+- Especifique con Row y Column la celda que desea leer. Las filas y columnas empiezan en el número 0.
+- En Variable name to store, especifique la variable (var_csv) en la que se guardará el valor.
+
+[Figura: Ejemplo 2013. How to read CSV FILE]
+
+### 1.3 Lectura de cadenas: Read String
+
+Make › Interface › Device Type(CSV File) › Function(String Variable)
+
+[Figura: Ejemplo 2013. How to read CSV FILE]
+
+[Figura: Ejemplo 2013. How to read CSV FILE]
+
+Ejemplo 2013
+
+## 2. Paso a paso: mover el robot con los valores leídos de un CSV
+
+La cadena leída anteriormente se divide en 6 valores de articulación y se utiliza para mover el robot.
+
+[Figura: Ejemplo 2013. How to read CSV FILE]
+
+La cadena guardada en una celda del archivo CSV se lee en str_csv; después, el script str_parse(str_csv, "S", "E", ",") la divide en la matriz arr_csv, cuyos valores se utilizan para cada articulación de Move J.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_read_csv_file).

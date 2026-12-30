@@ -1,0 +1,32 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/if_else_if_else
+
+# If / else if / else
+
+Geben Sie unter „Condition“ die Bedingung ein, die [If] prüft.
+
+Beispiele für Bedingungen:
+
+[Abbildung: Eingabefeld für die Bedingung und Schaltflächen zum Hinzufügen von else if und else im Einstellungsfenster von If]
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+Wenn Sie weitere Bedingungen und Verzweigungen benötigen, fügen Sie [else if] oder [else] hinzu.
+
+[Abbildung: Programmbaum mit If, Else If und Else]
+
+Beispiel 1003
+
+## 1. Schritt für Schritt: Je nach Variable unterschiedlich reagieren
+
+Dieses Programm führt je nach Wert der Variablen cnt einen Alarm, eine Debug-Meldung oder eine Digitalausgabe aus. Es verwendet die oben erklärten Anweisungen If, Else if und Else.
+
+[Abbildung: Video If / else if / else]
+
+Ist cnt 3, wird [Alarm] ausgeführt, ist cnt 8, wird [Debug] ausgeführt.
+
+Andernfalls wird ein digitales Ausgangssignal gesendet.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_if).

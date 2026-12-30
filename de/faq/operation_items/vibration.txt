@@ -1,0 +1,63 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/vibration
+
+# Vibration und ungewöhnliche Geräusche
+
+Der Roboter vibriert oder macht ungewöhnliche Geräusche. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Weit ausgestreckter Arm
+
+Prüfen Sie, ob der Roboter nur bei weit ausgestrecktem Arm vibriert.
+
+### Wenn er nur im ausgestreckten Zustand vibriert
+
+Möglicherweise handelt es sich um Resonanz, bei der sich die Vibration in langen Posen verstärkt.
+
+1. Wechseln Sie zu einer Pose mit weniger ausgestrecktem Arm.
+
+2. Verringern Sie Geschwindigkeit und Beschleunigung.
+
+3. Prüfen Sie, ob das Gewicht von Werkzeug und Gegenstand innerhalb der Traglast liegt.
+
+[Abbildung: Traglast nach Modell. Je weiter der Schwerpunkt entfernt ist, desto weniger Gewicht kann der Roboter tragen.]
+
+Zugehörige Handbuchseiten: [Maximale Traglast des Roboterarms](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/product_introduction/robot_arm_max_payload)
+
+### Wenn er auch in anderen Posen vibriert
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Steuerung durch ein externes Programm
+
+Prüfen Sie, ob der Roboter nur bei Steuerung durch ein externes Programm vibriert.
+
+### Wenn er nur bei externer Steuerung vibriert
+
+Möglicherweise sind Intervall oder Werte der von außen gesendeten Befehle ungleichmäßig.
+
+1. Führen Sie dieselbe Bewegung in der RB UI aus und vergleichen Sie.
+2. Ist die Bewegung in der UI einwandfrei, passen Sie Befehlsintervall und Servo-Befehlseinstellungen des externen Programms an.
+
+### Wenn er auch beim Bewegen über die RB UI vibriert
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Ohne Werkzeug oder Vorrichtung
+
+Prüfen Sie, ob Geräusche oder Vibrationen auch nach dem Abnehmen von Werkzeug oder Vorrichtung auftreten.
+
+### Wenn ohne sie alles in Ordnung ist
+
+Möglicherweise stoßen Werkzeug, Vorrichtung oder ein Kabel an oder sind locker.
+
+1. Ziehen Sie die Befestigungsschrauben von Werkzeug und Vorrichtung nach.
+2. Verlegen Sie die Kabel so, dass sie nicht hängen bleiben und nicht am Arm ziehen.
+
+### Wenn sich ohne sie nichts ändert
+
+Das Innere eines Gelenks muss möglicherweise überprüft werden.
+
+Bewegen Sie die Gelenke einzeln, um das Gelenk mit dem Geräusch zu finden, und nehmen Sie ein Video mit Ton auf. Teilen Sie uns mit, ob es eine starke Kollision gab. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#vibration-noise-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

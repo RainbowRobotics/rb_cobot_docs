@@ -1,0 +1,116 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_2_items/boot_up_output_action
+
+# Boot-up Output/Action (Ausgabe/Aktion beim Hochfahren)
+
+[Abbildung]
+
+1. Legt die Digitalausgänge fest, die nach dem ersten Hochfahren der Steuerbox ausgegeben werden.
+
+Die hier eingestellten Anschlüsse geben unmittelbar nach Programmende die angegebenen Werte aus.
+
+2. - Just after ControlBox Boot-Up: Wählen Sie das User Script, das unmittelbar nach dem Hochfahren der Steuerbox ausgeführt wird.
+
+- Just after Activation Done: Wählen Sie das User Script, das unmittelbar nach der Aktivierung des Roboters ausgeführt wird.
+
+- Just after Real-Mode: Wählen Sie das User Script, das unmittelbar nach dem Wechsel in den Real-Modus ausgeführt wird.
+
+3. Speichert die geänderten Einstellungen.
+
+Beispiel 2022
+
+## 1. Schritt für Schritt: Vom Hochfahren bis zum Programmstart alles automatisieren
+
+Wenn Sie jedem der drei obigen Zeitpunkte ein Skript zuordnen, startet ein Programm allein durch das Einschalten der Stromversorgung.
+
+**Verwendete Funktionen:** Set-up › I/O 2 › Boot-Up Output/Action
+
+Dieser Abschnitt erklärt, wie das gewünschte User Script unmittelbar nach dem Hochfahren der Steuerbox, nach der Aktivierung des Roboters und nach dem Wechsel in den Real-Modus automatisch ausgeführt wird.
+
+### 1.1 Skript für jeden Zeitpunkt wählen
+
+Wählen Sie auf dem Bildschirm Set-up › I/O 2 › Boot-Up Output/Action das User Script für jeden Zeitpunkt.
+
+[Abbildung: Bildschirm Conditional Script Execution]
+
+1. **Just after Control Box Boot-Up**
+Wählen Sie das User Script, das unmittelbar nach dem Hochfahren der Steuerbox ausgeführt wird.
+2. **Just after Activation Done**
+Wählen Sie das User Script, das unmittelbar nach der Aktivierung des Roboters ausgeführt wird.
+3. **Just after Real-Mode**
+Wählen Sie das User Script, das unmittelbar nach dem Wechsel vom Simulationsmodus in den Real-Modus ausgeführt wird.
+
+### 1.2 Skripte zuweisen
+
+Dies sind die in dieser Anleitung verwendeten Beispiele aus [UI_Script].
+
+[Abbildung: Beschreibungen der Funktionen pgmode real, mc jall init und program_load_and_run(s)]
+
+| UI_Script | Beschreibung |
+|---|---|
+| pgmode real | Schaltet den Betriebsmodus des Roboters auf 'Real-Robot'. |
+| mc jall init | Versorgt den Roboterarm mit DC-Strom und aktiviert ihn mit Servo on. |
+| program_load_and_run(s) | Lädt ein gespeichertes Programm und führt es aus. Geben Sie den Programmdateinamen mit @ statt mit " ein.
+Bsp.: program_load_and_run(@my_project@) |
+
+Weisen Sie die Funktionen im Menü Set-up › System › User Script Command zu.
+
+[Abbildung: Bildschirm Conditional Script Execution]
+
+Weisen Sie im obigen Menü die gewünschte Funktion einer Nummer von 0 bis 9 zu. In diesem Beispiel sind sie wie folgt zugewiesen.
+
+- 0 : mc jall init
+- 1 : pgmode real
+- 2 : program_load_and_run(@my_project_11@)
+
+### 1.3 Automatischen Ablauf prüfen
+
+Nach Abschluss der Einrichtung läuft alles vom Hochfahren bis zum Ausführen des Programms automatisch ab.
+
+[Abbildung: Bildschirm Conditional Script Execution]
+
+1. **Just after Control Box Boot-Up** (User Script 0 · mc jall init)
+Nach dem Hochfahren der Steuerbox wird der Roboterarm automatisch mit Strom versorgt.
+2. **Just after Activation Done** (User Script 1 · pgmode real)
+Sobald der Roboterarm mit Strom versorgt ist, wird automatisch in den Real-Modus gewechselt.
+3. **Just after Real-Mode** (User Script 2 · program_load_and_run)
+Nach dem Wechsel in den Real-Modus wird das Programm „my_project_11“ ausgeführt.
+
+### 1.4 Startsignal einem Digitaleingang zuweisen
+
+VORSICHT
+
+Um die eingestellten Just-after-Funktionen auszuführen, muss I/O 1 › Conditional Script Exe Key zugewiesen werden.
+
+Weisen Sie I/O 1 › Conditional Script Exe Key zu.
+
+[Abbildung: Bildschirm Conditional Script Execution]
+
+1. **I/O 1 › Control Box Digital In Function Definition**
+Wählen Sie als zu ändernde Funktion H=Conditional Script Exe Key.
+2. **Din wählen**
+Weisen Sie die Funktion dem verdrahteten Anschluss zu. Die Nummer des Anschlusses muss nicht mit der Nummer des User Script übereinstimmen.
+3. **Signal aktivieren**
+In dieser Anleitung ist die Funktion dem Anschluss Din 15 zugewiesen. Ist Din 15 aktiv, wird der gesamte Ablauf vom Hochfahren der Steuerbox bis zum Ausführen des Programms durchgeführt.
+
+### 1.5 Ausführen und prüfen
+
+Im Video sehen Sie, wie das Programm nach dem Einschalten der Steuerbox automatisch ausgeführt wird.
+
+[Abbildung: Video]
+
+1. **Steuerbox einschalten**
+Schalten Sie den AC-Hauptschalter und den Druckschalter ein und lassen Sie das Signal Din 15 eingeschaltet.
+2. **Roboterarm aktivieren**
+Der Roboterarm wird mit DC-Strom versorgt und mit Servo on aktiviert.
+3. **In den Real-Modus wechseln**
+Unmittelbar nach der Aktivierung des Roboterarms wird automatisch in den Real-Modus gewechselt.
+4. **Programm ausführen**
+Das Programm mit dem eingestellten Dateinamen wird automatisch ausgeführt.
+
+Nach dem Einschalten laufen Aktivierung → Wechsel in den Real-Modus → Ausführen des Programms automatisch ab.
+
+[WARNUNG]
+Beim Ausführen des Beispiels in dieser Anleitung bewegt sich der Roboterarm mit der **maximalen Geschwindigkeit** der Speed-Bar.
+Das Programm wird auch dann **sofort ausgeführt**, wenn sich der Roboter nicht in der Home-Position befindet. Dies **kann gefährlich sein**. Vergewissern Sie sich daher vor der Ausführung unbedingt, dass die Umgebung des Roboters sicher ist.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_boot_up).

@@ -1,0 +1,100 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/interface_items/general_setting
+
+# Configuración general
+
+[Figura]
+
+1. Introduzca el número de repeticiones en la pantalla Play.
+2. Seleccione si desea utilizar la función del deslizador de seguridad en la pantalla Make.
+
+Si se utiliza, la barra de control de velocidad vuelve a 0 cuando el usuario retira la mano de la pantalla.
+
+Si se desactiva, el usuario puede ajustar la barra al nivel deseado y este se mantiene al retirar la mano de la pantalla.
+3. Define la velocidad que se utilizará con la opción Smooth de la función Jog de la pantalla Make.
+4. Seleccione si desea mostrar el botón de alineación automática de la rotación debajo del jog de la pantalla Make.
+5. Configure cuánto se moverá el robot con la opción Tick de la función Jog de la pantalla Make.
+6. Limita el valor máximo de la barra de control de velocidad de la UI.
+7. Permite configurar la sensibilidad del guiado manual de cada articulación. Cuanto mayor es la sensibilidad, menor es la fuerza necesaria para mover el robot.
+8. Si se utiliza la interfaz específica de jog/parada de emergencia de la empresa, define la función del botón de reproducción del dispositivo.
+9. Realiza la configuración predeterminada de los movimientos de la pantalla Make.
+10. Seleccione si desea mostrar el botón de alineación automática de la rotación debajo del jog de la pantalla Make.
+11. Permite activar o desactivar el botón No Arc en la pantalla Make.
+12. Guarda los ajustes modificados.
+
+Ejemplo 2017
+
+## 1. Paso a paso: ajustar la postura de la herramienta con el botón de alineación automática de la rotación
+
+Este botón se utiliza cuando es difícil ajustar con precisión el ángulo de la herramienta con el jog. Active el botón en la pantalla Interface y compruebe cómo cambian los ángulos.
+
+**Función utilizada:** Set-up › Interface
+
+### 1.1 Activación del botón
+
+[Figura: Configuración general]
+
+Este botón alinea automáticamente el brazo robótico con el múltiplo de 45° (0°, 45°, 90°, 135° ..) más cercano del sistema de coordenadas global.
+
+[Figura: Configuración general]
+
+Al activar el botón de alineación automática de la rotación en Set-up › Interface, este aparece en la página Make.
+
+### 1.2 Comparación antes y después de pulsar el botón
+
+Las coordenadas se alinean automáticamente con el múltiplo de 45° más cercano: 0°, 45°, 90°, 135°, etc. Cada ejemplo muestra la pantalla antes (izquierda) y después (derecha) de pulsar el botón.
+
+[Figura: Configuración general]
+
+En este ejemplo, RX = 85.37° y RZ = 89.81° están dentro del margen de error de 10° respecto a 90°, por lo que se han alineado a 90°; en cambio, RY = 12.15° está fuera del margen de 10° y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RY = -7.20° y RZ = 82.39° están dentro del margen de error de 10° respecto a 0° y 90°, respectivamente, por lo que se han alineado; en cambio, RX = 56.48° está fuera del margen y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RX = 83.30° y RZ = 133.87° están dentro del margen de error de 10° respecto a 90° y 135°, respectivamente, por lo que se han alineado; en cambio, RY = 11.79° está fuera del margen y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RX = 80.02° y RZ = 92.07° están dentro del margen de error de 10° respecto a 90°, por lo que se han alineado; en cambio, RY = 15.52° está fuera del margen y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RY = -5.41° y RZ = 86.91° están dentro del margen de error de 10° respecto a 0° y 90°, por lo que se han alineado; en cambio, RX = 114.37° está fuera del margen y no se ha alineado.
+
+[Figura: Configuración general]
+
+En este ejemplo, RX = 50.69° está dentro del margen de error de 10° respecto a 45°, por lo que se ha alineado; en cambio, RY = -12.50° y RZ = 74.24° están fuera del margen y no se han alineado.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_auto_orientation_alignment_button).
+
+Ejemplo 3008
+
+## 2. Paso a paso: bloquear el jog de orientación (Orientation Jog Lock)
+
+Evita que la postura de la herramienta cambie cuando solo se desea mover la posición. Actívelo en la pantalla Interface y bloquéelo en la pantalla de jog.
+
+[Figura: Configuración general]
+
+Cuando Orientation Jog Lock está activado, el jog de orientación (Orientation Jog) se bloquea.
+
+Para utilizar Orientation Jog Lock:
+
+1. Vaya a Setup › Interface.
+2. Active el botón Orientation Jog Lock.
+3. Haga clic en el botón Save.
+
+Esta función limita el rango de cambio de la orientación en Global, Local y User Jog.
+
+[Figura: Configuración general]
+
+Cuando está activada, aparece un icono de candado a la izquierda del jog de orientación.
+
+[Figura: Configuración general]
+
+Al hacer clic en el icono de candado, el jog de rotación se bloquea.
+
+La parte derecha de la figura anterior muestra la pantalla en estado bloqueado.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_jog_lock).

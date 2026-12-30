@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/communication_functions_items/socket_communication
+
+# Socket-Kommunikation
+
+## 12.9.5 socket_connect(v, S, v)
+
+Öffnet einen Socket-Port für die TCP/IP-Kommunikation und stellt die Verbindung zum Server her.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: IP-Adresse des Zielservers (Typ String)
+
+- i.e. ”192.168.0.10”
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+socket_connect(0, “192.168.0.10”, 5678)
+# Verbindet über Socket 0 mit Port 5678 der Serveradresse „192.168.0.10“
+```
+
+## 12.9.6 socket_disconnect(v)
+
+Schließt den Socket-Port der TCP/IP-Kommunikation und trennt die Verbindung.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+socket_disconnect(0)    # Trennt die geöffnete Kommunikation an Socket 0 und beendet sie.
+```
+
+## 12.9.7 socket_send_str(v, S)
+
+Sendet eine Zeichenkette über TCP/IP-Kommunikation an den Server.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: Zu sendende Zeichenkette.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+socket_send_str(0, “hello world”)   # Sendet „hello world“ an den mit Socket 0 verbundenen Server.
+
+var my_var = 1234
+socket_send_str(0, to_str(my_var))  # Sendet den Variablenwert als Zeichenkette an den mit Socket 0 verbundenen Server
+```
+
+## 12.9.8 socket_read_str(v)
+
+Gibt die über TCP/IP-Kommunikation vom Server empfangene Zeichenkette zurück.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+- Rückgabewert:
+
+S: Vom Server empfangene Zeichenkette
+
+Beispiel:
+
+```
+str receive_str = socket_read_str(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_str”
+}
+
+# Empfängt eine Zeichenkette vom mit Socket 0 verbundenen Server und zeigt sie bei Empfang im Alarmfenster an.
+# Sendet der Server „rainbow“, wird „rainbow“ in der String-Variablen receivce_str gespeichert.
+```
+
+## 12.9.9 socket_read_var(v)
+
+Hat die über TCP/IP-Kommunikation vom Server empfangene Zeichenkette die Form einer Zahl, wird sie als Zahl zurückgegeben.
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+- Rückgabewert:
+
+v: Vom Server empfangene Zahl
+
+Beispiel:
+
+```
+var receive_var = socket_read_var(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_var”
+}
+
+# Empfängt eine Zeichenkette vom mit Socket 0 verbundenen Server und wandelt sie in eine Zahlenvariable um. Bei Empfang wird sie im Alarmfenster angezeigt.
+# Sendet der Server „123.456“, wird 123.456 in receivce_var gespeichert.
+```

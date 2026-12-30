@@ -1,0 +1,748 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/variables_items/assign_function
+8.9.1 Función Assign (declaración de variables)
+
+# Función Assign (declaración de variables)
+
+[Figura]
+
+Función Assign, que declara las variables iniciales para poder utilizarlas. Las variables pueden declararse con 4 tipos.
+
+Existen el tipo variable, que guarda un solo número; el tipo array, que guarda una matriz de números; el tipo Point, que guarda la información de la postura (x, y, z, rx, ry, rz); el tipo Joint, que guarda los ángulos de las articulaciones; y el tipo string, que guarda una cadena.
+
+- Tipo Variable: un solo número.
+- Tipo Array: guarda una matriz (la longitud máxima es de 10 elementos).
+- Tipo Point: guarda la información de la postura (x, y, z, Rx, Ry, Rz).
+- Tipo Joint: guarda los ángulos de las articulaciones (J0, J1, J2, J3, J4, J5).
+- Tipo String: guarda una cadena.
+
+Al añadir la función Assign al Tree del programa, se muestra de la siguiente manera.
+
+[Figura]
+
+Al hacer clic en el Assign añadido, aparece la siguiente ventana emergente, en la que pueden declararse las variables deseadas.
+
+Para declarar varias variables a la vez, haga clic en el botón (Añadir, Add); así pueden declararse varias variables de distintos tipos.
+
+Una vez declaradas, el Tree muestra cuántas variables de cada tipo se han declarado.
+
+Si solo se declara una, el Tree muestra su nombre y su valor inicial, como se ve a continuación.
+
+[Figura]
+
+La ventana emergente de la función Assign se compone de los siguientes elementos.
+
+[Figura]
+
+1. Selecciona el tipo de variable (1 de entre Variable, Array, Point, Joint y String).
+2. Define el nombre de la variable.
+3. Configura el valor inicial de la declaración.
+
+- Para el tipo Variable, introduzca un solo número como valor inicial (p. ej., 1).
+- Para el tipo Array, introduzca el valor inicial como matriz, entre llaves (p. ej., {100, 200, 300}).
+- Para los tipos Point y Joint, introduzca el valor inicial como matriz de 6 elementos, entre llaves (p. ej., {300, 300, 300, 0, 90, 0}).
+- Para el tipo String, introduzca la cadena inicial entre comillas (p. ej., “hello_rb5”).
+
+4. Botón disponible solo en los tipos Point y Joint.
+
+Introduce automáticamente como valor inicial los 6 valores de la postura actual del robot (Point : x,y,z,Rx,Ry,Rz / Joint : J0, J1, J2, J3, J4, J5).
+
+## 1. Descripción detallada
+
+### 1.1 Icono y tipos de variables
+
+La función [Assign] se utiliza para crear (declarar) variables o asignarles un valor.
+
+El icono de [Assign] es el siguiente.
+
+Al hacer clic en él, se añade la **función [Assign]** al árbol del programa, como se muestra a continuación.
+
+Con la función [Assign] pueden crearse variables nuevas o asignarse valores. Las variables pueden declararse con los siguientes tipos.
+
+- Variable
+- Array
+- Point
+- Joint
+- String
+
+[Figura: Función Assign (declaración de variables)]
+
+[Figura: Función Assign (declaración de variables)]
+
+Los tipos de variables se definen de la siguiente manera.
+
+**Variable**
+
+Un solo elemento numérico (ex. my_var = 8.15)
+
+**Array**
+
+Varios elementos numéricos (ex. my_arr = {0, 1, 2, 3})
+
+**Point**
+
+Elemento formado por 6 números.
+
+Objeto que guarda la información de la postura (Posture) del TCP. (ex. my_pnt = {100,200,300,0,90,0})
+
+**Joint**
+
+Elemento formado por 6 números.
+
+Objeto que guarda la información de la postura como ángulos de las articulaciones.(ex. my_jnt = {10,20,30,40,0,90}
+
+**String**
+
+Cadena de caracteres ASCII (ex. my_str = “hello RB”)
+
+[Figura: Función Assign (declaración de variables)]
+
+1. Seleccione el tipo de la variable que desea crear/declarar/asignar.
+2. Introduzca el nombre de la variable.
+3. Introduzca el valor inicial. (No es obligatorio)
+4. Con el comando Assign pueden crearse varias variables.
+
+[Figura: Función Assign (declaración de variables)]
+
+Las variables creadas con [Assign] pueden utilizarse en comandos como [Script].
+
+El icono del comando [Script] es el siguiente. En la ventana Script pueden utilizarse expresiones o llamadas a funciones para diversos fines.
+
+[Figura: Función Assign (declaración de variables)]
+
+Los nombres de las variables pueden introducirse en la ventana Script directamente con el teclado o, de forma más cómoda, con el asistente de entrada situado a la izquierda del teclado.
+
+[Figura: Función Assign (declaración de variables)]
+
+### 1.2 Clases de variables
+
+Las variables se clasifican en **variables locales (Local Variables)**, **variables globales (Global Variables)**, **variables ROM** y variables del sistema (System Variables).
+
+**Local variable**
+
+Variable que solo se utiliza dentro del programa (proyecto) en el que se ha declarado.
+
+**Global variable**
+
+Variable común que puede utilizarse tanto en el programa en el que se ha declarado como en los subprogramas a los que se llama.
+
+El usuario puede declararla directamente o utilizar las variables globales predeclaradas por el fabricante.
+
+**ROM variable**
+
+Variable que conserva su valor aunque finalice el programa o se reinicie la caja de control.
+
+El fabricante ha predeclarado 10 variables ROM en total.
+
+**System variable**
+
+Variable que indica el estado o la información del sistema.
+
+Incluye diversos elementos, como la información de las articulaciones, la información de movimiento y el estado del sistema, y está predeclarada por el fabricante.
+
+### 1.3 Variables ROM
+
+**General variable:**
+
+Los datos guardados en las variables normales se borran cuando finaliza el programa o se apaga el sistema.
+
+**ROM variable:**
+
+Variable cuyos datos permanecen guardados en el sistema aunque finalice el programa o se apague el sistema.
+
+Los nombres de las variables ROM están predefinidos con el formato **_ROM_#**.
+
+[Figura: Función Assign (declaración de variables)]
+
+### 1.4 Reglas de nombres de las variables globales
+
+- Las variables globales, al igual que las demás, tienen los 5 tipos siguientes.
+
+Variable, Array, Point, Point, String.
+- Los nombres de las variables deben declararse con un formato determinado.
+
+“_V_” + “Variable name”
+
+```text
+_V_Global_Variable
+_A_Global_Array
+_P_Global_Point
+_J_Global_Joint
+_S_Global_String
+```
+
+- Las variables globales son volátiles, por lo que todos sus datos se borran cuando se detiene el programa.
+- Con los subprogramas, los datos pueden seguir utilizándose sin perderse.
+
+[Figura: Función Assign (declaración de variables)]
+
+### 1.5 Variables de DB
+
+[Figura: Función Assign (declaración de variables)]
+
+[Figura: Función Assign (declaración de variables)]
+
+- Con esta función, el valor de las variables se conserva aunque se reinicie la caja de control. Además, las variables declaradas en el programa principal también son accesibles desde los subprogramas, lo que permite compartir datos de forma coherente en toda la estructura del programa.
+
+[Figura: Función Assign (declaración de variables)]
+
+Ejemplo 1002
+
+## 2. Paso a paso: crear variables y cambiar su valor
+
+Se empieza por crear variables y después se utilizan variables locales y globales.
+
+### 2.1 Creación y uso de variables
+
+[Figura: Vídeo del icono y las características]
+
+Ejemplo de creación y uso de variables
+
+### 2.2 Cálculos con variables locales
+
+[Figura: Función Assign (declaración de variables)]
+
+1. Declare a, b y c con los valores iniciales 3, 7 y 0, respectivamente.
+2. `c = 0`
+3. `c = a + b = 3 + 7`
+4. `c = 10`
+5. `b = a – c = 3 – 10`
+6. `b = -7`
+
+[CONSEJO]
+La función [Debug] se utiliza para comprobar qué valor está guardado en la variable cuyo nombre se introduce.
+
+[Figura: Vídeo de Local variable]
+
+### 2.3 Incrementar en 1 en cada repetición
+
+[Figura: Función Assign (declaración de variables)]
+
+Declare 'cnt' con el valor inicial 0.
+
+En cada repetición (Repeat), el valor de 'cnt' aumenta en 1.
+
+[CONSEJO]
+La función [Debug] se utiliza para comprobar el valor guardado en la variable cuyo nombre se introduce.
+
+[Figura: Vídeo de Local variable]
+
+### 2.4 Uso de las variables globales predefinidas
+
+El siguiente ejemplo utiliza variables globales predefinidas en el sistema.
+
+Sus nombres tienen el formato **_GDATA_#**.
+
+[Figura: Función Assign (declaración de variables)]
+
+- **Main Program**: utiliza directamente **_GDATA_0** sin declarar la variable. (Porque ya está declarada previamente.)
+- **Sub Program**: utiliza la variable global cuyo valor se ha modificado en el programa principal.
+
+[Figura: Vídeo de Global variable]
+
+### 2.5 Declaración de variables globales propias
+
+Las variables globales definidas por el usuario pueden declararse de la siguiente manera.
+
+Si al asignar una variable se introduce su nombre según una regla determinada, se declara como variable global.
+
+- **Variable**: si se añade _V_ delante del nombre, se declara como variable global.
+- **Array**: si se añade _A_ delante del nombre, se declara como matriz global.
+- **Point**: si se añade _P_ delante del nombre, se declara como variable de punto global.
+- **Joint**: si se añade _J_ delante del nombre, se declara como variable de articulación global.
+- **String**: si se añade _S_ delante del nombre, se declara como cadena global.
+
+[Figura: Función Assign (declaración de variables)]
+
+El siguiente ejemplo utiliza una variable global declarada por el usuario.
+
+[Figura: Función Assign (declaración de variables)]
+
+- **Main Program**: declara la variable global '_V_mydata'.
+- **Sub Program**: las variables globales declaradas o utilizadas en el programa principal también pueden utilizarse en el subprograma.
+
+[Figura: Vídeo de Global variable]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_assign).
+
+Ejemplo 1012
+
+## 3. Paso a paso: compartir variables con un subprograma
+
+Las variables globales declaradas según las reglas de nombres anteriores se utilizan tanto en el programa principal como en el subprograma.
+
+### 3.1 Variables de datos (Variable, Array, String)
+
+[Figura: Vídeo del ejemplo 1 : variables de datos (Variable, Array, String)]
+
+[Figura: Función Assign (declaración de variables)]
+
+### 3.2 Variables de punto (Point & Joint)
+
+[Figura: Vídeo del ejemplo 2 : variables de punto (Point & Joint)]
+
+[Figura: Función Assign (declaración de variables)]
+
+[Figura: Función Assign (declaración de variables)]
+
+- **Type**: Relative
+- **Reference Point**: Not In List
+
+Las variables globales no aparecen como punto de referencia en el subprograma. Por ello, deben introducirse manualmente.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/global_variable).
+
+Ejemplo 1026
+
+## 4. Paso a paso: crear variables que se conservan al apagar el sistema
+
+El número y los nombres de las variables ROM están fijados, pero las variables de DB pueden guardarse con el nombre que se desee. Guarde un valor en la DB y vuelva a leerlo.
+
+### 4.1 Comandos de DB
+
+**Descripción de los comandos de DB**
+
+db_write: comando que guarda el valor de una variable en la base de datos (DB).
+
+db_read: comando que lee el valor de una variable guardado previamente en la DB.
+
+[Figura: Función Assign (declaración de variables)]
+
+### 4.2 Creación del programa
+
+1. Declare las variables que utilizará.
+2. Guarde las variables declaradas en la DB con el comando db_write.
+3. Lea las variables guardadas con el comando db_read.
+4. Compruebe las variables leídas con la función debug.
+
+(Con la DB solo se admiten los tipos Variable y String.)
+
+[Figura: Función Assign (declaración de variables)]
+
+[Figura: Función Assign (declaración de variables)]
+
+1. Declare las variables con la función [Assign].
+2. En la función [Script], guarde el valor de la variable en la DB con el comando db_write.
+
+[ ex: db_write(“nombre definido por el usuario”, valor definido por el usuario) ]
+
+[Figura: Función Assign (declaración de variables)]
+
+[Figura: Función Assign (declaración de variables)]
+
+3. En la función [Script], asigne con el comando db_read el valor guardado en la DB a la variable declarada en el paso 1.
+4. Compruebe con la función [Debug] que el valor de la variable se haya actualizado correctamente.
+
+[Figura: Función Assign (declaración de variables)]
+
+[Figura: Función Assign (declaración de variables)]
+
+Como muestra el ejemplo, los valores de las variables también son accesibles desde el subprograma.
+
+### 4.3 Ejecución y comprobación
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_db_variable).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/variables_items/user_input_function
+8.9.2 Función User Input (entrada del usuario)
+
+# Función User Input (entrada del usuario)
+
+[Figura]
+
+User Input se utiliza para cambiar el valor de una variable declarada durante la ejecución del programa.
+
+Declare la variable encima de User Input, como en la siguiente figura; cuando se ejecute User Input, introduzca el valor que desea aplicar.
+
+Si se elige omitir, el programa continúa sin introducir ningún valor; si se elige aplicar y continuar, el valor introducido se aplica a la variable y el programa continúa.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Icono y opciones
+
+[Figura: Función User Input (entrada del usuario)]
+[Figura: Función User Input (entrada del usuario)]
+
+- Esta función permite elegir opciones cómodamente en la UI de Rainbow, sin necesidad de botones externos.
+- Su icono aparece dentro del rectángulo rojo de la parte superior.
+
+[Figura: Función User Input (entrada del usuario)]
+
+[Figura: Función User Input (entrada del usuario)]
+
+[Figura: Función User Input (entrada del usuario)]
+
+- Las opciones disponibles son User Input y User Select.
+- Pueden utilizarse diversos tipos de variables, desde Variable hasta el formato ROM.
+
+Ejemplo 1027
+
+## 2. Paso a paso: actuar según el valor elegido por el operario
+
+Con las dos opciones anteriores se crea un programa para elegir una fruta. Según el número introducido, aparece una ventana de aviso distinta.
+
+### 2.1 Introducir directamente un número: User Input
+
+[Figura: Función User Input (entrada del usuario)]
+
+1. Declare primero la variable que se utilizará en User Input.
+
+[Figura: Función User Input (entrada del usuario)]
+
+[Figura: Función User Input (entrada del usuario)]
+
+2. Configure la opción como User Input y seleccione el tipo y el nombre de la variable declarada anteriormente.
+
+[Figura: Función User Input (entrada del usuario)]
+[Figura: Función User Input (entrada del usuario)]
+
+3. Con sentencias condicionales, cree un programa que ejecute la acción correspondiente al número introducido por el usuario.
+4. Ejemplo) En este programa, según el número que el usuario introduce en la variable fruit, se ejecuta: 0 apple, 1 banana, 2 -> orange, 3 -> strawberry, 4 -> tomato, 5 -> watermelon.
+
+[Figura: Función User Input (entrada del usuario)]
+
+5. Al ejecutar el programa, aparece una ventana en la que el usuario puede introducir un número.
+6. Cuando el usuario introduce el número deseado, se ejecuta la sentencia condicional correspondiente.
+
+[Figura: Función User Input (entrada del usuario)]
+
+7. Si el usuario introduce el 2, aparece la ventana de aviso orange, correspondiente a ese valor.
+
+### 2.2 Elegir de una lista: User Select
+
+[Figura: Función User Input (entrada del usuario)]
+
+1. Declare primero la variable que se utilizará en User Select.
+
+[Figura: Función User Input (entrada del usuario)]
+
+[Figura: Función User Input (entrada del usuario)]
+
+2. Configure la opción como User Select, introduzca el título de la ventana de aviso y seleccione el nombre de la variable declarada anteriormente.
+
+A continuación, introduzca el Comment deseado para cada Select Number.
+
+[Figura: Función User Input (entrada del usuario)]
+[Figura: Función User Input (entrada del usuario)]
+
+3. Con sentencias condicionales, cree un programa que ejecute la acción correspondiente al número introducido por el usuario.
+4. Ejemplo) En este programa, según el número que el usuario introduce en la variable fruit, se ejecuta: 0 apple, 1 banana, 2 -> orange, 3 -> strawberry, 4 -> tomato, 5 -> watermelon.
+
+[Figura: Función User Input (entrada del usuario)]
+
+5. Al ejecutar el programa, aparece una ventana en la que el usuario puede elegir.
+6. Cuando el usuario introduce el número deseado, se ejecuta la sentencia condicional correspondiente.
+
+[Figura: Función User Input (entrada del usuario)]
+
+7. Al introducir el 2, aparece la ventana de aviso orange, correspondiente al 2.
+
+### 2.3 Ejecución y comprobación (User Input)
+
+[Figura: Vídeo Example]
+
+### 2.4 Ejecución y comprobación (User Select)
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_input).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/variables_items/monitor_function
+8.9.3 Función Monitor (supervisión)
+
+# Función Monitor (supervisión)
+
+[Figura]
+
+Función que declara las variables (variable simple, matriz, variable de punto, etc.) que se desean observar en tiempo real durante la ejecución del programa.
+
+Al hacer clic en el icono de supervisión, a la derecha de la página Make/Play, pueden observarse en tiempo real los valores de las variables declaradas en la función Monitor.
+
+[Figura]
+
+En el programa de ejemplo anterior se declara una variable llamada my_count, que se incrementa en 1 cada segundo mediante una sentencia de repetición (Repeat).
+
+Con la función Monitor se especifica my_count como variable que se observará. Basta con introducir en ella el nombre de la variable.
+
+Para observar en tiempo real, durante la ejecución del programa, el valor de la variable especificada en Monitor, haga clic en el icono de supervisión de la derecha de la pantalla.
+
+[Figura]
+
+A continuación, al ejecutar el programa (Run, ▷), puede observarse en tiempo real cómo aumenta el valor de my_count cada 1 segundo, como en la siguiente figura.
+
+[Figura]
+
+Ejemplo 1028
+
+## 1. Paso a paso: observar los valores de variables y señales
+
+Inserte en un programa la función Monitor descrita anteriormente y compruebe los valores en la pantalla.
+
+[Figura: Función Monitor (supervisión)]
+
+[Figura: Función Monitor (supervisión)]
+[Figura: Función Monitor (supervisión)]
+
+- Esta función permite supervisar señales digitales y variables.
+- Al hacer clic en el botón “Supervisión”, en la parte inferior derecha, se activa la pantalla correspondiente.
+
+[Figura: Función Monitor (supervisión)]
+[Figura: Función Monitor (supervisión)]
+
+- Para supervisar variables, haga clic en el icono [Monitor] y cargue la variable que desea supervisar.
+- En cada línea solo puede añadirse una variable; para añadir varias, utilice el botón “Añadir” de la parte superior.
+
+[Figura: Función Monitor (supervisión)]
+
+[Figura: Función Monitor (supervisión)]
+
+- Supervise las variables registradas en el icono [Monitor].
+- También puede supervisarse el estado de las señales de entrada y salida digitales.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_monitor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/welding
+8.10 Funciones de soldadura
+
+# Funciones de soldadura
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/welding_items/arcsensing_function
+8.10.1 Función ArcSensing (detección de arco)
+
+# Función ArcSensing (detección de arco)
+
+[Figura]
+
+[Figura]
+
+La detección de arco utiliza la corriente de la máquina de soldar para mantener la calidad de la soldadura ante los problemas debidos a la desviación del material base o de la enseñanza.
+
+Se divide en detección de arco unidireccional y multidireccional; para utilizarla junto con la oscilación, debe emplearse la multidireccional.
+
+[Figura]
+
+En la detección de arco unidireccional puede configurarse el valor medio de la entrada analógica durante un tiempo determinado o un valor de destino.
+
+Los parámetros permiten configurar en qué dirección y en qué medida se realiza la corrección según el valor de entrada.
+
+[Figura]
+
+En la detección de arco multidireccional, el valor de destino se define como la media de la entrada analógica durante un tiempo determinado, y puede configurarse en qué medida se corrige para seguirlo en la dirección de avance del robot y en la dirección de oscilación.
+
+Las funciones avanzadas permiten configurar la capacidad de respuesta de la detección de arco y aplicar una excentricidad voluntaria.
+
+## 1. Descripción detallada
+
+### 1.1 Principio de funcionamiento de la detección de arco
+
+La detección de arco corrige automáticamente la altura y la dirección del punto central de la oscilación a partir de las variaciones de la señal de arco (corriente/tensión) de la máquina de soldar.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Combina los valores del sensor de corriente/tensión con los parámetros de RB para seguir automáticamente la trayectoria de soldadura.
+
+### 1.2 Condiciones de uso
+
+[Figura: Función ArcSensing (detección de arco)]
+
+1. La función Arc Sensing solo puede utilizarse en el modo “Weaving2 → Trapezoidal”.
+2. Como esta función corrige la simetría izquierda-derecha de Weaving Direction, el ángulo de la antorcha (ángulo del TCP) debe configurarse a 45 grados respecto al material base.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Si durante la enseñanza se ha producido un error de ángulo o una desviación grandes, la corrección también se basa en ese error en el tramo de adquisición de datos, por lo que es posible que la detección de arco no sea precisa. En ese caso, utilice la función Advanced para corregirlo.
+
+### 1.3 Configuración básica y filtro
+
+[Figura: Función ArcSensing (detección de arco)]
+
+**① On (Multi Direction)**
+
+Corrige tanto la dirección de avance del hilo (Feeding Direction) como la dirección izquierda-derecha de la oscilación (Weaving Direction).
+
+**② Analog Input CH, T1, T2, Filter**
+
+- **Analog Input CH**: especifica el canal analógico que recibe la señal Arc Voltage o Arc Current de la máquina de soldar.
+- **T1(sec)**: inicio del intervalo con el que se define el valor de destino en la dirección de avance del hilo (Feeding Direction).
+- Como la corriente presenta mucho ruido justo después de generarse el arco, normalmente se recomienda un valor de unos 0.5~1.0 sec después.
+- **T2(sec)**: final del intervalo con el que se define el valor de destino en la dirección de avance del hilo (Feeding Direction).
+- La media de la corriente obtenida entre T1 y T2 define el valor de destino en la dirección de avance del hilo (Feeding Direction).
+- Arc-Sensing empieza a funcionar a partir de este momento.
+- Debe introducirse un valor mayor que T1; normalmente se especifica un tiempo posterior a T1 en más de un periodo de oscilación. Si no se necesita la detección de arco en la dirección de avance del hilo (Feeding Direction), T1 y T2 pueden tener valores muy pequeños.
+- **Filter(Hz)**: valor del filtro que elimina el ruido de la señal analógica.
+- Con un valor alto: la respuesta es rápida, pero más sensible.
+- Con un valor bajo: la respuesta es lenta, pero más estable y suave.
+
+### 1.4 Corrección en la dirección de avance (Feeding Direction)
+
+Valores que corrigen la altura del hilo en la dirección de avance.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+- **P gain**: valor que corrige en proporción al error instantáneo de la tensión de arco (valor Arc de destino – valor Arc real). (Normalmente se empieza en 0.1 y se aumenta de forma gradual.)
+- Con un valor alto: la respuesta es rápida, pero inestable.
+- Con un valor bajo: la respuesta es estable, pero lenta.
+- Al aumentar P, el cordón puede oscilar de izquierda a derecha; se recomienda aumentarlo poco a poco hasta encontrar el punto adecuado.
+- **I gain**: parámetro que corrige el error acumulado. (Se recomienda ajustar primero P gain y modificar después I gain poco a poco para comprobar el rendimiento; en general, basta con P gain.)
+- **Anti Wind Rate**: limita el efecto de la corrección debida a I gain.
+- **Max Deviation**: corrección máxima que el robot puede desplazarse en la dirección Feeding dentro de un periodo o ciclo.
+
+### 1.5 Corrección en la dirección izquierda-derecha (Weaving Direction)
+
+Parámetros que calculan la posición central comparando los valores Arc en los dos extremos de la trayectoria de oscilación.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+- **P gain**: mismo principio que en Feeding Direction.
+- **I gain**: mismo principio que en Feeding Direction.
+- **Anti Wind Rate**: mismo principio que en Feeding Direction.
+- **Max Deviation**: corrección máxima que el robot puede desplazarse en la dirección izquierda-derecha de la oscilación en 1 corrección.
+
+### 1.6 Opciones avanzadas (Advanced)
+
+[Figura: Función ArcSensing (detección de arco)]
+
+- **Average Window**: permite elegir cómo se calcula la media de los valores de Arc sensing.
+- Full Period: utiliza la media de todo el periodo de oscilación. (Recomendado)
+- Half Period: utiliza la media de solo la mitad del periodo de oscilación.
+- **Weaving Direction Rate**: controla la corrección de la dirección respecto a la simetría del periodo de oscilación. (Pruebe valores adecuados a partir de 0.01)
+- Función que corrige aumentando el valor de tensión del tramo simétrico del periodo de oscilación. Por ejemplo, si la tensión de referencia del tramo simétrico es de 5A, la corrección se realiza introduciendo un valor de tensión mayor, como 6A, según la corrección necesaria.
+- **Weaving Direction Ref(A)**: valor Arc de referencia de la detección de arco. (Normalmente no se utiliza)
+- **Weighting Mode**: aplica una ponderación a los valores de corriente medidos en la trayectoria de oscilación. Como en los extremos de la oscilación (donde cambia la dirección) el ruido de la corriente es grande, este modo determina en qué medida se tiene en cuenta la corriente de esa zona.
+- Curve: para minimizar el ruido de los puntos de inflexión, reduce la ponderación hacia los extremos y da prioridad a los datos del tramo central, más estable.
+- Linear: tiene en cuenta la corriente de forma lineal, incluido el ruido de los puntos de inflexión.
+- None: tiene en cuenta por igual todos los valores medidos.
+
+Ejemplo 5012
+
+## 2. Paso a paso: ajustar la detección de arco durante la soldadura
+
+**Función utilizada:** Make › ArcSensing
+
+Los elementos descritos anteriormente se aplican a una soldadura real. Prepare el equipo, cambie los valores uno a uno y compare los resultados.
+
+### 2.1 Preparación del equipo
+
+Este manual se ha elaborado con el siguiente sistema.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Se ha utilizado un equipo de soldadura que integra la fuente de alimentación y el alimentador de hilo, como en la foto de la izquierda de la figura anterior. Además, esta tarea se basa en la soldadura MIG, en la que la antorcha es el polo positivo (+) y el material base el polo negativo (–), por lo que el sensor Hall se ha orientado como en la foto del centro.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Las entradas analógicas de la caja de control de los robots colaborativos Rainbow utilizan el rango 0~10V; por ello, el sensor Hall convierte la corriente de soldadura DC de 0~500A en una tensión analógica de 0~10V DC.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+La soldadura MIG utiliza un control de tensión constante, en el que la tensión se mantiene fija y la corriente varía automáticamente según la velocidad de alimentación del hilo. Para supervisar con exactitud el estado real de la soldadura, la corriente debe medirse con rapidez y precisión, por lo que es necesario activar el modo ADC de alta resolución.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Comparación de Arc Sensing On / Off
+
+### 2.3 Ajuste del filtro y los parámetros
+
+**Si solo se modifica Filter(Hz)**
+
+[Figura: Función ArcSensing (detección de arco)]
+
+**Ajuste de los parámetros**
+
+Ajuste los parámetros de la detección de arco según el rendimiento y las características de la máquina de soldar.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+### 2.4 Comparación de Weaving Direction Rate
+
+Weaving Direction Rate: controla la corrección de la dirección respecto a la anchura de oscilación. (Se recomienda introducir un valor adecuado a partir de 0.01.)
+
+**0.1 (foto de la izquierda) / -0.01 (foto de la derecha)**
+
+[Figura: Función ArcSensing (detección de arco)]
+
+**0.01 (foto de la izquierda) / 0.02 (foto de la derecha)**
+
+[Figura: Función ArcSensing (detección de arco)]
+
+**Comparación de los resultados de la soldadura**
+
+No se ha aplicado Arc Sensing; solo se ha utilizado “Weaving2 → Trapezoidal”.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Posición de la antorcha con Weaving Direction Rate en 0 (izquierda) y en 0.02 (derecha).
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Resultado de la soldadura con Weaving Direction Rate en 0.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Resultado de la soldadura con Weaving Direction Rate en 0.02.
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Foto sin detección de arco / Weaving Direction Rate: 0 / Weaving Direction Rate: 0.02 (desde la izquierda)
+
+[Figura: Función ArcSensing (detección de arco)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/arc_sensing).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/welding_items/arcweld_function
+8.10.2 Función ArcWeld (soldadura por arco)
+
+# Función ArcWeld (soldadura por arco)
+
+[Figura]
+
+[Figura]
+
+Función especial para la soldadura por arco. Es una macro especial que permite utilizar rápidamente funciones que podrían crearse con Wait / D.Out, etc.
+
+Para utilizarla, deben configurarse previamente los parámetros y la conexión de la máquina de soldar en Device, en la página Setup.
+
+Como en la figura anterior, permite insertar en el programa de forma rápida y sencilla la velocidad de soldadura/la corriente de soldadura/la tensión/las opciones de tratamiento de las señales de seguridad, etc.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/welding_items/d_weld_function
+8.10.3 Función D.Weld (máquina de soldar)
+
+# Función D.Weld (máquina de soldar)
+
+[Figura]
+
+[Figura]
+
+Función que permite utilizar máquinas de soldar digitales. Después de seleccionar la máquina, pueden configurarse las condiciones de inicio y de finalización de la soldadura, sus ajustes, etc.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/welding_items/weaving_function
+8.10.4 Función Weaving (oscilación)
+
+# Función Weaving (oscilación)
+
+[Figura]
+
+Función especial para la oscilación en soldadura. La trayectoria del TCP de los movimientos incluidos en ella se modifica automáticamente para realizar la oscilación configurada.
+
+Seleccione la forma de oscilación y las opciones deseadas e introduzca sus valores.
+
+[Figura]
+
+La parte izquierda de la siguiente figura muestra un movimiento normal. Si este mismo movimiento se incluye en Weaving, se traza una trayectoria del TCP con la oscilación aplicada (el ejemplo de la derecha corresponde a una oscilación triangular).
+
+[Figura]

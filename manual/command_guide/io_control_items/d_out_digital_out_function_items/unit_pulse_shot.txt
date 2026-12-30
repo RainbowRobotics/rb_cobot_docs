@@ -1,0 +1,19 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/unit_pulse_shot
+
+# Unit Pulse shot
+
+You can select the port you want to use and input a time between 0 and 3 seconds for T1 to T3. The pulse signal will be output according to the set time.
+
+[Figure]
+
+When the control box is connected to the tablet PC, configure the target signal field as shown in the figure above and press the Preview button. The control box will then output a digital signal.
+
+[Figure]
+
+If you set T1 to 2 seconds, T2 to 3 seconds, and T3 to 2 seconds, the pulse will be generated for each set time when previewed.
+
+Additionally, if you set the pulse mode to "normal pulse," the LOW-HIGH-LOW signal cycle will be set, as shown on the right side of the figure above. In "inverted pulse" mode, the HIGH-LOW-HIGH signal cycle will be set.
+
+Both normal and inverted pulses have a separate Non-Block mode. In Non-Block mode, the next command will be executed in parallel while the pulse is being output.
+
+If Non-Block mode is not used, the unit pulse output process will wait for the full cycle to complete before proceeding to the next command.

@@ -1,0 +1,215 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/external_axis_ext_axis_function
+
+# 부가축(Ext.Axis) 기능
+
+[그림]
+
+[그림]
+
+최대 6개까지 부가축을 제어할 수 있으며 Set-up의 Device에서 설정한 내용을 기반으로 부가축을 움직일 수 있습니다.
+
+각 축에 대한 목표 값을 설정할 수 있으며 속도 및 가속도는 0 ~ 1 의 값을 집어 넣습니다.
+
+- ‘옵션 : 다축 동작’의 경우, 동작하고자 하는 축이 여러 개 있을 경우 동시에 작업을 종료할지 각각 개별적으로 종료할지를 결정합니다.
+- ‘옵션 : 명령어 종료 조건’의 경우, 해당 명령어가 실행된 후 동작이 종료 될 때까지 대기할지 계속 진행할지 등에 대한 선택이 가능합니다.
+
+## 1. 세부 설명
+
+부가축을 쓰려면 하드웨어를 연결하고, 서보드라이브와 로봇을 차례로 설정해야 합니다.
+
+**사용 기능:** RS Automation, RSware, Ext.Axis, M.Point
+
+주의사항
+
+본 매뉴얼은 RS Automation의 CSD7 서보드라이브와 CSMT 모터를 기준으로 작성되었습니다. 다른 서보드라이브 또는 모터를 사용하는 경우에는 설정 값이 본 매뉴얼과 다를 수 있습니다.
+
+[그림: RS Automation CSD7 서보드라이브와 CSMT 모터]
+
+### 1.1 하드웨어 연결
+
+본 매뉴얼은 RS-Automation의 서보드라이브 **CSD7** 모델을 기준으로 작성되었습니다.
+
+[그림: 하드웨어 연결 화면]
+
+- 서보 드라이브 메인 전원 (220V, 단상 or 3상)
+- USB(mini 5pin) : RSware 설정 (external computer)
+- 3상 모터 전원 케이블, 엔코더 케이블, 접지
+- RS – RB 통신 케이블 : 펄스 트레인 제어 (Max pulse : 90,000 pulse/sec)
+- RB 외부축 보드 : 24V, CAN 통신
+
+[그림: 하드웨어 연결 화면]
+
+### 1.2 서보드라이브 설정 (RSware)
+
+1. "RSware"를 설치 후 실행합니다.
+2. "Create new file"을 확인한 후 OK를 클릭합니다.
+
+[그림: 소프트웨어 연결: RS-ware 세팅 화면]
+
+3. 메인 전원 확인 : 단상 or 3상
+4. 모터 모델 확인 : CSMT-04BQ
+
+[그림: 소프트웨어 연결: RS-ware 세팅 화면]
+
+5. 회전 방향 선택 : Step/Direction Negative Logic
+6. 기어비 설정
+- 모터가 1 회전(360도)하기 위한 pulse 비율 설정
+- 4000(RB UI) : 131,072(motor encoder) 로 설정 (motor encoder의 값은 고정이나 RB UI의 pulse 값은 조절이 가능합니다.)
+
+[그림: 소프트웨어 연결: RS-ware 세팅 화면]
+
+주의
+
+RB UI의 Encoder Pulse값과 RS-ware의 Pulse 값은 항상 같아야 합니다. 그렇지 않으면 오류가 발생하거나 정확한 위치로 이동하지 않을 수 있습니다.
+
+기어비 설정은 모터 모델에 따라 **엔코더 분해능이 다르므로**, 반드시 모터 매뉴얼을 확인하여 **해당 분해능 값을 적용**해야 합니다.
+
+예) CSMA 모터 ▶ 23-bit ▶ 8,388,608 / CSMT 모터 ▶ 17-bit ▶ 131,072
+
+7. 기어비 설정 (6번과 같습니다.)
+8. 백업 배터리 장착 여부 확인 : Installed (장착 여부에 따라 Installed 또는 Not Installed로 설정)
+9. Encoder Reset : 엔코더의 현재 위치를 영점으로 초기화
+
+[그림: 소프트웨어 연결: RS-ware 세팅 화면]
+
+### 1.3 로봇 설정
+
+**Type : Rotation**
+
+[그림: 로봇 설정 화면]
+
+1. 외부 축 사용 여부 설정
+2. 타입 선택 : 회전(Rotation)
+3. 최대 속도 & 가감속(deg/sec)
+예) 감속기 비율 : 101, RB Encoder : 4000pulse
+(1) 90,000 pulse/sec × 360 deg / 4,000 pulse = 8,100 deg/sec
+(2) 8,100 pulse/sec × 1 rotation / 360 deg = 22.5 rotation/sec
+(3) 101(감속기 비율) × 1 rotation / 22.5 rotation/sec = 4.49 sec
+(4) 360 deg / 4.49 sec = 80.19 (최대 속도)
+**주의) 이 최대 이상을 입력하면 error가 발생합니다.**
+4. 최대 이동 가능 범위 입력 (deg)
+5. 설치된 모터의 감속기 비율 입력
+6. 조깅 속도 및 가감속 설정 (0.0 ~ 1.0)
+7. RB 외부축 제어보드 엔코더 값 입력
+- RB 외부축 제어보드의 엔코더 pulse 수는 RSware 설정 값과 동일
+- RB 기본값 : 4,000(권장)
+8. "Make" 메뉴에서 외부축 조깅 버튼 활성화
+9. 저장한 데이터 값 가져오기
+
+**Type : Linear**
+
+[그림: 로봇 설정 화면]
+
+1. 외부 축 사용 여부 설정
+2. 타입 선택 : 직선(Linear)
+3. 최대 속도 및 가감속 (mm/sec)
+예) 모터 1회전당 이동 거리 : 35 mm
+① 감속비 : 360 (deg) / 35 (mm) = 10.285
+② 90,000 pulse/sec (RB 외부축 제어보드, 고정값) × 35mm / 1,000 pulse(RB encoder) = 3150 mm/sec
+**최대 값을 초과하면 에러 알람이 발생합니다.**
+4. 최대 이동 가능 범위 입력 (mm)
+5. 감속비 입력 (Enter 10.285)
+6. 조깅 속도 및 가감속 설정 (0.00 ~ 1.00)
+7. RB 외부축 제어보드 엔코더 값 입력
+- RB 외부축 제어보드의 엔코더 펄스 수는 RSware 설정 값과 동일해야 합니다.
+- 1,000 (속도와 정밀도를 고려하여 계산된 값을 입력)
+8. "Make" 메뉴에서 외부축 조깅 버튼 활성화
+9. 저장한 데이터 값 가져오기
+
+### 1.4 부가축 캘리브레이션
+
+[그림: 로봇 설정 화면]
+
+1. 설정 – 부가축 캘리브레이션
+2. 부가축 번호 선택
+3. 캘리브레이션 시작
+4. 캘리브레이션 지점 추가 : 최소 4개 이상의 포인트를 추가합니다.
+5. 캘리브레이션 완료
+
+주의
+
+외부 축(Ext. Axis)을 정확하게 보정하기 위해서는 TCP를 반드시 설정해야 합니다.
+
+**부가축 캘리브레이션 - Rotation**
+
+[그림: 로봇 설정 화면]
+
+- Step1) Tool Center Point 설정
+- Step2) 동일한 지점을 티칭할 수 있도록 회전하는 물체에 표시를 합니다.
+- Step3) "Calibration Start" 클릭
+- Step4) 외부 축을 일정 간격으로 회전시키면서 TCP가 표시된 티칭 마크와 정확히 일치하도록 티칭한 후 "Calibration Add+"를 누릅니다. (최소 4개 이상의 포인트 추가)
+- Step5) "Calibration Finish" 클릭
+
+[그림: 로봇 설정 화면]
+
+**부가축 캘리브레이션 - Linear (Track)**
+
+[그림: 로봇 설정 화면]
+
+- Step1) Tool Center Point 설정
+- Step2) 기준 티칭 포인트를 생성합니다.
+- Step3) "Calibration Start" 클릭
+- Step4) 트랙을 일정 간격으로 이동시키면서 TCP가 기준 티칭 포인트와 정확히 일치하도록 티칭한 후 "Calibration Add+"를 누릅니다. (최소 4개 이상의 포인트 추가)
+- Step5) "Calibration Finish" 클릭
+
+### 1.5 부가축 이동
+
+**Jogging**
+
+[그림: 부가축 이동 화면]
+
+1. "External Axis Jogging Button" 활성화
+2. "Ext. Axis" 활성화
+
+**이동 명령 : Ext.Axis**
+
+[그림: 부가축 이동 화면]
+
+1. 동작 모드 : Absolute & Relative
+2. 목표 값 (deg / sec)
+3. 속도 (deg (mm) / s)
+4. 가속도 (degree (mm) / s²)
+5. 기능 : 가져오기 (save the current point) & 이동
+6. 옵션 : 다축 동작
+- 동시 동작 : 시간 기준으로 이동
+- 로봇 팔과 별도로 이동
+7. 옵션 : 명령어 종료 조건
+- 동작 종료 대기
+- 다음 동작 동기화
+- 계속 진행
+
+**이동 명령 : M.Point**
+
+[그림: 부가축 이동 화면]
+
+- Move : Starting point : Pro Clear + Add / Middle point : Pro Add / Last point : Pro Add + Run
+- Type : Linear movement : Normal Pnt. / Round movement : Corner Pnt.
+- 속도 반영 : 로봇 속도 우선 / 시간 기반 속도(동시 고려) : Time sync
+- 가져오기 : 현재 부가축 위치 저장
+- 이동 : 저장된 위치로 이동
+
+예제 3004
+
+## 2. 따라 하기: 부가축과 로봇 함께 움직이기
+
+위에서 설정한 부가축을 프로그램에서 사용합니다. 부가축만 따로 움직인 다음, 로봇과 동기화해서 움직입니다.
+
+### 2.1 실행 화면
+
+[그림: 동작 영상]
+
+### 2.2 로봇 프로그램
+
+[그림: 예제 프로그램 화면]
+
+- 부가 축 이동 (로봇과 별도 동작)
+- 속도 설정 : 모든 직선 이동 속도를 8 mm/s로 고정
+- 부가 축 & 로봇 이동 (로봇과 동기화)
+
+[그림: 예제 프로그램 화면]
+
+- 작업 절차 : Pro Clear(Clear points) → Pro Add(Add positions) → Pro Run (Move start)
+- Pro Clear와 Pro Run의 데이터는 중요하지 않습니다.
+- 경로에 따라 Type의 Normal Pnt.와 Corner Pnt.를 적절히 사용해야 합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_ext_axis)에서 볼 수 있습니다.

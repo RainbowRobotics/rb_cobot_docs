@@ -1,0 +1,902 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/pickit
+Pickit
+
+# Pickit
+
+## 1. Connection Configure
+
+[Figure]
+
+Connects communication between Pickit and the RB system. Enter the socket number and IP address.
+
+You can also choose whether to show an alarm popup or ignore the problem when the connection fails or a communication error occurs.
+
+## 2. Send Command
+
+[Figure]
+
+Sets the command to send to Pickit and the data for the command.
+
+Example 5006
+
+## 3. Try it: Find and pick parts with Pickit
+
+Use Connection Configure and Send Command above in the actual order of work. Connect the hardware and finish the calibration, then the robot picks up the product found by the vision system.
+
+### 3.1 Concept
+
+- This system picks up products using PICK-IT (3D vision system).
+- It exchanges data with the vision system over TCP communication.
+- The vision camera is fixed, and the vision and robot coordinate systems can easily be synchronized with a calibration plate.
+
+[Figure: Concept screen]
+
+### 3.2 Hardware configuration and connection
+
+[Figure: Hardware configuration and connection screen]
+
+[Figure: Hardware configuration and connection screen]
+
+| Item | Setting |
+|---|---|
+| PC IP Address | IP : 169.254.5.182 / Subnet mask : 255.255.255.0 |
+| Robot IP Address | IP : 169.254.5.182 (Port 5001) / Subnet mask : 255.255.255.0 / Gate way : 169.254.5.1 |
+
+※ The IP address may differ depending on the camera version or specifications. For details, check the relevant documents or contact the PICK-IT staff.
+
+### 3.3 Vision calibration
+
+[Figure: Calibration with vision screen]
+
+1. Click the Calibration button.
+2. Click the Start calibration button.
+3. Select the camera mounting method and the robot type.
+4. Click the Next button.
+
+[Figure: Calibration with vision screen]
+
+5. Install the calibration plate and teach Calib-pos
+- When teaching each calib-pos, the vision camera must be able to recognize at least 3 sides of the calibration plate.
+6. Click the Next button.
+7. Automatic calibration by running the robot program
+8. Click the Next button.
+
+※ The calibration method may differ depending on the PICK-IT system version. For details, check the relevant documents or contact the PICK-IT staff.
+
+[Figure: Calibration with vision screen]
+
+- Teaching point : Calib_Pos 1 to 5
+- Connect to Vision-PC
+- Auto vision calibration
+- Send calibration request
+- Check the connection between Vision-PC and the robot (optional, not mandatory)
+
+**Robot Program**
+
+[Figure: Calibration with vision screen]
+
+From left, the settings screens for Connect to Vision-PC and Send calibration request.
+
+[Figure: Calibration with vision screen]
+
+### 3.4 Vision program settings
+
+**Setup : ROI and vision settings**
+
+[Figure: Vision Program setting screen]
+
+1. Set the ROI-box origin
+2. Set the size of the ROI-box
+
+**Detection : Product settings and registration**
+
+[Figure: Vision Program setting screen]
+
+3. Set the product detection tolerance and matching score
+
+**Picking : Settings for tool and product pick**
+
+[Figure: Vision Program setting screen]
+
+[Figure: Vision Program setting screen]
+
+1. Tool shape and TCP settings
+2. Pick point setting
+- PICK-IT can pick up products in a variety of ways. (Ex: picking horizontally, vertically, etc.)
+3. Priorities and other settings for Pick
+
+※ For details, check the relevant documents or contact the PICK-IT staff.
+
+### 3.5 Create the robot program
+
+[Figure: Robot Program screen]
+
+The PICK-IT system calculates compensation values relative to the robot base coordinate system, so we recommend setting the TCP orientation the same as the base coordinate system.
+
+- How to change the TCP orientation
+1) Align the robot horizontally with the base coordinate system in the direction in which it picks up the product.
+2) Setting – TCP Orientation Change – Frame Global (Base) – Change TCP Orientation Info
+
+[Figure: Robot Program screen]
+
+- Connects to Vision-PC.
+- Checks the PICK-IT mode. If it is not "Enable robot mode", change it in the web interface.
+- Send the vision and product job model
+- Repeat : Pick(Vision) & Place
+- Receive the vision detection status and data
+- If product detection fails or an error occurs, the robot goes home and the program stops.
+- Pick movement : Set the pick-wait offset position – the pick-wait position is set in the vertical direction of the product based on the TCP target coordinate system
+
+[Figure: Robot Program screen]
+
+From left, the settings screens for Connect to Vision-PC, Check the PICK-IT mode, and Send Vision and Product Job Model.
+
+[Figure: Robot Program screen]
+
+From left, the settings screens for Receive Vision detection status & data and Set Pick-wait offset pos.
+
+### 3.6 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/3d_vision_pickit).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/modbus_client_interrupt
+Modbus Client(Interrupt)
+
+# Modbus Client(Interrupt)
+
+## 1. Connection Configure
+
+[Figure]
+
+This is a function that connects the RB system as a client in Modbus communication. User will enter the socket number, IP address, and port.
+
+User can also decide whether to turn on or ignore alarm pop-up in the event of a connection failure or communication error and set a communication timeout time.
+
+## 2. Write Single variable
+
+[Figure]
+
+This is a function to input word type data to one address through Modbus communication. At this time, enter the name of a number or variable for the transfer value.
+
+## 3. Read Single variable
+
+[Figure]
+
+This is a function to read the value of one word type data from the address through Modbus communication. At this time, the read value is saved in the assigned variable.
+
+## 4. Write Array
+
+[Figure]
+
+This is a function to input word data from the start address to the specified number of addresses through Modbus communication.
+
+At this time, the previously declared array should be written in ‘Array Name’ and the length should not exceed 20, the maximum length of the array.
+
+## 5. Read Array
+
+[Figure]
+
+This function reads data from the start address to the specified number of addresses through Modbus communication.
+
+At this time, the previously declared array should be written in ‘Array Name’ and the length should not exceed 20, the maximum length of the array.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/omron_plc_fins_protocol
+OMRON PLC(FINS Protocol)
+
+# OMRON PLC(FINS Protocol)
+
+## 1. Connection Configure
+
+[Figure]
+
+A function that connects communications between the OMRON PLC and the RB system. User will enter the socket number, IP address, and port.
+
+User can also decide whether to turn on or ignore alarm pop-up in the event of a connection failure or communication error and set a communication timeout time.
+
+## 2. Write Single variable
+
+[Figure]
+
+The ability to enter values for one address of PLC. Enter a number or variable name for the transfer value.
+
+## 3. Read Single variable
+
+[Figure]
+
+The ability to read values from one address in PLC. The read values are stored in the variable you specify (Variable).
+
+## 4. Write Array
+
+[Figure]
+
+The ability to enter numbers from the starting address of the PLC to the specified number of addresses.
+
+The pre-declared array must be written to Array Name and should not exceed the maximum length of the array, 20
+
+## 5. Read Array
+
+[Figure]
+
+The ability to read data from the starting address of PLC to the specified number of addresses.
+
+The pre-declared array must be written to Array Name and should not exceed the maximum length of the array, 20
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/siemens_plc_s7_protocol
+Siemens PLC(S7 Protocol)
+
+# Siemens PLC(S7 Protocol)
+
+## 1. Connection Configure
+
+[Figure]
+
+A function that connects communications between the Siemens PLC and the RB system. User will enter the socket number, IP address, and port.
+
+User can also decide whether to turn on or ignore alarm pop-up in the event of a connection failure or communication error and set a communication timeout time.
+
+## 2. Write Single variable
+
+[Figure]
+
+The ability to enter values for one address of PLC. Enter a number or variable name for the transfer value.
+
+## 3. Read Single variable
+
+[Figure]
+
+The ability to read values from one address in PLC. The read values are stored in the variable you specify (Variable).
+
+## 4. Write Array
+
+[Figure]
+
+The ability to enter numbers from the starting address of the PLC to the specified number of addresses.
+
+The pre-declared array must be written to Array Name and should not exceed the maximum length of the array, 20
+
+## 5. Read Array
+
+[Figure]
+
+The ability to read data from the starting address of PLC to the specified number of addresses.
+
+The pre-declared array must be written to Array Name and should not exceed the maximum length of the array, 20
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/onrobot_eye
+OnRobot Eye
+
+# OnRobot Eye
+
+## 1. Connection Configure
+
+[Figure]
+
+A function that connects communications between the OnRobot Eye and the RB system. User will enter the socket number, IP address, and port.
+
+User can also decide whether to turn on or ignore alarm pop-up in the event of a connection failure or communication error and set a communication timeout time.
+
+## 2. Send Command
+
+[Figure]
+
+You can send commands to the OnRobot Eye. When you send commands, you can set the timeout by communication timeout.
+
+## 3. Detect Object
+
+[Figure]
+
+[Figure]
+
+The OnRobot Eye's task number must be pre-set and is intended to execute the set task.
+
+For data obtained through the feature, you can select the properties on the keyboard as Devices and use them in the list.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/example_2013_how_to_read_csv_file
+Example 2013. How to read CSV FILE
+
+# Example 2013. How to read CSV FILE
+
+**Features used:** Make › Interface › Device Type(CSV File)
+
+## 1. Details
+
+### 1.1 Where to put the CSV file
+
+CSV file location: Galaxy › Android › data › com.rainbow.cobot › files › work
+
+[Figure: Settings screen]
+
+CAUTION
+
+The CSV file must be in the work folder.
+
+### 1.2 Read numbers: Read Variable
+
+Make › Interface › Device Type(CSV File) › Function(Read Variable)
+
+[Figure: CSV File – Read Variable screen]
+
+- Enter the name of the CSV file in File Name. (Ex: "csv_file")
+- Specify the cell to read with Row and Column. Row and column numbers start at 0.
+- In Variable name to store, specify the variable (var_csv) that saves the value.
+
+[Figure: CSV File – Read Variable screen]
+
+### 1.3 Read strings: Read String
+
+Make › Interface › Device Type(CSV File) › Function(String Variable)
+
+[Figure: CSV File – Read String screen]
+
+[Figure: CSV File – Read String screen]
+
+Example 2013
+
+## 2. Try it: Move the robot with values read from a CSV file
+
+Split the string you read above into 6 joint values and use them to move the robot.
+
+[Figure: Example screen]
+
+Read the string saved in one cell of the CSV file into str_csv, then split it into the array arr_csv with the script str_parse(str_csv, "S", "E", ",") and use it as the joint values of Move J.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_read_csv_file).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/example_5013_3d_vision_mech_mind
+Example 5013. 3D Vision (Mech Mind)
+
+# Example 5013. 3D Vision (Mech Mind)
+
+**Features used:** Interface (MechMind 3D)
+
+## 1. Details
+
+### 1.1 System overview
+
+[Figure: System overview screen]
+
+- **Product picking system with Mech-Mind**: This system identifies and picks products with a Mech-Mind 3D camera mounted directly on the robot's end effector.
+- **TCP-based data exchange**: Data exchange between the robot and the vision system is based on the standard TCP communication protocol.
+- **Eye-in-Hand calibration**: In the Eye-in-Hand configuration, a calibration plate is used to align the robot coordinate system with the camera coordinate system, which ensures high precision.
+
+### 1.2 Hardware settings
+
+| Hardware components | Software components |
+|---|---|
+| Calibration Board (CGB-020) | Mech-Eye-Viewer |
+| Mech-Eye (Nano-GL) | Mech-Vision |
+
+[Figure: Hardware settings screen]
+
+| Device | IP address | Subnet mask |
+|---|---|---|
+| Robot | 192.168.1.a | 255.255.255.0 |
+| PC (Mech-Eye-Viewer, Mech-Vision, Port: A) | 192.168.1.b | 255.255.255.0 |
+| Mech-Eye mini-GL | 192.168.1.c | 255.255.255.0 |
+
+[Figure: Hardware settings screen]
+
+### 1.3 Initial settings of the vision program (Mech-Eye)
+
+[Figure: Initial settings of the vision program (Mech-Eye) screen]
+
+1. Run "Mech-Eye" and set up the camera.
+2. Move the mouse over this area.
+3. Click the settings (⚙) button.
+4. Set the IP.
+5. Click the "Apply" button.
+6. Click the "Connect" button.
+
+[Figure: Initial settings of the vision program (Mech-Eye) screen]
+
+7. Click the camera (📷) button.
+8. Set the parameters to suit the object.
+9. Click the "+" button.
+10. Set the parameter name.
+11. Click the "Current" button.
+12. Click the "Create" button.
+
+### 1.4 Calibration settings (Mech-Vision)
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+1. Run "Mech-Vision" and set up the calibration.
+2. Click the "Camera Calibration" button.
+3. Click the "I've finished all checks" button.
+4. Click the "New calibration" radio button.
+5. Click the "Next" button.
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+6. Select "Hand-eye calibration for custom robot".
+7. Select "Z->Y'->X'' (ZYX_ROTATED)".
+8. Click the "Right-handed" radio button.
+9. Click the "Next" button.
+10. Click the "6-axis robot" radio button.
+11. Click the "Next" button.
+12. Select either the Eye to hand method or the Eye in hand method. Here, select "Eye in hand".
+13. Click the "Next" button.
+14. Click the "Multiple random calibration board poses (Recommended for 6-axis or 4-axis robots.)" radio button.
+15. Click the "Calibrate" button.
+
+**Run the calibration**
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+1. Click the connect (🔗) button to connect to the camera.
+2. Click the "Next" button.
+3. Select the number that matches the calibration board you are using.
+4. Click the "Capture continually" button. When the calibration board is inside the red border, click the "Stop capturing and detect position" button.
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+5. Press the "Check intrinsic parameters" button to check that the board is recognized correctly.
+6. A message appears if the recognition succeeds.
+7. Click the "Next" button.
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+8. Click the "Add images and record flange poses" button to calibrate the current robot coordinates against the camera coordinates.
+9. Enter the current posture.
+10. Click the "OK" button.
+
+CAUTION
+
+The rotation angle must be set to z->y'->z''.
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+11. Repeat rotations and linear moves until the minimum conditions are met.
+12. Click the "Next" button.
+13. Check that the calibration is accurate.
+14. Click the "Save" button.
+
+### 1.5 Vision program solution settings
+
+[Figure: Vision program solution settings screen]
+
+1. Go back to the Mech-Vision screen.
+2. Click the "Capture Images from Camera" step.
+3. Click the "Select camera" button.
+4. Click the connect (🔗) button to connect to the camera.
+5. Click the "OK" button.
+6. Select the calibration you created earlier.
+7. Select the camera parameters you created earlier.
+
+[Figure: Vision program solution settings screen]
+
+8. Set up the connection between the robot and the Mech-Mind server. First, click the "Robot and Communication" button.
+9. Click the "Robot Communication Configuration" button.
+10. Select "Custom robot".
+11. Select "Z->Y'->X'' (ZYX_ROTATED)".
+12. Click the "Right-handed" radio button.
+13. Click the "Next" button.
+14. Select "Standard Interface".
+15. Select "TCP Server" and "ASCII".
+16. Set the port number of the Mech-Mind server.
+17. Click the "Apply" button.
+
+Example 5013
+
+## 2. Try it: Pick the part that the vision system finds
+
+When the vision settings are done, create the robot program. Connect to Mech-Vision with Interface, request an image capture, then move to the returned position and pick up the product.
+
+### 2.1 Create the robot program
+
+[Figure: Robot program screen]
+
+1. First, run RB UI.
+2. Click the "expand icons" button.
+3. Click the "Interface" icon.
+4. Click the "Interface" block that was created.
+
+[Figure: Robot program screen]
+
+- **Connect to Mech-Vision**: Select "Connection Configure" in Function, then enter the IP address and port number set in Mech-Vision.
+
+- **Send commands to Mech-Vision**: Select "Send Command" in Function.
+
+- Command: Select the command to send to Mech-Vision. (Ex: Detect & Get Result (100))
+
+- Communication Time out (sec): Adds a communication delay time.
+
+- Project ID: Sets the project ID.
+
+- Recipe ID: Changes the project recipe ID. (If there is no recipe, leave it at the default value 0.)
+
+- The MechMind results are saved in MECHMIND_STATUS (variable) and MECHMIND_POS (point).
+
+[Figure: Robot program screen]
+
+- **Interface (Connection Configure)**: Connects to Mech-Vision.
+- **Interface (Send Command, Detect & Get Result (100))**: Sends a command to Mech-Vision.
+- **If → MECHMIND_STATUS**: Checks whether Mech-Vision recognizes the object normally. (Mech-Vision status information: MECHMIND_STATUS)
+- **Move L (Point based on MECHMIND_POS)**: Gets the position of the recognized object and performs Pick & Place. (Returned position information: MECHMIND_POS)
+
+### 2.2 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/3d_vision_mechmind).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/example_5017_fanuc_focas_protocol
+Example 5017. FANUC (Focas Protocol)
+
+# Example 5017. FANUC (Focas Protocol)
+
+This manual explains how to connect the FANUC Focas Protocol and the RB control box.
+
+**Features used:** Make › Interface › FANUC (Focas Protocol)
+
+Set up Focas Protocol communication between the RBC system and FANUC.
+
+## 1. Details
+
+### 1.1 Install RB Driver and connect the control box
+
+[Figure: Rainbow Robotics Driver Manager screen with the steps Connect, Select, Download and Install]
+
+1. **Install the RB Driver app**
+Download [RB_Driver.apk] from the [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download#software-driver) page and install it. The app icon is shown below.
+
+[Figure: RB Driver app icon]
+
+2. **Connect the driver app and the control box**
+Click Step 1 [Connect] to connect the driver app to the control box. The connection uses USB.
+3. **Download and install the driver**
+Select Fanuc (Focas) in Step 2 [Select] → Step 3 [Download] → Step 4 [Install]. When the installation notice appears, click [OK] and reboot the control box.
+
+**RB Driver installation video**
+
+[Figure: Video]
+
+The installation order is as follows.
+
+1. **Step 1**: Connect
+2. **Step 2**: Select Fanuc (Focas)
+3. **Step 3**: Download
+4. **Step 4**: Reboot the control box after Install
+
+### 1.2 Connect to FANUC in a program
+
+Make → Interface → FANUC (Focas Protocol)
+
+[Figure: Interface icon on the Make page and items 1 to 3 in the FANUC (Focas Protocol) window]
+
+1. **Go to the Make page**
+Click the Interface icon on the Make page.
+2. **FANUC (Focas Protocol)**
+Select FANUC (Focas Protocol) in Device Type.
+3. **Connect**
+Select [Connection Configure] in Function, then enter a FANUC IP address in the same network range as the control box.
+
+### 1.3 Check the IP range of the control box and FANUC
+
+[Figure: Where to check the IP address on the Socket/Serial screen of RB UI (left) and the common settings screen of FANUC (right)]
+
+1. **Go to the Set-up page**
+Check the IP address of the control box in Set-up → Socket/Serial. (Control box IP: 10.36.15.111)
+2. **Match the IP range**
+The IP address of FANUC must be in the same range as the control box. This manual uses the IPs below.
+
+| Device | IP address |
+|---|---|
+| Control box | 10.36.15.111 |
+| FANUC | 10.36.15.200 |
+
+### 1.4 Check the connection with Ping Test
+
+[Figure: Socket/Serial screen with the Ping Test success notice]
+
+1. **Go to Socket/Serial**
+Go to Set-up → Socket/Serial.
+2. **Run Ping Test**
+Enter the FANUC IP address in Ping Test and press [Test].
+3. **Check the connection**
+When the “Ping Test to 10.36.15.200 success” notice appears, FANUC and the control box are connected.
+
+### 1.5 PMC Type reference table
+
+| Address Area | D | Example use |
+|---|---|---|
+| R — Internal relay | Bit signals inside the PMC | Exchange status and request signals such as robot ready, machine tool work complete, robot work request and machine tool operation permit |
+| T — Timer | PMC timer data | Handle time conditions such as response waiting time after a request and motion delay time |
+| C — Counter | PMC counter data | Manage running totals such as the number of finished parts and the number of loadings |
+| D — Data table | Values in the PMC data table | Exchange numeric data such as part number, job number, quantity and status code |
+
+For a description of the Address areas, see the official FOCAS manual.
+
+Example 5017
+
+## 2. Try it: Exchange data with FANUC
+
+After checking the connection, write example programs that exchange data. The FANUC connection setting is common to all three examples. Each example uses different addresses and values.
+
+### 2.1 Common: FANUC connection settings
+
+[Figure: Entering the FANUC IP address and port number in Connection Configure]
+
+1. **FANUC IP address**
+Enter the IP address of FANUC in FANUC IP Addr. It is in the same range as the control box. (FANUC IP: 10.36.15.200, control box IP: 10.36.15.111)
+2. **Port number**
+FANUC Port Num is fixed at 8193. (Port Num: 8193)
+
+### 2.2 Example 1: Write one value to an R address
+
+This example writes the value 10 to R address 0.
+
+[Figure: Write Single variable settings that write the value 10 to R address 0]
+
+1. **FANUC connection setting**
+Connects to FANUC with [Socket Number 0] when the program starts.
+2. **Write the value 10 to R address 0**
+Write Variable writes the value to PMC address R 0 of FANUC. (Value to send: 10, address: PMC R · 0, type: Byte (1))
+
+**Screen while the robot program is running**
+
+[Figure: Video]
+
+1. FANUC connection: **Socket 0**
+2. R address 0: **write the value 10**
+
+**Video of the actual FANUC screen**
+
+[Figure: Video]
+
+Check the following address on the screen.
+
+1. PMC address: **R0000**
+2. Written value (DEC): **10**
+3. Displayed value (HEX): **0A**
+
+### 2.3 Example 2: Write one value to a D address
+
+This example writes the value 255 to D address 7.
+
+[Figure: Write Single variable settings that write the value 255 to D address 7]
+
+1. **FANUC connection setting**
+Connects to FANUC with Socket 0 when the program starts.
+2. **Write the value 255 to D address 7**
+Write Variable writes the value to PMC address D 7 of FANUC. (Value to send: 255, address: PMC D · 7, type: Byte (1))
+
+**Video of the actual FANUC screen**
+
+[Figure: Video]
+
+Check the following address on the screen.
+
+1. PMC address: **D0007**
+2. Written value (DEC): **255**
+3. Displayed value (HEX): **FF**
+
+### 2.4 Example 3: Write an array to R addresses
+
+This example writes the array values {10, 11} to two addresses starting from R address 1.
+
+[Figure: Write Array settings that write an array starting from R address 1]
+
+1. **FANUC connection setting**
+Connects to FANUC with [Socket Number 0] when the program starts.
+2. **Assign the variable**
+Assign {10, 11} to the array my_arr1
+
+3. **Write the array values starting from R address 1**
+Select [Write Array] to write the values starting from PMC address R 1. (Array · length: my_arr1 · 2, start address: PMC R · 1, type: Byte (1))
+
+**Video of the actual FANUC screen**
+
+[Figure: Video]
+
+Check the following address on the screen.
+
+1. PMC addresses: **R0001, R0002**
+2. R0001 value: **10 (0A)**
+3. R0002 value: **11 (0B)**
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/focas_protocol).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/end_effector
+8.6 End Effector Functions
+
+# End Effector Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/end_effector_items/tcp_set_function
+8.6.1 TCP Set Function
+
+# TCP Set Function
+
+[Figure]
+
+[Figure]
+
+The ability to change the TCP value during program execution with the TCP value pre-saved in Setup-Tool List.
+
+A total of five tools can be set to TCP. It does not change again until the TCP value is replaced or the program is shut down.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/end_effector_items/gripper_function
+8.6.2 Gripper Function
+
+# Gripper Function
+
+[Figure]
+
+This is a dedicated function for the gripper dedicated to cooperative robots. It is possible to conveniently test and insert into the program and use of cooperative robot grippers from various companies such as Robotiq's grippers.
+
+It is not a simple I/O method, but it is a function that helps users to use a gripper that is cumbersome to write by using serial communication such as RS485 or using CRC.
+
+Add the gripper function to the program tree and click the added Gripper as below.
+
+[Figure]
+
+① Select the gripper product.
+
+② Select gripper connection point(Control Box, Tool Flange).
+
+③ Select the function to be used as the gripper.
+
+CAUTION
+
+- The product list provided in the gripper function will be updated through user request.
+
+Example 5007
+
+## 1. Try it: Pick and place with an OnRobot gripper
+
+Connect the gripper, then set up initialization and movement with the Gripper function explained above. Use a variable to check whether the product is gripped.
+
+### 1.1 Concept
+
+- There are two ways to connect the robot and the OnRobot gripper.
+1) Connect to the tool flange
+2) Connect the OnRobot box to the RB controller over TCP/IP communication
+- We recommend the tool flange connection because it makes the OnRobot gripper easy to control.
+- If you use the tool flange, you must make a connection cable.
+- If you use the Compute Box, you must connect it to the robot over TCP communication and check the IP address and port.
+
+[Figure: Concept screen]
+
+(On-Robot 2FG7)
+
+### 1.2 Hardware connection – Tool Flange
+
+[Figure: Hardware connection – Tool Flange screen]
+
+Connection between the On-Robot 8Pin Connector (left) and the RB 12Pin Connector (right).
+
+CAUTION
+
+Be careful not to cause a short circuit when making the cable.
+
+### 1.3 Hardware connection – Computer Box
+
+[Figure: Hardware connection – Computer Box screen]
+
+Robot IP Address
+
+\- IP : 162.168.1.100 (Port 502)
+
+\- Subnet mask : 255.255.255.0
+
+\- Gate way : 192.168.1.1
+
+※ The IP and port of On-Robot are fixed.
+
+If you use the computer box, we also recommend updating the RB software to the latest version.
+
+### 1.4 Create the robot program
+
+[Figure: Robot program screen]
+
+- Gripper (Initialization): Grip initialization
+- Gripper (Movement): Grip movement
+- If OR_2FG7_STATE != 2: Checks the grip state
+
+[Figure: Robot program screen]
+
+Grip Initialization (left) and Grip Movement (right) screens.
+
+**On-Robot Grip-Status**
+
+| Code | Descrip. |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Command | Descrip. |
+|---|---|
+| OR_2FG7_POS_EXT | (External grip) Current Pos |
+| OR_2FG7_POS_INT | (Internal grip) Current Pos |
+| OR_2FG7_MIN_EXT | (External grip) Minimum Pos |
+| OR_2FG7_MAX_EXT | (External grip) Maximum Pos |
+| OR_2FG7_MIN_INT | (Internal grip) Minimum Pos |
+| OR_2FG7_MAX_INT | (Internal grip) Maximum Pos |
+| OR_2FG7_FORCE | Current Force |
+
+※ Grip direction : Select the grip direction
+
+[Figure: Robot program screen]
+
+### 1.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Example 5008
+
+## 2. Try it: Pick and place with a Robotiq gripper
+
+Connect the gripper, then create a program with the Gripper function in the order initialization, reset, movement.
+
+### 2.1 Concept
+
+- There are two ways to connect the robot and the gripper.
+1) Connect to the tool flange
+2) Connect to the RB controller
+- We recommend the tool flange connection because it makes the Robotiq gripper easy to control.
+- If you use the tool flange, you must make a connection cable.
+- If you connect to the RB controller, you must communicate with the robot through the USB port.
+
+[Figure: Concept screen]
+
+(Robotiq Hand-E)
+
+### 2.2 Hardware connection – Tool Flange
+
+[Figure: Hardware connection – Tool Flange screen]
+
+Connection between Robotiq's tool changer (left) and the RB 12Pin Connector (right). The connector picture on the right shows the connector mounted on the robot side.
+
+CAUTION
+
+Be careful not to cause a short circuit when making the cable.
+
+### 2.3 Hardware connection – Control box
+
+[Figure: Hardware connection – Control box screen]
+
+### 2.4 Create the robot program
+
+[Figure: Robot program screen]
+
+- Gripper (Initialization): Gripper initialization
+- Gripper (Reset): Gripper reset
+- Gripper (Movement): Gripper movement
+
+[Figure: Robot program screen]
+
+From left, the Grip initialization, Grip reset and Grip movement screens.
+
+[Note]
+If you use dual grippers, change the ID of the second gripper to 10 and set "Gripper Connection Point" to "Tool Flange (second, ID=10)".
+
+### 2.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/force_control
+8.7 Force Control
+
+# Force Control

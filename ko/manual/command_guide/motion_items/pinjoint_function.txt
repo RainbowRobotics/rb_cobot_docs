@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/pinjoint_function
+
+# 핀조인트 기능
+
+[그림]
+
+[그림]
+
+특정 자세/위치의 정보를 조인트 변수로 저장하기 위한 기능입니다.
+
+특정 자세를 티칭해둔 상태에서 핀조인트를 생성하고 핀조인트의 이름을 부여하면, 해당 자세 정보는 조인트 변수 형태로 변수화 됩니다.
+
+조인트 변수로 저장된 정보는 다른 동작 명령어/설정 등에서 사용 가능합니다.
+
+## 1. 세부 설명
+
+### 1.1 Pin Joint를 쓰는 이유
+
+- 'Move' 기능을 사용할 때는 각 위치에 대한 'Joint'가 'Move' 안에 포함되어야 합니다.
+- 작업이 복잡해질수록 필요한 'Joint'의 수는 증가합니다.
+- 이로 인해 프로그램의 라인 수가 증가합니다.
+- 작업 위치를 'Pin Joint'로 지정하면 해당 위치를 변수처럼 사용할 수 있어 프로그램 관리 측면에서 효율적입니다.
+- 'Pin Point'와 달리 'Pin Joint'는 'MoveJ'에서만 사용할 수 있습니다.
+
+또한 'Pin Joint'는 'Joint' 조그의 정보를 기억할 수 있습니다.
+
+예제 1020
+
+## 2. 따라 하기: Pin Joint를 만들어 Move J에 쓰기
+
+작업 위치를 Pin Joint로 저장한 다음, 변수처럼 Move J에 넣어 봅니다.
+
+### 2.1 선언하기
+
+[그림: Pin Joint의 이름과 위치를 설정하는 창]
+
+[그림: 프로그램 트리에 선언된 Pin Joint]
+
+1. 사용자는 'Pin Joint'의 이름을 지정한 후 이를 변수처럼 사용할 수 있습니다.
+2. 'Get'을 사용하여 Joint를 추가할 수 있습니다. 로봇은 'MoveJ' 또는 'MoveL'을 사용하여 해당 위치로 이동할 수 있습니다.
+3. 'Joint'는 변수처럼 사용할 수 있습니다.
+
+### 2.2 사용하기
+
+[그림: Variable 방식으로 Pin Joint를 사용하는 창]
+
+- **4**: 'Joint'는 'MoveJ'에서 'Variable' 방식으로 사용할 수 있습니다.
+
+### 2.3 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/pin_joint)에서 볼 수 있습니다.

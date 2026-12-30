@@ -1,0 +1,38 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/device_icevan_items/variable_description
+
+# Descripción de las variables
+
+[ADVERTENCIA]
+
+- En la siguiente tabla, los datos de la zona amarilla son los que transmite Icevan (máquina de hielo).
+- Los valores guardados en las variables de la zona amarilla contienen la información que Icevan transmite por comunicación a la caja de control Rainbow.
+:::
+
+| Nombre de la variable | Descripción | Ref. manual de Icevan |
+| ICE_INFO_CONNECTED | Indica si hay comunicación con Icevan |  |
+| ICE_INFO_REQUESTING | *Solo para desarrolladores de RB |  |
+| ICE_INFO_USING | *Solo para desarrolladores de RB |  |
+| ICE_INFO_VECSIZE | *Solo para desarrolladores de RB |  |
+| ICE_INFO_MODE_COMM | 1: modo de comunicación / 0: modo normal | Cap. 1 |
+| ICE_INFO_MODE_CUP | 1: ignorar la retirada del vaso / 0: detener la salida de hielo si se retira el vaso | Cap. 1 |
+| ICE_INFO_TIME_ICE | Tiempo de la última salida de hielo |  |
+| ICE_INFO_TIME_WATER | Tiempo de la última salida de agua |  |
+| ICE_INFO_AMBI_LOW | Límite inferior de la temperatura ambiente | Cap. 4 |
+| ICE_INFO_AMBI_HIGH | Límite superior de la temperatura ambiente | Cap. 4 |
+| ICE_INFO_TEMP_AMBI | Temperatura: ambiente | Cap. 5 |
+| ICE_INFO_TEMP_EVAPO | Temperatura: evaporador | Cap. 5-1 |
+| ICE_INFO_TEMP_CONDEN | Temperatura: condensador | Cap. 5-1 |
+| ICE_STATE_LAST_ICE_NO | Si no se detectó hielo en la salida de hielo anterior | Manual: ignorar este valor |
+| ICE_STATE_LAST_ICE_YES | Si se detectó hielo en la salida de hielo anterior | Manual: ignorar este valor |
+| ICE_STATE_COMP_WORK | Indica si funciona el compresor (1=en funcionamiento) | Página 3, tabla superior |
+| ICE_STATE_MOTOR_WORK | Indica si funciona el motorreductor (1=en funcionamiento) | Página 3, tabla superior |
+| ICE_STATE_OUT_SOL | Detección de SOL de salida de hielo (1=detectado) | Página 3, tabla superior |
+| ICE_STATE_CUP_LEVEL | Detección de la palanca del vaso (1=detectada) | Página 3, tabla superior |
+| ICE_STATE_COMM_MODE | 1 si está en modo de comunicación | Página 3, tabla superior |
+| ICE_STATE_FULL_ICE | Señal de depósito de hielo lleno (1 = lleno) | Página 3, tabla superior |
+| ICE_STATE_ERR_1 | *Solo para desarrolladores de RB |  |
+| ICE_STATE_ERR_2 | *Solo para desarrolladores de RB |  |
+| ICE_STATE_ERR_3 | *Solo para desarrolladores de RB |  |
+| ICE_STATE_ERR_4 | *Solo para desarrolladores de RB |  |
+| ICE_STATE_ERR_CODE | Código de error (0 = normal) | Página 3, tabla inferior |
+| ICE_STATE_RD | 1=listo para la salida de hielo / 0=salida finalizada o tiempo agotado | Página 3, tabla central |

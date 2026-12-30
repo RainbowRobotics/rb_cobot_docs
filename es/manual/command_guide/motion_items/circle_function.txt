@@ -1,0 +1,158 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/motion_items/circle_function
+
+# Función Circle (movimiento circular)
+
+[Figura]
+
+Función para movimientos circulares, independiente de Move.
+
+Dispone de un tipo que traza un arco (arc) que pasa por 3 puntos (el inicial y otros dos) y de otro que traza un círculo a partir del punto central y el eje de rotación.
+
+[Figura]
+
+1. Movimiento circular 3-Point : traza un arco a partir de la información de 3 puntos
+2. Movimiento circular Axis: traza un arco/círculo a partir del centro y el eje de rotación
+
+Con independencia del tipo de círculo, la función Circle ofrece las 4 opciones de rotación (Orientation Option) siguientes.
+
+[Figura]
+
+- Constant: mantiene la orientación del extremo (TCP) durante el movimiento circular.
+- Intended: sigue exactamente las orientaciones guardadas por el usuario.
+- Radial: gira la orientación del TCP respecto al centro de rotación.
+- Smooth: la orientación cambia directamente de la del punto inicial a la del punto de llegada. Se ignora la orientación de los puntos de paso.
+
+## 1. Descripción detallada
+
+Se explican sucesivamente cómo se crea el círculo y cómo se define la postura de la herramienta.
+
+### 1.1 Dos formas de crear un círculo
+
+[Figura: Función Circle (movimiento circular)]
+
+[Figura: Función Circle (movimiento circular)]
+
+Esta función proporciona un movimiento circular del TCP.
+
+Hay dos formas de definir el movimiento.
+
+1. Con 3 puntos
+2. Con un eje y un ángulo de rotación
+
+### 1.2 Método 3-Point
+
+Tipo que traza un arco (arc) que une tres puntos: el inicial, el intermedio y el de llegada.
+
+[Figura]
+[Figura]
+
+1. Tipo de movimiento circular (configuración por 3 puntos)
+2. Atributo del punto (Absolute / Variable / Relative / UserCoord.)
+3. Opción de rotación (Constant / Radial / Intended / Smooth)
+4. Información del punto de paso (Via Point)
+5. Información del punto de destino (Destination Point)
+
+[Figura: Función Circle (movimiento circular)]
+
+Con 3 puntos, el TCP parte de la posición actual y se mueve siguiendo una trayectoria circular.
+
+El círculo se define mediante la postura actual (Current Pose), Via Pose y Destination Pose.
+
+El usuario puede configurar Via Pose y Destination Pose haciendo clic en el botón Get.
+
+Los cambios se guardan haciendo clic en el botón Set.
+
+[Figura: Función Circle (movimiento circular)]
+
+Si Type se configura como Variable, Via Pose y Destination Pose pueden configurarse manualmente.
+
+[Figura: Función Circle (movimiento circular)]
+
+Si Type se configura como Relative, Via Pose y Destination Pose pueden configurarse con valores Delta.
+
+Los valores Delta se aplican respecto al sistema de coordenadas de referencia del punto de referencia.
+
+[Figura: Función Circle (movimiento circular)]
+
+Si Type se configura como User Coor., Via Pose y Destination Pose pueden configurarse respecto al sistema de coordenadas de referencia.
+
+### 1.3 Método Axis
+
+Tipo que realiza un movimiento circular a partir del punto central, el eje de rotación y el ángulo que debe girarse.
+
+[Figura]
+[Figura]
+
+1. Tipo de movimiento circular (configuración por eje/centro)
+2. Atributo del punto (Absolute / Variable / Relative / UserCoord)
+3. Opción de rotación (Constant / Radial / Intended / Smooth)
+4. Información del punto central (Center Point)
+5. Información del eje de rotación (Axis)
+6. Información del ángulo de rotación (degree)
+
+[Figura: Función Circle (movimiento circular)]
+
+Con un eje y un ángulo de rotación, el TCP también parte de la posición actual y se mueve siguiendo una trayectoria circular.
+
+El círculo se define mediante la postura actual (Current Pose), el punto central (Center Point) y la dirección del eje de rotación (Axial Direction).
+
+El usuario puede configurar el punto central haciendo clic en el botón Get o introduciendo directamente los valores del punto.
+
+La dirección del eje de rotación se configura introduciendo sus valores.
+
+El ángulo de rotación se configura introduciendo su valor.
+
+Los cambios se guardan haciendo clic en el botón Set.
+
+[Figura: Función Circle (movimiento circular)]
+
+Si Type se configura como Variable, Center Point y Axial Direction pueden configurarse manualmente.
+
+[Figura: Función Circle (movimiento circular)]
+
+Si Type se configura como Relative, Center Point y Axial Direction pueden configurarse con valores Delta.
+
+Los valores Delta se aplican respecto al sistema de coordenadas de referencia del punto de referencia.
+
+[Figura: Función Circle (movimiento circular)]
+
+Si Type se configura como User Coor., Center Point y Axial Direction pueden configurarse respecto al sistema de coordenadas de referencia.
+
+Los valores Delta se aplican respecto al sistema de coordenadas de referencia del punto de referencia.
+
+### 1.4 Opciones de orientación (Orientation) de la herramienta
+
+[Figura: Función Circle (movimiento circular)]
+
+Hay cuatro formas de definir la orientación (Orientation) de la herramienta.
+
+**Constant** mantiene la orientación actual durante el movimiento.
+
+**Radial** mantiene el eje Z del TCP paralelo a la dirección del movimiento.
+
+**Intended** respeta durante el movimiento las orientaciones de Via Pose y Destination Pose.
+
+**Smooth** ignora la orientación de Via Pose y respeta solo la de Destination Pose.
+
+Ejemplo 1024
+
+## 2. Paso a paso: trazar un círculo de dos formas
+
+Compare en los vídeos los movimientos circulares creados con las dos formas descritas anteriormente.
+
+### 2.1 Trazado con 3 Point
+
+- Punto verde : via point
+- Punto rojo : destination point
+
+[Figura: Vídeo de ejemplo]
+
+### 2.2 Trazado con Axis
+
+- Punto verde : center point
+- Flecha roja : axis
+- Degree : 360
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_circle).

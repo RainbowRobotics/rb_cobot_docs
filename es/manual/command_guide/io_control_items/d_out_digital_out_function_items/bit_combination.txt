@@ -1,0 +1,19 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/io_control_items/d_out_digital_out_function_items/bit_combination
+
+# Salida por combinación de bits
+
+Seleccione el puerto inicial y el final e introduzca el valor de destino para emitir salidas Digital como combinación de bits.
+
+El puerto inicial y el final representan las posiciones de los bits. Por ejemplo, si el puerto inicial es el 0 y el final es el 3, equivale a una señal de 4 bits.
+
+Al introducir un número decimal como valor de destino, este se convierte en binario y se activan los puertos correspondientes.
+
+[Figura]
+
+Con la caja de control y la tablet PC conectadas, configure la señal de destino como en la siguiente figura y pulse el botón de vista previa; la caja de control emite la señal de salida Digital, como se muestra a continuación.
+
+[Figura]
+
+Si en las opciones se elige el sentido directo, como en la figura anterior, el puerto 0 es el LSB y el puerto 7 es el MSB; 100 en binario es 0110 0100, por lo que los puertos 2, 5 y 6 pasan a HIGH.
+
+Si, por el contrario, se elige el sentido inverso, el puerto 0 es el MSB y el puerto 7 es el LSB, por lo que los puertos 1, 2 y 5 pasan a HIGH.

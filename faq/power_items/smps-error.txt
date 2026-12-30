@@ -1,0 +1,34 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/smps-error
+
+# Power supply error (A97, M58)
+
+An A97 or M58 error appears in the RB UI.
+
+## A97, A127~A129: Power supply (SMPS) fault history
+
+[See the description of each code]
+- **A97** The history of overcurrent or undervoltage remains in the control box SMPS power supply. A control box reboot is required. If the problem persists, contact the manufacturer.
+- **A127** The history of overcurrent or undervoltage remains in the control box SMPS SWE12. There may be a problem with the control box grounding. If the problem persists, contact the manufacturer.
+- **A128** The history of overcurrent or undervoltage remains in the control box SMPS SWE1. There may be a problem with the control box grounding. If the problem persists, contact the manufacturer.
+- **A129** The history of overcurrent or undervoltage remains in the control box SMPS SWE2. There may be a problem with the control box grounding. If the problem persists, contact the manufacturer.
+- **M58** Control Box SMPS Error Check cable connection. Fuse may have been disconnected.
+
+An overcurrent or undervoltage may have occurred in the power supply (SMPS).
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Leave the power off for at least 30 minutes.
+
+3. Check that the 24V wiring connected to the control box is not shorted.
+
+[Figure: Control box terminal layout]
+
+4. Turn on the power and activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a97).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

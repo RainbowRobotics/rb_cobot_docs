@@ -1,0 +1,648 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/software_overview/ui_program_default_configuration
+6.1 Configuración básica de la UI
+
+# Configuración básica del programa de UI
+
+El programa de UI (interfaz de usuario) se divide en tres pantallas, como se muestra a continuación. En cada una de ellas, el usuario puede realizar los pasos necesarios.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/software_overview/make_screen
+6.1.1 Make (programación)
+
+# Make (programación)
+
+Esta es la pantalla en la que se programa el robot. Puede enseñar los movimientos al brazo robótico mediante los iconos de la parte superior de la pantalla.
+
+Use los iconos de la derecha para mover el brazo robótico y los de la izquierda para editar el programa.
+
+- Iconos de la izquierda: funciones para editar la estructura del programa, como copiar, pegar, guardar, eliminar y comentar.
+- Iconos de la derecha: movimiento manual básico del robot (Jog/Jogging) y otros ajustes.
+- Iconos centrales: funciones que componen el programa.
+- Iconos inferiores: elementos de la interfaz, como guardar y cargar programas, ejecutar, barra de control de velocidad, etc.
+
+[Figura]
+
+[CONSEJO]
+
+- Para una explicación más detallada de los iconos y de la distribución de la pantalla, consulte el capítulo 7.
+- En el menú Make (modo manual), el robot solo se mueve mientras se mantiene pulsado el botón de movimiento. Si no se pulsa el botón, el robot no se mueve.
+
+Este ajuste se puede cambiar en Setup > Interface.
+:::
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/software_overview/start_screen
+6.1.2 Pantalla de inicio
+
+# Pantalla de inicio
+
+- Introducción
+
+La pantalla de inicio aparece mientras la aplicación carga sus procesos.
+
+[Figura]
+
+- Inicio de sesión(contraseña de fábrica: 0000)
+
+Al iniciar el programa se solicita la contraseña. La contraseña y el inicio de sesión automático se configuran en "**Setup > Security**".
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/software_overview/main_screen
+6.1.3 Pantalla principal
+
+# Pantalla principal
+
+La UI consta de tres menús principales.
+
+- Make: área en la que se crean los programas (secuencias de trabajo).
+- Play: área en la que simplemente se ejecutan los programas creados.
+- Setup: área en la que se configuran los distintos parámetros.
+
+Desde la pantalla principal, estos tres menús permiten crear los movimientos del robot (Make), ponerlo en movimiento real (Play) o configurar el entorno de trabajo (Setup).
+
+[Figura]
+
+- Apagado
+
+Al tocar el botón de encendido situado en la parte inferior derecha, aparece la ventana de apagado. Al pulsar UI Shutdown, el programa se cierra.
+
+Si el robot está activado y la caja de control está conectada a la tablet de la UI, también se apaga la alimentación del robot.
+
+[Figura]
+
+Si pulsa Screen Lock, la pantalla de la tablet deja de responder al tacto. Para desbloquearla, deslice hacia la derecha la flecha de "Slide to unlock", situada en la parte inferior derecha.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/software_overview/play_screen
+6.1.4 Play (ejecución)
+
+# Play (ejecución)
+
+Esta es la pantalla en la que se acciona realmente el brazo robótico. Desde ella puede cargar y ejecutar los archivos (programas) creados.
+
+El número de repeticiones se configura en Setup > Interface. En la parte inferior izquierda se muestra el tiempo total acumulado desde la primera ejecución.
+
+[Figura]
+
+[CONSEJO]
+
+- Para una explicación más detallada, consulte el capítulo 8.
+:::
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/software_overview/setup_screen
+6.1.5 Setup (configuración)
+
+# Setup (configuración)
+
+Esta es la pantalla en la que se configuran los distintos ajustes necesarios para utilizar el brazo robótico.
+
+En el menú Setup puede ajustar la sensibilidad de colisión, el ángulo de instalación del robot, el área de trabajo, los parámetros de la herramienta, la consulta del registro del sistema, las funciones de E/S, los sistemas de coordenadas, etc.
+
+[Figura]
+
+[CONSEJO]
+
+- Para una explicación más detallada, consulte el capítulo 9.
+:::
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities
+6.2 Utilidades de operación
+
+# Utilidades de operación
+
+En la parte derecha de la pantalla Make se encuentran otras funciones que ayudan al usuario a manejar el sistema.
+
+[Figura]
+
+1. Setting: permite usar la función de movimiento manual (jog) y otras funciones auxiliares que facilitan el trabajo del usuario.
+2. Utility: conjunto de funciones adicionales de uso frecuente, como guardar posturas, consultar las entradas y salidas del sistema y probar las salidas.
+3. Monitor: ventana que permite supervisar en tiempo real las variables del sistema y las del usuario.
+4. UI Mode: permite seleccionar el modo de la UI según el nivel y la finalidad del usuario.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions
+6.2.1 Subfunciones de Setting
+
+# Subfunciones de Setting
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/tool_list_select
+Selección de la lista de herramientas
+
+# Selección de la lista de herramientas (Tool List Select)
+
+[Figura]
+
+Esta función permite elegir el TCP que se va a utilizar en una lista de TCP guardada previamente. Se pueden configurar hasta cuatro listas de herramientas.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/joystick
+Joystick
+
+# Joystick
+
+[Figura]
+
+Esta función permite configurar la conexión de un joystick con cable o inalámbrico para programar el robot.
+
+En la parte inferior de la ventana se indican los modelos compatibles. El joystick debe configurarse antes del primer uso.
+
+Una vez completados todos los ajustes, pulse el botón de actualizar, situado en la parte superior derecha, para establecer la conexión.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/user_coordinate
+Sistema de coordenadas del usuario
+
+# Sistema de coordenadas del usuario (User Coordinate)
+
+[Figura]
+
+Configura el sistema de coordenadas definido por el usuario. Al pulsar el botón de activación, aparece una pantalla para seleccionar tres puntos.
+
+Este es el modo de configuración de 3 puntos (consulte 7.7 Setup-Coordinate).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/user_coordinate_center
+Origen de las coordenadas del usuario
+
+# Origen de las coordenadas del usuario (User Coordinate Center)
+
+[Figura]
+
+Mantiene los ejes XYZ y el sentido de rotación del sistema de coordenadas del usuario ya configurado y desplaza únicamente el origen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/auto_tcp
+TCP automático
+
+# TCP automático (Auto TCP)
+
+[Figura]
+
+Esta función determina automáticamente la posición del extremo del robot (TCP).
+
+Introduzca cuatro posturas diferentes que mantengan el TCP deseado en un mismo punto del espacio tridimensional y el sistema calculará automáticamente la posición del TCP.
+
+Coloque el robot en cada postura, como se muestra en la imagen, y pulse "Get" en el número correspondiente.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/high_precision_auto_tcp
+TCP automático de alta precisión
+
+# TCP automático de alta precisión (High Precision Auto TCP)
+
+[Figura]
+
+Al igual que Auto TCP, esta función determina automáticamente la posición del extremo del robot (TCP). Al utilizar más posturas, obtiene un TCP más preciso.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/external_f_t
+Sensor F/T externo
+
+# Sensor F/T externo (External F/T)
+
+[Figura]
+
+Esta ventana permite consultar los valores del sensor F/T externo (p. ej., el sensor F/T de Robotiq) y calibrarlo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/auto_cog_mass
+Centro de gravedad y masa automáticos
+
+# Centro de gravedad y masa automáticos (Auto COG/Mass)
+
+[Figura]
+
+Esta función determina el peso y el centro de gravedad de la carga acoplada a la herramienta mediante el sensor F/T interno o externo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/motion_recording
+Grabación de movimientos
+
+# Grabación de movimientos (Motion Recording)
+
+[Figura]
+
+Esta función graba los movimientos realizados mediante el guiado manual (compensación de gravedad). Los movimientos grabados se pueden utilizar en el programa con la función Replay.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/i_o_logging
+Registro de E/S
+
+# Registro de E/S (I/O Logging)
+
+[Figura]
+
+[Figura]
+
+Esta función registra los cambios de valor de una entrada o salida digital seleccionada y los muestra en un gráfico.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/welder_wire_control
+Control del hilo de soldadura
+
+# Control del hilo de soldadura (Welder Wire Control)
+
+[Figura]
+
+Esta función permite controlar el hilo de la máquina de soldar.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/tcp_orientation_change_frame
+Cambio de orientación del TCP (Frame)
+
+# Cambio de orientación del TCP (Frame)
+
+[Figura]
+
+Ajusta el sentido de rotación del sistema de coordenadas predeterminado del TCP para que coincida con el sistema de coordenadas seleccionado, tomando como referencia la postura actual del robot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/user_coordinate_auto_alignment
+Alineación automática de las coordenadas del usuario
+
+# Alineación automática de las coordenadas del usuario (User Coordinate Auto Alignment)
+
+[Figura]
+
+Cambia el sistema de coordenadas configurado para que coincida con el sistema actual del TCP.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/external_axis_calibration
+Calibración del eje externo
+
+# Calibración del eje externo (External Axis Calibration)
+
+[Figura]
+
+Este proceso indica al brazo robótico cuáles son el eje de rotación externo y su radio de giro.
+
+Gracias a esta calibración, el robot puede realizar un control sincronizado con el eje externo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/safety_plane
+Plano de seguridad
+
+# Plano de seguridad (Safety Plane)
+
+[Figura]
+
+Define, por motivos de seguridad, un plano que el brazo robótico no puede atravesar. Si el brazo robótico sobrepasa el plano definido, se detiene.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/safety_joint_range
+Rango de seguridad de las articulaciones
+
+# Rango de seguridad de las articulaciones (Safety Joint Range)
+
+[Figura]
+
+Puede especificar el rango de ángulos en el que se mueve cada articulación del brazo robótico. Las articulaciones no se mueven a ángulos iguales o superiores al valor especificado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/global_pin_point
+Pin Point global
+
+# Pin Point global (Global Pin Point)
+
+[Figura]
+
+Esta función permite configurar puntos Pin Point globales. Como se muestra en la imagen anterior, los puntos globales permiten compartir las variables entre varios programas.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/orientation_aligning
+Alineación de la orientación
+
+# Alineación de la orientación (Orientation Aligning)
+
+[Figura]
+
+Gira el eje seleccionado del TCP del brazo robótico para alinearlo con un eje determinado.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/check_lastest_system_log
+Consulta del último registro del sistema
+
+# Consulta del último registro del sistema (Check Latest System Log)
+
+[Figura]
+
+Muestra en la UI las 10 líneas más recientes del archivo de registro del sistema.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/setting_sub_functions_items/joint_origin_field_calibration
+Calibración del origen de las articulaciones in situ
+
+# Calibración del origen de las articulaciones in situ (Joint Origin Field Calibration)
+
+[Figura]
+
+Esta función permite calibrar en el lugar de instalación el punto 0 de las articulaciones. Para más información, póngase en contacto con el fabricante.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/utility_sub_functions
+6.2.2 Subfunciones de Utility
+
+# Subfunciones de Utility
+
+## 1. Postura (Posture)
+
+[Figura]
+
+En la tablet de la UI se pueden guardar y utilizar hasta 20 posturas de uso frecuente.
+
+Pulse el botón "Get current Posture" para obtener la información de la postura actual y pulse el botón Set para guardarla.
+
+Mantenga pulsado el botón "Move to Saved Posture" para mover el robot a la postura guardada.
+
+## 2. Mover las articulaciones al origen (Move Joint to Origin)
+
+[Figura]
+
+Mueve cada articulación al origen mecánico marcado en el brazo robótico.
+
+## 3. Guiado manual con orientación restringida (Free-Drive with Constrained Orientation)
+
+[Figura]
+
+Este modo solo está disponible en el modo Real Robot.
+
+En el modo de guiado manual, los ejes con una sensibilidad baja no se mueven; solo se mueven los ejes con una sensibilidad alta.
+
+## 4. Visor de señales de entrada (Input Signal View)
+
+[Figura]
+
+Ventana de supervisión de las señales de entrada de la caja de control y de la brida de herramienta.
+
+## 5. Visor de señales de salida (Output Signal View)
+
+[Figura]
+
+Ventana de supervisión de las señales de salida de la caja de control y de la brida de herramienta.
+
+## 6. Estado (Status)
+
+[Figura]
+
+Esta ventana permite consultar la corriente y la temperatura del brazo robótico. También muestra los ajustes del sistema de coordenadas del usuario.
+
+## 7. Ajuste a posición (Snap)
+
+[Figura]
+
+Ventana para seleccionar el modo Snap que se aplica al utilizar el modo de guiado manual.
+
+## 8. Prueba de salidas de la caja de control (Box Output Test)
+
+[Figura]
+
+Esta ventana permite probar las salidas de la caja de control.
+
+## 9. Prueba de salidas de la herramienta (Tool Output Test)
+
+[Figura]
+
+Esta ventana permite probar las salidas de la brida de herramienta.
+
+## 10. Placa de expansión de E/S (I/O Extension Board)
+
+[Figura]
+
+Ventana de supervisión de las señales de E/S del módulo de expansión de E/S.
+
+[Figura]
+
+Ventana para probar las salidas del módulo de expansión de E/S.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/monitor_function
+6.2.3 Función Monitor
+
+# Función Monitor
+
+[Figura]
+
+Esta función se utiliza junto con el comando Monitor de la sección 6. La ventana permite observar en tiempo real las variables del sistema y las del usuario.
+
+Al activar la función de grabación, situada en la parte superior derecha, la trayectoria del TCP de la herramienta queda registrada en el visor 3D (línea continua amarilla).
+
+El tiempo máximo de grabación es de 30 segundos.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/operation_utilities_items/3d_view_function
+6.2.4 Función de vista 3D
+
+# Función de vista 3D
+
+[Figura]
+
+Ofrece los ángulos de visión tridimensionales de uso más frecuente. Se puede utilizar para cambiar rápidamente la vista del visor 3D.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_customizing
+6.3 Personalización de la UI
+
+# Personalización de la interfaz de usuario v1.1
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_customizing_items/ui_app_program_user_customization
+6.3.1 Personalización de la aplicación de UI por el usuario
+
+# Personalización de la aplicación de UI por el usuario
+
+PRECAUCIÓN
+
+- Este procedimiento sirve para personalizar y decorar la aplicación de UI de los robots colaborativos de Rainbow Robotics.
+
+- Esta función está disponible a partir de la versión de actualización oficial publicada después de junio de 2020.
+
+1. Instale o actualice la aplicación de UI.
+
+Para conocer el método de instalación o actualización, consulte el manual del procedimiento de actualización, que se facilita por separado.
+
+2. Tras la instalación, las pantallas de carga, inicio y Make tienen el siguiente aspecto.
+
+[Figura]
+
+[ Pantalla de carga: aspecto básico ]
+
+[Figura]
+
+[ Pantalla de inicio: aspecto básico ]
+
+[Figura]
+
+[ Pantalla Make: aspecto básico ]
+
+3. A continuación, personalice la pantalla.
+
+- Para la personalización se necesitan 3 archivos.
+- Solo se reconocen los nombres de archivo que se definen a continuación.
+- Si la imagen es demasiado grande, la UI tardará más en cargarse.
+- Para una carga rápida, se recomienda un tamaño inferior al recomendado.
+- Se recomienda el formato "png" con fondo transparente.
+
+| Nombre del archivo | Uso | Formato / tamaño recomendado |
+| Intro.png | Imagen de la pantalla de carga | png (altura de 120 px, p. ej., 450x120 píxeles) |
+| Home.png | Logotipo de la esquina superior izquierda | png (altura de 70 px, p. ej., 70x70 píxeles) |
+| HomeTitle.txt | Mensaje de la pantalla de inicio | txt |
+
+4. Conecte la tablet al PC de trabajo y acceda a la siguiente ruta.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. Por el momento, no hay ningún archivo en esa ruta.
+
+- Si no hay ningún archivo, se aplican los valores predeterminados de Rainbow Robotics (logotipo y mensaje).
+
+[Figura]
+
+6. Copie en esta ruta los 3 archivos preparados en el paso 3.
+
+[Figura]
+
+7. La personalización ha finalizado. Al volver a abrir la aplicación de UI, verá una pantalla como la siguiente.
+
+[Figura]
+
+[ "Intro.png" aplicado a la pantalla de carga ]
+
+[Figura]
+
+[ "HomeTitle.txt" aplicado a la pantalla de inicio ]
+
+[Figura]
+
+[ "Home.png" aplicado al icono superior izquierdo ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/user_base_modeling
+6.4 Importación de modelos del entorno y la herramienta
+
+# Importación de archivos de modelado del entorno y de la herramienta del usuario v1.1
+
+## 1. Importar el archivo de modelado 3D del entorno del usuario
+
+PRECAUCIÓN
+
+- Este procedimiento sirve para personalizar y decorar la aplicación de UI de los robots colaborativos de Rainbow Robotics.
+
+- Esta función está disponible a partir de la versión de actualización oficial publicada después de noviembre de 2021.
+
+1. Instale o actualice la aplicación de UI.
+
+Para conocer el método de instalación o actualización, consulte el manual del procedimiento de actualización, que se facilita por separado.
+
+2. Tras la instalación, la vista 3D tiene el siguiente aspecto.
+
+[Figura]
+
+3. A continuación, personalice la pantalla.
+
+[PELIGRO]
+
+- **_El nombre y el formato del archivo deben ser RB_BASE.obj_**
+
+Nombre: RB_BASE / Formato: .obj
+- **Si el archivo 3D es demasiado grande, la UI tardará más en cargarse. (recomendado: <500KB)**
+- Para una carga rápida, se recomienda un tamaño inferior al recomendado.
+- Si el archivo 3D es demasiado grande, reduzca su número de polígonos y conviértalo a un tamaño menor antes de usarlo.
+:::
+
+[ADVERTENCIA]
+
+- Al crear un archivo 3D, la unidad debe ser mm (milímetros).
+- Si utiliza otras unidades, como metros o pulgadas, es posible que en la pantalla 3D el modelo se muestre de forma distinta al plano de diseño real.
+- Al crear un archivo 3D, su sistema de coordenadas y su punto central deben configurarse como se muestra a continuación.
+- El archivo 3D debe crearse conforme a la dirección del sistema de coordenadas predeterminado de la base de Rainbow Robotics (Default-Base-Coordinate / Global Coordinate).
+:::
+
+[Figura]
+
+4. Conecte la tablet al PC de trabajo y acceda a la siguiente ruta.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. Por el momento, no hay ningún archivo en esa ruta.
+
+[Figura]
+
+6. Copie en esta ruta el archivo de objeto 3D (RB_BASE.obj) preparado en el paso 3.
+
+[Figura]
+
+7. La personalización ha finalizado. Al volver a abrir la aplicación de UI, verá una pantalla como la siguiente.
+
+[Figura]
+
+## 2. Importar el archivo de modelado 3D de la herramienta del usuario
+
+PRECAUCIÓN
+
+- Este procedimiento sirve para personalizar y decorar la aplicación de UI de los robots colaborativos de Rainbow Robotics.
+
+- Esta función está disponible a partir de la versión de actualización oficial publicada después de septiembre de 2021.
+
+1. Instale o actualice la aplicación de UI.
+
+Para conocer el método de instalación o actualización, consulte el manual del procedimiento de actualización, que se facilita por separado.
+
+2. Tras la instalación, la vista 3D tiene el siguiente aspecto.
+
+[Figura]
+
+3. A continuación, personalice la pantalla.
+
+[PELIGRO]
+
+- **_El nombre y el formato del archivo deben ser RB_TOOL.obj_**
+
+Nombre: RB_TOOL / Formato: .obj
+- **Si el archivo 3D es demasiado grande, la UI tardará más en cargarse. (recomendado: <50KB)**
+- Para una carga rápida, se recomienda un tamaño inferior al recomendado.
+- Si el archivo 3D es demasiado grande, reduzca su número de polígonos y conviértalo a un tamaño menor antes de usarlo.
+:::
+
+[ADVERTENCIA]
+
+- Al crear un archivo 3D, la unidad debe ser mm (milímetros).
+- Si utiliza otras unidades, como metros o pulgadas, es posible que en la pantalla 3D el modelo se muestre de forma distinta al plano de diseño real.
+- Al crear un archivo 3D, su sistema de coordenadas y su punto central deben configurarse como se muestra a continuación.
+- El archivo 3D debe crearse conforme a la dirección del sistema de coordenadas predeterminado de la herramienta de Rainbow Robotics (Default-Tool-Coordinate).
+:::
+
+[Figura]
+
+4. Conecte la tablet al PC de trabajo y acceda a la siguiente ruta.
+
+```
+Android/data/com.rainbow.cobot/files/Images
+```
+
+5. Por el momento, no hay ningún archivo en esa ruta.
+
+[Figura]
+
+6. Copie en esta ruta el archivo de objeto 3D (RB_TOOL.obj) preparado en el paso 3.
+
+[Figura]
+
+7. La personalización ha finalizado. Al volver a abrir la aplicación de UI, verá una pantalla como la siguiente.
+
+[Figura]

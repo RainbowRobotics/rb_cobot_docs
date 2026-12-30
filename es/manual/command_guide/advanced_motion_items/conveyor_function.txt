@@ -1,0 +1,197 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/conveyor_function
+
+# Función Conveyor (transportador)
+
+[Figura]
+
+Función de seguimiento de transportador. Al configurar la velocidad y la dirección del transportador, los movimientos subordinados (Move L, Move PB, Circle, etc.) se suman al flujo del transportador.
+
+Los movimientos de la familia Move J, como Move J y Move JB, no pueden incluirse como subordinados del transportador. Solo se admiten Move L, Move PB (antes Move LB), Move JL, Move ITPL y Circle.
+
+Añada la función Conveyor al Tree del programa y haga clic en ella para ver las siguientes opciones.
+
+[Figura]
+
+1. Configura el tipo y la velocidad del transportador, el objeto del seguimiento, etc.
+2. Vector de la dirección de avance del transportador (los valores x, y, z se refieren al sistema de coordenadas de la base del brazo robótico).
+
+Un programa creado con esta función tiene la siguiente estructura.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Icono y cableado
+
+[Conveyor] es una función de uso habitual en la industria que sincroniza el movimiento del brazo robótico con el desplazamiento de la cinta transportadora.
+
+Este manual describe el método básico de sincronización de la posición al utilizar la función de transportador.
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+- Tensión de entrada : 24V
+- Tensión del encoder : 5V
+- EA, EB(TTL) : si el encoder es de colector abierto, deben instalarse resistencias pull-up de aprox. 4.7kΩ (5V-EA, 5V-EB).
+
+### 1.2 Comprobación de la distancia recorrida y del valor del encoder
+
+[Figura: Función Conveyor (transportador)]
+
+La configuración inicial para utilizar el transportador es la de la figura anterior. Marque una posición cualquiera.
+
+[Figura: Función Conveyor (transportador)]
+
+La cinta transportadora de la que disponemos mide aprox. 480mm de longitud, como se ve en la figura.
+
+[Figura: Función Conveyor (transportador)]
+
+Si se ajusta la posición de la cinta transportadora (aprox. 480mm) como en la parte izquierda de la figura anterior, la variable 'SD_CONV_POS_TICK' muestra el valor de pulsos del encoder correspondiente a la distancia recorrida.
+
+Al desplazar la cinta transportadora 480mm, se miden aprox. 162284.0 pulsos.
+
+### 1.3 Ventana de configuración de Conveyor
+
+[Figura: Función Conveyor (transportador)]
+
+- Configure 'Type' como Linear y 'Tracking Type' como Encoder Pos.
+
+La 'Resolution' se obtiene dividiendo 480mm / 162284tick, lo que da 0.00295777777mm/tick.
+- Introduzca este valor. Por último, 'Direction' se configura respecto al sistema de coordenadas Base del robot.
+- Si se introduce 1 en X, como en la figura, el brazo robótico se mueve en la dirección del eje X cuando se desplaza el transportador.
+- Si se introduce 1 en los ejes X e Y, el robot se mueve en diagonal.
+- 'Resolution' es la distancia recorrida en relación con el número de pulsos generados al desplazarse la cinta transportadora.
+
+Ejemplo 1022
+
+## 2. Paso a paso: moverse siguiendo el transportador
+
+Introduzca los valores de Resolution y Direction obtenidos anteriormente y cree un programa en el que el robot se mueva junto con el transportador.
+
+### 2.1 Creación del programa
+
+[Figura: Función Conveyor (transportador)]
+
+Inserte Conveyor dentro de un 'Repeat' infinito e introduzca 10 segundos en 'Wait'.
+
+Introduzca 'SD_CONV_POS_TICK' en la función de supervisión para comprobar en tiempo real el valor del encoder.
+
+[NOTA]
+En Conveyor solo debe utilizarse MoveL.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo de uso de Conveyor 1]
+
+[Figura: Vídeo de uso de Conveyor 2]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/conveyor).
+
+Ejemplo 3001
+
+## 3. Paso a paso: corregir en tiempo real la posición del TCP durante la soldadura (Imaginary Conveyor)
+
+Aunque no haya un transportador real, es posible añadir un desplazamiento al movimiento del robot como si lo hubiera. Se empieza con un movimiento simple y se añaden sucesivamente la soldadura por arco y la corrección en tiempo real.
+
+**Funciones utilizadas:** Socket Communication / Script / Move L
+
+### 3.1 Ejemplo 1: movimiento simple
+
+El siguiente programa de ejemplo consta de tres movimientos.
+
+Desde la posición Home, el robot se mueve a {500, 100, 0} con MoveJ y, a continuación, a {500, 400, 0} con MoveL.
+
+Por último, vuelve a la posición Home con MoveJ.
+
+Al ejecutar este programa, se genera la trayectoria de la segunda figura siguiente.
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+### 3.2 Ejemplo 2: movimiento + soldadura por arco
+
+Supongamos que el tramo recto (MoveL) del ejemplo 1 es el tramo de soldadura.
+
+Coloque comandos [Arc Welding] antes y después del comando [MoveL], de la siguiente manera.
+
+En este tramo se realiza la soldadura y el robot se mueve de {500,100,0} a {500,400,0} a una velocidad de 10 mm/s.
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+### 3.3 Ejemplo 3: movimiento + soldadura por arco + Imaginary Conveyor
+
+Supongamos un ejemplo en el que la posición del TCP del robot se corrige en tiempo real mediante un sensor de visión o de corriente externo, como en el siguiente esquema.
+
+Por ejemplo, la posición del TCP puede corregirse con un sistema de medición láser o mediante Arc-sensing.
+
+[Figura: Función Conveyor (transportador)]
+
+Para implementar esta función se necesitan los tres comandos de script siguientes.
+
+- **icv_on()** : inicia el modo Imaginary Conveyor.
+- **icv_off()** : detiene/finaliza el modo Imaginary Conveyor.
+- **icv_set(#0, #1, #2, #3, #4)** : configura el desplazamiento respecto a la posición actual del TCP.
+#0 = tiempo en el que se aplica el desplazamiento de destino (unidad: segundos, 0~20)
+#1 = Frame (0~4, 0=Global Frame, 1=Tool Frame, 2~4: User Coordinate)
+#2 = X value (mm)
+#3 = Y value (mm)
+#4 = Z value (mm)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7)** : #5~#7 : ángulos de Euler RxRyRz (deg)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7, #8)** : #8 : Relative Mode o Absolute Mode
+
+El modo Imaginary-Conveyor funciona desde que se llama a la función icv_on() hasta que se llama a icv_off().
+
+Durante este tramo, la posición del TCP puede modificarse en tiempo real con la función icv_set(~).
+
+[Figura: Función Conveyor (transportador)]
+
+Al añadir al ejemplo 2 las funciones de Imaginary Conveyor, se obtiene lo siguiente.
+
+[Figura: Función Conveyor (transportador)]
+
+El movimiento del tramo [MoveL], visto en el plano YZ, es el siguiente.
+
+[Figura: Función Conveyor (transportador)]
+
+El comando icv_set (1.5, 0, 0, 0, 5) desplaza la trayectoria del TCP (0, 0, 5) mm en las direcciones X, Y, Z respecto a la trayectoria original, en el Global Frame. El tiempo de aplicación del cambio está configurado en 1.5 segundos.
+
+Si no se vuelve a llamar a icv_set(~) en el tramo Imaginary-Conveyor, el movimiento termina en la posición de destino original (Original Target Z = 0mm).
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_imaginary_conveyor).
+
+Ejemplo 5005
+
+## 4. Paso a paso: recoger productos de un transportador en movimiento
+
+El seguimiento de transportador visto anteriormente se aplica a una tarea real. En este programa, un sensor detecta el producto y el robot lo recoge sin detener el transportador.
+
+### 4.1 Composición del sistema
+
+- Este sistema recoge productos mediante el seguimiento de transportador.
+- Para recoger los productos de forma uniforme sin visión, se necesita una guía mecánica.
+- Permite el funcionamiento continuo sin detener el transportador ni utilizar un tope mecánico.
+
+[Figura: Función Conveyor (transportador)]
+
+[Figura: Función Conveyor (transportador)]
+
+- **Tracking Type**: se elige entre Constant Vel, Encoder Pos y Encoder Vel. En este ejemplo se utiliza Encoder Pos.
+- **Resolution**: configuración de la velocidad del transportador
+- **Direction**: sincroniza la dirección del transportador con la del sistema de coordenadas del robot.
+
+### 4.2 Programa de ejemplo
+
+[Figura: Función Conveyor (transportador)]
+
+- **Wait → Exit (And) 0=H**: espera hasta que el sensor detecte el producto.
+- **Wait → 2.0 sec**: espera hasta que el producto llegue a la zona de trabajo.
+- **Conveyor → linear EncPos**: activa el sistema de seguimiento de transportador.
+- **Move L**: desciende para recoger el producto.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/conveyor_tracking).

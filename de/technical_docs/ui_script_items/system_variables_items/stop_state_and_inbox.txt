@@ -1,0 +1,66 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_variables_items/stop_state_and_inbox
+
+# Stoppstatus und Inbox
+
+## 12.6.20 SD_OP_STAT_COLLISION_OCCUR
+
+Variable, die anzeigt, ob eine externe Kollision erkannt wurde.
+
+- 0 = Leerlauf
+- 1 = Externe Kollision erkannt
+
+## 12.6.21 SD_OP_STAT_SOS_FLAG
+
+Variable, die anzeigt, ob ein Problem mit der Stromversorgung der Steuerbox, der Gelenksteuerung des Roboters oder ein anderes Problem aufgetreten ist.
+
+- 0 = Leerlauf
+
+## 12.6.22 SD_OP_STAT_SELF_COLLISION
+
+Variable, die während der Roboterbewegung den Zustand kurz vor einer Selbstkollision anzeigt.
+
+- 0 = Leerlauf
+- 1 = Eintritt in den Selbstkollisionsbereich
+
+## 12.6.23 SD_OP_STAT_ESTOP_OCCUR
+
+Variable, die anzeigt, ob sich Programm/Roboter im Pausenzustand befinden.
+
+- 0 = Leerlauf
+- 1 = Pausenzustand
+
+## 12.6.24 SD_OP_STAT_EMS_FLAG
+
+Diese Variable zeigt an, ob eine Singularität vorliegt (= der Regelalgorithmus des Roboters hat keine Lösung).
+
+- 0 = Leerlauf
+
+## 12.6.25 SD_DIGITAL_IN_CONFIG_\#
+
+SD_DIGITAL_IN_CONFIG_0
+
+SD_DIGITAL_IN_CONFIG_1
+
+Zeigt die Informationen der beiden Schutzhalt-Klemmen an. (Din 16/17)
+
+## 12.6.26 SD_INBOX_TRAP_FLAG_\#
+
+SD_INBOX_TRAP_FLAG_0
+
+SD_INBOX_TRAP_FLAG_1
+
+Variable, die prüft, ob ein bestimmter Teil des Roboters in einen bestimmten Bereich (Inbox) gelangt ist.
+
+## 12.6.27 SD_INBOX_CHECK_MODE_\#
+
+SD_INBOX_CHECK_MODE_0
+
+SD_INBOX_CHECK_MODE_1
+
+Modus der Inbox-Prüfung.
+
+- 0: Keine Prüfung
+- 1: Check Tool Flange Center (prüft, ob sich der TFC im Inbox-Bereich befindet)
+- 2: Check Tool Center Point (prüft, ob sich der TCP im Inbox-Bereich befindet)
+- 3: Check Tool Box (prüft, ob die am Ende des Roboterarms eingestellte virtuelle Box in den Inbox-Bereich gelangt ist)
+- 4: Check All (1,2,3)

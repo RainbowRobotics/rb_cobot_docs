@@ -1,0 +1,63 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/motion_items/linear_movement_type
+
+# Familia de movimiento lineal (Linear Movement Type)
+
+La familia de movimiento lineal mueve el extremo del brazo robótico (TCP) respecto a un sistema de coordenadas cartesianas.
+
+Por ello, utiliza coordenadas cartesianas como valores de destino.
+
+Incluye Move L, Move PB (antes Move LB), Move JL, Move ITPL y Move Pro.
+
+- Move L (Move Linear):
+
+El TCP se mueve en línea recta desde el punto inicial (posición actual) hasta el punto de destino (posición configurada).
+
+La orientation de la herramienta gira con el menor ángulo posible.
+
+Entre el desplazamiento del TCP y el cambio de orientation, la velocidad de uno se ajusta a la del que más tiempo necesita.
+
+- Move PB (Move Point Blend, antes Move LB):
+
+Parte del punto inicial (posición actual) y se mueve con suavidad entre los puntos, sin detenerse, al modo de Move L.
+
+Para cada punto se especifica una distancia de mezcla; las trayectorias anterior y posterior se recortan en esa distancia y se unen con un arco.
+
+Si la distancia especificada es mayor que la mitad de la longitud de las trayectorias anterior y posterior, se corrige automáticamente a la mitad de la más corta.
+
+En cada punto intermedio (via point), la mezcla puede configurarse como distancia o como porcentaje (%). También puede configurarse una velocidad distinta para cada punto intermedio.
+
+Move PB dispone de tres modos.
+
+El modo Constant mantiene durante el movimiento la orientation de la herramienta en el punto inicial (posición actual), y el modo Intended la cambia según la orientation guardada en cada punto.
+
+A diferencia del modo Intended, en el que la tasa de cambio de los valores X, Y, Z y de la orientation es constante durante el movimiento, en el modo smooth la tasa de cambio de la orientation es menor cuanto más cerca se está de los puntos inicial y final.
+
+- Move JL (Move J with Linear Input):
+
+Al igual que Move L, utiliza como entrada las coordenadas cartesianas del punto de destino. Sin embargo, no se dirige a él en línea recta, sino al modo de Move J.
+
+Las coordenadas cartesianas introducidas se convierten en ángulos de articulación de destino mediante cinemática inversa y se introducen en Move J.
+
+- Move ITPL (Move Interpolation):
+
+Parte del punto inicial (posición actual) y se mueve con suavidad entre los puntos, sin detenerse, al modo de Move L.
+
+Mientras que Move PB no pasa por los puntos de paso, sino que los mezcla, Move ITPL sigue una trayectoria que pasa exactamente por cada uno. Por ello, no tiene configuración de mezcla.
+
+Move ITPL dispone de 6 modos.
+
+El modo Constant mantiene durante el movimiento la orientation de la herramienta en el punto inicial (posición actual), y el modo Intended la cambia según la orientation guardada en cada punto.
+
+A diferencia del modo Intended, en el que la tasa de cambio de los valores X, Y, Z y de la orientation es constante durante el movimiento, en el modo smooth la tasa de cambio de la orientation es menor cuanto más cerca se está de los puntos inicial y final.
+
+Puede configurarse una velocidad distinta para cada punto de paso intermedio.
+
+- Move Pro (Move Process):
+
+Parte del punto inicial (posición actual) y se mueve con suavidad entre los puntos, sin detenerse, al modo de Move L.
+
+Utiliza como entrada coordenadas cartesianas (X,Y,Z,etc) y permite configurar el radio o la tasa de mezcla de los puntos de paso intermedios. Puede configurarse una velocidad distinta para cada punto de paso.
+
+Mediante puntos normales y puntos de esquina, se mueve con suavidad por una trayectoria que pasa exactamente por cada punto.
+
+Al igual que Move PB, Move Pro dispone de tres modos: Constant, Intended y Smooth.

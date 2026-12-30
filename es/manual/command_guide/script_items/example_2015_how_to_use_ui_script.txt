@@ -1,0 +1,94 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/script_items/example_2015_how_to_use_ui_script
+
+# Ejemplo 2015. How to Use Ui Script
+
+**Funciones utilizadas:** User Script, Set-up › User Script Command, I/O 1
+
+## 1. Descripción detallada
+
+### 1.1 Qué es User Script
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+En User Script pueden utilizarse las funciones que ofrece el manual [Ui_Script] o sentencias escritas con la sintaxis RB.
+
+A continuación se indica cómo descargar el manual [UI_Script].
+
+### 1.2 Descarga del manual de Ui Script
+
+1. En el sitio web oficial de Rainbow Robotics, haga clic en “Tech support” > “Cobot Tech Resource”, en la parte superior.
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+2. Se abre una página nueva con los recursos técnicos de los robots colaborativos de Rainbow Robotics. En ella, haga clic en “Download”, en la parte superior, para acceder a la página de [descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download#documents).
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+3. Busque ‘Ui Script’ en ‘Manuales y documentos técnicos’ y descárguelo.
+
+### 1.3 Dónde se introduce User Script
+
+- Puede utilizarse en Set-up > System > User Script Command.
+- También puede utilizarse en combinación con Set-up > I/O 1.
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+Ejemplo 2015
+
+## 2. Paso a paso: ejecutar un script con una entrada digital
+
+Se introduce un script en User Script Command, descrito anteriormente, y se asigna a una entrada digital para ejecutarlo. Se siguen tres ejemplos: salida de un pulso unitario, cálculo y ejecución de un programa.
+
+### 2.1 Ejemplo 1: emitir un pulso unitario
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+- Al hacer clic en el icono de nota de la pestaña Make, puede verse con qué sintaxis se ejecuta el programa en el árbol del programa RB actual.
+- En el ejemplo anterior, Digital Out emite la señal 2 como pulso unitario.
+- Haga clic en el icono de nota de la parte superior del árbol del programa (rectángulo rojo de la izquierda de la figura anterior) para ver cómo se escribe un pulso unitario en RB.
+
+Para emitir Digital Out como pulso unitario, introduzca en Set-up > System > User Script Command la sentencia con la sintaxis RB que ha consultado mediante el icono de nota.
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+Asigne a Set-up > I/O 1 > D in 13 la salida Digital introducida en User Script Command 0.
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+Como resultado, cuando Digital Input 13 pasa a High, la señal Digital 2 asignada a User Script 0 pasa a High como pulso unitario.
+
+### 2.2 Ejemplo 2: guardar en una variable el resultado de un cálculo
+
+Introduzca en User Script Command 1 una sentencia que utilice una función del manual [Ui_Script].
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+Asigne a Digital 14 el User Script 1 creado anteriormente.
+
+Para ello, seleccione User Script 1 en la lista de funciones y haga clic en set.
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+Cuando la entrada Digital 14 asignada pasa a High, se ejecuta el contenido introducido en User Script Command 1.
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+### 2.3 Ejemplo 3: cargar y ejecutar un programa guardado
+
+Introduzca en User Script Command 2 una sentencia que utilice una función del manual [Ui_Script].
+
+En User Script Command, las cadenas se introducen con @ y no con “ .
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+Asigne a Digital 15 el User Script 2 creado anteriormente.
+
+Para ello, seleccione User Script 2 en la lista de funciones y haga clic en set.
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+Cuando la entrada Digital 15 asignada pasa a High, se carga y se ejecuta el programa cuyo nombre se ha introducido en User Script Command 2.
+
+[Figura: Ejemplo 2015. How to Use Ui Script]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ui_script).

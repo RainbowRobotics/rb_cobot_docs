@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_variables_items/pickit_commands_1
+
+# Pickit: Befehle (1)
+
+## 8.11.158 PICKIT_POS
+
+Diese Variable speichert den von der PICK-IT-Kamera empfangenen Positionswert des Objekts.
+
+(Typ: Point)
+
+## 8.11.159 RC_PICKIT_NO_COMMAND
+
+Diese Variable sendet den Positionswert des aktuellen Roboterflansches an das PICK-IT-Bildverarbeitungssystem.
+
+Sie dient zum Prüfen des Verbindungsstatus des Roboters und zum Aktualisieren der 3D-Ansicht in der Weboberfläche.
+
+## 8.11.160 RC_PICKIT_CHECK_MODE
+
+PICK-IT-Befehl Robot>PickIt: Diese Variable gibt den Modus des Bildverarbeitungssystems an.
+
+## 8.11.161 RC_PICKIT_CAPTURE_IMAGE
+
+PICK-IT-Befehl Robot>PickIt: Mit dieser Variablen wird das aktuelle Kamerabild aufgenommen.
+
+## 8.11.162 RC_PICKIT_PROCESS_IMAGE
+
+PICK-IT-Befehl Robot>PickIt: Diese Variable löst die Objekterkennung anhand des mit **RC_PICKIT_CAPTURE_IMAGE** aufgenommenen Kamerabilds aus.
+
+## 8.11.163 RC_PICKIT_LOOK_FOR_OBJECTS
+
+PICK-IT-Befehl Robot>PickIt: Dieser Befehl fordert dazu auf, im aktuellen Bild nach Objekten zu suchen.
+
+## 8.11.164 RC_PICKIT_LOOK_FOR_OBJECTS_WITH_RETRIES
+
+PICK-IT-Befehl Robot>PickIt: Dieser Befehl fordert dazu auf, im aktuellen Bild nach Objekten zu suchen.
+
+Entspricht dem Befehl RC_PICKIT_LOOK_FOR_OBJECTS, versucht es aber nach einer bestimmten Zeit erneut, wenn kein Objekt gefunden wurde.
+
+## 8.11.165 RC_PICKIT_NEXT_OBJECT
+
+PICK-IT-Befehl Robot>PickIt: Dieser Befehl fordert das nächste erkannte Objekt aus der Objekttabelle an.
+
+Er wird verwendet, wenn bei einer einzigen Objektsuche mehrere Objekte erkannt wurden.
+
+## 8.11.166 RC_PICKIT_GET_PICK_POINT_DATA
+
+PICK-IT-Befehl Robot>PickIt: Dieser Befehl fordert die Pick-Point-ID und die Offset-Werte des zuletzt angeforderten Objekts an.
+
+Mit diesem Befehl kann der Roboter flexible und vielfältige Greifpunkte erhalten.

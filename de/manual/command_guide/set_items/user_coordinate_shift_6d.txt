@@ -1,0 +1,57 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_shift_6d
+
+# User Coordinate Shift 6D (Benutzerkoordinatensystem in 6D verschieben)
+
+[Abbildung]
+
+Mit dieser Funktion können Position und Drehung des Benutzerkoordinatensystems vorübergehend geändert werden.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+## 1. Einzelheiten
+
+### 1.1 Merkmale von Shift 6D
+
+- Die Funktion **User Coordinate Shift 6D** **ändert** Position und Orientierung eines bestehenden Benutzerkoordinatensystems während des Programmlaufs **vorübergehend**.
+- Position (X, Y, Z) und Drehung (Rx, Ry, Rz) des Benutzerkoordinatensystems können bezogen auf das gewählte Referenzkoordinatensystem geändert werden.
+- Der Verschiebungswert gilt nur während des Programmlaufs. Bei Programmende wird das Benutzerkoordinatensystem auf die gespeicherten Werte **zurückgesetzt**.
+
+[Abbildung: Entlang der Z-Achse verschobene User Coordinate 0]
+
+Beispiel) User Coordinate 0 um **50 mm entlang der Z-Achse** des Basiskoordinatensystems verschieben.
+
+### 1.2 Shift 6D einstellen
+
+**Verwendete Funktionen:** set-User Coordinate Shift 6D
+
+[Abbildung: Symbol Set]
+
+Klicken Sie auf der Seite [Make] auf das Symbol [Set].
+
+Wählen Sie als Typ [User Coordinate Shift 6D].
+
+[Abbildung: Punkte 1 bis 3 im Fenster User Coordinate Shift 6D]
+
+1. Wählen Sie das Benutzerkoordinatensystem, das während des Programmlaufs verschoben werden soll.
+2. Wählen Sie das Referenzkoordinatensystem für die Verschiebung.
+3. Geben Sie die gewünschten Verschiebungswerte ein und drücken Sie zum Übernehmen die Schaltfläche [Set].
+
+Beispiel 2024
+
+## 2. Schritt für Schritt: Um -100 mm in Z verschieben und dasselbe Quadrat zeichnen
+
+Wenn Sie das Benutzerkoordinatensystem mit den obigen Einstellungen verschieben, können Sie dieselbe Bewegung an einer anderen Position wiederholen, ohne die Punkte erneut zu teachen. Prüfen Sie dies mit einer quadratischen Bahn.
+
+### 2.1 Programm erstellen
+
+Erstellen Sie eine quadratische Bahn bezogen auf User Coordinate 0.
+
+Kopieren Sie dann dieselben Move-L-Befehle, fügen Sie sie ein und wenden Sie **User Coordinate Shift 6D** an. An einer **um -100 mm entlang der Z-Achse** des Benutzerkoordinatensystems **verschobenen** Position wird ein gleich großes Quadrat gezeichnet.
+
+[Abbildung: Programm mit der quadratischen Bahn (links) und Fenster Shift 6D mit -100 in ΔZ (rechts)]
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d).

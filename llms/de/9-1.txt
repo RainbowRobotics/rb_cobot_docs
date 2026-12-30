@@ -1,0 +1,221 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/robot_operation
+9.1 Roboter betreiben
+
+# Roboter betreiben
+
+Wechseln Sie zum Betreiben des Roboters auf den Bildschirm Play.
+
+WARNUNG
+
+- Vor dem Betrieb des Roboters muss die Risikobeurteilung durchgeführt und müssen alle Sicherheitsanforderungen erfüllt sein.
+
+- Die Initialisierung des Roboters kann fehlschlagen, wenn der Roboter nicht richtig installiert ist, die Traglast nicht genau eingestellt ist oder bei der Initialisierung ein Problem auftritt.
+
+- Unter „Play“ bewegt sich der Roboter sofort, wenn die Schaltfläche „Play“ angeklickt wird. Lesen Sie alle Abschnitte zum Betrieb des Roboters sorgfältig durch.
+
+- Um zum Bildschirm „Make“ oder „Setup“ zu wechseln, muss das laufende Programm beendet werden.
+
+- Das USB-Kabel zwischen Tablet-PC und Steuerbox darf während des Roboterbetriebs abgezogen werden.
+
+Der Ausführungsbildschirm sieht wie folgt aus.
+
+[Abbildung]
+
+- Prüfen Sie vor der Verwendung die Verbindung zwischen Tablet-PC und Steuerbox.
+
+     Prüfen Sie über das  [Abbildung]
+    Symbol die Verbindung zum Roboter.
+
+Informationen zur Verbindung finden Sie unter [5.5 (USB)](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_usb) oder [5.6 (Wi-Fi)](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_connection_wifi).
+- Öffnen Sie das gewünschte Projekt. Einzelheiten zum Öffnen eines Projekts finden Sie unter [7.5.2 Datei laden (Load File)](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/program_management_items/load_file).
+- Drücken Sie die Wiedergabe-Schaltfläche (▷) unten auf dem Bildschirm, um den Roboter zu starten.
+- Weicht die aktuelle Roboterposition von der festgelegten Anfangsposition ab, erscheint ein Dialogfenster. Halten Sie die Schaltfläche „approach“ gedrückt, um den Roboter in die Anfangsposition zu bewegen.
+- Unter „Play“ wird das geladene Programm endlos wiederholt, wenn keine Anzahl der Wiederholungen festgelegt ist. Drücken Sie oben auf dem Bildschirm „Count“, um die Anzahl der Wiederholungen einzustellen.
+- Die Bewegungsgeschwindigkeit des Roboters kann während des Betriebs angepasst werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/robot_status_check
+9.2 Roboterstatus prüfen
+
+# Roboterstatus prüfen
+
+Während des Betriebs wird der aktuelle Status des Roboters auf dem Bildschirm „Play“ angezeigt.
+
+[Abbildung]
+
+1. Programmbaum
+2. 3D-Ansicht
+3. Blickwinkel der 3D-Ansicht ändern
+4. Systeminformationen, Überwachung der Systemvariablen
+5. Wiedergabe / Pause / Stopp / Geschwindigkeitsregler
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating
+9.3 Fehlerbehebung im Betrieb
+
+# Fehlerbehebung im Betrieb
+
+Während des Roboterbetriebs können verschiedene Probleme auftreten. Im Folgenden werden einige davon und ihre Behebung beschrieben.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/out_collision
+9.3.1 Externe Kollision (Out Collision)
+
+# Externe Kollision (Out Collision)
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+Der Roboter hält sofort an, wenn eine Kollision erkannt wird.
+
+In den obigen Abbildungen sind Codes für externe Kollisionen zu sehen. Sie haben folgende Bedeutung:
+
+- OUT : Der Stromsensor eines Gelenks hat einen Überstrom durch eine Kollision erkannt.
+- ACC, GYR : Am Roboter wurden plötzliche starke Vibrationen durch eine Kollision erkannt.
+
+Beseitigen Sie zuerst die Ursache der externen Kollision. Danach gibt es zwei Möglichkeiten:
+
+Um die Aufgabe des Roboters zu beenden und Wartungsarbeiten durchzuführen, drücken Sie die Schaltfläche Halt.
+
+Um die Aufgabe des Roboters fortzusetzen, drücken Sie die Schaltfläche Resume.
+
+**Hinweis: TOK TOK**
+
+Wenn der Roboter wegen einer externen Kollision pausiert, heben Sie die Pause auf, indem Sie zweimal leicht auf das Ende des Roboterarms klopfen (gleiche Wirkung wie die Schaltfläche Resume).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/self_collision
+9.3.2 Selbstkollision (Self Collision)
+
+# Selbstkollision (Self Collision)
+
+[Abbildung]
+[Abbildung]
+
+Der Roboter hält an, wenn sich wie im ersten Bild ein Teil des Roboters aus dem festgelegten Arbeitsbereich bewegt oder wenn er sich wie im zweiten Bild einer Bewegung mit Kollisionsgefahr nähert.
+
+Bringen Sie den Roboter mit der Teach-Taste von Hand wieder in eine normale Position. Prüfen Sie anschließend die geteachte Bewegung und den eingestellten Arbeitsbereich.
+
+Tritt dies im Modus Simulation auf dem Bildschirm Make auf, können Sie den Zustand wie folgt aufheben:
+
+- Bewegen Sie den Roboter mit den Bewegungsschaltflächen aus der Selbstkollision heraus.
+- Wechseln Sie vorübergehend in den Modus Real, um die tatsächlichen Gelenkdaten vom Roboter zu übernehmen.
+- Drücken Sie die Teach-Taste, um die tatsächlichen Gelenkdaten vom Roboter zu übernehmen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/alarm_message
+9.3.3 Alarmmeldung
+
+# Alarmmeldung
+
+[Abbildung]
+
+Ist im aktuellen Programm ein „Alarm“ gesetzt, pausiert der Roboter, sobald der Befehl „Alarm“ erreicht wird. Anschließend erscheint ein Dialogfenster.
+
+Drücken Sie „Resume“, um die Aufgabe fortzusetzen, oder „Halt“, um sie zu beenden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/tablet_pc_disconnection
+9.3.4 Verbindungsabbruch des Tablet-PCs
+
+# Verbindungsabbruch des Tablet-PCs
+
+[Abbildung]
+
+Tritt auf, wenn die Verbindung zwischen Steuerbox und Tablet-PC getrennt oder die Hauptstromversorgung (220V) der Steuerbox abrupt abgeschaltet wird.
+
+Ist das USB-Kabel beschädigt, muss es ausgetauscht werden. Ist die Verbindung instabil, verwenden Sie einen anderen USB-Anschluss.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/interruption_of_external_power_supply
+9.3.5 Unterbrechung der externen Stromversorgung
+
+# Unterbrechung der externen Stromversorgung
+
+[Abbildung]
+
+Tritt auf, wenn die Stromversorgung des Roboterarms unterbrochen wird. Erscheint auch, wenn der Not-Halt-Schalter gedrückt wird.
+
+Setzen Sie den Not-Halt-Schalter ordnungsgemäß zurück und initialisieren Sie den Roboter dann erneut.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors
+9.3.6 Fehler der Gelenkregler
+
+# Fehler der Gelenkregler
+
+Der Roboter hält automatisch an, wenn in einem Gelenkregler einer der folgenden Fehler auftritt:
+
+| BIG-Fehler | Die Differenz zwischen Sollwert und Encoderwert überschreitet den werkseitig festgelegten Grenzwert. |
+| JAM-Fehler | Der Encoderwert ändert sich nicht, obwohl ein Strom über dem werkseitig festgelegten Grenzwert zugeführt wird. |
+| CUR-Fehler | Der Strom überschreitet den maximalen Grenzwert. |
+| Temperaturfehler | Die Temperatur überschreitet den maximalen Grenzwert. |
+| Modusfehler | Die Softwareversion der Hauptsteuerung weicht von der Version im Gelenkregler ab. |
+
+## 1. Einzelheiten
+
+### 1.1 Funktion Notbewegung (Emergency Move)
+
+Wenn der Roboter an einem Hindernis festsitzt oder sich wegen eines Fehlers nicht normal bewegen kann, löst diese Funktion die Bremsen kurzzeitig zwangsweise, sodass Sie den Roboter von Hand bewegen können.
+
+Je nach Umgebung und den zu bewegenden Gelenken stehen die folgenden 3 Methoden der Notbewegung zur Verfügung.
+
+- **Notbewegung der unteren Gelenke**: Löst die Bremsen der unteren 3 Gelenke, sodass Sie sie von Hand bewegen können
+- **Notbewegung der oberen Gelenke**: Löst die Bremsen der oberen 3 Gelenke, sodass Sie sie von Hand bewegen können
+- **Notfall-Handführung**: Nutzt im Notfall die Funktion Direct Teaching, um den Roboter von Hand zu bewegen
+
+### 1.2 Auswahlhilfe für die Notbewegung
+
+| Typ | Funktion | Empfohlene Situation |
+|---|---|---|
+| Untere 3 Gelenke | Löst die Bremsen der Gelenke 0~2 | Wenn die unteren Gelenke bewegt werden müssen |
+| Obere 3 Gelenke | Löst die Bremsen der Gelenke 3~5 | Wenn die oberen Gelenke bewegt werden müssen |
+| Notfall-Handführung | Löst die Bremsen aller Gelenke | Wenn alle Gelenke bewegt werden müssen |
+
+Beispiel 3019
+
+## 2. Schritt für Schritt: Festsitzenden Roboter mit Emergency Move befreien
+
+So lösen Sie die Bremsen und bewegen den Roboter von Hand, wenn er sich wegen eines Fehlers nicht bewegen kann.
+
+Einstellungspfad:  [Abbildung: Connect]  →  [Abbildung: Settings]  → Methode 1~3 auswählen
+
+### 2.1 Steuerboxen verbinden
+
+Öffnen Sie mit dem  [Abbildung: Connect]  Symbol (Connect) das Fenster für die Roboterverbindung.
+
+[Abbildung: Symbol Connect oben auf dem Bildschirm]
+
+Klicken Sie auf die Schaltfläche Connect, um Steuerbox und RB UI zu verbinden.
+
+[Abbildung: Schaltfläche Connect im Fenster für die Roboterverbindung]
+
+Prüfen Sie, ob das erste Feld [Network connected] grün leuchtet.
+
+[Abbildung: Grün leuchtendes Feld Network connected]
+
+### 2.2 Bremsen lösen und Roboter bewegen
+
+Klicken Sie auf  [Abbildung: Settings]  (Symbol rechts neben dem Roboterstatus), um das Fenster für die Notbewegung zu öffnen.
+
+[Abbildung: Einstellungssymbol rechts neben dem Roboterstatus]
+
+Wählen Sie unter [Method 1~3] die für Ihre Umgebung geeignete Methode.
+
+[Abbildung: Methoden 1~3 im Fenster für die Notbewegung]
+
+Drücken Sie im Warnfenster OK, um die Bremsen zwangsweise zu lösen.
+
+[Abbildung: Schaltfläche OK im Warnfenster, das auf das Lösen der Bremsen hinweist]
+
+### 2.3 Roboterarm ausschalten
+
+Nachdem Sie die Bremsen zwangsweise gelöst und den Roboterarm freibewegt haben, **müssen Sie die Schaltfläche [Robot arm power off] anklicken, um den Roboterarm auszuschalten.**
+
+[Abbildung: Schaltfläche Robot arm power off im Fenster für die Notbewegung]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_emergency_move).

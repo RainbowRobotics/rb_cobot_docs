@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/manual/common/maintenance/joint_brake_release.png",n="/rb_cobot_docs/manual/common/maintenance/joint_manual_motion_1.jpg",a="/rb_cobot_docs/manual/common/maintenance/joint_manual_motion_2.jpg",_="/rb_cobot_docs/manual/common/maintenance/joint_manual_motion_3.jpg";export{o as _,n as a,a as b,_ as c};

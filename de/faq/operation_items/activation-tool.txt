@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-tool
+
+# Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)
+
+In der RB UI erscheint der Fehler A7 oder A8.
+
+## A7: Einstellung des Werkzeuggewichts
+
+- **A7** Bei der Prüfung der auf die Gelenke des Roboterarms wirkenden Last ist ein Fehler aufgetreten. Prüfen Sie im Menü Tool der Seite Setup, ob die Lasteinstellung der tatsächlichen Situation entspricht. Prüfen Sie außerdem, ob der Roboterarm in der Umgebung eingeklemmt ist. Ist er eingeklemmt, muss dies durch manuelles Lösen der Gelenkbremse behoben werden.
+
+Möglicherweise ist die Einstellung des Werkzeuggewichts falsch oder der Arm hängt irgendwo fest.
+
+1. Geben Sie unter Setup > Tool/TCP Masse und Schwerpunkt des tatsächlichen Werkzeugs ein und speichern Sie.
+
+[Abbildung: Masse und Schwerpunkt unter Setup > Tool/TCP]
+
+2. Prüfen Sie, ob der Arm in der Umgebung festhängt. Falls ja, befreien Sie ihn wie unter [Emergency Move verwenden](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/emergency-move) beschrieben.
+
+3. Aktivieren Sie den Roboter erneut.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+Zugehörige Handbuchseiten: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp)
+
+## A8, A186: Kommunikation des Werkzeugflansches
+
+- **A8** Prüfung des Werkzeugflansches fehlgeschlagen! Prüfen Sie die Verbindung zum Roboter.
+- **A186** Während der Aktivierung des Roboterarms ist die Kommunikation mit dem Werkzeugflansch instabil.
+- **M66** Prüfung der Verbindung zur Werkzeugflansch-Platine (TFB) des Roboters fehlgeschlagen.
+- **M67** DAQ-Zeitüberschreitung am Werkzeugflansch des Roboters.
+
+Der Werkzeugflansch kommuniziert möglicherweise nicht.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Ziehen Sie das Hauptkabel an der Steuerboxseite ab und stecken Sie es wieder vollständig ein. Prüfen Sie auch, dass kein Pin verbogen ist.
+
+[Abbildung: Steuerboxseite des Hauptkabels. Dieser Stecker hat Stifte.]
+
+3. Stecken Sie die Roboterarmseite auf dieselbe Weise neu ein.
+
+[Abbildung: Roboterarmseite des Hauptkabels. Dieser Stecker hat Buchsen.]
+
+4. Trennen Sie das am Werkzeugflansch angeschlossene Gerät.
+
+5. Schalten Sie die Stromversorgung ein und aktivieren Sie den Roboter erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a7).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

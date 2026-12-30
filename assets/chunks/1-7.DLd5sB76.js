@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/manual/en/appendix/k/2.png",n="/rb_cobot_docs/manual/en/appendix/k/7.png",_="/rb_cobot_docs/manual/en/appendix/k/8.png",s="/rb_cobot_docs/technical_docs/en/android_tablet_setting/1-7.png";export{o as _,n as a,_ as b,s as c};

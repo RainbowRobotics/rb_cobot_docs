@@ -1,0 +1,748 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/log_utility_items/log
+10.4.1 Log
+
+# Log
+
+Permite comprobar el estado del registro del sistema del brazo robótico.
+
+[Figura]
+
+1. - Obtener : transfiere a la tablet PC el archivo LOG de la caja de control.
+
+- Cargar : carga y muestra el archivo LOG transferido desde la caja de control a la tablet PC.
+2. - All : muestra todos los registros.
+
+-  Information : muestra solo los registros informativos.
+
+- Warning : muestra solo los registros de advertencia.
+
+- Error : muestra solo los registros de error.
+
+- System : muestra solo los registros del sistema.
+
+- Fatal : muestra solo los registros de errores directamente relacionados con averías del robot.
+
+- User : muestra solo los LOG especificados por el usuario.
+
+- Mail : envía los registros a la cuenta de correo de atención al cliente de Rainbow Robotics. Es necesario estar conectado a una red Wi-Fi.
+3. - Copia de seguridad de los archivos internos de la caja de control : guarda en la tablet PC una copia de los archivos almacenados en la caja de control.
+
+- Tiempo de funcionamiento del brazo robótico : muestra el tiempo que ha funcionado el brazo robótico.
+
+- Copia de la configuración de la caja de control : copia la configuración de la caja de control.
+
+- Restauración de la configuración de la caja de control : restaura la configuración anterior de la caja de control.
+4. - Zona horaria de la caja de control : muestra la zona horaria que reconoce actualmente la caja de control.
+
+- System Ver. : muestra la versión de la UI que utiliza actualmente la caja de control.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/log_utility_items/utility
+10.4.2 Utility
+
+# Utility
+
+Ofrece funciones para el embalaje y la recuperación de emergencia del robot.
+
+PRECAUCIÓN
+
+- Antes de utilizar el modo de recuperación de emergencia de las articulaciones (Emergency Joint Recovery), infórmese bien de sus características y de su funcionamiento.
+
+- Para trasladar o transportar el robot, debe colocarse en postura de embalaje dentro de la caja de embalaje suministrada por el fabricante.
+
+[Figura]
+
+1. Permite colocar el robot en la postura de embalaje.
+
+Antes de utilizar esta función, el brazo robótico debe estar activado.
+
+Antes de utilizar esta función, retire todos los accesorios montados en el brazo robótico.
+
+El brazo robótico se mueve hacia la postura de embalaje mientras se mantiene pulsado el botón.
+
+Al alcanzarla, aparece un aviso que lo indica.
+2. Permite restablecer el punto de referencia de los ejes al estado de fábrica.
+
+Esta función sirve para recuperar el robot cuando no funciona correctamente, por lo que debe utilizarse con precaución.
+
+Step1. Elija el eje que desea restablecer.
+
+Step2. Pulse el botón Release para liberar el freno y dejar el eje libre.
+
+Step3. Alinee las ranuras marcadas en el eje y pulse el botón de restablecimiento para inicializarlo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/socket_serial
+10.5 Set-up (Socket/Serial)
+
+# Set-up (Socket/Serial)
+
+Permite configurar la comunicación Serial con la herramienta del robot y la caja de control.
+
+[Figura]
+
+1. Permite asignar la dirección IP propia de la caja de control.
+
+La dirección IP predeterminada de la caja de control es 10.0.2.7.
+
+Para conectar la tablet PC y la caja de control de forma inalámbrica, o un PC y la caja de control mediante un cable LAN, las direcciones IP deben pertenecer al mismo rango.
+
+Para la prueba Ping, introduzca la dirección IP del equipo conectado a la caja de control y pulse el botón de prueba para comprobar el estado de la conexión.
+2. - **Modo de script externo de alta velocidad** : normalmente, el control mediante scripts externos utiliza un ciclo de control de 10ms; el modo de alta velocidad admite 1.8ms.
+
+- **Command Port(5000)** : puerto que se utiliza para enviar comandos desde un dispositivo externo a la caja de control al utilizar el control mediante scripts externos (para más información, consulte el apéndice E, API de control mediante scripts externos).
+
+- **Data Port(5001)** : puerto que se utiliza cuando un dispositivo externo recibe datos de la caja de control (para más información, consulte Data Structure).
+
+- **Modbus Server Port(502)** : puerto que se utiliza para la comunicación Modbus.
+
+1. - **Tool Flange** : permite configurar la velocidad de comunicación, el bit de paridad, etc., del RS485 de la brida de herramienta.
+
+- **Control Box** : permite configurar la velocidad de comunicación, el bit de paridad, etc., del RS485 de la caja de control.
+
+2. Guarda los ajustes modificados.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/socket_serial_items/example_2023_friend_cobot_ip
+10.5.1 Ejemplo 2023. Friend Cobot IP
+
+# Ejemplo 2023. Friend Cobot IP
+
+**Función utilizada:** Set-up › Socket/Serial › Friend Cobot IP
+
+Ejemplo 2023
+
+## 1. Paso a paso: compartir datos entre dos cajas de control
+
+Se conectan directamente dos cajas de control con un cable y se lee en una de ellas el valor modificado en la otra.
+
+### 1.1 Conexión de las cajas de control
+
+Conecte directamente las dos cajas de control con un cable Lan – Lan.
+
+[Figura: Ejemplo 2023. Friend Cobot IP]
+
+### 1.2 Configuración de las direcciones IP
+
+**Set-up → Socket/Serial → General**
+
+Para la comunicación Socket, configure las IP de las dos cajas de control en el mismo rango.
+
+[Figura: Ejemplo 2023. Friend Cobot IP]
+
+**Set-up → Socket/Serial → Advanced**
+
+En el campo **Friend Cobot IP** de la caja de control **Client**, introduzca la **dirección IP** de la caja de control **Server**.
+
+[Figura: Ejemplo 2023. Friend Cobot IP]
+
+### 1.3 Lectura en el Server de un valor del Client
+
+[Figura: Ejemplo 2023. Friend Cobot IP]
+
+**RB_1_DATA_**(0~9) son variables para guardar datos del lado **Client**.
+
+En este ejemplo se guardan los datos de la caja de control **Client** en la variable **RB_1_DATA**_8 y se leen en la caja de control que actúa como **Server**.
+
+Ex) Si la caja de control Client aumenta el valor de RB_1_DATA_8 de 10 en 10, el valor aumentado puede comprobarse en la caja de control Server.
+
+[Figura: Vídeo del movimiento]
+
+### 1.4 Lectura en el Client de un valor del Server
+
+[Figura: Ejemplo 2023. Friend Cobot IP]
+
+**RB_0_DATA_**(0~9) son variables para guardar datos del lado **Server**.
+
+En este ejemplo se guardan los datos de la caja de control **Server** en la variable **RB_0_DATA**_9 y se leen en la caja de control que actúa como **Client**.
+
+Ex) Si la caja de control Server aumenta el valor de RB_0_DATA_9 de 100 en 100, el valor aumentado puede comprobarse en la caja de control Client.
+
+[Figura: Vídeo del movimiento]
+
+Vídeo izquierdo: caja de control RB **Client** / Vídeo derecho: caja de control RB **Server** (el Server envía al Client valores de 100 en 100)
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_friend_cobot_ip).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/socket_serial_items/example_2001_tcp_socket
+10.5.2 Ejemplo 2001. TCP Socket
+
+# Ejemplo 2001. TCP Socket
+
+**Funciones utilizadas:** Socket, Script
+
+## 1. Descripción detallada
+
+### 1.1 Descripción de la función Socket
+
+La función [Socket] se utiliza para intercambiar datos con otro sistema mediante la comunicación TCP/IP.
+
+La caja de control del robot puede funcionar como servidor o como cliente en la comunicación por socket.
+
+El icono de [Socket] es el siguiente.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+Al hacer clic en él, se inserta la función [Socket] en el árbol del programa, como se muestra a continuación.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+La función [Socket] tiene las siguientes opciones subordinadas. Pueden utilizarse 5 controladores de socket (0 ~ 4) para gestionar distintas conexiones.
+
+- Open
+- Close
+- Read String
+- Send String
+- Read ASCII Variable
+- Read ASCII Array
+
+### 1.2 Subopciones de Socket
+
+**Open**
+
+Abre el controlador de socket seleccionado (0 ~ 4) y se conecta al servidor remoto.
+
+Para utilizar esta opción, deben configurarse la dirección IP y el número de puerto del servidor.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+Si se introduce 0.0.0.0 como dirección IP, el controlador de socket funciona como **servidor** de socket y abre el puerto con el número introducido en Port.
+
+**Close**
+
+Finaliza la comunicación con el sistema remoto y cierra el controlador de socket.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+**Read String**
+
+Guarda en la variable String seleccionada la cadena ASCII recibida mediante la comunicación por socket.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+**Send String**
+
+Envía la cadena deseada al sistema remoto mediante la comunicación por socket.
+
+El usuario puede introducir directamente la cadena en el campo de entrada o enviar una variable de tipo cadena (String) definida previamente.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+**Read ASCII Variable**
+
+Si la cadena recibida por el socket tiene forma de número, la convierte en número y la guarda en la variable Variable seleccionada.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+**Read ASCII Array**
+
+Si la cadena recibida por el socket tiene forma de matriz de números, la convierte en una matriz numérica y la guarda en la variable Array seleccionada.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+### 1.3 Reglas de formato de datos y variables del sistema
+
+Para utilizar las opciones Read ASCII Variable, ASCII Array y String de [Socket], los datos recibidos de otros sistemas deben tener obligatoriamente el siguiente formato.
+
+**Read ASCII Variable**
+
+Si la cadena recibida solo contiene números, puede leerse con <Read ASCII Variable>.
+
+El número convertido se guarda en una variable **Variable**.
+
+- Ex) “123.456” => 123.456
+- Ex) “123.456s” : no puede convertirse, porque la cadena no está formada solo por números.
+
+**Read ASCII Array**
+
+Si la cadena recibida tiene formato de matriz de números (“{#, #, #, #}”), puede leerse como matriz con <Read ASCII Array>. La matriz numérica convertida se guarda en una variable **Array**.
+
+- Ex) “{100, 200, 300}” => {100, 200, 300}
+- Ex) “{100, 200, 300s}” : no puede convertirse, porque no es una matriz puramente numérica.
+
+**Variables del sistema**
+
+La RB Series dispone de variables del sistema para comprobar el estado del socket y los datos recibidos. Las variables internas son las siguientes y pueden utilizarse mediante Script Function o con funciones que acceden a variables (p. ej., If).
+
+- **SD_SOCK_IS_OPEN_#** (# es el número de socket, 0 ~ 4)
+Variable que guarda si el socket está abierto o conectado al servidor.
+Después de abrir o conectar el socket con <Socket-Open>, puede utilizarse ‘If (SD_SOCK_IS_OPEN_#)’ para comprobar si se ha conectado (bind) correctamente.
+- **SD_SOCK_LAST_READ_#** (# es el número de socket, 0 ~ 4)
+Variable que guarda el resultado de la última función Read. Permite comprobar si la función Read se ha ejecutado correctamente.
+Por ejemplo, después de utilizar la opción ReadAsciiVariable de Socket, puede utilizarse ‘If (SD_SOCK_LAST_READ_0)’ para comprobar si la última función Read se ha realizado correctamente. Si no se han recibido datos del servidor, el valor de esta variable es 0.
+
+Ejemplo 2001
+
+## 2. Paso a paso: intercambiar datos como cliente y como servidor
+
+Con las opciones y variables del sistema descritas anteriormente se crea un programa real. Primero se utiliza el sistema RB como cliente y después como servidor.
+
+### 2.1 Uso del sistema RB como Socket Client
+
+**Creación del programa**
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+1. Se conecta al servidor ‘192.168.200.50’ por el puerto 5555.
+2. Comprueba si el socket se ha conectado correctamente al servidor. (True = conectado, False = fallo de conexión)
+3. Envía al servidor la cadena “Hello!!”.
+4. Tras recibir una cadena del servidor, la guarda en la variable de cadena **recv_str**.
+5. Tras comprobar que la recepción es correcta, muestra la cadena recibida con la función [Debug].
+La variable SD_SOCK_LAST_READ_# devuelve True si la función Read se ha realizado correctamente.
+
+**Configuración de los comandos de socket**
+
+Los comandos de socket del programa se configuran de la siguiente manera.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+**Ejecución y comprobación**
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 Uso del sistema RB como Socket Server
+
+**Creación del programa**
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+1. Si se introduce 0.0.0.0 como dirección IP, el sistema RB funciona en modo servidor.
+2. En modo servidor, la variable **SD_SOCK_IS_OPEN_#** permite comprobar si se ha conectado un cliente.
+3. Envía al cliente la cadena “Hello client”.
+4. Tras recibir un número del cliente, lo guarda en la variable **recv_var**.
+5. Tras comprobar que la recepción es correcta, muestra la variable recibida con la función [Debug].
+La variable SD_SOCK_LAST_READ_# devuelve **True** si la función Read se ha realizado correctamente.
+
+**Configuración de los comandos de socket**
+
+Los comandos de socket del programa se configuran de la siguiente manera.
+
+[Figura: Ejemplo 2001. TCP Socket]
+
+**Ejecución y comprobación**
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_tcp_socket).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/socket_serial_items/example_3011_rs232
+10.5.3 Ejemplo 3011. RS232
+
+# Ejemplo 3011. RS232
+
+**Funciones utilizadas:** get_box_serial_str(), box_serial_write(), to_str()
+
+## 1. Descripción detallada
+
+**Funciones utilizadas:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Funciones para intercambiar datos
+
+[Figura: Ejemplo 3011. RS232]
+
+El usuario puede enviar y recibir datos con UI Script.
+
+La función "get_box_serial_str()" recibe datos ASCII por el puerto serie de la caja.
+
+Los datos ASCII deben tener el siguiente formato.
+
+:RBS(**data**)@
+
+Ej.) Si los datos son "**1234**"
+
+Datos ASCII enviados : ":RBS**1234**@"
+
+Datos ASCII recibidos : "**1234**"
+
+La función "box_serial_write()" envía datos ASCII por el puerto serie de la caja.
+
+### 1.2 Comprobación de la configuración serie
+
+[Figura: Ejemplo 3011. RS232]
+
+El usuario puede comprobar y modificar la configuración serie en Setup › Socket/Serial › Control Box.
+
+Ejemplo 3011
+
+## 2. Paso a paso: intercambiar cadenas por el puerto serie
+
+Se realizan 2 ejemplos que utilizan las dos funciones anteriores.
+
+### 2.1 Ejemplo 1: recibir una cadena y enviar un número
+
+En este programa, la caja de control recibe la cadena enviada por un dispositivo externo y envía cada segundo un número que aumenta de uno en uno.
+
+[Figura: Ejemplo 3011. RS232]
+
+1. Con Assign, cree la variable received_data, para guardar la cadena recibida, y cnt, el número que se enviará (valor inicial 0).
+2. Añada un Wait de 1 segundo dentro de Repeat.
+3. Con Script, guarde en received_data el valor recibido con get_box_serial_str().
+4. Con Script, envíe cnt mediante box_serial_write(). El número se convierte en cadena con to_str().
+5. Con Script, aumente cnt en 1.
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 Ejemplo 2: mover el robot con los valores recibidos
+
+[Figura: Ejemplo 3011. RS232]
+
+El usuario puede enviar y recibir datos con UI Script.
+
+La función "get_box_serial_str()" recibe datos ASCII por el puerto serie de la caja.
+
+Los datos ASCII deben tener el siguiente formato.
+
+:RBS(**data**)@
+
+Ej.) Si los datos son "**1234**"
+
+Datos ASCII enviados : ":RBS**1234**@"
+
+Datos ASCII recibidos : "**1234**"
+
+La función "box_serial_write()" envía datos ASCII por el puerto serie de la caja.
+
+El siguiente vídeo muestra un programa que, con las mismas funciones, recibe 6 valores de articulación y mueve el robot con Move J. Si no se reciben 6 valores, se muestra una alarma.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_1
+10.6 Set-up (I/O 1)
+
+# Set-up (I/O 1)
+
+Permite configurar las funciones de los puertos GPIO de la caja de control.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_1_items/control_box_digital_input_function_definition
+10.6.1 Definición de las funciones de las entradas digitales de la caja de control
+
+# Definición de las funciones de las entradas digitales de la caja de control
+
+[Figura]
+
+1. Seleccione el puerto de entrada cuya función desea cambiar.
+2. - **R** : la función asignada a un puerto de entrada digital se activa en el Rising Edge del pulso de entrada digital.
+
+- **H** : la función asignada a un puerto de entrada digital se activa en el High State del pulso de entrada digital.
+
+- **F** : la función asignada a un puerto de entrada digital se activa en el Falling Edge del pulso de entrada digital.
+
+- **L** : la función asignada a un puerto de entrada digital se activa en el Low State del pulso de entrada digital.
+1. Muestra las funciones aplicadas a los 16 puertos de entrada digital.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_1_items/control_box_digital_output_function_definition
+10.6.2 Definición de las funciones de las salidas digitales de la caja de control
+
+# Definición de las funciones de las salidas digitales de la caja de control
+
+[Figura]
+
+1. Seleccione el puerto de salida cuya función desea cambiar.
+2. - **R** : la función asignada a un puerto de salida digital se activa en el Rising Edge del pulso de salida digital.
+
+- **H** : la función asignada a un puerto de salida digital se activa en el High State del pulso de salida digital.
+
+- **F** : la función asignada a un puerto de salida digital se activa en el Falling Edge del pulso de salida digital.
+
+- **L** : la función asignada a un puerto de salida digital se activa en el Low State del pulso de salida digital.
+3. Muestra las funciones aplicadas a los 16 puertos de salida digital.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_1_items/control_box_input_labels
+10.6.3 Etiquetas de las entradas de la caja de control
+
+# Etiquetas de las entradas de la caja de control
+
+[Figura]
+
+1. Introduzca el nombre que desea utilizar.
+2. Seleccione el puerto de entrada al que desea asignar el nombre.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_1_items/control_box_output_labels
+10.6.4 Etiquetas de las salidas de la caja de control
+
+# Etiquetas de las salidas de la caja de control
+
+[Figura]
+
+1. Introduzca el nombre que desea utilizar.
+2. Seleccione el puerto de salida al que desea asignar el nombre.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_1_items/control_box_i_o_port_special_functions
+10.6.5 Funciones especiales de los puertos de E/S de la caja de control
+
+# Funciones especiales de los puertos de E/S de la caja de control
+
+Para consultar la lista completa y la descripción de las funciones especiales que pueden asignarse a los puertos de entrada (Din 0 ~ Din 15) y de salida (Dout 0 ~ Dout 15), vea [10.16 Funciones especiales de las E/S digitales de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_1_items/example_5011_sick_sensor
+10.6.6 Ejemplo 5011. Sick Sensor
+
+# Ejemplo 5011. Sick Sensor
+
+**Función utilizada:** Set-up › I/O1
+
+## 1. Descripción detallada
+
+### 1.1 Cableado del sensor (Pin Map)
+
+Cable de conexión de 17 hilos con extremo de cable libre (alimentación y E/S locales, extremo libre, 17 hilos)
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+### 1.2 Configuración de Safety Designer
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Instale Safety Designer y ejecútelo.
+2. Seleccione New project.
+3. Haga doble clic en Configuration, en el recuadro rojo inferior.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+Para utilizar Search o conectar el Sensor, suministre alimentación de CC y conecte al PC del usuario el cable LAN del lado del Sensor.
+
+1. Seleccione "Search".
+2. Haga doble clic en el "icono de búsqueda" para buscar los equipos SICK conectados al PC.
+3. Haga doble clic en el equipo encontrado en Device management.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga doble clic en el sensor en Device overview.
+2. Se activa una ventana en la que puede realizarse el Set up del sensor, comprobar su estado y hacer pruebas.
+3. Para realizar tareas adicionales, es necesario iniciar sesión.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga clic en el icono de inicio de sesión.
+2. Introduzca el Password y haga clic en Login.
+3. La IP puede configurarse en Navigation → Network settings → Ethernet.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Al hacer clic en Application en Configuration, puede elegir si el sensor se montará en un objeto fijo o en uno móvil, como un equipo móvil.
+2. Después de modificar la configuración, haga clic en Transfer to Device para enviar los valores al equipo. Haga clic en Read from Device para cargar los valores guardados en el equipo.
+
+### 1.3 Configuración de Field
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga clic en Configuration → Fields para comprobar el estado detectado por el sensor.
+2. Pueden añadirse Field set y Field para definir zonas, y configurar el Field type de cada una.
+3. La forma y el tamaño del Field pueden configurarse con los iconos disponibles.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Como en el ejemplo anterior, configure el tipo, la forma y el tamaño del Field que desea utilizar y haga clic en Transfer to device para guardar la configuración en el sensor.
+2. Hasta que se realice el Transfer de la configuración, el sensor funciona con los datos guardados anteriormente.
+
+### 1.4 Configuración de entradas y salidas
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga clic en Configuration → Input and outputs, local.
+2. La configuración detallada de las funciones asignadas a OSSD y a los demás pines puede consultarse en la ventana de configuración que aparece a la derecha al hacer clic en el icono de la función. Para cablear señales adicionales distintas de OSSD, debe utilizarse Uni-I/O.
+3. Para utilizar la función de cada pin, arrastre con el ratón el icono del apartado Outputs hasta la zona vacía del pin correspondiente.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Haga clic en Configuration → Monitoring cases.
+2. Al mover Field sets con el ratón, el elemento se coloca automáticamente en la posición 3.
+3. Asigne a las zonas de Field configuradas las funciones de salida necesarias, como OSSD o Uni I/O.
+
+En este ejemplo, el Field de 0.25m tiene configurado OSSD1 redundante, y el de 0.5m, OSSD2 redundante (Uni-I/O 02, 03). Además, los Field de 0.75m y 1.0m tienen asignadas las salidas Uni 1 y 4, respectivamente.
+
+Ejemplo 5011
+
+## 2. Paso a paso: detener el robot con la señal del sensor
+
+Una vez configurado el sensor, conecte la señal al robot. Configure el robot para que se detenga o reduzca la velocidad cuando el sensor detecte una persona o un objeto.
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Conecte la señal OSSD o Uni configurada en el sensor SICK al terminal Digital Input que desee utilizar y, a continuación, configure la función deseada en el menú I/O1. (Set up – I/O1 – Definición de las funciones de las entradas digitales de la caja de control)
+2. Las funciones de entrada con Safety Sensor suelen asignarse a Stop Program, Pause Program, cambio de Speed, etc., y se utilizan para restringir el movimiento del robot deteniéndolo o ajustando su velocidad cuando actúa el sensor.
+3. También puede implementarse comprobando periódicamente el estado de detección del sensor con la función Thread. (Ejemplo de Thread)
+
+[Figura: Ejemplo 5011. Sick Sensor]
+
+1. Acceda al menú I/O2 → Advanced Digital Input → Input Signal Debouncing.
+2. Esta función hace que la señal Digital Input solo se reconozca como entrada si se mantiene estable durante el tiempo configurado o más; el usuario puede especificar dicho tiempo.
+3. La señal OSSD incluye pulsos que la ponen periódicamente en OFF durante un tiempo muy corto (varios ms o menos) para la detección de fallos (Fault Detection) o la comprobación del funcionamiento correcto (Integrity Check). Por ello, se recomienda configurar esta función en unos 5 ms.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/sick_sensor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_2
+10.7 Set-up (I/O 2)
+
+# Set-up (I/O 2)
+
+Configura los valores de E/S que se aplican siempre antes y después de iniciar un programa.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_2_items/pre_post_program_i_o
+10.7.1 Pre/Post Program I/O
+
+# Pre/Post Program I/O
+
+[Figura]
+
+1. Configura las señales de E/S que se emiten antes y después de iniciar (reproducir) el programa.
+
+- Pre: los puertos configurados aquí emiten el valor configurado en el mismo momento en que se inicia el programa.
+
+- Posst: los puertos configurados aquí emiten el valor configurado también después de finalizar el programa.
+2. **Control Box Side An.out**: permite configurar la tensión de los puertos de salida analógica 0 a 3. La tensión puede configurarse entre 0V ~ 10V.
+3. **Tool Flange Side Voltage / D.out**: permite configurar las salidas digitales de la brida de herramienta. Cada puerto puede configurarse como Bypass/0V/12V/24V.
+4. Guarda esta configuración.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_2_items/boot_up_output_action
+10.7.2 Boot-Up Output/Action
+
+# Boot-Up Output/Action
+
+[Figura]
+
+1. Selecciona las opciones de salida digital de la caja de control justo después de su primer arranque.
+
+Los puertos configurados aquí emiten el valor configurado en el mismo momento en que finaliza el programa.
+2. - **Just after ControlBox Boot-Up** : selecciona el User Script que se ejecutará justo después del arranque de la caja de control.
+
+- **Just after Activation Done** : selecciona el User Script que se ejecutará justo después de la activación del robot.
+
+- **Just after Real-Mode** : selecciona el User Script que se ejecutará justo después de configurar el modo real.
+
+3. Guarda los ajustes modificados.
+
+Ejemplo 2022
+
+## 1. Paso a paso: automatizar desde el arranque hasta la ejecución del programa
+
+Si se asocia un script a cada uno de los tres momentos anteriores, el programa puede ejecutarse con solo encender el equipo.
+
+**Función utilizada:** Set-up › I/O 2 › Boot-Up Output/Action
+
+Se explica cómo configurar la ejecución automática del User Script deseado justo después del arranque de la caja de control, de la activación del robot y del cambio a Real-Mode.
+
+### 1.1 Selección del script para cada momento
+
+En la pantalla Set-up › I/O 2 › Boot-Up Output/Action, seleccione el User Script deseado para cada momento.
+
+[Figura: Boot-Up Output/Action]
+
+1. **Just after Control Box Boot-Up**
+Selecciona el User Script que se ejecutará justo después del arranque de la caja de control.
+2. **Just after Activation Done**
+Selecciona el User Script que se ejecutará justo después de la activación del robot.
+3. **Just after Real-Mode**
+Selecciona el User Script que se ejecutará justo después de cambiar del modo simulación al modo real.
+
+### 1.2 Asignación de los scripts
+
+Ejemplo de [UI_Script] utilizado para elaborar este manual.
+
+[Figura: Boot-Up Output/Action]
+
+| UI_Script | Descripción |
+|---|---|
+| pgmode real | Cambia el modo de funcionamiento del robot a 'Real-Robot'. |
+| mc jall init | Suministra alimentación de CC al brazo robótico, conecta los servos y lo activa. |
+| program_load_and_run(s) | Carga un programa guardado y lo ejecuta. El nombre del archivo de programa se escribe entre @, no entre ".
+Ej.) program_load_and_run(@my_project@) |
+
+Asigne la función en el menú Set-up › System › User Script Command.
+
+[Figura: Boot-Up Output/Action]
+
+En este menú, asigne la función deseada al número que prefiera, del 0 al 9. En este ejemplo se ha asignado de la siguiente manera.
+
+- 0 : mc jall init
+- 1 : pgmode real
+- 2 : program_load_and_run(@my_project_11@)
+
+### 1.3 Comprobación de la secuencia automática
+
+Una vez finalizada la configuración, el proceso se realiza automáticamente desde el arranque hasta la ejecución del programa.
+
+[Figura: Boot-Up Output/Action]
+
+1. **Just after Control Box Boot-Up** (User Script 0 · mc jall init)
+Al finalizar el arranque de la caja de control, se suministra alimentación automáticamente al brazo robótico.
+2. **Just after Activation Done** (User Script 1 · pgmode real)
+Cuando el brazo robótico recibe alimentación, cambia automáticamente a Real-Mode.
+3. **Just after Real-Mode** (User Script 2 · program_load_and_run)
+Al cambiar a Real-Mode, se ejecuta el programa llamado "my_project_11".
+
+### 1.4 Asignación de la señal de ejecución a una entrada digital
+
+PRECAUCIÓN
+
+Para ejecutar las funciones Just after configuradas, debe asignarse I/O 1 › Conditional Script Exe Key.
+
+Asigne I/O 1 › Conditional Script Exe Key.
+
+[Figura: Boot-Up Output/Action]
+
+1. **I/O 1 › Definición de las funciones de las entradas digitales de la caja de control**
+Seleccione H=Conditional Script Exe Key como función que se desea cambiar.
+2. **Selección de Din**
+Asigne la función al puerto cableado. No es necesario que el número de puerto coincida con el número de User Script.
+3. **Activación de la señal**
+En este manual, la función se ha asignado al puerto Din 15; al activarse Din 15, se realiza el proceso completo, desde justo después del arranque de la caja de control hasta la ejecución del programa.
+
+### 1.5 Ejecución y comprobación
+
+Compruebe en el vídeo cómo se ejecuta automáticamente el programa después de encender la caja de control.
+
+[Figura: Vídeo del movimiento]
+
+1. **Encendido de la caja de control**
+Active el interruptor AC principal y el interruptor Push, y mantenga encendida la señal Din 15.
+2. **Activación del brazo robótico**
+El brazo robótico recibe alimentación de CC, se conectan los servos y se activa.
+3. **Cambio a Real-Mode**
+Justo después de activarse el brazo robótico, se cambia automáticamente a Real-Mode.
+4. **Ejecución del programa**
+Se ejecuta automáticamente el programa llamado "archivo configurado".
+
+Al encender el equipo, se realizan automáticamente la activación → el cambio a Real-Mode → la ejecución del programa.
+
+[ADVERTENCIA]
+Al ejecutar el ejemplo de este manual, el brazo robótico se mueve a la **velocidad máxima** de la barra de control de velocidad.
+Incluso desde una posición distinta de Home, el programa puede **ejecutarse de inmediato, lo que puede ser peligroso**. Compruebe siempre la seguridad alrededor del robot antes de ejecutarlo.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_boot_up).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_2_items/tool_i_o_specialfunction
+10.7.3 Tool I/O Special Function
+
+# Tool I/O Special Function
+
+[Figura]
+
+1. Asigne la función deseada a Tool Out 0 y 1.
+2. Asigne la función deseada a Tool Input 0~5.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/inbox_frame
+10.8 Set-up (Inbox/Frame)
+
+# Set-up (Inbox/Frame)

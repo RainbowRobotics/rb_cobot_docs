@@ -1,0 +1,700 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/position-shift
+Taught positions shifted
+
+# Taught positions shifted
+
+The robot no longer goes to the positions you taught. Go through the checks below in order.
+
+## Check 1. Position at program start
+
+Check whether it goes to the wrong position only when the program starts.
+
+### If it is wrong only at the start
+
+The Begin position may still have an old value.
+
+1. Move the robot to the start position you want.
+
+2. Open Begin, press "Get", and then press Set.
+
+[Figure: Begin window at the top of the program]
+
+3. Lower the speed and run it again to check.
+
+### If it is also off after the start
+
+Go to Check 2.
+
+## Check 2. Comparing Move J and Move L
+
+Check whether Move J is fine and only Move L is off.
+
+### If only Move L is off
+
+The TCP settings may differ from when you taught the points.
+
+1. In Setup > Tool/TCP, set the TCP position back to the values used when teaching.
+
+[Figure: TCP position in Setup > Tool/TCP]
+
+2. When the TCP changes, Move L arrives at a different position even for the same point.
+
+3. Lower the speed and run it again to check.
+
+Related manuals: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/tool_tcp)
+
+### If Move J is off too
+
+Go to Check 3.
+
+## Check 3. Recent repair, replacement, or reinstallation
+
+Check whether the robot was repaired, replaced, or reinstalled recently.
+
+### If it was repaired, replaced, or reinstalled
+
+The reference position or the mounting position of the robot may have changed.
+
+1. Teach the points in the program again.
+
+### If none of these was done
+
+Go to Check 4.
+
+## Check 4. Origin marks on the joints
+
+Move all joints to the origin and look at whether the marks on each joint line up.
+
+Make sure there is nothing to hit, then check with "Move Joint to Origin" in Utility.
+
+[Figure: Utility > Move Joint to Origin. The arrows in the picture show the origin marks.]
+
+### If some joints are off
+
+The joint reference point (origin) may have shifted.
+
+This can happen after a strong collision or when the battery runs out. Take a photo of the joints that are off. The reference point is set again together with the technical support team. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If all marks line up
+
+Go to Check 5.
+
+## Check 5. Looseness in the arm
+
+Turn off the robot arm power, hold the arm, and shake it gently to check whether it feels loose.
+
+Hold the robot arm, not the tool.
+
+### If it feels loose
+
+The reducer or another part inside the joint may be worn or damaged.
+
+Take a video that shows the looseness. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If it does not feel loose
+
+The way the robot, tool, or workpiece is fixed may have changed.
+
+1. Check that the robot base bolts are not loose.
+
+[Figure: Location of the robot base mounting bolts]
+
+2. Check the tool mounting bolts and the position of the workpiece.
+
+3. Teach only the points that need it again.
+
+Related manuals: [Mounting the Robot](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/mounting_the_robot)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#position-shift-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration
+External Integration
+
+# External Integration
+
+Select the item you want to check below.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/external-control
+Control from a PLC or other device
+
+# Control from a PLC or other device
+
+This is how to control the robot or load programs from an external device such as a PLC.
+
+## Choosing a control method
+
+You can load programs, run them, and check the robot state from outside using TCP/IP socket communication or Modbus TCP.
+
+### To run programs and check the state from a PLC
+
+You can run programs over Modbus TCP.
+
+CAUTION
+
+For addresses 100 to 109, write the same value as the address. To send the same command again, write a different value first. The robot may move, so first make sure the area is safe.
+
+1. Set the PLC as the client (master). The robot is the server (slave).
+
+[Figure: As in the lower picture, the robot is the server (slave) and the PLC is the client (master).]
+
+2. Set the IP to the control box IP and the port to 502.
+
+[Figure: Example of client program settings. Enter the control box IP and port 502.]
+
+3. Write to address 107 to activate the robot arm, and to address 108 to switch to real mode.
+
+4. Address 106 loads the default program, 100 runs it once, 101 runs it repeatedly, and 103 stops it.
+
+5. Read addresses 50 (activation), 51 (real mode), and 58 (running) to check the state.
+
+Related manuals: [Execute Program via Modbus](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/execute_modbus_comm), [Modbus Server](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/modbus_server)
+
+If the communication does not work, see [Communication with external devices fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/external-comm).
+
+### To exchange data with a robot program
+
+You can exchange data over a TCP/IP socket.
+
+1. The robot can be either the server or the client. Choose the role to suit the other device.
+
+[Figure: How a robot program exchanges data with another device]
+
+2. Add the Socket function to the robot program and set the IP and port. Ports below 1000 and ports 2000, 2001, 5000, and 5001 cannot be used.
+
+3. Write the program so that the text or numbers it receives decide the next motion.
+
+Related manuals: [Basic Socket Communication](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_communication)
+
+If the communication does not work, see [Communication with external devices fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/external-comm).
+
+### To move the robot with your own program
+
+You can send commands with external scripts.
+
+1. Your program sends commands to port 5000 of the control box and receives the robot state from port 5001.
+
+[Figure: How your program sends commands to the robot]
+
+2. You can use any language, such as C++, C#, or Python. You only need to send text in the correct format.
+
+3. When sending motion commands one after another, confirm that the previous motion has finished before you send the next command. If you send it earlier, an error can occur or the robot can stop.
+
+Related manuals: [External Script Control API](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/ext_script_api), [Basic Socket Communication](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_communication)
+
+If the communication does not work, see [Communication with external devices fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/external-comm).
+
+### To use a manufacturer protocol (S7, FINS, MC, XGT)
+
+With manufacturer protocols, the PLC is the server.
+
+1. You can use the S7 protocol for Siemens, FINS for Omron, MC (1E, 3E Binary) for Mitsubishi, and XGT for LS ELECTRIC.
+2. In this method, the PLC is the server and the robot is the client.
+3. See the PLC communication guide for the settings of each model. The Examples menu also has communication examples (2000 series).
+
+Related manuals: [Communication with PLC/HMI](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/plc_connectivity)
+
+If the communication does not work, see [Communication with external devices fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/external-comm).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#plc-howto-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/external-comm
+Communication with external devices fails
+
+# Communication with external devices fails
+
+The robot cannot communicate with a PLC, PC, or other external device. Go through the checks below in order.
+
+## Check 1. Communication cable and LAN port lamps
+
+Look at whether the communication cable is plugged into both the control box and the external device and the LAN port lamps are on.
+
+### If the lamps are off or only one side is on
+
+The LAN cable may not be connected properly.
+
+1. Unplug the LAN cable at the control box and at the other device, and plug it back in until it clicks.
+
+[Figure: Connect the LAN port on the router directly to the LAN port on the control box.]
+
+2. Check that the LAN port lamps turn on at both ends. If either one is off, the cable may not be connected.
+
+3. Check that the cable is not bent or crushed and that its latch is not broken.
+
+4. Try another port on the router or hub. If nothing changes, try another LAN cable.
+
+### If you connected with an RS232/485 cable
+
+Check the wiring of the serial communication cable.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Check that the wires are not swapped: the two signal wires (A, B) for RS485, or transmit (TX) and receive (RX) for RS232.
+
+3. Check that no wire has come out of its terminal and no screw is loose.
+
+[Figure: Control box terminal layout]
+
+4. Check that the GND of the two devices is connected.
+
+5. Check that settings such as the baud rate are the same on both devices.
+
+### If the lamps are on
+
+Go to Check 2.
+
+## Check 2. Ping response
+
+Send a ping from the external device to the control box IP and check for a response.
+
+On Windows, enter "ping (control box IP)" in the Command Prompt. You can also use Ping Test in Setup > Socket/Serial.
+
+### If there is no response
+
+The network may not be connected.
+
+1. Check the control box IP in Setup > Socket/Serial. The default IP is 10.0.2.7.
+
+[Figure: Check the control box IP in Setup > Socket/Serial.]
+
+2. Make the first three numbers of the IP addresses the same on both devices.
+
+[Figure: Set the first three numbers the same as the router, and the last number to one not in use.]
+
+3. Ping again to check.
+
+### If it responds
+
+Go to Check 3.
+
+## Check 3. Communication method
+
+Follow the steps that match the communication method you use.
+
+### If you use Modbus TCP
+
+The server/client roles, the port, or the addresses may not match.
+
+1. Set the PLC as the client (master). The robot is the server (slave).
+
+[Figure: As in the lower picture, the robot is the server (slave) and the PLC is the client (master).]
+
+2. Set the IP to the control box IP and the port to 502.
+
+[Figure: Example of client program settings. Enter the control box IP and port 502.]
+
+3. Compare the addresses you read and write with the address map in the manual.
+
+Related manuals: [Modbus Server](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/modbus_server)
+
+### If you use another method (MC, XGT, S7, ProfiNet, etc.)
+
+The settings for this communication method need to be checked.
+
+Tell us the PLC manufacturer and model, the communication method, and how the devices are connected. The Examples menu in the manual has an example for each method. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If you use a socket or external control scripts
+
+Go to Check 4.
+
+## Check 4. Program running on the tablet
+
+Check whether a program is running on the tablet.
+
+### If a program is running
+
+A teaching program and external control cannot be used at the same time.
+
+1. Stop the program on the tablet.
+2. Send the command again from the external device.
+
+### If no program is running
+
+Go to Check 5.
+
+## Check 5. Which commands do not work
+
+Check whether only some commands do not work or none of them work.
+
+### If only some commands do not work
+
+The control box version may not support that command.
+
+1. Check the software version on the RB UI main screen.
+
+[Figure: Versions on the main screen. System is the control box version, and UI is the app version.]
+
+2. Update the software and check again.
+
+Related manuals: [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+### If none of the commands work
+
+The port or the command format needs to be checked.
+
+1. Send an example command from the manual exactly as written.
+2. If the example does not work either, copy the command you sent and the response you received, and request service from your distributor.
+
+Related manuals: [External Script Control API](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/ext_script_api)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#external-comm-line).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/input-error
+External control input error (M350~M355)
+
+# External control input error (M350~M355)
+
+A joint protection error, Input Error (M350~M355), appears while an external program controls the robot.
+
+## What to do
+
+The command values sent from the external program may have changed too quickly.
+
+1. Check that the values sent with Servo J, L, or T do not differ greatly from the previous values.
+
+2. Check that the commands are sent at a constant interval.
+
+3. Turn off the control box and replug the LAN cable at both ends.
+
+[Figure: Connect the LAN port on the router directly to the LAN port on the control box.]
+
+4. Run it again at a low speed to check.
+
+Related manuals: [Servo commands](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#stops-running-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/gripper-rs485
+RS485 gripper does not work
+
+# RS485 gripper does not work
+
+A gripper connected over RS485 does not work.
+
+## What to do
+
+The connector pinout or communication settings may not match.
+
+1. Check the robot arm version (Non-E, E, U). The connector depends on the version.
+
+2. The Non-E and E versions use a 12-pin connector.
+
+[Figure: Tool connector for the Non-E and E versions (12 pins)]
+
+3. The U version uses an 8-pin connector.
+
+[Figure: Tool connector for the U version (8 pins)]
+
+4. If you do not know the generation, see [How to tell the robot generation](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation).
+
+5. Check that the gripper cable is made for your robot version.
+
+6. Check that the communication wires are fully plugged into both connectors, and that no pin is bent and no wire is broken. If you wired it yourself, also check that the two signal wires (A, B) are not swapped.
+
+7. In Setup > Cobot, check that the tool flange output voltage ("TFB Default Voltage") is right for the gripper.
+
+[Figure: Tool flange settings in Setup > Cobot (No. 5), including the output voltage and vibration sensor.]
+
+8. It is normal that an RS485 gripper shows no signal on the I/O screen.
+
+Related manuals: [Tool Connection](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/tool_connection)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#io-signal-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/io-signal
+Digital I/O signals do not work
+
+# Digital I/O signals do not work
+
+Signals from a gripper, device, sensor, or button connected to digital I/O do not work. Go through the checks below in order.
+
+## Check 1. Device that does not work
+
+Check how the device that does not work is connected.
+
+### If it is a gripper connected over RS485
+
+See [RS485 gripper does not work](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/gripper-rs485).
+
+### If it is a gripper, device, sensor, or button connected to digital I/O
+
+Go to Check 2.
+
+## Check 2. Several ports at once
+
+Check whether several ports stopped working at once, or A53 or A132 appeared.
+
+[Figure: A53 error screen, and the location of the fuse and external power terminals]
+
+### If several ports stopped working or a code appeared
+
+See [24V fuse check (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/fuse-a132).
+
+### If neither applies
+
+Go to Check 3.
+
+## Check 3. Signal change in the RB UI
+
+Look at whether the signal changes on the RB UI screen.
+
+You can see it in Input Signal View and Output Signal View in Utility.
+
+[Figure: Utility > Output Signal View]
+
+### If the output changes but the device does not move
+
+The cause may be the wiring, the voltage, or the current capacity.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Check that one side of the device is connected to DO and the other side to GND. The control box outputs are PNP type.
+
+[Figure: Digital output wiring example. Connect one side of the device to DO and the other side to GND.]
+
+3. Check the current the device uses. The limit is 1A per port and 2A in total.
+
+4. If it is connected to the tool flange, check the output voltage (0V, 12V, 24V) in Setup > Cobot.
+
+[Figure: Tool flange settings in Setup > Cobot (No. 5), including the output voltage and vibration sensor.]
+
+5. The tool flange output is NPN on N (Non-E) robots and PNP on E and U robots. Check that the device is the same type and uses no more than 2A. For the generation, see [How to tell the robot generation](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation).
+
+Related manuals: [Control Box Digital Output](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/cbox_digital_output)
+
+### If the input does not change when you trigger the sensor or button
+
+The sensor type or wiring may not match.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Connect one side of the switch to +24V and the other side to DI.
+
+[Figure: Digital input wiring example. Connect one side of the switch to +24V and the other side to DI.]
+
+3. Check that the sensor is PNP type and that 24V and GND are connected. The input is recognized as on at 11V or higher.
+
+[Figure: PNP sensor wiring example]
+
+4. Turn on the power and check again in Input Signal View in Utility.
+
+[Figure: Utility > Input Signal View. Green means the signal is on.]
+
+Related manuals: [Control Box Digital Input](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/cbox_digital_input)
+
+### If the output does not change
+
+See [Program does not run](https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-start).
+
+## Check 4. Working on another port
+
+If the steps above do not solve it, move the same wiring to another port and check whether it works.
+
+[Turn off the power](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down) before you move it.
+
+[Figure: Control box terminal layout]
+
+### If it works on another port
+
+The original port may be damaged.
+
+1. Connect it to the port that works.
+2. Change the port number in the program.
+3. If you need a repair, request service from your distributor.
+
+### If it does not work on another port either
+
+The problem may be in the connected device or cable.
+
+1. Check that the device works on its own, using the method given by its manufacturer.
+2. Check that the cable is not broken.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#io-signal-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/software
+Software and Backup
+
+# Software and Backup
+
+Select the item you want to check below.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/software-update
+Version mismatch and updating
+
+# Version mismatch and updating
+
+A message says the UI and control box versions do not match. Go through the checks below in order before you update.
+
+## Check 1. Program file backup
+
+Check whether you have backed up the program files (.wsl) on the tablet.
+
+This message appears when the UI and control box versions differ. It does not affect robot operation. We recommend updating to remove the message and use the latest features. Updating does not affect the robot hardware, but information such as logs may be erased, so back up first.
+
+[Figure: Message shown when the versions differ]
+
+### If you have backed them up
+
+Go to Check 2. If the control box version (System Version) is 5.x or lower, see [Updating from version 5.x or lower](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/update-5x) first.
+
+### If you have not backed them up
+
+Back up the program files first.
+
+1. Connect the tablet to a PC and change the USB configuration of the tablet to file transfer.
+
+[Figure: On the PC, open Tablet > Internal storage > Android > data.]
+
+2. Open the com.rainbow.cobot > files > work folder.
+
+[Figure: Open the com.rainbow.cobot > files folder.]
+
+3. Copy all .wsl files to the PC.
+
+4. When the copy is finished, change the USB configuration of the tablet back to MIDI.
+
+Related manuals: [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+When the backup is done, go to Check 2. If the control box version (System Version) is 5.x or lower, see [Updating from version 5.x or lower](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/update-5x) first.
+
+## Check 2. UI version on the tablet
+
+Update the UI first, using the method for the UI version on the tablet.
+
+You can check it under UI Version on the RB UI main screen.
+
+[Figure: Versions on the main screen. System is the control box version, and UI is the app version.]
+
+### If the UI version is 5.x
+
+Uninstall the existing app and install the new UI.
+
+CAUTION
+
+Uninstalling the app also deletes the program files (.wsl) on the tablet. Always back them up before you uninstall it.
+
+1. Download the RB UI installation file (.apk) from the Download menu and copy it to the tablet.
+2. Check again that the backed-up .wsl files are on the PC.
+3. Uninstall the existing app.
+4. Open the copied .apk file and install it.
+
+Related manuals: [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download), [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+### If the UI version is 6.x or higher
+
+Update the UI without removing the existing app.
+
+1. Download the RB UI installation file (.apk) from the Download menu and copy it to the tablet.
+2. Open the copied .apk file and install it. If you install it without removing the existing app, the program files and settings are kept.
+
+Related manuals: [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download), [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+## Updating the control box
+
+After you update the UI, update the control box.
+
+CAUTION
+
+Always update over USB. Do not update over a wireless or LAN connection. Do not turn off the power during the update.
+
+1. Connect the tablet over USB. Do not activate the robot arm.
+
+[Figure: Select "USB connection" as the connection mode.]
+
+2. In Setup > System, select Activate under Software Update and press Update.
+
+[Figure: Software Update in Setup > System. The Update button appears when you select Activate.]
+
+3. Press "System reboot after software update" at the top.
+
+[Figure: Press "System reboot after software update" at the top.]
+
+4. Check the version and press OK.
+
+[Figure: Check the new version and press OK.]
+
+5. Wait until the control box restarts by itself. The LCD shows "Please Wait" during the reboot.
+
+[Figure: When it is complete, the control box restarts after a moment.]
+
+6. Connect again and check both versions on the RB UI main screen.
+
+[Figure: Example of the versions shown after an update]
+
+Related manuals: [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+If it is stuck at "Please Wait", see [Stuck at "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/please-wait).
+
+If the tablet does not connect, see [Tablet USB connection fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/usb-connection).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#software-update-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/update-5x
+Updating from version 5.x or lower
+
+# Updating from version 5.x or lower
+
+If the control box version is 5.x or lower, it may not be able to update directly to 6.x or higher, so check the version first.
+
+## Check first: control box version
+
+Check whether the control box version (System Version) is 5.x or lower.
+
+You can check it under System Version on the RB UI main screen.
+
+[Figure: Versions on the main screen. System is the control box version, and UI is the app version.]
+
+### If it is 5.x or lower
+
+Version 5.x or lower may not be able to update directly to 6.x or higher.
+
+Do not update it yourself. Request service from your distributor with the current version and the serial number.
+
+### If you cannot check the version
+
+The version needs to be checked before updating.
+
+Request service from your distributor with the serial number of the control box.
+
+### If it is 6.x or higher
+
+See [Version mismatch and updating](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/software-update).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#software-update-q2).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

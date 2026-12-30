@@ -1,0 +1,22 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/stop_category
+
+# Categorías de parada
+
+Mediante las funciones de seguridad, el robot inicia tres tipos de categorías de parada definidos en la norma IEC 60204-1.
+
+| Categoría / de parada | Descripción |
+| 0 / [STO] | El robot se detiene cortando de inmediato su alimentación. / * Puede producirse desgaste de los frenos de las articulaciones y acortarse la vida útil del robot. / Evite su uso salvo que sea inevitable. / ** Como la alimentación del robot queda cortada, hay que realizar la activación para volver a utilizarlo después de eliminar el peligro. |
+| 1 / [SS1] | Todas las articulaciones del robot se detienen con la máxima deceleración y, a continuación, se corta la alimentación. / * Como la alimentación del robot queda cortada, hay que realizar la activación para volver a utilizarlo después de eliminar el peligro. |
+| 2 / [SS2] | Todas las articulaciones del robot se detienen con la máxima deceleración y, a continuación, el robot entra en el estado SOS. / * SOS: el robot mantiene la posición actual, alimentado y activado; / si se detecta un cambio de posición, se inicia una parada Stop Category 0. / ** Como la alimentación no se corta, puede utilizarse de inmediato después de eliminar el peligro. |
+
+PRECAUCIÓN
+
+- Deben seleccionarse las categorías de parada adecuadas para la parada de emergencia y la parada de protección conforme a los apartados 5.5.2 y 5.5.3 de la norma ISO10218-1.
+
+- Para la parada de emergencia debe seleccionarse la categoría de parada 0 o 1.
+
+- Si se produce una parada de emergencia, es necesario realizar la activación.
+
+- Para la parada de protección, al menos una debe ser de categoría de parada 0 o 1.
+
+- Las paradas de protección adicionales pueden utilizar la categoría de parada 2.

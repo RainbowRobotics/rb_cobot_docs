@@ -1,0 +1,55 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_variables_items/socket_and_motion_info
+
+# Socket e información de movimiento
+
+## 12.6.28 SD_SOCK_IS_OPEN_\#
+
+SD_SOCK_IS_OPEN_0
+
+SD_SOCK_IS_OPEN_1
+
+SD_SOCK_IS_OPEN_2
+
+SD_SOCK_IS_OPEN_3
+
+SD_SOCK_IS_OPEN_4
+
+Variable que indica si el socket del número correspondiente se ha abierto correctamente y se ha conectado al servidor.
+
+1 (true) si la creación y la conexión se han realizado correctamente. **(# : 0 ~ 4)**
+
+## 12.6.29 SD_SOCK_LAST_READ_\#
+
+SD_SOCK_LAST_READ_0
+
+SD_SOCK_LAST_READ_1
+
+SD_SOCK_LAST_READ_2
+
+SD_SOCK_LAST_READ_3
+
+SD_SOCK_LAST_READ_4
+
+Variable que indica si la función de lectura se ha realizado correctamente con el socket del número correspondiente.
+
+1 (true) si la lectura se ha realizado correctamente. **(# : 0 ~ 4)**
+
+## 12.6.30 SD_HAND_TOKTOK
+
+Variable que indica si se ha producido un toque (tapping, tok tok) desde el exterior del robot.
+
+## 12.6.31 SD_FINISH_AT_EVENT
+
+Guarda si el movimiento ha finalizado por la condición FinishAt (salida del movimiento) del robot.
+
+Si el movimiento ha finalizado al llegar al punto de destino, esta variable es 0.
+
+Si el movimiento ha finalizado al cumplirse la condición FinishAt, esta variable es 1.
+
+## 12.6.32 SD_TCP_VEL_REF
+
+Velocidad de referencia del TCP.
+
+## 12.6.33 SD_MOTION_TIME
+
+Variable que guarda el tiempo de cada movimiento. Al ejecutar el siguiente movimiento, vuelve a empezar desde 0.

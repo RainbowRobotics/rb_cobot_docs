@@ -1,0 +1,56 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error
+
+# Installation angle, MT/PVL, MUL errors
+
+An installation angle, MT/PVL, or NONI error appears while activating the robot.
+
+## A9: Installation angle
+
+- **A9** Please check the Robot mounting settings in the 'Cobot' setup menu.
+
+The installation angle setting may differ from the actual mounting.
+
+1. In Setup > Cobot, set "Rotate Mount" to match the actual mounting direction (floor, wall, ceiling, etc.) and save.
+
+[Figure: Installation angle in Setup > Cobot (No. 4)]
+
+2. Activate the robot again.
+
+[Figure: Activation (Control) button]
+
+3. If the angle is correct but the error keeps appearing on an [N (Non-E) generation](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation) robot made before November 2021, the battery inside the robot arm may be empty. Request service from your distributor with the serial number.
+
+Related manuals: [Cobot settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/cobot)
+
+## A10, A32~A37: Joint angle check required (MT/PVL)
+
+[See the description of each code]
+- **A10** The joint angles need to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A32** The angle of Joint 0 (Base) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A33** The angle of Joint 1 (Shoulder) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A34** The angle of Joint 2 (Elbow) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A35** The angle of Joint 3 (Wrist 1) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A36** The angle of Joint 4 (Wrist 2) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A37** The angle of Joint 5 (Wrist 3) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+
+The joint reference point may need to be set again.
+
+This work changes the reference position of the robot, so it is done together with the technical support team. On N (Non-E) robots made before November 2021, the internal battery may be empty. Include the serial number, and tell us if there was a strong collision or the robot was not used for a long time. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+## A72~A77: Joint angle check (MUL)
+
+[See the description of each code]
+- **A72** Error occurred during the MUL inspection of joint 0.
+- **A73** Error occurred during the MUL inspection of joint 1.
+- **A74** Error occurred during the MUL inspection of joint 2.
+- **A75** Error occurred during the MUL inspection of joint 3.
+- **A76** Error occurred during the MUL inspection of joint 4.
+- **A77** Error occurred during the MUL inspection of joint 5.
+
+A joint may have turned a lot while the power was off.
+
+Tell us whether the robot was moved or reinstalled. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a9).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

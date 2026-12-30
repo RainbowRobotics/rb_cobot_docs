@@ -1,0 +1,45 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/sub_p_sub_program_function
+
+# Funktion Sub.P (Unterprogramm)
+
+[Abbildung]
+
+Mit dieser Funktion fügen Sie eine vorhandene Programmdatei (Teach-Datei) in das aktuelle Dokument ein.
+
+„Call as Sub-Program“ ruft ein anderes Programm nur auf. „Copy Command Content“ kopiert die Befehle eines anderen Programms und fügt sie in das Hauptprogramm ein.
+
+Bei „Call by program switching method“ wechselt die Anzeige beim Aufruf in das Fenster des Unterprogramms und führt es aus.
+
+[Abbildung]
+
+Als Beispiel wird wie unten gezeigt eine Datei namens „sample_prog“ erstellt.
+
+[Abbildung]
+
+Beispiel 1: sample_prog in einem neuen Programm als Unterprogramm aufrufen.
+
+[Abbildung]
+
+Beispiel 2: sample_prog in einem neuen Programm mit „Copy Command Content“ aufrufen.
+
+[Abbildung]
+
+Beispiel 3: sample_prog in einem neuen Programm mit „Call as Program Switch“ aufrufen.
+
+[Abbildung]
+
+In Beispiel 1 wird sample_prog als Unterprogramm aufgerufen und ausgeführt, kann im Hauptprogramm aber nicht bearbeitet werden.
+
+Wird das aufgerufene Unterprogramm geändert, wirkt sich das auch auf die Ausführung des Hauptprogramms aus.
+
+In Beispiel 2 wird das Unterprogramm mit „Copy Command Content“ in bearbeitbarer Form in das Hauptprogramm übernommen.
+
+Nach dem Kopieren wirken sich Änderungen am ursprünglichen Unterprogramm nicht mehr auf den kopierten Inhalt im Hauptprogramm aus.
+
+In Beispiel 3 können Sie mit „Call as Program Switch“ die Anzahl der Wiederholungen des Unterprogramms festlegen. Die Benutzeroberfläche wechselt zum Unterprogramm und zeigt den ausgeführten Code an.
+
+WARNUNG
+
+- Der Inhalt eines mit Sub.P aufgerufenen Unterprogramms ist sichtbar, kann aber nicht geändert werden. Für Änderungen muss das Projekt separat geöffnet werden.
+
+- Sub.P kann bis zu 10 Ebenen tief aufgerufen werden. Rekursion mit Sub.P wird nicht empfohlen.

@@ -1,0 +1,52 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/variables_items/monitor_function
+
+# Monitor Function
+
+[Figure]
+
+This function is used to select variables (single variables, arrays, point variables, etc.) that the user wants to observe in real time while the program is running.
+
+Variables declared in the Monitor function can be viewed by clicking the monitor icon on the right side of the Make / Play page.
+
+[Figure]
+
+In the program example above, a variable named ‘my_count’ is declared. The Repeat function increments ‘my_count’ by 1 every second.
+
+By using the Monitor function, the user can select the ‘my_count’ variable as the object to observe. As shown in the above image, in the Monitoring window, the user can enter the name of the variable to be observed.
+
+If the user wants to observe the value of the monitored variable, they can click the Monitor icon on the right side of the screen.
+
+[Figure]
+
+After that, if the user presses the play (▷) button, they can observe the value of ‘my_count’ increasing every second.
+
+[Figure]
+
+Example 1028
+
+## 1. Try it: Watch variables and signals
+
+Put Monitor, explained above, in a program and check the values on the screen.
+
+[Figure: Monitor icon]
+
+[Figure: Location of the monitoring button]
+[Figure: Monitoring screen when active]
+
+- This function monitors digital signals and variables.
+- Click the “Monitoring” button at the lower right to show this screen.
+
+[Figure: Monitoring window for entering a variable name]
+[Figure: Monitoring window with several variables registered with the add button]
+
+- To use variable monitoring, click the [Monitor] icon. Load the variable to monitor.
+- Only one variable can be added per line. To add several variables, use the “Add” button at the top.
+
+[Figure: Variable values shown in the variable monitor]
+
+[Figure: Digital input/output signal state]
+
+- Monitors the variables registered in the [Monitor] icon.
+- You can also monitor the state of the digital input/output signals.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_monitor).

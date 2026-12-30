@@ -1,0 +1,73 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/execute_modbus_comm
+
+# Ausführen eines Programms über Modbus-Kommunikation v6.5
+
+| Word-Adresse |
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+| 50 | Roboter aktiviert | O | X | 0 oder 1 |
+| 51 | Real-Modus aktiv | O | X | 0 oder 1 |
+| 52 | Kollision erkannt | O | X | 0 oder 1 |
+| 53 | Stromversorgung des Roboterarms eingeschaltet | O | X | 0 oder 1 |
+| 54 | Handführung (Direct Teaching) aktiv | O | X | 0 oder 1 |
+| 55 | Roboter in Bewegung | O | X | 0 oder 1 |
+| 56 | Pausenzustand | O | X | 0 oder 1 |
+| 57 | Teach-Pendant verbunden | O | X | 0 oder 1 |
+| 58 | Programm läuft | O | X | 0 oder 1 |
+| 59 | No-Arc-Modus aktiv | O | X | 0 oder 1 |
+| 60 | Not-Halt-Taster (EMG) entriegelt | O | X | 0 oder 1 |
+| 61 | Erster Programmlauf | O | X | 0 oder 1 |
+
+[ Status des Roboterarms ]
+
+| Word-Adresse |
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+| 100 | Befehl: Programm einmal starten | O | O | Steigende Flanke löst den Befehl aus |
+| 101 | Befehl: Programm wiederholt starten | O | O | Steigende Flanke löst den Befehl aus |
+| 102 | Befehl: Programm pausieren | O | O | Steigende Flanke löst den Befehl aus |
+| 103 | Befehl: Programm stoppen | O | O | Steigende Flanke löst den Befehl aus |
+| 104 | Befehl: Aus der Pause fortsetzen | O | O | Steigende Flanke löst den Befehl aus |
+| 105 | Befehl: Nach einer Kollision fortsetzen | O | O | Steigende Flanke löst den Befehl aus |
+| 106 | Befehl: Standardprogramm laden | O | O | Steigende Flanke löst den Befehl aus |
+| 107 | Befehl: Roboterarm aktivieren | O | O | Steigende Flanke löst den Befehl aus |
+| 108 | Befehl: In den Real-Modus wechseln | O | O | Steigende Flanke löst den Befehl aus |
+| 109 | Befehl: Stromversorgung des Roboterarms ausschalten | O | O | Steigende Flanke löst den Befehl aus |
+
+[ Grundbefehle zum Bedienen des Roboterarms ]
+
+1. Roboterarm aktivieren
+
+- Modbus-Adresse 107 (Robot Arm activation) Schreiben
+
+     ⇒ Modbus-Adresse 50 (Is Robot Activated) Lesen
+
+2. In den Realmodus wechseln
+
+- Modbus-Adresse 108 (Change to Real-mode) Schreiben
+
+     ⇒ Modbus-Adresse 51 (Is Real-mode) Lesen
+
+3. Programm starten
+
+- Modbus-Adresse 100 (Start Program Once) Schreiben (Programm einmal ausführen)
+
+     ⇒ Modbus-Adresse 58 (Is Program Run) Lesen
+- Modbus-Adresse 101 (Start Program Repeat) Schreiben (Programm wiederholt ausführen)
+
+     ⇒ Modbus-Adresse 58 (Is Program Run) Lesen
+
+4. Programm stoppen
+
+- Modbus-Adresse 103 (Stop Program) Schreiben
+
+     ⇒ Modbus-Adresse 58 (Is Program Run) Lesen
+
+5. Stromversorgung des Roboterarms ausschalten
+
+- Modbus-Adresse 109 (Power off the robot arm) Schreiben
+
+     ⇒ Modbus-Adresse 50 (Is Robot Activated) Lesen
+
+[GEFAHR]
+Beim Schreiben der Adressen 100 bis 109 müssen Sie denselben Wert wie die Adresse schreiben.
+
+Wenn Sie einen bereits geschriebenen Befehl erneut schreiben möchten, müssen Sie ihn vor dem Senden mit einem anderen Wert überschreiben.

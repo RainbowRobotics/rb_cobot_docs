@@ -1,0 +1,1482 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/basic_moves_l_j_jl
+12.7.1~12.7.6 Movimientos básicos (L, J, JL)
+
+# Movimientos básicos (L, J, JL)
+
+## 12.7.1 move_finish_wait()
+
+Función que espera a que finalice el movimiento en ejecución.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# Wait for the movement to complete until my_destination.
+point my_destination = {100,200,300,0,0,0}
+move_l(my_destination, 20, 5, 0)
+move_finish_wait()
+```
+
+## 12.7.2 move_l(P, v, v, v=1)
+
+Función que mueve el TCP en línea recta hasta el punto de destino.
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (𝒎𝒎/𝒔)
+
+v: aceleración (𝒎𝒎/𝒔𝟐)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2= {100,150,100,0,90,0}
+
+move_l(my_point1, 20, 5)    # Move L method to move to my_point1.
+move_l(my_point2, 20, 5)    # Move L method to move to my_point2.
+```
+
+## 12.7.3 move_l_rel(P, v, v, v, v=1)
+
+Función que mueve el TCP en línea recta hasta el punto de destino.
+
+El punto de destino se introduce como un valor relativo a la posición actual del TCP.
+
+- Entrada:
+
+P: posición y orientación relativas.
+
+v: velocidad (𝒎𝒎/𝒔)
+
+v: aceleración (𝒎𝒎/𝒔𝟐)
+
+v: sistema de referencia del valor relativo P.
+
+- 0: coordenadas de la base (Global).
+- 1: coordenadas de la herramienta (Local).
+- 2: User coordinate 0
+- 3: User coordinate 1
+- 4: User coordinate 2
+
+    v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# move TCP (0,100,-200) w.r.t. Base coordinate (speed/acceleration = 300 / 400)
+move_l_rel(pnt[0,100,-200,0,0,0], 300, 400, 0)
+
+# move TCP 50 mm w.r.t. x axis of User coordinate 2 (speed/acceleration = 100 / 300)
+move_l_rel(pnt[50,0,0,0,0,0], 100, 300, 4)
+```
+
+## 12.7.4 move_j(J, v, v, v=1)
+
+Mueve el brazo robótico hasta el ángulo de destino de las articulaciones.
+
+- Entrada:
+
+J: ángulos de destino de las articulaciones
+
+v: velocidad (unidad: 𝒅𝒆𝒈/𝒔)
+
+v: aceleración (unidad: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_j (jnt[0,0,90,0,90,0], 60, 80)   # move joint angles to (0,0,90,0,90,0) degree with speed/acceleration = 60/80.
+
+jnt my_joint_angle = {0,0,90,0,90,0}
+move_j (my_joint_angle, 60, 80)       # move joint angles to (0,0,90,0,90,0) degree with speed/acceleration = 60/80.
+```
+
+## 12.7.5 move_j_rel(J, v, v, v=1)
+
+Mueve las articulaciones de forma relativa desde la postura actual.
+
+- Entrada:
+
+J: incremento de los ángulos de las articulaciones
+
+v: velocidad (unidad: 𝒅𝒆𝒈/𝒔)
+
+v: aceleración (unidad: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# move joints (0,0,90,0,90,0) degree with speed/acceleration = 60/80. w.r.t. current posture
+move_j_rel (jnt[0,0,90,0,90,0], 60, 80)
+
+# move joints (0,0,90,0,90,0) degree with speed/acceleration = 60/80. w.r.t. current posture
+jnt del_joint_angle = {0,0,90,0,90,0}
+move_j_rel (del_joint_angle, 60, 80)
+```
+
+## 12.7.6 move_jl(P, v, v, v=1)
+
+(movimiento articular con entrada cartesiana)
+
+Esta función se mueve hasta el punto de destino con el método move_j, no en línea recta.
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (unidad: 𝒅𝒆𝒈/𝒔)
+
+v: aceleración (unidad: 𝒅𝒆𝒈/𝒔𝟐)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,300,0,0,0}
+point my_point2 = {100,150,100,0,90,0}
+
+move_jl(my_point1, 20, 5)   # Move TCP to ‘my_point1’ via Move J method.
+move_jl(my_point2, 20, 5)   # Move TCP to ‘my_point2’ via Move J method.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/pb_itpl_and_pro_moves
+12.7.7~12.7.15 Movimientos PB, ITPL y PRO
+
+# Movimientos PB, ITPL y PRO
+
+## 12.7.7 move_pb_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move PB.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_pb_clear()   # Initialize (Clear) the point list to be used in Move PB.
+```
+
+## 12.7.8 move_pb_add(P, v, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move PB.
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: opción de mezcla
+
+- 0 = mezcla basada en la relación (Ratio).
+- 1 = mezcla basada en la distancia (Distance).
+
+v: valor de mezcla (0 ~ 1 / distancia (mm))
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move PB list with speed=50mm + 50% blending option
+move_pb_add(my_point1, 50, 0, 0.5)
+
+# add ‘my_point2’ to the Move PB list with speed=100mm + 50mm blending option
+move_pb_add(my_point2, 100, 1, 50)
+```
+
+## 12.7.9 move_pb_run(v, v, v=1)
+
+Esta función ejecuta Move PB con los puntos añadidos mediante move_pb_add.
+
+- Entrada:
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐 )
+
+v: opción de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_pb_clear()                     # Clear the Move PB list.
+move_pb_add(my_point1, 50, 0, 0.5)  # add the desired point to the list (my_point1)
+move_pb_add(my_point2, 100, 1, 50)  # add the desired point to the list (my_point2)
+
+move_pb_run(200, 1)                 # Move to my_point2 using the previously set blending options.
+                                    # At this time, the rotation value maintains the same value as the starting position.
+```
+
+## 12.7.10 move_itpl_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move ITPL.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_itpl_clear()   # Initialize (Clear) the point list to be used in Move ITPL.
+```
+
+## 12.7.11 move_itpl_add(P, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move ITPL.
+
+- Entrada:
+
+P: postura del TCP de destino.
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move ITPL list with speed=50mm
+move_itpl_add(my_point1, 50)
+
+# add ‘my_point2’ to the Move ITPL list with speed=100mm
+move_itpl_add(my_point2, 100)
+```
+
+## 12.7.12 move_itpl_run(v, v, v=1)
+
+Esta función ejecuta Move ITPL con los puntos añadidos mediante move_itpl_add.
+
+- Entrada:
+
+v: aceleración
+
+v: opción de orientación/movimiento
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+- 2 = reservado (N/A)
+- 3 = Smooth (similar a Intended, pero con un cambio de rotación suave)
+- 4 = reservado (N/A)
+- 5 = CA-Intended (Intended en modo CA)
+- 6 = CA-Constant (Constant en modo CA)
+- 7 = reservado (N/A)
+- 8 = CA-Smooth (Smooth en modo CA)
+
+    CA: modo de arco combinado (Combined Arc)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_itpl_clear()               # Clear the Move ITPL list
+
+move_itpl_add(my_point1, 50)    # add ‘my_point1’ to the Move ITPL list with speed = 50mm/s
+move_itpl_add(my_point2, 100)   # add ‘my_point2’ to the Move ITPL list with speed = 100mm/s
+
+move_itpl_run(200, 1)           # Move to ‘my_point2’ with move_itpl type movement.
+                                # In this case, the rotation value taught by the user is used.
+```
+
+## 12.7.13 move_pro_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move Pro.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# Initialize (Clear) the point list to be used in Move Pro.
+move_pro_clear()
+```
+
+## 12.7.14 move_pro_add(P, v, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move Pro.
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: tipo de punto
+
+- 0 = Linear (lineal)
+- 1 = Corner (círculo)
+- 2 = Blend(dist)
+- 3 = Blend (mezcla) (%)
+
+v: valor de mezcla (se utiliza en los tipos 2 y 3)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move Pro list with speed=50mm as Linear-Waypoint
+move_pro_add(my_point1, 50, 0, 0)
+
+# add ‘my_point2’ to the Move PB list with speed=100mm as Circular(Corner)-Waypoint
+move_pro_add(my_point2, 100, 1, 0)
+```
+
+## 12.7.15 move_pro_run(v, v, v=1)
+
+Esta función ejecuta Move Pro con los puntos añadidos mediante move_pro_add.
+
+- Entrada:
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐 )
+
+v: opción de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# Clear the Move Pro list.
+move_pro_clear()
+
+# add the desired point to the list (my_point1) - Linear
+move_pro_add(my_point1, 50, 0, 0)
+
+# add the desired point to the list (my_point2) - Circular (Corner)
+move_pro_add(my_point2, 100, 1, 0)
+
+# add the desired point to the list - Linear
+move_pro_add(pnt[150, 0, 400,0,0,0], 100, 0, 0)
+
+move_pro_run(200, 0)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/xb_lc_and_lb_moves
+12.7.16~12.7.25 Movimientos XB, LC y LB
+
+# Movimientos XB, LC y LB
+
+## 12.7.16 move_xb_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en MoveXB (mezcla de L y J).
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# Initialize (Clear) the point list to be used in MoveXB.
+move_xb_clear()
+```
+
+## 12.7.17 move_xb_add(P, v, v, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en MoveXB. (movimiento de tipo L)
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐)
+
+v: tipo de mezcla (0 = mezcla en %, 1 = mezcla en mm)
+
+v: valor de mezcla (en % o mm según el tipo de mezcla)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+```
+
+## 12.7.18 move_xb_add(J, v, v, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en MoveXB. (movimiento de tipo J)
+
+- Entrada:
+
+J: postura de destino de las articulaciones
+
+v: velocidad (unidad: %)
+
+v: aceleración (unidad: %)
+
+v: tipo de mezcla (0 = mezcla en %, 1 = mezcla en mm)
+
+v: valor de mezcla (en % o mm según el tipo de mezcla)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+```
+
+## 12.7.19 move_xb_run(v, v=1)
+
+Esta función ejecuta MoveXB con los puntos añadidos mediante move_xb_add.
+
+- Entrada:
+
+v: opción de mezcla de la trayectoria
+
+- 0 = mezcla de velocidad
+- 1 = mezcla de posición
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_xb_clear()
+
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+
+move_xb_run(0, 0)
+```
+
+## 12.7.20 move_lc_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move LC.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_lc_clear()   # Initialize (Clear) the point list to be used in Move LC.
+```
+
+## 12.7.21 move_lc_add(P, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move LC.
+
+- Entrada:
+
+P: postura del TCP de destino.
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: propiedad (0 o 1)
+
+- 0 = paso con movimiento lineal
+- 1 = paso con movimiento circular
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_add(my_point1, 50, 1)   # add ‘my_point1’ to the Move LC list with velocity 50mm/s.
+move_lc_add(my_point2, 100, 0)  # add ‘my_point2’ to the Move LC list with velocity 100mm/s.
+```
+
+## 12.7.22 move_lc_run(v, v, v=1)
+
+Esta función ejecuta Move LC con los puntos añadidos mediante move_lc_add.
+
+- Entrada:
+
+v: aceleración
+
+v: opciones de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+- 2 = reservado (N/A)
+- 3 = Smooth (similar a Intended, pero con un cambio de rotación suave)
+- 4 = reservado (N/A)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_clear()  # clear the Move LC list
+
+move_lc_add(my_point1, 50, 1)   # add ‘my_point1’ to the list
+move_lc_add(my_point2, 100, 0)  # add ‘my_point2’ to the list
+
+move_lc_run(200, 1)   # Use the linear & circular motion to move up to my_point2.
+                      # In this case, the rotation value taught by the user is used for the rotation value.
+```
+
+## 12.7.23 move_lb_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move LB.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_lb_clear()   # Initialize (Clear) the point list to be used in Move LB.
+```
+
+## 12.7.24 move_lb_add(P, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move LB.
+
+- Entrada:
+
+P: postura del TCP de destino.
+
+v: distancia de mezcla (unidad: mm)
+
+**※ A diferencia de Move PB, no admite la mezcla por relación (Ratio).**
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_add(my_point1, 20)  # add ‘my_point1’ to the Move LB list + blending distance = 20mm
+move_lb_add(my_point2, 20)  # add ‘my_point2’ to the Move LB list + blending distance = 20mm
+```
+
+## 12.7.25 move_lb_run(v, v, v, v=1)
+
+Esta función ejecuta Move LB con los puntos añadidos mediante move_lb_add.
+
+- Entrada:
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐)
+
+v: opciones de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_clear()  # clear Move LB list.
+
+move_lb_add(my_point1, 20)   # add ‘my_point1’ to the Move LB list.
+move_lb_add(my_point2, 20)   # add ‘my_point2’ to the Move LB list.
+
+move_lb_run(50, 20, 1)  # Move to ‘my_point2’ using the previously set distance 20mm blending option.
+                        # At this time, the rotation value maintains the same value as the starting position.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/circular_moves
+12.7.26~12.7.27 Movimientos circulares
+
+# Movimientos circulares
+
+## 12.7.26 move_c_points(P, P, v, v, v, v=1)
+
+Esta función realiza un movimiento que traza un arco pasando por el punto intermedio y el de destino.
+
+- Entrada:
+
+P: postura del TCP en el punto intermedio
+
+P: postura del TCP en el punto de destino
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐)
+
+v: opciones de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+- 2 = Radial (gira el TCP según la rotación del círculo)
+- 3 = Smooth (similar a Intended, pero con un cambio de rotación suave)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,100,300,0,90,0}
+point my_point2 = {200,200,200,0,90,45}
+
+move_c_points(my_point, my_point2, 50, 10, 2)
+# Using ‘my_point1’ as a via-waypoint, it moves in an arc to ‘my_point2’.
+# Based on the center point of the rotation, the orientation of the TCP is changed together.
+```
+
+## 12.7.27 move_c_axis(P, v, v, v, v, v, v, v, v=1)
+
+Esta función realiza un movimiento en arco con la información del centro y del eje de rotación.
+
+- Entrada:
+
+P: centro de rotación **(unidad: mm)**
+
+v: componente x del vector del eje de rotación
+
+v: componente y del vector del eje de rotación
+
+v: componente z del vector del eje de rotación
+
+v: ángulo de rotación **(unidad: deg)**
+
+v: velocidad **(unidad: 𝒎𝒎/𝒔)**
+
+v: aceleración **(unidad: 𝒎𝒎/𝒔𝟐)**
+
+v: opciones de rotación
+
+- 0 = Intended **(gira igual que Constant, descrito a continuación)**
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+- 2 = Radial (gira el TCP según la rotación del círculo)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point = {200,200,200,0,0,0}
+
+move_c_axis(my_point, 1, 0, 0, 180, 50, 10, 2)
+# Rotate 180 degrees around the x-axis. Center of rotation is ‘my_point’.
+# Based on the center point of the rotation, the orientation of the TCP is changed together.
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/jb_and_jb2_moves
+12.7.28~12.7.33 Movimientos JB y JB2
+
+# Movimientos JB y JB2
+
+## 12.7.28 move_jb_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move JB.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_jb_clear()   # Initialize (Clear) the point list to be used in Move JB.
+```
+
+## 12.7.29 move_jb_add(J)
+
+Esta función añade a la lista los ángulos de las articulaciones que se utilizan en Move JB.
+
+- Entrada:
+
+J: ángulos de destino de las articulaciones
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+move_jb_add(my_joint1)  # add ‘my_joint1’ to the Move JB list.
+move_jb_add(my_joint2)  # add ‘my_joint2’ to the Move JB list.
+```
+
+## 12.7.30 move_jb_run(v, v, v=1)
+
+Esta función ejecuta Move JB con los puntos añadidos mediante move_jb_add.
+
+- Entrada:
+
+v: velocidad (𝒅𝒆𝒈/𝒔)
+
+v: aceleración (𝒅𝒆𝒈/𝒔𝟐)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+move_jb_clear()         # Clear the Move JB list.
+
+move_jb_add(my_joint1)  # add ‘my_joint1’ to the Move JB list.
+move_jb_add(my_joint2)  # add ‘my_joint2’ to the Move JB list.
+
+move_jb_run(50, 20)     # Moves smoothly without stopping to the previously set joint angles.
+```
+
+## 12.7.31 move_jb2_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move JB2 (mezcla basada en el tiempo).
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# Initialize (Clear) the point list to be used in Move JB2.
+move_jb2_clear()
+```
+
+## 12.7.32 move_jb2_add(J, v, v, 0, v)
+
+Esta función añade a la lista los ángulos de las articulaciones que se utilizan en Move JB2.
+
+- Entrada:
+
+J: ángulos de destino de las articulaciones
+
+v: velocidad (𝒅𝒆𝒈/𝒔)
+
+v: aceleración (𝒅𝒆𝒈/𝒔𝟐)
+
+0: dummy
+
+v: relación de mezcla (%)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+# add ‘my_joint1’ to the Move JB2 list. (with 50% blend rate)
+move_jb2_add(my_joint1, 60, 80, 0, 50)
+
+# add ‘my_joint2’ to the Move JB2 list. (with 100% blend rate)
+move_jb2_add(my_joint2, 90, 100, 0, 100)
+```
+
+## 12.7.33 move_jb2_run( v=1)
+
+Esta función ejecuta Move JB2 con los puntos añadidos mediante move_jb_add2.
+
+- Entrada:
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+# Clear the Move JB2 list.
+move_jb2_clear()
+
+# add ‘my_joint1’ to the Move JB2 list.
+move_jb2_add(my_joint1, 10, 20, 0, 100)
+# add ‘my_joint2’ to the Move JB2 list.
+move_jb2_add(my_joint2, 60, 80, 0, 80)
+
+# Moves smoothly without stopping to the previously set joint angles.
+move_jb2_run()
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog
+12.7.34~12.7.40 Servo, Speed y Jog
+
+# Servo, Speed y Jog
+
+## 12.7.34 Servo J
+
+move_servo_j(jnt[j0, j1, j2, j3, j4, j5], t1, t2, gain, alpha)
+
+- j0 ~ j5 : ángulo deseado de las articulaciones en grados (-360 ~ 360)
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.2)
+- gain : ganancia de seguimiento de la velocidad (gain > 0)
+- alpha : ganancia del filtro paso bajo. Cuanto menor es, más suave es el movimiento (0 < alpha < 1)
+
+## 12.7.35 Servo L
+
+move_servo_l(pnt[x, y, z, rx, ry, rz], t1, t2, gain, alpha)
+
+- x,y,z,rx,ry,rz : postura cartesiana deseada en mm, deg (Euler ZY'X'')
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.2)
+- gain : ganancia de seguimiento de la velocidad (gain > 0)
+- alpha : ganancia del filtro paso bajo. Cuanto menor es, más suave es el movimiento (0 < alpha < 1)
+
+## 12.7.36 Servo T
+
+move_servo_t(jnt[jt0, jt1, jt2, jt3, jt4, jt5], t1, t2, mode)
+
+- jt0 ~ jt5 : valores de par en Nm
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.3)
+- mode :
+
+0 = modo absoluto: par de control = par de entrada
+
+1 = modo relativo 1: par de control = par de entrada + peso del brazo robótico
+
+2 = modo relativo 2: par de control = par de entrada + compensación de fricción 30%
+
+3 = modo relativo 3: par de control = par de entrada + peso del brazo robótico + compensación de fricción 30%
+
+## 12.7.37 Speed J
+
+move_speed_j(jnt[dj0, dj1, dj2, dj3, dj4, dj5], t1, t2, gain, alpha)
+
+- dj0 ~ dj5 : velocidad angular deseada de las articulaciones en grados/segundo (deg/s)
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.2)
+- gain : ganancia de seguimiento de la velocidad (gain = 1)
+- alpha : ganancia del filtro paso bajo. Cuanto menor es, más suave es el movimiento (0 < alpha < 1)
+
+## 12.7.38 Speed L
+
+move_speed_l(pnt[dx, dy, dz, drx, dry, drz], t1, t2, gain, alpha)
+
+- dx,dy,dz,drx,dry,drz : velocidad cartesiana deseada en mm/s, deg/s (Euler ZY'X'')
+- t1 : tiempo para llegar al punto de destino (t1 >= 0.002)
+- t2 : tiempo durante el que se mantiene el movimiento tras la llegada (0.02 < t2 < 0.2)
+- gain : ganancia de seguimiento de la velocidad (gain > 0)
+- alpha : ganancia del filtro paso bajo. Cuanto menor es, más suave es el movimiento (0 < alpha < 1)
+
+## 12.7.39 Jog-L
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed)
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed, acc_rate, dec_rate)
+
+- Modo
+
+0: parada
+
+1: sistema de coordenadas global
+
+2: sistema de coordenadas de la herramienta
+
+3 ~ 5: sistema de coordenadas del usuario 0~2
+- Velocidad x,y,z
+
+Unidad: mm/s (-250 ~ 250)
+- Velocidad rx,ry,rz
+
+Unidad: deg/s (-45 ~ 45)
+- Tasa de aceleración/deceleración
+
+Valor predeterminado: 1.0
+
+Rango: 0~10.0
+
+Un valor mayor acelera/decelera más rápido, y un valor menor, más lentamente
+
+## 12.7.40 Jog-J
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed)
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed, acc_rate, dec_rate)
+
+- Modo
+
+0: parada
+
+1: articulaciones del brazo robótico
+
+2: ejes adicionales
+- Velocidad 0~5
+
+Unidad: deg/s (según el límite de velocidad de cada eje)
+- Tasa de aceleración/deceleración
+
+Predeterminado: 1.0
+
+Rango: 0~10.0
+
+Cuanto mayor es, más rápido acelera/decelera; cuanto menor, más lentamente
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/grippers_and_sensors
+12.8 Funciones de pinzas y sensores
+
+# Pinzas y sensores
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_hand_e_and_2f
+12.8.1~12.8.9 Robotiq Hand-E y 2F
+
+# Robotiq Hand-E y 2F
+
+## 12.8.1 gripper_rtq_hande_init(v)
+
+Robotiq - inicialización de la pinza Hand-E.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_hande_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.2 gripper_rtq_hande_reset(v)
+
+Robotiq - restablecimiento de la pinza Hand-E.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_hande_reset(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.3 gripper_rtq_hande_go(v, v, v, v)
+
+Robotiq - movimiento de la pinza Hand-E.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+v: velocidad de destino % (rango: 0~100)
+
+v: fuerza de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_hande_go(1, 100, 50, 100)
+# Move the gripper connected to the control box to position 100%. (with speed 50%, force 100%)
+```
+
+## 12.8.4 gripper_rtq_2f85_init(v)
+
+Robotiq – inicialización de la pinza 2F85.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_2f85_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.5 gripper_rtq_2f85_reset(v)
+
+Robotiq – restablecimiento de la pinza 2F85.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_2f85_reset(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.6 gripper_rtq_2f85_go(v, v, v, v)
+
+Robotiq – movimiento de la pinza 2F85.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+v: velocidad de destino % (rango: 0~100)
+
+v: fuerza de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_2f85_go(1, 100, 50, 100)
+# Move the gripper connected to the control box to position 100%. (with speed 50%, force 100%)
+```
+
+## 12.8.7 gripper_rtq_2f140_init(v)
+
+Robotiq – inicialización de la pinza 2F140.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_2f140_init(1)   # When the gripper communication line is connected to the control box
+```
+
+## 12.8.8 gripper_rtq_2f140_reset(v)
+
+Robotiq – restablecimiento de la pinza 2F140.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_2f140_reset(1)   # When the gripper communication line is connected to the control box
+```
+
+## 12.8.9 gripper_rtq_2f140_go(v, v, v, v)
+
+Robotiq – movimiento de la pinza 2F140.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+v: velocidad de destino % (rango: 0~100)
+
+v: fuerza de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_2f140_go(1, 100, 50, 100)
+# Move the gripper connected to the control box to position 100%. (with speed 50%, force 100%)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_epick_and_rh_p12_rn
+12.8.10~12.8.15 Robotiq EPick y RH-P12-RN
+
+# Robotiq EPick y RH-P12-RN
+
+## 12.8.10 gripper_rtq_epick_reset(v)
+
+Robotiq – restablecimiento de la pinza E-pick.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_epick_reset(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.11 gripper_rtq_epick_suction(v)
+
+Robotiq – succión de la pinza E-pick.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_epick_suction(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.12 gripper_rtq_epick_release(v)
+
+Robotiq – liberación de la pinza E-pick.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_epick_release(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.13 gripper_rtq_epick_hold(v)
+
+Robotiq – retención de la pinza E-pick.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_epick_hold(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.14 gripper_rts_rhp12rn_init(v)
+
+Robotis – inicialización de la pinza RHP12RN.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rts_rhp12rn_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.15 gripper_rts_rhp12rn_go(v, v)
+
+Robotis – movimiento de la pinza RHP12RN.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rts_rhp12rn_go(1, 100)  # Move the gripper connected to the control box to 100% position.
+```

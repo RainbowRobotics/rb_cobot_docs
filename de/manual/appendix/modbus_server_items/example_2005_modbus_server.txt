@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server_items/example_2005_modbus_server
+
+# Beispiel 2005. Modbus-Server
+
+**Verwendete Funktionen:** Kimons-M (Simulation eines Modbus-Clients)
+
+MODBUS TCP/IP ist eine Variante von MODBUS, einer Familie einfacher, herstellerunabhängiger Industrieprotokolle, und dient zum Überwachen und Steuern von Automatisierungsgeräten.
+
+Das RB-System unterstützt sowohl den Modbus-Servermodus (= Slave-Modus) als auch den Client-Modus (= Master-Modus).
+
+[Abbildung: RB-System als Client (oben) und als Server (unten, gestrichelter Rahmen)]
+
+**Dieses Dokument behandelt den Fall, dass das RB-System als Modbus-Server arbeitet.** Dies ist der gestrichelte Rahmen im obigen Bild.
+
+## 1. Einzelheiten
+
+### 1.1 Function Codes und Fehlercodes des Servers
+
+Der Modbus-Server von RB ist bei laufendem System immer aktiv und verwendet den Modbus-Standardport 502. Er erlaubt Verbindungen mehrerer Clients und führt die folgenden Befehle aus.
+
+|  | Function Code | Funktionsname |
+|---|---|---|
+| Bit
+Adresse | 2 | Read Discrete Inputs |
+|  | 1 | Read Coils |
+|  | 5 | Write Single Coil |
+|  | 15 | Write Multiple Coils |
+| 16 Bit (Word)
+Adresse | 4 | Read Input Registers |
+|  | 3 | Read Multiple Holding Registers |
+|  | 6 | Write Single Holding Register |
+|  | 16 | Write Multiple Holding Registers |
+
+Greift ein Client auf eine falsche Adresse zu, verwendet er einen Wert außerhalb des gültigen Bereichs oder sendet er einen ungültigen Befehl, werden die folgenden Fehlermeldungen zurückgegeben.
+
+| Exception Code | Bezeichnung der Ausnahme |
+|---|---|
+| 1 | Illegal Function |
+| 2 | Illegal Data Address |
+| 3 | Illegal Value |
+
+### 1.2 Adressbelegung
+
+Die Adressbelegung des Modbus-Servermodus von RB finden Sie in [Anhang I](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server) des Produkthandbuchs.
+
+[Abbildung: Vorschau der Modbus-Adressbelegung]
+
+Mit dem passenden Modbus Function Code können Sie Daten im RB-System lesen oder schreiben.
+
+[Abbildung: Datenaustausch zwischen dem RB-System als Server (= Slave) und SPS / PC / MES als Client (= Master)]
+
+Beispiel 2005
+
+## 2. Schritt für Schritt: Daten mit einem Simulator lesen und schreiben
+
+Verwenden Sie nun die oben beschriebenen Function Codes und Adressen. Dieses Beispiel nutzt Kimons-M, ein Simulationsprogramm für Modbus-Clients. Verbinden Sie den PC mit der Steuerbox und lesen und schreiben Sie zuerst Bitdaten und dann Word-Daten.
+
+### 2.1 Mit der Steuerbox verbinden
+
+Geben Sie für die Verbindung zum Modbus-Server von RB die IP-Adresse der Steuerbox des Roboters ein.
+
+[Abbildung: Eingabe der IP-Adresse im Fenster der Kommunikationsinformationen]
+
+### 2.2 Schreib- und Lesefunktionen im Überblick
+
+Mit der Funktion „write“ des Beispielprogramms können Sie Daten bit- oder wortweise schreiben.
+
+[Abbildung: Fenster Write Bit Data (links) und Fenster Write Word data (rechts)]
+
+Mit der Funktion „Read definition“ des Beispielprogramms können Sie Daten bit- oder wortweise lesen.
+
+[Abbildung: Fenster Read Definition]
+
+### 2.3 Zustand der Digitalausgänge lesen
+
+Um zum Beispiel die Digitalausgänge (Bitdaten) der Steuerbox zu lesen, stellen Sie wie unten gezeigt die passende Adresse ein.
+
+Bsp.: Die Adresse von „Digitalausgang 0“ ist 16.
+
+[Abbildung: Suchen der Adresse von Digitalausgang 0 in der Adressbelegung und Eingabe von 16 im Fenster Read Definition]
+
+[Abbildung: Video]
+
+Wie das obige Video zeigt, kann das Client-Programm den Zustand der Digitalausgänge der Steuerbox lesen.
+
+### 2.4 Digitalausgang ändern
+
+Um als weiteres Beispiel einen Digitalausgang der Steuerbox zu ändern, können Sie die Schreibfunktion des Clients wie unten gezeigt verwenden.
+
+Bsp.: Die Adresse von „Digitalausgang 0“ ist 16.
+
+[Abbildung: Fenster Write Single/Multiple Coil, das einen Wert in die Adresse 16 schreibt]
+
+[Abbildung: Video]
+
+Wie das obige Video zeigt, ändert sich der Zustand der Digitalausgänge der Steuerbox entsprechend den vom Modbus-Client gesendeten Werten.
+
+### 2.5 TCP-Position lesen
+
+Um als weiteres Beispiel die TCP-Position (Word-Daten) zu lesen, nehmen Sie folgende Einstellung vor.
+
+Die Adresse des „TCP-X-Werts“ ist 330.
+
+[Abbildung: Suchen der Adresse des TCP-X-Werts in der Adressbelegung und Eingabe von 330 im Fenster Read Definition]
+
+[Abbildung: Video]
+
+Wie das obige Video zeigt, kann das Client-Programm die Werte der TCP-Pose (Word-Daten) lesen.
+
+### 2.6 In den Benutzervariablenbereich schreiben
+
+Im folgenden Beispiel werden Word-Daten in den Benutzervariablenbereich (128 bis 255) der Modbus-Adressbelegung geschrieben.
+
+[Abbildung: Fenster Write Single/Multiple Register, das einen Wert in die Adresse 128 schreibt]
+
+[Abbildung: Video]
+
+Über diesen Bereich können beliebige Word-Daten in das Robotersystem geschrieben und im Roboterprogramm für verschiedene Zwecke verwendet werden.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_server).

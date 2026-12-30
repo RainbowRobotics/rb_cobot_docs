@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/virtual_controlbox_items/installing_and_running_the_simulator_program
+
+# Instalación y ejecución del programa de la caja de control virtual
+
+**Ejecución de la caja de control virtual con VirtualBox**
+
+(1)	Vaya a la configuración **Tools->Network**.
+
+[Figura]
+
+(2)	En Tools → Network, vaya a la sección Adapter y configure la dirección de red de la siguiente manera. Por ejemplo, introduzca '_10.0.2.100_'.
+Si ya utiliza una dirección IP del rango _10.0.2.100_, puede asignar otra dirección IP que no se solape.
+Después de introducir la dirección IP, pulse el botón "OK" para confirmar.
+
+[Figura]
+
+(3)	Visite el sitio web oficial de Rainbow Robotics y vaya a Tech Support → Cobot Resources.
+
+[Figura]
+
+(4)	Pulse la pestaña "Descargas" en la parte superior de la página de documentos técnicos de Rainbow Robotics Cobot.
+
+[Figura]
+
+(5)	En la página de [Descargas](https://rainbowrobotics.github.io/rb_cobot_docs/es/download#software-simulator), busque "Caja de control virtual 8.4.4" en "Software > Caja de control virtual" y pulse "OVA" para descargarla.
+
+(6)	Vuelva a VirtualBox y vaya a File → Import Appliance.
+
+[Figura]
+
+(7)	Importe el archivo RBVirtualSimulator.ova descargado en el paso (5).
+
+[Figura]
+
+(8)	En la sección de configuración de la parte inferior, compruebe que los ajustes coincidan con los de la imagen de referencia y pulse "Finish" para finalizar.
+
+[Figura]
+
+(9) Cuando el sistema virtual se ha añadido correctamente en la parte derecha, RBVirtualSimulator queda registrado en la parte izquierda.
+
+[Figura]
+
+(10) Si se produce un error durante la ejecución, pulse el botón "Change Network Settings".
+
+[Figura]
+
+(11) Haga clic en RBVirtualSimulator, a la izquierda, y después en "Settings", en la parte superior. Vaya a la sección "Network". En Adapter 1, configure "Attached to:" como "Host-Only Adapter" y, en el campo "Name:", seleccione "VirtualBox Host-Only Ethernet Adapter". Por último, pulse "OK" para guardar la configuración.
+
+[Figura]
+
+(12) Después de completar la configuración, reinicie RBVirtualSimulator.
+La caja de control virtual debería arrancar correctamente. Espere hasta que aparezca en la pantalla el mensaje " ***daemon started successfully"**.
+
+[Figura]

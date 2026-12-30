@@ -1,0 +1,93 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set
+
+# Función Set (configuración)
+
+[Figura]
+
+La función Set permite configurar por separado, dentro del programa, los parámetros que se configuran en el menú Setup. Además, permite modificar algunos de ellos durante la ejecución del programa.
+
+Los parámetros que se modifican en la pantalla Setup se aplican como valores predeterminados a todos los proyectos que utilizan esa caja de control.
+
+Si un proyecto determinado requiere un parámetro distinto, puede añadirse la función Set al principio del proyecto (p. ej., dentro de Pre.P) para gestionar los parámetros de cada proyecto.
+
+La configuración de la función Set es temporal, no permanente. Si se llama a una nueva función Set para el mismo parámetro, se aplica la nueva.
+
+Al finalizar el programa, los parámetros vuelven a los valores predeterminados configurados en Setup.
+
+Las funciones subordinadas que ofrece la función Set son las siguientes.
+
+- [8.8.1 Restablecimiento del temporizador](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/time) — Ejemplo: [1010. Timer](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer)
+- [8.8.2 Ajuste de la sensibilidad de la detección de colisiones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/collision_threshold)
+- [8.8.3 Configuración de la carga del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tool_payload) — Ejemplo: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.4 Desplazamiento del movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/linear_move_offset)
+- [8.8.5 Configuración de la función Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/inbox) — Ejemplo: [1016. Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox)
+- [8.8.6 Configuración temporal de la posición del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tcp_position) — Ejemplo: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.7 Configuración del área de seguridad de la herramienta](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tool_collision_box) — Ejemplo: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.8 Configuración del área de seguridad de trabajo](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/global_workspace)
+- [8.8.9 Configuración del área de Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/inbox_size) — Ejemplo: [1016. Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox)
+- [8.8.10 On/Off de la detección de colisiones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/collision_on_off)
+- [8.8.11 Ajuste global de la velocidad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_override) — Ejemplo: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.12 Ajuste global de la aceleración](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/acceleration_override) — Ejemplo: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.13 Configuración de la comunicación serie](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/serial_configuration) — Ejemplo: [3011. RS232](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232)
+- [8.8.14 Configuración directa de la velocidad de movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/fixed_vel_acc) — Ejemplo: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.15 Configuración del movimiento circular en espiral](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/spiral_circle_mode)
+- [8.8.16 Control de la barra de velocidad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_bar_control) — Ejemplo: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.17 Modo de parada del robot tras detectar una colisión](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/collision_stop_mode) — Ejemplo: [1017. Action after Collision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll), [5016. Action After Collision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision)
+- [8.8.18 Desplazamiento del sistema de coordenadas del usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_shift) — Ejemplo: [2018. User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift)
+- [8.8.19 Flujo del programa tras detectar una colisión](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/after_collision_detect) — Ejemplo: [1017. Action after Collision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll), [5016. Action After Collision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision)
+- [8.8.20 Control temporal de las salidas de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_box_d_out)
+- [8.8.21 Fijación de la posición XYZ en movimientos de la familia L](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_projection)
+- [8.8.22 Fijación de la rotación en movimientos de la familia L](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/orientation_align) — Ejemplo: [3007. Orientation Aligning](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_align)
+- [8.8.23 Configuración temporal del sistema de coordenadas del usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_config)
+- [8.8.24 Desplazamiento de la posición del punto de destino](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_shift)
+- [8.8.25 Desplazamiento de la posición del punto de destino 2](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_shift2)
+- [8.8.26 On/Off de la detección del sensor de vibración](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/vibration_sensor)
+- [8.8.27 Simulación de señales de entrada digital](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/digital_input_simulation)
+- [8.8.28 Control del flujo del programa](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/program_flow_control)
+- [8.8.29 Modo de alta aceleración](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/high_acceleration_mode)
+- [8.8.30 Restricción del tiempo de movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/motion_time_constraints)
+- [8.8.31 Detección de colisiones de alta sensibilidad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/high_sensitivity_coll_detect)
+- [8.8.32 Ajuste fino del desplazamiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/micro_offset_value)
+- [8.8.33 Desplazamiento 6D del sistema de coordenadas del usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_shift_6d) — Ejemplo: [2024. User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d)
+- [8.8.34 Alineación automática del sistema de coordenadas del usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_auto_alignment) — Ejemplo: [3010. User Coord. Auto Align.](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_user_coord_auto_alignment)
+- [8.8.35 Configuración del temporizador](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/timer_setting) — Ejemplo: [1010. Timer](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer)
+- [8.8.36 Velocidad de movimiento sin arco](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/no_arc_move_speed)
+- [8.8.37 Sistema de coordenadas del usuario manual 6D](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/manual_user_coordinate_6d)
+- [8.8.38 Ajuste de la velocidad basado en el jacobiano](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/jacobian_based_speed_control)
+- [8.8.39 Señal del sensor F/T externo](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/external_f_t_sensor_signal)
+- [8.8.40 Joint => Point](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_to_point)
+- [8.8.41 Point => Joint](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/point_to_joint)
+- [8.8.42 Límite de velocidad lineal del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tcp_linear_speed_limit)
+- [8.8.43 Límite de desplazamiento del control de fuerza](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/force_control_displacement_limit)
+- [8.8.44 Finalización forzada del movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/motion_break)
+- [8.8.45 Movimiento vibratorio](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/vibrating_motion)
+- [8.8.46 Evitación de la zona muerta en Move L](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/move_l_deadzone_avoidance)
+- [8.8.47 Cálculo de la postura alineada con los ejes](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/axis_aligned_posture_calculation)
+- [8.8.48 Smoothing de la señal de control de posición](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/position_control_signal_smoothing)
+- [8.8.49 Desactivación de los input de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_control_box_designated_input)
+- [8.8.50 Autovibración del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/robot_self_vibration)
+- [8.8.51 Modo PFL](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/pfl_mode)
+- [8.8.52 Modo de compensación de la gravedad (control de corriente)](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/gravity_compensation_mode_current_control) — Ejemplo: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.53 Ajuste basado en Landmark](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/landmark_based_fitting) — Ejemplo: [1029. Landmark Fitting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting)
+- [8.8.54 Modo de fijación de la articulación de muñeca 1](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/wrist_joint_1_fixation_mode)
+- [8.8.55 Configuración del sistema de coordenadas del usuario a partir de puntos](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_configuration_based_on_point)
+- [8.8.56 Tele-operation Control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tele_operation_control) — ejemplo: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.57 Restricción del uso de la Speed Bar](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_bar_operation_restriction)
+- [8.8.58 Función de espera tras el movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/wait_function_after_movement)
+- [8.8.59 Salida digital basada en la distancia de movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/d_out_based_on_movement_distance)
+- [8.8.60 Añadir a la pila de tareas](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/push_to_task_stack) — Ejemplo: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.61 Extraer de la pila de tareas](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/pull_from_task_stack) — Ejemplo: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.62 Vaciar la pila de tareas](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/clear_task_stack) — Ejemplo: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.63 Número de elementos de la pila de tareas](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/count_of_task_stack) — Ejemplo: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.64 Modo de control de impedancia](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/impedance_control_mode)
+- [8.8.65 Rango límite de posición de las articulaciones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_position_limit_range)
+- [8.8.66 Control de impedancia de las articulaciones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_impedance_control) — Ejemplo: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.67 Desactivación de las funciones especiales de Output de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_control_box_designated_output)
+
+PRECAUCIÓN
+
+- Los valores configurados con la función Set son temporales; al finalizar el programa, vuelven automáticamente a los valores predeterminados configurados en Setup.
+
+- Las opciones de la función Set pueden modificarse en mitad del flujo del programa.
+
+      Por ejemplo, con la función ‘Collision On/Off’ de Set puede desactivarse la detección de colisiones de forma selectiva en mitad del programa.

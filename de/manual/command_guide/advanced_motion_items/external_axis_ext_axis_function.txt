@@ -1,0 +1,215 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/advanced_motion_items/external_axis_ext_axis_function
+
+# Funktion Ext.Axis (externe Achse)
+
+[Abbildung]
+
+[Abbildung]
+
+Sie können bis zu 6 externe Achsen steuern. Die Achsen bewegen sich gemäß den Einstellungen im Bereich Device des Setup.
+
+Für jede Achse können Zielwerte eingestellt werden. Geschwindigkeit und Beschleunigung werden als Wert zwischen 0 und 1 eingegeben.
+
+- Mit der Option „Multi-Axis Operation“ legen Sie fest, ob bei mehreren Achsen alle Bewegungen gleichzeitig enden oder ob jede Achse einzeln abschließt.
+- Mit der Option „Command Completion Condition“ legen Sie fest, ob auf den Abschluss des Befehls gewartet oder ohne Warten fortgefahren wird.
+
+## 1. Einzelheiten
+
+Um eine externe Achse zu verwenden, schließen Sie zuerst die Hardware an und richten Sie dann nacheinander den Servoantrieb und den Roboter ein.
+
+**Verwendete Funktionen:** RS Automation, RSware, Ext.Axis, M.Point
+
+VORSICHT
+
+Diese Anleitung bezieht sich auf den Servoantrieb CSD7 und den Motor CSMT von RS Automation. Bei anderen Servoantrieben oder Motoren können die Einstellungen abweichen.
+
+[Abbildung: Servoantrieb CSD7 und Motor CSMT von RS Automation]
+
+### 1.1 Hardwareanschluss
+
+Diese Anleitung bezieht sich auf den Servoantrieb **CSD7** von RS-Automation.
+
+[Abbildung: Bildschirm Hardwareanschluss]
+
+- Hauptstromversorgung des Servoantriebs (220 VAC, ein- oder dreiphasig)
+- USB (Mini, 5-polig) : Konfiguration mit RSware (externer Computer)
+- Dreiphasiges Motorkabel, Encoderkabel, Masse
+- Kommunikationskabel RS–RB : Pulsfolgesteuerung (max. 90,000 Pulse/s)
+- Platine für externe Achsen von RB : 24V, CAN-Kommunikation
+
+[Abbildung: Bildschirm Hardwareanschluss]
+
+### 1.2 Einstellungen des Servoantriebs (RSware)
+
+1. Installieren und starten Sie „RSware“.
+2. Wählen Sie „Create new file“ und klicken Sie auf OK.
+
+[Abbildung: Softwareverbindung: Einstellungsbildschirm von RS-ware]
+
+3. Hauptstromversorgung prüfen : ein- oder dreiphasig
+4. Motormodell prüfen : CSMT-04BQ
+
+[Abbildung: Softwareverbindung: Einstellungsbildschirm von RS-ware]
+
+5. Drehrichtung wählen : Step/Direction Negative Logic
+6. Elektronisches Getriebe einstellen
+- Legt das Pulsverhältnis für eine Motorumdrehung (360 Grad) fest
+- Einstellung 4000 (RB UI) : 131,072 (Motorencoder) (Der Wert des Motorencoders ist fest, der Pulswert in RB UI kann angepasst werden.)
+
+[Abbildung: Softwareverbindung: Einstellungsbildschirm von RS-ware]
+
+VORSICHT
+
+Der Wert Encoder Pulse in RB UI und der Wert Pulse in RS-ware müssen immer gleich sein. Andernfalls kann ein Fehler auftreten oder die Achse fährt nicht die richtige Position an.
+
+Da **die Encoderauflösung je nach Motormodell unterschiedlich ist**, prüfen Sie immer das Motorhandbuch und **verwenden Sie beim Einstellen des Getriebes die passende Auflösung**.
+
+Bsp.) Motor CSMA ▶ 23 Bit ▶ 8,388,608 / Motor CSMT ▶ 17 Bit ▶ 131,072
+
+7. Elektronisches Getriebe einstellen (wie bei Nr. 6)
+8. Prüfen, ob eine Pufferbatterie installiert ist : Installed (entsprechend auf Installed oder Not Installed einstellen)
+9. Encoder Reset : Setzt die aktuelle Encoderposition auf null zurück
+
+[Abbildung: Softwareverbindung: Einstellungsbildschirm von RS-ware]
+
+### 1.3 Robotereinstellungen
+
+**Type : Rotation**
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+1. Verwendung der externen Achse einstellen
+2. Type wählen : Rotation
+3. Max. Geschwindigkeit und Beschleunigung (Grad/s)
+Bsp.) Getriebeübersetzung : 101, RB-Encoder : 4000 Pulse
+(1) 90,000 Pulse/s × 360 Grad / 4,000 Pulse = 8,100 Grad/s
+(2) 8,100 Pulse/s × 1 Umdrehung / 360 Grad = 22.5 Umdrehungen/s
+(3) 101 (Getriebeübersetzung) × 1 Umdrehung / 22.5 Umdrehungen/s = 4.49 s
+(4) 360 Grad / 4.49 s = 80.19 (max. Geschwindigkeit)
+**Vorsicht) Bei Eingabe eines höheren Werts als diesem Maximum tritt ein Fehler auf.**
+4. Maximalen Bewegungsbereich eingeben (Grad)
+5. Getriebeübersetzung des installierten Motors eingeben
+6. Geschwindigkeit und Beschleunigung des Jogs einstellen (0.0 bis 1.0)
+7. Encoderwert der RB-Steuerplatine für externe Achsen eingeben
+- Die Encoder-Pulszahl der RB-Steuerplatine für externe Achsen entspricht der Einstellung in RSware
+- RB-Standard : 4,000 (empfohlen)
+8. Jogging-Schaltfläche für die externe Achse im Menü „Make“ aktivieren
+9. Gespeicherte Daten laden
+
+**Type : Linear**
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+1. Verwendung der externen Achse einstellen
+2. Type wählen : Linear
+3. Max. Geschwindigkeit und Beschleunigung (mm/s)
+Bsp.) Weg pro Motorumdrehung : 35 mm
+① Untersetzung : 360 (Grad) / 35 (mm) = 10.285
+② 90,000 Pulse/s (RB-Steuerplatine für externe Achsen, fester Wert) × 35mm / 1,000 Pulse (RB-Encoder) = 3150 mm/s
+**Bei Überschreitung des Maximalwerts wird ein Fehleralarm ausgelöst.**
+4. Maximalen Bewegungsbereich eingeben (mm)
+5. Untersetzung eingeben (10.285 eingeben)
+6. Geschwindigkeit und Beschleunigung des Jogs einstellen (0.00 bis 1.00)
+7. Encoderwert der RB-Steuerplatine für externe Achsen eingeben
+- Die Encoder-Pulszahl der RB-Steuerplatine für externe Achsen muss mit der Einstellung in RSware übereinstimmen.
+- 1,000 (einen unter Berücksichtigung von Geschwindigkeit und Genauigkeit berechneten Wert eingeben)
+8. Jogging-Schaltfläche für die externe Achse im Menü „Make“ aktivieren
+9. Gespeicherte Daten laden
+
+### 1.4 Kalibrierung der externen Achse
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+1. Setting – Ext. Axis Calibration
+2. Nummer der externen Achse wählen
+3. Kalibrierung starten
+4. Kalibrierpunkte hinzufügen : mindestens 4 Punkte hinzufügen.
+5. Kalibrierung abschließen
+
+VORSICHT
+
+Für eine genaue Kalibrierung der externen Achse (Ext. Axis) muss der TCP eingestellt sein.
+
+**Kalibrierung der externen Achse - Rotation**
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+- Schritt 1) Tool Center Point einstellen
+- Schritt 2) Am rotierenden Objekt eine Markierung anbringen, damit jedes Mal derselbe Punkt geteacht werden kann.
+- Schritt 3) Auf „Calibration Start“ klicken
+- Schritt 4) Die externe Achse in regelmäßigen Abständen drehen. Den Roboter jedes Mal so teachen, dass der TCP genau auf der Markierung liegt, und dann „Calibration Add+“ drücken. (Mindestens 4 Punkte hinzufügen)
+- Schritt 5) Auf „Calibration Finish“ klicken
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+**Kalibrierung der externen Achse - Linear (Track)**
+
+[Abbildung: Bildschirm Robotereinstellungen]
+
+- Schritt 1) Tool Center Point einstellen
+- Schritt 2) Einen Referenzpunkt zum Teachen festlegen.
+- Schritt 3) Auf „Calibration Start“ klicken
+- Schritt 4) Die Schiene in regelmäßigen Abständen bewegen. Den Roboter jedes Mal so teachen, dass der TCP genau auf dem Referenzpunkt liegt, und dann „Calibration Add+“ drücken. (Mindestens 4 Punkte hinzufügen)
+- Schritt 5) Auf „Calibration Finish“ klicken
+
+### 1.5 Externe Achse bewegen
+
+**Jogging**
+
+[Abbildung: Bildschirm Externe Achse bewegen]
+
+1. „External Axis Jogging Button“ aktivieren
+2. „Ext. Axis“ aktivieren
+
+**Bewegungsbefehl : Ext.Axis**
+
+[Abbildung: Bildschirm Externe Achse bewegen]
+
+1. Modus : Absolute und Relative
+2. Zielwert (Grad / s)
+3. Geschwindigkeit (Grad (mm) / s)
+4. Beschleunigung (Grad (mm) / s²)
+5. Funktion : Get (aktuellen Punkt speichern) und Move
+6. Option : Bewegung
+- Time Sync : Bewegung zeitbezogen
+- Bewegung getrennt vom Roboterarm
+7. Option : Befehlsabschluss
+- Blocking
+- Sync with next move
+- Non-Block
+
+**Bewegungsbefehl : M.Point**
+
+[Abbildung: Bildschirm Externe Achse bewegen]
+
+- Move : Startpunkt : Pro Clear + Add / Zwischenpunkt : Pro Add / Letzter Punkt : Pro Add + Run
+- Type : Linearbewegung : Normal Pnt. / Kreisförmige Bewegung : Corner Pnt.
+- Geschwindigkeit : Vorrang der Robotergeschwindigkeit / Zeitbezogene Geschwindigkeit : Time sync
+- Get : Speichert die aktuelle Position der externen Achse
+- Move : Fährt die gespeicherte Position an
+
+Beispiel 3004
+
+## 2. Schritt für Schritt: Externe Achse zusammen mit dem Roboter bewegen
+
+Verwenden Sie die oben eingerichtete externe Achse in einem Programm. Bewegen Sie zuerst nur die externe Achse und dann synchron mit dem Roboter.
+
+### 2.1 Bildschirm während der Ausführung
+
+[Abbildung: Video]
+
+### 2.2 Roboterprogramm
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+- Bewegung Ext. Axis (getrennt vom Roboter)
+- Geschwindigkeit : Alle Linearbewegungen fest auf 8 mm/s
+- Bewegung Ext. Axis und Roboter (synchron mit dem Roboter)
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+- Ablauf : Pro Clear (Punkte löschen) → Pro Add (Positionen hinzufügen) → Pro Run (Bewegung starten)
+- Die Daten in Pro Clear und Pro Run sind nicht relevant.
+- Verwenden Sie unter Type je nach Bahn Normal Pnt. oder Corner Pnt.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_ext_axis).

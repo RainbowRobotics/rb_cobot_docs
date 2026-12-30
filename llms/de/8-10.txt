@@ -1,0 +1,684 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/fixed_vel_acc
+8.8.14 Fixed Velocity/Acceleration (feste Geschwindigkeit/Beschleunigung)
+
+# Fixed Velocity/Acceleration (feste Geschwindigkeit/Beschleunigung)
+
+[Abbildung]
+
+Diese Funktion verwendet einen festen Wert und ignoriert die für jeden Move-Punkt eingestellte Geschwindigkeit/Beschleunigung. Es gibt zwei Unteroptionen: Joint Movement und Linear Movement.
+
+Die unter Joint Movement eingestellte Geschwindigkeit (deg/s) und Beschleunigung (deg/s^2) wirken auf die Gelenkbewegungen Move J und Move JB.
+
+Die unter Linear Movement eingestellte Geschwindigkeit (mm/s) und Beschleunigung (mm/s^2) wirken auf die linearen Bewegungen Move L, Move PB (früher Move LB), Move JL, Move ITPL, Move Pro und Circle.
+
+Wenn Geschwindigkeit/Beschleunigung nicht durch diese Funktion erzwungen werden sollen, entfernen Sie das Häkchen. Dann gelten im Betrieb die für jeden Punkt eingestellten Werte.
+
+Bsp.: Wenn während des Betriebs eine bestimmte Geschwindigkeit und Beschleunigung eingehalten werden müssen, können Sie diese Set-Funktion wie im folgenden Code verwenden.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Bedeutung der Geschwindigkeits- und Beschleunigungswerte
+
+Geschwindigkeit und Beschleunigung in jedem [Point] von Move sind Anteile der maximalen Geschwindigkeit bzw. Beschleunigung, mit der sich der Roboter bewegen kann.
+
+[Abbildung: Felder für Geschwindigkeit und Beschleunigung im Einstellungsfenster Point]
+
+Eine Einstellung von 40%/10% wie in der obigen Abbildung bedeutet 40% der maximalen Geschwindigkeit und 10% der maximalen Beschleunigung des Roboters.
+
+Unten im UI-Programm befindet sich wie in der Abbildung eine Speed-control Bar, kurz Speed-Bar genannt.
+
+[Abbildung: Speed-Bar unten in der UI]
+
+Die Speed-Bar regelt das Verhältnis der gesamten Bewegungs-/Ausführungsgeschwindigkeit.
+
+Es ist ein Faktor, mit dem die im Programm eingestellte Bewegungsgeschwindigkeit multipliziert wird.
+
+Das folgende Beispiel zeigt den Zusammenhang zwischen der in [Point] eingestellten Geschwindigkeit und der Speed-Bar sowie das Ergebnis.
+
+In beiden Fällen sind in [Point] die Geschwindigkeit auf 73% und die Beschleunigung auf 10% eingestellt.
+
+Die endgültige Bewegungsgeschwindigkeit hängt von der Stellung der Speed-Bar ab. Als Beispiele sind hier die beiden Fälle 50% und 100% dargestellt.
+
+[Abbildung: Vergleich der endgültigen Bewegungsgeschwindigkeit bei einer Speed-Bar von 50% und 100%]
+
+| Speed bar | Endgültige Bewegungsgeschwindigkeit | Endgültige Bewegungsbeschleunigung |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Feste Geschwindigkeit und Beschleunigung (Fixed Vel/Acc)
+
+Sie können die gewünschte Geschwindigkeit/Beschleunigung unabhängig von den in jedem [Point] eingestellten Werten auf einmal anwenden (erzwingen). Geben Sie die Werte in physikalischen Einheiten und nicht in Prozent (%) ein.
+
+Die mit dieser Funktion angegebene Geschwindigkeit/Beschleunigung wird unabhängig von den in jedem [Point] eingestellten Verhältnissen erzwungen.
+
+[Abbildung: Einstellungsfenster des Joint-Typs von Fixed Vel/Acc]
+[Abbildung: Einstellungsfenster des Linear-Typs von Fixed Vel/Acc]
+
+Die Anfangswerte von 'Speed' und 'Acc.' sind auf 45% und 30% eingestellt. Der Wert der Speed-Bar kann in jedem Schritt auf 10%, 50% usw. geändert werden. Da die Gelenkgeschwindigkeit jedoch separat eingestellt ist, wirkt sich eine Änderung der Speed-Bar nicht auf sie aus. Mit dieser Option lassen sich Gelenkgeschwindigkeit und -beschleunigung präzise über Zahlenwerte steuern. Die Gelenk-/Lineargeschwindigkeit und -beschleunigung sind also unabhängig von der Speed-Bar, die in der letzten Stufe des Programms angewendet wird.
+
+[Abbildung: Gelenkgeschwindigkeit an jedem Point bei fester Gelenkgeschwindigkeit und unterschiedlichen Werten der Speed-Bar]
+
+### 1.3 Verhältnis von Geschwindigkeit und Beschleunigung (Override)
+
+Mit <Speed-Override> und <Acceleration-Override>, Unterfunktionen der Funktion [Set], können Sie das Verhältnis von Geschwindigkeit und Beschleunigung für jeden Programmabschnitt auf einmal einstellen.
+
+[Abbildung: Fenster Speed Override]
+
+[Abbildung: Fenster Acceleration Override]
+
+[Abbildung: Änderung von Geschwindigkeit und Beschleunigung an jedem Point durch die Override-Einstellungen]
+
+### 1.4 Speed Bar Control (Steuerung der Speed Bar)
+
+[Abbildung: Fenster Speed Bar Control]
+
+Sie können die Speed-Bar des UI-Programms direkt anklicken und so steuern. Alternativ steuern Sie sie mit <Speed Bar Control>, einer Unterfunktion von [Set].
+
+[Abbildung: Programm mit Einstellung der Speed bar]
+
+Beispiel 1006
+
+## 2. Schritt für Schritt: Geschwindigkeiten bei geänderter Speed Bar vergleichen
+
+Führen Sie dasselbe Programm nur mit geändertem Wert der Speed-Bar aus und prüfen Sie, wie sich die endgültige Geschwindigkeit unterscheidet.
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 1]
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 2]
+
+Die Geschwindigkeitseinstellung in [Point] ist in beiden Videos gleich. Die endgültige Geschwindigkeit unterscheidet sich jedoch je nach Wert der Speed-Bar.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/spiral_circle_mode
+8.8.15 Spiral Circle Mode (Spiralmodus für Kreisbewegungen)
+
+# Spiral Circle Mode (Spiralmodus für Kreisbewegungen)
+
+[Abbildung]
+
+Diese Funktion wandelt eine Kreisbewegung in eine Spiralbewegung um. Mit der Funktion Circle werden Kreise bzw. Bögen gezeichnet.
+
+Wird der Modus Set-Spiral oberhalb der Funktion Circle verwendet, wird der Kreis/Bogen zu einer Spiralbewegung. Fügen Sie diese Funktion für eine Spiralbewegung daher oberhalb der Funktion Circle ein.
+
+Unter den Eigenschaften legt Distance fest, wie weit sich die Spirale bei der Spiralbewegung relativ zum Startpunkt verschiebt. Rate verändert den Radius des Kreises bzw. Bogens um ein Verhältnis. Bei Rate entspricht 1 also 100%.
+
+Bsp. 1) Nur Circle: Es entsteht eine normale Kreis-/Bogenbahn
+
+[Abbildung]
+
+[Abbildung]
+
+Bsp. 2) Set-Spiral Mode + Circle: Spiralbahn
+
+[Abbildung]
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/speed_bar_control
+8.8.16 Speed Bar Control (Steuerung der Speed Bar)
+
+# Speed Bar Control (Steuerung der Speed Bar)
+
+[Abbildung]
+
+Die Speed-Bar (unten rechts) der UI kann mit dem Programm verstellt werden. Verwenden Sie diese Funktion im gewünschten Abschnitt, um die Speed-Bar der UI zu ändern.
+
+## 1. Einzelheiten
+
+### 1.1 Bedeutung der Geschwindigkeits- und Beschleunigungswerte
+
+Geschwindigkeit und Beschleunigung in jedem [Point] von Move sind Anteile der maximalen Geschwindigkeit bzw. Beschleunigung, mit der sich der Roboter bewegen kann.
+
+[Abbildung: Felder für Geschwindigkeit und Beschleunigung im Einstellungsfenster Point]
+
+Eine Einstellung von 40%/10% wie in der obigen Abbildung bedeutet 40% der maximalen Geschwindigkeit und 10% der maximalen Beschleunigung des Roboters.
+
+Unten im UI-Programm befindet sich wie in der Abbildung eine Speed-control Bar, kurz Speed-Bar genannt.
+
+[Abbildung: Speed-Bar unten in der UI]
+
+Die Speed-Bar regelt das Verhältnis der gesamten Bewegungs-/Ausführungsgeschwindigkeit.
+
+Es ist ein Faktor, mit dem die im Programm eingestellte Bewegungsgeschwindigkeit multipliziert wird.
+
+Das folgende Beispiel zeigt den Zusammenhang zwischen der in [Point] eingestellten Geschwindigkeit und der Speed-Bar sowie das Ergebnis.
+
+In beiden Fällen sind in [Point] die Geschwindigkeit auf 73% und die Beschleunigung auf 10% eingestellt.
+
+Die endgültige Bewegungsgeschwindigkeit hängt von der Stellung der Speed-Bar ab. Als Beispiele sind hier die beiden Fälle 50% und 100% dargestellt.
+
+[Abbildung: Vergleich der endgültigen Bewegungsgeschwindigkeit bei einer Speed-Bar von 50% und 100%]
+
+| Speed bar | Endgültige Bewegungsgeschwindigkeit | Endgültige Bewegungsbeschleunigung |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Speed Bar Control (Steuerung der Speed Bar)
+
+[Abbildung: Fenster Speed Bar Control]
+
+Sie können die Speed-Bar des UI-Programms direkt anklicken und so steuern. Alternativ steuern Sie sie mit <Speed Bar Control>, einer Unterfunktion von [Set].
+
+[Abbildung: Programm mit Einstellung der Speed bar]
+
+### 1.3 Verhältnis von Geschwindigkeit und Beschleunigung (Override)
+
+Mit <Speed-Override> und <Acceleration-Override>, Unterfunktionen der Funktion [Set], können Sie das Verhältnis von Geschwindigkeit und Beschleunigung für jeden Programmabschnitt auf einmal einstellen.
+
+[Abbildung: Fenster Speed Override]
+
+[Abbildung: Fenster Acceleration Override]
+
+[Abbildung: Änderung von Geschwindigkeit und Beschleunigung an jedem Point durch die Override-Einstellungen]
+
+### 1.4 Feste Geschwindigkeit und Beschleunigung (Fixed Vel/Acc)
+
+Sie können die gewünschte Geschwindigkeit/Beschleunigung unabhängig von den in jedem [Point] eingestellten Werten auf einmal anwenden (erzwingen). Geben Sie die Werte in physikalischen Einheiten und nicht in Prozent (%) ein.
+
+Die mit dieser Funktion angegebene Geschwindigkeit/Beschleunigung wird unabhängig von den in jedem [Point] eingestellten Verhältnissen erzwungen.
+
+[Abbildung: Einstellungsfenster des Joint-Typs von Fixed Vel/Acc]
+[Abbildung: Einstellungsfenster des Linear-Typs von Fixed Vel/Acc]
+
+Die Anfangswerte von 'Speed' und 'Acc.' sind auf 45% und 30% eingestellt. Der Wert der Speed-Bar kann in jedem Schritt auf 10%, 50% usw. geändert werden. Da die Gelenkgeschwindigkeit jedoch separat eingestellt ist, wirkt sich eine Änderung der Speed-Bar nicht auf sie aus. Mit dieser Option lassen sich Gelenkgeschwindigkeit und -beschleunigung präzise über Zahlenwerte steuern. Die Gelenk-/Lineargeschwindigkeit und -beschleunigung sind also unabhängig von der Speed-Bar, die in der letzten Stufe des Programms angewendet wird.
+
+[Abbildung: Gelenkgeschwindigkeit an jedem Point bei fester Gelenkgeschwindigkeit und unterschiedlichen Werten der Speed-Bar]
+
+Beispiel 1006
+
+## 2. Schritt für Schritt: Geschwindigkeiten bei geänderter Speed Bar vergleichen
+
+Führen Sie dasselbe Programm nur mit geändertem Wert der Speed-Bar aus und prüfen Sie, wie sich die endgültige Geschwindigkeit unterscheidet.
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 1]
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 2]
+
+Die Geschwindigkeitseinstellung in [Point] ist in beiden Videos gleich. Die endgültige Geschwindigkeit unterscheidet sich jedoch je nach Wert der Speed-Bar.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/collision_stop_mode
+8.8.17 Collision Stop Mode (Stoppart bei Kollision)
+
+# Collision Stop Mode (Stoppart bei Kollision)
+
+[Abbildung]
+
+Legt das Bewegungsverhalten des Roboters nach Erkennung einer externen Kollision fest. Es gibt drei Optionen.
+
+- General Stop: Nach Erkennung der Kollision wird die Bahnbewegung an Ort und Stelle pausiert.
+- Evasion Stop: Nach Erkennung der Kollision weicht der Roboter der äußeren Kraft ein kleines Stück aus und pausiert dann die Bahnbewegung.
+Die Stärke von Evasion Stop ist in Normal, Smallest, Small, Big und Biggest unterteilt.
+- Free Drive Stop: Nach Erkennung der Kollision wechselt der Roboterarm für eine bestimmte Zeit direkt in den Zustand der Handführung. Für die Dauer bis zum Beenden der Handführung stehen 0.8 Sekunden und 1.6 Sekunden zur Wahl.
+Die Bedeutung entspricht „Action after Collision“ in Setup-Cobot.
+
+## 1. Einzelheiten
+
+### 1.1 Drei Arten, nach einer Kollision anzuhalten
+
+Wählen Sie, wie sich der Roboter nach Erkennung einer externen Kollision verhält. Es gibt drei Optionen.
+
+1. **General Stop**: Der Roboter pausiert, wenn eine Kollision erkannt wird.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: Nach Erkennung einer Kollision bewegt sich der Roboter in die Richtung, in der die äußere Kraft abnimmt.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: Nach Erkennung einer Kollision wechselt der Roboterarm für eine bestimmte Zeit in den Modus Free Drive, um den Stoß abzumildern.
+
+#### General Stop
+
+Der Roboter pausiert, wenn eine Kollision erkannt wird.
+
+[Abbildung: Halteposition und Einstellung von General Stop]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Nach Erkennung einer Kollision bewegt sich der Roboter in die Richtung, in der die äußere Kraft abnimmt.
+
+[Abbildung: Haltepunkt und Einstellungen von Evasion Stop]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Wird eine Kollision erkannt, wechselt der Roboterarm für eine bestimmte Zeit in den Modus Free Drive, um den Stoß abzumildern.
+
+[Abbildung: Bewegung bei Free Drive Stop]
+
+[Abbildung: Einstellungen von Free Drive Stop]
+
+Ist das Gewicht nicht eingestellt, sackt der Roboter wahrscheinlich in Richtung der Schwerkraft ab. Stellen Sie das Gewicht daher unbedingt ein.
+
+### 1.2 Schutzmodus bei Kollisionserkennung (Action after Collision)
+
+Diese Funktion legt fest, wie der Roboter anhält, wenn eine Kollision erkannt wird.
+
+Je nach Umgebung können Sie einstellen, dass der Roboter bei einer Kollision **sofort anhält**, sich ein Stück in die **entgegengesetzte Richtung** bewegt und dann anhält oder **in den Handführungsmodus wechselt**.
+
+- **Einstellungspfad**: Set-up → Cobot → Action after Collision
+- **Arten**: General Stop, Evasion Stop, Free Drive Stop
+
+### 1.3 Auswahlhilfe für den Schutzmodus
+
+| Modus | Funktion | Empfohlene Umgebung |
+|---|---|---|
+| General Stop | Hält sofort an | Allgemeine Automatisierungsaufgaben |
+| Evasion Stop | Bewegt sich in die Gegenrichtung und hält dann an | Wenn genug Platz vorhanden ist und die Störung nach einer Kollision aufgehoben werden muss |
+| Free Drive Stop | Wechselt zu Free Drive | Wenn eine Person die Position direkt anpassen muss |
+
+Beispiel 1017
+
+## 2. Schritt für Schritt: Anhalten nach einer Kollision ändern
+
+Eine der drei obigen Methoden können Sie an zwei Stellen wählen: im Setup und im Programm. Im Setup legen Sie den Standard fest, das Programm ändert ihn nur während seiner Laufzeit.
+
+### 2.1 Im Setup einstellen
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Abbildung: Einstellung Action after Collision im Setup]
+
+### 2.2 In einem Programm einstellen
+
+**Make –> Set –> Collision Stop Mode**
+
+[Abbildung: Einstellungsfenster Collision Stop Mode von Set]
+
+[TIPP]
+Nach dem Programmende wird die Standardeinstellung wiederhergestellt.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Beispiel 5016
+
+## 3. Schritt für Schritt: Reaktion des Roboters in jedem Schutzmodus prüfen
+
+**Verwendete Funktionen:** Set-up › Cobot
+
+Ändern Sie Action after Collision auf dem Bildschirm Cobot im Set-up und prüfen Sie, wie der Roboter bei einer Kollision anhält.
+
+### 3.1 General Stop
+
+Wird eine Kollision erkannt, hält der Roboter an der aktuellen Position an.
+
+- Die grundlegendste Schutzmethode
+
+[Abbildung: Video]
+
+### 3.2 Evasion Stop
+
+Wird eine Kollision erkannt, bewegt sich der Roboter ein Stück in die der Kollision **entgegengesetzte** Richtung und hält dann an.
+
+- Smallest: Weicht am wenigsten aus
+- Small: Weicht wenig aus
+- Normal: Standard
+- Big: Weicht weit aus
+- Biggest: Weicht am weitesten aus
+
+※ Je größer der Ausweichabstand, desto weiter entfernt sich der Roboter vom Kollisionspunkt, bevor er anhält.
+
+[Abbildung: Video]
+
+### 3.3 Free Drive Stop
+
+Wird eine Kollision erkannt, wechselt der Roboter nach einer bestimmten Zeit in den Handführungsmodus.
+
+Im Handführungsmodus kann eine Person den Roboter von Hand bewegen und seine Position ändern.
+
+- Free Drive Stop (0.8 sec)
+- Free Drive Stop (1.6 sec)
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_shift
+8.8.18 User Coordinate Shift (Benutzerkoordinatensystem verschieben)
+
+# User Coordinate Shift (Benutzerkoordinatensystem verschieben)
+
+[Abbildung]
+
+Diese Funktion verschiebt den Ursprung des Benutzerkoordinatensystems vorübergehend.
+
+Stellen Sie die Nummer des zu verschiebenden Benutzerkoordinatensystems und die Verschiebung ein und wählen Sie, auf welches Koordinatensystem sich die Verschiebung bezieht.
+
+Beispiel 2018
+
+## 1. Schritt für Schritt: Ursprung eines Benutzerkoordinatensystems verschieben
+
+Ein Benutzerkoordinatensystem kann auf zwei Arten verschoben werden. Probieren Sie beide nacheinander aus: vorübergehend nur während des Programmlaufs und dauerhaft durch Eingabe von Werten in Setup.
+
+**Verwendete Funktionen:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 1.1 Vorübergehend verschieben: User Coordinate Shift
+
+[Abbildung: Bildschirm User Coordinate Shift (vorübergehend)]
+
+Diese Funktion verschiebt den Ursprung eines Benutzerkoordinatensystems vorübergehend.
+
+1. Wählen Sie die Nummer des zu verschiebenden Benutzerkoordinatensystems.
+2. Wählen Sie das Koordinatensystem, auf das sich die Verschiebung bezieht.
+3. Stellen Sie die Verschiebung ein.
+
+[Abbildung: Bildschirm User Coordinate Shift (vorübergehend)]
+
+Im Programm links im obigen Bild („my_project_250917“) verwenden das erste und das zweite Move L denselben Punkt. Nach dem roten Rahmen (User Coordinate Shift) ist User Coordinate 0 des zweiten Move L jedoch um +100 entlang der Z-Achse des Basiskoordinatensystems verschoben.
+
+[Abbildung: Video]
+
+### 1.2 Dauerhaft verschieben: Koordinatenwerte eingeben
+
+[Abbildung: Bildschirm User Coordinate Shift (dauerhaft)]
+
+Mit dieser Funktion geben Sie die Werte eines Benutzerkoordinatensystems direkt ein.
+
+Sie können also die gewünschten Werte festlegen, ohne das Benutzerkoordinatensystem zu teachen.
+
+Um zum Beispiel die bestehende User Coordinate 0 nur entlang der Y-Achse zu verschieben, geben Sie den gewünschten Y-Offset ein.
+
+Sie finden diese Funktion unter Set-up › Inbox/Frame › User Coordinate.
+
+[Abbildung: Bildschirm User Coordinate Shift (dauerhaft)]
+
+1. Wählen Sie Method 2.
+2. Wählen Sie das zu ändernde Benutzerkoordinatensystem.
+3. Geben Sie die einzustellenden Werte des Benutzerkoordinatensystems ein.
+
+Mit diesen Schritten geben Sie die Koordinatenwerte direkt ein, ohne das Benutzerkoordinatensystem zu teachen.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/after_collision_detect
+8.8.19 After Collision Detect (nach Kollisionserkennung)
+
+# After Collision Detect (nach Kollisionserkennung)
+
+[Abbildung]
+
+Legt den Programmablauf nach Erkennung einer externen Kollision fest. In der Standardeinstellung wird das Programm nach Erkennung einer externen Kollision pausiert.
+
+Nach Erkennung einer Kollision erscheint eine Meldung und Programm sowie Threads werden pausiert. Soll das Programm nach der Kollisionserkennung beendet werden, wählen Sie mit dieser Funktion den Zustand Program Stop.
+
+- Program Pause State: Der Programmablauf wird nach Erkennung einer externen Kollision pausiert.
+- Program Stop State: Der Programmablauf wird nach Erkennung einer externen Kollision gestoppt.
+
+## 1. Einzelheiten
+
+### 1.1 Schutzmodus bei Kollisionserkennung (Action after Collision)
+
+Diese Funktion legt fest, wie der Roboter anhält, wenn eine Kollision erkannt wird.
+
+Je nach Umgebung können Sie einstellen, dass der Roboter bei einer Kollision **sofort anhält**, sich ein Stück in die **entgegengesetzte Richtung** bewegt und dann anhält oder **in den Handführungsmodus wechselt**.
+
+- **Einstellungspfad**: Set-up → Cobot → Action after Collision
+- **Arten**: General Stop, Evasion Stop, Free Drive Stop
+
+### 1.2 Auswahlhilfe für den Schutzmodus
+
+| Modus | Funktion | Empfohlene Umgebung |
+|---|---|---|
+| General Stop | Hält sofort an | Allgemeine Automatisierungsaufgaben |
+| Evasion Stop | Bewegt sich in die Gegenrichtung und hält dann an | Wenn genug Platz vorhanden ist und die Störung nach einer Kollision aufgehoben werden muss |
+| Free Drive Stop | Wechselt zu Free Drive | Wenn eine Person die Position direkt anpassen muss |
+
+### 1.3 Drei Arten, nach einer Kollision anzuhalten
+
+Wählen Sie, wie sich der Roboter nach Erkennung einer externen Kollision verhält. Es gibt drei Optionen.
+
+1. **General Stop**: Der Roboter pausiert, wenn eine Kollision erkannt wird.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: Nach Erkennung einer Kollision bewegt sich der Roboter in die Richtung, in der die äußere Kraft abnimmt.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: Nach Erkennung einer Kollision wechselt der Roboterarm für eine bestimmte Zeit in den Modus Free Drive, um den Stoß abzumildern.
+
+#### General Stop
+
+Der Roboter pausiert, wenn eine Kollision erkannt wird.
+
+[Abbildung: Halteposition und Einstellung von General Stop]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Nach Erkennung einer Kollision bewegt sich der Roboter in die Richtung, in der die äußere Kraft abnimmt.
+
+[Abbildung: Haltepunkt und Einstellungen von Evasion Stop]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Wird eine Kollision erkannt, wechselt der Roboterarm für eine bestimmte Zeit in den Modus Free Drive, um den Stoß abzumildern.
+
+[Abbildung: Bewegung bei Free Drive Stop]
+
+[Abbildung: Einstellungen von Free Drive Stop]
+
+Ist das Gewicht nicht eingestellt, sackt der Roboter wahrscheinlich in Richtung der Schwerkraft ab. Stellen Sie das Gewicht daher unbedingt ein.
+
+Beispiel 5016
+
+## 2. Schritt für Schritt: Reaktion des Roboters in jedem Schutzmodus prüfen
+
+**Verwendete Funktionen:** Set-up › Cobot
+
+Ändern Sie Action after Collision auf dem Bildschirm Cobot im Set-up und prüfen Sie, wie der Roboter bei einer Kollision anhält.
+
+### 2.1 General Stop
+
+Wird eine Kollision erkannt, hält der Roboter an der aktuellen Position an.
+
+- Die grundlegendste Schutzmethode
+
+[Abbildung: Video]
+
+### 2.2 Evasion Stop
+
+Wird eine Kollision erkannt, bewegt sich der Roboter ein Stück in die der Kollision **entgegengesetzte** Richtung und hält dann an.
+
+- Smallest: Weicht am wenigsten aus
+- Small: Weicht wenig aus
+- Normal: Standard
+- Big: Weicht weit aus
+- Biggest: Weicht am weitesten aus
+
+※ Je größer der Ausweichabstand, desto weiter entfernt sich der Roboter vom Kollisionspunkt, bevor er anhält.
+
+[Abbildung: Video]
+
+### 2.3 Free Drive Stop
+
+Wird eine Kollision erkannt, wechselt der Roboter nach einer bestimmten Zeit in den Handführungsmodus.
+
+Im Handführungsmodus kann eine Person den Roboter von Hand bewegen und seine Position ändern.
+
+- Free Drive Stop (0.8 sec)
+- Free Drive Stop (1.6 sec)
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+Beispiel 1017
+
+## 3. Schritt für Schritt: Anhalten nach einer Kollision ändern
+
+Eine der drei obigen Methoden können Sie an zwei Stellen wählen: im Setup und im Programm. Im Setup legen Sie den Standard fest, das Programm ändert ihn nur während seiner Laufzeit.
+
+### 3.1 Im Setup einstellen
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Abbildung: Einstellung Action after Collision im Setup]
+
+### 3.2 In einem Programm einstellen
+
+**Make –> Set –> Collision Stop Mode**
+
+[Abbildung: Einstellungsfenster Collision Stop Mode von Set]
+
+[TIPP]
+Nach dem Programmende wird die Standardeinstellung wiederhergestellt.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/disable_box_d_out
+8.8.20 Disable Box D.out (Digitalausgänge der Steuerbox deaktivieren)
+
+# Disable Box D.out (Digitalausgänge der Steuerbox deaktivieren)
+
+[Abbildung]
+
+Diese Funktion deaktiviert vorübergehend die Digitalausgänge der Steuerbox. Mit diesem Set-Befehl können Digitalausgangsbefehle in einem bestimmten Abschnitt ignoriert werden, ohne sie aus dem Programm zu löschen.
+
+Die Funktion eignet sich zum Beispiel für Tests während der Entwicklung. Durch Auswahl einer Option können die Ausgänge je nach Programmabschnitt deaktiviert oder aktiviert werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/xyz_projection
+8.8.21 Move L type XYZ Projection (XYZ-Projektion bei Move L)
+
+# Move L type XYZ Projection (XYZ-Projektion bei Move L)
+
+[Abbildung]
+
+Diese Funktion fixiert Zielpositionswerte von Bewegungen der L-Serie (z. B. Move L, Move PB, Circle). Wählen Sie den zu fixierenden Wert und das Referenzkoordinatensystem. Der Positionswert des Ziel- bzw. Sollpunkts wird dann auf den Wert der gewählten Achse des gewählten Koordinatensystems fixiert.
+
+Wird zum Beispiel als Koordinatensystem das Basiskoordinatensystem (Global) und Z Projection 100mm gewählt bzw. eingegeben, gilt für die Z-Höhe aller Zielwerte und Sollkoordinaten einheitlich 100mm.
+
+Auch dies ist eine Set-Funktion, die für jeden Programmabschnitt aktiviert/deaktiviert werden kann. Zum Deaktivieren wählen Sie beim Koordinatensystem None.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/orientation_align
+8.8.22 Move L type Orientation Align (Orientierung bei Move L ausrichten)
+
+# Move L type Orientation Align (Orientierung bei Move L ausrichten)
+
+[Abbildung]
+
+Diese Funktion legt die Zielrotationswerte von Bewegungen der L-Serie fest (z. B. Move L, Move PB, Circle). Die Drehung der L-Bewegungen wird auf den Rotationswert des gewählten Punkts fixiert.
+
+Als Unterfunktion von Set kann sie je nach Programmabschnitt ein- oder ausgeschaltet werden. Sie eignet sich, um die TCP-Drehung auf einmal zu vereinheitlichen.
+
+## 1. Einzelheiten
+
+### 1.1 Einstellung
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+1. Öffnen Sie Make › Setting.
+2. Wählen Sie Orientation Alignment.
+3. Wählen Sie die Achse des TCP (X, Y, Z).
+4. Wählen Sie das Koordinatensystem (Global, User 0~2, User Input).
+5. Wählen Sie die Zielachse (±X, ±Y, ±Z).
+6. Klicken Sie auf die Schaltfläche Alignment.
+Die gewählte TCP-Achse wird an der Zielachse ausgerichtet. Dabei bewegt sich der Roboter tatsächlich. Daher **muss sich das Programm im Real Robot Mode befinden.**
+
+Beispiel 3007
+
+## 2. Schritt für Schritt: Werkzeugrichtung an einer Zielachse ausrichten
+
+Nehmen Sie die Einstellungen in der obigen Reihenfolge vor, drücken Sie die Schaltfläche Alignment und prüfen Sie, wie sich der Roboter zum Ausrichten der Werkzeugrichtung bewegt.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_align).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_config
+8.8.23 User Coordinate Config (Benutzerkoordinatensystem einrichten)
+
+# User Coordinate Config (Benutzerkoordinatensystem einrichten)
+
+[Abbildung]
+
+Mit dieser Funktion können die Einstellungen des Benutzerkoordinatensystems vorübergehend geändert werden. Durch Auswahl von drei Punkten lässt sich die Einstellung mitten im Programmablauf beliebig ändern.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende die Standardeinstellung des Benutzerkoordinatensystems wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/xyz_shift
+8.8.24 XYZ Shift (XYZ-Verschiebung)
+
+# XYZ Shift (XYZ-Verschiebung)
+
+[Abbildung]
+
+Mit dieser Funktion kann der Zielpunkt vorübergehend verschoben werden. Wählen Sie das Basis-, Werkzeug- oder Benutzerkoordinatensystem und geben Sie die Verschiebungswerte gegenüber dem Zielpunkt ein.
+
+Wählen Sie dabei, ob die Verschiebung nur für den Typ L oder für die Typen L und J gelten soll. Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/xyz_shift2
+8.8.25 XYZ Shift2 (XYZ-Verschiebung 2)
+
+# XYZ Shift2 (XYZ-Verschiebung 2)
+
+[Abbildung]
+
+Mit dieser Funktion kann der Zielpunkt vorübergehend verschoben werden. Wählen Sie das Basis-, Werkzeug- oder Benutzerkoordinatensystem und geben Sie die Verschiebungswerte gegenüber dem Zielpunkt ein.
+
+Diese Verschiebung gilt nur für Bewegungen der L-Serie. Es können sowohl XYZ-Positionswerte als auch Rotationswerte eingegeben werden. Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/vibration_sensor
+8.8.26 Vibration sensor On/Off (Vibrationssensor ein/aus)
+
+# Vibration sensor On/Off (Vibrationssensor ein/aus)
+
+[Abbildung]
+
+Mit dieser Funktion kann die Kollisionserkennung durch Vibration vorübergehend von der Kollisionserkennung ausgenommen werden. Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/digital_input_simulation
+8.8.27 Digital Input Simulation (Digitaleingänge simulieren)
+
+# Digital Input Simulation (Digitaleingänge simulieren)
+
+[Abbildung]
+
+Mit dieser Funktion können Digitaleingangssignale simuliert werden. Erzeugen Sie die gewünschte Eingabe, indem Sie den Zustand des betreffenden Eingangs einstellen.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/program_flow_control
+8.8.28 Program Flow Control (Steuerung des Programmablaufs)
+
+# Program Flow Control (Steuerung des Programmablaufs)
+
+[Abbildung]
+
+Mit dieser Funktion kann ein laufendes Programm ohne Alarm und E/A pausiert und fortgesetzt werden.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/high_acceleration_mode
+8.8.29 High Acceleration Mode (Modus für hohe Beschleunigung)
+
+# High Acceleration Mode (Modus für hohe Beschleunigung)
+
+[Abbildung]
+
+Der Modus für hohe Beschleunigung verkürzt durch ein geändertes Beschleunigungs-/Verzögerungsprofil die Zeit, bis der Roboter die gewünschte Arbeitsgeschwindigkeit erreicht.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/motion_time_constraints
+8.8.30 Motion Time Constraints (Vorgabe der Bewegungszeit)
+
+# Motion Time Constraints (Vorgabe der Bewegungszeit)
+
+[Abbildung]
+
+Motion Time Constraint begrenzt die Zeit für die Bewegung von Punkt zu Punkt auf die eingegebene Zeit.
+
+Die Zeit kann dabei verlängert, aber nicht verkürzt werden. Der Wert muss größer oder gleich null sein.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.

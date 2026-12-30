@@ -1,0 +1,61 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/program_load_and_run
+
+# Carga y ejecución de programas
+
+## 12.5.6 program_load_and_run(s)
+
+Carga y ejecuta el proyecto/programa indicado
+
+- Entrada:
+
+s: nombre del proyecto en forma de cadena.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+program_load_and_run(“my_project”)
+program_load_and_run(“hello_world_v90”)
+```
+
+## 12.5.7 task load your_project_name
+
+Carga el archivo de proyecto guardado
+
+- Entrada:
+
+Nombre wsl del proyecto/programa
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+task load hello_world
+task load my_project_123
+```
+
+## 12.5.8 task play once
+
+Ejecuta el programa cargado.
+
+## 12.5.9 task stop
+
+Detiene cualquier flujo de programa o acción/movimiento.
+
+## 12.5.10 task pause
+
+Pone en pausa el programa/movimiento en ejecución.
+
+## 12.5.11 task resume_a
+
+Reanuda tras una “pausa general”
+
+## 12.5.12 task resume_b
+
+Reanuda tras una “detección de colisión”

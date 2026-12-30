@@ -1,0 +1,125 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet
+
+# 태블릿 교체 및 프로그램 백업
+
+태블릿이 고장 나거나 새 태블릿으로 바꿀 때 작업하던 프로그램을 옮기고 백업하는 방법입니다.
+
+## 확인 1. 하려는 작업
+
+하려는 작업에 맞는 곳으로 넘어갑니다.
+
+### 다른 태블릿으로 바꾸려는 경우
+
+확인 2로 넘어갑니다.
+
+### 프로그램과 로그를 백업하려는 경우
+
+아래 [프로그램과 로그 백업](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet#backup-logs)을 진행합니다.
+
+### 태블릿 대신 PC를 쓰려는 경우
+
+아래 [Windows PC에서 RB UI 사용](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet#use-pc)을 진행합니다.
+
+## 확인 2. 쓰던 태블릿의 상태
+
+지금까지 쓰던 태블릿이 켜지는지 봅니다.
+
+### 켜지는 경우
+
+아래 [쓰던 태블릿에서 프로그램 복사](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet#copy-programs)를 진행합니다.
+
+### 고장 나서 켜지지 않는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 백업한 프로그램 파일(.wsl)
+
+PC에 복사해 둔 .wsl 파일이나 백업 폴더가 있는지 확인해 주세요.
+
+### 백업이 있는 경우
+
+아래 [새 태블릿 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/software_items/backup-tablet#new-tablet)을 진행합니다.
+
+### 백업이 없는 경우
+
+백업하지 않은 프로그램은 가져올 수 없습니다.
+
+1. 프로그램 파일(.wsl)은 태블릿에 저장됩니다. 백업이 없으면 고장 난 태블릿의 프로그램을 새 태블릿으로 옮길 수 없습니다.
+2. 새 태블릿을 설정한 뒤 프로그램을 다시 만들어야 합니다.
+3. 다음을 위해 프로그램을 만들거나 고칠 때마다 PC에 백업해 두세요.
+
+## 쓰던 태블릿에서 프로그램 복사
+
+1. 태블릿을 PC에 연결하고 USB 구성을 파일 전송으로 바꾼 뒤 Android > data를 엽니다.
+
+[그림: PC에서 태블릿 > 내장 저장공간 > Android > data를 엽니다.]
+
+2. com.rainbow.cobot > files > work 폴더를 엽니다.
+
+[그림: com.rainbow.cobot > files 폴더를 엽니다.]
+
+3. .wsl 파일을 모두 PC로 복사합니다.
+
+관련 매뉴얼: [소프트웨어 업데이트 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/software_update_items/how_to_update_software)
+
+## 새 태블릿 설정
+
+1. 안드로이드 태블릿을 준비하고, 다운로드 메뉴에서 RB UI 설치 파일(.apk)을 받아 설치합니다.
+
+2. 태블릿 정보 > 소프트웨어 정보에서 "빌드 번호"를 7번 이상 눌러 개발자 옵션을 켭니다.
+
+[그림: 소프트웨어 정보의 "빌드 번호"]
+
+3. 개발자 옵션에서 USB 디버깅을 켭니다.
+
+[그림: 개발자 옵션의 "USB 디버깅"]
+
+4. "기본 USB 구성"을 MIDI로 바꿉니다.
+
+[그림: MIDI를 선택합니다.]
+
+5. 백업한 .wsl 파일이 있으면 새 태블릿의 같은 폴더(com.rainbow.cobot > files > work)에 넣습니다.
+
+6. 컨트롤 박스에 연결하고 창이 뜨면 "항상 허용"을 선택합니다.
+
+[그림: "이 컴퓨터에서 항상 허용"을 선택하고 허용을 누릅니다.]
+
+관련 매뉴얼: [다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download), [안드로이드 태블릿 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/android_tablet_setting)
+
+연결되지 않으면 [태블릿 USB 연결 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/connection_items/usb-connection) 항목을 확인합니다.
+
+## 프로그램과 로그 백업
+
+1. 태블릿을 컨트롤 박스에 USB로 연결합니다. 무선이나 LAN 연결에서는 백업할 수 없습니다.
+
+[그림: 태블릿은 컨트롤 박스 안쪽 USB 포트에 연결합니다.]
+
+2. Setup > Log에서 "제어박스 내부 파일 백업"을 누릅니다.
+
+[그림: Setup > Log의 "제어박스 내부 파일 백업". 누르면 저장된 위치가 표시됩니다.]
+
+3. 태블릿을 PC에 연결하고 USB 구성을 파일 전송으로 바꾼 뒤 Android > data를 엽니다.
+
+4. com.rainbow.cobot > files에서 백업한 날짜의 폴더를 PC로 복사합니다. 로그와 .wsl 파일이 들어 있습니다.
+
+관련 매뉴얼: [컨트롤 박스 내부 파일 백업하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/back_up_control_box_file), [로그 백업하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/back_up_log)
+
+백업에 실패하면 [태블릿 USB 연결 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/connection_items/usb-connection) 항목을 확인합니다.
+
+## Windows PC에서 RB UI 사용
+
+1. 다운로드 메뉴에서 Windows용 RB UI를 받아 설치합니다.
+
+2. PC는 USB로 연결할 수 없으므로 공유기를 거쳐 LAN으로 연결합니다.
+
+[그림: 공유기의 LAN 포트와 컨트롤 박스의 LAN 포트를 직접 연결합니다.]
+
+3. RB UI의 연결 방법을 "TCP/IP 연결"로 바꾸고 컨트롤 박스 IP를 입력합니다.
+
+[그림: 컨트롤 박스 IP를 입력하고 연결을 누릅니다.]
+
+관련 매뉴얼: [다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download), [무선, LAN 연결 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_connection_wifi)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#tablet-backup-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

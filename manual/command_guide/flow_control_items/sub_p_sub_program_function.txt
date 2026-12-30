@@ -1,0 +1,45 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/sub_p_sub_program_function
+
+# Sub.P (Sub Program) Function
+
+[Figure]
+
+This function allows you to insert a pre-made program file (teaching file) into the current document in an editable format.
+
+The "Call as Sub-Program" simply calls another program, while "Copy Command Content" copies the commands from another program and adds them to the main program.
+
+The "Call by program switching method" allows the sub-program to switch to the sub-program's window at the moment it is called and execute it.
+
+[Figure]
+
+For example, you create a file named "sample_prog" as shown below.
+
+[Figure]
+
+Example 1: Calling sample_prog as a sub-program in a new program.
+
+[Figure]
+
+Example 2: Calling sample_prog using the "Copy Command Content" function in a new program.
+
+[Figure]
+
+Example 3: Calling sample_prog using the "Call as Program Switch" function in a new program.
+
+[Figure]
+
+In Example 1, when sample_prog is called as a sub-program, it will be executed, but it will not be editable in the main program.
+
+Additionally, if the called sub-program is modified, the execution of the main program will also be affected.
+
+In Example 2, when using the "Copy Command Content" function, the sub-program is called in an editable format within the main program.
+
+Once copied, any changes made to the original sub-program will not affect the copied content in the main program.
+
+In Example 3, using the "Call as Program Switch" function, you can specify the number of repetitions for the sub-program's execution, and the UI will switch to the sub-program and display the code being executed.
+
+WARNING
+
+- The contents of a subprogram called by the Sub.P function can be seen by the user, but they cannot be modified. If modifications are required, the project must be opened separately.
+
+- The Sub.P function can be called up to 10 levels deep. It is not recommended to use recursion with the Sub.P function.

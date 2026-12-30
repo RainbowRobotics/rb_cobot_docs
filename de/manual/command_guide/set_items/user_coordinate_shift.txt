@@ -1,0 +1,57 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_shift
+
+# User Coordinate Shift (Benutzerkoordinatensystem verschieben)
+
+[Abbildung]
+
+Diese Funktion verschiebt den Ursprung des Benutzerkoordinatensystems vorübergehend.
+
+Stellen Sie die Nummer des zu verschiebenden Benutzerkoordinatensystems und die Verschiebung ein und wählen Sie, auf welches Koordinatensystem sich die Verschiebung bezieht.
+
+Beispiel 2018
+
+## 1. Schritt für Schritt: Ursprung eines Benutzerkoordinatensystems verschieben
+
+Ein Benutzerkoordinatensystem kann auf zwei Arten verschoben werden. Probieren Sie beide nacheinander aus: vorübergehend nur während des Programmlaufs und dauerhaft durch Eingabe von Werten in Setup.
+
+**Verwendete Funktionen:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 1.1 Vorübergehend verschieben: User Coordinate Shift
+
+[Abbildung: Bildschirm User Coordinate Shift (vorübergehend)]
+
+Diese Funktion verschiebt den Ursprung eines Benutzerkoordinatensystems vorübergehend.
+
+1. Wählen Sie die Nummer des zu verschiebenden Benutzerkoordinatensystems.
+2. Wählen Sie das Koordinatensystem, auf das sich die Verschiebung bezieht.
+3. Stellen Sie die Verschiebung ein.
+
+[Abbildung: Bildschirm User Coordinate Shift (vorübergehend)]
+
+Im Programm links im obigen Bild („my_project_250917“) verwenden das erste und das zweite Move L denselben Punkt. Nach dem roten Rahmen (User Coordinate Shift) ist User Coordinate 0 des zweiten Move L jedoch um +100 entlang der Z-Achse des Basiskoordinatensystems verschoben.
+
+[Abbildung: Video]
+
+### 1.2 Dauerhaft verschieben: Koordinatenwerte eingeben
+
+[Abbildung: Bildschirm User Coordinate Shift (dauerhaft)]
+
+Mit dieser Funktion geben Sie die Werte eines Benutzerkoordinatensystems direkt ein.
+
+Sie können also die gewünschten Werte festlegen, ohne das Benutzerkoordinatensystem zu teachen.
+
+Um zum Beispiel die bestehende User Coordinate 0 nur entlang der Y-Achse zu verschieben, geben Sie den gewünschten Y-Offset ein.
+
+Sie finden diese Funktion unter Set-up › Inbox/Frame › User Coordinate.
+
+[Abbildung: Bildschirm User Coordinate Shift (dauerhaft)]
+
+1. Wählen Sie Method 2.
+2. Wählen Sie das zu ändernde Benutzerkoordinatensystem.
+3. Geben Sie die einzustellenden Werte des Benutzerkoordinatensystems ein.
+
+Mit diesen Schritten geben Sie die Koordinatenwerte direkt ein, ohne das Benutzerkoordinatensystem zu teachen.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift).

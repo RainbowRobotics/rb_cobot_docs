@@ -1,0 +1,43 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/timer_setting
+
+# Timer Setting (Timereinstellung)
+
+[Abbildung]
+
+Wählen Sie den gewünschten Timer und legen Sie seinen Anfangswert fest. Der Timer startet ab dem eingestellten Anfangswert.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+## 1. Einzelheiten
+
+### 1.1 Timervariablen verwenden
+
+Timervariablen sind vom Hersteller vorab definiert. Ihre Namen haben die Form SD_TIMER_#.
+
+[Abbildung: Fenster Timer Setting von Set]
+
+Insgesamt gibt es 10 Timervariablen von SD_TIMER_0 bis SD_TIMER_9.
+
+Jede Timervariable erhöht sich mit der Zeit automatisch.
+
+Mit [Timer Setting], einer Unterfunktion von [Set], können Sie jeden Timer auf den gewünschten Wert initialisieren (zurücksetzen).
+
+Beispiel 1010
+
+## 2. Schritt für Schritt: Nach 5 Sekunden einen Alarm anzeigen
+
+Verwenden Sie die obige Timervariable als Bedingung für Wait.
+
+### 2.1 Programm erstellen
+
+Dieses Beispiel zeigt einen Alarm an, wenn das Digitaleingangssignal 1 anliegt oder Timer 3 den Wert von 5 Sekunden überschreitet.
+
+[Abbildung: Programm mit Timerinitialisierung und Wait-Bedingung sowie das Fenster Timer Setting]
+
+Initialisiert (setzt zurück) den Wert von 'Timer 3' auf 0 Sekunden.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer).

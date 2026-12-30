@@ -1,0 +1,304 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/advanced_motion_items/pattern_function
+
+# 패턴(Pattern) 기능
+
+[그림]
+
+반복 동작을 정의하는 기능입니다. 반복 동작을 수행할 공간에 대한 정보를 정의하고, 각 위치에서 수행할 반복 동작을 정의하면 모든 공간 지점에서 같은 동작을 수행합니다.
+
+이 기능을 통하여 팔래타이징(palletizing)을 구현 가능합니다. 3가지의 하위 설정이 있습니다.
+
+- Pattern Property:
+반복 동작을 수행할 대상 면/공간을 정의합니다.
+직선, 평면, 3차원큐브, 임의의 지점 등 다양한 형태를 지원합니다.
+- Pattern Anchor:
+Pattern Action에서 정의할 동작의 기준점을 정의합니다.
+- Pattern Action:
+Pattern Anchor에서 설정된 기준점에 대비하여 상대적인 동작을 정의하는 구역입니다. 정의된 상대적인 동작은, Pattern Property에서 설정한 모든 패턴 지점에서 마다 반복됩니다.
+
+1. **[Step 1]** Pattern Property를 아래와 같이 세팅합니다.
+
+[그림]
+
+이 설정을 통해 아래와 반복 지점들이 공간상에 형성됩니다.
+
+[그림]
+
+2. **[Step 2]** Pattern Anchor와 Pattern Action을 통해 아래와 같은 상대 움직임을 정의합니다.
+
+[그림]
+
+3. **[Step 3]** 최종적으로 Step-2에서 설정한 상대움직임이 Step-1에서 설정된 패턴 지점들 모두에게 반영되면서 같은 동작을 반복하는 동작이 완성됩니다.
+
+[그림]
+
+## 1. 세부 설명
+
+### 1.1 아이콘과 하위 옵션
+
+[Pattern] 함수는 팔레타이징과 같은 반복 작업을 수행할 때 사용하는 기능입니다. 작업 공간에 대한 정보를 정의하고 각 위치에서 수행할 동작을 설정함으로써, 로봇이 공간상의 모든 지점에서 동일한 작업을 수행하도록 설정할 수 있습니다.
+
+[Pattern] 아이콘은 아래와 같습니다.
+
+아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Pattern]이 추가됩니다.
+
+[Pattern]에는 다음과 같은 하위 옵션이 있습니다.
+
+- Pattern Property (패턴 속성)
+- Pattern Anchor (패턴 기준점)
+- Pattern Action (패턴 동작)
+
+[그림: Pattern 아이콘]
+
+[그림: 프로그램 트리에 추가된 Pattern]
+
+### 1.2 Property, Anchor, Action의 역할
+
+[Pattern]에는 다음과 같은 하위 옵션이 있습니다.
+
+**Pattern Property:**
+
+반복 동작이 수행될 대상 공간을 정의합니다.
+
+직선, 평면, 3D 큐브, 임의 포인트 등 다양한 형태를 지원합니다.
+
+**Pattern Anchor:**
+
+Pattern Action에서 정의된 동작의 기준점(Reference Point) 입니다.
+
+**Pattern Action:**
+
+Pattern Anchor에서 설정한 기준점을 기준으로 수행될 동작(모션)을 정의합니다.
+
+여기에서 정의된 상대 동작은 Pattern Property에서 설정한 각 패턴 지점마다 반복 수행됩니다.
+
+[그림: Pattern Property, Anchor, Action으로 구성된 프로그램 트리]
+
+**[Pattern Property]**
+
+반복 동작이 수행될 대상 공간을 정의합니다.
+
+이 기능은 직선, 평면, 3D 큐브, 임의 포인트 등 다양한 형태를 지원합니다.
+
+[그림: Pattern Property 설정 창]
+
+패턴의 형태와 해당 형태 내에 배치할 포인트의 개수를 설정하는 기능입니다.
+
+위의 그림과 같이 설정하면, 평면 상에서 반복될 공간상의 포인트가 아래 그림과 같이 형성됩니다.
+
+[그림: 3×4 평면 패턴의 포인트 배치]
+
+**[Pattern Anchor]**
+
+Pattern Action에서 정의된 동작의 기준점(Reference Point)입니다.
+
+[그림: Pattern Anchor 포인트 설정 창]
+
+**[Pattern Action]**
+
+'Pattern Action' 구간에서 정의된 동작은 Pattern Anchor에서 설정한 기준점에 대한 상대 동작을 의미합니다.
+
+이렇게 정의된 상대 동작은 Pattern Property에서 설정된 각 패턴 포인트마다 반복 수행됩니다.
+
+Pattern Anchor와 Pattern Action을 사용하여 아래와 같이 상대 이동을 정의합니다.
+
+[그림: Anchor Point와 Pattern Action의 관계]
+
+[그림: 모든 패턴 포인트에 상대 이동이 적용되는 모습]
+
+마지막으로 Pattern Anchor와 Pattern Action에서 설정한 상대 이동은 Pattern Property에서 설정한 모든 패턴 포인트에 적용됩니다.
+
+따라서 모든 포인트에서 동일한 작업이 반복 수행됩니다.
+
+예제 1011
+
+## 2. 따라 하기: 3×4 평면에 반복 동작 만들기
+
+위에서 설명한 세 가지 옵션을 모두 사용해, 평면의 12개 지점에서 같은 동작을 반복하는 프로그램을 만들어 봅니다.
+
+### 2.1 프로그램 만들기
+
+[그림: 평면 패턴 예제 프로그램과 항목별 설명]
+
+- **Repeat**: 평면 패턴에서 3×4 포인트로 설정했기 때문에, 한 사이클을 완료하려면 총 12회 반복이 필요합니다.
+- **Pattern**: 평면 패턴을 정의하는 4개의 코너 포인트를 설정합니다.
+- **Pattern Anchor**: Pattern Anchor Point를 설정합니다. (일반적으로 이 포인트는 코너 포인트 중 하나와 동일한 위치로 설정합니다.)
+- **MoveJ**: 패턴에서 수행될 동작 외의 추가 동작을 설정합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: 패턴 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_pattern)에서 볼 수 있습니다.
+
+예제 5003
+
+## 3. 따라 하기: 불규칙한 배열로 팔레타이징하기
+
+층마다 놓는 모양이 다르면 패턴 기능만으로는 만들기 어렵습니다. 이 예제는 홀수 층과 짝수 층의 위치를 따로 계산해서 쌓는 방법입니다. 뒤에 나오는 예제와 비교해 보고, 작업에 맞는 방법을 고르세요.
+
+### 3.1 개념
+
+- 가장 기본적인 팔레타이징 프로그램 시퀀스입니다.
+- 본 프로그램은 PLC와 실제 배선을 기반으로 작성되었습니다.
+- Pick과 Place 각각에 대해 두 가지 개념 유형이 존재합니다.
+
+[그림: 개념 화면]
+
+- (Pick-Concept1) 기계식 스토퍼 사용
+- (Pick-Concept2) 제품 위치를 얻기 위해 비전 사용
+- (Place-Concept1) 홀수/짝수 레이어 각각 개별 티칭 (총 10포인트)
+- (Place-Concept2) 티칭 없음 (모든 티칭 포인트를 계산으로 적용)
+
+User 좌표계를 사용합니다. 베이스 프레임과 동일한 방향으로 설정하여 티칭을 쉽게 하고, 팔레트 위치 변경에도 유연하게 대응하기 위함입니다.
+
+### 3.2 Concept 1: 모든 위치를 티칭하기
+
+- Pick : 기계식 스토퍼 사용
+- Place : 전체 개별 티칭
+
+**Main**
+
+[그림: 예제 프로그램 : Concept 1 화면]
+
+- PreProgram : 프로그램 시작 시 1회만 실행 (티칭 포인트, 변수 값, 초기화 : 디지털 I/O 신호)
+- Repeat : Pick & Place
+- PostProgram : 프로그램 종료 시 1회만 실행
+
+**PreProgram – Teaching Points**
+
+[그림: 예제 프로그램 : Concept 1 화면]
+
+**Repeat – Pick & Place**
+
+[그림: 예제 프로그램 : Concept 1 화면]
+
+- 폴더 Pick : Pick 준비 신호를 기다린 뒤, Pick Point(Type: Relative, pPick)로 이동하여 Vacuum On 폴더를 실행합니다.
+- 폴더 Place : Calc_count 폴더에서 적재할 위치 및 레이어를 계산하고, Calc_Offset 폴더에서 충돌 방지를 위한 오프셋 값을 계산합니다.
+- Place 포인트 : Type-Relative, 기준 포인트 Place, 기준 좌표계 User0
+- Vacuum Off 폴더를 실행한 뒤 Count를 갱신합니다.
+
+**Repeat – Calculate**
+
+[그림: 예제 프로그램 : Concept 1 화면]
+
+- Calc_count 폴더 : 적재 위치 및 레이어를 계산하고, 계산된 레이어의 높이를 결정합니다.
+- 홀수 레이어 : 홀수 티칭 포인트를 pPlace에 임시 저장 / 짝수 레이어 : 짝수 티칭 포인트를 pPlace에 임시 저장
+- 제품을 바로 내려놓으면 기존 제품과 충돌할 수 있으므로 일정 오프셋을 적용합니다. 사용자 좌표계가 설정되어 있으면 오프셋 값을 더 쉽게 계산할 수 있습니다.
+
+### 3.3 Concept 2: 비전과 계산 사용하기
+
+- Pick : 제품 위치 획득을 위해 비전 사용
+- Place : 홀수/짝수 레이어, 1개 포인트만 티칭 (나머지 티칭 포인트는 계산으로 적용)
+
+**Main**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+**PreProgram – Teaching Points**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+**Repeat – Pick & Place**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+**Repeat – Receive vision data & Calculate**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+- Get_Vision_Data : 비전 데이터를 배열로 수신하여 각 변수에 저장합니다.
+- Calc_count 폴더 : 놓을 위치와 적재 층을 계산합니다.
+
+**Repeat – Calculate**
+
+[그림: 예제 프로그램 : Concept 2 화면]
+
+- 홀수층 및 짝수층 : user-coordinate0을 기준으로 각 티칭 포인트를 계산합니다.
+- 제품을 바로 내려놓을 경우 다른 제품과 충돌할 수 있으므로 일정한 오프셋을 적용합니다.
+
+### 3.4 실행해서 확인하기
+
+[그림: 동작 영상]
+
+왼쪽은 홀수층, 오른쪽은 짝수층 동작 영상입니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/palletizing_irregular)에서 볼 수 있습니다.
+
+예제 5002
+
+## 4. 따라 하기: Pattern으로 팔레타이징하기
+
+규칙적으로 쌓을 때는 Pattern 하나로 충분합니다. 위에서 배운 Property, Anchor, Action으로 상자를 쌓는 프로그램을 만들어 봅니다.
+
+### 4.1 개념
+
+- 이 프로그램은 패턴 명령을 이용한 팔레타이징 프로그램입니다.
+- 본 프로그램은 PLC와 실제 배선을 기반으로 작성되었습니다.
+
+[그림: 개념 화면]
+
+왼쪽은 Lay-out(Top view), 오른쪽은 Lay-out(Side view)입니다.
+
+### 4.2 프로그램 만들기
+
+[그림: 예제 프로그램 화면]
+
+- **PreProgram** : 프로그램 시작 시 1회만 실행 (티칭 포인트, 변수 값, 초기화 : 디지털 I/O 신호)
+- **Repeat** : Pick & Place
+- **PostProgram** : 프로그램 종료 시 1회만 실행
+
+[그림: 예제 프로그램 화면]
+
+- **Pin-Point** : 티칭 포인트 저장
+- **Assign** : 변수 선언
+- **Initialize** : 로봇 속도 설정 및 I/O 신호 초기화
+
+[그림: 예제 프로그램 화면]
+
+- **폴더 Pick** : 흡착할 위치로 이동한 뒤 진공(Vaccum_On)을 켜고 흡착을 확인합니다.
+- **폴더 Place** : 놓을 위치로 이동한 뒤 Pattern 명령으로 적재합니다.
+
+[그림: 예제 프로그램 화면]
+
+- **Pattern Property** : 패턴 형상 및 포인트 개수 설정 (Cube, Point Num p1~p2 = 3, p2~p3 = 3, p1~p5 = 4)
+- **PatternAnchor** : 패턴의 기준점 설정
+- **PatternAction** : 기준점을 기반으로 동작 및 명령 실행
+
+### 4.3 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/palletizing_pattern)에서 볼 수 있습니다.
+
+예제 5010
+
+## 5. 따라 하기: 패턴에서 원하는 지점만 건너뛰기
+
+패턴 지점 중 일부에서만 동작해야 할 때 사용하는 방법입니다. 패턴 카운터로 홀수 지점을 건너뜁니다.
+
+### 5.1 개념
+
+- 본 매뉴얼은 '패턴'만을 사용하여 다음 레이아웃 포인트를 티칭하는 방법을 설명합니다.
+- 많은 변수를 사용하지 않아 프로그램이 매우 간단합니다.
+- 패턴 영역에서 특정 포인트를 건너뛰고자 할 때 참고하기 좋습니다.
+
+[그림: 개념 화면]
+
+(레이아웃)
+
+### 5.2 프로그램 만들고 확인하기
+
+[그림: 예제 프로그램 화면]
+
+- 티칭 포인트: 4개만 사용합니다.
+- Pattern 설정 / Pattern 속성: Plane, Point Num p1~p2 = 7, Point Num = 9
+- pattern 기준점: PatternPoint1을 사용하는 것을 권장합니다.
+- 각 포인트마다 반복 동작을 설정합니다.
+① 패턴 카운터를 p_cnt에 저장합니다.
+② p_cnt의 나머지가 짝수일 때만 동작을 반복합니다. p_cnt % 연산 결과가 1이면 p_cnt의 나머지는 홀수입니다.
+- 빨간 포인트는 홀수입니다. 따라서 동작하지 않습니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/pattern_advanced)에서 볼 수 있습니다.

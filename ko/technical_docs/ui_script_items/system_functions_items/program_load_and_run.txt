@@ -1,0 +1,61 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_functions_items/program_load_and_run
+
+# 프로그램 불러오기·실행
+
+## 12.5.6 program_load_and_run(s)
+
+컨트롤 박스에 저장된 프로그램을 불러오고 재생까지 수행합니다.
+
+- Input :
+
+s: 불러오기 및 재생을 하고자 하는 프로그램 이름을 문자열 형식으로 표기.
+
+- Return :
+
+None.
+
+Example :
+
+```
+program_load_and_run(“my_project”)
+program_load_and_run(“hello_world_v90”)
+```
+
+## 12.5.7 task load your_project_name
+
+로봇 컨트롤 박스에 저장된 프로젝트를 불러옵니다.
+
+- Input :
+
+Name of project/program wsl name
+
+- Return :
+
+None.
+
+Example :
+
+```
+task load hello_world
+task load my_project_123
+```
+
+## 12.5.8 task play once
+
+현재 로드 되어있는 프로그램을 재생합니다.
+
+## 12.5.9 task stop
+
+프로그램 흐름 및 동작을 완전히 종료합니다.
+
+## 12.5.10 task pause
+
+프로그램 및 동작을 일시정지 합니다.
+
+## 12.5.11 task resume_a
+
+일시정지 상태에서 흐름을 다시 진행합니다.
+
+## 12.5.12 task resume_b
+
+충돌감지 상황에서 멈춘 흐름을 다시 진행합니다.

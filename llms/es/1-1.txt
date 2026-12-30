@@ -1,0 +1,662 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/cobot_system
+1.1 Sistema de robot colaborativo
+
+# Sistema de robot colaborativo
+
+La RB Series de robots colaborativos de Rainbow Robotics Inc. está formada por robots que cualquier persona puede utilizar con facilidad. Es una solución de colaboración óptima que permite maximizar la eficiencia de la producción sin utilizar dispositivos de seguridad adicionales, y está especializada en realizar de forma segura tareas repetitivas junto a las personas, en espacios reducidos y en diversos sectores.
+
+- **Uso intuitivo**: gracias a su UI (User Interface) gráfica e intuitiva, no solo los expertos, sino cualquier persona puede configurar y manejar la RB Series sin dificultad.
+- **Seguridad práctica**: el sistema de detección de colisiones externas y autocolisiones reduce al mínimo los accidentes y las lesiones durante el trabajo, y ofrece al operario un entorno de trabajo seguro.
+- **Aprovechamiento del espacio**: la RB Series puede utilizarse en cualquier línea de producción sin verse limitada por la falta de espacio. Como puede instalarse en cualquier lugar, su aplicación resulta sencilla.
+
+[Figura: Gama RB Series]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/system_configuration
+1.2 Configuración del sistema
+
+# Configuración del sistema
+
+El sistema robótico se compone de los siguientes elementos.
+
+[Figura: Configuración del sistema robótico]
+
+[CONSEJO]
+Las imágenes del producto son orientativas; el aspecto puede variar según las especificaciones del producto.
+
+- **Brazo robótico**: robot colaborativo industrial que puede utilizarse en tareas sencillas y repetitivas, como transportar objetos pequeños o ensamblar piezas. Admite el montaje de distintas pinzas (gripper) y herramientas de diversos tipos.
+- **Caja de control**: controla el movimiento del brazo robótico según el programa creado por el usuario. Dispone de puertos de entrada y salida digitales y analógicos, por lo que pueden conectarse diversos equipos y dispositivos.
+- **Interfaz de parada de emergencia/jog**: incluye un interruptor de parada de emergencia que permite detener el funcionamiento del robot. También dispone de botones para el control básico del flujo del programa, como reproducir y detener.
+- **Tablet PC (opcional)**: dispositivo para manejar el sistema, con el que se pueden enseñar posturas específicas al robot y realizar diversos controles y ajustes.
+
+Los componentes del sistema robótico suministrado son los siguientes. Se entregan 2 cajas en total.
+
+1. Brazo robótico
+
+[Figura]
+
+- Los elementos marcados con ( ) son opcionales.
+
+| Robot | 1 | Brazo robótico | 1 EA |
+| Caja de herramientas | 2 | Pernos, arandelas, llaves | 1 SET |
+| (3) | Herramienta exclusiva para modelos NSF: herramienta de fijación de la base | 1 EA |
+| (4) | Cable de E/S de la herramienta | 1 EA |
+
+[CONSEJO]
+
+- **La herramienta exclusiva para modelos NSF solo se incluye entre los componentes de los modelos NSF**.
+- Algunos de los componentes indicados en este manual pueden variar según las especificaciones del robot. Las imágenes del producto son orientativas y pueden diferir del producto real.
+
+2. Caja de control
+
+[Figura]
+
+- Los elementos marcados con ( ) son opcionales.
+
+| Componentes del sistema | 1 | Caja de control | 1 EA |
+| Caja de accesorios | 2 | Cable de alimentación de CA | 1 SET |
+| 3 | Cable de conexión entre el robot y la caja de control | 1 EA |
+| 4 | Interfaz de parada de emergencia/jog | 1 EA |
+| 5 | Llave de la caja de control (solo en algunos modelos) | 1 EA |
+| 6 | Bloques de terminales de E/S (de repuesto), fusibles | 1 SET |
+| (7) | Tablet, cable USB corto, cable USB largo | 1 EA |
+| 8 | Artículos de cortesía (p. ej., USB, velcro para sujetar cables externos, etc.) | 1 juego de cada uno |
+
+[CONSEJO]
+
+- El aspecto de la caja de control anterior puede variar según las especificaciones del robot.
+- Para el cable de alimentación de CA y el cable de conexión entre el brazo robótico y la caja de control, se recomienda utilizar los cables de 5m suministrados por el fabricante; para la interfaz de parada de emergencia/jog, el cable de menos de 3m suministrado por el fabricante. Para los cables LAN apantallados, los cables de conexión de los puertos de E/S, los cables USB y las líneas eléctricas externas de los modelos con paso de cables, se recomienda utilizar cables de menos de 3m.
+- Si conecta los puertos de E/S de la caja de control compacta hacia el exterior, el usuario debe instalar obligatoriamente un dispositivo de fijación de cables en el orificio (hole) situado en la parte inferior de la cubierta protectora. El fabricante no se responsabiliza de los problemas causados por una fijación incorrecta de los cables.
+- Los artículos de cortesía y su composición pueden cambiar sin previo aviso.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm
+1.3 Brazo robótico
+
+# Brazo robótico
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm_items/names_of_each_part
+1.3.1 Nombres de las partes
+
+# Nombres de las partes
+
+     [Figura]
+
+| No. | Nombre | Descripción |
+| ① | Base | Parte que sirve para fijar el robot |
+| ② | J0 : Base Joint | - |
+| ③ | J1 : Shoulder Joint | - |
+| ④ | J2 : Elbow Joint | - |
+| ⑤ | J3 : Wrist 1 Joint | - |
+| ⑥ | J4 : Wrist 2 Joint | - |
+| ⑦ | J5 : Wrist 3 Joint | - |
+| ⑧ | Tool Flange | Parte en la que se monta la pinza o la herramienta en el robot |
+| ⑨ | Botón de enseñanza | Botón para la enseñanza mediante guiado manual |
+| ⑩, ⑪ | I/O Connector A(⑩), B(⑪) / (Non E, E-Version : ⑩ / U-Version : ⑩,⑪) | Puerto de entrada/salida para controlar la pinza o la herramienta |
+| ⑫ | Conector entre el robot y la caja de control | Conector del cable que une el brazo robótico y la caja de control |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm_items/robot_arm_shape_and_dimension_information
+1.3.2 Forma y dimensiones del brazo robótico
+
+# Forma y dimensiones del brazo robótico
+
+     [Figura]
+    Unidad (mm)
+
+| Modelo | A | B | C | D | E | F | G | H |
+| RB3-730ES Series | 730 | 145.3 | 286 | 344 | 100 | 117.15 | 110.7 | 94.6 |
+| RB6-920ES Series | 920 | 165.5 | 400 | 423.3 | 96.7 | 151.4 | 129.2 | 110.7 |
+| RB20-1900ES Series | 1900 | 241 | 885 | 885 | 130 | 254.5 | 187.5 | 129.2 |
+| RB1-500ES Series | 500 | 156.8 | 180 | 219.8 | 100.2 | 94.8 | 94.8 | 94.8 |
+| RB30-1400ES Series | 1400 | 241 | 630 | 640 | 130 | 254.5 | 187.5 | 129.2 |
+
+     [Figura]
+    Unidad (mm)
+
+| Modelo | A | B | C | D | E | F | G | H | I |
+| RB5-850E Series | 927.7 | 165.5 | 425 | 392 | 110.7 | 151.4 | 151.4 | 110.7 | 96.7 |
+| RB3-1200E Series | 1200 | 165.5 | 566.9 | 522.4 | 110.7 | 151.4 | 151.4 | 110.7 | 96.7 |
+| RB10-1300E Series | 1300 | 197 | 612.7 | 570.15 | 117.15 | 187.5 | 151.4 | 117.15 | 115.3 |
+| RB16-900E Series | 900 | 197 | 412.7 | 370.15 | 117.15 | 187.5 | 151.4 | 117.15 | 115.3 |
+| RB6-1700E Series | 1700 | 197 | 812.7 | 770.15 | 117.15 | 187.5 | 151.4 | 117.15 | 115.3 |
+| RB20-1800E Series | 1800 | 241 | 885 | 785.8 | 129.2 | 254.5 | 187.5 | 129.2 | 130 |
+| RB35-2100E Series | 2100 | 350 | 1000 | 948.6 | 151.4 | 348 | 254.5 | 151.4 | 150 |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm_items/usage_of_rb5_850ea_rb3_1200ea_rb10_1300ea_rb16
+1.3.3 Uso de RB5-850EA#, RB3-1200EA#, RB10-1300EA#, RB16-900EA#, RB6-920ESA#, RB20-1900ESA# (modelos con tubos neumáticos y cables integrados)
+
+# Uso de RB5-850EA#, RB3-1200EA#, RB10-1300EA#, RB16-900EA#, RB6-920ESA#, RB20-1900ESA# (modelos con tubos neumáticos y cables integrados)
+
+     [Figura]
+
+    [ Conexión de los tubos neumáticos integrados ]
+
+     [Figura]
+
+    [ RB5-850EA1, RB3-1200EA1, RB10-1300EA3,
+RB16-900EA1, RB6-920ESA1, RB20-1900ESA1 ]
+
+     [Figura]
+
+    [ RB5-850EA2, RB3-1200EA2 ]
+
+     [Figura]
+
+    [ RB10-1300EA1, RB16-900EA2, RB20-1900ESA2 ]
+
+     [Figura]
+
+    [ RB10-1300EA2 ]
+
+- Las líneas neumáticas y eléctricas de los modelos RB5-850EA#, RB3-1200EA#, RB10-1300EA#, RB16-900EA#, RB6-920ESA# y RB20-1900ESA# se suministran como se indica en la siguiente tabla.
+Consulte la figura anterior para utilizarlas.
+
+| Nombre del modelo | Líneas neumáticas | Líneas eléctricas |
+| RB5-850EA1 | Hasta 4 (tubo neumático de 4∅) | Ninguna |
+| RB5-850EA2 | Hasta 5 (tubo neumático de 4∅) | 12 pines (AWG28) |
+| RB3-1200EA1 | Hasta 4 (tubo neumático de 4∅) | Ninguna |
+| RB3-1200EA2 | Hasta 5 (tubo neumático de 4∅) | 12 pines (AWG28) |
+| RB10-1300EA1 | 1 (tubo neumático de 8∅) | Ninguna |
+| RB10-1300EA2 | 1 (tubo neumático de 8∅) | 12 pines (AWG28) |
+| RB10-1300EA3 | Hasta 4 (tubo neumático de 4∅) | Ninguna |
+| RB16-900EA1 | Hasta 4 (tubo neumático de 4∅) | Ninguna |
+| RB16-900EA2 | 1 (tubo neumático de 8∅) | Ninguna |
+| RB6-920ESA1 | Hasta 4 (tubo neumático de 4∅) | Ninguna |
+| RB20-1900ESA1 | Hasta 4 (tubo neumático de 4∅) | Ninguna |
+| RB20-1900ESA2 | 1 (tubo neumático de 8∅) | Ninguna |
+
+- El número de líneas neumáticas debe ajustarse después de comprobar el rango de funcionamiento.
+
+PRECAUCIÓN
+
+- En los modelos con tubos neumáticos y cables integrados, el hardware puede sufrir daños si la presión neumática o la alimentación eléctrica superan las especificaciones definidas.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm_items/robot_arm_led_status
+1.3.4 Estado de los LED del brazo robótico
+
+# Estado de los LED del brazo robótico
+
+<El estado de los LED de la siguiente foto indica que el robot está en modo Real Robot.>
+
+[Figura]
+
+**1. Si solo está encendido 1 de los 3 LED,**
+
+el brazo robótico está recibiendo alimentación.
+
+**2. Si están encendidos 2 de los 3 LED,**
+
+el arranque del brazo robótico ha finalizado y se encuentra en modo Simulation.
+
+**3. Si están encendidos los 3 LED,**
+
+el brazo robótico se encuentra en modo Real Robot.
+
+**4. Si parpadean los 3 LED,**
+
+hay un programa en ejecución.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/control_box
+1.4 Caja de control del robot
+
+# Caja de control del robot
+
+A continuación se muestran la parte frontal, la parte inferior y el interior de la caja de control.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/control_box_items/stand_control_box_cb06_cb06_1
+1.4.1 Caja de control de pie (CB06, CB06-1, CB06-2)
+
+# Caja de control de pie (CB06, CB06-1, CB06-2)
+
+     [Figura]
+
+| No. | Nombre |
+| ① | Conector de alimentación de entrada de CA (Input power connector) |
+| ② | Interruptor de alimentación principal de CA (Main power switch) |
+| ③ | Portafusibles de CA (AC fuse holder) |
+| ④ | Conector entre el robot y la caja de control (Robot arm connector: 10pin) |
+| ⑤ | Conector de la interfaz de parada de emergencia/jog (E-STOP/JOG connector) |
+| ⑥ | LCD |
+| ⑦ | Interruptor de arranque (Boot-up switch) |
+| ⑧ | Puerto de E/S (I/O port) |
+| ⑨ | Conector USB/LAN (USB/LAN connector) |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/control_box_items/compact_control_box_cb07
+1.4.2 Caja de control compacta (CB07)
+
+# Caja de control compacta (CB07)
+
+     [Figura]
+
+| No. | Nombre |
+| ① | Conector de alimentación de entrada de CA (Input power connector) |
+| ② | Interruptor de alimentación principal de CA (Main power switch) |
+| ③ | Portafusibles de CA (AC fuse holder) |
+| ④ | Conector de la interfaz de parada de emergencia/jog (E-STOP/JOG connector) |
+| ⑤ | Conector entre el robot y la caja de control (Robot arm connector: 10pin) |
+| ⑥ | Interruptor de arranque (Boot-up switch) |
+| ⑦ | LCD |
+| ⑧ | Conector USB/LAN (USB/LAN connector) |
+| ⑨ | Puerto de E/S (I/O port) |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/control_box_items/dc_control_box_cb08
+1.4.3 Caja de control de CC (CB08)
+
+# Caja de control de CC (CB08)
+
+     [Figura]
+
+| No. | Nombre |
+| ① | Interruptor de alimentación principal de CC (Miniature circuit breakers) |
+| ② | Conector de alimentación de entrada de CC (DC power input) |
+| ③ | Conector entre el robot y la caja de control (Robot arm connector: 12pin) |
+| ④ | Conector de la interfaz de parada de emergencia/jog (E-STOP/JOG connector) |
+| ⑤ | Interruptor de arranque (Boot-up switch) |
+| ⑥ | LCD |
+| ⑦ | Conector USB/LAN (USB/LAN connector) |
+| ⑧ | Puerto de E/S (I/O port) |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/control_box_items/dc_control_box_cb09
+1.4.4 Caja de control de CC (CB09)
+
+# Caja de control de CC (CB09)
+
+     [Figura]
+
+| No. | Nombre |
+| ① | Interruptor de alimentación principal de CC (Miniature circuit breakers) |
+| ② | Conector de alimentación de entrada de CC (DC power input) |
+| ③ | Conector entre el robot y la caja de control (Robot arm connector: 10pin) |
+| ④ | Conector de la interfaz de parada de emergencia/jog (E-STOP/JOG connector) |
+| ⑤ | Interruptor de arranque (Boot-up switch) |
+| ⑥ | LCD |
+| ⑦ | Conector USB/LAN (USB/LAN connector) |
+| ⑧ | Puerto de E/S (I/O port) |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/tablet_pc
+1.5 Tablet PC (opcional)
+
+# Tablet PC (opcional)
+
+La tablet PC se muestra a continuación. Es un elemento opcional, por lo que no se incluye de serie.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/tablet_pc_items/for_control_box
+1.5.1 Para la caja de control
+
+# Para la caja de control
+
+[Figura]
+
+- Si no se elige la opción de tablet PC, se proporciona una aplicación específica para accionar, manejar y enseñar el brazo robótico (puede descargarse desde el sitio web de la empresa).
+- Para utilizar la tablet con nuestros productos, es necesario configurarla. Consulte el apéndice (Appendix).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/operating_range
+1.6 Rango de movimiento del robot
+
+# Rango de movimiento del robot
+
+El brazo robótico RB consta de 6 ejes. El rango de movimiento del eje de cada articulación es el siguiente.
+
+     [Figura]
+
+| Joint | Rango de movimiento |
+| J0 | ± 360° |
+| J1 | ± 360° |
+| J2 | ± 165°/ ± 150° |
+| J3 | ± 360° |
+| J4 | ± 360° |
+| J5 | ± 360° |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_workarea
+1.7 Área de trabajo del robot
+
+# Área de trabajo del robot
+
+El radio en el que puede girar el brazo robótico con su máxima extensión es el siguiente:
+
+- RB5-850E Series: 927.7mm
+- RB10-1300E Series: 1300mm
+- RB3-1200E Series: 1200mm
+- RB16-900E Series: 900mm
+- RB3-730ES Series: 730mm
+- RB6-920ES Series: 920mm
+- RB20-1900ES Series: 1900mm
+- RB1-500ES Series: 500mm
+- RB6-1700E Series: 1700mm
+- RB30-1400ES Series: 1400mm
+- RB20-1800E Series: 1800mm
+- RB35-2100E Series: 2100mm
+
+La zona situada justo debajo o justo encima de la base del robot (área A de la figura siguiente y sus alrededores) es un área de trabajo restringida.
+
+Los movimientos que utilizan el sistema de coordenadas de las articulaciones (p. ej., Move J) no presentan problemas, pero los que utilizan el sistema de coordenadas inercial (p. ej., Move L) tienen limitado el paso por esta zona.
+
+Se trata de una zona de singularidad mecánica (singular area); al desplazarse por ella con el sistema de coordenadas inercial, las articulaciones pueden alcanzar velocidades elevadas o el robot puede detenerse.
+
+[Figura]
+
+A. Zona de singularidad (Singular point): zona en la que se restringe el movimiento en el sistema de coordenadas cartesianas
+
+B. Área de trabajo en la que puede funcionar el robot colaborativo
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm_max_payload
+1.8 Carga útil máxima del brazo robótico
+
+# Carga útil máxima del brazo robótico
+
+La carga útil (payload) del brazo robótico varía según la distancia entre la brida de herramienta y el centro de gravedad de la carga. La carga útil para cada distancia es la siguiente.
+
+[Figura]
+
+[Figura: Gráfico de carga útil según la distancia de RB20-1900ES Series]
+[Figura: Gráfico de carga útil según la distancia de RB1-500ES Series]
+[Figura: Gráfico de carga útil según la distancia de RB6-1700E Series]
+[Figura: Gráfico de carga útil según la distancia de RB30-1400ES Series]
+[Figura: Gráfico de carga útil según la distancia de RB20-1800E Series]
+[Figura: Gráfico de carga útil según la distancia de RB35-2100E Series]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/dh_parameters
+1.9 Parámetros D.H.
+
+# Parámetros D.H. v1.1
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/dh_parameters_items/denavit_hartenberg_dh_parameters
+1.9.1 Parámetros Denavit-Hartenberg (DH)
+
+# Parámetros Denavit-Hartenberg (DH)
+
+## 1. Parámetros D-H estándar
+
+[Figura]
+
+- Rotación 𝜃𝑖 alrededor del eje 𝑧𝑖−1
+- Traslación 𝑑𝑖 a lo largo del eje 𝑧𝑖−1
+- Traslación 𝑎𝑖 a lo largo del eje 𝑥𝑖−1
+- Rotación 𝛼𝑖 alrededor del eje 𝑥𝑖−1
+
+     [Figura]
+
+|  | d1 | d2 | d3 | d4 | d5 | d6 | a1 | a2 |
+| RB5-850 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 425.0 | 392.0 |
+| RB3-1200 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 566.9 | 522.4 |
+| RB10-1300 | 197.0 | 187.5 | 148.4 | 117.15 | 117.15 | 115.3 | 612.7 | 570.15 |
+
+     [Figura]
+
+| Standard(Spong) |
+| eslabón i | θi | di | ai | αi |
+| L1 | θ1 | d1 | 0 | -90 |
+| L2 | θ2 - 90 | -d2 | 0 | 0 |
+| L3 | 0 | 0 | a1 | 0 |
+| L4 | θ3 | d3 | 0 | 0 |
+| L5 | 0 | 0 | a2 | 0 |
+| L6 | θ4 + 90 | -d4 | 0 | 0 |
+| L7 | 0 | 0 | 0 | 90 |
+| L8 | θ5 | d5 | 0 | -90 |
+| L9 | θ6 | -d6 | 0 | 90 |
+
+## 2. Parámetros D-H modificados
+
+[Figura]
+
+- Rotación 𝛼𝑖−1 alrededor del eje 𝑥𝑖−1
+- Traslación 𝑎𝑖−1 a lo largo del eje 𝑥𝑖−1
+- Rotación 𝜃𝑖 alrededor del eje 𝑧𝑖
+- Traslación 𝑑𝑖 a lo largo del eje 𝑧𝑖
+
+     [Figura]
+
+|  | d1 | d2 | d3 | d4 | d5 | d6 | a1 | a2 |
+| RB5-850 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 425.0 | 392.0 |
+| RB3-1200 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 566.9 | 522.4 |
+| RB10-1300 | 197.0 | 187.5 | 148.4 | 117.15 | 117.15 | 115.3 | 612.7 | 570.15 |
+
+     [Figura]
+
+| Modified(Craig) |
+| eslabón i | θi | di | a(i-1) | α(i-1) |
+| L1 | θ1 | d1 | 0 | 0 |
+| L2 | 0 | 0 | 0 | -90 |
+| L3 | θ2 - 90 | -d2 | 0 | 0 |
+| L4 | 0 | 0 | a1 | 0 |
+| L5 | θ3 | d3 | 0 | 0 |
+| L6 | 0 | 0 | a2 | 0 |
+| L7 | θ4 + 90 | -d4 | 0 | 0 |
+| L8 | θ5 | d5 | 0 | 90 |
+| L9 | θ6 | -d6 | 0 | -90 |
+| L10 | 0 | 0 | 0 | 90 |
+
+## 3. Parámetros D-H estándar para el tipo S-pipe
+
+[Figura]
+
+- Rotación 𝜃𝑖 alrededor del eje 𝑧𝑖−1
+- Traslación 𝑑𝑖 a lo largo del eje 𝑧𝑖−1
+- Traslación 𝑎𝑖 a lo largo del eje 𝑥𝑖−1
+- Rotación 𝛼𝑖 alrededor del eje 𝑥𝑖−1
+
+[Figura]
+
+     [Figura]
+
+| Standard(Spong) |
+| eslabón i | θi | di | ai | αi |
+| L1 | θ1 | d1 | 0 | -90 |
+| L2 | θ2 - 90 | -d2 | 0 | 0 |
+| L3 | 0 | 0 | a1 | 0 |
+| L4 | θ3 + 90 | d3 | 0 | 0 |
+| L5 | 0 | 0 | 0 | 90 |
+| L6 | θ4 | d4 | 0 | -90 |
+| L7 | 0 | -d5 | 0 | 0 |
+| L8 | θ5 | d6 | 0 | 90 |
+| L9 | θ6 | d7 | 0 | 0 |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/analytic_inverse_kinematics
+1.10 Cinemática inversa analítica
+
+# Cinemática inversa analítica v1.1
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/analytic_inverse_kinematics_items/analytic_inverse_kinematics
+1.10.1 Cinemática inversa analítica
+
+# Cinemática inversa analítica
+
+La cinemática inversa que se describe en este documento técnico utiliza un método analítico y se calcula a partir de los parámetros DH estándar.
+
+## 1. Parámetros D-H estándar
+
+[Figura]
+
+- Rotación 𝜃𝑖 alrededor del eje 𝑧𝑖−1
+- Traslación 𝑑𝑖 a lo largo del eje 𝑧𝑖−1
+- Traslación 𝑎𝑖 a lo largo del eje 𝑥𝑖−1
+- Rotación 𝛼𝑖 alrededor del eje 𝑥𝑖−1
+
+     [Figura]
+
+|  | d1 | d2 | d3 | d4 | d5 | d6 | a1 | a2 |
+| RB5-850 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 425.0 | 392.0 |
+| RB3-1200 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 566.9 | 522.4 |
+| RB10-1300 | 197.0 | 187.5 | 148.4 | 117.15 | 117.15 | 115.3 | 612.7 | 570.15 |
+
+     [Figura]
+
+| Standard(Spong) |
+| eslabón i | θi | di | ai | αi |
+| L1 | θ1 | d1 | 0 | -90 |
+| L2 | θ2 - 90 | -d2 | 0 | 0 |
+| L3 | 0 | 0 | a1 | 0 |
+| L4 | θ3 | d3 | 0 | 0 |
+| L5 | 0 | 0 | a2 | 0 |
+| L6 | θ4 + 90 | -d4 | 0 | 0 |
+| L7 | 0 | 0 | 0 | 90 |
+| L8 | θ5 | d5 | 0 | -90 |
+| L9 | θ6 | -d6 | 0 | 90 |
+
+[Figura]
+[Figura]
+
+[Figura]
+[Figura]
+
+[Figura]
+[Figura]
+[Figura]
+
+[Figura]
+[Figura]
+
+Dado que los sistemas de coordenadas 5 y 6 difieren en 90 grados,
+
+[Figura]
+
+```MATLAB
+% -------------------------------------------------
+% Rainbow Robotics
+% Analytic Inverse Kinematics Example Code (based on Octave)
+% All Right Reserved.
+% -------------------------------------------------
+
+clc; clear all; close all;
+% -------------------------------------------------
+D2R = pi/180.;
+R2D = 180./pi;
+% -------------------------------------------------
+disp('---------------------------------');
+disp('Input Cartesian Value (mm & deg)');
+disp('---------------------------------');
+% Rainbow Robotics use ZYX euler notation
+% Z -> Y' -> X''
+input_x = -156.76
+input_y = -155.15
+input_z = 814.96
+input_rx = -43.47
+input_ry = 80.56
+input_rz = -60.88
+% -------------------------------------------------
+x = input_x;
+y = input_y;
+z = input_z;
+rx = input_rx*D2R;
+ry = input_ry*D2R;
+rz = input_rz*D2R;
+% -------------------------------------------------
+% Link Length parameter (RB5-850)
+d1 = 169.2;
+d2 = 148.4;
+d3 = 148.4;
+d4 = 110.7;
+d5 = 110.7;
+d6 = 96.7;
+
+a1 = 425.0;
+a2 = 392.0;
+% -------------------------------------------------
+Rz = [cos(rz) -sin(rz) 0;
+      sin(rz) cos(rz) 0;
+      0 0 1;];
+
+Ry = [cos(ry) 0 sin(ry);
+      0 1 0;
+      -sin(ry) 0 cos(ry);];
+
+Rx = [1 0 0;
+      0 cos(rx) -sin(rx);
+      0 sin(rx) cos(rx);];
+
+R = Rz * Ry * Rx;
+% -------------------------------------------------
+
+Y06 = R(:, 2);
+P06 = [x;y;z];
+
+P05 = P06 + d6*Y06;
+
+th1 = atan2(P05(2), P05(1)) - acos(d4/sqrt(P05(2)^2 + P05(1)^2))+0.5*pi;
+th5 = +acos((sin(th1)*P06(1)-cos(th1)*P06(2)-d4)/d6);
+th6 = atan2(-(-sin(th1)*R(1,1)+cos(th1)*R(2,1))/sin(th5), (-sin(th1)*R(1,3)+cos(th1)*R(2,3))/sin(th5))+0.5*pi;
+
+A01 = [cos(th1) -cos(-pi*0.5)*sin(th1) sin(-pi*0.5)*sin(th1) 0;
+       sin(th1) cos(-pi*0.5)*cos(th1) -sin(-pi*0.5)*cos(th1) 0;
+       0 sin(-pi*0.5) cos(-pi*0.5) d1;
+       0 0 0 1];
+
+A67 = [cos(0) -cos(pi*0.5)*sin(0) sin(pi*0.5)*sin(0) 0;
+       sin(0) cos(pi*0.5)*cos(0) -sin(pi*0.5)*cos(0) 0;
+       0 sin(pi*0.5) cos(pi*0.5) 0;
+       0 0 0 1];
+
+A78 = [cos(th5) -cos(-pi*0.5)*sin(th5) sin(-pi*0.5)*sin(th5) 0;
+       sin(th5) cos(-pi*0.5)*cos(th5) -sin(-pi*0.5)*cos(th5) 0;
+       0 sin(-pi*0.5) cos(-pi*0.5) d5;
+       0 0 0 1];
+
+A89 = [cos(th6) -cos(pi*0.5)*sin(th6) sin(pi*0.5)*sin(th6) 0;
+       sin(th6) cos(pi*0.5)*cos(th6) -sin(pi*0.5)*cos(th6) 0;
+       0 sin(pi*0.5) cos(pi*0.5) -d6;
+       0 0 0 1];
+
+A17 = inv(A01)*[R P06;0 0 0 1]*inv(A89)*inv(A78)*inv(A67);
+
+P14 = [A17(1,4);
+       A17(2,4);
+       A17(3,4)];
+
+th3 = +acos((P14(1)^2+P14(2)^2-a1^2-a2^2)/(2*a1*a2));
+th2 = atan2(P14(1), -P14(2))-asin(a2*sin(th3)/sqrt(P14(1)^2+P14(2)^2));
+
+A12 = [cos(th2-pi*0.5) -cos(0)*sin(th2-pi*0.5) sin(0)*sin(th2-pi*0.5) 0;
+       sin(th2-pi*0.5) cos(0)*cos(th2-pi*0.5) -sin(0)*cos(th2-pi*0.5) 0;
+       0 sin(0) cos(0) -d2;
+       0 0 0 1];
+
+A23 = [cos(0) -cos(0)*sin(0) sin(0)*sin(0) a1*cos(0);
+       sin(0) cos(0)*cos(0) -sin(0)*cos(0) a1*sin(0);
+       0 sin(0) cos(0) 0;
+       0 0 0 1];
+
+A34 = [cos(th3) -cos(0)*sin(th3) sin(0)*sin(th3) 0;
+       sin(th3) cos(0)*cos(th3) -sin(0)*cos(th3) 0;
+       0 sin(0) cos(0) d3;
+       0 0 0 1];
+
+A45 = [cos(0) -cos(0)*sin(0) sin(0)*sin(0) a2*cos(0);
+       sin(0) cos(0)*cos(0) -sin(0)*cos(0) a2*sin(0);
+       0 sin(0) cos(0) 0;
+       0 0 0 1];
+
+A56_cal = inv(A45)*inv(A34)*inv(A23)*inv(A12)*inv(A01)*[R P06;0 0 0 1]*inv(A89)*inv(A78)*inv(A67);
+
+th4 = atan2(A56_cal(2,1), A56_cal(1,1))-0.5*pi;
+% -------------------------------------------------
+disp('---------------------------------');
+disp('Inverse Kinematics Result (deg)');
+disp('---------------------------------');
+th1 = th1 * R2D
+th2 = th2 * R2D
+th3 = th3 * R2D
+th4 = th4 * R2D
+th5 = th5 * R2D
+th6 = th6 * R2D
+```

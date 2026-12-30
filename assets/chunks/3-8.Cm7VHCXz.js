@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/manual/common/product_introduction/3-4.png",c="/rb_cobot_docs/manual/common/product_introduction/3-5.png",t="/rb_cobot_docs/manual/common/product_introduction/3-6.png",n="/rb_cobot_docs/manual/common/product_introduction/3-7.png",_="/rb_cobot_docs/manual/common/product_introduction/3-8.png";export{o as _,c as a,t as b,n as c,_ as d};

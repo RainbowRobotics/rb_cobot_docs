@@ -1,0 +1,363 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Códigos de mensajes generales (M)
+
+# Códigos de mensajes generales (M)
+
+| M0 | Se ha detectado un corte de alimentación. ¡Vuelva a inicializar el robot! |
+| M1 | ¡Movimiento demasiado rápido para el seguimiento del transportador! |
+| M2 | No se cumplen las condiciones para la alineación automática de la orientación del TCP. |
+| M3 | El programa se ha detenido por la detección de una colisión. |
+| M4 | Fallo en el cálculo de la trayectoria de Weaving (tipo: AMP) |
+| M5 | Fallo en el cálculo de la trayectoria de Weaving (tipo: VEL) |
+| M6 | Fallo en el cálculo de la trayectoria de Weaving (tipo: TPA) |
+| M7 | Fallo en el cálculo de la trayectoria de Weaving (tipo: DRG) |
+| M8 | Fallo en el cálculo de la trayectoria de Weaving (tipo: OFF) |
+| M9 | Fallo en el cálculo de la trayectoria de Weaving (tipo: SCA) |
+| M10 | Fallo en el cálculo de la trayectoria de Weaving (tipo: UND) |
+| M11 | Error de configuración de Weaving: no se puede ejecutar este comando. |
+| M12 | Error de configuración de Weaving: fuera de rango (amplitud) |
+| M13 | Error de configuración de Weaving: fuera de rango (velocidad) |
+| M14 | Error de configuración de Weaving: fuera de rango (tiempo) |
+| M15 | Error de configuración de Weaving: fuera de rango (tasa de distorsión) |
+| M16 | Error de configuración de Weaving: los puntos configurados están demasiado próximos. |
+| M17 | El freno está abierto. ¡Compruebe que la articulación seleccionada esté liberada! |
+| M18 | La articulación seleccionada se ha inicializado. ¡Reinicie todo el sistema! |
+| M19 | Fallo al obtener la información del botón de jog (índice fuera de rango) |
+| M20 | Fallo al configurar la información del botón de jog (fuera de rango) |
+| M21 | El recuento interno de Pattern supera el límite. |
+| M22 | Los archivos de la caja de control se han copiado en (TabletStorage/Android/data/com.rainbow.cobot/files/CopyFrom_ControlBox) |
+| M23 | Fallo de la actualización del software (tipo 1). Compruebe que la aplicación de UI sea la versión completa. Inténtelo de nuevo. |
+| M24 | Fallo de la actualización del software (tipo 2). Fallo al copiar los archivos internos. Inténtelo de nuevo. |
+| M25 | Fallo de la actualización del software (tipo 3). Fallo en la comprobación del sistema de archivos. Inténtelo de nuevo. |
+| M26 | ¡¡¡Actualización del software correcta!!! El sistema se reiniciará automáticamente. Espere... |
+| M27 | El movimiento guardado que se ha llamado no existe. |
+| M28 | Error de sintaxis: Recorded Path Run. |
+| M29 | La opción de Orientation seleccionada no es compatible. |
+| M30 | Error de Move JB: no se puede ejecutar el comando. |
+| M31 | Error de Move JB: número de puntos insuficiente. |
+| M32 | Error de Move JB: límite de articulación superado. |
+| M33 | Error de Move JB: no se puede ajustar Set-Offset. |
+| M34 | Error de Move JB: la aceleración configurada es demasiado baja. |
+| M35 | Error de Move JB: N/D |
+| M36 | Error de Move JB: N/D |
+| M37 | Error de Move JB: N/D |
+| M38 | El joystick está conectado. |
+| M39 | ¡¡El joystick no está conectado!! |
+| M40 | ¡¡¡Contraseña incorrecta!!! |
+| M41 | Se han inicializado todos los ajustes. Reinicie todo el sistema. |
+| M42 | ¡Guardado finalizado! |
+| M43 | Realice primero el procedimiento anterior. |
+| M44 | ¡¡¡Error de cálculo!!! |
+| M45 | No se puede ejecutar este comando. ¡Hay otro movimiento o programa en ejecución! |
+| M46 | ¡¡El robot está activado!! Desactive primero el robot. |
+| M47 | Se ha introducido un BNO (número de placa) incorrecto. |
+| M48 | Los parámetros introducidos están fuera de rango. |
+| M49 | ¡¡¡Tiempo de espera agotado en la lectura de datos CAN!!! |
+| M50 | ¡¡¡Número de Model-Key incorrecto!!! |
+| M51 | ¡¡¡Se han cambiado las ganancias de control!!! ¡¡¡¡Compruébelo de nuevo!!!! |
+| M52 | Se supera el número máximo de Threads admitidos. |
+| M53 | ¡¡¡Demasiados niveles de llamadas a Sub Program!!! |
+| M54 | ¡¡¡Demasiadas llamadas a Sub Program!!! |
+| M55 | El freno está abierto y se ha realizado la alineación DQ. Compruebe que el freno esté abierto y que DQ esté bien alineado. |
+| M56 | ¡¡DQ guardado!! Compruebe que DQ esté bien alineado. |
+| M57 | Puesta a cero del sensor de corriente finalizada :) |
+| M58 | Error de SMPS de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M59 | Error del interruptor de 48V de la caja de control. Compruebe que esté conectado el bloque de terminales del interruptor de 48V suministrado. |
+| M60 | Error del interruptor GP de la caja de control. Compruebe el conector de parada de protección (Din 16/17). |
+| M61 | Error de conmutación de alimentación de la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| M62 | Error de conmutación FET de la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| M63 | Compruebe el estado del interruptor EMG (EMO) o del interruptor Reset. |
+| M64 | Compruebe el estado de conexión del cable (entre el robot y la caja de control). |
+| M65 | Fallo en la comprobación de la conexión del controlador del motor del robot. |
+| M66 | Fallo en la comprobación de la conexión de la placa de la brida de herramienta (TFB). |
+| M67 | Tiempo de espera agotado de DAQ de la brida de herramienta. |
+| M68 | Error de SMPS 48 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M69 | Error de SMPS 24 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M70 | Error de SMPS 12 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M71 | Error de SMPS 5 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M72 | Error L2C de la caja de control. Compruebe el cable LAN entre el PC de control y la placa de interfaz de comunicación. |
+| M73 | Error de conexión de SafetyMCU en la caja de control. Póngase en contacto con el fabricante. |
+| M74 | Protección del controlador del motor del brazo robótico: error de comprobación de ID, tipo 101 |
+| M75 | Protección del controlador del motor del brazo robótico: error de comprobación de ID, tipo 102 |
+| M76 | Función no compatible. |
+| M77 | Función no compatible. Disponible después de actualizar el firmware. Póngase en contacto con el fabricante. |
+| M78 | Tiempo de espera agotado de los datos del telémetro láser. |
+| M79 | El puerto en el que desea utilizar la función de pulsos ya tiene asignada otra función especial. |
+| M80 | Se han guardado valores de configuración incorrectos. Póngase en contacto con el fabricante. |
+| M81 | Movimiento tras la detección de colisión: parada normal |
+| M82 | Movimiento tras la detección de colisión: parada con evasión |
+| M83 | Movimiento tras la detección de colisión: N/A |
+| M84 | Movimiento tras la detección de colisión: N/A |
+| M85 | Se ha cambiado la configuración de precisión de RB5. Reinicie todo el sistema. ¡¡¡Vuelva a crear todos los movimientos!!! |
+| M86 | AutoCOG: el sensor F/T externo no está montado. |
+| M87 | AutoCOG: se ha guardado la postura actual. |
+| M88 | AutoCOG: es necesario guardar más datos. |
+| M89 | AutoCOG: fallo de cálculo; el ángulo de montaje ha cambiado durante DAQ. |
+| M90 | AutoCOG: fallo de cálculo; el tipo de sensor ha cambiado durante DAQ. |
+| M91 | AutoCOG: N/A |
+| M92 | AutoCOG: N/A |
+| M93 | Robotiq FT: ¡¡¡vuelva a realizar la puesta a cero de este eje!!! |
+| M94 | Robotiq FT: OK; puesta a cero del eje seleccionado. |
+| M95 | Robotiq FT: se ha seleccionado FT300 como sensor F/T externo. Reinicie todo el sistema. |
+| M96 | Robotiq FT: N/A |
+| M97 | Robotiq FT: N/A |
+| M98 | Robotiq FT: N/A |
+| M99 | Conveyor: no se detectan datos del encoder. |
+| M100 | Conveyor: hay un problema en la configuración de la dirección (eje). |
+| M101 | Conveyor: N/A |
+| M102 | Conveyor: N/A |
+| M103 | Conveyor: N/A |
+| M104 | Conveyor: N/A |
+| M105 | Conveyor: N/A |
+| M106 | Estado EMS: postura sin solución / - En este punto no es posible calcular la cinemática inversa. / - Puede estar demasiado cerca de una singularidad o zona muerta. / - La velocidad/aceleración configurada puede ser excesiva. / - Es necesario volver a generar el movimiento para evitar esta situación. |
+| M107 | Estado EMS: error numérico de cinemática inversa / - Error de cálculo de la cinemática inversa durante un movimiento cartesiano. / - Puede estar demasiado cerca de una singularidad o zona muerta. / - La velocidad/aceleración configurada puede ser excesiva. / - Es necesario volver a generar el movimiento para evitar esta situación. |
+| M108 | Estado EMS: brazo estirado / - El movimiento cartesiano ha alcanzado el límite del espacio de trabajo accesible. / - Puede estar demasiado cerca de una singularidad o zona muerta. / - Es necesario volver a generar el movimiento para evitar esta situación. |
+| M109 | Estado EMS: límite de ángulo de articulación superado / - El ángulo de la articulación supera sus límites. |
+| M110 | Estado EMS: N/A |
+| M111 | Estado EMS: N/A |
+| M112 | Estado EMS: N/A |
+| M113 | Estado EMS: N/A |
+| M114 | Estado EMS: N/A |
+| M115 | Rainbow FT: el sensor HWSFT no está conectado. |
+| M116 | Rainbow FT: puesta a cero del sensor HWSFT finalizada. |
+| M117 | Rainbow FT: se ha seleccionado HWSFT como sensor F/T externo. Reinicie todo el sistema. |
+| M118 | Rainbow FT: N/A |
+| M119 | Rainbow FT: N/A |
+| M120 | Rainbow FT: N/A |
+| M121 | Motion Record: grabación finalizada. Pulse el botón Save si desea guardarla. |
+| M122 | Motion Record: archivo guardado :) |
+| M123 | Motion Record: introduzca el nombre del archivo. |
+| M124 | Motion Record: se ha superado el tiempo máximo de grabación (100 s). |
+| M125 | Motion Record: inicio de la grabación. |
+| M126 | Motion Record: N/A |
+| M127 | Motion Record: N/A |
+| M128 | El TCP del robot ha llegado a esa posición. |
+| M129 | Los ángulos de las articulaciones del robot han llegado a esa posición. |
+| M130 | ¡¡Cadena demasiado larga!! |
+| M131 | ¡¡Cadena de monitorización demasiado larga!! |
+| M132 | ¡¡No hay ningún dispositivo de comunicación serie!! |
+| M133 | ¡¡Fallo al obtener los ángulos de inicio!! [NO FILE] |
+| M134 | ¡¡Fallo al obtener los ángulos de inicio!! [WRONG SIZE] |
+| M135 | ¡¡Fallo al obtener los ángulos de inicio!! [WRONG FORMAT] |
+| M136 | ¡¡Fallo al obtener los ángulos de inicio!! [CRASHED] |
+| M137 | ¡¡Fallo al obtener los ángulos de inicio!! [N/A] |
+| M138 | ¡¡Fallo al obtener los ángulos de inicio!! [N/A] |
+| M139 | ¡¡¡¡Se ha restablecido el punto cero fino de la articulación seleccionada!!!! Apague y vuelva a encender la alimentación para aplicar el nuevo ángulo. |
+| M140 | Fallo del punto cero fino: no se cumplen las condiciones. |
+| M141 | El número de parámetros de la función es incorrecto. |
+| M142 | Force Control: se ha superado el límite del valor de seguimiento. |
+| M143 | Force Control: se ha superado el límite de velocidad. |
+| M144 | Force Control: no se detecta el sensor. |
+| M145 | Force Control: selección de sensor incorrecta. |
+| M146 | Force Control: selección de sistema de coordenadas incorrecta. |
+| M147 | Force Control: este modo no puede ejecutarse en un punto singular. |
+| M148 | Force Control: N/A |
+| M149 | Force Control: N/A |
+| M150 | Este comando no puede utilizarse si están configuradas tanto la soldadora analógica como la digital. |
+| M151 | Guiado manual: no se puede ejecutar esta función. |
+| M152 | Arc: tiempo de espera agotado al comprobar la señal de entrada. |
+| M153 | Arc: el valor introducido supera el límite definido en Setup/Device. |
+| M154 | Arc: la soldadora analógica no está configurada en Setup/Device. |
+| M155 | Arc: parámetro de tiempo incorrecto. |
+| M156 | Arc: aparece un código de fallo de inicialización en el generador de tensión (DAC) de la caja de control. |
+| M157 | No se puede asignar el mismo número de puerto al avance y al retroceso del hilo. |
+| M158 | No está configurado el puerto de señal del comando de control del hilo seleccionado. |
+| M159 | Robotous FT: se ha seleccionado RFT806A como sensor F/T externo. Reinicie todo el sistema. |
+| M160 | Compruebe que el sensor F/T seleccionado esté conectado. |
+| M161 | AutoTCP: cálculo finalizado. ¡Compruebe los valores calculados! |
+| M162 | AutoTCP: ¡fallo al calcular el TCP! Compruebe lo siguiente: ninguna de las 4 posturas configuradas debe repetirse y ninguna debe estar cerca de una singularidad o zona muerta. |
+| M163 | Fallo al cambiar la información del TCP: se han llamado varios cambios de TCP al mismo tiempo. Compruebe la estructura del programa. |
+| M164 | Fallo al cambiar la información del TCP: se ha llamado un cambio de TCP durante el movimiento. Compruebe la estructura del programa. |
+| M165 | Fallo al cambiar la información del TCP: no hay datos coincidentes en Tool-List. |
+| M166 | Fallo al cambiar la información del TCP: se ha introducido una carga útil (masa) excesiva. |
+| M167 | Fallo al cambiar la información del TCP: algún parámetro introducido está fuera de rango. |
+| M168 | Bit Combination: se ha introducido un número de puerto no disponible. |
+| M169 | Bit Combination: el número del puerto final no debe ser menor que el del puerto inicial. |
+| M170 | Bit Combination: el valor de destino debe ser un número positivo (o cero). |
+| M171 | Bit Combination: el valor supera el rango posible para la combinación de puertos. |
+| M172 | Bit Combination: uno o más puertos del rango ya están configurados con funciones especiales. |
+| M173 | Signal Toggle: se ha introducido un comando incorrecto. |
+| M174 | Signal Toggle: uno o más de los puertos seleccionados ya están configurados con funciones especiales. |
+| M175 | Unit Pulse: se ha introducido un número de puerto no disponible. |
+| M176 | Unit Pulse: uno o más de los puertos seleccionados ya están configurados con funciones especiales. |
+| M177 | Unit Pulse: se ha introducido un comando incorrecto. |
+| M178 | Unit Pulse: el parámetro de tiempo debe estar en el rango de 0~2 segundos. |
+| M179 | La longitud del nombre/cadena supera el rango admitido o es demasiado corta. |
+| M180 | El nombre/cadena contiene caracteres especiales o espacios no permitidos. |
+| M181 | Este ajuste no puede cambiarse mientras el programa/robot está en funcionamiento. |
+| M182 | Error de comunicación: la comunicación interna del robot o el controlador del motor pueden estar dañados. |
+| M183 | Error de comunicación: compruebe la conexión de la placa de ampliación de E/S. |
+| M184 | No se puede obtener la información del archivo de proyecto cargado. |
+| M185 | Se ha detenido la reproducción del programa. / - El programa cargado actualmente en la caja de control es demasiado corto. / - Compruebe que el programa deseado esté cargado correctamente en la caja de control. |
+| M186 | ¡Fallo al cambiar entre los modos Real y Simulation! / - No se puede cambiar el modo de funcionamiento. Compruebe el estado de funcionamiento del sistema. / - 'Real Mode' solo está disponible cuando el brazo robótico está activado. |
+| M187 | No se ha podido cargar el programa mediante la entrada digital. Ahora no es posible la carga (robot en movimiento, programa en ejecución, etc.). |
+| M188 | El programa se ha cargado en la caja de control mediante la entrada digital. Es posible que no coincida con el programa cargado en la UI de la tablet. |
+| M189 | ¡No se cumple la restricción de tiempo del movimiento! El movimiento deseado no puede realizarse en el tiempo configurado. Aumente el tiempo o la velocidad/aceleración. |
+| M190 | Esta función es una versión beta. Actualmente no está disponible. |
+| M191 | ¡¡¡Se ha restablecido el valor MU-offset de la articulación seleccionada!!! Es necesario reiniciar todo el sistema para activar el brazo robótico. |
+| M192 | Touch Sensing: la velocidad de búsqueda configurada es demasiado alta. |
+| M193 | Touch Sensing: la aceleración de búsqueda configurada es demasiado baja. |
+| M194 | Touch Sensing: la distancia de búsqueda configurada es demasiado corta o larga. |
+| M195 | Touch Sensing: algunos de los puntos configurados están demasiado próximos. |
+| M196 | Touch Sensing: compruebe la configuración del punto exterior/perpendicular. |
+| M197 | Touch Sensing: hay otro movimiento o programa en ejecución. |
+| M198 | Touch Sensing: la búsqueda debe comenzar en la posición de inicio de búsqueda. |
+| M199 | Touch Sensing: se ha detectado la señal del sensor. Obtenga la información de la postura actual con 'Get'. |
+| M200 | Touch Sensing: no se ha detectado la señal del sensor durante la búsqueda. |
+| M201 | Touch Sensing: para utilizar esta función, primero debe realizarse 'Touch-sensing configuration'. |
+| M202 | Touch Sensing: para utilizar esta función, primero debe realizarse 'Touch-sensing configuration & Search'. |
+| M203 | Touch Sensing: se ha detectado un desplazamiento del objeto mayor que el rango especificado. |
+| M204 | Modo de guiado manual: esta función solo está disponible en el modo Real Robot. |
+| M205 | Modo de guiado manual: esta función es para la ejecución de programas. No está disponible en el estado actual. |
+| M206 | Modo de guiado manual: actualmente no está disponible. (El brazo robótico no está activado o está ejecutando otro comando) |
+| M207 | Modo de guiado manual: esta función (reanudar o detener) no puede ejecutarse antes de salir del modo de guiado manual. |
+| M208 | Se han llamado funciones que no pueden utilizarse en la sección Thread (programa en paralelo). |
+| M209 | G code: el número de sistema de coordenadas del usuario seleccionado está fuera de rango. |
+| M210 | G code: el valor de velocidad introducido supera el máximo. |
+| M211 | G code: el tipo de plano inicial seleccionado está fuera de rango. |
+| M212 | G code: el formato de archivo seleccionado no es compatible. |
+| M213 | G code: esta función no puede ejecutarse si no hay un programa en ejecución. |
+| M214 | G code: hay otro movimiento o comando en ejecución. |
+| M215 | G code: el archivo de código introducido no existe. |
+| M216 | G code: el número de líneas (bloques) es menor o igual que cero. |
+| M217 | G code: los valores de offset introducidos están fuera de rango. |
+| M218 | G code: contiene un formato de G code no compatible. |
+| M219 | G code: hay una parte de instrucción (Chunk) no compatible. |
+| M220 | G code: hay un problema al ejecutar el movimiento del robot. Es posible que contenga sintaxis no compatible. |
+| M221 | G code: Dummy |
+| M222 | Safety Parameter: guardado finalizado. ¡¡Compruebe de nuevo estos parámetros!! |
+| M223 | Safety Parameter: ¡¡fallo al guardar!! ¡¡¡Ha fallado la comprobación cruzada con la placa SF!!! |
+| M224 | Safety Parameter: ¡¡fallo al guardar!! Algún parámetro introducido está fuera de rango. |
+| M225 | Safety Parameter: los parámetros guardados se han actualizado en la UI. |
+| M226 | Digital Welding: no se ha seleccionado la soldadora. Selecciónela en el menú Setup. |
+| M227 | Digital Welding: la información de la soldadora en Setup y en el comando no coincide. |
+| M228 | Digital Welding: no se ha realizado la sincronización entre la soldadora y la caja de control del robot. |
+| M229 | Digital Welding: ¡¡¡tiempo de espera agotado de la señal de generación de arco!!! |
+| M230 | Digital Welding: no se ha recibido la señal Power ready. |
+| M231 | Digital Welding: no se ha recibido la señal Machine ready. |
+| M232 | Digital Welding: se recibe una señal de error de la soldadora. |
+| M233 | Digital Welding: no se puede comprobar el modo touch sensing de la soldadora. |
+| M234 | ¡¡Hay otro movimiento o comando de programa en ejecución!! No se puede ejecutar esta función. |
+| M235 | La opción No-arc no puede cambiarse durante la ejecución del programa ni mientras el robot está en movimiento. Puede cambiarse en estado de parada o pausa. |
+| M236 | Safety Wall: el número de plano está fuera de rango. |
+| M237 | Safety Wall: el parámetro de opción está fuera de rango. |
+| M238 | Safety Wall: el vector normal configurado es demasiado pequeño; no se puede crear el plano. |
+| M239 | Safety Wall: los puntos configurados están demasiado próximos; no se puede crear el plano. |
+| M240 | Safety Wall: ¡configuración finalizada! |
+| M241 | Extended Axis: no está configurada la información del motor seleccionado. |
+| M242 | Extended Axis: no se reciben datos del motor seleccionado. |
+| M243 | Extended Axis: se ha enviado un nuevo comando de movimiento a un motor que todavía está en marcha. |
+| M244 | Extended Axis: el valor de velocidad o aceleración es demasiado bajo. |
+| M245 | Extended Axis: el valor de velocidad o aceleración supera el máximo. |
+| M246 | Extended Axis: el valor de la posición de destino supera el máximo. |
+| M247 | Extended Axis: configuración guardada. |
+| M248 | Music Interface: el archivo multimedia introducido no está cargado en el sistema. |
+| M249 | Music Interface: se ha seleccionado un formato de archivo incorrecto. |
+| M250 | Music Interface: parámetros de configuración incorrectos. |
+| M251 | Music Interface: parámetro de volumen incorrecto. |
+| M252 | Hoy es día festivo. Que tenga un buen día. |
+| M253 | Compruebe si los interruptores Safety están abiertos o cerrados. |
+| M254 | Compruebe si el interruptor Safety EMS 1 está abierto o cerrado. |
+| M255 | Compruebe si el interruptor Safety EMS 2 está abierto o cerrado. |
+| M256 | Compruebe si el interruptor Safety PRS está abierto o cerrado. |
+| M257 | Compruebe si el interruptor Safety HSS está abierto o cerrado. |
+| M258 | Compruebe si el interruptor Safety SSS está abierto o cerrado. |
+| M259 | Ya se está utilizando la función de guiado manual de emergencia. |
+| M260 | Otro proceso está realizando la activación del brazo robótico. |
+| M261 | Hay un historial de inicialización del ángulo de una articulación. Es necesario reiniciar todo el sistema. |
+| M262 | Se ha detectado un ID no identificado durante la comprobación de la comunicación de las articulaciones. Tipo 6 |
+| M263 | Se ha detectado un ID no identificado durante la comprobación de la comunicación de las articulaciones. Tipo 7 |
+| M264 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 0. |
+| M265 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 1. |
+| M266 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 2. |
+| M267 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 3. |
+| M268 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 4. |
+| M269 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 5. |
+| M270 | Ha fallado la comprobación de la comunicación de las articulaciones. |
+| M271 | Ha fallado la comprobación de la comunicación de la brida de herramienta. |
+| M272 | La articulación n.º 0 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M273 | La articulación n.º 1 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M274 | La articulación n.º 2 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M275 | La articulación n.º 3 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M276 | La articulación n.º 4 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M277 | La articulación n.º 5 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M278 | El encoder de la articulación solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M279 | Se recibe una señal inestable del encoder de la articulación. [NONI] |
+| M280 | El ángulo de la articulación 0 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M281 | El ángulo de la articulación 1 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M282 | El ángulo de la articulación 2 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M283 | El ángulo de la articulación 3 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M284 | El ángulo de la articulación 4 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M285 | El ángulo de la articulación 5 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M286 | El ángulo de la articulación 0 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M287 | El ángulo de la articulación 1 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M288 | El ángulo de la articulación 2 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M289 | El ángulo de la articulación 3 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M290 | El ángulo de la articulación 4 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M291 | El ángulo de la articulación 5 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M292 | El ángulo de la articulación está fuera del rango máximo de uso. Debe liberar manualmente los frenos y girar la articulación hasta situarla dentro del rango. |
+| M293 | Hay un problema con el ángulo del encoder de la articulación, el ángulo de instalación configurado o el sensor. Error de sincronización de ángulos. |
+| M294 | Hay un problema al recibir los valores de corrección de la calibración del brazo robótico. |
+| M295 | No mantenga pulsado el botón de guiado manual durante la preparación del brazo robótico. |
+| M296 | No se ha podido cambiar el modo del controlador del motor de la articulación. |
+| M297 | Guiado manual de emergencia preparado. El brazo robótico puede moverse en caso de emergencia pulsando el botón de guiado manual. Desconecte la alimentación después de utilizarlo. |
+| M298 | AutoTCP: ¡fallo al calcular el TCP! Compruebe lo siguiente: ninguna de las 8 posturas configuradas debe repetirse y ninguna de las ocho debe estar cerca de una singularidad o zona muerta. |
+| M299 | En la fuente de alimentación SMPS de la caja de control queda registro de una sobrecorriente o una tensión insuficiente. Es necesario reiniciar la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| M300 | ROS: se ha llamado al movimiento con un tamaño de trayectoria recibida igual a 0. |
+| M301 | ROS: el tamaño de la trayectoria recibida no coincide con el especificado en el comando de movimiento. |
+| M302 | ROS: el parámetro de tiempo debe recibirse siempre como un número positivo. |
+| M303 | ROS: el parámetro de tiempo debe aumentar en orden ascendente. |
+| M304 | ROS: el punto inicial de la trayectoria debe coincidir con la última posición del robot. |
+| M305 | Program Convert: ya se está realizando la misma operación. |
+| M306 | Program Convert: se ha introducido un número de opción incorrecto. |
+| M307 | Program Convert: esta función no puede llamarse mientras el robot está en movimiento. |
+| M308 | Program Convert: tiempo de espera agotado al confirmar la finalización del programa existente. |
+| M309 | Program Convert: tiempo de espera agotado al cargar un programa nuevo. |
+| M310 | Program Convert: ya se está ejecutando otra función LOAD. |
+| M311 | Program Convert: el programa llamado no existe en la caja de control o está dañado. |
+| M312 | Program Convert: el programa llamado existe en la caja de control, pero está dañado. |
+| M313 | Transmisión CAN: el ID, el DLC o el canal está fuera de rango. |
+| M314 | External Axis: se ha recibido un número de eje auxiliar incorrecto. |
+| M315 | External Axis: se necesita la información de al menos 4 puntos para calibrar el eje. |
+| M316 | External Axis: el eje del número seleccionado no está configurado. Compruebe la página Setup. |
+| M317 | External Axis: durante la calibración del eje, la información debe guardarse para el mismo eje. |
+| M318 | External Axis: entre los datos guardados para la calibración del eje hay datos duplicados o demasiado próximos. |
+| M319 | External Axis: se ha añadido información a la calibración del eje. |
+| M320 | External Axis: ha finalizado la calibración del eje seleccionado. |
+| M321 | External Axis: ha fallado la calibración del eje seleccionado. El error supera el rango permitido. |
+| M322 | External Axis: hay otro movimiento/programa en ejecución. |
+| M323 | External Axis: inicio de la calibración... |
+| M324 | La velocidad o aceleración del movimiento del robot está fuera del rango utilizable. |
+| M325 | La velocidad o aceleración del eje externo está fuera del rango utilizable. |
+| M326 | El valor de destino del eje externo está fuera del rango utilizable. |
+| M327 | En este punto no es posible realizar el cálculo matemático de la función offset o shift. |
+| M328 | No está configurado el programa que debe cargarse mediante la señal de entrada. |
+| M329 | El nombre de este proyecto (.wsl) no está guardado en la caja de control. |
+| M330 | El proyecto configurado contiene un error de sintaxis. |
+| M331 | La información del archivo llamado no existe en la caja de control. |
+| M332 | El formato de la fila del archivo CSV llamado no es compatible. |
+| M333 | La posición de la fila llamada está fuera de la longitud del archivo. |
+| M334 | La posición de la columna llamada está fuera de la longitud del archivo. |
+| M335 | No se ha podido obtener la información del índice de referencia. |
+| M336 | En la posición llamada hay información no numérica. |
+| M337 | El comando de atornillado (nutrunner) ejecutado anteriormente no ha finalizado. |
+| M338 | Tiempo de espera agotado al comprobar la finalización de la instrucción de atornillado (nutrunner). |
+| M339 | El Thread llamado no es un Event Thread. |
+| M340 | El Thread llamado está vacío. |
+| M341 | Se ha llamado a un Event Thread que todavía no ha terminado de ejecutar el comando. |
+| M342 | Esta función solo está disponible durante la reproducción del programa. |
+| M343 | Esta función no está disponible en el modo de conexión de la UI por TCP/IP. |
+| M344 | Error de protección de la articulación: error Big 0 |
+| M345 | Error de protección de la articulación: error Big 1 |
+| M346 | Error de protección de la articulación: error Big 2 |
+| M347 | Error de protección de la articulación: error Big 3 |
+| M348 | Error de protección de la articulación: error Big 4 |
+| M349 | Error de protección de la articulación: error Big 5 |
+| M350 | Error de protección de la articulación: error de entrada de comunicación 0 |
+| M351 | Error de protección de la articulación: error de entrada de comunicación 1 |
+| M352 | Error de protección de la articulación: error de entrada de comunicación 2 |
+| M353 | Error de protección de la articulación: error de entrada de comunicación 3 |
+| M354 | Error de protección de la articulación: error de entrada de comunicación 4 |
+| M355 | Error de protección de la articulación: error de entrada de comunicación 5 |
+| M356 | Error de protección de la articulación: error JAM del rotor del motor 0 |

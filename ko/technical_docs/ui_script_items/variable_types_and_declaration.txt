@@ -1,0 +1,221 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/variable_types_and_declaration
+
+# 변수 선언 및 기초
+
+레인보우 로보틱스의 UI Script 에서는 아래와 같은 형태의 데이터 형을 지원합니다.
+
+- **var** : 단일 숫자를 저장합니다.
+- **arr** : 배열을 저장합니다. (최대 길이 20 개)
+- **str** : 문자열을 저장합니다.
+- **point, pnt** : 자세 정보(x, y, z, Rx, Ry, Rz)를 저장합니다.
+- **joint, jnt** : 관절 정보(J0, J1, J2, J3, J4, J5)를 저장합니다.
+- **vec** : 숫자를 관리하는 벡터 입니다.
+
+(숫자 / 문자열 벡터는 **10장**을 별도 참고하세요.)
+
+변수 선언의 예시는 아래와 같습니다.
+
+## 1. var
+
+Example :
+
+```
+var my_val          # 초기화 없이 할당합니다
+var my_val = 1      # 초기화 하여 할당합니다
+```
+
+## 2. arr
+
+Example :
+
+```
+arr my_arr              # 초기화 없이 할당합니다
+arr my_arr = {1, 2, 3}  # 초기화 하여 할당합니다
+```
+
+## 3. str
+
+Example :
+
+```
+str my_str              # 초기화 없이 할당합니다
+str my_str = “Hello”    # 초기화 하여 할당합니다
+```
+
+## 4. point, pnt
+
+Example :
+
+```
+point my_point                                # 초기화 없이 할당합니다
+point my_point = {100, 200, 300, 90, 0, 90}   # 초기화 하여 할당합니다
+pnt my_point = {50, 100, 100, 90, 0, 0}
+```
+
+## 5. joint, jnt
+
+Example :
+
+```
+joint my_joint                          # 초기화 없이 할당합니다
+joint my_joint = {0, 0, 0, 90, 0, 0}    # 초기화 하여 할당합니다
+jnt my_joint = {30,0,0,90,0,0}
+```
+
+## 6. 약어
+
+본 문서에서 사용하는 약어는 아래와 같습니다.
+
+| 약어 | 의미 |
+| v | var 타입 변수 또는 상수를 지칭 |
+| a | arr 타입 변수를 지칭 |
+| s | str 타입 변수 또는 문자열을 지칭 |
+| P | point 타입 변수를 지칭 |
+| J | joint 타입 변수를 지칭 |
+
+## 7. point 타입과 joint 타입
+
+앞서 설명한 point 타입과 joint 타입은 임시 변수를 활용할 수 있습니다.
+
+- point 임시 변수 : pnt[x, y, z, Rx, Ry, Rz]
+- joint 임시 변수 : jnt[J0, J1, J2, J3, J4, J5]
+
+이러한 임시 변수는 별도의 이름 선언 없이 바로 사용할 수 있으며, 아래와 같이 활용될 수 있습니다.
+
+- **방법 1**은 별도의 변수를 선언하고, 함수에서 사용하는 구조입니다.
+- **방법 2**는 변수를 별도로 선언하지 않고, 임시 변수 기능을 활용하여 함수 호출 인자로 바로 넘겨주는 구조입니다.
+
+방법 1 :
+
+```
+jnt my_angle = {0,0,90,0,90,0}  # my_angle 이라는 joint 형 변수를 선언합니다.
+move_j(my_angle, 60, 80)        # my_angle 이라는 변수를 move_j 의 인자로 전달합니다.
+
+pnt my_point = {100, 200, 300, 90, 0, 0}  # my_point 이라는 point 형 변수를 선언합니다.
+move_l(my_point, 20, 5)                   # my_point 라는 변수를 move_l 의 인자로 전달합니다.
+```
+
+방법 2 :
+
+```
+move_j(jnt[0,0,90,0,90,0], 60, 80)       # 별도의 변수 선언 없이 바로 move_j 의 인자로 전달합니다.
+move_l(pnt[100,200,300,90,0,0], 60, 80)  # 별도의 변수 선언 없이 바로 move_l 의 인자로 전달합니다.
+```
+
+위의 예시는 move_j(J, v, v)와 move_l(P, v, v)를 활용한 예시이며, 해당 함수와 관련된 자세한 내용은 7.동작 함수에서 확인할 수 있습니다.
+
+## 8. UI Script 예시
+
+RB UI Script 는 아래와 같이 사용됩니다.
+
+예시 1. 단순 산술 연산
+
+```
+var a = 1                # a 라는 variable 선언, 초기값 1
+var b = 2                # b 라는 variable 선언, 초기값 2
+var c                    # c 라는 variable 선언
+c = a *b + 5 + sqrt(4)   # c 값이 9 가 대입됨.
+```
+
+예시 2. 기본 동작
+
+```
+joint target_angle = {0, 0, 90, 0, 90, 0}   # target_j 라는 joint 타입 변수 선언
+
+move_j(target_angle, 60, 80)                # move_j 로 이동, 속도/가속도 = 60/80
+target_angle[0] = target_angle[0] + 45      # 0 번축 각도 값, 기존 값 + 45
+move_j(target_angle, 60, 80)                # move_j 로 이동, 속도/가속도 = 60/80
+target_angle[0] = target_angle[0] + 45       # 0 번축 각도 값, 기본 값 + 45
+move_j(target_angle, 60, 80)                # move_j 로 이동, 속도/가속도 = 60/80
+
+move_j(jnt[0, 0, 0, 0, 0, 0], 60, 80)       # 모든 관절 0 도로 이동
+```
+
+예시 3. 문자열 함수
+
+```
+str my_text = “123.78”                  # my_text 라는 문자열 선언
+
+var result_1 = to_num_int(my_text)      # result_1 에는 123 이 저장
+var result_2 = to_num(my_text)          # result_2 에는 123.78 이 저장
+var result_3 = round( to_num(my_text) ) # result_3 에는 124 가 저장
+
+str my_text2 = “abc”                    # my_text2 라는 문자열 선언
+str my_text3 = my_text + my_text2       # my_text3 에는 “123.78abc”
+```
+
+## 9. 연산자
+
+아래와 같은 비교 연산자, 논리 연산자를 사용할 수 있습니다.
+
+### 9.1 비교 연산자
+
+1. A >= B
+- 좌변이 우변보다 같거나 크면 1 (True), 작으면 0 (False)
+2. A <= B
+- 우변이 좌변보다 같거나 크면 1 (True), 작으면 0 (False)
+3. A == B
+- 좌변과 우변이 같으면 1 (True), 다르면 0 (False)
+4. A != B
+- 좌변과 우변이 다르면 1 (True), 같으면 0 (False)
+
+### 9.2 논리 연산자
+
+A && B
+
+A and B
+
+A AND B
+
+A And B
+
+- 좌변과 우변이 모두 True 일 경우만 1 (True), 아니면 0 (False)
+
+A || B
+
+A or B
+
+A OR B
+
+A Or B
+
+- 좌변과 우변 중 하나라도 True 일 경우 1 (True), 두 값 모두 False 일 경우 0 (False)
+
+### 9.3 참과 거짓
+
+비교/논리 연산에서 사용되는 참과 거짓은 아래와 같은 값으로 대응됩니다.
+
+참 : True = TRUE = true = 1
+
+거짓 : False = FALSE = false = 0
+
+따라서 다음과 같은 예시 2개는 **같은 표현**이 됩니다.
+
+예 1.
+
+```
+if (SD_SOCK_IS_OPEN_0 == True){
+    // something to do
+}
+```
+
+예 2.
+
+```
+if (SD_SOCK_IS_OPEN_0 == 1){
+    // something to do
+}
+```
+
+## 10. 단위
+
+Rainbow Robotics 의 Script 문법에서는 아래와 같은 단위를 사용합니다.
+
+- 각도 : Degree (도)
+- 위치 : mm (미리미터, 0.001m)
+
+Rainbow Robotics 의 Script 문법 및 표기에서는 아래와 같은 회전 표기법을 사용합니다.
+
+- Z-Y’-X’’ Euler angle (Degree)
+
+[그림]

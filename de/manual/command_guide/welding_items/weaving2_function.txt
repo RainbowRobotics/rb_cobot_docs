@@ -1,0 +1,135 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/welding_items/weaving2_function
+
+# Funktion Weaving2 (Pendeln 2)
+
+[Abbildung]
+
+[Abbildung]
+
+Der Unterschied zwischen Weaving und Weaving2: Bei Weaving werden die zu verschweißenden Flächen als Referenzpunkte (Set Point) festgelegt. Weaving2 führt die Pendelbewegung auf Basis des TCP-Koordinatensystems aus.
+
+## 1. Einzelheiten
+
+### 1.1 Unterschied zwischen Weaving und Weaving2
+
+Weaving und Weaving2 unterscheiden sich in der Referenz, mit der die Pendelbahn erzeugt wird.
+
+- Weaving erzeugt die Pendelbahn mit der Oberfläche des Schweißobjekts als Referenzpunkt (Set Point).
+- Weaving2 erzeugt die Pendelbahn auf Basis des TCP-Koordinatensystems.
+
+Vor der Verwendung von Weaving2 muss der TCP daher korrekt eingestellt werden.
+
+### 1.2 Pendelbreite und Geschwindigkeit
+
+[Abbildung: L1, L2, Vel 1 und Vel 2 im Einstellungsfenster Weaving2]
+
+- **Trapezoidal**: Erzeugt eine trapezförmige Pendelbahn. (Wird am häufigsten für normale Schweißraupen verwendet.)
+- **L1(mm)**: Amplitude von der Pendelmittellinie nach oben. Je größer der Wert, desto breiter die Pendelbewegung.
+- **L2(mm)**: Amplitude von der Pendelmittellinie nach unten. Je größer der Wert, desto breiter die Pendelbewegung.
+Bei unterschiedlichen Werten für L1 und L2 entsteht eine asymmetrische Pendelbewegung.
+- **Vel 1(mm/s)**: Geschwindigkeit des Aufwärtsabschnitts. Je größer der Wert, desto höher die Pendelfrequenz.
+- **Vel 2(mm/s)**: Geschwindigkeit des Abwärtsabschnitts. Je größer der Wert, desto höher die Pendelfrequenz.
+Bei unterschiedlichen Werten für Vel1 und Vel2 entsteht eine asymmetrische Pendelbewegung.
+
+### 1.3 Pendelzeit
+
+[Abbildung: ΔT1 ~ ΔT4 im Einstellungsfenster Weaving2]
+
+- **△T1(sec)**: Verweilzeit oben. (Zeit, in der der Brenner oben verbleibt.)
+- **△T2(sec)**: Übergangszeit von oben nach unten.
+- **△T3(sec)**: Verweilzeit unten.
+- **△T4(sec)**: Übergangszeit von unten nach oben.
+
+[Abbildung: Pendelformen mit Zeiteinstellung +0.1s (links) und -0.1s (rechts)]
+
+Bei einem negativen Wert für ΔT1 ~ ΔT4 bewegt sich der Roboter in diesem Abschnitt nicht vorwärts und bleibt für die eingestellte Zeit stehen.
+
+### 1.4 Größe und Form der Pendelbewegung
+
+[Abbildung: Scale, Offset, Bending und Swing im Einstellungsfenster Weaving2]
+
+- **Scale**: Verhältnis der gesamten Pendelgröße.
+100 = Originalgröße / 50 = halbe Größe / 200 = doppelte Größe
+- **Offset(mm)**: Verschiebt die Pendelmittellinie selbst. Damit kann die Position der Schweißraupe fein eingestellt werden. (Die maximale Amplitude (L1, L2) darf nicht überschritten werden.)
+- **Bending**: Biegt die Pendelbahn zur Innenseite der Schweißfläche.
+- **Swing**: Dreht den Pendelwinkel des Brenners.
+
+[Abbildung: Vor und nach Anwendung von Swing (links) sowie vor und nach Anwendung von Bending (rechts)]
+
+### 1.5 Achsen und Winkel
+
+[Abbildung: Torch Axis bis Distortion im Einstellungsfenster Weaving2]
+
+- **Torch Axis**: Gibt die TCP-Achse an, die als Brennerrichtung verwendet wird.
+- **Weaving Axis**: Die Achse, auf der die tatsächliche Pendelbewegung erfolgt.
+- **Tilt(deg)**: Fügt einen Neigungswinkel bezogen auf die Brennerachse hinzu.
+- **Rotation(deg)**: Drehwinkel bezogen auf die Verfahrrichtung.
+- **Distortion(deg)**: Verdreht die Pendelachse und erzeugt eine asymmetrische Pendelbewegung.
+
+### 1.6 Pendelebene
+
+[Abbildung: Weaving Plane, Drag Rate und User Euler Ang im Einstellungsfenster Weaving2]
+
+- **Weaving Plane**
+- Real time TCP based: Erzeugt die Pendelebene auf Basis der aktuellen TCP-Orientierung. Diese Einstellung wird hauptsächlich verwendet, wenn die Pendelbewegung der Richtung des Schweißbrenners folgen muss.
+- Trajectory based: Erzeugt die Ebene auf Basis der Roboterbahn. Diese Einstellung wird hauptsächlich verwendet, wenn entlang einer geraden oder gekrümmten Bahn eine konstante Pendelbreite eingehalten werden muss.
+- **Drag Rate(%)**: Korrigiert die durch die Verfahrgeschwindigkeit des Roboters verursachte Verzerrung der Pendelbahn.
+- **User Euler Ang**: Die eingegebenen Eulerwinkel werden intern in eine Rotationsmatrix umgerechnet und zur Berechnung der Pendelebene verwendet.
+**Bei Verwendung dieser Funktion müssen Tilt, Rotation und Distortion alle 0 sein.**
+
+Beispiel 5014
+
+## 2. Schritt für Schritt: TCP einstellen und Schweißbahn mit Weaving2 erstellen
+
+**Verwendete Funktionen:** Make › Setting › Auto TCP, TCP Orientation Change (Frame), Weaving2
+
+Wie oben erklärt, bewegt sich Weaving2 auf Basis des TCP-Koordinatensystems. Stellen Sie daher zuerst den TCP ein und erstellen Sie dann das Programm.
+
+### 2.1 Reihenfolge der TCP-Einstellung
+
+[Abbildung: ① Fenster Auto TCP und ② Fenster TCP Orientation Change (Frame)]
+
+1. Stellen Sie die TCP-Position bezogen auf die Brennerspitze ein.
+2. Stellen Sie die TCP-Orientierung auf dieselbe Richtung wie das Basiskoordinatensystem ein.
+
+VORSICHT
+
+Sind Position oder Orientierung des TCP nicht korrekt eingestellt, kann eine Pendelbahn in einer anderen als der beabsichtigten Richtung entstehen.
+
+### 2.2 TCP-Position einstellen
+
+1. Wählen Sie rechts auf dem Bildschirm [Make] [Setting] → [Auto TCP].
+
+[Abbildung: Fenster Auto TCP]
+
+2. Befestigen Sie das als TCP-Referenzpunkt verwendete spitze Objekt so, dass es sich nicht bewegt.
+3. Bewegen Sie den Roboter so, dass er denselben Punkt insgesamt 4 Mal in jeweils anderer Pose berührt, und übernehmen Sie die Posen.
+
+[Abbildung: Brennerspitze, die das spitze Objekt in verschiedenen Posen berührt]
+
+4. Nach dem Messen der 4 Punkte wird die TCP-Position automatisch berechnet und übernommen.
+
+### 2.3 TCP-Orientierung einstellen
+
+[Abbildung: Fenster TCP Orientation Change (Frame) (links) und senkrecht stehender Brenner (rechts)]
+
+Richten Sie vor dem Ändern der TCP-Orientierung die TCP-Pose so aus, dass die Brennerrichtung mit der Z-Achse des Basiskoordinatensystems übereinstimmt.
+
+[Abbildung: Fenster TCP Orientation Change (Frame) (links) sowie TCP-Koordinatensystem vor (Mitte) und nach (rechts) der Anwendung]
+
+Rechts in der obigen Abbildung sehen Sie ein Beispiel, in dem die Richtung des TCP-Koordinatensystems dem Basiskoordinatensystem entspricht.
+
+### 2.4 Programm erstellen
+
+[Abbildung: Befehl Set zum Verringern der Geschwindigkeit (links) und Beispielwerte der Weaving2-Parameter (rechts)]
+
+- Verringern Sie die Robotergeschwindigkeit ausreichend, bevor Sie die Schweißfunktion ausführen. (Links in der obigen Abbildung)
+- Rechts in der obigen Abbildung sehen Sie Beispielwerte der Weaving2-Parameter.
+
+### 2.5 Ausführen und prüfen
+
+[Abbildung: Schweißobjekt und Pendelrichtung]
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/weaving2).

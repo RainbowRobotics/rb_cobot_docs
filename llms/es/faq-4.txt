@@ -1,0 +1,545 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-range
+Ángulo de articulación fuera de rango (A17, A20~A31)
+
+# Ángulo de articulación fuera de rango (A17, A20~A31)
+
+Aparece un error que indica que el ángulo de una articulación está fuera del rango admisible.
+
+## A17, A20~A31: ángulo de articulación fuera del rango admisible
+
+[Ver la descripción de cada código]
+- **A17** El ángulo actual del encoder de una articulación está fuera del rango utilizable. Compruebe el estado de los ángulos de las articulaciones.
+- **A20** El ángulo actual del encoder de la articulación 0 (base) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A21** El ángulo actual del encoder de la articulación 1 (hombro) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A22** El ángulo actual del encoder de la articulación 2 (codo) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A23** El ángulo actual del encoder de la articulación 3 (muñeca 1) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A24** El ángulo actual del encoder de la articulación 4 (muñeca 2) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A25** El ángulo actual del encoder de la articulación 5 (muñeca 3) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A26** El ángulo actual del encoder de la articulación 0 (base) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A27** El ángulo actual del encoder de la articulación 1 (hombro) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A28** El ángulo actual del encoder de la articulación 2 (codo) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A29** El ángulo actual del encoder de la articulación 3 (muñeca 1) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A30** El ángulo actual del encoder de la articulación 4 (muñeca 2) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A31** El ángulo actual del encoder de la articulación 5 (muñeca 3) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+
+Es posible que la articulación haya girado más allá del ángulo admisible.
+
+PRECAUCIÓN
+
+Al liberar los frenos, el brazo puede descender de repente. Sujete siempre el brazo robótico y la herramienta durante la operación.
+
+1. Compruebe en la descripción del código qué articulación debe girar y en qué sentido.
+
+2. En la ventana de movimiento de emergencia, elija el método adecuado para la articulación que va a mover. Para abrirla, consulte [Cómo realizar el movimiento de emergencia](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/emergency-move).
+
+[Figura: Elija el método adecuado para la articulación que va a mover.]
+
+3. Sujetando el brazo robótico, pulse el botón de confirmación para liberar los frenos.
+
+[Figura: Al pulsar el botón de confirmación, los frenos se liberan de inmediato.]
+
+4. Gire despacio la articulación correspondiente. A20~A25: sentido negativo (-); A26~A31: sentido positivo (+).
+
+5. Pulse "Robot Arm Power Off" y active de nuevo el robot.
+
+[Figura: Al terminar, pulse Robot Arm Power Off.]
+
+Manuales relacionados: [Movimiento de emergencia en detalle](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a17).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/arm-comm
+Errores de comunicación con el brazo robótico (A5, A130, etc.)
+
+# Errores de comunicación con el brazo robótico (A5, A130, etc.)
+
+Aparece un error que indica que la caja de control y el brazo robótico no se comunican.
+
+## A5, A38~A43, A130, A134, A135: comunicación con el brazo robótico
+
+[Ver la descripción de cada código]
+- **A5** Fallo en la comprobación del controlador del motor. Compruebe la conexión del robot.
+- **A130** Vuelva a comprobar si el cable entre la caja de control y el robot está conectado.
+- **A134** No se ha recibido correctamente la información de las articulaciones 0 1 2. Hay un problema en el canal de comunicación inferior. Compruebe la conexión del cable principal del brazo robótico.
+- **A135** No se ha recibido correctamente la información de las articulaciones 3 4 5. Hay un problema en el canal de comunicación superior. Compruebe la conexión del cable principal del brazo robótico.
+- **M64** Vuelva a comprobar si el cable entre la caja de control y el robot está conectado.
+- **M65** Error en la comprobación de la conexión del controlador del motor del robot
+- **A38** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 0 (base). Compruebe la conexión del robot.
+- **A39** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 1 (hombro). Compruebe la conexión del robot.
+- **A40** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 2 (codo). Compruebe la conexión del robot.
+- **A41** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 3 (muñeca 1). Compruebe la conexión del robot.
+- **A42** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 4 (muñeca 2). Compruebe la conexión del robot.
+- **A43** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 5 (muñeca 3). Compruebe la conexión del robot.
+
+Es posible que la caja de control y el brazo robótico no puedan comunicarse.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Desconecte el cable principal del lado de la caja de control y vuelva a insertarlo hasta el fondo. Compruebe también que no haya pines doblados.
+
+[Figura: Extremo del cable principal del lado de la caja de control. Es el conector con pines.]
+
+3. Vuelva a conectar del mismo modo el lado del brazo robótico.
+
+[Figura: Extremo del cable principal del lado del brazo robótico. Es el conector con orificios.]
+
+4. Si ha cambiado el cable o utiliza el de otro robot, compruebe que sea de la misma [generación de robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation). N y U no son compatibles aunque ambos tengan 10 pines.
+
+[Figura: Conector del cable principal según la generación. N y U tienen el mismo número de pines, pero su cableado es distinto.]
+
+5. Encienda el equipo y active de nuevo el robot.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a5).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/arm-sag
+El brazo robótico desciende al cortar la alimentación
+
+# El brazo robótico desciende al cortar la alimentación
+
+Al cortar la alimentación, el brazo robótico (las articulaciones) desciende. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Forma de apagado
+
+Compruebe de qué forma se apagó el equipo.
+
+Cada articulación tiene un freno mecánico que sujeta el eje cuando se corta la alimentación.
+
+### Si se apagó directamente la caja de control o se pulsó la parada de emergencia
+
+El brazo puede moverse ligeramente hasta que se bloquean los frenos.
+
+1. Pulse el icono de conexión situado arriba a la derecha en la RB UI.
+
+[Figura: Pulse el icono de conexión situado arriba a la derecha.]
+
+2. Pulse Powerdown para apagar primero el brazo robótico. Se oirá cómo se bloquean los frenos uno tras otro.
+
+[Figura: Al pulsar Powerdown se bloquean los frenos de las articulaciones.]
+
+3. Mantenga pulsado el botón de alimentación superior de la caja de control durante 3 segundos o más.
+
+[Figura: Mantenga pulsado el botón de alimentación superior de la caja de control durante 3 segundos o más.]
+
+4. Apague el interruptor de alimentación inferior de la caja de control.
+
+[Figura: Apague el interruptor de alimentación inferior de la caja de control.]
+
+Manuales relacionados: [Manejo del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/start_user_guide_items/operating_the_robot), [Freno mecánico](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/brake_system)
+
+### Si se apagó con un comando de un programa externo
+
+La causa puede ser el orden de apagado.
+
+1. Pruebe a apagar con Powerdown en la RB UI.
+2. Si el brazo no desciende al apagar desde la UI, compruebe el orden en que el programa externo corta la alimentación.
+
+### Si se apagó primero el brazo robótico en la RB UI
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Movimiento tras el descenso del brazo
+
+Observe si el brazo se queda quieto en su sitio después de descender.
+
+### Si se mueve un poco y se detiene enseguida
+
+Puede ser el movimiento que se produce mientras se bloquean los frenos.
+
+1. Si la posición no se desvía, puede seguir utilizándolo.
+2. Si el descenso es cada vez mayor, solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si desciende mucho o sigue deslizándose
+
+Es posible que sea necesario revisar los frenos.
+
+Deje de utilizar el equipo y no permita que nadie se sitúe debajo del brazo. Grabe un vídeo a distancia del brazo en el que se vea el descenso y se oiga el sonido. Indique también si se han desviado las posiciones enseñadas. Anote además el número de serie. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#arm-drop-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/vibration
+Vibraciones y ruidos anómalos
+
+# Vibraciones y ruidos anómalos
+
+El robot vibra o emite un ruido extraño. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Postura con el brazo muy extendido
+
+Compruebe si solo vibra en posturas con el brazo muy extendido.
+
+### Si solo vibra en posturas extendidas
+
+Puede tratarse de un fenómeno de resonancia, que aumenta la vibración en posturas extendidas.
+
+1. Cambie a una postura con el brazo menos extendido.
+
+2. Reduzca la velocidad y la aceleración.
+
+3. Compruebe que el peso de la herramienta y del objeto esté dentro de la carga útil.
+
+[Figura: Carga útil por modelo. Cuanto más lejos está el centro de gravedad, menor es el peso que puede levantar.]
+
+Manuales relacionados: [Carga útil máxima](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm_max_payload)
+
+### Si también vibra en otras posturas
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Control desde un programa externo
+
+Compruebe si solo vibra al controlarlo desde un programa externo.
+
+### Si solo vibra al controlarlo desde un programa externo
+
+Es posible que el periodo o los valores de los comandos enviados desde el exterior sean irregulares.
+
+1. Ejecute el mismo movimiento con la RB UI y compare.
+2. Si con la UI funciona bien, ajuste el periodo de los comandos del programa externo y los parámetros de los comandos Servo.
+
+### Si también vibra al moverlo con la RB UI
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Estado sin la herramienta ni el utillaje
+
+Compruebe si el ruido o la vibración persisten al retirar la herramienta o el utillaje.
+
+### Si desaparecen al retirarlos
+
+Es posible que la herramienta, el utillaje o los cables interfieran o estén flojos.
+
+1. Vuelva a apretar los pernos de fijación de la herramienta y del utillaje.
+2. Ordene los cables para que no se enganchen en el brazo ni queden tirantes.
+
+### Si persisten al retirarlos
+
+Es posible que sea necesario revisar el interior de la articulación.
+
+Mueva las articulaciones una a una para localizar la que hace ruido y grabe un vídeo en el que se oiga. Indique también si hubo una colisión fuerte. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#vibration-noise-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/emergency-move
+Cómo realizar el movimiento de emergencia
+
+# Cómo realizar el movimiento de emergencia
+
+Cómo mover el brazo robótico con la mano cuando no es posible activar el robot.
+
+## Procedimiento
+
+PRECAUCIÓN
+
+Al liberar los frenos, el brazo puede descender de repente. Sujete siempre el brazo robótico y la herramienta durante la operación.
+
+1. Pulse el icono de conexión situado arriba a la derecha en la RB UI para abrir la ventana de estado del robot.
+
+[Figura: Icono de conexión, arriba a la derecha]
+
+2. Compruebe que la casilla de red esté en verde y pulse el icono situado arriba a la derecha en la ventana.
+
+[Figura: Icono marcado con un recuadro rojo, arriba a la derecha en la ventana de estado del robot]
+
+3. Elija el método adecuado para la articulación que va a mover. El método 1 corresponde a las 3 articulaciones inferiores; el método 2, a las 3 superiores, y el método 3, a todas.
+
+[Figura: Elija el método adecuado para la articulación que va a mover.]
+
+4. Sujetando el brazo robótico, pulse el botón de confirmación para liberar los frenos y muévalo despacio con la mano.
+
+[Figura: Al pulsar el botón de confirmación, los frenos se liberan de inmediato.]
+
+5. Al terminar, pulse "Robot Arm Power Off".
+
+[Figura: Al terminar, pulse Robot Arm Power Off.]
+
+Manuales relacionados: [Movimiento de emergencia en detalle](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#joint-stuck).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program
+Programas y posiciones
+
+# Programas y posiciones
+
+Seleccione a continuación el tema que desea consultar.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program_items/program-start
+El programa no se ejecuta
+
+# El programa no se ejecuta
+
+El programa no se ejecuta. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Mensaje de error de análisis
+
+Observe si aparece en la RB UI un mensaje de error de análisis (Parsing Error).
+
+### Si aparece el mensaje
+
+Es posible que haya un problema en el archivo de programa o en la sintaxis.
+
+1. Compruebe que no falte ningún archivo de los subprogramas llamados.
+2. Compruebe que el nombre del archivo esté entre comillas dobles en los comandos que leen archivos.
+3. Compruebe que los nombres de las variables no empiecen por un número.
+4. Si el archivo se creó en otra tablet, compruebe que la versión de la UI sea la misma.
+
+### Si no aparece el mensaje
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. LED del brazo robótico
+
+Observe si los 3 LED del brazo robótico están encendidos o parpadean.
+
+### Si solo hay 2 encendidos
+
+Es posible que el robot real no se mueva porque está en modo de simulación.
+
+1. Compruebe que no haya personas alrededor del robot.
+
+2. Pulse Real Robot en la parte superior de la pantalla de la RB UI y confirme.
+
+[Figura: En la parte superior de la pantalla se cambia entre Simulation y Real Robot.]
+
+3. Compruebe que se hayan encendido los 3 LED.
+
+[Figura: Los 3 LED del brazo robótico]
+
+Manuales relacionados: [Estado de los LED del brazo robótico](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm_items/robot_arm_led_status)
+
+### Si solo hay 1 encendido o están apagados
+
+Consulte [El brazo robótico no se activa (códigos A)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/no-activation).
+
+### Si los 3 están encendidos o parpadean
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Barra de velocidad
+
+Observe si la barra de velocidad de la parte inferior de la RB UI está en 0.
+
+### Si está en 0
+
+El robot no se mueve porque la velocidad es 0.
+
+1. Suba despacio la barra de velocidad.
+
+[Figura: Pantalla Make. La barra de velocidad está abajo a la derecha.]
+
+2. Si vuelve a 0 al levantar el dedo, desactive el deslizador de seguridad en Setup > Interface.
+
+[Figura: Deslizador de seguridad en Setup > Interface (n.º 2)]
+
+Manuales relacionados: [Configuración de Interface](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/interface_items/general_setting)
+
+### Si no está en 0
+
+Consulte [El programa se detiene durante la ejecución](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program_items/program-stop).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#program-not-running-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program_items/program-stop
+El programa se detiene durante la ejecución
+
+# El programa se detiene durante la ejecución
+
+El programa se detiene a mitad de la ejecución o solo se ejecuta línea a línea.
+
+## Compruebe primero: cómo se detiene
+
+Observe cómo se detiene el programa y aplique la solución correspondiente.
+
+### Si ejecuta una línea y se detiene
+
+Es posible que esté activado el modo avanzado de ejecución de programas.
+
+1. En Setup > System, cambie a Off el modo avanzado de ejecución de programas y guarde.
+
+[Figura: Modo avanzado de ejecución de programas en Setup > System]
+
+2. Vuelva a ejecutar el programa.
+
+Manuales relacionados: [Configuración de System](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/system_items/general)
+
+### Si va primero a la posición Home cada vez que se ejecuta
+
+Es posible que el inicio (Begin) tenga configurado el movimiento a la posición Home.
+
+PRECAUCIÓN
+
+Después del cambio, el robot se moverá directamente desde la posición actual al primer punto. Compruebe antes que no haya nada con lo que chocar.
+
+1. Abra el inicio (Begin), en la parte superior del programa.
+
+[Figura: Ventana de configuración de Begin, al inicio del programa]
+
+2. Cambie la función de movimiento a la posición Home a "No utilizar" (Disable) y pulse Aplicar (Set).
+
+### Si se detiene brevemente entre los puntos
+
+Puede deberse a que desacelera en cada comando de movimiento.
+
+1. Utilice de forma consecutiva comandos de movimiento del mismo tipo.
+2. Configure el blend en los puntos.
+3. Entre comandos de movimiento de distinto tipo se produce una parada.
+
+### Si se detiene de forma irregular
+
+Es necesario comprobar en el registro las esperas de señal y el estado de la comunicación.
+
+Envíe el registro justo después de la parada y prepare también el archivo de programa. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no se inicia en absoluto
+
+Es necesario revisar conjuntamente el programa y el registro.
+
+Grabe un vídeo de la pantalla de la RB UI al pulsar el botón de ejecución. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#program-not-running-q4).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/program_items/position-shift
+Desviación de las posiciones enseñadas
+
+# Desviación de las posiciones enseñadas
+
+La posición a la que va realmente el robot no coincide con la posición enseñada. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Posición inicial del programa
+
+Compruebe si el robot solo va a una posición incorrecta al iniciar el programa.
+
+### Si solo va a una posición incorrecta al iniciar
+
+Es posible que la posición de inicio (Begin) conserve un valor antiguo.
+
+1. Lleve el robot a la posición de inicio deseada.
+
+2. Abra el inicio (Begin), pulse "Obtener" (Get) y aplique los cambios.
+
+[Figura: Ventana de configuración de Begin, al inicio del programa]
+
+3. Reduzca la velocidad y vuelva a ejecutar para comprobarlo.
+
+### Si también se desvía después de iniciar
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Comparación entre Move J y Move L
+
+Compruebe si con Move J es correcta y solo se desvía con Move L.
+
+### Si solo se desvía con Move L
+
+Es posible que los ajustes del TCP sean distintos de los utilizados durante la enseñanza.
+
+1. En Setup > Tool/TCP, restablezca la posición del TCP a los valores utilizados durante la enseñanza.
+
+[Figura: Posición del TCP en Setup > Tool/TCP]
+
+2. Si cambia el TCP, la posición de llegada de Move L también cambia aunque el punto sea el mismo.
+
+3. Reduzca la velocidad y vuelva a ejecutar para comprobarlo.
+
+Manuales relacionados: [Configuración del peso de la herramienta y del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/tool_tcp)
+
+### Si también se desvía con Move J
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Reparación, sustitución o reinstalación reciente
+
+Compruebe si el robot se ha reparado, sustituido o reinstalado recientemente.
+
+### Si se ha reparado, sustituido o reinstalado
+
+Es posible que hayan cambiado la posición de referencia o el lugar de instalación del robot.
+
+1. Vuelva a enseñar los puntos del programa.
+
+### Si no se ha hecho
+
+Continúe con la comprobación 4.
+
+## Comprobación 4. Marcas de origen de las articulaciones
+
+Lleve todas las articulaciones al origen y observe si coinciden las marcas de cada una.
+
+Tras asegurarse de que no haya nada con lo que chocar, puede comprobarlo con "Move Joint to Origin" en Utility.
+
+[Figura: Utility > Move Joint to Origin. Las flechas de la figura indican la posición de las marcas de origen.]
+
+### Si alguna articulación no coincide
+
+Es posible que se haya desviado el punto de referencia (origen) de la articulación.
+
+Puede ocurrir tras una colisión fuerte o al agotarse la batería. Fotografíe la articulación que no coincide. El punto de referencia se reajusta junto con el equipo de soporte técnico. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si todas coinciden
+
+Continúe con la comprobación 5.
+
+## Comprobación 5. Holgura del brazo robótico
+
+Apague el brazo robótico, sujételo y muévalo ligeramente para comprobar si hay holgura.
+
+Sujete el brazo robótico, no la herramienta.
+
+### Si se nota holgura
+
+Puede haber desgaste o daños en el interior de la articulación, por ejemplo en el reductor.
+
+Grabe un vídeo en el que se vea el movimiento. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no se nota holgura
+
+Es posible que haya cambiado la fijación del robot, de la herramienta o de la pieza.
+
+1. Compruebe que los pernos de la base del robot no estén flojos.
+
+[Figura: Posición de los pernos de fijación de la base del robot]
+
+2. Compruebe los pernos de fijación de la herramienta y la posición de la pieza.
+
+3. Vuelva a enseñar solo los puntos necesarios.
+
+Manuales relacionados: [Fijación del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/mounting_the_robot)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#position-shift-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration
+Integración externa
+
+# Integración externa
+
+Seleccione a continuación el tema que desea consultar.

@@ -1,0 +1,28 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/socket_serial
+
+# Set-up (Socket/Serial)
+
+In diesem Abschnitt konfigurieren Sie die serielle Kommunikation des Roboterwerkzeugs und der Steuerbox.
+
+[Abbildung]
+
+1. Der Steuerbox kann eine eigene IP-Adresse zugewiesen werden.
+
+Die Standard-IP-Adresse der Steuerbox ist 10.0.2.7.
+
+Achten Sie bei der drahtlosen Verbindung des Tablet-PCs mit der Steuerbox oder bei der Verbindung eines PCs mit der Steuerbox über LAN-Kabel darauf, dass die IP-Adressen im selben Bereich liegen.
+
+Geben Sie für den Ping-Test die IP-Adresse des mit der Steuerbox verbundenen Geräts ein und drücken Sie die Schaltfläche Test, um die Verbindung zu prüfen.
+2. - **High-speed External Script Mode**: Der übliche Steuerzyklus der externen Skriptsteuerung beträgt 10ms. Der schnelle externe Skriptmodus unterstützt 1.8ms.
+
+- **Command Port(5000)**: Über diesen Port sendet ein externes Gerät bei der externen Skriptsteuerung Befehle an die Steuerbox (Einzelheiten siehe Anhang E API für externe Skriptsteuerung).
+
+- **Data Port(5001)**: Über diesen Port empfängt ein externes Gerät Daten von der Steuerbox (Einzelheiten siehe Datenstruktur).
+
+- **Modbus Server Port(502)**: Dieser Port wird für die Modbus-Kommunikation verwendet.
+
+3. - **Tool Flange**: Stellt Kommunikationsgeschwindigkeit, Paritätsbit und weitere Einstellungen der RS485-Schnittstelle am Werkzeugflansch ein.
+
+- **Control Box**: Stellt Kommunikationsgeschwindigkeit, Paritätsbit und weitere Einstellungen der RS485-Schnittstelle der Steuerbox ein.
+
+4. Speichert die geänderten Einstellungen.

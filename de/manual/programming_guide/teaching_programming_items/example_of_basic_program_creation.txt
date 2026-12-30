@@ -1,0 +1,67 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/example_of_basic_program_creation
+
+# Beispiel für ein einfaches Programm
+
+Im folgenden Beispiel wird mit den oben beschriebenen Funktionen Move und Point ein einfaches Programm erstellt und ausgeführt.
+
+1. **[Schritt 1]** Erstellen Sie ein neues Projekt.
+
+    [Abbildung]
+
+2. **[Schritt 2]** Klicken Sie auf die Funktion Move, um dem Programmbaum einen Move-Befehl hinzuzufügen.
+
+Der Standardbefehl ist Move J. Außerdem wird wie unten gezeigt eine Point-Funktion in den Baum eingefügt.
+
+    [Abbildung]
+
+3. **[Schritt 3]** Bewegen Sie den Roboter mit den Jog-Schaltflächen in die gewünschte Position.
+
+In diesem Beispiel wurde der Roboter auf folgende Gelenkwinkel bewegt: [Base:0’, Shoulder:0’, Elbow:90’, Wrist1:-90’, Wrist2:90’, Wrist3:0’].
+
+Klicken Sie im Programmbaum auf einen Point, um das unten gezeigte Einstellungsfenster zu öffnen.
+
+    [Abbildung]
+
+4. **[Schritt 4]** Klicken Sie im Popup-Fenster Point auf Get, um die aktuelle Pose/die aktuellen Winkel des Roboters in die Felder zu übernehmen.
+
+Übernommen werden die Winkel der zuletzt angefahrenen Pose. Drücken Sie Set, um diesen Point zu speichern.
+
+    [Abbildung]
+
+5. **[Schritt 5]** Nach dem Speichern des Punkts sieht die Benutzeroberfläche wie folgt aus.
+
+    [Abbildung]
+
+6. **[Schritt 6]** Wiederholen Sie die Schritte 1~4 mehrmals, um dem Roboter die gewünschte Bewegung beizubringen.
+
+Das fertige Beispielprogramm sieht wie folgt aus.
+
+    [Abbildung]
+
+7. **[Schritt 7]** Führen Sie das fertige Programm auf dem Arbeitsbildschirm mit der Wiedergabe-Schaltfläche (▷) aus.
+
+Um die Bewegungen mit dem simulierten Arm auszuführen, verwenden Sie den Modus Simulation. Für den echten Roboterarm verwenden Sie den Modus Real Robot.
+
+Nach dem Klicken auf die Wiedergabe-Schaltfläche (▷) bewegt sich der Roboter wie unten gezeigt in die Anfangsposition.
+
+    [Abbildung]
+
+Halten Sie die Schaltfläche Approach gedrückt, bewegt sich der Roboterarm in die Anfangsposition des Programms.
+
+Sobald der Roboter die Startposition erreicht hat, wird dies in einer Popup-Meldung bestätigt.
+
+    [Abbildung]
+
+8. **[Schritt 8]** Nach dem Popup aus Schritt 7 ist das Programm startbereit.
+
+Klicken Sie unten erneut auf die Wiedergabe-Schaltfläche, um das Programm auszuführen.
+
+    [Abbildung]
+
+Die folgende Abbildung zeigt das laufende Programm.
+
+    [Abbildung]
+
+VORSICHT
+
+- Der Point, zu dem sich der Roboter gerade bewegt, wird im Programmbaum gelb dargestellt.

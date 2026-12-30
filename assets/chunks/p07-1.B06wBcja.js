@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/example_manual/common/how_to_use_user_coord_auto_alignment/p04-1.jpg",_="/rb_cobot_docs/example_manual/common/how_to_use_user_coord_auto_alignment/p05-1.jpg",a="/rb_cobot_docs/example_manual/common/how_to_use_user_coord_auto_alignment/p07-1.jpg";export{o as _,_ as a,a as b};

@@ -1,0 +1,15 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/difference_between_move_j_and_move_l
+
+# Difference between Move J and Move L
+
+[Figure]
+
+Move J does not consider the movement trajectory of the terminal (TCP).
+
+It is an operation that only uses the joint angle information of the starting point and the joint angle of the target point.
+
+The driving speed of other joints are adjusted to the joints that require the most driving time.
+
+Move L is a mode that uses inverse kinematics to move the trajectory of the terminal (TCP) linearly from the starting point to the target point.
+
+6 Cartesian coordinate values (x, y, z, Rx, Ry, Rz) are the inputs for the target point value.

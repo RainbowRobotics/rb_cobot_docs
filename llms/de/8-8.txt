@@ -1,0 +1,333 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/force_control_items/touch_sensing_touchsen_function
+8.7.2 Funktion Touch Sensing (TouchSen.)
+
+# Funktion Touch Sensing (TouchSen.)
+
+[Abbildung]
+
+Touch Sensing ist für Schweißanwendungen vorgesehen. Die Funktion erkennt eine Verschiebung des Grundwerkstoffs und berücksichtigt deren Richtung beim Schweißen.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Was ist Touch Sensing?
+
+**Verwendete Funktionen:** Make › Script
+
+Diese Funktion ermittelt mit Finish at die geänderte Position des Werkstücks und korrigiert die geteachten Positionen, sodass sie auch bei veränderter Lage zum Werkstück passen. Touch Sensing gibt es in drei Varianten: 1 Punkt, 2 Punkte und 4 Punkte.
+
+- Das 1-Punkt-Verfahren korrigiert die Verschiebung in einer Richtung.
+- Das 2-Punkt-Verfahren korrigiert die Verschiebung und die Neigung in einer Richtung.
+- Das 4-Punkt-Verfahren korrigiert die Verschiebung und die Neigung in zwei Richtungen.
+
+### 1.2 Skripte für Touch Sensing
+
+touch_sensing_on(Referenzpunkt(r), Messpunkt(c)): Referenzpunkt und Messpunkt sind Punktvariablen
+
+touch_sensing_off()
+
+- 1-Punkt-Verfahren: touch_sensing_on(r1,c1)
+- 2-Punkt-Verfahren: touch_sensing_on(r1,c1,r2,c2)
+- 4-Punkt-Verfahren: touch_sensing_on(r1,c1,r2,c2,r3,c3,r4,c4)
+
+### 1.3 Reihenfolge der Skripte
+
+1. touch_sensing_on(Referenzpunkt(r), Messpunkt(c))
+2. Teachen (durch Touch Sensing korrigierter Abschnitt)
+3. touch_sensing_off()
+
+[Abbildung: Bildschirm Was ist Touch Sensing?]
+
+Beispiel 3014
+
+## 2. Schritt für Schritt: Verschobenen Grundwerkstoff korrigieren
+
+Verwenden Sie die obigen Skripte mit dem 1-Punkt-, 2-Punkt- und 4-Punkt-Verfahren. Je mehr Punkte gemessen werden, desto mehr Richtungen und Neigungen lassen sich korrigieren.
+
+### 2.1 1-Punkt-Touch-Sensing
+
+[Abbildung: Bildschirm 1-Punkt-Touch-Sensing]
+
+1. Deklarieren Sie den Referenzpunkt (ref_pnt_1) und den Messpunkt (teach_pnt_1). (Der Referenzpunkt ist die Messposition, wenn sich das Werkstück in seiner Referenzlage befindet.)
+2. Fahren Sie bei Find_p_1 -300mm in Z-Richtung. Wird der Digitaleingang 1 eingeschaltet, ist die Bedingung Finish at erfüllt und der Roboter hält an. (Bei einem Schweißsystem entsteht beim Berühren des Werkstücks mit dem Schweißbrenner nur ein Funke und ein bestimmter Digitaleingang wird eingeschaltet)
+3. Speichern Sie die aktuelle Position, an der der Roboter durch Finish at angehalten hat, in teach_pnt_1. (Speicherung im Messpunkt)
+4. touch_sensing_on(ref_pnt_1, teach_pnt_1): Dieses Skript startet Touch Sensing. Da ein Referenzpunkt und ein Messpunkt eingegeben sind, arbeitet es als 1-Punkt-Touch-Sensing. (Da der Messpunkt in Z-Richtung gespeichert wurde, korrigiert dieses Touch Sensing die Verschiebung in Z)
+
+touch_sensing_off(): Dieses Skript beendet die Korrektur durch Touch Sensing.
+
+[Abbildung: Bildschirm 1-Punkt-Touch-Sensing]
+
+- Das 1-Punkt-Verfahren korrigiert die Verschiebung in einer Richtung.
+- Wird Touch Sensing wie in der obigen Abbildung an einem in Z-Richtung verschobenen Werkstück ausgeführt, werden Referenzpunkt und Messpunkt verglichen und es entsteht eine Bewegung mit korrigierter Z-Verschiebung.
+- Die Richtung der korrigierten Verschiebung hängt davon ab, in welcher Richtung der Messpunkt gemessen wird.
+
+### 2.2 2-Punkt-Touch-Sensing
+
+[Abbildung: Bildschirm 2-Punkt-Touch-Sensing]
+
+1. Deklarieren Sie die Referenzpunkte und die Messpunkte. (Ein Referenzpunkt ist die Messposition, wenn sich das Werkstück in seiner Referenzlage befindet.)
+2. Fahren Sie bei Find_p_1 und Find_p_2 -300mm in Y-Richtung. Wird der Digitaleingang 1 eingeschaltet, ist die Bedingung Finish at erfüllt und der Roboter hält an. Speichern Sie die aktuellen Positionen, an denen der Roboter durch Finish at angehalten hat, in teach_pnt_1 und teach_pnt_2. (Speicherung in den Messpunkten)
+3. touch_sensing_on(ref_pnt_1, teach_pnt_1, ref_pnt_2, teach_pnt_2): Dieses Skript startet Touch Sensing. Da zwei Referenzpunkte und zwei Messpunkte eingegeben sind, arbeitet es als 2-Punkt-Touch-Sensing. Referenzpunkte und Messpunkte werden verglichen und es entsteht eine Bewegung mit korrigierter Verschiebung und Neigung in Y-Richtung.
+
+touch_sensing_off(): Dieses Skript beendet die Korrektur durch Touch Sensing.
+
+[Abbildung: Bildschirm 2-Punkt-Touch-Sensing]
+
+- Das 2-Punkt-Verfahren korrigiert die Verschiebung und die Neigung in einer Richtung.
+- Wird Touch Sensing wie in der obigen Abbildung an einem Werkstück ausgeführt, dessen Lage und Neigung sich in Y-Richtung geändert haben, werden Referenzpunkte und Messpunkte verglichen und es entsteht eine Bewegung mit korrigierter Verschiebung und Neigung in Y.
+
+### 2.3 4-Punkt-Touch-Sensing
+
+[Abbildung: Bildschirm 4-Punkt-Touch-Sensing]
+
+1. Deklarieren Sie die Referenzpunkte und die Messpunkte. (Ein Referenzpunkt ist die Messposition, wenn sich das Werkstück in seiner Referenzlage befindet.)
+2. Fahren Sie bei Find_p_1 und Find_p_2 -300mm in Z-Richtung und bei Find_p_3 und Find_p_4 -300mm in Y-Richtung. Wird der Digitaleingang 1 eingeschaltet, ist die Bedingung Finish at erfüllt und der Roboter hält an. Speichern Sie die aktuellen Positionen, an denen der Roboter durch Finish at angehalten hat, in temp_t_p_1 ~ temp_t_p_4. (Speicherung in den Messpunkten)
+3. touch_sensing_on(r_p_1, temp_t_p_1, r_p_2, temp_t_p_2, r_p_3, temp_t_p_3, r_p_4, temp_t_p_4): Dieses Skript startet Touch Sensing. Da vier Referenzpunkte und vier Messpunkte eingegeben sind, arbeitet es als 4-Punkt-Touch-Sensing. Referenzpunkte und Messpunkte werden verglichen und es entsteht eine Bewegung mit korrigierter Verschiebung und Neigung in Z- und Y-Richtung.
+
+[Abbildung: Bildschirm 4-Punkt-Touch-Sensing]
+
+- Das 4-Punkt-Verfahren korrigiert die Verschiebung und die Neigung in zwei Richtungen.
+- Wird Touch Sensing wie in der obigen Abbildung an einem Werkstück ausgeführt, dessen Lage und Neigung sich in X- und Z-Richtung geändert haben, werden Referenzpunkte und Messpunkte verglichen und es entsteht eine Bewegung mit korrigierter Verschiebung und Neigung in X- und Z-Richtung.
+
+### 2.4 Ausführen und prüfen
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_touch_sensing).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set
+8.8 Funktion Set (Einstellungen vorübergehend ändern)
+
+# Funktion Set (Einstellungen vorübergehend ändern)
+
+[Abbildung]
+
+Mit der Funktion Set können Parametereinstellungen unabhängig von den Standardwerten im Menü Setup vorübergehend geändert werden. Die Einstellungen im Menü Setup gelten als Standard für alle Projekte und können mit der Funktion Set vorübergehend überschrieben werden.
+
+Die auf dem Bildschirm Setup geänderten Parameter gelten als Standardwerte für alle Projekte, die diese Steuerbox verwenden.
+
+Wenn Sie für ein bestimmtes Projekt eigene Parameter benötigen, können Sie diese projektweise verwalten, indem Sie die Funktion Set oben im Projekt (zum Beispiel unter Pre.P.) einfügen.
+
+Die Funktion Set ist eine vorübergehende und keine dauerhafte Einstellung. Wird für denselben Parameter eine neue Funktion Set aufgerufen, gilt die neue Einstellung.
+
+Nach Programmende kehren die Parametereinstellungen zu den im Menü Setup festgelegten Standardwerten zurück.
+
+Folgende Parameter können mit der Funktion Set geändert werden:
+
+- [8.8.1 Time](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/time) — Beispiel: [1010. Timer](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer)
+- [8.8.2 Collision Threshold](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/collision_threshold)
+- [8.8.3 Payload](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tool_payload) — Beispiel: [1030. Tool-TCP-Einstellung](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.4 Linear Move Offset](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/linear_move_offset)
+- [8.8.5 Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/inbox) — Beispiel: [1016. Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox)
+- [8.8.6 TCP Position](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tcp_position) — Beispiel: [1030. Tool-TCP-Einstellung](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.7 Tool Collision Box](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tool_collision_box) — Beispiel: [1030. Tool-TCP-Einstellung](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.8 Global Workspace](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/global_workspace)
+- [8.8.9 Inbox Size](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/inbox_size) — Beispiel: [1016. Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox)
+- [8.8.10 Collision On/Off](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/collision_on_off)
+- [8.8.11 Speed Override](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/speed_override) — Beispiel: [1006. Geschwindigkeitseinstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.12 Acceleration Override](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/acceleration_override) — Beispiel: [1006. Geschwindigkeitseinstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.13 Serial Configuration](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/serial_configuration) — Beispiel: [3011. RS232](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232)
+- [8.8.14 Fixed Vel/Acc](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/fixed_vel_acc) — Beispiel: [1006. Geschwindigkeitseinstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.15 Spiral Circle Mode](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/spiral_circle_mode)
+- [8.8.16 Speed Bar Control](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/speed_bar_control) — Beispiel: [1006. Geschwindigkeitseinstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.17 Collision Stop Mode](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/collision_stop_mode) — Beispiel: [1017. Verhalten nach einer Kollision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll), [5016. Verhalten nach einer Kollision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision)
+- [8.8.18 User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_shift) — Beispiel: [2018. User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift)
+- [8.8.19 After Collision Detect](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/after_collision_detect) — Beispiel: [1017. Verhalten nach einer Kollision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll), [5016. Verhalten nach einer Kollision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision)
+- [8.8.20 Disable Box D.out](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/disable_box_d_out)
+- [8.8.21 Move L type XYZ Projection](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/xyz_projection)
+- [8.8.22 Move L type Orientation Align](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/orientation_align) — Beispiel: [3007. Orientation Aligning](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_align)
+- [8.8.23 User Coordinate Config](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_config)
+- [8.8.24 XYZ Shift](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/xyz_shift)
+- [8.8.25 XYZ Shift2](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/xyz_shift2)
+- [8.8.26 Vibration sensor On/Off](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/vibration_sensor)
+- [8.8.27 Digital Input Simulation](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/digital_input_simulation)
+- [8.8.28 Program Flow Control](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/program_flow_control)
+- [8.8.29 High acceleration Mode](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/high_acceleration_mode)
+- [8.8.30 Motion Time Constraints](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/motion_time_constraints)
+- [8.8.31 High Sensitivity Coll.Detect](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/high_sensitivity_coll_detect)
+- [8.8.32 Micro offset value](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/micro_offset_value)
+- [8.8.33 User Coordinate Shift 6D](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_shift_6d) — Beispiel: [2024. User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d)
+- [8.8.34 User Coordinate Auto Alignment](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_auto_alignment) — Beispiel: [3010. User Coord. Auto Align.](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_user_coord_auto_alignment)
+- [8.8.35 Timer Setting](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/timer_setting) — Beispiel: [1010. Timer](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer)
+- [8.8.36 No-Arc Move speed](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/no_arc_move_speed)
+- [8.8.37 Manual User Coordinate 6D](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/manual_user_coordinate_6d)
+- [8.8.38 Jacobian based Speed Control](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/jacobian_based_speed_control)
+- [8.8.39 External F/T sensor signal](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/external_f_t_sensor_signal)
+- [8.8.40 Joint => Point](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/joint_to_point)
+- [8.8.41 Point => Joint](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/point_to_joint)
+- [8.8.42 TCP Linear Speed Limit](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tcp_linear_speed_limit)
+- [8.8.43 Force Control Displacement Limit](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/force_control_displacement_limit)
+- [8.8.44 Motion Break](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/motion_break)
+- [8.8.45 Vibrating Motion](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/vibrating_motion)
+- [8.8.46 Move L Deadzone Avoidance](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/move_l_deadzone_avoidance)
+- [8.8.47 Axis Aligned Posture Calculation](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/axis_aligned_posture_calculation)
+- [8.8.48 Position Control Signal Smoothing](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/position_control_signal_smoothing)
+- [8.8.49 Disable Control Box Designated Input](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/disable_control_box_designated_input)
+- [8.8.50 Robot Self Vibration](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/robot_self_vibration)
+- [8.8.51 PFL Mode](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/pfl_mode)
+- [8.8.52 Gravity Compensation Mode (Current Control)](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/gravity_compensation_mode_current_control) — Beispiel: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.53 Landmark based Fitting](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/landmark_based_fitting) — Beispiel: [1029. Landmark Fitting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting)
+- [8.8.54 Wrist joint 1 fixation mode](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/wrist_joint_1_fixation_mode)
+- [8.8.55 User Coordinate Configuration based on Point](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_configuration_based_on_point)
+- [8.8.56 Tele-operation Control](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tele_operation_control) — Beispiel: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.57 Speed Bar Operation Restriction](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/speed_bar_operation_restriction)
+- [8.8.58 Wait function after movement](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/wait_function_after_movement)
+- [8.8.59 D.Out based on Movement Distance](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/d_out_based_on_movement_distance)
+- [8.8.60 Push to Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/push_to_task_stack) — Beispiel: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.61 Pull from Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/pull_from_task_stack) — Beispiel: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.62 Clear Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/clear_task_stack) — Beispiel: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.63 Count of Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/count_of_task_stack) — Beispiel: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.64 Impedance Control Mode](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/impedance_control_mode)
+- [8.8.65 Joint Position Limit Range](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/joint_position_limit_range)
+- [8.8.66 Joint Impedance Control](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/joint_impedance_control) — Beispiel: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.67 Disable Control Box Designated Output](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/disable_control_box_designated_output)
+
+WARNUNG
+
+- Der mit der Funktion Set eingestellte Wert gilt nur vorübergehend. Bei Programmende wird automatisch der im Menü Setup eingestellte Standardwert wiederhergestellt.
+
+- Mit den Funktionen von Set können Sie einen Einstellwert mitten im Programmablauf ändern.
+
+      So können Sie zum Beispiel mit der Funktion „Collision On / Off“ von Set die Kollisionserkennung mitten im Programmablauf gezielt ein- und ausschalten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/time
+8.8.1 Time (Zeit)
+
+# Time (Zeit)
+
+[Abbildung]
+
+Startet den Timer und legt den Anfangswert fest. Der Timerwert erhöht sich ab dem eingegebenen Wert.
+
+## 1. Einzelheiten
+
+### 1.1 Timervariablen verwenden
+
+Timervariablen sind vom Hersteller vorab definiert. Ihre Namen haben die Form SD_TIMER_#.
+
+[Abbildung: Fenster Timer Setting von Set]
+
+Insgesamt gibt es 10 Timervariablen von SD_TIMER_0 bis SD_TIMER_9.
+
+Jede Timervariable erhöht sich mit der Zeit automatisch.
+
+Mit [Timer Setting], einer Unterfunktion von [Set], können Sie jeden Timer auf den gewünschten Wert initialisieren (zurücksetzen).
+
+Beispiel 1010
+
+## 2. Schritt für Schritt: Nach 5 Sekunden einen Alarm anzeigen
+
+Verwenden Sie die obige Timervariable als Bedingung für Wait.
+
+### 2.1 Programm erstellen
+
+Dieses Beispiel zeigt einen Alarm an, wenn das Digitaleingangssignal 1 anliegt oder Timer 3 den Wert von 5 Sekunden überschreitet.
+
+[Abbildung: Programm mit Timerinitialisierung und Wait-Bedingung sowie das Fenster Timer Setting]
+
+Initialisiert (setzt zurück) den Wert von 'Timer 3' auf 0 Sekunden.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/collision_threshold
+8.8.2 Collision Threshold (Schwellenwert der Kollisionserkennung)
+
+# Collision Threshold (Schwellenwert der Kollisionserkennung)
+
+[Abbildung]
+
+Stellt vorübergehend die Empfindlichkeit der Kollisionserkennung ein. Je niedriger der Wert, desto empfindlicher reagiert der Roboter auf Kollisionen. Die Funktion entspricht der Option Collision Threshold im Menü Setup-Cobot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tool_payload
+8.8.3 Payload (Traglast)
+
+# Traglast (Payload)
+
+[Abbildung]
+
+Stellt vorübergehend Gewicht und Schwerpunkt des Werkzeugs ein. Die Funktion entspricht der Option Payload im Menü Setup.
+
+## 1. Einzelheiten
+
+Traglast, TCP-Position und Selbstkollisionsbox müssen bei jedem Werkzeugwechsel gemeinsam geprüft werden.
+
+### 1.1 Traglast (Payload)
+
+Geben Sie Masse und Schwerpunktposition des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Traglasteinstellungen auf dem Bildschirm Tool/TCP]
+
+- **Mass**: Geben Sie das tatsächliche Gewicht des montierten Werkzeugs ein.
+- **Center of mass**: Geben Sie die Position des Werkzeugschwerpunkts ein.
+
+Weicht der Traglastwert des Werkzeugs vom tatsächlichen Wert ab, ist die Schwerkraftkompensation des Roboters möglicherweise ungenau. Der Roboter kann sich dann bei der **Handführung (Direct Teaching)** schwer oder leicht anfühlen und sich in eine unbeabsichtigte Richtung bewegen.
+
+| Beispiel | Tatsächliche Werkzeugmasse | Eingestellte Werkzeugmasse | Ergebnis |
+| EX1 | 10kg | 0kg | Beim Start der Handführung wird das Gewicht des Werkzeugs nicht ausgeglichen. Der Roboter kann daher nach unten absinken. |
+| EX2 | 1kg | 10kg | Beim Start der Handführung kann der Roboter wegen zu starker Schwerkraftkompensation nach oben steigen. |
+
+### 1.2 Mittenposition des Roboterendes (TCP-Position)
+
+Geben Sie TCP-Position und Orientierung des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Felder der TCP-Position auf dem Bildschirm Tool/TCP]
+
+- **X, Y, Z**: Position des TCP bezogen auf den Werkzeugflansch
+- **RX, RY, RZ**: Drehung des TCP-Koordinatensystems
+
+Der TCP (Tool Center Point) ist der Bezugspunkt, an dem die eigentliche Arbeit ausgeführt wird, zum Beispiel das Ende eines Greifers oder die Spitze eines Schweißbrenners.
+
+Wenn Sie die TCP-Werte ändern, ändert sich der vom Roboter erkannte Arbeitsbezugspunkt. Werden zuvor geteachte Punkte mit Befehlen vom Typ Move L ausgeführt, können tatsächliche Position und Bahn daher von den bisherigen abweichen.
+
+**Stellen Sie für genaues Arbeiten zuerst die TCP-Position des Werkzeugs ein und teachen Sie danach.**
+
+### 1.3 Größe der Selbstkollisionsbox
+
+Legen Sie um das am Roboterende montierte Werkzeug einen virtuellen quaderförmigen Kollisionsbereich fest.
+
+[Abbildung: Größeneinstellungen der Selbstkollisionsbox auf dem Bildschirm Tool/TCP]
+
+- **Position**: Position der Mitte der Kollisionsbox
+- **X-width, Y-width, Z-width**: Größe der Box in Richtung der jeweiligen Achse
+
+Auf Basis der eingegebenen Position und Größe wird eine virtuelle Kollisionsbox um das Werkzeug erzeugt. Wird während der Bewegung eine Berührung der Box mit dem Roboterkörper festgestellt, wird eine Selbstkollision erkannt und die Roboterbewegung eingeschränkt oder gestoppt.
+
+[TIPP]
+
+- Ist die Selbstkollisionsbox kleiner als das tatsächliche Werkzeug, werden Kollisionen zwischen Werkzeug und Roboterkörper möglicherweise nicht vollständig erkannt.
+- Ist die Selbstkollisionsbox viel größer als das tatsächliche Werkzeug, kann eine Selbstkollision auch dort erkannt werden, wo keine tatsächliche Kollision auftritt.
+- Geben Sie nach einem Werkzeugwechsel die Einstellungen für Traglast, TCP-Position und Selbstkollisionsbox passend zum neuen Werkzeug erneut ein.
+
+Beispiel 1030
+
+## 2. Schritt für Schritt: Kollisionsbox des Werkzeugs anwenden und prüfen
+
+Nach Eingabe der oben erklärten Position und Größe erscheint die Kollisionsbox um das Werkzeug. Berührt die Box den Roboterkörper, wird eine Selbstkollision erkannt.
+
+[Abbildung: Bildschirm mit angewendeter Position und Größe der Selbstkollisionsbox]
+
+[Abbildung: Bildschirm bei erkannter Selbstkollision]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/linear_move_offset
+8.8.4 Linear Move Offset (Offset für lineare Bewegungen)
+
+# Linear Move Offset (Offset für lineare Bewegungen)
+
+[Abbildung]
+
+Fügt bezogen auf das Basiskoordinatensystem einen kleinen Offset hinzu. Mit dieser Funktion kann vorübergehend ein Offset von bis zu 20 mm eingestellt werden.

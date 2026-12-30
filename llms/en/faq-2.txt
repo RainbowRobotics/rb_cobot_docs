@@ -1,0 +1,640 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/collision-alarm
+Frequent collision alarms
+
+# Frequent collision alarms
+
+Collision alarms occur often even though nothing was hit. Go through the checks below in order.
+
+## Check 1. Message in the RB UI
+
+Follow the steps that match the message shown in the RB UI when the robot stopped.
+
+### If Out Collision [Code : OUT] appeared
+
+Go to Check 2.
+
+### If Out Collision [Code : ACC] or [GYR] appeared
+
+[Figure: Out Collision ACC screen. GYR looks the same.]
+
+Vibration of the tool flange may have been detected as a collision.
+
+1. Check whether you use a pneumatic tool changer or have mounted the robot on a mobile robot (AMR). It can happen in these cases.
+
+2. In Setup > Cobot, set "TFB Vibration Sensor" to Off and save.
+
+[Figure: Tool flange settings in Setup > Cobot (No. 5), including the output voltage and vibration sensor.]
+
+3. To turn it off only for a certain section, set the vibration sensor to Off with Set in the program.
+
+[Figure: Set > Vibration sensor On/Off in the program]
+
+4. Run the program again to check.
+
+Related manuals: [Cobot settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/cobot), [Vibration sensor On/Off](https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/vibration_sensor)
+
+### If Self Collision appeared
+
+See [Self-collision alarm (Self Collision)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/self-collision).
+
+### If a message about the work area or a singularity appeared
+
+See [Work area and singularity alarms](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/singularity).
+
+### If the joint protection error Input Error (M350~M355) appeared
+
+See [External control input error (M350~M355)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/input-error).
+
+### If the robot arm power turned off (M0)
+
+See [Power turns off during use](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-off).
+
+### If it stopped without a message
+
+See [Program does not run](https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-start).
+
+## Check 2. Contact with surroundings
+
+Check whether the robot, tool, or a cable was touching or being pulled by something when it stopped.
+
+Collision detection is based on the current and vibration of each joint. If the settings do not match the real operating conditions, an alarm can appear even when nothing was hit.
+
+### If something was touching or pulling
+
+There may have been a real collision.
+
+1. Remove the object that was hit or the cable that was caught.
+
+2. Press "Resume" to go on, or "Halt" to end.
+
+[Figure: Out Collision OUT screen]
+
+3. Move the points or cables so that it does not touch again at the same place.
+
+Related manuals: [Out Collision](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating_items/out_collision), [Errors During Operation](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating)
+
+### If nothing was touching or pulling
+
+Go to Check 3.
+
+## Check 3. Tool weight
+
+Check that the tool weight you entered matches the real weight.
+
+Include the weight of the object being held.
+
+### If the weight differs or you are not sure
+
+The difference between the set weight and the real weight may have been judged as a collision.
+
+1. Open Setup > Tool/TCP, enter the mass and center of gravity of the actual tool, and save.
+
+[Figure: Mass and center of gravity in Setup > Tool/TCP]
+
+2. If the weight changes each time an object is picked up, use the Tool List or add a Payload setting to the program to change the weight.
+
+[Figure: Set > Payload in the program]
+
+3. Activate the robot or run the program again to check.
+
+Related manuals: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/tool_tcp), [Payload](https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/tool_payload)
+
+### If the weight matches
+
+Go to Check 4.
+
+## Check 4. When the alarm appears
+
+Check when the alarm appears.
+
+### If it appears only in sections where the robot moves fast
+
+The load of the fast motion may have been detected as a collision.
+
+CAUTION
+
+We do not recommend turning collision detection off completely. Repeated real collisions can affect the durability of the robot.
+
+1. Lower the speed and acceleration in that section.
+
+2. If needed, adjust the collision detection sensitivity only in that section.
+
+[Figure: Set > Collision Threshold in the program]
+
+3. Run the program again to check.
+
+Related manuals: [Collision Threshold](https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/collision_threshold)
+
+### If it always appears in the same section, at any speed
+
+The pose or speed in that section may have increased the load.
+
+CAUTION
+
+We do not recommend turning collision detection off completely. Repeated real collisions can affect the durability of the robot.
+
+1. Avoid poses with the arm stretched far out. The farther it reaches, the less weight it can carry.
+
+[Figure: Payload by model. The farther the center of gravity, the less weight the robot can carry.]
+
+2. Lower the speed and acceleration in that section.
+
+3. If needed, adjust the collision detection sensitivity only in that section.
+
+Related manuals: [Collision Threshold](https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/collision_threshold)
+
+### If it appears even when the robot is still, or at irregular times
+
+Go to Check 5.
+
+## Check 5. Collision threshold
+
+Check whether the collision threshold is set low.
+
+You can check it in Setup > Cobot. The lower the value, the weaker the force that stops the robot.
+
+### If the value is low
+
+The robot is set to stop even at a weak force.
+
+CAUTION
+
+We do not recommend turning collision detection off completely. Repeated real collisions can affect the durability of the robot.
+
+1. In Setup > Cobot, raise the collision threshold slightly and save. The lower the value, the more sensitive it is.
+
+[Figure: Collision threshold in Setup > Cobot (No. 1)]
+
+2. Raise it little by little within your risk assessment, checking each time.
+
+Related manuals: [Cobot settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/cobot)
+
+### If the value is not low
+
+The joint may need to be inspected.
+
+Jog the joints one at a time and tell us the number of the joint that causes the alarm. Include the control box version (System Version). When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#stops-running-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/self-collision
+Self-collision alarm (Self Collision)
+
+# Self-collision alarm (Self Collision)
+
+A Self Collision message appears in the RB UI and the robot stops.
+
+## What to do
+
+[Figure: Arm close to the robot body]
+
+The arm or tool may be outside the work area or too close to the robot body.
+
+1. Check on the RB UI screen whether the arm is outside the area or close to the body.
+
+[Figure: Arm outside the work area]
+
+2. Move the arm to a safe pose with direct teaching.
+
+3. Check that the workspace limits in Setup > Cobot are not smaller than the real work range.
+
+[Figure: Workspace limit in Setup > Cobot (No. 2)]
+
+4. Check that the self-collision box in Setup > Tool/TCP is not larger than the actual tool.
+
+Related manuals: [Self Collision](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating_items/self_collision), [Cobot settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/cobot)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#stops-running-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/singularity
+Work area and singularity alarms
+
+# Work area and singularity alarms
+
+A message about the work area or a singularity appears and the robot stops.
+
+## What to do
+
+[Figure: Area A (directly above and below the base) is a singularity, so the robot may stop there.]
+
+The arm may be fully straight, or passing directly above or below the base.
+
+1. Check whether the robot stopped in area A in the picture or with the arm fully extended.
+2. Change the motion in that section to Move J, or move the points out of area A.
+3. Run it again at a low speed to check.
+
+Related manuals: [Robot Work Area](https://rainbowrobotics.github.io/rb_cobot_docs/manual/product_introduction/robot_workarea)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#stops-running-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/cur-error
+Joint overcurrent error (CUR)
+
+# Joint overcurrent error (CUR)
+
+The robot stops and a CUR error appears in the RB UI.
+
+## Check first: the error shown
+
+Check whether only a CUR error appeared or another error appeared as well.
+
+### If only a CUR error appeared
+
+A joint may have drawn more current than allowed.
+
+CAUTION
+
+If a BIG error follows after you turn the robot back on, do not keep turning the power on. Request service from your distributor.
+
+1. Check that the arm did not hit anything and is not holding an object over the payload limit.
+
+2. Turn off the robot arm power in the RB UI.
+
+[Figure: Pressing Powerdown locks the joint brakes.]
+
+3. Press and hold the power button on the top of the control box for at least 3 seconds to turn it off.
+
+[Figure: Press and hold the power button on the top of the control box for at least 3 seconds.]
+
+4. Turn off the power switch at the bottom as well.
+
+[Figure: Turn off the power switch at the bottom of the control box.]
+
+5. Turn it on again and activate the robot.
+
+[Figure: Activation (Control) button]
+
+### If a BIG error appeared after the CUR error
+
+The joint may need to be inspected.
+
+Do not keep turning the power on. Send the logs, and tell us if there was a collision. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If a JAM or BIG error appeared
+
+See [Joint does not move (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-stuck).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#joint-stuck-err).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-stuck
+Joint does not move (JAM, BIG)
+
+# Joint does not move (JAM, BIG)
+
+A certain joint does not move. Go through the checks below in order.
+
+## Check 1. Caught or pressed arm
+
+Look at whether the robot arm is caught on or pressed against something.
+
+### If it is caught or pressed
+
+An outside force may be keeping the joint from moving.
+
+CAUTION
+
+The arm can drop suddenly when the brake is released. Always support the robot arm and tool while you do this.
+
+1. In the Emergency Move window, choose the method for the joint you need to move. To open it, see [How to use Emergency Move](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/emergency-move).
+
+[Figure: Choose the method for the joint you need to move.]
+
+2. While supporting the robot arm, press OK to release the brake.
+
+[Figure: The brake is released as soon as you press OK.]
+
+3. Move the arm slowly until it is free.
+
+4. Press "Robot Arm Power Off".
+
+[Figure: When you finish, press Robot Arm Power Off.]
+
+5. Activate the robot again.
+
+[Figure: Activation (Control) button]
+
+Related manuals: [Emergency Move in detail](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+### If it is not caught or pressed
+
+Go to Check 2.
+
+## Check 2. Tool weight and center of gravity
+
+Check that the tool weight and center of gravity you entered match the actual tool.
+
+You can check them in Setup > Tool/TCP.
+
+### If the values differ or you are not sure
+
+The settings may differ from the real load, so it was judged as an overload.
+
+1. Open Setup > Tool/TCP, enter the mass and center of gravity of the actual tool, and save.
+
+[Figure: Mass and center of gravity in Setup > Tool/TCP]
+
+2. If the weight changes each time an object is picked up, use the Tool List or add a Payload setting to the program to change the weight.
+
+[Figure: Set > Payload in the program]
+
+3. Activate the robot or run the program again to check.
+
+Related manuals: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/tool_tcp), [Payload](https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/tool_payload)
+
+### If the values match
+
+Go to Check 3.
+
+## Check 3. Moving the joint by hand
+
+Move the joint by hand with emergency direct teaching.
+
+The arm can drop, so always support it. Check with Method 3 in [How to use Emergency Move](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/emergency-move), and cut off the robot arm power when you finish.
+
+### If it moves normally
+
+Go to Check 4.
+
+### If it moves in one direction only
+
+The brake may not be releasing in the direction that does not move.
+
+Write down the joint number and the direction that does not move. Do not open the joint cover yourself. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If it does not move in either direction
+
+The brake or the inside of the joint may have failed.
+
+Do not force it to turn. Tell us the joint number. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If it moves by hand but jogging causes an error
+
+There may be a problem in the motor control system.
+
+Send the logs right after the error occurs. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+## Check 4. After turning the power back on
+
+See whether the error comes back after you turn the power off and on.
+
+Turn it off in the [power-off order](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down), then turn it on again.
+
+[Figure: Turn off the power switch at the bottom of the control box.]
+
+### If the error does not come back
+
+It may have been a temporary overload.
+
+1. Check for sections where the robot hits something or holds a heavy object, and reduce them.
+
+### If the error comes back
+
+The joint may need to be inspected.
+
+Prepare the error code, the joint number, a video, and the logs. Do not open the joint cover yourself. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#joint-stuck-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/overload-a131
+Joint overload history (A131)
+
+# Joint overload history (A131)
+
+An A131 error appears in the RB UI.
+
+## A131: History of shutdown from joint overload
+
+- **A131** The history of the robot arm being turned off due to overload remains. Check the situation and reboot the control box.
+
+The robot arm may have shut down from an overload before.
+
+1. Remove the cause of the overload, such as a collision or a heavy tool.
+
+2. Check that the weight in Setup > Tool/TCP matches the actual tool.
+
+[Figure: Mass and center of gravity in Setup > Tool/TCP]
+
+3. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down), turn it on again, and activate the robot.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a131).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/no-activation
+Robot arm does not activate (A codes)
+
+# Robot arm does not activate (A codes)
+
+The robot arm does not activate. Go through the checks below in order.
+
+## Check 1. Emergency stop switch
+
+Look at whether the emergency stop switch is pressed.
+
+[Figure: Location of the emergency stop switch]
+
+### If it is pressed
+
+The robot is in emergency stop.
+
+1. Make sure the area around the robot is safe.
+
+2. Turn the switch clockwise to release it.
+
+[Figure: Turn the emergency stop switch clockwise to release it.]
+
+3. Activate the robot again in the RB UI.
+
+[Figure: Activation (Control) button]
+
+Related manuals: [Emergency Stop Switch](https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/emc_stop_switch)
+
+### If it is not pressed
+
+Go to Check 2.
+
+## Check 2. A code in the RB UI
+
+Find the A code shown in the RB UI in the list below and see the linked item. If you cannot find the code, go to Check 3.
+
+It is shown on the left side of the error window, like [A2]. For a description of each code, see the [System Code Table](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table).
+
+[Figure: A2 error screen]
+
+- **A2** Emergency stop switch or cable: [Emergency stop and power check errors (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-power)
+- **A1, A3, A4** Power check failed: [Emergency stop and power check errors (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-power)
+- **A7** Tool weight setting: [Tool weight and tool flange errors (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-tool)
+- **A8, A186** Tool flange communication: [Tool weight and tool flange errors (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-tool)
+- **A9** Installation angle: [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A10, A32~A37** Joint angle check required (MT/PVL): [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A11** Joint sensor signal (NONI): [How to handle a NONI error (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/noni-a11)
+- **A12, A90~A94** Safety input (EMS, PRS, HSS, SSS): [Safety switch release error (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/sss-a94)
+- **A14** Direct teaching button during activation: [Direct teaching error during activation (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-touch)
+- **A15, A154** Robot model mismatch: [Robot model mismatch (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Joint angle out of range: [Joint angle out of range (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Robot arm communication: [Robot arm communication errors (A5, A130, etc.)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** A joint does not move normally: [Joint does not move (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-stuck)
+- **A50, A51** Control box internal communication: [Control box internal communication error (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/inner-comm)
+- **A52~A55, A132** Control box internal power or fuse: [24V fuse check (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/fuse-a132)
+- **A72~A77** Joint angle check (MUL): [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A97, A127~A129** Power supply (SMPS) fault history: [Power supply error (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/smps-error)
+- **HCT** Control box overheating: [Control box overheating (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/hct-error)
+- **A131** History of shutdown from joint overload: [Joint overload history (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/overload-a131)
+- **A156~A161** Emergency stop or safety switch triggered during activation: [Safety switch release error (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/sss-a94)
+
+## Check 3. After turning the power back on
+
+See whether the same code appears after you turn the power completely off and on.
+
+Turn it off in the [power-off order](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down), then turn it on again.
+
+[Figure: Turn off the power switch at the bottom of the control box.]
+
+### If the robot arm activates
+
+It may have been a temporary error.
+
+1. You can keep using the robot.
+2. If it happens often, [send the logs](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/error-code-log) and request service from your distributor.
+
+### If a different code appears
+
+Go back to Check 2 and find the new code.
+
+### If the same code appears
+
+A part may need to be inspected.
+
+Prepare a photo of the RB UI screen showing the code, and the logs. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-activation-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-power
+Emergency stop and power check errors (A1~A4)
+
+# Emergency stop and power check errors (A1~A4)
+
+An A1, A2, A3, or A4 error appears in the RB UI.
+
+## A2: Emergency stop switch or cable
+
+- **A2** Please check the EMG switch. Or check the Reset button status. Or check the robot-control box cable connection.
+- **M63** Check EMG (EMO) Switch or Reset Switch status.
+
+The emergency stop switch or main cable needs to be checked.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. Turn the emergency stop switch clockwise to release it, and activate the robot again.
+
+[Figure: Turn the emergency stop switch clockwise to release it.]
+
+2. If nothing changes, [turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+3. Unplug the main cable at the control box side and plug it all the way back in. Also check that no pin is bent.
+
+[Figure: Control box side of the main cable. This connector has pins.]
+
+4. Replug the robot arm side in the same way.
+
+[Figure: Robot arm side of the main cable. This connector has holes.]
+
+## A1, A3, A4: Power check failed
+
+- **A1** Please check the Control Box.
+- **A3** Please check the Control Box.
+- **A4** Please check the Control Box.
+
+The control box and cables need to be checked.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+2. Unplug the main cable at the control box side and plug it all the way back in. Also check that no pin is bent.
+3. Replug the robot arm side in the same way.
+4. Turn on the power and activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a2).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-tool
+Tool weight and tool flange errors (A7, A8)
+
+# Tool weight and tool flange errors (A7, A8)
+
+An A7 or A8 error appears in the RB UI.
+
+## A7: Tool weight setting
+
+- **A7** Failure in the process of checking the load applied to the robotic arm joint. Check if the load setting is set similar to the actual situation in the Tool menu of the Setup page. Or inspect the robot arm to see if there is a stuck situation with the external environment. When a stuck situation occurs, the situation must be resolved by manually releasing the joint brake.
+
+The tool weight setting may be wrong, or the arm may be caught on something.
+
+1. In Setup > Tool/TCP, enter the mass and center of gravity of the actual tool and save.
+
+[Figure: Mass and center of gravity in Setup > Tool/TCP]
+
+2. Check that the arm is not caught on anything nearby. If it is, free it as described in [How to use Emergency Move](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/emergency-move).
+
+3. Activate the robot again.
+
+[Figure: Activation (Control) button]
+
+Related manuals: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/tool_tcp)
+
+## A8, A186: Tool flange communication
+
+- **A8** Tool Flange Check Fail! Please check the Robot Connection.
+- **A186** During the robot arm activation process, communication with Tool Flange is unstable.
+- **M66** Robot Tool Flange Board (TFB) connection check Fail.
+- **M67** Robot Tool Flange DAQ time out.
+
+The tool flange may not be communicating.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Unplug the main cable at the control box side and plug it all the way back in. Also check that no pin is bent.
+
+[Figure: Control box side of the main cable. This connector has pins.]
+
+3. Replug the robot arm side in the same way.
+
+[Figure: Robot arm side of the main cable. This connector has holes.]
+
+4. Disconnect the device connected to the tool flange.
+
+5. Turn on the power and activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a7).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

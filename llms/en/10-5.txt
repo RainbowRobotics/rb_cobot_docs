@@ -1,0 +1,349 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/program_and_robot_state_input_bypass
+Program and Robot State, Input Bypass
+
+# Program and Robot State, Input Bypass
+
+## 10.16.2.1 H=Program Run / L=Idle
+
+H=Running a program or executing an action command
+
+L=Idle Situation
+
+## 10.16.2.2 L=Program Run / H=Idle
+
+L=Running a program or executing an action command
+
+H=Idle Situation
+
+## 10.16.2.3 H=Collision Detected
+
+Indicates whether an out-collision or self-collision has been detected.
+
+(High State)
+
+## 10.16.2.4 H=Direct Teaching mode
+
+Indicates that direct instruction mode is running.
+
+(High State)
+
+## 10.16.2.5 Bypass Din
+
+Passes digital input signals of the same number as the selected port.
+
+## 10.16.2.6 Bypass Tool Din 0
+
+Passes tool flange input port 0 signal.
+
+## 10.16.2.7 Bypass Tool Din 1
+
+Passes tool flange input port 1 signal.
+
+## 10.16.2.8 H=Robot Ready / L=Not Init.
+
+H=Robot Arm Activation Status
+
+L=Robot Arm Disabled
+
+## 10.16.2.9 H=Real mode / L=Simulation
+
+H=Real Robot Mode Status
+
+L=Simulation Mode Status
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/motion_power_collision_detection_and_inbox
+Motion, Power, Collision Detection and Inbox
+
+# Motion, Power, Collision Detection and Inbox
+
+## 10.16.2.10 H=Robot Moving / L=Idle
+
+H=When the robot's arm is moving
+
+L=When the robot arm is stationary
+
+## 10.16.2.11 L=Robot Moving / H=Idle
+
+L=When the robot's arm is moving
+
+H=When the robot arm is stationary
+
+## 10.16.2.12 H=Robot Initialize Fail
+
+When the robot fails during the activation process
+
+(High State)
+
+## 10.16.2.13 H=Robot Power On / L=Off
+
+H=DC power applied to robot arm
+
+L=Power-off Status
+
+## 10.16.2.14 H=Coll. Detection On / L=Off
+
+H=External collision detection mode on
+
+L=External collision detection mode off
+
+## 10.16.2.15 H=Pause state
+
+Indicates that the program and operation are paused.
+
+(High State)
+
+## 10.16.2.16 H=Inbox 0 Trap Flag On
+
+Indicates the status of the trap at in-box 0.
+
+(High State)
+
+## 10.16.2.17 H=Inbox 1 Trap Flag On
+
+Indicates the status of the trap at in-box 1.
+
+(High State)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/run_screen_mode_and_signal
+Run Screen, Mode and Signal
+
+# Run Screen, Mode and Signal
+
+## 10.16.2.18 PWM Module
+
+Use the port as a PWM module.
+
+## 10.16.2.19 H=TPU is connected
+
+Indicates that the Teaching Pendant (Ui) is connected.
+
+(High State)
+
+## 10.16.2.20 H=Run in MAKE page
+
+Indicates that the program is currently running in the MAKE window.
+
+(High State)
+
+## 10.16.2.21 H=Run in PLAY page
+
+Indicates that the program is currently running in the PLAY window.
+
+(High State)
+
+## 10.16.2.22 H=Is Conveyor mode
+
+Indicates that conveyor mode is in use.
+
+(High State)
+
+## 10.16.2.23 H=Control Box Boot
+
+Indicates the controller box boot-complete status.
+
+(High State)
+
+## 10.16.2.24 H=Force Control mode
+
+Indicates that force control mode is in use.
+
+(High State)
+
+## 10.16.2.25 PC Alive Pulse
+
+A pulse signal (Alive signal) 0.5 Hz to confirm that the main PC in the control box is alive.
+
+## 10.16.2.26 H=Speed Bar 100%
+
+Indicates that the speed control bar is 100%.
+
+(High State)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/program_tcp_position_and_alarm
+Program, TCP Position and Alarm
+
+# Program, TCP Position and Alarm
+
+## 10.16.2.27 H=Last Program Load Success
+
+Indicates that the last run of 'Load a program' was successful.
+
+If there is a grammatical error in the written program, the load fails.
+
+(High State)
+
+## 10.16.2.28 H=TCP is in Inbox 0
+
+Indicates that TCP has entered the in-box area 0.
+
+(High State)
+
+## 10.16.2.29 H=TCP is in Inbox 1
+
+Indicates that TCP has entered the in-box area 1.
+
+(High State)
+
+## 10.16.2.30 H=Is Alarm
+
+Indicates that the alarm function on the program has been turned on and program is paused.
+
+(High State)
+
+## 10.16.2.31 H=Robot posture is Begin posture
+
+Indicates that the robot arm is currently in the start position (home position).
+
+The starting position (home position) is defined based on the currently loaded program.
+
+(High State)
+
+## 10.16.2.32 H=Emergency Teaching Enable
+
+Indicates that emergency direct teaching mode is enabled.
+
+(High State)
+
+## 10.16.2.33 H=Prog. Run in Sub.P area
+
+When the currently running program section is a sub-program (Sub.P ), High signal is output.
+
+(High State)
+
+## 10.16.2.34 H=Normal Program Run / L=Others
+
+H=Normal program play status / L=Other cases
+
+(A case that is not a pause due to pause or external collision detection is defined as 'normal')
+
+(High State)
+
+## 10.16.2.35 L=Normal Program Run / H=Others
+
+L=Normal program play status / H=Other cases
+
+(A case that is not a pause due to pause or external collision detection is defined as 'normal')
+
+(Low State)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/hand_controller_inbox_and_output_sync
+Hand Controller, Inbox and Output Sync
+
+# Hand Controller, Inbox and Output Sync
+
+## 10.16.2.36 H=Hand Controller F1 pressed
+
+Indicates that the F1 button on the hand controller is pressed.
+
+## 10.16.2.37 H=Hand Controller F2 pressed
+
+Indicates that the F2 button on the hand controller is pressed.
+
+## 10.16.2.38 H=Hand Controller F3 pressed
+
+Indicates that the F3 button on the hand controller is pressed.
+
+## 10.16.2.39 H=Hand Controller F4 pressed
+
+Indicates that the F4 button on the hand controller is pressed.
+
+## 10.16.2.40 L=TCP is in Inbox 0
+
+Indicates that TCP has entered the in-box area 0.
+
+(Low State)
+
+## 10.16.2.41 L=TCP is in Inbox 1
+
+Indicates that TCP has entered the in-box area 1.
+
+(Low State)
+
+## 10.16.2.42 Sync with Dout 0~15
+
+Indicates the signal in synchronization with the signal from 0 to 15.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/sos_emergency_stop_and_speed_limit
+SOS, Emergency Stop and Speed Limit
+
+# SOS, Emergency Stop and Speed Limit
+
+## 10.16.2.43 H=Is SOS State
+
+Indicates the SOS status.
+
+(High state)
+
+## 10.16.2.44 L=Is SOS State
+
+Indicates the SOS status.
+
+(Low state)
+
+## 10.16.2.45 H=EMG Button Released / L=Pressed
+
+Outputs High when the emergency switch is released.
+
+## 10.16.2.46 L=EMG Button Released / H=Pressed
+
+Outputs Low when the emergency switch is released.
+
+## 10.16.2.47 L=Robot Speed under 250mm/s
+
+Outputs Low when the robot arm speed is below 250 mm/s.
+
+## 10.16.2.48 H=Robot Speed under 250mm/s
+
+Outputs High when the robot arm speed is below 250 mm/s.
+
+## 10.16.2.49 H=Near Joint Limit
+
+Outputs High when the robot arm reaches a singularity.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/loading_teleoperation_and_safety_input
+Loading, Teleoperation and Safety Input
+
+# Loading, Teleoperation and Safety Input
+
+## 10.16.2.50 H=Robot Arm under Activation
+
+Outputs High when the robot arm power is being supplied.
+
+## 10.16.2.51 H=Under program Loading
+
+Indicates the program loading state.
+
+## 10.16.2.52 H=TeleOperation Master
+
+Indicates TeleOperation Master state.
+
+## 10.16.2.53 H=TeleOperation Slave
+
+Indicates TeleOperation Slave state.
+
+## 10.16.2.54 H=Servo Mode & Idle
+
+Indicates Servo Mode (Idle state).
+
+## 10.16.2.55 H=Safety EMS2 Pressed
+
+Outputs High when the EMS2 wiring is not in a shorted state.
+
+## 10.16.2.56 H=Safety PRS Pressed
+
+Outputs High when the PRS wiring is not in a shorted state.
+
+## 10.16.2.57 H=Safety HSS Pressed
+
+Outputs High when the HSS wiring is not in a shorted state.
+
+## 10.16.2.58 H=Safety SSS Pressed
+
+Outputs High when the SSS wiring is not in a shorted state.

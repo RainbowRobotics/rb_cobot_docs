@@ -1,0 +1,22 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/stop_category
+
+# Stoppkategorie
+
+Die Sicherheitsfunktion kann den Roboter in den drei Stoppkategorien nach IEC 60204-1 anhalten.
+
+| Stopp- / kategorie | Beschreibung |
+| 0 / [STO] | Der Roboter wird sofort stromlos geschaltet und angehalten. / * Die Gelenkbremsen können verschleißen, was die Lebensdauer des Roboters verkürzen kann. / Verwenden Sie diese Kategorie nur, wenn es unvermeidbar ist. / ** Da die Stromversorgung des Roboters abgeschaltet wird, muss er nach Beseitigung der Gefahr vor der erneuten Verwendung neu gestartet werden. |
+| 1 / [SS1] | Alle Gelenke des Roboters werden maximal verzögert und angehalten, danach wird die Stromversorgung abgeschaltet. / * Da die Stromversorgung des Roboters abgeschaltet wird, muss er nach Beseitigung der Gefahr vor der erneuten Verwendung neu gestartet werden. |
+| 2 / [SS2] | Alle Gelenke des Roboters werden maximal verzögert und angehalten, danach geht der Roboter in den Zustand SOS über. / * SOS: Hält die aktuelle Position bei eingeschaltetem und aktiviertem Roboter / und löst Stoppkategorie 0 aus, wenn eine Positionsänderung erkannt wird. / ** Da die Stromversorgung nicht abgeschaltet wird, kann der Roboter nach Beseitigung der Gefahr sofort wieder verwendet werden. |
+
+VORSICHT
+
+- Gemäß ISO10218-1 5.5.2 und 5.5.3 muss für Not-Halt und Schutzhalt eine geeignete Stoppkategorie gewählt werden.
+
+- Für den Not-Halt muss Stoppkategorie 0 oder 1 gewählt werden.
+
+- Nach einem Not-Halt ist eine Aktivierung erforderlich.
+
+- Für den Schutzhalt muss mindestens eine der Stoppkategorien 0 und 1 gewählt werden.
+
+- Für zusätzliche Schutzhalte kann Stoppkategorie 2 verwendet werden.

@@ -1,0 +1,31 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_security_items/communication_ports_overview
+
+# Übersicht der Kommunikationsports
+
+Die Steuerbox von Rainbow Robotics stellt die folgende Netzwerkkommunikation bereit.
+
+-
+            Netzwerke für Robotersteuerung, Datenerfassung usw.
+
+- Robotersteuerung: Portnummer 5000
+
+- Abruf von Roboterdaten/-status: Portnummer 5001
+
+-
+            Netzwerk für industrielle Kommunikation und allgemeinen Datenaustausch
+
+- Modbus TCP: Portnummer 502
+
+- Mitsubishi MC-Kommunikation: benutzerdefinierte Portnummer
+
+- LS Elec. XGT-Kommunikation: Portnummer 2004
+
+- OMRON FINS-Kommunikation: benutzerdefinierte Portnummer
+
+- SIEMENS S7-Kommunikation: Portnummer 102
+
+- HMI MemLink-Kommunikation: benutzerdefinierte Portnummer
+
+- Allgemeine TCP/IP-Kommunikation: benutzerdefinierte Portnummer
+
+Wie oben erwähnt sind die Ports 5000 und 5001 _immer_ offen. Die übrigen Datenports stehen nur zur Verfügung, wenn der Benutzer sie ausdrücklich einrichtet/programmiert.

@@ -1,0 +1,27 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/tool_flange_digital_output_items/precautions_when_using
+
+# Precauciones de uso
+
+Los elementos de salida Digital son de tipo NPN, pero incorporan una resistencia pull-up interna de 10K.
+
+La mayoría de los elementos (LED, electroválvulas, relés) pueden utilizarse como en el entorno de prueba n.º 3 o como en la función de aplicación de señales digitales a un Gripper comercial. Sin embargo, pueden no funcionar en entornos que utilicen un divisor de tensión, como los elementos de entrada Digital de nuestra Tool Flange.
+
+     [Figura]
+
+    Si se conecta nuestra salida Digital a una entrada Digital
+
+     [Figura]
+
+    Salida Digital Low
+
+La entrada Digital recibe 0V y se lee como Low.
+
+     [Figura]
+
+    Salida Digital High
+
+Según el valor de la resistencia, es posible que la entrada Digital no reconozca la señal.
+
+En el caso anterior, si EVCC es de 24Vdc, la tensión aplicada a la MCU es de unos 2V, que se reconocen como Low.
+
+Si es inevitable trabajar en estas condiciones, debe ajustarse la relación de resistencias de la etapa de entrada Digital.

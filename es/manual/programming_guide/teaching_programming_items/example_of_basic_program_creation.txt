@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/example_of_basic_program_creation
+
+# Ejemplo de enseñanza/creación de un programa de movimiento
+
+A continuación se muestra un ejemplo en el que se crea y ejecuta un programa sencillo con las funciones Move y Point descritas anteriormente.
+
+1. **[Step 1]** Cree un proyecto nuevo.
+
+    [Figura]
+
+2. **[Step 2]** Añada la función Move al tree del programa.
+
+En el Tree se crea un punto con el atributo de movimiento Move J, como se muestra a continuación.
+
+    [Figura]
+
+3. **[Step 3]** Lleve el robot a una postura determinada con el jog.
+
+En este ejemplo, los ejes se mueven hasta que los ángulos de las articulaciones son [Base:0’, Shoulder:0’, Elbow:90’, Wrist1:-90’, Wrist2:90’, Wrist3:0’].
+
+Al hacer clic en la función Point del tree del programa, aparece la siguiente ventana emergente de configuración del punto.
+
+    [Figura]
+
+4. **[Step 4]** En la ventana emergente del punto, pulse el botón Obtener (Get) para cargar la postura/los ángulos actuales del robot.
+
+Se cargan los ángulos de la última postura. Pulse Aplicar (Set) para guardar esta configuración en el punto.
+
+    [Figura]
+
+5. **[Step 5]** El resultado del procedimiento anterior es el siguiente.
+
+    [Figura]
+
+6. **[Step 6]** Repita varias veces los Step 1~4 para enseñar el movimiento deseado.
+
+La estructura del programa de ejemplo terminado es la siguiente.
+
+    [Figura]
+
+7. **[Step 7]** Una vez terminada la enseñanza, puede ejecutar el proyecto en la pantalla de trabajo para mover el brazo robótico real.
+
+Utilice el modo Simulation para probar el movimiento en simulación o el modo Real Robot para mover el robot real.
+
+Al hacer clic en el botón de reproducción (▷) de la parte inferior de la pantalla, aparece una pantalla para llevar el brazo robótico a la postura definida como postura inicial (begin), como en la siguiente figura.
+
+    [Figura]
+
+Mientras se mantiene pulsado el botón de aproximación, el brazo robótico se mueve hacia la postura inicial. Al finalizar, aparece un mensaje emergente que indica que se ha alcanzado la postura inicial.
+
+    [Figura]
+
+8. **[Step 8]** Cuando el robot ha alcanzado la postura inicial, el programa está listo para ejecutarse.
+
+Vuelva a hacer clic en el botón de reproducción de la parte inferior para ejecutarlo.
+
+    [Figura]
+
+A continuación se muestra el programa en ejecución.
+
+    [Figura]
+
+PRECAUCIÓN
+
+- La parte que se está ejecutando se muestra en amarillo en la UI.

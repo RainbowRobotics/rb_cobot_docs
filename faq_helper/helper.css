@@ -1,0 +1,132 @@
+:root{color-scheme:light;--bg:#fff;--edge:#b9b9c2;--warn:#fff6dc;--ink:#1f1f24;--sub:#5d5d66;--line:#d9d9de;--soft:#f5f5f6;--red:#d5342a;--redsoft:#fdf0ee;--ok:#0b7a53}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--red);text-underline-offset:3px}
+img{max-width:100%;display:block}
+h1,h2,p,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid #2467d6;outline-offset:2px}
+/* FAQ 페이지 안에 넣었을 때 */
+.em{overflow:hidden}
+.em .in{max-width:none;padding-inline:2px}.em main{padding-block:14px 30px!important}
+.in{max-width:960px;margin:0 auto;padding-inline:20px}
+#steps{position:sticky;top:0;z-index:2;background:var(--bg)}#steps .fs{max-width:960px;margin:0 auto;padding-inline:20px}
+main{padding-block:32px 45vh}
+/* 이어지는 단계 */
+.node{position:relative;padding:0 0 26px 40px}
+.node::before{content:"";position:absolute;left:11px;top:14px;bottom:-14px;width:2px;background:var(--line)}
+.node:last-child::before{display:none}
+.node::after{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.node.cur::after{border-color:var(--red);background:var(--red)}
+.node.end::after{border-color:var(--ok);background:var(--ok)}
+.node.tk::after{border-color:var(--ink);background:var(--ink)}
+.node.old{padding-bottom:18px}
+.old .q{font-size:15.5px;color:var(--sub)}
+.old .sel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:3px;font-weight:650}
+.old .sel button{border:0;background:none;padding:6px 0;color:var(--sub);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.cur h2,.end h2,.tk h2{font-size:clamp(22px,3.4vw,28px);line-height:1.32;letter-spacing:-.015em}
+.cur,.end,.tk{scroll-margin-top:18px}
+.hint{color:var(--sub);margin-top:8px}
+.kind{font-weight:650;color:var(--red);font-size:16px;margin-bottom:2px}
+.pic{margin:0;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.pic img{width:100%;height:auto}
+.pic figcaption{font-size:15px;line-height:1.45;color:var(--sub);padding:9px 13px 10px;border-top:1px solid var(--line)}
+.pics{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}
+/* 선택 버튼 */
+.opts{display:grid;gap:10px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.opt{display:flex;align-items:center;gap:13px;min-height:58px;text-align:left;background:var(--bg);border:1.5px solid var(--edge);border-radius:10px;padding:10px 16px;font-weight:620;line-height:1.4}
+.opt:hover{border-color:var(--red);background:var(--redsoft)}
+.opt img{flex:none;width:88px;height:62px;object-fit:contain;mix-blend-mode:multiply}
+.opt small{display:block;font-weight:400;color:var(--sub);font-size:14px}
+.opt.dim{border-style:dashed;color:var(--sub);font-weight:500}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.ok:hover{background:#09674a}
+.cards{gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;font-size:19px}
+.cards .opt:not(.card){grid-column:1/-1}
+.card img{width:100%;height:230px;padding:10px;background:#fff;border-bottom:1px solid var(--line);mix-blend-mode:normal}
+.card span{padding:15px 18px 17px}
+main:has(.start){max-width:1180px;padding-bottom:48px}
+.node.start{padding-left:0}
+.node.start::after{display:none}
+.pick{background:#f6f6f7;border-radius:8px;padding:28px 24px 30px;margin-top:16px}
+.pick h2{font-size:24px;line-height:1.35;letter-spacing:-.015em}
+.em .pick{margin-inline:-2px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:14px;padding:0 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;font-size:16px}
+.back:hover{border-color:var(--ink)}
+.copy{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:18px}
+.copy h3{margin:0;font-size:19px}
+.copy pre{margin:14px 0 0;padding:14px 16px;background:var(--soft);border-radius:8px;font:inherit;font-size:15.5px;line-height:1.6;white-space:pre-wrap;max-height:340px;overflow:auto}
+.copy .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.copy .go{border:0;margin:0}
+.copied{color:var(--ok);font-weight:650;margin-top:10px}.copied:empty{display:none}.after{margin:14px 0 0}
+/* 조치 */
+.todo{grid-template-columns:minmax(0,1fr);list-style:none;counter-reset:s;margin-top:18px;display:grid;gap:30px}
+.todo li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px 13px;font-size:18px}
+.todo li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.todo div{padding-top:2px;font-weight:600}
+.todo .pic{grid-column:2}
+.lk{background:none;border:0;padding:0;color:var(--red);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.warn{background:var(--warn);border-radius:8px;padding:11px 15px;margin-top:14px}
+.warn b{margin-right:8px}
+.code{background:var(--soft);border-radius:8px;padding:11px 15px;margin-top:14px;font-size:16px}
+.links{margin-top:12px;font-size:15.5px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.ask{font-weight:650;margin-top:22px}
+.ask+.opts{margin-top:10px}
+form{display:flex;gap:10px;margin-top:18px;max-width:440px}
+form input{flex:1;height:54px;border:2px solid var(--ink);border-radius:10px;padding:0 16px;font-weight:650;text-transform:uppercase}
+form button{border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:650;padding:0 22px}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;max-width:none;margin:0;color:#3c3c43}
+.find div{position:relative;flex:0 1 420px}
+.find svg{position:absolute;left:14px;top:15px;fill:none;stroke:#67676c;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+.find input{display:block;width:100%;height:46px;border:1px solid #c2c2c4;border-radius:4px;padding:0 12px 0 40px;font-size:16px;font-weight:400;text-transform:none}
+.find input:focus-visible{outline:3px solid #3c3c43;outline-offset:1px}
+.find input::placeholder{color:#67676c}
+.find p{flex:1 1 300px;font-size:16px;line-height:24px;color:#67676c}
+#found:not(:empty){margin-bottom:34px}
+#found h3{font-size:20px;line-height:1.4;margin:26px 0 0;scroll-margin-top:18px}
+#found .opts{margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.err{color:var(--red);font-weight:600;margin-top:8px}
+.go{display:inline-flex;align-items:center;min-height:54px;border-radius:10px;background:var(--red);color:#fff;font-weight:650;padding:0 26px;text-decoration:none;margin-top:18px}
+dialog{border:0;border-radius:14px;padding:0;width:min(980px,calc(100vw - 20px));max-height:calc(100dvh - 20px);color:var(--ink)}
+dialog::backdrop{background:rgba(20,20,24,.66)}
+.dh{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;gap:16px;padding:11px 12px 11px 22px;border-bottom:1px solid var(--line);font-weight:650}
+.dh button{margin-left:auto;flex:none;border:0;background:var(--soft);border-radius:8px;min-height:44px;padding:0 18px;font-weight:600}
+.db{padding:18px 22px 26px}
+@media(max-width:560px){.card img{height:200px}body{font-size:16px}.in{padding-inline:16px}.node:not(.start){padding-left:28px}.node::before{left:7px}.node::after{left:0}.todo li{font-size:17px}.todo .pic{grid-column:1/-1}.opts{gap:8px}.cards{gap:14px}.db{padding-inline:16px}.find div{flex-basis:100%}.pick{padding:22px 14px 16px}}
+@media(prefers-reduced-motion:no-preference){.cur,.end,.tk{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+/* 다크 모드 (사이트의 설정을 따라감) */
+.dark{color-scheme:dark;--bg:#1b1b1f;--ink:#dfdfd6;--sub:#a3a3ad;--line:#3c3f44;--soft:#25262b;--red:#f0655b;--redsoft:#33211f;--ok:#1b8f65;--edge:#5a5d66;--warn:#3a321c}
+.dark .opt img{mix-blend-mode:normal;background:#fff;border-radius:6px}.dark .card img{border-radius:0}
+.dark form input{background:#25262b}
+.dark .pic img{background:#fff}
+.dark .todo li::before{color:#1b1b1f}.dark .find input::placeholder{color:#8b8b95}
+.dark :is(.go,form button){background:#c8392e;color:#fff}.dark .copied{color:#4cc295}
+/* 기존 매뉴얼 본문과 같은 모양: 글자 크기, 번호 동그라미, 주의 상자, 링크, 모서리.
+   사이트 값은 .vitepress/style/redesign-doc.css 를 따르므로 그쪽을 바꾸면 여기도 맞춥니다. */
+:root{--ink:#3c3c43;--sub:#67676c;--line:#dce1e6;--edge:#c3cad1;--red:#e43c2f;--rule:#1e2328;--warn:#fff9e3;--warnline:#e8d48a}
+.dark{--ink:#dfdfd6;--sub:#98989f;--line:#343a42;--edge:#4a525c;--red:#e74236;--rule:#e6e9ec;--warn:#2a2517;--warnline:#5a4a20}
+body{font-size:16px;line-height:1.6}
+.cur h2,.end h2,.tk h2,.pick h2{font-size:21px;line-height:1.45;font-weight:700;letter-spacing:-.01em}
+.copy h3,#found h3{font-size:18px}
+.old .q,.old .sel button,.links,.code,.copy pre{font-size:15px}
+.kind{font-size:14px}
+.opt{font-size:16px;font-weight:600;border-width:1px;border-radius:6px}
+.card{font-size:16.5px}.card span{padding:13px 16px 14px}
+form input{border:1px solid var(--edge);border-radius:6px}form input:focus{border-color:var(--red)}.find input{font-weight:400}
+form button,.go,.back,.dh button{border-radius:6px}.go{min-height:48px;padding:0 22px}
+.back{border-width:1px;font-size:15px}
+.pic,.copy{border-radius:6px}.copy pre,.code{border-radius:6px}
+.pic figcaption{border-top:0;text-align:center;font-size:14px;padding:8px 12px 10px}
+.todo{gap:24px}.todo li{position:relative;grid-template-columns:28px minmax(0,1fr);gap:12px 18px;font-size:16px}
+.todo li::before,.dark .todo li::before{box-sizing:border-box;width:28px;height:28px;border:2px solid var(--rule);background:var(--bg);color:var(--rule);font-size:13px;font-weight:650;z-index:1}
+.todo li:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;bottom:-24px;width:2px;background:var(--line)}
+.todo div{font-weight:400;padding-top:1px}
+a,.lk{color:var(--rule);font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+a:hover,.lk:hover{color:var(--red)}a.go{color:#fff;text-decoration:none}
+.warn{position:relative;overflow:hidden;border:1px solid var(--warnline);border-radius:6px;padding:14px 20px 14px 34px}
+.warn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(-45deg,#ffc20e 0 8px,#1e2328 8px 16px)}
+.warn b{display:table;margin:0 0 8px;padding:3px 12px;border-radius:4px;line-height:1.5;background:#ffc20e;color:#1e2328}
+@media(max-width:560px){.cur h2,.end h2,.tk h2,.pick h2{font-size:19px}.todo li{font-size:16px}.todo li:not(:last-child)::after{display:none}}
+.pick{background:var(--soft);border-radius:6px}.find,.find p,.find input::placeholder,.find svg{color:var(--sub);stroke:var(--sub)}.find input{border-color:var(--edge);border-radius:6px}

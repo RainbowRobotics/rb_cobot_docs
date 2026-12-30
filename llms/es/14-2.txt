@@ -1,0 +1,174 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table_items/activation_message_code_a
+14.5.1 Códigos de mensajes de activación (A)
+
+# Códigos de mensajes de activación (A)
+
+| A1 | Fallo en la comprobación de la alimentación / Compruebe la caja de control. |
+| A2 | Fallo en la comprobación de la alimentación / Compruebe el interruptor EMG, el estado del botón Reset o la conexión del cable entre el robot y la caja de control. |
+| A3 | Fallo en la comprobación de la alimentación / Compruebe la caja de control. |
+| A4 | Fallo en la comprobación de la alimentación / Compruebe la caja de control. |
+| A5 | Fallo en la comprobación del dispositivo (MC) / Fallo en la comprobación del controlador del motor. Compruebe la conexión del robot. |
+| A6 | Fallo de inicialización / Reinicie el sistema e inténtelo de nuevo. |
+| A7 | Fallo en la comprobación de la carga (par) de las articulaciones del brazo robótico / Fallo durante la comprobación de la carga aplicada a las articulaciones del brazo robótico. Compruebe en el menú Tool de la página Setup que la carga configurada sea similar a la real, o inspeccione el brazo robótico por si está atrapado con algún elemento del entorno. Si está atrapado, resuelva la situación liberando manualmente el freno de la articulación. |
+| A8 | Fallo en la comprobación del dispositivo (TPB) / ¡Fallo en la comprobación de la brida de herramienta! Compruebe la conexión del robot. |
+| A9 | Fallo en la comprobación de la sincronización de ángulos / Compruebe la configuración de montaje del robot en el menú de configuración 'Cobot'. |
+| A10 | Código de error (MT_ERR) / Ejecute la función 'Joint Maintenance/Recovery' del menú de configuración 'Utility'. |
+| A11 | Error del sistema (CODE: NONI_ERR) / Póngase en contacto con el fabricante. |
+| A12 | Error del sistema (CODE: GPSW_ERR) / Compruebe la conexión de DIN 16/17 (interruptor de parada de protección). |
+| A13 | Error fatal (CODE: 48SW_ERR) / Compruebe el estado del interruptor de 48V (parte frontal de la caja de control). |
+| A14 | Parada de la inicialización (CODE: TCH_ERR) / No toque el robot durante la inicialización. No pulse el botón de guiado manual durante la inicialización. |
+| A15 | No se puede leer la información del brazo robótico / Vuelva a realizar el proceso de activación del brazo robótico. El brazo robótico conectado no coincide con el modelo de robot configurado en la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| A16 | No se puede activar (iniciar) el brazo robótico / Reinicie todo el sistema. Reinicie la caja de control. |
+| A17 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación está fuera del rango permitido. Compruebe el ángulo de la articulación. |
+| A18 | No se puede ejecutar la activación del robot / ¡¡Otro proceso está ejecutando la activación!! |
+| A19 | La activación no es necesaria / ¡¡El brazo robótico ya está activado!! |
+| A20 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 0 (Base) está fuera del rango permitido. Supera el límite positivo (+). Libere el freno de la articulación y gírela en la dirección negativa (-). Puede consultar el ángulo actual en Log. |
+| A21 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 1 (Shoulder) está fuera del rango permitido. Supera el límite positivo (+). Libere el freno de la articulación y gírela en la dirección negativa (-). Puede consultar el ángulo actual en Log. |
+| A22 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 2 (Elbow) está fuera del rango permitido. Supera el límite positivo (+). Libere el freno de la articulación y gírela en la dirección negativa (-). Puede consultar el ángulo actual en Log. |
+| A23 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 3 (Wrist 1) está fuera del rango permitido. Supera el límite positivo (+). Libere el freno de la articulación y gírela en la dirección negativa (-). Puede consultar el ángulo actual en Log. |
+| A24 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 4 (Wrist 2) está fuera del rango permitido. Supera el límite positivo (+). Libere el freno de la articulación y gírela en la dirección negativa (-). Puede consultar el ángulo actual en Log. |
+| A25 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 5 (Wrist 3) está fuera del rango permitido. Supera el límite positivo (+). Libere el freno de la articulación y gírela en la dirección negativa (-). Puede consultar el ángulo actual en Log. |
+| A26 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 0 (Base) está fuera del rango permitido. Supera el límite negativo (-). Libere el freno de la articulación y gírela en la dirección positiva (+). Puede consultar el ángulo actual en Log. |
+| A27 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 1 (Shoulder) está fuera del rango permitido. Supera el límite negativo (-). Libere el freno de la articulación y gírela en la dirección positiva (+). Puede consultar el ángulo actual en Log. |
+| A28 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 2 (Elbow) está fuera del rango permitido. Supera el límite negativo (-). Libere el freno de la articulación y gírela en la dirección positiva (+). Puede consultar el ángulo actual en Log. |
+| A29 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 3 (Wrist 1) está fuera del rango permitido. Supera el límite negativo (-). Libere el freno de la articulación y gírela en la dirección positiva (+). Puede consultar el ángulo actual en Log. |
+| A30 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 4 (Wrist 2) está fuera del rango permitido. Supera el límite negativo (-). Libere el freno de la articulación y gírela en la dirección positiva (+). Puede consultar el ángulo actual en Log. |
+| A31 | No se puede activar (iniciar) el brazo robótico / El ángulo del encoder de la articulación 5 (Wrist 3) está fuera del rango permitido. Supera el límite negativo (-). Libere el freno de la articulación y gírela en la dirección positiva (+). Puede consultar el ángulo actual en Log. |
+| A32 | Fallo en la comprobación del sistema: código de error (MT_ERR) / Error MT/PVL en la articulación 0 (Base). Ejecute la función 'Joint Maintenance/Recovery' del menú de configuración 'Utility'. |
+| A33 | Fallo en la comprobación del sistema: código de error (MT_ERR) / Error MT/PVL en la articulación 1 (Shoulder). Ejecute la función 'Joint Maintenance/Recovery' del menú de configuración 'Utility'. |
+| A34 | Fallo en la comprobación del sistema: código de error (MT_ERR) / Error MT/PVL en la articulación 2 (Elbow). Ejecute la función 'Joint Maintenance/Recovery' del menú de configuración 'Utility'. |
+| A35 | Fallo en la comprobación del sistema: código de error (MT_ERR) / Error MT/PVL en la articulación 3 (Wrist 1). Ejecute la función 'Joint Maintenance/Recovery' del menú de configuración 'Utility'. |
+| A36 | Fallo en la comprobación del sistema: código de error (MT_ERR) / Error MT/PVL en la articulación 4 (Wrist 2). Ejecute la función 'Joint Maintenance/Recovery' del menú de configuración 'Utility'. |
+| A37 | Fallo en la comprobación del sistema: código de error (MT_ERR) / Error MT/PVL en la articulación 5 (Wrist 3). Ejecute la función 'Joint Maintenance/Recovery' del menú de configuración 'Utility'. |
+| A38 | Fallo de activación del brazo robótico: fallo en la comprobación del dispositivo (MC) / Fallo en la comprobación del controlador del motor. No se puede comprobar el estado de la articulación 0 (Base). Compruebe la conexión del robot. |
+| A39 | Fallo de activación del brazo robótico: fallo en la comprobación del dispositivo (MC) / Fallo en la comprobación del controlador del motor. No se puede comprobar el estado de la articulación 1 (Shoulder). Compruebe la conexión del robot. |
+| A40 | Fallo de activación del brazo robótico: fallo en la comprobación del dispositivo (MC) / Fallo en la comprobación del controlador del motor. No se puede comprobar el estado de la articulación 2 (Elbow). Compruebe la conexión del robot. |
+| A41 | Fallo de activación del brazo robótico: fallo en la comprobación del dispositivo (MC) / Fallo en la comprobación del controlador del motor. No se puede comprobar el estado de la articulación 3 (Wrist 1). Compruebe la conexión del robot. |
+| A42 | Fallo de activación del brazo robótico: fallo en la comprobación del dispositivo (MC) / Fallo en la comprobación del controlador del motor. No se puede comprobar el estado de la articulación 4 (Wrist 2). Compruebe la conexión del robot. |
+| A43 | Fallo de activación del brazo robótico: fallo en la comprobación del dispositivo (MC) / Fallo en la comprobación del controlador del motor. No se puede comprobar el estado de la articulación 5 (Wrist 3). Compruebe la conexión del robot. |
+| A44 | Fallo de activación del brazo robótico: fallo de servo ON del dispositivo / Fallo de servo ON del controlador del motor. No se puede accionar la articulación 0 (Base). Reinicie el proceso de inicialización del robot. |
+| A45 | Fallo de activación del brazo robótico: fallo de servo ON del dispositivo / Fallo de servo ON del controlador del motor. No se puede accionar la articulación 1 (Shoulder). Reinicie el proceso de inicialización del robot. |
+| A46 | Fallo de activación del brazo robótico: fallo de servo ON del dispositivo / Fallo de servo ON del controlador del motor. No se puede accionar la articulación 2 (Elbow). Reinicie el proceso de inicialización del robot. |
+| A47 | Fallo de activación del brazo robótico: fallo de servo ON del dispositivo / Fallo de servo ON del controlador del motor. No se puede accionar la articulación 3 (Wrist 1). Reinicie el proceso de inicialización del robot. |
+| A48 | Fallo de activación del brazo robótico: fallo de servo ON del dispositivo / Fallo de servo ON del controlador del motor. No se puede accionar la articulación 4 (Wrist 2). Reinicie el proceso de inicialización del robot. |
+| A49 | Fallo de activación del brazo robótico: fallo de servo ON del dispositivo / Fallo de servo ON del controlador del motor. No se puede accionar la articulación 5 (Wrist 3). Reinicie el proceso de inicialización del robot. |
+| A50 | Fallo de activación del brazo robótico: error de comunicación interna / Error L2C de la caja de control. Compruebe el cable LAN entre el PC de control y la placa de interfaz de comunicación. |
+| A51 | Fallo de activación del brazo robótico: error de comunicación interna / Error de conexión de SafetyMCU en la caja de control. Póngase en contacto con el fabricante. |
+| A52 | Fallo de activación del brazo robótico: fallo en la comprobación de la alimentación SMPS (48) / Error de SMPS 48 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| A53 | Fallo de activación del brazo robótico: fallo en la comprobación de la alimentación SMPS (24) / Error de SMPS 24 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| A54 | Fallo de activación del brazo robótico: fallo en la comprobación de la alimentación SMPS (12) / Error de SMPS 12 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| A55 | Fallo de activación del brazo robótico: fallo en la comprobación de la alimentación SMPS (5) / Error de SMPS 5 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| A56 | Fallo de activación del brazo robótico: ID de bloqueo de protección 101 / Protección del controlador del motor del brazo robótico: error de comprobación de ID, tipo 101 |
+| A57 | Fallo de activación del brazo robótico: ID de bloqueo de protección 102 / Protección del controlador del motor del brazo robótico: error de comprobación de ID, tipo 102 |
+| A58 | Fallo de activación del brazo robótico: error de configuración de la placa de seguridad / ¡El proceso de configuración de la placa de seguridad no ha finalizado! Pruebe a reiniciar la caja de control. |
+| A59 | Error en la prueba Safety TPL / El TCP o el cuerpo del brazo robótico está fuera del límite de seguridad. [TPL] |
+| A60 | Error en la comprobación del estado del controlador de la articulación [UVW] / Se ha producido un error durante la inspección UVW de la articulación 0. |
+| A61 | Error en la comprobación del estado del controlador de la articulación [UVW] / Se ha producido un error durante la inspección UVW de la articulación 1. |
+| A62 | Error en la comprobación del estado del controlador de la articulación [UVW] / Se ha producido un error durante la inspección UVW de la articulación 2. |
+| A63 | Error en la comprobación del estado del controlador de la articulación [UVW] / Se ha producido un error durante la inspección UVW de la articulación 3. |
+| A64 | Error en la comprobación del estado del controlador de la articulación [UVW] / Se ha producido un error durante la inspección UVW de la articulación 4. |
+| A65 | Error en la comprobación del estado del controlador de la articulación [UVW] / Se ha producido un error durante la inspección UVW de la articulación 5. |
+| A66 | Error en la comprobación del estado del controlador de la articulación [CUR] / Se ha producido un error durante la inspección CUR de la articulación 0. |
+| A67 | Error en la comprobación del estado del controlador de la articulación [CUR] / Se ha producido un error durante la inspección CUR de la articulación 1. |
+| A68 | Error en la comprobación del estado del controlador de la articulación [CUR] / Se ha producido un error durante la inspección CUR de la articulación 2. |
+| A69 | Error en la comprobación del estado del controlador de la articulación [CUR] / Se ha producido un error durante la inspección CUR de la articulación 3. |
+| A70 | Error en la comprobación del estado del controlador de la articulación [CUR] / Se ha producido un error durante la inspección CUR de la articulación 4. |
+| A71 | Error en la comprobación del estado del controlador de la articulación [CUR] / Se ha producido un error durante la inspección CUR de la articulación 5. |
+| A72 | Error en la comprobación del estado del controlador de la articulación [MUL] / Se ha producido un error durante la inspección MUL de la articulación 0. |
+| A73 | Error en la comprobación del estado del controlador de la articulación [MUL] / Se ha producido un error durante la inspección MUL de la articulación 1. |
+| A74 | Error en la comprobación del estado del controlador de la articulación [MUL] / Se ha producido un error durante la inspección MUL de la articulación 2. |
+| A75 | Error en la comprobación del estado del controlador de la articulación [MUL] / Se ha producido un error durante la inspección MUL de la articulación 3. |
+| A76 | Error en la comprobación del estado del controlador de la articulación [MUL] / Se ha producido un error durante la inspección MUL de la articulación 4. |
+| A77 | Error en la comprobación del estado del controlador de la articulación [MUL] / Se ha producido un error durante la inspección MUL de la articulación 5. |
+| A78 | Fallo en la comprobación del dispositivo del eje externo / No se puede comprobar la señal del dispositivo del eje externo #0. |
+| A79 | Fallo en la comprobación del dispositivo del eje externo / No se puede comprobar la señal del dispositivo del eje externo #1. |
+| A80 | Fallo en la comprobación del dispositivo del eje externo / No se puede comprobar la señal del dispositivo del eje externo #2. |
+| A81 | Fallo en la comprobación del dispositivo del eje externo / No se puede comprobar la señal del dispositivo del eje externo #3. |
+| A82 | Fallo en la comprobación del dispositivo del eje externo / No se puede comprobar la señal del dispositivo del eje externo #4. |
+| A83 | Fallo en la comprobación del dispositivo del eje externo / No se puede comprobar la señal del dispositivo del eje externo #5. |
+| A84 | Fallo de inicialización del motor del eje externo / No se puede inicializar el dispositivo del eje externo #0. |
+| A85 | Fallo de inicialización del motor del eje externo / No se puede inicializar el dispositivo del eje externo #1. |
+| A86 | Fallo de inicialización del motor del eje externo / No se puede inicializar el dispositivo del eje externo #2. |
+| A87 | Fallo de inicialización del motor del eje externo / No se puede inicializar el dispositivo del eje externo #3. |
+| A88 | Fallo de inicialización del motor del eje externo / No se puede inicializar el dispositivo del eje externo #4. |
+| A89 | Fallo de inicialización del motor del eje externo / No se puede inicializar el dispositivo del eje externo #5. |
+| A90 | El interruptor (botón) de seguridad no está liberado. (EMS1) / No se puede activar el brazo robótico. El interruptor EMS1 todavía no se ha liberado. |
+| A91 | El interruptor (botón) de seguridad no está liberado. (EMS2) / No se puede activar el brazo robótico. El interruptor EMS2 todavía no se ha liberado. |
+| A92 | El interruptor (botón) de seguridad no está liberado. (PRS) / No se puede activar el brazo robótico. El interruptor PRS todavía no se ha liberado. |
+| A93 | El interruptor (botón) de seguridad no está liberado. (HSS) / No se puede activar el brazo robótico. El interruptor HSS todavía no se ha liberado. |
+| A94 | El interruptor (botón) de seguridad no está liberado. (SSS) / No se puede activar el brazo robótico. El interruptor SSS todavía no se ha liberado. |
+| A95 | Fallo en la comprobación de la señal de conmutación de SMPS, tipo A / Se ha detectado un error al comprobar la señal de conmutación de SMPS. [A] |
+| A96 | Fallo en la comprobación de la señal de conmutación de SMPS, tipo B / Se ha detectado un error al comprobar la señal de conmutación de SMPS. [B] |
+| A97 | Se ha detectado un historial de funcionamiento anómalo de SMPS / En la fuente de alimentación SMPS de la caja de control queda registro de una sobrecorriente o una tensión insuficiente. Es necesario reiniciar la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| A98 | Fallo al liberar el freno de la articulación 0 / Ha fallado la prueba de liberación del freno de la articulación 0. |
+| A99 | Fallo al liberar el freno de la articulación 1 / Ha fallado la prueba de liberación del freno de la articulación 1. |
+| A100 | Fallo al liberar el freno de la articulación 2 / Ha fallado la prueba de liberación del freno de la articulación 2. |
+| A101 | Fallo al liberar el freno de la articulación 3 / Ha fallado la prueba de liberación del freno de la articulación 3. |
+| A102 | Fallo al liberar el freno de la articulación 4 / Ha fallado la prueba de liberación del freno de la articulación 4. |
+| A103 | Fallo al liberar el freno de la articulación 5 / Ha fallado la prueba de liberación del freno de la articulación 5. |
+| A104 | Anomalía en el sensor de corriente de fase de la articulación 0 / Se ha detectado una anomalía en el sensor de corriente de fase de la articulación 0. |
+| A105 | Anomalía en el sensor de corriente de fase de la articulación 1 / Se ha detectado una anomalía en el sensor de corriente de fase de la articulación 1. |
+| A106 | Anomalía en el sensor de corriente de fase de la articulación 2 / Se ha detectado una anomalía en el sensor de corriente de fase de la articulación 2. |
+| A107 | Anomalía en el sensor de corriente de fase de la articulación 3 / Se ha detectado una anomalía en el sensor de corriente de fase de la articulación 3. |
+| A108 | Anomalía en el sensor de corriente de fase de la articulación 4 / Se ha detectado una anomalía en el sensor de corriente de fase de la articulación 4. |
+| A109 | Anomalía en el sensor de corriente de fase de la articulación 5 / Se ha detectado una anomalía en el sensor de corriente de fase de la articulación 5. |
+| A110 | Función de activación del brazo robótico detenida / Como la activación del brazo robótico ha fallado varias veces seguidas, se ha bloqueado el uso de esta función. Reinicie todo el sistema. |
+| A111 | La placa 0 está en modo BootLoader. / No es posible la activación normal porque la placa 0 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A112 | La placa 1 está en modo BootLoader. / No es posible la activación normal porque la placa 1 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A113 | La placa 2 está en modo BootLoader. / No es posible la activación normal porque la placa 2 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A114 | La placa 3 está en modo BootLoader. / No es posible la activación normal porque la placa 3 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A115 | La placa 4 está en modo BootLoader. / No es posible la activación normal porque la placa 4 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A116 | La placa 5 está en modo BootLoader. / No es posible la activación normal porque la placa 5 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A117 | La placa 6 está en modo BootLoader. / No es posible la activación normal porque la placa 6 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A118 | La placa 7 está en modo BootLoader. / No es posible la activación normal porque la placa 7 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A119 | La placa 8 está en modo BootLoader. / No es posible la activación normal porque la placa 8 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A120 | La placa 9 está en modo BootLoader. / No es posible la activación normal porque la placa 9 está en estado de boot loader. La placa necesita una actualización de firmware. |
+| A121 | Error de comprobación de canal, articulación 0 / Se reconoce la articulación 0 del robot, pero la información del canal es incorrecta. |
+| A122 | Error de comprobación de canal, articulación 1 / Se reconoce la articulación 1 del robot, pero la información del canal es incorrecta. |
+| A123 | Error de comprobación de canal, articulación 2 / Se reconoce la articulación 2 del robot, pero la información del canal es incorrecta. |
+| A124 | Error de comprobación de canal, articulación 3 / Se reconoce la articulación 3 del robot, pero la información del canal es incorrecta. |
+| A125 | Error de comprobación de canal, articulación 4 / Se reconoce la articulación 4 del robot, pero la información del canal es incorrecta. |
+| A126 | Error de comprobación de canal, articulación 5 / Se reconoce la articulación 5 del robot, pero la información del canal es incorrecta. |
+| A127 | Se ha detectado un historial de funcionamiento anómalo de SMPS SWE12 / En SMPS SWE12 de la caja de control queda registro de una sobrecorriente o una tensión insuficiente. Es posible que haya un problema con la conexión a tierra de la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| A128 | Se ha detectado un historial de funcionamiento anómalo de SMPS SWE1 / En SMPS SWE1 de la caja de control queda registro de una sobrecorriente o una tensión insuficiente. Es posible que haya un problema con la conexión a tierra de la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| A129 | Se ha detectado un historial de funcionamiento anómalo de SMPS SWE2 / En SMPS SWE2 de la caja de control queda registro de una sobrecorriente o una tensión insuficiente. Es posible que haya un problema con la conexión a tierra de la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| A130 | No se recibe comunicación del brazo robótico / Compruebe el estado de conexión del cable (entre el robot y la caja de control). |
+| A131 | Se ha detectado un historial de sobrecarga en una articulación del brazo robótico / Queda registro de que el brazo robótico se apagó por una sobrecarga. Compruebe la situación y reinicie la caja de control. |
+| A132 | No se obtienen los datos de estado de la placa de E/S / No se pueden obtener los datos de estado de la placa de E/S. Compruebe la conexión del cable de la placa de E/S. El fusible de E/S de 24V puede estar desconectado o fundido. El SMPS de 24V de la caja de control puede estar dañado. |
+| A133 | Error en el tipo de caja de control configurado (CB Type Error) / El tipo de caja de control configurado y el tipo real son diferentes. Póngase en contacto con el fabricante. |
+| A134 | Fallo de recepción del canal de comunicación inferior del brazo robótico / No se ha recibido correctamente la información de las articulaciones 0 1 2. Hay un problema en el canal de comunicación inferior. Compruebe la conexión del cable principal del brazo robótico. |
+| A135 | Fallo de recepción del canal de comunicación superior del brazo robótico / No se ha recibido correctamente la información de las articulaciones 3 4 5. Hay un problema en el canal de comunicación superior. Compruebe la conexión del cable principal del brazo robótico. |
+| A136 | Error de reconocimiento del número de modelo del módulo de articulación / El número de modelo del módulo de la articulación 0 del brazo robótico no coincide con la información configurada en la caja de control. |
+| A137 | Error de reconocimiento del número de modelo del módulo de articulación / El número de modelo del módulo de la articulación 1 del brazo robótico no coincide con la información configurada en la caja de control. |
+| A138 | Error de reconocimiento del número de modelo del módulo de articulación / El número de modelo del módulo de la articulación 2 del brazo robótico no coincide con la información configurada en la caja de control. |
+| A139 | Error de reconocimiento del número de modelo del módulo de articulación / El número de modelo del módulo de la articulación 3 del brazo robótico no coincide con la información configurada en la caja de control. |
+| A140 | Error de reconocimiento del número de modelo del módulo de articulación / El número de modelo del módulo de la articulación 4 del brazo robótico no coincide con la información configurada en la caja de control. |
+| A141 | Error de reconocimiento del número de modelo del módulo de articulación / El número de modelo del módulo de la articulación 5 del brazo robótico no coincide con la información configurada en la caja de control. |
+| A142 | Error en la inspección inicial del sensor de corriente de la articulación / Se ha detectado una desviación en el valor del sensor de corriente durante el arranque inicial de la articulación 0. Compruebe la conexión a tierra del sistema. |
+| A143 | Error en la inspección inicial del sensor de corriente de la articulación / Se ha detectado una desviación en el valor del sensor de corriente durante el arranque inicial de la articulación 1. Compruebe la conexión a tierra del sistema. |
+| A144 | Error en la inspección inicial del sensor de corriente de la articulación / Se ha detectado una desviación en el valor del sensor de corriente durante el arranque inicial de la articulación 2. Compruebe la conexión a tierra del sistema. |
+| A145 | Error en la inspección inicial del sensor de corriente de la articulación / Se ha detectado una desviación en el valor del sensor de corriente durante el arranque inicial de la articulación 3. Compruebe la conexión a tierra del sistema. |
+| A146 | Error en la inspección inicial del sensor de corriente de la articulación / Se ha detectado una desviación en el valor del sensor de corriente durante el arranque inicial de la articulación 4. Compruebe la conexión a tierra del sistema. |
+| A147 | Error en la inspección inicial del sensor de corriente de la articulación / Se ha detectado una desviación en el valor del sensor de corriente durante el arranque inicial de la articulación 5. Compruebe la conexión a tierra del sistema. |
+| A148 | Movimiento inestable durante la inicialización del robot / Se ha detectado un error de movimiento durante la inicialización de la articulación 0 del brazo robótico. |
+| A149 | Movimiento inestable durante la inicialización del robot / Se ha detectado un error de movimiento durante la inicialización de la articulación 1 del brazo robótico. |
+| A150 | Movimiento inestable durante la inicialización del robot / Se ha detectado un error de movimiento durante la inicialización de la articulación 2 del brazo robótico. |
+| A151 | Movimiento inestable durante la inicialización del robot / Se ha detectado un error de movimiento durante la inicialización de la articulación 3 del brazo robótico. |
+| A152 | Movimiento inestable durante la inicialización del robot / Se ha detectado un error de movimiento durante la inicialización de la articulación 4 del brazo robótico. |
+| A153 | Movimiento inestable durante la inicialización del robot / Se ha detectado un error de movimiento durante la inicialización de la articulación 5 del brazo robótico. |
+| A154 | Los números de identificación del modelo no coinciden / Los números únicos de modelo guardados en la caja de control y en el brazo robótico no coinciden. |
+| A155 | Corte de alimentación durante la activación del brazo robótico / Durante la activación del brazo robótico se ha cortado su alimentación. |
+| A156 | Se ha producido un corte de alimentación / Durante la activación del brazo robótico se ha accionado el interruptor de emergencia. |
+| A157 | Se ha producido un corte de alimentación / Durante la activación del brazo robótico se ha accionado el interruptor EMS1. |
+| A158 | Se ha producido un corte de alimentación / Durante la activación del brazo robótico se ha accionado el interruptor EMS2. |
+| A159 | Se ha producido un corte de alimentación / Durante la activación del brazo robótico se ha accionado el interruptor PRS. |
+| A160 | Se ha producido un corte de alimentación / Durante la activación del brazo robótico se ha accionado el interruptor HSS. |
+| A161 | Se ha producido un corte de alimentación / Durante la activación del brazo robótico se ha accionado el interruptor SSS. |
+| A162 | Advertencia de protección de la articulación, tipo B / Durante la activación del brazo robótico se ha producido la advertencia de protección B en la articulación 0. |
+| A163 | Advertencia de protección de la articulación, tipo B / Durante la activación del brazo robótico se ha producido la advertencia de protección B en la articulación 1. |
+| A164 | Advertencia de protección de la articulación, tipo B / Durante la activación del brazo robótico se ha producido la advertencia de protección B en la articulación 2. |
+| A165 | Advertencia de protección de la articulación, tipo B / Durante la activación del brazo robótico se ha producido la advertencia de protección B en la articulación 3. |
+| A166 | Advertencia de protección de la articulación, tipo B / Durante la activación del brazo robótico se ha producido la advertencia de protección B en la articulación 4. |
+| A167 | Advertencia de protección de la articulación, tipo B / Durante la activación del brazo robótico se ha producido la advertencia de protección B en la articulación 5. |
+| A168 | Advertencia de protección de la articulación, tipo C / Durante la activación del brazo robótico se ha producido la advertencia de protección C en la articulación 0. |

@@ -1,0 +1,25 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/input-error
+
+# Error de entrada de control externo (M350~M355)
+
+Aparece Input Error (M350~M355), un error de protección de articulaciones, durante el control desde un programa externo.
+
+## Solución
+
+Es posible que los valores de los comandos enviados por el programa externo hayan cambiado bruscamente.
+
+1. Compruebe que los valores enviados con Servo J, L y T no difieran mucho de los inmediatamente anteriores.
+
+2. Compruebe que el periodo de envío de los comandos sea constante.
+
+3. Apague la caja de control y vuelva a conectar el cable LAN en ambos extremos.
+
+[Figura: Conecte directamente el puerto LAN del router con el puerto LAN de la caja de control.]
+
+4. Vuelva a ejecutar a velocidad reducida para comprobarlo.
+
+Manuales relacionados: [Comandos Servo](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#stops-running-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

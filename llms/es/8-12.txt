@@ -1,0 +1,573 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/push_to_task_stack
+8.8.60 Añadir a la pila de tareas (Push to Task-Stack)
+
+# Añadir a la pila de tareas (Push to Task-Stack)
+
+[Figura]
+
+Consulte el manual [How to use Task-Stack].
+
+## 1. Descripción detallada
+
+### 1.1 Qué es la pila de tareas
+
+**Función utilizada:** Make › Set
+
+[Figura: Añadir a la pila de tareas (Push to Task-Stack)]
+
+Cuando se solicitan varias tareas a la vez, esta función asigna una prioridad a cada una para procesarlas.
+
+Esta función incluye los siguientes elementos.
+
+- Añadir a la pila de tareas (Push to Task-Stack)
+- Extraer de la pila de tareas (Pull from Task-Stack)
+- Vaciar la pila de tareas (Clear Task-Stack)
+- Número de elementos de la pila de tareas (Count of Task-Stack)
+
+Ejemplo 3016
+
+## 2. Paso a paso: apilar tareas y ejecutarlas por orden de prioridad
+
+Este programa recibe números de tarea, los añade a la pila y los extrae uno a uno, según el método elegido, para ejecutarlos. Utiliza los cuatro elementos anteriores.
+
+### 2.1 Extraer de la pila de tareas
+
+[Figura: Añadir a la pila de tareas (Push to Task-Stack)]
+
+**PreProgram** : declara las variables.
+
+st_work : variable de la tarea que se realizará
+
+st_cnt : tareas restantes en la pila
+
+st_num : variable de la tarea introducida por el usuario
+
+**st_work_folder** : con la variable de tarea, crea las tareas correspondientes a cada valor asignado. Utiliza **Extraer de la pila de tareas**.
+
+[Figura: Añadir a la pila de tareas (Push to Task-Stack)]
+
+1. Seleccione una pila de Stack 0~2.
+2. Seleccione el método de extracción cuando hay tareas apiladas.
+3. Seleccione la variable a la que se asignará la pila de tareas.
+
+En el programa st_work_folder anterior, si se introduce 1, se ejecuta el Task ID 1 de stack 0. Si se introduce 2, se ejecuta el Task ID 2 de stack 0.
+
+### 2.2 Añadir a la pila de tareas
+
+[Figura: Añadir a la pila de tareas (Push to Task-Stack)]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : obtiene mediante un Thread el número de tareas restantes. (Número de elementos de la pila de tareas)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : crea las tareas que se asignarán a cada ID de la pila. (Añadir a la pila de tareas)
+
+[Figura: Añadir a la pila de tareas (Push to Task-Stack)]
+
+[Figura: Añadir a la pila de tareas (Push to Task-Stack)]
+
+- Puede seleccionarse una pila de tareas, de la 0 a la 2.
+- Introduzca el ID de la tarea.
+- Introduzca la prioridad de la tarea.
+- Si el mismo ID ya existe en la pila de tareas, puede elegirse una de las siguientes opciones.
+· Añadir incondicionalmente (Push it in unconditionally)
+· Conservar solo las de prioridad alta (Keep only the high priority ones)
+· No hacer nada (Do nothing)
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 1 con prioridad 1.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 2 con prioridad 2.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 3 con prioridad 3.
+
+### 2.3 Comparación de los métodos de extracción
+
+[Figura: Añadir a la pila de tareas (Push to Task-Stack)]
+
+El orden de ejecución depende del método de extracción (Pull Method). (Ej.: Task ID 1, Task-Priority 1)
+
+| Pull Method | Descripción | input → output |
+|---|---|---|
+| Highest Priority ID | Se ejecuta primero la tarea con el número de prioridad más alto. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | Se ejecuta primero la tarea con el número de prioridad más bajo. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | Se ejecuta la primera tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | Se ejecuta la última tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Highest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Lowest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Latest ID.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/pull_from_task_stack
+8.8.61 Extraer de la pila de tareas (Pull from Task-Stack)
+
+# Extraer de la pila de tareas (Pull from Task-Stack)
+
+[Figura]
+
+Consulte el manual [How to use Task-Stack].
+
+## 1. Descripción detallada
+
+### 1.1 Qué es la pila de tareas
+
+**Función utilizada:** Make › Set
+
+[Figura: Extraer de la pila de tareas (Pull from Task-Stack)]
+
+Cuando se solicitan varias tareas a la vez, esta función asigna una prioridad a cada una para procesarlas.
+
+Esta función incluye los siguientes elementos.
+
+- Añadir a la pila de tareas (Push to Task-Stack)
+- Extraer de la pila de tareas (Pull from Task-Stack)
+- Vaciar la pila de tareas (Clear Task-Stack)
+- Número de elementos de la pila de tareas (Count of Task-Stack)
+
+Ejemplo 3016
+
+## 2. Paso a paso: apilar tareas y ejecutarlas por orden de prioridad
+
+Este programa recibe números de tarea, los añade a la pila y los extrae uno a uno, según el método elegido, para ejecutarlos. Utiliza los cuatro elementos anteriores.
+
+### 2.1 Extraer de la pila de tareas
+
+[Figura: Extraer de la pila de tareas (Pull from Task-Stack)]
+
+**PreProgram** : declara las variables.
+
+st_work : variable de la tarea que se realizará
+
+st_cnt : tareas restantes en la pila
+
+st_num : variable de la tarea introducida por el usuario
+
+**st_work_folder** : con la variable de tarea, crea las tareas correspondientes a cada valor asignado. Utiliza **Extraer de la pila de tareas**.
+
+[Figura: Extraer de la pila de tareas (Pull from Task-Stack)]
+
+1. Seleccione una pila de Stack 0~2.
+2. Seleccione el método de extracción cuando hay tareas apiladas.
+3. Seleccione la variable a la que se asignará la pila de tareas.
+
+En el programa st_work_folder anterior, si se introduce 1, se ejecuta el Task ID 1 de stack 0. Si se introduce 2, se ejecuta el Task ID 2 de stack 0.
+
+### 2.2 Añadir a la pila de tareas
+
+[Figura: Extraer de la pila de tareas (Pull from Task-Stack)]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : obtiene mediante un Thread el número de tareas restantes. (Número de elementos de la pila de tareas)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : crea las tareas que se asignarán a cada ID de la pila. (Añadir a la pila de tareas)
+
+[Figura: Extraer de la pila de tareas (Pull from Task-Stack)]
+
+[Figura: Extraer de la pila de tareas (Pull from Task-Stack)]
+
+- Puede seleccionarse una pila de tareas, de la 0 a la 2.
+- Introduzca el ID de la tarea.
+- Introduzca la prioridad de la tarea.
+- Si el mismo ID ya existe en la pila de tareas, puede elegirse una de las siguientes opciones.
+· Añadir incondicionalmente (Push it in unconditionally)
+· Conservar solo las de prioridad alta (Keep only the high priority ones)
+· No hacer nada (Do nothing)
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 1 con prioridad 1.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 2 con prioridad 2.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 3 con prioridad 3.
+
+### 2.3 Comparación de los métodos de extracción
+
+[Figura: Extraer de la pila de tareas (Pull from Task-Stack)]
+
+El orden de ejecución depende del método de extracción (Pull Method). (Ej.: Task ID 1, Task-Priority 1)
+
+| Pull Method | Descripción | input → output |
+|---|---|---|
+| Highest Priority ID | Se ejecuta primero la tarea con el número de prioridad más alto. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | Se ejecuta primero la tarea con el número de prioridad más bajo. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | Se ejecuta la primera tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | Se ejecuta la última tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Highest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Lowest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Latest ID.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/clear_task_stack
+8.8.62 Vaciar la pila de tareas (Clear Task-Stack)
+
+# Vaciar la pila de tareas (Clear Task-Stack)
+
+[Figura]
+
+Consulte el manual [How to use Task-Stack].
+
+## 1. Descripción detallada
+
+### 1.1 Qué es la pila de tareas
+
+**Función utilizada:** Make › Set
+
+[Figura: Vaciar la pila de tareas (Clear Task-Stack)]
+
+Cuando se solicitan varias tareas a la vez, esta función asigna una prioridad a cada una para procesarlas.
+
+Esta función incluye los siguientes elementos.
+
+- Añadir a la pila de tareas (Push to Task-Stack)
+- Extraer de la pila de tareas (Pull from Task-Stack)
+- Vaciar la pila de tareas (Clear Task-Stack)
+- Número de elementos de la pila de tareas (Count of Task-Stack)
+
+Ejemplo 3016
+
+## 2. Paso a paso: apilar tareas y ejecutarlas por orden de prioridad
+
+Este programa recibe números de tarea, los añade a la pila y los extrae uno a uno, según el método elegido, para ejecutarlos. Utiliza los cuatro elementos anteriores.
+
+### 2.1 Extraer de la pila de tareas
+
+[Figura: Vaciar la pila de tareas (Clear Task-Stack)]
+
+**PreProgram** : declara las variables.
+
+st_work : variable de la tarea que se realizará
+
+st_cnt : tareas restantes en la pila
+
+st_num : variable de la tarea introducida por el usuario
+
+**st_work_folder** : con la variable de tarea, crea las tareas correspondientes a cada valor asignado. Utiliza **Extraer de la pila de tareas**.
+
+[Figura: Vaciar la pila de tareas (Clear Task-Stack)]
+
+1. Seleccione una pila de Stack 0~2.
+2. Seleccione el método de extracción cuando hay tareas apiladas.
+3. Seleccione la variable a la que se asignará la pila de tareas.
+
+En el programa st_work_folder anterior, si se introduce 1, se ejecuta el Task ID 1 de stack 0. Si se introduce 2, se ejecuta el Task ID 2 de stack 0.
+
+### 2.2 Añadir a la pila de tareas
+
+[Figura: Vaciar la pila de tareas (Clear Task-Stack)]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : obtiene mediante un Thread el número de tareas restantes. (Número de elementos de la pila de tareas)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : crea las tareas que se asignarán a cada ID de la pila. (Añadir a la pila de tareas)
+
+[Figura: Vaciar la pila de tareas (Clear Task-Stack)]
+
+[Figura: Vaciar la pila de tareas (Clear Task-Stack)]
+
+- Puede seleccionarse una pila de tareas, de la 0 a la 2.
+- Introduzca el ID de la tarea.
+- Introduzca la prioridad de la tarea.
+- Si el mismo ID ya existe en la pila de tareas, puede elegirse una de las siguientes opciones.
+· Añadir incondicionalmente (Push it in unconditionally)
+· Conservar solo las de prioridad alta (Keep only the high priority ones)
+· No hacer nada (Do nothing)
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 1 con prioridad 1.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 2 con prioridad 2.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 3 con prioridad 3.
+
+### 2.3 Comparación de los métodos de extracción
+
+[Figura: Vaciar la pila de tareas (Clear Task-Stack)]
+
+El orden de ejecución depende del método de extracción (Pull Method). (Ej.: Task ID 1, Task-Priority 1)
+
+| Pull Method | Descripción | input → output |
+|---|---|---|
+| Highest Priority ID | Se ejecuta primero la tarea con el número de prioridad más alto. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | Se ejecuta primero la tarea con el número de prioridad más bajo. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | Se ejecuta la primera tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | Se ejecuta la última tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Highest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Lowest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Latest ID.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/count_of_task_stack
+8.8.63 Número de elementos de la pila de tareas (Count of Task-Stack)
+
+# Número de elementos de la pila de tareas (Count of Task-Stack)
+
+[Figura]
+
+Consulte el manual [How to use Task-Stack].
+
+## 1. Descripción detallada
+
+### 1.1 Qué es la pila de tareas
+
+**Función utilizada:** Make › Set
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+Cuando se solicitan varias tareas a la vez, esta función asigna una prioridad a cada una para procesarlas.
+
+Esta función incluye los siguientes elementos.
+
+- Añadir a la pila de tareas (Push to Task-Stack)
+- Extraer de la pila de tareas (Pull from Task-Stack)
+- Vaciar la pila de tareas (Clear Task-Stack)
+- Número de elementos de la pila de tareas (Count of Task-Stack)
+
+Ejemplo 3016
+
+## 2. Paso a paso: apilar tareas y ejecutarlas por orden de prioridad
+
+Este programa recibe números de tarea, los añade a la pila y los extrae uno a uno, según el método elegido, para ejecutarlos. Utiliza los cuatro elementos anteriores.
+
+### 2.1 Extraer de la pila de tareas
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+**PreProgram** : declara las variables.
+
+st_work : variable de la tarea que se realizará
+
+st_cnt : tareas restantes en la pila
+
+st_num : variable de la tarea introducida por el usuario
+
+**st_work_folder** : con la variable de tarea, crea las tareas correspondientes a cada valor asignado. Utiliza **Extraer de la pila de tareas**.
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+1. Seleccione una pila de Stack 0~2.
+2. Seleccione el método de extracción cuando hay tareas apiladas.
+3. Seleccione la variable a la que se asignará la pila de tareas.
+
+En el programa st_work_folder anterior, si se introduce 1, se ejecuta el Task ID 1 de stack 0. Si se introduce 2, se ejecuta el Task ID 2 de stack 0.
+
+### 2.2 Añadir a la pila de tareas
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : obtiene mediante un Thread el número de tareas restantes. (Número de elementos de la pila de tareas)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : crea las tareas que se asignarán a cada ID de la pila. (Añadir a la pila de tareas)
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+- Puede seleccionarse una pila de tareas, de la 0 a la 2.
+- Introduzca el ID de la tarea.
+- Introduzca la prioridad de la tarea.
+- Si el mismo ID ya existe en la pila de tareas, puede elegirse una de las siguientes opciones.
+· Añadir incondicionalmente (Push it in unconditionally)
+· Conservar solo las de prioridad alta (Keep only the high priority ones)
+· No hacer nada (Do nothing)
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 1 con prioridad 1.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 2 con prioridad 2.
+
+Ej.) Se añade incondicionalmente a Stack 0 el Task ID 3 con prioridad 3.
+
+### 2.3 Comparación de los métodos de extracción
+
+[Figura: Número de elementos de la pila de tareas (Count of Task-Stack)]
+
+El orden de ejecución depende del método de extracción (Pull Method). (Ej.: Task ID 1, Task-Priority 1)
+
+| Pull Method | Descripción | input → output |
+|---|---|---|
+| Highest Priority ID | Se ejecuta primero la tarea con el número de prioridad más alto. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | Se ejecuta primero la tarea con el número de prioridad más bajo. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | Se ejecuta la primera tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | Se ejecuta la última tarea apilada. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Highest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Lowest Priority ID.
+
+[Figura: Vídeo del movimiento]
+
+Pantalla de ejecución con Latest ID.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/impedance_control_mode
+8.8.64 Modo de control de impedancia (Impedance Control Mode)
+
+# Modo de control de impedancia (Impedance Control Mode)
+
+[Figura]
+
+Función para controlar el robot en el modo de control de impedancia.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_position_limit_range
+8.8.65 Rango límite de posición de las articulaciones (Joint Position Limit Range)
+
+# Rango límite de posición de las articulaciones (Joint Position Limit Range)
+
+[Figura]
+
+Función que permite al usuario configurar el rango límite de posición que desee para cada articulación.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_impedance_control
+8.8.66 Control de impedancia de las articulaciones (Joint Impedance Control)
+
+# Control de impedancia de las articulaciones (Joint Impedance Control)
+
+[Figura]
+
+Función que aplica el control de impedancia a cada articulación.
+
+Ejemplo 3015
+
+## 1. Paso a paso: mover dos robots a la vez de forma remota
+
+**Funciones utilizadas:** Make › Set › Tele-operation, Gravity Compensation
+
+El modo de compensación de la gravedad se utiliza aquí para la operación remota (Tele-operation). El robot que el operario mueve con la mano es el Master, y el robot que reproduce ese movimiento es el Slave. Si se activa el modo de compensación de la gravedad en el robot Master, puede moverse con la mano sin esfuerzo.
+
+### 1.1 Preparación de Tele-operation
+
+Antes de ejecutar la función Tele-operation, **el robot Master y el robot Slave** deben alinearse en la misma postura.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+ADVERTENCIA
+
+Si se utiliza Tele-operation cuando las posturas iniciales de los dos robots son distintas, el robot Slave puede realizar movimientos anormalmente bruscos, con el consiguiente riesgo de colisión y otros peligros para la seguridad.
+
+1. Conecte las cajas de control de los dos robots con un cable Lan.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+2. Configure las direcciones IP de las cajas de control en el mismo rango de red.
+Ej.) Caja de control 1 (Master) : 10.0.2.7 / caja de control 2 (Slave) : 10.0.2.8
+
+### 1.2 Programas de los dos robots
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+Pantalla de ejecución del programa en el robot Master. La configuración del programa solo se realiza en el robot Master.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+Pantalla de ejecución del programa en el robot Slave. En el robot Slave solo se activa el control de impedancia de las articulaciones.
+
+### 1.3 Configuración del robot Master
+
+**① Conexión con la caja de control del Slave**
+
+Conéctese mediante comunicación por socket a la caja de control del **Slave** para utilizar la función Tele-operation.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+**② Cambio al modo Real Robot**
+
+Cambie el modo de funcionamiento del robot Slave de Simulation a Real Robot.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+**③ Activación de la función Tele-operation**
+
+Introduzca la IP del robot Slave y active la función Tele-operation.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+- **Data Frequency(Hz)**: configura cuántas veces por segundo (1) se envían datos de posición al robot Slave.
+- **Speed Gain**: parámetro que configura la velocidad de sincronización de la posición entre el robot Master y el robot Slave.
+- **Filtering**: parámetro que determina hasta qué nivel se elimina el ruido de la señal que puede producirse durante el movimiento, para que el robot funcione de forma más estable y suave. Cuanto menor es el valor del Low pass Filter, más suave es el movimiento.
+- **Torque Reflection**: configura, mediante el valor de un parámetro, si la fuerza de reacción debida a una fuerza externa o una colisión en el robot Slave se transmite al robot Master.
+
+**④ Reducción de la velocidad del robot Slave**
+
+Configure la barra de control de velocidad del robot Slave en un valor bajo para que se mueva lentamente hasta la postura actual del robot Master.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+**⑤ Activación del modo de compensación de la gravedad**
+
+Active el modo de compensación de la gravedad (control de corriente) del robot Master.
+
+Esta función compensa automáticamente el par gravitatorio debido al propio peso del robot y lo mantiene estable, sin que descienda ni caiga.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+- **Additional Force**: configura si se aplica la fuerza ejercida desde el exterior.
+- **Execution time**: permite elegir si el comando se ejecuta inmediatamente o mediante el botón de guiado manual.
+
+### 1.4 Configuración del robot Slave
+
+Active en el robot Slave el control de impedancia de las articulaciones.
+
+Esta función aplica un elemento elástico (comportamiento de muelle) a cada articulación, para que reaccione con elasticidad ante una fuerza externa.
+
+[Figura: Control de impedancia de las articulaciones (Joint Impedance Control)]
+
+- **Stiffness**: con un valor de rigidez bajo, el robot se mueve con facilidad ante una fuerza externa; con un valor alto, apenas se desplaza.
+- **Torque Limitation**: magnitud del par que intenta devolver la articulación a su posición original cuando una fuerza externa la ha desplazado. Este parámetro configura, en porcentaje, hasta qué punto puede resistir cada articulación la fuerza externa (nivel de par admisible).
+
+El usuario debe configurar los valores de rigidez y límite de par según las características del modelo de robot. Los valores de este ejemplo corresponden al modelo RB20-1900.
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_control_box_designated_output
+8.8.67 Desactivación de las funciones especiales de Output de la caja de control (Disable Control Box Designated Output)
+
+# Desactivación de las funciones especiales de Output de la caja de control (Disable Control Box Designated Output)
+
+[Figura]
+
+Función que permite desactivar las funciones configuradas en las salidas Digital especiales de I/O 1, en la página Set-up.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/variables
+8.9 Funciones de variables
+
+# Funciones de variables

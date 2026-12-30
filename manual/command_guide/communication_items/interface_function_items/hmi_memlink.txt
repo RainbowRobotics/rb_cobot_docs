@@ -1,0 +1,35 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/hmi_memlink
+
+# HMI(MemLink)
+
+## 1. Connection Configure
+
+[Figure]
+
+A function that connects communications between the HMI and the RB system. User will enter the socket number, IP address, and port.
+
+User can also decide whether to turn on or ignore alarm pop-up in the event of a connection failure or communication error and set a communication timeout time.
+
+## 2. Write Single variable
+
+[Figure]
+
+The ability to enter values for one address of HMI. Enter a number or variable name for the transfer value.
+
+## 3. Read Single variable
+
+[Figure]
+
+The ability to read values from one address in HMI. The read values are stored in the variable you specify (Variable).
+
+## 4. Write Array
+
+[Figure]
+
+The ability to enter numbers from the starting address of the HMI to the specified number of addresses. The pre-declared array must be written to Array Name and should not exceed the maximum length of the array, 20.
+
+## 5. Read Array
+
+[Figure]
+
+The ability to read data from the starting address of HMI to the specified number of addresses. The pre-declared array must be written to Array Name and should not exceed the maximum length of the array, 20.

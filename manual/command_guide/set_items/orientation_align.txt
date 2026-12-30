@@ -1,0 +1,33 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/orientation_align
+
+# Move L type Orientation Align
+
+[Figure]
+
+This function is to fix the target rotation coordinate value of L series movement (eg Move L. Move PB, Circle etc). Fix the rotation of L series motions with the rotation value of the selected Point.
+
+As a sub-function of the Set function, this function can be turned on or off depending on the program section. This function can be used when you want to uniformly rotate the TCP rotation at a time.
+
+## 1. Details
+
+### 1.1 How to set it up
+
+[Figure: Features screen]
+
+1. Go to Make › Setting.
+2. Select Orientation Alignment.
+3. Select the axis of the TCP (X, Y, Z).
+4. Select the coordinate system (Global, User 0~2, User Input).
+5. Select the target axis (±X, ±Y, ±Z).
+6. Click the Alignment button.
+The selected TCP axis is aligned with the target axis. The robot actually moves during this process, so **the program must be in Real Robot Mode.**
+
+Example 3007
+
+## 2. Try it: Align the tool direction with a target axis
+
+Set it up in the order above, press the Alignment button, and check how the robot moves to align the tool direction.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_align).

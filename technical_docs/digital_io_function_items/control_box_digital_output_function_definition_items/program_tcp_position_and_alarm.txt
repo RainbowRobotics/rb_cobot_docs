@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition_items/program_tcp_position_and_alarm
+
+# Program, TCP Position and Alarm
+
+## 10.16.2.27 H=Last Program Load Success
+
+Indicates that the last run of 'Load a program' was successful.
+
+If there is a grammatical error in the written program, the load fails.
+
+(High State)
+
+## 10.16.2.28 H=TCP is in Inbox 0
+
+Indicates that TCP has entered the in-box area 0.
+
+(High State)
+
+## 10.16.2.29 H=TCP is in Inbox 1
+
+Indicates that TCP has entered the in-box area 1.
+
+(High State)
+
+## 10.16.2.30 H=Is Alarm
+
+Indicates that the alarm function on the program has been turned on and program is paused.
+
+(High State)
+
+## 10.16.2.31 H=Robot posture is Begin posture
+
+Indicates that the robot arm is currently in the start position (home position).
+
+The starting position (home position) is defined based on the currently loaded program.
+
+(High State)
+
+## 10.16.2.32 H=Emergency Teaching Enable
+
+Indicates that emergency direct teaching mode is enabled.
+
+(High State)
+
+## 10.16.2.33 H=Prog. Run in Sub.P area
+
+When the currently running program section is a sub-program (Sub.P ), High signal is output.
+
+(High State)
+
+## 10.16.2.34 H=Normal Program Run / L=Others
+
+H=Normal program play status / L=Other cases
+
+(A case that is not a pause due to pause or external collision detection is defined as 'normal')
+
+(High State)
+
+## 10.16.2.35 L=Normal Program Run / H=Others
+
+L=Normal program play status / H=Other cases
+
+(A case that is not a pause due to pause or external collision detection is defined as 'normal')
+
+(Low State)

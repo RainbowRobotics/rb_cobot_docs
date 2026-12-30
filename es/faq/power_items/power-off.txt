@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-off
+
+# El equipo se apaga durante el uso
+
+El equipo se apaga de repente mientras se utiliza el robot. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Alcance del apagado
+
+Observe si solo se ha apagado el brazo robótico o si también se ha apagado la LCD de la caja de control.
+
+[Figura: Pantalla LCD. La línea 1 muestra el estado del sistema y la línea 2, el movimiento y el estado del robot.]
+
+### Si se ha apagado todo, incluida la LCD
+
+Es posible que se haya interrumpido la alimentación de la caja de control.
+
+1. Compruebe que el cable de alimentación esté insertado hasta el fondo.
+
+[Figura: Inserte el cable de alimentación hasta el fondo, respetando la orientación del conector.]
+
+2. Compruebe si ha saltado el disyuntor.
+
+3. Compruebe si el equipo se apaga al encenderse otros equipos que comparten la misma alimentación.
+
+### Si solo se ha apagado el brazo robótico
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Código de error de la RB UI
+
+Compruebe qué código de error aparece en la RB UI.
+
+M0 es un aviso de que se ha apagado el brazo robótico.
+
+### Si solo aparece M0 o no hay ningún código
+
+Continúe con la comprobación 3.
+
+### Si aparece A97 o M58
+
+Consulte [Error de la fuente de alimentación (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/smps-error).
+
+### Si aparece un error JAM, BIG o CUR
+
+Consulte [Error de sobrecorriente en una articulación (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/cur-error).
+
+### Si aparece un error HCT
+
+Consulte [Error de sobrecalentamiento de la caja de control (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/hct-error).
+
+### Si aparece otro código
+
+Consulte [El brazo robótico no se activa (códigos A)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/no-activation).
+
+## Comprobación 3. Interruptor de parada de emergencia y dispositivos de seguridad conectados
+
+Compruebe si hay conectado a la caja de control un interruptor de parada de emergencia, un dispositivo de seguridad o una señal externa de corte de alimentación.
+
+### Si hay algún dispositivo conectado
+
+Es posible que la alimentación se haya cortado por un mal contacto del interruptor o del cableado.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada. En instalaciones que utilicen dispositivos de seguridad, como interruptores de puerta, no los sustituya por puentes.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Compruebe el apriete de los tornillos y el cableado de los terminales de seguridad.
+
+[Figura: Ejemplo de conexión de un interruptor de puerta]
+
+3. Compruebe que el conector del interruptor no esté flojo y que no haya cables rotos.
+
+4. Si ha asignado la función de corte de alimentación a una entrada digital, compruebe si se recibe esa señal.
+
+Manuales relacionados: [Configuración de las entradas de seguridad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_safety_input)
+
+### Si no hay ningún dispositivo conectado
+
+Continúe con la comprobación 4.
+
+## Comprobación 4. Acción en el momento del apagado
+
+Compruebe si solo se apaga durante una acción concreta, como atornillar, presionar o accionar la herramienta.
+
+### Si solo se apaga durante una acción concreta
+
+Puede deberse al impacto o a la carga de esa acción.
+
+1. Reduzca la fuerza de presión y la velocidad.
+2. Compruebe que la corriente que consume la herramienta esté dentro del rango admisible de la caja de control.
+3. Vuelva a ejecutar la misma acción para comprobarlo.
+
+### Si no se puede prever cuándo se apagará
+
+Es necesario revisar el registro.
+
+Los registros se borran con el tiempo. Envíe el registro justo después del apagado y anote la hora en que ocurrió. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#power-off-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

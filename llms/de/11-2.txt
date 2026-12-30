@@ -1,0 +1,700 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_security_items/communication_ports_overview
+11.3.1 Übersicht der Kommunikationsports
+
+# Übersicht der Kommunikationsports
+
+Die Steuerbox von Rainbow Robotics stellt die folgende Netzwerkkommunikation bereit.
+
+-
+            Netzwerke für Robotersteuerung, Datenerfassung usw.
+
+- Robotersteuerung: Portnummer 5000
+
+- Abruf von Roboterdaten/-status: Portnummer 5001
+
+-
+            Netzwerk für industrielle Kommunikation und allgemeinen Datenaustausch
+
+- Modbus TCP: Portnummer 502
+
+- Mitsubishi MC-Kommunikation: benutzerdefinierte Portnummer
+
+- LS Elec. XGT-Kommunikation: Portnummer 2004
+
+- OMRON FINS-Kommunikation: benutzerdefinierte Portnummer
+
+- SIEMENS S7-Kommunikation: Portnummer 102
+
+- HMI MemLink-Kommunikation: benutzerdefinierte Portnummer
+
+- Allgemeine TCP/IP-Kommunikation: benutzerdefinierte Portnummer
+
+Wie oben erwähnt sind die Ports 5000 und 5001 _immer_ offen. Die übrigen Datenports stehen nur zur Verfügung, wenn der Benutzer sie ausdrücklich einrichtet/programmiert.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_security_items/communication_security
+11.3.2 Kommunikationssicherheit
+
+# Kommunikationssicherheit
+
+Von den in Kapitel 1 genannten Ports müssen die Ports **5000 und 5001** abgesichert werden.
+
+Die übrigen Datenports werden nämlich nur genutzt, wenn der Benutzer die jeweilige Funktion ausdrücklich verwendet.
+
+Da die Ports 5000 und 5001 immer offen sind, können Sie die Netzwerksicherheit auf die folgenden zwei Arten herstellen.
+
+## 1. Ports 5000/5001 zum Robotersystem auf Router-/Hub-Ebene sperren
+
+- Dies ist die einfachste und sicherste Methode.
+- Dabei werden die Ports auf der Ebene des Routers gesperrt, der das interne und das externe Netzwerk der Automatisierungsanlage verbindet. (Portweiterleitung sperren)
+- So werden Zugriffe von außen auf die Ports 5000/5001 gesperrt.
+
+[Abbildung]
+
+## 2. Zugriff durch Softwareschlüssel/Syntax sperren
+
+- Auch wenn der Port nicht wie in 1) oben gesperrt ist, sind für Steuerung und Datenempfang über Port 5000/5001 ein vorgegebener Schlüssel und eine vorgegebene Syntax erforderlich.
+- Bei einem Zugriff von außen mit nicht autorisiertem Schlüssel oder nicht festgelegter Syntax stoppt der Roboter daher, und die Kommunikation wirkt sich nicht auf das System aus.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_security_items/others
+11.3.3 Sonstiges
+
+# Sonstiges
+
+Die folgende Tabelle zeigt die Verwendungskategorien der Funktionen/Netzwerke zum Senden und Empfangen von Daten.
+
+| Hersteller | Kommunikation | Funktion |
+| SIEMENS | S7-Protokoll | Server = SPS, Client = Roboter |
+| Modbus TCP Master | Client (Master) = Roboter, Server (Slave) = SPS |
+| Modbus TCP Slave | Client (Master) = SPS, Server (Slave) = Roboter |
+| RS232/485 | Allgemeine serielle Kommunikation |
+| TCP/IP | Allgemeine TCP/IP-Kommunikation |
+| OMRON | FINS | Server = SPS, Client = Roboter |
+| Modbus TCP Master | Client (Master) = Roboter, Server (Slave) = SPS |
+| Modbus TCP Slave | Client (Master) = SPS, Server (Slave) = Roboter |
+| RS232/485 | Allgemeine serielle Kommunikation |
+| TCP/IP | Allgemeine TCP/IP-Kommunikation |
+| MITSUBISHI | MC-Protokoll 1E-Binary | Server = SPS, Client = Roboter |
+| MC-Protokoll 3E-Binary | Server = SPS, Client = Roboter |
+| Modbus TCP Master | Client (Master) = Roboter, Server (Slave) = SPS |
+| Modbus TCP Slave | Client (Master) = SPS, Server (Slave) = Roboter |
+| RS232/485 | Allgemeine serielle Kommunikation |
+| TCP/IP | Allgemeine TCP/IP-Kommunikation |
+| LS ELEC. | XGT-Protokoll | Server = SPS, Client = Roboter |
+| Modbus TCP Master | Client (Master) = Roboter, Server (Slave) = SPS |
+| Modbus TCP Slave | Client (Master) = SPS, Server (Slave) = Roboter |
+| RS232/485 | Allgemeine serielle Kommunikation |
+| TCP/IP | Allgemeine TCP/IP-Kommunikation |
+| PROFACE | Memory Link | Server = HMI, Client = Roboter |
+| M2I-TOP | Memory Link | Server = HMI, Client = Roboter |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/execute_modbus_comm
+11.4 Programmausführung über Modbus
+
+# Ausführen eines Programms über Modbus-Kommunikation v6.5
+
+| Word-Adresse |
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+| 50 | Roboter aktiviert | O | X | 0 oder 1 |
+| 51 | Real-Modus aktiv | O | X | 0 oder 1 |
+| 52 | Kollision erkannt | O | X | 0 oder 1 |
+| 53 | Stromversorgung des Roboterarms eingeschaltet | O | X | 0 oder 1 |
+| 54 | Handführung (Direct Teaching) aktiv | O | X | 0 oder 1 |
+| 55 | Roboter in Bewegung | O | X | 0 oder 1 |
+| 56 | Pausenzustand | O | X | 0 oder 1 |
+| 57 | Teach-Pendant verbunden | O | X | 0 oder 1 |
+| 58 | Programm läuft | O | X | 0 oder 1 |
+| 59 | No-Arc-Modus aktiv | O | X | 0 oder 1 |
+| 60 | Not-Halt-Taster (EMG) entriegelt | O | X | 0 oder 1 |
+| 61 | Erster Programmlauf | O | X | 0 oder 1 |
+
+[ Status des Roboterarms ]
+
+| Word-Adresse |
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+| 100 | Befehl: Programm einmal starten | O | O | Steigende Flanke löst den Befehl aus |
+| 101 | Befehl: Programm wiederholt starten | O | O | Steigende Flanke löst den Befehl aus |
+| 102 | Befehl: Programm pausieren | O | O | Steigende Flanke löst den Befehl aus |
+| 103 | Befehl: Programm stoppen | O | O | Steigende Flanke löst den Befehl aus |
+| 104 | Befehl: Aus der Pause fortsetzen | O | O | Steigende Flanke löst den Befehl aus |
+| 105 | Befehl: Nach einer Kollision fortsetzen | O | O | Steigende Flanke löst den Befehl aus |
+| 106 | Befehl: Standardprogramm laden | O | O | Steigende Flanke löst den Befehl aus |
+| 107 | Befehl: Roboterarm aktivieren | O | O | Steigende Flanke löst den Befehl aus |
+| 108 | Befehl: In den Real-Modus wechseln | O | O | Steigende Flanke löst den Befehl aus |
+| 109 | Befehl: Stromversorgung des Roboterarms ausschalten | O | O | Steigende Flanke löst den Befehl aus |
+
+[ Grundbefehle zum Bedienen des Roboterarms ]
+
+1. Roboterarm aktivieren
+
+- Modbus-Adresse 107 (Robot Arm activation) Schreiben
+
+     ⇒ Modbus-Adresse 50 (Is Robot Activated) Lesen
+
+2. In den Realmodus wechseln
+
+- Modbus-Adresse 108 (Change to Real-mode) Schreiben
+
+     ⇒ Modbus-Adresse 51 (Is Real-mode) Lesen
+
+3. Programm starten
+
+- Modbus-Adresse 100 (Start Program Once) Schreiben (Programm einmal ausführen)
+
+     ⇒ Modbus-Adresse 58 (Is Program Run) Lesen
+- Modbus-Adresse 101 (Start Program Repeat) Schreiben (Programm wiederholt ausführen)
+
+     ⇒ Modbus-Adresse 58 (Is Program Run) Lesen
+
+4. Programm stoppen
+
+- Modbus-Adresse 103 (Stop Program) Schreiben
+
+     ⇒ Modbus-Adresse 58 (Is Program Run) Lesen
+
+5. Stromversorgung des Roboterarms ausschalten
+
+- Modbus-Adresse 109 (Power off the robot arm) Schreiben
+
+     ⇒ Modbus-Adresse 50 (Is Robot Activated) Lesen
+
+[GEFAHR]
+Beim Schreiben der Adressen 100 bis 109 müssen Sie denselben Wert wie die Adresse schreiben.
+
+Wenn Sie einen bereits geschriebenen Befehl erneut schreiben möchten, müssen Sie ihn vor dem Senden mit einem anderen Wert überschreiben.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/execute_modbus_comm_items/example_2012_execute_prog_modbus
+11.4.1 Beispiel 2012. Execute Prog. (Modbus)
+
+# Beispiel 2012. Execute Prog. (Modbus)
+
+## 1. Einzelheiten
+
+### 1.1 Adressen zum Lesen des Status
+
+**Status des Roboterarms**
+
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+|---|---|---|---|---|
+| 50 | Roboter aktiviert | o | x | 0 oder 1 |
+| 51 | Real-Modus aktiv | o | x | 0 oder 1 |
+| 52 | Kollision erkannt | o | x | 0 oder 1 |
+| 53 | Stromversorgung des Roboterarms eingeschaltet | o | x | 0 oder 1 |
+| 54 | Is Direct Teaching mode | o | x | 0 oder 1 |
+| 55 | Roboter in Bewegung | o | x | 0 oder 1 |
+| 56 | Pausenzustand | o | x | 0 oder 1 |
+| 57 | Teach-Pendant verbunden | o | x | 0 oder 1 |
+| 58 | Programm läuft | o | x | 0 oder 1 |
+| 59 | No-Arc-Modus aktiv | o | x | 0 oder 1 |
+| 60 | Not-Halt-Taster (EMG) entriegelt | o | x | 0 oder 1 |
+| 61 | Erster Programmlauf | o | x | 0 oder 1 |
+
+### 1.2 Adressen zum Schreiben von Befehlen
+
+**Grundbefehle zum Bedienen des Roboterarms**
+
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+|---|---|---|---|---|
+| 100 | Befehl: Programm einmal starten | o | o | Steigende Flanke löst den Befehl aus |
+| 101 | Befehl: Programm wiederholt starten | o | o | Steigende Flanke löst den Befehl aus |
+| 102 | Befehl: Programm pausieren | o | o | Steigende Flanke löst den Befehl aus |
+| 103 | Befehl: Programm stoppen | o | o | Steigende Flanke löst den Befehl aus |
+| 104 | Befehl: Aus der Pause fortsetzen | o | o | Steigende Flanke löst den Befehl aus |
+| 105 | Befehl: Nach einer Kollision fortsetzen | o | o | Steigende Flanke löst den Befehl aus |
+| 106 | Befehl: Standardprogramm laden | o | o | Steigende Flanke löst den Befehl aus |
+| 107 | Befehl: Roboterarm aktivieren | o | o | Steigende Flanke löst den Befehl aus |
+| 108 | Befehl: In den Real-Modus wechseln | o | o | Steigende Flanke löst den Befehl aus |
+| 109 | Befehl: Stromversorgung des Roboterarms ausschalten | o | o | Steigende Flanke löst den Befehl aus |
+
+### 1.3 Einen Befehl erneut senden
+
+[WARNUNG]
+Beim Schreiben der Adressen 100 ~ 109 muss der Wert der Adresse entsprechen.
+Um einen bereits geschriebenen Befehl erneut auszuführen, überschreiben Sie ihn zuerst mit einem anderen Wert und senden Sie dann den Befehlswert erneut.
+
+Beispiel 2012
+
+## 2. Schritt für Schritt: Roboter über Modbus einschalten und Programm ausführen
+
+Lesen und schreiben Sie die obigen Adressen der Reihe nach, vom Einschalten des Roboterarms bis zum Ausschalten seiner Stromversorgung.
+
+### 2.1 Reihenfolge der Ausführung
+
+1. **Roboterarm aktivieren**
+Modbus-Adresse 107 (Robot Arm activation) schreiben → Modbus-Adresse 50 (Is Robot Activated) lesen
+2. **In den Realmodus wechseln**
+Modbus-Adresse 108 (Change to Real-mode) schreiben → Modbus-Adresse 51 (Is Real-mode) lesen
+3. **Programm starten**
+Modbus-Adresse 100 (Start Program Once) schreiben (Programm einmal ausführen)
+Modbus-Adresse 101 (Start Program Repeat) schreiben (Programm wiederholt ausführen)
+→ Modbus-Adresse 58 (Is Program Run) lesen
+4. **Programm stoppen**
+Modbus-Adresse 103 (Stop Program) schreiben → Modbus-Adresse 58 (Is Program Run) lesen
+5. **Stromversorgung des Roboterarms ausschalten**
+Modbus-Adresse 109 (Power off the robot arm) schreiben → Modbus-Adresse 50 (Is Robot Activated) lesen
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_execute_modbus_comm).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/rb_eds_map
+11.5 RB-Ethernet-Data-Sheet-Tabelle (EDS)
+
+# RB-Ethernet-Data-Sheet-Tabelle (EDS)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/rb_eds_map_items/input_data
+11.5.1 Input Data (Eingangsdaten)
+
+# Input Data (Eingangsdaten)
+
+| I-Data-Tabelle Roboter -> SPS (IN) |
+| I.Data(Byte) | Funktion | EDS NAME | Datentyp |
+| 0 | BOX_DIGITAL_IN_0~15 | UINT | Unsigned INT |
+| 1 |
+| 2 | BOX_DIGITAL_OUT_0~15 |
+| 3 |
+| 4 | BOX_ANALOG_IN_0 * 1000 |
+| 5 |
+| 6 | BOX_ANALOG_IN_1 * 1000 |
+| 7 |
+| 8 | BOX_ANALOG_IN_2 * 1000 |
+| 9 |
+| 10 | BOX_ANALOG_IN_3 * 1000 |
+| 11 |
+| 12 | BOX_ANALOG_OUT_0 * 1000 |
+| 13 |
+| 14 | BOX_ANALOG_OUT_1 * 1000 |
+| 15 |
+| 16 | BOX_ANALOG_OUT_2 * 1000 |
+| 17 |
+| 18 | BOX_ANALOG_OUT_3 * 1000 |
+| 19 |
+| 20 | EX_DIGITAL_IN_0~15 |
+| 21 |
+| 22 | EX_DIGITAL_OUT_0~15 |
+| 23 |
+| 24 | EX_ANALOG_IN_0 * 1000 |
+| 25 |
+| 26 | EX_ANALOG_IN_1 * 1000 |
+| 27 |
+| 28 | EX_ANALOG_IN_2 * 1000 |
+| 29 |
+| 30 | EX_ANALOG_IN_3 * 1000 |
+| 31 |
+| 32 | EX_ANALOG_OUT_0 * 1000 |
+| 33 |
+| 34 | EX_ANALOG_OUT_1 * 1000 |
+| 35 |
+| 36 | EX_ANALOG_OUT_2 * 1000 |
+| 37 |
+| 38 | EX_ANALOG_OUT_3 * 1000 |
+| 39 |
+| 40 | TOOL_VOLTAGE | USINT | Unsigned Small INT |
+| 41 | TOOL_DIGITAL_IN_0~5 |
+| 42 | TOOL_DIGITAL_OUT_0~1 |
+| 43 | STATE_IS_ROBOT_ACTIVATED |
+| 44 | STATE_IS_REAL_MODE |
+| 45 | STATE_IS_COLL_DETECTED |
+| 46 | STATE_IS_ARM_POWER_ENGAGED |
+| 47 | STATE_IS_DIRECT_TEACHING_MODE |
+| 48 | STATE_IS_ROBOT_MOVING |
+| 49 | STATE_IS_PAUSE_STATE |
+| 50 | STATE_IS_TP_CONNECTED |
+| 51 | STATE_IS_PROGRAM_RUN |
+| 52 | STATE_IS_NOARC_ON |
+| 53 | STATE_IS_EMG_BTN_RELEASED |
+| 54 | STATE_IS_FIRST_PROG_RUN |
+| 55 | Robot_Speed_Bar |
+| 56 | Robot_J0_CUR * 100 | SINT | Signed INT |
+| 57 |
+| 58 | Robot_J1_CUR * 100 |
+| 59 |
+| 60 | Robot_J2_CUR * 100 |
+| 61 |
+| 62 | Robot_J3_CUR * 100 |
+| 63 |
+| 64 | Robot_J4_CUR * 100 |
+| 65 |
+| 66 | Robot_J5_CUR * 100 |
+| 67 |
+| 68 | Robot_J0_TEMP * 100 |
+| 69 |
+| 70 | Robot_J1_TEMP * 100 |
+| 71 |
+| 72 | Robot_J2_TEMP * 100 |
+| 73 |
+| 74 | Robot_J3_TEMP * 100 |
+| 75 |
+| 76 | Robot_J4_TEMP * 100 |
+| 77 |
+| 78 | Robot_J5_TEMP * 100 |
+| 79 |
+| 80 | USER_SINT_R2P_0 |
+| 81 |
+| 82 | USER_SINT_R2P_1 |
+| 83 |
+| 84 | USER_SINT_R2P_2 |
+| 85 |
+| 86 | USER_SINT_R2P_3 |
+| 87 |
+| 88 | USER_SINT_R2P_4 |
+| 89 |
+| 90 | USER_SINT_R2P_5 |
+| 91 |
+| 92 | USER_SINT_R2P_6 |
+| 93 |
+| 94 | USER_SINT_R2P_7 |
+| 95 |
+| 96 | USER_SINT_R2P_8 |
+| 97 |
+| 98 | USER_SINT_R2P_9 |
+| 99 |
+| 100 | USER_SINT_R2P_10 |
+| 101 |
+| 102 | USER_SINT_R2P_11 |
+| 103 |
+| 104 | USER_SINT_R2P_12 |
+| 105 |
+| 106 | USER_SINT_R2P_13 |
+| 107 |
+| 108 | USER_SINT_R2P_14 |
+| 109 |
+| 110 | USER_SINT_R2P_15 |
+| 111 |
+| 112 | USER_SINT_R2P_16 |
+| 113 |
+| 114 | USER_SINT_R2P_17 |
+| 115 |
+| 116 | USER_SINT_R2P_18 |
+| 117 |
+| 118 | USER_SINT_R2P_19 |
+| 119 |
+| 120 | CB_SOFT_VERSION | DINT | Double Signed INT |
+| 121 |
+| 122 |
+| 123 |
+| 124 | CB_ROBOT_TYPE_CODE |
+| 125 |
+| 126 |
+| 127 |
+| 128 | Robot_X_REF | REAL | Float |
+| 129 |
+| 130 |
+| 131 |
+| 132 | Robot_Y_REF |
+| 133 |
+| 134 |
+| 135 |
+| 136 | Robot_Z_REF |
+| 137 |
+| 138 |
+| 139 |
+| 140 | Robot_RX_REF |
+| 141 |
+| 142 |
+| 143 |
+| 144 | Robot_RY_REF |
+| 145 |
+| 146 |
+| 147 |
+| 148 | Robot_RZ_REF |
+| 149 |
+| 150 |
+| 151 |
+| 152 | Robot_J0_REF |
+| 153 |
+| 154 |
+| 155 |
+| 156 | Robot_J1_REF |
+| 157 |
+| 158 |
+| 159 |
+| 160 | Robot_J2_REF |
+| 161 |
+| 162 |
+| 163 |
+| 164 | Robot_J3_REF |
+| 165 |
+| 166 |
+| 167 |
+| 168 | Robot_J4_REF |
+| 169 |
+| 170 |
+| 171 |
+| 172 | Robot_J5_REF |
+| 173 |
+| 174 |
+| 175 |
+| 176 | Robot_TCP_VEL |
+| 177 |
+| 178 |
+| 179 |
+| 180 | USER_REAL_R2P_0 |
+| 181 |
+| 182 |
+| 183 |
+| 184 | USER_REAL_R2P_1 |
+| 185 |
+| 186 |
+| 187 |
+| 188 | USER_REAL_R2P_2 |
+| 189 |
+| 190 |
+| 191 |
+| 192 | USER_REAL_R2P_3 |
+| 193 |
+| 194 |
+| 195 |
+| 196 | USER_REAL_R2P_4 |
+| 197 |
+| 198 |
+| 199 |
+| 200 | USER_REAL_R2P_5 |
+| 201 |
+| 202 |
+| 203 |
+| 204 | USER_REAL_R2P_6 |
+| 205 |
+| 206 |
+| 207 |
+| 208 | USER_REAL_R2P_7 |
+| 209 |
+| 210 |
+| 211 |
+| 212 | USER_REAL_R2P_8 |
+| 213 |
+| 214 |
+| 215 |
+| 216 | USER_REAL_R2P_9 |
+| 217 |
+| 218 |
+| 219 |
+| 220 | USER_REAL_R2P_10 |
+| 221 |
+| 222 |
+| 223 |
+| 224 | USER_REAL_R2P_11 |
+| 225 |
+| 226 |
+| 227 |
+| 228 | USER_REAL_R2P_12 |
+| 229 |
+| 230 |
+| 231 |
+| 232 | USER_REAL_R2P_13 |
+| 233 |
+| 234 |
+| 235 |
+| 236 | USER_REAL_R2P_14 |
+| 237 |
+| 238 |
+| 239 |
+| 240 | USER_REAL_R2P_15 |
+| 241 |
+| 242 |
+| 243 |
+| 244 | USER_REAL_R2P_16 |
+| 245 |
+| 246 |
+| 247 |
+| 248 | USER_REAL_R2P_17 |
+| 249 |
+| 250 |
+| 251 |
+| 252 | USER_REAL_R2P_18 |
+| 253 |
+| 254 |
+| 255 |
+| 256 | USER_REAL_R2P_19 |
+| 257 |
+| 258 |
+| 259 |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/rb_eds_map_items/output_data
+11.5.2 Output Data (Ausgangsdaten)
+
+# Output Data (Ausgangsdaten)
+
+| O-Data-Tabelle SPS -> Roboter (OUT) |
+| O.Data(Byte) | Funktion | EDS NAME | Datentyp |
+| 0 | BOX_DIGITAL_OUT_MASK_0~15 | UINT | Unsigned INT |
+| 1 |
+| 2 | BOX_DIGITAL_OUT_0~15 |
+| 3 |
+| 4 | BOX_ANALOG_OUT_0_MASK |
+| 5 |
+| 6 | BOX_ANALOG_OUT_1_MASK |
+| 7 |
+| 8 | BOX_ANALOG_OUT_2_MASK |
+| 9 |
+| 10 | BOX_ANALOG_OUT_3_MASK |
+| 11 |
+| 12 | BOX_ANALOG_OUT_0 * 1000 |
+| 13 |
+| 14 | BOX_ANALOG_OUT_1 * 1000 |
+| 15 |
+| 16 | BOX_ANALOG_OUT_2 * 1000 |
+| 17 |
+| 18 | BOX_ANALOG_OUT_3 * 1000 |
+| 19 |
+| 20 | EX_DIGITAL_OUT_MASK_0~15 |
+| 21 |
+| 22 | EX_DIGITAL_OUT_0~15 |
+| 23 |
+| 24 | EX_ANALOG_OUT_0_MASK |
+| 25 |
+| 26 | EX_ANALOG_OUT_1_MASK |
+| 27 |
+| 28 | EX_ANALOG_OUT_2_MASK |
+| 29 |
+| 30 | EX_ANALOG_OUT_3_MASK |
+| 31 |
+| 32 | EX_ANALOG_OUT_0 * 1000 |
+| 33 |
+| 34 | EX_ANALOG_OUT_1 * 1000 |
+| 35 |
+| 36 | EX_ANALOG_OUT_2 * 1000 |
+| 37 |
+| 38 | EX_ANALOG_OUT_3 * 1000 |
+| 39 |
+| 40 | CTRL_START_PROG_ONCE | USINT | Unsigned Small INT |
+| 41 | CTRL_START_PROG_REPEAT |
+| 42 | CTRL_PAUSE_PROG |
+| 43 | CTRL_STOP_PROG |
+| 44 | CTRL_RESUME_PAUSE |
+| 45 | CTRL_RESUME_COLLISION |
+| 46 | CTRL_LOAD_DEFAULT_PROG |
+| 47 | CTRL_ARM_ACTIVATION |
+| 48 | CTRL_CHANGE_TO_REAL |
+| 49 | CTRL_ARM_POWER_OFF |
+| 50 | CTRL_DUMMY_1 |
+| 51 | CTRL_DUMMY_2 |
+| 52 | USER_SINT_P2R_0 | SINT | Signed INT |
+| 53 |
+| 54 | USER_SINT_P2R_1 |
+| 55 |
+| 56 | USER_SINT_P2R_2 |
+| 57 |
+| 58 | USER_SINT_P2R_3 |
+| 59 |
+| 60 | USER_SINT_P2R_4 |
+| 61 |
+| 62 | USER_SINT_P2R_5 |
+| 63 |
+| 64 | USER_SINT_P2R_6 |
+| 65 |
+| 66 | USER_SINT_P2R_7 |
+| 67 |
+| 68 | USER_SINT_P2R_8 |
+| 69 |
+| 70 | USER_SINT_P2R_9 |
+| 71 |
+| 72 | USER_SINT_P2R_10 |
+| 73 |
+| 74 | USER_SINT_P2R_11 |
+| 75 |
+| 76 | USER_SINT_P2R_12 |
+| 77 |
+| 78 | USER_SINT_P2R_13 |
+| 79 |
+| 80 | USER_SINT_P2R_14 |
+| 81 |
+| 82 | USER_SINT_P2R_15 |
+| 83 |
+| 84 | USER_SINT_P2R_16 |
+| 85 |
+| 86 | USER_SINT_P2R_17 |
+| 87 |
+| 88 | USER_SINT_P2R_18 |
+| 89 |
+| 90 | USER_SINT_P2R_19 |
+| 91 |
+| 92 | USER_REAL_P2R_0 | REAL | Float |
+| 93 |
+| 94 |
+| 95 |
+| 96 | USER_REAL_P2R_1 |
+| 97 |
+| 98 |
+| 99 |
+| 100 | USER_REAL_P2R_2 |
+| 101 |
+| 102 |
+| 103 |
+| 104 | USER_REAL_P2R_3 |
+| 105 |
+| 106 |
+| 107 |
+| 108 | USER_REAL_P2R_4 |
+| 109 |
+| 110 |
+| 111 |
+| 112 | USER_REAL_P2R_5 |
+| 113 |
+| 114 |
+| 115 |
+| 116 | USER_REAL_P2R_6 |
+| 117 |
+| 118 |
+| 119 |
+| 120 | USER_REAL_P2R_7 |
+| 121 |
+| 122 |
+| 123 |
+| 124 | USER_REAL_P2R_8 |
+| 125 |
+| 126 |
+| 127 |
+| 128 | USER_REAL_P2R_9 |
+| 129 |
+| 130 |
+| 131 |
+| 132 | USER_REAL_P2R_10 |
+| 133 |
+| 134 |
+| 135 |
+| 136 | USER_REAL_P2R_11 |
+| 137 |
+| 138 |
+| 139 |
+| 140 | USER_REAL_P2R_12 |
+| 141 |
+| 142 |
+| 143 |
+| 144 | USER_REAL_P2R_13 |
+| 145 |
+| 146 |
+| 147 |
+| 148 | USER_REAL_P2R_14 |
+| 149 |
+| 150 |
+| 151 |
+| 152 | USER_REAL_P2R_15 |
+| 153 |
+| 154 |
+| 155 |
+| 156 | USER_REAL_P2R_16 |
+| 157 |
+| 158 |
+| 159 |
+| 160 | USER_REAL_P2R_17 |
+| 161 |
+| 162 |
+| 163 |
+| 164 | USER_REAL_P2R_18 |
+| 165 |
+| 166 |
+| 167 |
+| 168 | USER_REAL_P2R_19 |
+| 169 |
+| 170 |
+| 171 |

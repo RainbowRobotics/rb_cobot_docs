@@ -1,0 +1,17 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/motion_items/joint_movement_type
+
+# 조인트 움직임 계열(Joint Movement Type)
+
+조인트 움직임 계열은, 로봇의 말단 (TCP) 움직임과는 별개로 각 관절의 각도를 목표 값으로 움직이는 동작 속성입니다. 하위 요소로 동작J와 동작JB가 있습니다.
+
+- 동작J (Move Joint):
+
+각 관절의 각도를 목표 포인트의 값으로 변경시킵니다.
+
+구동시간이 가장 많이 소요되는 관절에 맞추어 다른 관절의 구동속도가 조정됩니다.
+
+- 동작JB (Move Joint Blend):
+
+시작 포인트를 출발하여 각 포인트 사이를 정지없이 동작 J 방식으로 부드럽게 이동합니다.
+
+동작JB에는 시간 기반 블랜드와 방향 기반 블랜드, 총 2가지 모드가 있습니다.

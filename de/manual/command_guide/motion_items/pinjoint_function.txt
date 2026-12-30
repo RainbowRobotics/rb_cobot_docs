@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/motion_items/pinjoint_function
+
+# Funktion PinJoint
+
+[Abbildung]
+
+[Abbildung]
+
+Diese Funktion speichert die Daten einer bestimmten Pose/Position als Joint-Variable.
+
+Wenn Sie beim Teachen einer bestimmten Pose einen PinJoint erstellen und benennen, werden die Posendaten in eine Joint-Variable umgewandelt.
+
+Die als Joint-Variable gespeicherten Daten können in anderen Befehlen und Einstellungen verwendet werden.
+
+## 1. Einzelheiten
+
+### 1.1 Wozu Pin Joint?
+
+- Bei der Funktion „Move“ muss für jede Position ein „Joint“ in „Move“ enthalten sein.
+- Je komplexer die Arbeit, desto mehr „Joints“ werden benötigt.
+- Dadurch wird das Programm länger.
+- Wenn Sie eine Arbeitsposition als „Pin Joint“ speichern, können Sie sie wie eine Variable verwenden. Das Programm lässt sich so leichter verwalten.
+- Anders als „Pin Point“ kann „Pin Joint“ nur in „MoveJ“ verwendet werden.
+
+Ein „Pin Joint“ speichert außerdem die Daten des Jogs „Joint“.
+
+Beispiel 1020
+
+## 2. Schritt für Schritt: Pin Joint erstellen und in Move J verwenden
+
+Speichern Sie eine Arbeitsposition als Pin Joint und setzen Sie sie wie eine Variable in Move J ein.
+
+### 2.1 Deklarieren
+
+[Abbildung: Fenster zum Festlegen von Name und Position eines Pin Joint]
+
+[Abbildung: Im Programmbaum deklarierter Pin Joint]
+
+1. Sobald Sie einen „Pin Joint“ benannt haben, können Sie ihn wie eine Variable verwenden.
+2. Mit „Get“ fügen Sie einen Joint hinzu. Der Roboter kann diese Position mit „MoveJ“ oder „MoveL“ anfahren.
+3. Der „Joint“ kann wie eine Variable verwendet werden.
+
+### 2.2 Verwenden
+
+[Abbildung: Fenster, in dem ein Pin Joint mit der Methode Variable verwendet wird]
+
+- **4**: Der „Joint“ kann in „MoveJ“ mit der Methode „Variable“ verwendet werden.
+
+### 2.3 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/pin_joint).

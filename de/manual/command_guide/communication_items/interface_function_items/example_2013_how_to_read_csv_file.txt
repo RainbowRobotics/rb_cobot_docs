@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/example_2013_how_to_read_csv_file
+
+# Beispiel 2013. CSV-Datei lesen
+
+**Verwendete Funktionen:** Make › Interface › Device Type(CSV File)
+
+## 1. Einzelheiten
+
+### 1.1 Speicherort der CSV-Datei
+
+Speicherort der CSV-Datei: Galaxy › Android › data › com.rainbow.cobot › files › work
+
+[Abbildung: Einstellungsbildschirm]
+
+VORSICHT
+
+Die CSV-Datei muss sich im Ordner work befinden.
+
+### 1.2 Zahlen lesen: Read Variable
+
+Make › Interface › Device Type(CSV File) › Function(Read Variable)
+
+[Abbildung: Bildschirm CSV File – Read Variable]
+
+- Geben Sie unter File Name den Namen der CSV-Datei ein. (Bsp.: "csv_file")
+- Geben Sie mit Row (Zeile) und Column (Spalte) die zu lesende Zelle an. Die Zeilen- und Spaltennummern beginnen bei 0.
+- Geben Sie unter Variable name to store die Variable (var_csv) an, in der der Wert gespeichert wird.
+
+[Abbildung: Bildschirm CSV File – Read Variable]
+
+### 1.3 Zeichenketten lesen: Read String
+
+Make › Interface › Device Type(CSV File) › Function(String Variable)
+
+[Abbildung: Bildschirm CSV File – Read String]
+
+[Abbildung: Bildschirm CSV File – Read String]
+
+Beispiel 2013
+
+## 2. Schritt für Schritt: Roboter mit Werten aus einer CSV-Datei bewegen
+
+Teilen Sie die oben gelesene Zeichenkette in 6 Gelenkwerte auf und bewegen Sie damit den Roboter.
+
+[Abbildung: Beispielbildschirm]
+
+Lesen Sie die in einer Zelle der CSV-Datei gespeicherte Zeichenkette in str_csv ein, teilen Sie sie mit dem Skript str_parse(str_csv, "S", "E", ",") in das Array arr_csv auf und verwenden Sie dieses als Gelenkwerte von Move J.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_read_csv_file).

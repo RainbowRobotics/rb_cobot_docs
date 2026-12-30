@@ -1,0 +1,23 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/spiral_circle_mode
+
+# 나선 원형 동작 설정(Spiral Circle Mode)
+
+[그림]
+
+원형 동작을 나선형 (Spiral) 동작으로 바꾸기 위한 기능입니다. 원 동작 기능만 사용할 경우 원/호를 그립니다.
+
+원 동작 기능 위에 Set-Spiral mode가 적용되면, 기존의 원/호는 나선형 동작으로 변경됩니다. 따라서 나선형 동작을 구현하기 위해서는 이 기능을 원 동작 기능 위에 삽입해야 합니다.
+
+속성에서 Distance는 나선 원형 동작을 구현할 때 한 나선이 시작점을 기준하여 얼만큼 이동시킬 것인지를 설정하는 것이고, Rate는 원이나 호의 반지름에 비율을 적용하여 이동 시킵니다. 따라서 Rate를 사용할 시 1은 100%에 해당합니다.
+
+예 1) Circle만 사용된 경우: 일반적인 원/호 궤적
+
+[그림]
+
+[그림]
+
+예 2) Set-Spiral Mode + Circle 기능: 나선형 궤적
+
+[그림]
+
+[그림]

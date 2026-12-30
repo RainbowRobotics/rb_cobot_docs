@@ -1,0 +1,150 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/repeat_function
+
+# Función Repeat (repetición)
+
+[Figura]
+
+Sentencia de repetición. Repite el programa subordinado según la condición o el número de veces especificados. Existen 4 modos.
+
+1. Repetir el número de veces especificado
+2. Do While: repite mientras la condición sea verdadera, pero se ejecuta al menos 1 vez aunque no lo sea
+3. Repetir mientras la condición sea verdadera
+4. Terminar la repetición cuando la condición sea verdadera
+
+Al añadir la función Repeat al programa y hacer clic en ella, se muestran las 4 opciones siguientes. Seleccione la que desee.
+
+## 1. Descripción detallada
+
+Los cuatro modos se explican uno a uno. Consulte primero cómo se configura cada modo y compruebe después la repetición en el vídeo.
+
+### 1.1 Icono y opciones subordinadas
+
+La función [Repeat] se utiliza para repetir la ejecución de un contenido (área) determinado del programa.
+
+El icono de [Repeat] es el siguiente.
+
+Al hacer clic en él, se añade la función [Repeat] al árbol del programa, como se muestra a continuación.
+
+La función [Repeat] tiene las siguientes opciones subordinadas.
+
+- Time Condition
+- Do While Method
+- Holding Condition
+- Exit Condition
+
+[Figura: Función Repeat (repetición)]
+
+[Figura: Función Repeat (repetición)]
+
+### 1.2 Repetir el número de veces especificado (número de repeticiones, Time Condition)
+
+[Figura]
+
+Ej.) Se repite 1 vez.
+
+Seleccione el modo 'Repeat (Time Condition)'.
+
+[Figura: Función Repeat (repetición)]
+
+Introduzca en la zona roja el número de repeticiones deseado.
+
+Solo pueden introducirse números enteros.
+
+Si se introduce -1, funciona como un bucle infinito (repetición infinita).
+
+### 1.3 Repetir mientras la condición sea verdadera, con al menos 1 ejecución aunque no lo sea (Do While)
+
+[Figura]
+
+Ej.) Se repite mientras la condición introducida en Condition sea verdadera, pero se ejecuta al menos 1 vez aunque no lo sea.
+
+Seleccione el modo 'Repeat (Do While Method)'.
+
+[Figura: Función Repeat (repetición)]
+
+En este modo, la repetición continúa mientras la condición sea verdadera (True) y termina cuando es falsa (False).
+
+**(La primera repetición se ejecuta siempre, independientemente de la condición.)**
+
+Introduzca la condición en el segundo recuadro rojo.
+
+Pueden configurarse condiciones con diversos elementos, como entradas/salidas digitales y variables.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.4 Repetir mientras la condición sea verdadera (Holding Condition)
+
+[Figura]
+
+Ej.) La repetición continúa si la condición introducida en Condition es verdadera.
+
+Seleccione el modo 'Repeat (Holding Condition)'.
+
+[Figura: Función Repeat (repetición)]
+
+En este modo, la repetición continúa mientras la condición sea verdadera (True) y termina cuando es falsa (False).
+
+Introduzca la condición en el segundo recuadro rojo.
+
+Pueden configurarse condiciones con diversos elementos, como entradas/salidas digitales y variables.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.5 Terminar la repetición cuando la condición sea verdadera (Exit Condition)
+
+[Figura]
+
+Ej.) Cuando la condición introducida en Condition es verdadera, la repetición se detiene y se ejecuta el siguiente comando.
+
+Seleccione el modo 'Repeat (Exit Condition)'.
+
+[Figura: Función Repeat (repetición)]
+
+En este modo, la repetición termina cuando la condición es verdadera (True) y continúa mientras es falsa (False).
+
+Introduzca la condición en el segundo recuadro rojo.
+
+Pueden configurarse condiciones con diversos elementos, como entradas/salidas digitales y variables.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+Ejemplo 1004
+
+## 2. Paso a paso: repetir con los cuatro modos
+
+Se ejecutan sucesivamente los cuatro modos descritos anteriormente y se compara cuándo termina la repetición en cada uno.
+
+### 2.1 Repetir 3 veces (Time Condition)
+
+[Figura: Vídeo de Repeat (Time Condition)]
+
+[Wait] y [Alarm] se repiten 3 veces en total.
+
+### 2.2 Repetir hasta los 3 segundos (Do While Method)
+
+[Figura: Vídeo de Repeat (Do While Method)]
+
+Si SD_TIME es menor que 3, la condición es **'True'** y la repetición continúa; en el momento en que supera 3, la repetición termina.
+
+### 2.3 Repetir hasta los 3 segundos (Holding Condition)
+
+[Figura: Vídeo de Repeat (Holding Condition)]
+
+Si SD_TIME es menor que 3, la condición es **'True'** y la repetición continúa; en el momento en que supera 3, la repetición termina.
+
+### 2.4 Terminar al superar los 2 segundos (Exit Condition)
+
+[Figura: Vídeo de Repeat (Exit Condition)]
+
+Si SD_TIME es menor que 2, la condición es **'False'** y la repetición continúa; en el momento en que supera 2, la repetición termina.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_repeat).

@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-off
+
+# 사용 중 전원 꺼짐
+
+로봇을 사용하는 중에 전원이 갑자기 꺼지는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 꺼진 범위
+
+로봇 팔만 꺼졌는지, 컨트롤 박스의 LCD도 함께 꺼졌는지 봅니다.
+
+[그림: LCD 화면. 1번 줄에 시스템 상태, 2번 줄에 로봇 동작과 상태가 표시됩니다.]
+
+### LCD까지 모두 꺼진 경우
+
+컨트롤 박스로 들어오는 전원이 끊겼을 수 있습니다.
+
+1. 전원 케이블이 끝까지 꽂혀 있는지 확인합니다.
+
+[그림: 전원 케이블은 커넥터 방향을 맞춰 끝까지 꽂습니다.]
+
+2. 차단기가 내려갔는지 확인합니다.
+
+3. 같은 전원을 쓰는 다른 장비가 켜질 때 함께 꺼지는지 확인합니다.
+
+### 로봇 팔만 꺼진 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. RB UI의 에러 코드
+
+RB UI에 어떤 에러 코드가 표시되는지 확인합니다.
+
+M0은 로봇 팔 전원이 꺼졌다는 알림입니다.
+
+### M0만 뜨거나 코드가 없는 경우
+
+확인 3으로 넘어갑니다.
+
+### A97 또는 M58이 뜬 경우
+
+[전원 장치 이상 에러 (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/smps-error) 항목을 확인합니다.
+
+### JAM, BIG, CUR 에러가 뜬 경우
+
+[관절 과전류 에러 (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/cur-error) 항목을 확인합니다.
+
+### HCT 에러가 뜬 경우
+
+[컨트롤 박스 과열 에러 (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/hct-error) 항목을 확인합니다.
+
+### 다른 코드가 뜬 경우
+
+[로봇 팔 활성화 불가 (A 코드)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/no-activation) 항목을 확인합니다.
+
+## 확인 3. 연결한 비상정지 스위치와 안전 장치
+
+비상정지 스위치나 안전 장치, 외부 전원 차단 신호를 컨트롤 박스에 연결했는지 확인합니다.
+
+### 연결한 장치가 있는 경우
+
+스위치나 배선의 접촉 불량으로 전원이 차단됐을 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요. 도어 스위치 같은 안전 장치를 쓰는 설비에서는 쇼트바로 안전 장치를 대신하지 마세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. 안전 단자의 나사 조임과 배선을 확인합니다.
+
+[그림: 도어 스위치를 연결한 예]
+
+3. 스위치의 커넥터가 헐겁거나 케이블이 끊어진 곳이 없는지 확인합니다.
+
+4. 디지털 입력에 전원 차단 기능을 지정했다면 그 신호가 들어오는지 확인합니다.
+
+관련 매뉴얼: [안전 입력 구성](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_safety_input)
+
+### 연결한 장치가 없는 경우
+
+확인 4로 넘어갑니다.
+
+## 확인 4. 꺼질 때의 동작
+
+나사 체결, 누르기, 툴 작동처럼 특정 동작에서만 꺼지는지 확인합니다.
+
+### 특정 동작에서만 꺼지는 경우
+
+그 동작의 충격이나 부하 때문일 수 있습니다.
+
+1. 누르는 힘과 속도를 줄입니다.
+2. 툴이 쓰는 전류가 컨트롤 박스의 허용 범위 안인지 확인합니다.
+3. 같은 동작을 다시 실행해 확인합니다.
+
+### 언제 꺼질지 알 수 없는 경우
+
+로그 확인이 필요합니다.
+
+시간이 지나면 로그가 지워집니다. 꺼진 직후에 로그를 보내고 발생 시각을 적어 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#power-off-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

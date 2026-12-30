@@ -1,0 +1,112 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/joint_info_mode_and_initialization
+
+# 관절 정보·모드·초기화
+
+## 11.2.22 float reserved_1[6]
+
+사용됨 / 미사용
+
+## 11.2.23 int jnt_info[6]
+
+각 관절의 기본 상태
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+각 int형(4바이트)은 비트들의 조합으로 구성되어 있습니다.
+
+```C++
+(jnt_info[#] >> 0) & 0b01 = Joint #’s FET state
+(jnt_info[#] >> 1) & 0b01 = Joint #’s RUN state
+(jnt_info[#] >> 2) & 0b01 = Joint #’s INIT state
+(jnt_info[#] >> 3) & 0b01 = Joint #’s MODE state
+(jnt_info[#] >> 4) & 0b01 = Joint #’s encoder state (Nonius err)
+(jnt_info[#] >> 5) & 0b01 = Joint #’s encoder state (LowBatt err)
+(jnt_info[#] >> 6) & 0b01 = Joint #’s encoder state (Calibration mode)
+(jnt_info[#] >> 7) & 0b01 = Joint #’s encoder state (Multi-turn err)
+
+(jnt_info[#] >> 8) & 0b01 = Joint #’s Error state (JAM err)
+(jnt_info[#] >> 9) & 0b01 = Joint #’s Error state (CUR err)
+(jnt_info[#] >> 10) & 0b01 = Joint #’s Error state (BIG err)
+(jnt_info[#] >> 11) & 0b01 = Joint #’s Error state (INP err)
+(jnt_info[#] >> 12) & 0b01 = Joint #’s Error state (FLT err)
+(jnt_info[#] >> 13) & 0b01 = Joint #’s Error state (TMP err)
+(jnt_info[#] >> 14) & 0b01 = Joint #’s Error state (PS1 err)
+(jnt_info[#] >> 15) & 0b01 = Joint #’s Error state (PS2 err)
+```
+
+**bits 16 ~ 31 are reserved.**
+
+예제 :
+
+```
+In position control mode: RUN = 1 / MODE = 0
+In direct teaching (current control mode): RUN = 0 / MODE = 1
+```
+
+## 11.2.24 int collision_detect_onoff
+
+외부 충돌 감지 On/Off 상태
+
+> 0 = Off
+
+> 1 = On
+
+## 11.2.25 int is_free_drive_mode
+
+프리드라이브(중력 보상) On/Off 상태
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(is_free_drive_mode & 0b11) = Free Drive (Direct Teaching) On/Off 1 or 0
+```
+
+## 11.2.26 int real_vs_simulation_mode
+
+운영 모드: 시뮬레이션 모드 = 1 / 실제 로봇 모드 = 0
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(real_vs_simulation_mode & 0b1111) = Real vs Simulation : Simulation = 1, Real Robot = 0
+```
+
+## 11.2.27 int init_state_info
+
+비트 조합으로 구성되어 있습니다.
+
+(First 6 bits: init_state_info & 0b111111)
+
+Robot arm activation (Initialization) stage info (0 -> 6)
+
+> 0: default
+
+> 1: Power check
+
+> 2: Device check
+
+> 3: Servo Initialization check
+
+> 4: Parameter check
+
+> 5: Payload check
+
+> 6: Activation done
+
+## 11.2.28 int init_error (Not for user)
+
+로봇 팔 활성화(초기화) 중 발생한 에러 코드 (UI에 반환되는 값)
+
+비트 조합으로 구성되어 있습니다.
+
+(First 12 bits: init_error & 0b111111111111)

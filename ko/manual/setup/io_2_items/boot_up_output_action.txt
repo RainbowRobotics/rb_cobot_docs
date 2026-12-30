@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/io_2_items/boot_up_output_action
+
+# Boot-Up Output/Action
+
+[그림]
+
+1. 컨트롤 박스가 최초 부팅 직후, 컨트롤 박스의 디지털 출력 옵션을 선택합니다.
+
+이곳에서 설정된 포트들은 프로그램 종료 동시에 해당 설정 값으로 출력을 내보냅니다.
+2. - **Just after ControlBox Boot-Up** : 컨트롤 박스 부팅 직후   실행할 User Script를 선택합니다.
+
+- **Just after Activation Done** : 로봇 활성화 직후 실행할 User Script를 선택합니다.
+
+- **Just after Real-Mode** : 리얼모드 설정 직후 실행할 User Script를 선택합니다.
+
+3. 변경된 세팅을 저장합니다.
+
+예제 2022
+
+## 1. 따라 하기: 부팅부터 프로그램 실행까지 자동으로 하기
+
+위의 세 가지 시점에 스크립트를 하나씩 연결하면, 전원만 켜도 프로그램이 실행되게 만들 수 있습니다.
+
+**사용 기능:** Set-up › I/O 2 › Boot-Up Output/Action
+
+컨트롤 박스 부팅 직후, 로봇 활성화 직후, Real-Mode 전환 직후 원하는 User Script가 자동으로 실행되도록 설정하는 방법을 안내합니다.
+
+### 1.1 실행 시점별 스크립트 선택하기
+
+Set-up › I/O 2 › Boot-Up Output/Action 화면에서 원하는 시점별 User Script를 선택합니다.
+
+[그림: Conditional Script Execution 화면]
+
+1. **Just after Control Box Boot-Up**
+컨트롤 박스 부팅 직후 실행할 User Script를 선택합니다.
+2. **Just after Activation Done**
+로봇 활성화 직후 실행할 User Script를 선택합니다.
+3. **Just after Real-Mode**
+시뮬레이션 모드에서 리얼 모드로 전환 직후 실행할 User Script를 선택합니다.
+
+### 1.2 사용할 스크립트 할당하기
+
+본 매뉴얼을 작성하는 데 사용한 [UI_Script] 예제입니다.
+
+[그림: pgmode real, mc jall init, program_load_and_run(s) 함수 설명]
+
+| UI_Script | 설명 |
+|---|---|
+| pgmode real | 로봇의 운용 모드를 'Real-Robot'으로 전환합니다. |
+| mc jall init | 로봇 팔에 DC 전원을 인가하고, 서보 온을 하여 활성화시킵니다. |
+| program_load_and_run(s) | 저장된 프로그램을 불러오고 재생까지 수행합니다. 프로그램 파일명은 "가 아닌 @를 이용하여 삽입합니다.
+예) program_load_and_run(@my_project@) |
+
+Set-up › System › User Script Command 메뉴에서 기능을 할당합니다.
+
+[그림: Conditional Script Execution 화면]
+
+위 메뉴에서, 0부터 9까지 중에서 원하는 번호에 원하는 기능을 할당합니다. 이 예제에서는 다음과 같이 할당했습니다.
+
+- 0 : mc jall init
+- 1 : pgmode real
+- 2 : program_load_and_run(@my_project_11@)
+
+### 1.3 자동 실행 순서 확인하기
+
+설정이 완료되면 부팅부터 프로그램 실행까지 자동으로 진행됩니다.
+
+[그림: Conditional Script Execution 화면]
+
+1. **Just after Control Box Boot-Up** (User Script 0 · mc jall init)
+컨트롤 박스 부팅이 완료되면, 로봇 팔에 자동으로 전원이 인가됩니다.
+2. **Just after Activation Done** (User Script 1 · pgmode real)
+로봇 팔에 전원이 인가되면, 자동으로 Real-Mode로 전환됩니다.
+3. **Just after Real-Mode** (User Script 2 · program_load_and_run)
+Real-Mode로 전환이 되면, "my_project_11" 이름의 프로그램이 실행됩니다.
+
+### 1.4 디지털 입력에 실행 신호 할당하기
+
+주의
+
+설정한 Just after 기능을 실행하려면, I/O 1 › Conditional Script Exe Key를 할당해야 합니다.
+
+I/O 1 › Conditional Script Exe Key를 할당합니다.
+
+[그림: Conditional Script Execution 화면]
+
+1. **I/O 1 › 컨트롤 박스 디지털 입력 기능 정의**
+변경할 기능에 H=Conditional Script Exe Key를 선택합니다.
+2. **Din 선택**
+배선하신 포트에 해당 기능을 할당합니다. User Script 번호와 동일한 포트 번호일 필요는 없습니다.
+3. **신호 활성화**
+본 매뉴얼은 Din 15포트에 해당 기능을 할당하여 Din 15번이 활성화되면 컨트롤 박스 부팅 직후 프로그램 실행까지 수행합니다.
+
+### 1.5 실행해서 확인하기
+
+컨트롤 박스 전원을 인가한 뒤 자동으로 프로그램이 실행되는 과정을 영상으로 확인합니다.
+
+[그림: 동작 영상]
+
+1. **컨트롤 박스 전원 인가**
+메인 AC 스위치와 Push 스위치를 모두 활성화하고, Din 15 신호를 켜 둡니다.
+2. **로봇 팔 활성화**
+로봇 팔에 DC 전원이 인가되고 서보 온으로 활성화됩니다.
+3. **Real-Mode 전환**
+로봇 팔 활성화 직후 자동으로 Real-Mode로 전환됩니다.
+4. **프로그램 실행**
+"설정한 파일" 이름의 프로그램이 자동으로 실행됩니다.
+
+전원 인가 시, 활성화 → Real-Mode 전환 → 프로그램 실행이 자동으로 진행됩니다.
+
+[경고]
+본 매뉴얼의 예제를 실행하면 로봇 팔이 속도 조절바의 **최대 속도**로 동작합니다.
+홈 위치가 아닌 위치에서도 프로그램이 **바로 실행되어 위험**할 수 있으니, 로봇 주변 안전을 반드시 확인한 후 실행하시기 바랍니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_boot_up)에서 볼 수 있습니다.

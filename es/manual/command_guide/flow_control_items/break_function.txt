@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/break_function
+
+# Función Break (interrumpir la repetición)
+
+[Figura]
+
+Función que finaliza de manera forzada una sentencia de repetición (Break) o vuelve a su principio (Continue).
+
+Break se utiliza dentro de la función repeat; aunque la repetición tenga una condición determinada, tiene prioridad y hace que se salga de ella.
+
+Continue también se utiliza dentro de repeat; al ejecutarse, no se ejecutan las funciones siguientes y se vuelve al principio de la repetición.
+
+Además de interrumpir la repetición, incluye: Continue, que lleva el flujo del programa al principio de la repetición; el salto de lógica To, que salta a Here; el salto de lógica Here, que es el destino de To; y el salto de lógica a una carpeta.
+
+Solo funciona dentro de la función Repeat. En otras sentencias no afecta al programa.
+
+[Figura]
+
+[Figura]
+
+Break y Continue funcionan como se muestra en la figura anterior.
+
+- Ejemplo de Break
+
+En el siguiente ejemplo hay una repetición infinita, dentro de la cual se ejecuta la función Break según una condición If.
+
+Si la condición no se cumple, la repetición continúa. En el momento en que se cumple, se sale de la repetición y se ejecuta el siguiente comando.
+
+[Figura]
+
+- Ejemplo de Continue
+
+En el siguiente ejemplo hay una repetición infinita, dentro de la cual se ejecuta la función Continue según una condición If.
+
+Si la condición no se cumple, se repite todo el contenido. Si se cumple, no se ejecuta el contenido situado debajo de Continue, sino los comandos situados encima.
+
+[Figura]
+
+- Ejemplo de salto de lógica To, Here
+
+En el siguiente ejemplo hay una repetición infinita, dentro de la cual se ejecuta el salto de lógica To según una condición If.
+
+Si la condición no se cumple, se repite todo el contenido. Si se cumple, no se ejecuta el contenido situado debajo del salto To, sino los comandos situados debajo de Here.
+
+[Figura]
+
+- Ejemplo de salto de lógica To Folder
+
+En el siguiente ejemplo hay una repetición infinita, dentro de la cual se ejecuta el salto de lógica To Folder según una condición If.
+
+Si la condición no se cumple, se repite todo el contenido. Si se cumple, no se ejecuta el contenido situado debajo del salto To Folder, sino los comandos incluidos en Folder.
+
+[Figura]

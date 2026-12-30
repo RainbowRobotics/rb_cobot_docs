@@ -1,0 +1,147 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/cobot_items/general
+
+# General
+
+You can set the basic environment for the robot arm.
+
+[Figure]
+
+1. Set collision sensitivity. The lower the sensitivity, the more the robot will stop at weak impacts.
+
+The collision detection function can be turned on or off.
+2. Set robot activity area. When you enable the Workspace, the activity limits will be displayed in 3D.
+
+If the robot exceeds the activity area, it will recognize this as a self-collision and stop.
+
+This function can also be turned on or off.
+3. - **Collision Detection Protection Mode**: After detecting a collision, the robot can either stop immediately (General Stop) or move in the opposite direction of the previous motion before stopping (Evasion Stop), which can be set step by step. The robot can also switch to direct teaching mode for a certain period after a collision (Free Drive Stop).
+
+- **Pause Deceleration Amount**: If a pause is made during program playback, it will stop after a certain period of playback. This time can be set step by step.
+
+- **Droop Compensation**: If an object is attached to the tool flange and the position value droops downwards, this function compensates for the droop.
+
+- **Control Box Robot Model**: Displays the currently stored robot model in the control box.
+
+4. Set the installation angle of the robot. To enter it manually, input the direction vector of gravitational acceleration based on the Global coordinate system.
+5. - **Tool Flange Default Output Voltage**: Select the default output voltage for the tool flange (can choose from 0V, 12V, or 24V).
+
+- **Tool Flange Direct Teaching Button**: Choose whether to use the direct teaching button on the tool flange.
+
+- **Tool Flange Vibration Sensor**: Choose to turn the vibration detection on or off.
+
+6. Save the Changed Settings.
+
+## 1. Details
+
+### 1.1 Three ways to stop after a collision
+
+Select how the robot behaves after it detects an external collision. There are three options.
+
+1. **General Stop**: The robot pauses when a collision is detected.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: After detecting a collision, the robot moves in the direction that reduces the external force.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: After detecting a collision, the robot arm switches to Free drive mode for a certain time to soften the impact.
+
+#### General Stop
+
+The robot pauses when a collision is detected.
+
+[Figure: Stop position and setting of General Stop]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+After detecting a collision, the robot moves in the direction that reduces the external force.
+
+[Figure: Stop point and settings of Evasion Stop]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+When a collision is detected, the robot arm switches to Free drive mode for a certain time to soften the impact.
+
+[Figure: Motion of Free Drive Stop]
+
+[Figure: Settings of Free Drive Stop]
+
+If the weight is not set, the robot is likely to drop in the direction of gravity, so be sure to set the weight.
+
+### 1.2 Collision detection protection mode (Action after Collision)
+
+This function sets how the robot stops when a collision is detected.
+
+Depending on the environment, you can set the robot to **stop immediately** when a collision occurs, to move a certain distance in the **opposite direction** of the collision and then stop, or to **switch to direct teaching mode**.
+
+- **Settings path**: Set-up → Cobot → Action after Collision
+- **Types**: General Stop, Evasion Stop, Free Drive Stop
+
+### 1.3 Guide to selecting the protection mode
+
+| Mode | Feature | Recommended environment |
+|---|---|---|
+| General Stop | Stops immediately | General automation work |
+| Evasion Stop | Moves in the opposite direction, then stops | When the space is not narrow and the interference must be cleared after a collision |
+| Free Drive Stop | Switches to Free Drive | When a worker must adjust the position directly |
+
+Example 1017
+
+## 2. Try it: Change how the robot stops after a collision
+
+You can select one of the three methods above in two places, Setup and the program. Setup sets the default, and the program changes it only while the program is running.
+
+### 2.1 Set it in Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figure: Action after Collision setting in Setup]
+
+### 2.2 Set it in a program
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figure: Collision Stop Mode settings window of Set]
+
+[TIP]
+When the program ends, the default setting is restored.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Example 5016
+
+## 3. Try it: Check the robot's reaction in each protection mode
+
+**Features used:** Set-up › Cobot
+
+Change Action after Collision on the Cobot screen of Set-up and check how the robot stops when it collides.
+
+### 3.1 General Stop
+
+When a collision is detected, the robot stops at its current position.
+
+- The most basic protection method
+
+[Figure: Video]
+
+### 3.2 Evasion Stop
+
+When a collision is detected, the robot moves a certain distance in the direction **opposite** to the collision, then stops.
+
+- Smallest: Evades the least
+- Small: Evades a little
+- Normal: Default evasion
+- Big: Evades a lot
+- Biggest: Evades the most
+
+※ The larger the evasion distance, the farther the robot moves from the collision point before it stops.
+
+[Figure: Video]
+
+### 3.3 Free Drive Stop
+
+When a collision is detected, the robot switches to direct teaching mode after a certain time.
+
+In direct teaching mode, a worker can move the robot by hand to change its position.
+
+- Free Drive Stop (0.8 sec)
+- Free Drive Stop (1.6 sec)
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).

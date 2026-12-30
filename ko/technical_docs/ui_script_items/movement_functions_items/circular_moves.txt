@@ -1,0 +1,93 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/movement_functions_items/circular_moves
+
+# 원 동작
+
+## 12.7.26 move_c_points(P, P, v, v, v, v=1)
+
+목표 지점을 지나는 호를 그리는 움직임을 수행하는 함수입니다.
+
+- Input :
+
+두 개의 point, 네 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+P: 경유 지점
+
+P: 목표 지점
+
+v: 속도 (단위: 𝒎𝒎/𝒔)
+
+v: 가속도 (단위: 𝒎𝒎/𝒔𝟐)
+
+v: 회전옵션
+
+- 0 = Intended (사용자가 티칭한 회전 값을 추종함)
+- 1 = Constant (시작 위치의 회전 값을 유지함)
+- 2 = Radial (원의 회전에 따라 TCP 를 회전함)
+- 3 = Smooth (Intended 와 유사하지만 경유 지점의 회전 설정은 무시함)
+
+v: Wait flag **(기본값: 1)**
+
+- 0 = 기다리지 않음.
+- 1 = 동작 완료를 기다림.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+point my_point1 = {100,100,300,0,90,0}
+point my_point2 = {200,200,200,0,90,45}
+
+move_c_points(my_point, my_point2, 50, 10, 2)
+# my_point1 을 경유지점으로 하여 my_point2 까지 호를 그리며 움직입니다.
+# 회전 동작의 중심점을 기준으로 TCP 의 회전 자세를 함께 이동합니다.
+```
+
+## 12.7.27 move_c_axis(P, v, v, v, v, v, v, v, v=1)
+
+회전 중심과 회전 축 정보를 이용하여 호를 그리는 움직임을 수행하는 함수입니다.
+
+- Input :
+
+하나의 point, 일곱 개의 variable 또는 상수를 입력 인자로 가집니다.
+
+P: 회전 중심점 **(단위: mm)**
+
+v: x 축 벡터
+
+v: y 축 벡터
+
+v: z 축 벡터
+
+v: 회전 각도 **(단위: deg)**
+
+v: 속도 **(단위: 𝒎𝒎/𝒔)**
+
+v: 가속도 **(단위: 𝒎𝒎/𝒔𝟐)**
+
+v: 회전옵션
+
+- 0 = Intended **(아래의 Constant 와 동일하게 움직임)**
+- 1 = Constant (시작 위치의 회전 값을 유지함)
+- 2 = Radial (원의 회전에 따라 TCP 를 회전함)
+
+v: Wait flag **(기본값: 1)**
+
+- 0 = 기다리지 않음.
+- 1 = 동작 완료를 기다림.
+
+- Return :
+
+없음.
+
+Example :
+
+```
+point my_point = {200,200,200,0,0,0}
+
+move_c_axis(my_point, 1, 0, 0, 180, 50, 10, 2)
+# my_point1 을 중심으로 하여 x 축 방향으로 180 도 움직입니다.
+# 회전 동작의 중심점을 기준으로 TCP 의 회전 자세를 함께 이동합니다.
+```

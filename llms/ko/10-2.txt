@@ -1,0 +1,1259 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/io_1_items/example_5011_sick_sensor
+10.6.6 예제 5011. Sick Sensor
+
+# 예제 5011. Sick Sensor
+
+**사용 기능:** Set-up › I/O1
+
+## 1. 세부 설명
+
+### 1.1 센서 배선 (Pin Map)
+
+노출 케이블 종단이 있는 17선식 연결 케이블 (전압 공급 장치 및 로컬 입출력, 노출 종단, 17선)
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+### 1.2 Safety Designer 설정
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+1. Safety Designer 설치 후 실행합니다.
+2. New project를 선택합니다.
+3. 하단 적색 박스의 Configuration을 더블 클릭합니다.
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+Sensor를 Search 또는 연결하기 위해서는 DC 전원을 인가하고, Sensor 측 LAN 케이블을 사용자의 PC와 연결해야 합니다.
+
+1. "Search"를 선택합니다.
+2. "검색 아이콘"을 더블 클릭하여 PC와 연결된 SICK 기기를 찾습니다.
+3. Device management에 검색된 기기 정보를 더블 클릭합니다.
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+1. Device overview에 센서를 더블 클릭합니다.
+2. 해당 센서에 대한 Set up 설정 및 상태 확인과 테스트를 할 수 있는 창이 활성화됩니다.
+3. 추가적인 작업을 진행하려면 로그인이 필요합니다.
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+1. 로그인 아이콘을 클릭합니다.
+2. Password 입력 후 Login을 클릭합니다.
+3. IP 설정은 Navigation → Network settings → Ethernet에서 설정 가능합니다.
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+1. Configuration에서 Application을 클릭하면, 센서를 고정된 대상에 장착하여 사용할지, 또는 모바일 장비처럼 움직이는 대상에 장착하여 사용할지를 선택할 수 있습니다.
+2. 설정 변경 후 Transfer to Device를 클릭하면 변경된 값이 기기로 전송되며, Read from Device를 클릭하면 기기에 저장된 설정 값을 불러옵니다.
+
+### 1.3 Field 설정
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+1. Configuration → Fields를 클릭하면 센서에서 감지된 상태를 확인할 수 있습니다.
+2. Field set과 Field를 추가하여 영역을 설정할 수 있으며, 각 영역에 대한 Field type을 설정할 수 있습니다.
+3. 제공된 아이콘을 사용하여 Field의 모양 및 크기를 설정할 수 있습니다.
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+1. 위의 예시와 같이, 사용하려는 Field 타입, 모양, 크기를 설정한 후 Transfer to device를 클릭하면 해당 설정이 센서에 저장됩니다.
+2. 설정을 Transfer 하기 전까지는, 센서는 이전에 저장된 데이터 기준으로 동작합니다.
+
+### 1.4 입출력 설정
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+1. Configuration → Input and outputs, local을 클릭합니다.
+2. OSSD 및 기타 핀에 할당된 기능의 상세 설정은, 해당 기능 아이콘을 클릭하면 우측에 표시되는 설정 창에서 확인할 수 있습니다. OSSD 외의 신호를 추가적으로 실배선으로 구성하려면 Uni-I/O를 사용해야 합니다.
+3. 각 pin의 기능을 사용하려면, Outputs 항목의 아이콘을 마우스로 해당 핀의 빈 영역에 드래그하여 배치해야 합니다.
+
+[그림: Sensor Set (nanoScan3-Pro) 화면]
+
+1. Configuration → Monitoring cases를 클릭합니다.
+2. Field sets을 마우스로 이동하면, 해당 항목은 자동으로 3번 위치로 정렬됩니다.
+3. 설정한 Field 영역에 OSSD, Uni I/O 등 필요한 출력 기능을 할당하여 구성합니다.
+
+0.25m Field에 OSSD1 이중화 설정되어 있으며, 0.5m Field에 OSSD2 이중화(Uni-I/O 02, 03)가 설정된 예시입니다. 또한 0.75m 및 1.0m Field에는 Uni 출력 1번과 4번이 각각 할당되어 있습니다.
+
+예제 5011
+
+## 2. 따라 하기: 센서 신호로 로봇 멈추기
+
+센서 설정이 끝났으면 로봇에 신호를 연결합니다. 센서가 사람이나 물체를 감지했을 때 로봇이 멈추거나 느려지도록 설정합니다.
+
+[그림: RB Set 화면]
+
+1. SICK 센서에서 구성한 OSSD 신호 또는 Uni 신호를 사용할 Digital Input 단자에 연결한 후, 사용하려는 기능을 I/O1 메뉴에서 설정하여 적용합니다. (Set up – I/O1 – 컨트롤 박스 디지털 입력 기능 정의)
+2. Safety Sensor를 이용한 입력 기능은 일반적으로 Stop Program, Pause Program, Speed 변경 등의 기능에 할당되며, 센서가 동작할 경우 로봇을 정지하거나 속도를 조정하여 로봇의 움직임을 제한하는 목적으로 사용됩니다.
+3. 또한, Thread 기능을 활용하여 일정 주기로 센서 감지 상태를 확인하는 방식으로도 구현할 수 있습니다. (Thread 예시)
+
+[그림: RB Set 화면]
+
+1. I/O2 → Advanced Digital Input → Input Signal Debouncing 메뉴에 접속합니다.
+2. 본 기능은 Digital Input 신호가 설정된 시간 이상 안정적으로 유지될 때만 입력으로 인식하도록 하는 기능이며, 해당 유지 시간을 사용자가 지정할 수 있습니다.
+3. OSSD 신호는 고장 감지(Fault Detection) 또는 정상 동작 확인(Integrity Check)을 위해 매우 짧은 시간(수 ms 이하) 동안 신호를 주기적으로 OFF로 전환하는 펄스가 삽입됩니다. 따라서 본 기능의 값을 약 5 ms로 설정하여 사용하는 것을 권장드립니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/sick_sensor)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/io_2
+10.7 I/O 2
+
+# Set-up (I/O 2)
+
+프로그램 시작 전 / 후에 항상 수행할 I/O 값을 설정합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/io_2_items/pre_post_program_i_o
+10.7.1 Pre/Post Program I/O
+
+# Pre/Post Program I/O
+
+[그림]
+
+1. 프로그램 시작 (재생)전과 시작 (재생) 후에에 수행할 I/O 송출을 설정합니다.
+
+- Pre: 이곳에서 설정된 포트들은 프로그램 시작과 동시에 해당 설정 값으로 출력을 내보냅니다.
+
+- Posst: 이곳에서 설정된 포트들은 프로그램 종료 후에도 설정 값으로 출력을 내보냅니다.
+2. **Control Box Side An.out**: 0번부터 3번까지의 아날로그 출력 포트의 전압을 설정할 수 있습니다. 전압은 0V ~ 10V까지 설정할 수 있습니다.
+3. **Tool Flange Side Voltage / D.out**: 툴플랜지의 디지털 출력에 대한 설정을 할 수 있습니다. 각 포트에 Bypass/0V/12V/24V를 설정할 수 있습니다.
+4. 이 설정을 저장합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/io_2_items/boot_up_output_action
+10.7.2 Boot-Up Output/Action
+
+# Boot-Up Output/Action
+
+[그림]
+
+1. 컨트롤 박스가 최초 부팅 직후, 컨트롤 박스의 디지털 출력 옵션을 선택합니다.
+
+이곳에서 설정된 포트들은 프로그램 종료 동시에 해당 설정 값으로 출력을 내보냅니다.
+2. - **Just after ControlBox Boot-Up** : 컨트롤 박스 부팅 직후   실행할 User Script를 선택합니다.
+
+- **Just after Activation Done** : 로봇 활성화 직후 실행할 User Script를 선택합니다.
+
+- **Just after Real-Mode** : 리얼모드 설정 직후 실행할 User Script를 선택합니다.
+
+3. 변경된 세팅을 저장합니다.
+
+예제 2022
+
+## 1. 따라 하기: 부팅부터 프로그램 실행까지 자동으로 하기
+
+위의 세 가지 시점에 스크립트를 하나씩 연결하면, 전원만 켜도 프로그램이 실행되게 만들 수 있습니다.
+
+**사용 기능:** Set-up › I/O 2 › Boot-Up Output/Action
+
+컨트롤 박스 부팅 직후, 로봇 활성화 직후, Real-Mode 전환 직후 원하는 User Script가 자동으로 실행되도록 설정하는 방법을 안내합니다.
+
+### 1.1 실행 시점별 스크립트 선택하기
+
+Set-up › I/O 2 › Boot-Up Output/Action 화면에서 원하는 시점별 User Script를 선택합니다.
+
+[그림: Conditional Script Execution 화면]
+
+1. **Just after Control Box Boot-Up**
+컨트롤 박스 부팅 직후 실행할 User Script를 선택합니다.
+2. **Just after Activation Done**
+로봇 활성화 직후 실행할 User Script를 선택합니다.
+3. **Just after Real-Mode**
+시뮬레이션 모드에서 리얼 모드로 전환 직후 실행할 User Script를 선택합니다.
+
+### 1.2 사용할 스크립트 할당하기
+
+본 매뉴얼을 작성하는 데 사용한 [UI_Script] 예제입니다.
+
+[그림: pgmode real, mc jall init, program_load_and_run(s) 함수 설명]
+
+| UI_Script | 설명 |
+|---|---|
+| pgmode real | 로봇의 운용 모드를 'Real-Robot'으로 전환합니다. |
+| mc jall init | 로봇 팔에 DC 전원을 인가하고, 서보 온을 하여 활성화시킵니다. |
+| program_load_and_run(s) | 저장된 프로그램을 불러오고 재생까지 수행합니다. 프로그램 파일명은 "가 아닌 @를 이용하여 삽입합니다.
+예) program_load_and_run(@my_project@) |
+
+Set-up › System › User Script Command 메뉴에서 기능을 할당합니다.
+
+[그림: Conditional Script Execution 화면]
+
+위 메뉴에서, 0부터 9까지 중에서 원하는 번호에 원하는 기능을 할당합니다. 이 예제에서는 다음과 같이 할당했습니다.
+
+- 0 : mc jall init
+- 1 : pgmode real
+- 2 : program_load_and_run(@my_project_11@)
+
+### 1.3 자동 실행 순서 확인하기
+
+설정이 완료되면 부팅부터 프로그램 실행까지 자동으로 진행됩니다.
+
+[그림: Conditional Script Execution 화면]
+
+1. **Just after Control Box Boot-Up** (User Script 0 · mc jall init)
+컨트롤 박스 부팅이 완료되면, 로봇 팔에 자동으로 전원이 인가됩니다.
+2. **Just after Activation Done** (User Script 1 · pgmode real)
+로봇 팔에 전원이 인가되면, 자동으로 Real-Mode로 전환됩니다.
+3. **Just after Real-Mode** (User Script 2 · program_load_and_run)
+Real-Mode로 전환이 되면, "my_project_11" 이름의 프로그램이 실행됩니다.
+
+### 1.4 디지털 입력에 실행 신호 할당하기
+
+주의
+
+설정한 Just after 기능을 실행하려면, I/O 1 › Conditional Script Exe Key를 할당해야 합니다.
+
+I/O 1 › Conditional Script Exe Key를 할당합니다.
+
+[그림: Conditional Script Execution 화면]
+
+1. **I/O 1 › 컨트롤 박스 디지털 입력 기능 정의**
+변경할 기능에 H=Conditional Script Exe Key를 선택합니다.
+2. **Din 선택**
+배선하신 포트에 해당 기능을 할당합니다. User Script 번호와 동일한 포트 번호일 필요는 없습니다.
+3. **신호 활성화**
+본 매뉴얼은 Din 15포트에 해당 기능을 할당하여 Din 15번이 활성화되면 컨트롤 박스 부팅 직후 프로그램 실행까지 수행합니다.
+
+### 1.5 실행해서 확인하기
+
+컨트롤 박스 전원을 인가한 뒤 자동으로 프로그램이 실행되는 과정을 영상으로 확인합니다.
+
+[그림: 동작 영상]
+
+1. **컨트롤 박스 전원 인가**
+메인 AC 스위치와 Push 스위치를 모두 활성화하고, Din 15 신호를 켜 둡니다.
+2. **로봇 팔 활성화**
+로봇 팔에 DC 전원이 인가되고 서보 온으로 활성화됩니다.
+3. **Real-Mode 전환**
+로봇 팔 활성화 직후 자동으로 Real-Mode로 전환됩니다.
+4. **프로그램 실행**
+"설정한 파일" 이름의 프로그램이 자동으로 실행됩니다.
+
+전원 인가 시, 활성화 → Real-Mode 전환 → 프로그램 실행이 자동으로 진행됩니다.
+
+[경고]
+본 매뉴얼의 예제를 실행하면 로봇 팔이 속도 조절바의 **최대 속도**로 동작합니다.
+홈 위치가 아닌 위치에서도 프로그램이 **바로 실행되어 위험**할 수 있으니, 로봇 주변 안전을 반드시 확인한 후 실행하시기 바랍니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_boot_up)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/io_2_items/tool_i_o_specialfunction
+10.7.3 Tool I/O Special Function
+
+# Tool I/O Special Function
+
+[그림]
+
+1. Tool Out 0번과 1번에 설정하고 싶은 기능을 할당해줍니다.
+2. Tool Input 0번~5번에 설정하고 싶은 기능을 할당해줍니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/inbox_frame
+10.8 Inbox/Frame
+
+# Set-up (Inbox/Frame)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/inbox_frame_items/inbox
+10.8.1 Inbox
+
+# Inbox
+
+Inbox 기능 사용을 위해 Inbox의 크기와 위치 정보를 세팅합니다.
+
+[그림]
+
+1. Inbox의 위치 정보를 나타냅니다. 로봇 팔 베이스의 기준 좌표계를 원점으로 하여 Inbox의 위치 정보를 입력합니다.
+2. Inbox 0번과 1번의 중심점 위치 및 너비를 입력한다. 이때 Inbox의 Orientation은 설정할 수 없습니다.
+
+설정의 기준 좌표계는 제조사 베이스 좌표계 입니다.
+3. 변경된 세팅을 저장합니다.
+
+## 1. 세부 설명
+
+**사용 기능:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Inbox의 위치와 크기
+
+Inbox의 위치와 크기는 Setup 화면과 Set 아이콘, 두 곳에서 설정할 수 있습니다. 두 곳은 동일한 기능을 제공합니다.
+
+**Setup - Inbox**
+
+[그림: Setup의 Inbox 화면]
+
+Inbox 0과 1의 박스 중심점과 크기를 지정하기 위한 입력 패널입니다.
+
+좌표계는 제조사의 좌표계(로봇 Base 좌표계)와 동일합니다.
+
+변경 사항을 저장합니다.
+
+**Make - Set - Inbox Size**
+
+[그림: Set의 Inbox Size 설정 창]
+
+[그림: Set 아이콘]
+
+Inbox의 위치와 크기를 임시로 설정합니다.
+
+이 기능은 Setup → Inbox에서 설정하는 Inbox 기능과 동일한 기능을 제공합니다.
+
+프로그램이 종료되면 저장된 기본값으로 돌아갑니다.
+
+**Setup과 Set의 관계**
+
+[그림: Setup의 Inbox 설정 ①과 프로그램의 Inbox Size 설정 ②]
+
+①과 ②는 동일한 의미를 가집니다. ①은 Setup에서, ②는 프로그램에서 Inbox의 위치와 크기를 설정한 것입니다.
+
+### 1.2 확인할 부위(Mode)
+
+**Make - Set - Inbox**
+
+사용자가 **Inbox Checking 기능을 활성화**할 수 있습니다.
+
+Inbox Checking 기능은 로봇의 특정 부분이 **미리 정의된 영역(Setup 화면 또는 Set 기능을 통해 설정된 영역)** 안에 있는지를 확인하는 기능입니다.
+
+확인할 수 있는 로봇의 부분은 다음과 같습니다.
+
+[그림: Set의 Inbox Checking 모드 선택 창]
+
+- 툴 플랜지 중심이 지정된 영역 안에 있는지 여부
+- TCP가 지정된 영역 안에 있는지 여부
+- 그리퍼(툴 박스)의 일부가 지정된 영역 안에 있는지 여부
+- 위의 모든 항목
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[그림: 변수 모니터에 표시된 SD_INBOX_CHECK_MODE 값]
+
+Inbox 기능을 사용할 때, 설정된 Inbox 모드를 나타내는 변수입니다.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 확인 결과 사용하기
+
+**변수로 사용하기**
+
+박스의 크기와 위치는 Setup 모드의 Inbox 화면(또는 Set 기능)을 통해 설정할 수 있습니다.
+
+Inbox Checking 기능을 활성화한 후, 사용자는 Script, If 등과 같은 기능을 통해 해당 값을 활용할 수 있습니다.
+
+'Type' 항목에서 “Shared Data”를 선택합니다. 그 다음 “List” 항목에서 **SD_INBOX_TRAP_FLAG_0** (Inbox 0) 또는 **SD_INBOX_TRAP_FLAG_1** (Inbox 1) 변수를 사용할 수 있습니다.
+
+[그림: 로봇 툴이 Inbox 1 안에 있으면 SD_INBOX_TRAP_FLAG_1이 TRUE가 되는 그림과, Script 입력 도우미의 List에서 이 변수를 선택하는 화면]
+
+**디지털 출력으로 확인하기 (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[그림: I/O 화면에서 Inbox 상태를 디지털 출력에 할당하는 설정]
+
+Inbox의 상태는 디지털 출력(Digital Output)을 통해 확인할 수 있습니다.
+
+예제 1016
+
+## 2. 따라 하기: Inbox에 들어오면 디지털 출력 켜기
+
+위의 설정을 모두 사용해 봅니다. 로봇이 두 지점을 오가는 동안, Inbox 0에 들어오면 디지털 출력 0번이, Inbox 1에 들어오면 1번이 켜지는 프로그램입니다.
+
+### 2.1 프로그램 만들기
+
+1. 프로그램 시작 전 구간(PreProgram)에 Set을 넣고, Inbox 0과 1의 Mode를 Check Tool Flange Center로 설정합니다.
+2. Set의 Inbox Size로 Inbox 0과 1의 위치와 크기를 설정합니다.
+3. Repeat 안에 Move J를 넣고, 로봇이 오갈 포인트 2개를 만듭니다.
+4. General Thread의 Repeat 안에 If를 넣고, SD_INBOX_TRAP_FLAG_0 == true이면 D.Out 0번을 H, 아니면 L로 출력합니다.
+5. 같은 방법으로 SD_INBOX_TRAP_FLAG_1 == true이면 D.Out 1번을 H, 아니면 L로 출력합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_inbox)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/inbox_frame_items/user_coordinate
+10.8.2 User Coordinate
+
+# User Coordinate
+
+사용자 정의 좌표계 (User-Coordinate)를 설정합니다.
+
+[그림]
+
+1. 현재 세팅 된 사용자 정의 좌표계 정보입니다. 표시된 정보는 제조사 로봇 베이스 좌표계를 기준으로 합니다.
+2. 사용자 좌표계를 설정하는 방법은 2가지 입니다.
+
+## 1. 세부 설명
+
+### 1.1 방법 1
+
+사용자 정의 좌표계의 설정을 변경합니다. 사용자 좌표계는 총 3개를 설정할 수 있습니다.
+
+각 좌표는 로봇 팔 베이스의 기준 좌표계를 원점으로 하여 정합니다.
+
+3점 설정을 통해 좌표계를 설정합니다.
+
+- Point 1(P1)은 사용자 좌표계의 원점입니다.
+
+- Point 2(P2)는 사용자 좌표계의 X축 위의 임의의 한 점입니다. P2는 가급적 P1과 멀리 설정하는 것이 좋습니다.
+
+- Point 3(P3)는 사용자 좌표계의 XY 평면 위의 임의의 한 점입니다. Point 3의 설정으로 Z축의 방향을 정할 수 있습니다.
+
+### 1.2 방법 2
+
+해당 기능은 사용자 좌표계의 값을 직접 입력할 수 있는 기능입니다.
+
+즉, 사용자 좌표계를 티칭 하지 않고 원하는 값을 직접 지정하여 적용할 수 있습니다.
+
+### 1.3 사용자 좌표계란
+
+[그림: User 조그에서 사용자 좌표계를 기준으로 TCP를 이동하는 화면]
+
+사용자 정의 좌표계(User Coordinate)를 기준으로 TCP 위치를 이동할 수 있습니다.
+
+사용자 좌표계(User Coordinate)는 사용자의 설정에 따라 변경하여 사용할 수 있습니다.
+
+기본 사용자 좌표계는 로봇의 Base 좌표계와 동일한 좌표계를 사용합니다.
+
+[그림: Setup의 Coordinate 화면]
+
+- 사용자 좌표계(User Coordinate)는 Setup 화면의 Coordinate 메뉴 또는 Make 화면의 Setting 기능을 통해 설정할 수 있습니다.
+- 최대 3개의 사용자 좌표계를 설정하여 사용할 수 있습니다.
+
+### 1.4 Setup에서 설정하기
+
+**Set up - Coordinate**
+
+[그림: Coordinate 화면의 ① 현재 설정과 ② 설정 변경 영역]
+
+- **①**: 현재 설정된 사용자 좌표계를 표시합니다.
+
+이 좌표는 제조사의 Base 좌표계를 기준으로 설정됩니다.
+- **②**: 사용자 좌표계를 설정합니다.
+
+사용자 좌표계는 3점 방식(Method 1) 또는 위치 및 방향 방식(Method 2)을 사용하여 정의할 수 있습니다.
+
+### 1.5 프로그램에서 설정하기
+
+**Make – Setting – User Coordinate**
+
+[그림: Setting의 User Coordinate 설정 창]
+
+세 점 사이의 거리가 짧으면 오차가 누적되어 정확한 사용자 좌표계가 설정되지 않습니다.
+
+정확한 사용자 좌표계를 설정하기 위해서는 세 점 사이의 거리를 가능한 한 길게 설정하는 것을 권장합니다.
+
+'Get' 버튼을 사용하여 포인트를 저장합니다.
+
+[그림: 포인트 사이 거리가 짧은 경우와 긴 경우 비교]
+
+[그림: User Coordinate 타입의 Point 설정 창]
+
+사용자 좌표 옵션 포인트
+
+Get 버튼을 누르면 선택된 좌표계를 기준으로 현재 로봇의 자세/위치 정보를 불러옵니다.
+
+사용자가 기준으로 사용할 사용자 좌표계를 선택하는 선택 박스입니다.
+
+User Coordinate Option은 Variable과 유사하지만, 미리 정의된 사용자 좌표계를 기준으로 목표 포인트를 설정할 수 있습니다. 또한 사용자는 변수 정보를 입력하여 사용할 수도 있습니다.
+
+예제 1015
+
+## 2. 따라 하기: 사용자 좌표계를 기준으로 움직이기
+
+위에서 설정한 사용자 좌표계를 기준으로 포인트를 저장하고, 프로그램을 실행해 로봇이 움직이는 모습을 확인합니다.
+
+[그림: Example 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_user_coordinate)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/interface
+10.9 Interface
+
+# Set-up (Interface)
+
+사용자가 로봇 및 UI를 운용하는데 필요한 세팅을 수행합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/interface_items/general_setting
+10.9.1 일반 설정
+
+# 일반 설정
+
+[그림]
+
+1. Play 화면에서 반복할 횟수를 입력합니다.
+2. Make 화면에서 안전 슬라이더 기능을 사용할지 선택합니다.
+
+안전 슬라이더 기능 사용 시, 사용자가 화면에서 손을 때면, 속도 조절 바가 0으로 돌아옵니다.
+
+안전 슬라이더 기능 해제 시, 사용자가 원하는 레벨로 속도 조절 바를 세팅해 놓고, 손을 화면에서 때면, 해당 속도 조절 바 옵션이 유지됩니다.
+3. Make 화면 조그 Jog 기능의 Smooth 옵션 사용시 사용할 속도를 정합니다.
+4. Make 화면 조그 하단에, 자동 회전 정렬 기능 버튼의 시각화 유무를 선택합니다.
+5. Make 화면 조그 Jog 기능의 Tick 옵션 사용시 얼마만큼 이동할지 세팅합니다.
+6. UI 상의 속도 조절바 상한 값을 제한합니다.
+7. 각 관절마다 직접 교시 감도를 설정할 수 있습니다. 직접 교시 감도가 높을수록 적은 힘으로 조작할 수 있습니다.
+8. 당사에서 제공하는 전용 조그/비상정지 인터페이스 장치를 사용할 경우, 장치에 있는 재생 버튼의 역할을 정의합니다.
+9. Make 화면의 동작의 기본 설정을 합니다.
+10. Make 화면 조그 하단에, 자동 회전 정렬 기능 버튼의 시각화 유무를 선택합니다.
+11. Make 화면에서 No Arc 버튼을 활성화/비활성화 할 수 있습니다.
+12. 변경된 세팅을 저장합니다.
+
+예제 2017
+
+## 1. 따라 하기: 자동 회전 정렬 버튼으로 툴 자세 맞추기
+
+조그로 툴의 각도를 정확히 맞추기 어려울 때 사용하는 버튼입니다. Interface 화면에서 버튼을 켜고, 각도가 어떻게 바뀌는지 확인합니다.
+
+**사용 기능:** Set-up › Interface
+
+### 1.1 버튼 켜기
+
+[그림: 자동 회전 정렬 버튼 화면]
+
+이 버튼은 로봇 팔을 자동으로 45° 단위(0°, 45°, 90°, 135° ..)로 글로벌 좌표계의 가장 가까운 근사치에 정렬합니다.
+
+[그림: 자동 회전 정렬 버튼 화면]
+
+Set-up › Interface에서 자동 회전 정렬 버튼을 활성화하면 Make 페이지에 해당 버튼이 활성화됩니다.
+
+### 1.2 버튼을 누르기 전과 후 비교하기
+
+좌표계는 0°, 45°, 90°, 135° 등 45°도 단위의 가장 가까운 근사치로 자동 정렬됩니다. 각 예시는 버튼을 누르기 전(왼쪽)과 누른 후(오른쪽) 화면입니다.
+
+[그림: 자동 회전 정렬 버튼 예시 화면]
+
+이 예시에서 RX = 85.37°, RZ = 89.81°은 90°로부터 오차 범위 10° 이내이므로 90°로 정렬되었으나, RY = 12.15°는 오차 범위 10°를 벗어나 정렬되지 않았습니다.
+
+[그림: 자동 회전 정렬 버튼 예시 화면]
+
+이 예시에서 RY = -7.20°, RZ = 82.39°은 각 0°, 90°로부터 오차 범위 10° 이내이므로 정렬되었으나, RX = 56.48°는 오차 범위를 벗어나 정렬되지 않았습니다.
+
+[그림: 자동 회전 정렬 버튼 예시 화면]
+
+이 예시에서 RX = 83.30°, RZ = 133.87°은 각 90°, 135°로부터 오차 범위 10° 이내이므로 정렬되었으나, RY = 11.79°는 오차 범위를 벗어나 정렬되지 않았습니다.
+
+[그림: 자동 회전 정렬 버튼 예시 화면]
+
+이 예시에서 RX = 80.02°, RZ = 92.07°은 90°로부터 오차 범위 10° 이내이므로 정렬되었으나, RY = 15.52°는 오차 범위를 벗어나 정렬되지 않았습니다.
+
+[그림: 자동 회전 정렬 버튼 예시 화면]
+
+이 예시에서 RY = -5.41°, RZ = 86.91°은 0°, 90°로부터 오차 범위 10° 이내이므로 정렬되었으나, RX = 114.37°는 오차 범위를 벗어나 정렬되지 않았습니다.
+
+[그림: 자동 회전 정렬 버튼 예시 화면]
+
+이 예시에서 RX = 50.69°는 45°로부터 오차 범위 10° 이내이므로 정렬되었으나, RY = -12.50°, RZ = 74.24°는 오차 범위를 벗어나 정렬되지 않았습니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_auto_orientation_alignment_button)에서 볼 수 있습니다.
+
+예제 3008
+
+## 2. 따라 하기: 자세 조그 잠그기 (Orientation Jog Lock)
+
+위치만 옮기고 싶은데 툴의 자세가 함께 바뀌는 일을 막아 줍니다. Interface 화면에서 켠 다음, 조그 화면에서 잠급니다.
+
+[그림: 특징 화면]
+
+Orientation Jog Lock이 활성화되면 자세 조그(Orientation Jog)가 잠깁니다.
+
+Orientation Jog Lock을 사용하려면,
+
+1. Setup › Interface로 이동합니다.
+2. Orientation Jog Lock 버튼을 활성화합니다.
+3. Save 버튼을 클릭합니다.
+
+이 기능은 Global, Local, User Jog에서의 자세 변화 범위를 제한합니다.
+
+[그림: 특징 화면]
+
+활성화되면 자세 조그 왼쪽에 잠금 아이콘이 표시됩니다.
+
+[그림: 특징 화면]
+
+잠금 아이콘을 클릭하면 회전 조그가 잠깁니다.
+
+위 그림의 오른쪽은 잠금 상태일 때의 화면입니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_orientation_jog_lock)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/interface_items/handcontroller_function
+10.9.2 핸드컨트롤러 버튼 기능
+
+# 핸드컨트롤러 버튼 기능
+
+주의
+
+- 안전상의 이유로 핸드 컨트롤러 장착 상태는 가급적 Mounted(connected)로 사용하시기 바랍니다.
+
+[그림]
+
+1. 비상 정지 버튼 하단의 부가 기능 버튼의 설정 값을 확인할 수 있습니다.
+
+    부가 기능 버튼을 누르면, 각 버튼에 해당하는 번호에 불이 들어옵니다. 이를 통해 UI에서 정상 작동하는지 확인할 수 있습니다.
+2.  - **버튼 기능 변경** : 각 버튼에 기능을 설정할 수 있습니다.
+
+     - **핸드 컨트롤러 장착 상태** : 로봇 팔 활성화시 핸드 컨트롤러를 연결하여 사용할지 연결하지 않고 사용할지 설정할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/interface_items/ethernet_ip_profinet_opc_ua
+10.9.3 EtherNet/IP, ProfiNet, OPC-UA, REST API
+
+# EtherNet/IP, ProfiNet, OPC-UA, REST API
+
+[그림]
+
+1. Ethernet/IP Adapter 기능을 On/Off 할 수 있으며, 현재 상태에 대한 확인이 가능합니다.
+2. ProfiNet Device 기능을 On/Off 할 수 있으며, 현재 상태에 대한 확인이 가능합니다.
+3. OPC-UA Server 기능을 On/Off 할 수 있습니다.
+4. REST API Server 기능을 On/Off 할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/interface_items/onrobot_box
+10.9.4 OnRobot Box
+
+# OnRobot Box
+
+[그림]
+
+1. On-Robot Box에 설정하기 위한 IP를 설정합니다.
+
+예제 3006
+
+## 1. 따라 하기: OnRobot Eye로 작업물과 랜드마크 찾기
+
+**사용 기능:** Interface (OnRobot Eye)
+
+OnRobot Eye 카메라를 설치하고, 작업물과 랜드마크를 찾아 로봇을 움직이는 예제입니다. 카메라 설정은 처음 한 번만 하면 됩니다.
+
+### 1.1 OnRobot Eye 설정하기
+
+1. Eye Box와 PC를 연결합니다.
+2. 브라우저를 열고 192.168.1.1에 접속합니다.
+
+[그림: OnRobot Eye 설정 화면]
+
+3. 초기 USERNAME과 PASSWORD를 입력합니다. (USERNAME : admin / PASSWORD : OnRobot)
+
+[그림: OnRobot Eye 설정 화면]
+
+4. Eyes를 선택합니다.
+
+[그림: OnRobot Eye 설정 화면]
+
+5. 장치 정보를 확인합니다.
+
+[그림: OnRobot Eye 설정 화면]
+
+6. 장착 설정(Mounting Settings)을 확인합니다. 로봇 [Model] → HANWHA(NONE) 선택 (RB는 곧 추가될 예정입니다.)
+
+[그림: OnRobot Eye 설정 화면]
+
+7. 장착 설정(Mounting Settings)을 확인합니다.
+카메라 장착 위치 선택 → ROBOT (카메라가 전용 마운트를 통해 로봇에 장착된 경우)
+카메라 장착 위치 선택 → EXTERNAL (카메라가 로봇에 장착되지 않은 경우)
+
+[그림: OnRobot Eye 설정 화면]
+
+8. 장착 설정(Mounting Settings)을 확인합니다. 설치한 방향에 맞게 회전(rotation)과 기울기(tilt)를 선택합니다.
+9. 장착 설정을 저장합니다.
+
+[그림: OnRobot Eye 설정 화면]
+
+### 1.2 Inspection 설정하기
+
+**카메라 뷰 설정**
+
+1. Inspection – Camera View – ADD NEW CAMERA VIEW 또는 ADD NEW CLOSE-UP CAMERA VIEW로 이동합니다. 시야각에 따라 두 옵션 중 하나를 선택합니다. 본 매뉴얼은 Close-up Camera View를 기준으로 작성되었습니다.
+
+[그림: Inspection 설정 화면]
+
+2. 로봇을 위치시킵니다.
+3. 노출(Exposure)을 설정합니다.
+4. 색상 화이트 밸런스(Color White Balance)를 설정합니다.
+5. 이미지가 충분히 양호하게 보이면 랜드마크(Landmark)를 배치합니다. (이 작업을 수행하면 NEXT 버튼이 활성화됩니다.)
+6. NEXT 버튼을 클릭하여 카메라 뷰 캘리브레이션을 완료합니다.
+
+[그림: Inspection 설정 화면]
+
+7. 랜드마크(Landmark)를 제거합니다. (이 작업을 수행하면 NEXT 버튼이 활성화됩니다.)
+8. NEXT 버튼을 클릭하여 배경 설정을 완료합니다.
+
+[그림: Inspection 설정 화면]
+
+9. UI를 통해 로봇의 현재 포즈를 전송합니다. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (이 과정을 통해 Eye Box가 RB의 베이스 좌표를 인식하게 되며 NEXT 버튼이 활성화됩니다.)
+10. NEXT 버튼을 클릭합니다.
+
+[그림: Inspection 설정 화면]
+
+11. 카메라 뷰의 이름을 지정한 후 저장합니다.
+
+[그림: Inspection 설정 화면]
+
+**작업물 설정**
+
+1. Inspection → Workpiece로 이동합니다.
+2. 사용할 카메라 뷰를 선택합니다.
+3. 작업물에 맞게 설정을 변경합니다.
+
+[그림: Inspection 설정 화면]
+
+4. 작업물 이름을 입력한 후 Save를 클릭합니다.
+
+[그림: Inspection 설정 화면]
+
+**작업 설정**
+
+1. Inspection → Task로 이동합니다.
+2. ADD NEW TASK를 클릭합니다.
+
+[그림: Inspection 설정 화면]
+
+3. 작업물의 특징에 맞는 Method를 선택합니다.
+
+[그림: Inspection 설정 화면]
+
+4. Task 이름을 입력합니다.
+5. NEXT 버튼을 클릭합니다.
+
+[그림: Inspection 설정 화면]
+
+6. 사용할 카메라 뷰를 선택합니다.
+7. 필요한 경우 파라미터를 확인합니다.
+
+[그림: Inspection 설정 화면]
+
+### 1.3 Inspection 명령어
+
+**OnRobot Eye – 연결 설정**
+
+OnRobot Eye의 기본 IP주소는 192.168.1.1 입니다.
+
+[그림: 기능 - Inspection 화면]
+
+**OnRobot Eye – 명령어 전송**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[그림: 기능 - Inspection 화면]
+
+**OnRobot Eye – 물체 감지**
+
+숫자 Task 번호로 Task를 선택합니다.
+
+[그림: 기능 - Inspection 화면]
+[그림: 기능 - Inspection 화면]
+
+### 1.4 Inspection 예제 실행하기
+
+[그림: 동작 영상]
+
+1. 연결 수행
+2. 로봇 자세 전송 (필수 아님)
+3. 작업물이 감지될 때까지 내부 루프에서 Detect 신호를 계속 전송
+4. 감지된 작업물의 x, y 위치로 이동
+5. Home 포즈로 이동합니다.
+
+### 1.5 Landmark 명령어
+
+1. Detect Object 기능을 선택하고 **Task 번호를 255**로 설정합니다.
+2. 이 기능은 OnRobot Landmark의 중심 좌표를 반환합니다.
+3. **로봇의 현재 포즈를 미리** 전송해야 합니다. (이 과정을 통해 OnRobot Box가 로봇 베이스 좌표계를 기준으로 Landmark의 중심 좌표를 계산할 수 있습니다.)
+
+주의
+
+Landmark 감지는 Inspection 설정이 필요하지 않지만, 로봇의 현재 포즈를 사전에 전송해야 합니다.
+
+[그림: 기능 - Landmark 화면]
+
+### 1.6 Landmark 예제 실행하기
+
+[그림: 동작 영상]
+
+1. 연결 수행
+2. 로봇의 현재 포즈를 미리 전송
+3. Detect Object의 Task 번호를 255로 설정하면 Eye가 Landmark를 감지합니다.
+4. Landmark가 감지되면 내부 루프가 종료됩니다.
+5. Landmark를 기준으로 사용자 좌표계를 생성합니다.
+6. 사용자 좌표계 기준으로 3개 포인트로 이동합니다.
+7. Home 포즈로 이동합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_onrobot_eye)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/devices
+10.10 Devices
+
+# Set-up (Devices)
+
+로봇과 연결된 추가 장비(Devices)를 설정합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/devices_items/analog_weld_machine_setting
+10.10.1 아날로그 용접기 설정
+
+# 아날로그 용접기 설정
+
+[그림]
+
+1. 아날로그 용접기에 대한 세팅을 진행할 수 있으며 용접 출력과 관련된 파라미터가 1차 함수로 설정됩니다.
+2. 변경된 설정을 저장할 수 있습니다.
+
+예제 5009
+
+## 1. 따라 하기: 아날로그 용접기 준비하고 용접 명령어 익히기
+
+툴 끝점(TCP)을 맞추고 용접기를 설정한 다음, 용접 경로를 티칭하고 용접 명령어를 넣는 순서로 진행합니다.
+
+### 1.1 TCP 설정하기
+
+**TCP 오프셋값 설정**
+
+[그림: TCP 설정 화면]
+
+1. 설정 › 자동 TCP › TCP 변경 활성화를 체크합니다.
+2. 직접 교시를 이용하여 와이어의 끝이 TCP 셋팅기에 정확히 오도록 자세 1~4를 티칭합니다. (최대한 원을 그리며 다양한 자세가 나오도록) 티칭 후 'TCP 정보 변경'을 클릭하여 저장합니다.
+
+[Tip]
+- 와이어는 툴 끝에서 15~20mm 정도를 나오도록 셋팅합니다.
+- 전용 TCP 셋팅기가 없을 경우 와이어 조각을 고정 지그(자석)에 붙여서 티칭합니다.
+
+**TCP 회전 설정 (프레임)**
+
+[그림: TCP 설정 화면]
+
+1. 설정 › TCP 회전 설정(프레임) › TCP 회전 변경 활성화를 체크합니다.
+2. 와이어가 나오는 방향을 Base 좌표계의 일치하게 직접 교시를 이용하여 티칭 후 'TCP 회전 정보 변경'을 클릭하여 저장합니다.
+
+[Tip]
+도면을 통해 각도 값을 알고 있다면 직접 입력하여 적용할 수 있습니다.
+
+주의
+
+위 작업을 실행하지 않으면 Tool의 모형에 따라 기본 툴데이터와 실제 용접 툴 사이의 차에 의해 원하는 위빙제어가 힘들 수 있습니다.
+
+### 1.2 아날로그 용접기 설정하기
+
+**아크 신호 및 제어 범위 설정**
+
+[그림: 아날로그 용접기 셋팅 화면]
+
+1. SETUP › Devices › 아날로그 용접기 › 용접기 설정 사용을 체크합니다.
+2. 용접에 사용할 신호를 선택합니다.
+3. 각 제조사별 용접기에 맞는 아날로그 신호와 실제 용접 전류 범위값을 입력합니다.
+4. Arc-weld 명령어 생성 시 초기 셋팅값을 설정합니다.
+5. Arc를 발생하지 않고 궤적을 확인할 때 No Arc 버튼을 체크합니다.
+
+[Tip]
+각 용접기 제조사 모델의 용접 전류 범위를 확인 후 입력합니다.
+
+**용접 모니터링 : 와이어 전&후진 및 전류&전압 값 조절**
+
+[그림: 아날로그 용접기 셋팅 화면]
+
+1. 와이어 전진 & 후진
+2. 용접 중에 실시간으로 용접 전류&전압 조정 가능
+
+주의
+
+UI모드에서 용접(아날로그)모드로 변환해주어야 해당 창을 사용할 수 있습니다.
+
+### 1.3 용접 경로 티칭하기
+
+**MovePro**
+
+[그림: 용접 티칭 화면]
+
+- 옵션 Constant : 위치값 변경 시 자세를 신경쓰지 않음
+- 옵션 Intended : 위치값과 자세변경값의 변경 비율을 1:1로 고정하여 이동
+- 옵션 Smooth : 위치값과 자세변경값을 로봇에 무리가 가지 않도록 조절
+- 일반 포인트 : 직선 및 변곡점 부분에 사용
+- 코너 포인트 : 곡선부 및 회전부에 사용
+
+**곡선 용접 티칭 방법** (빨간색 : 일반 포인트, 파란색 : 코너 포인트)
+
+[그림: 용접 티칭 화면]
+
+원을 그릴 때는 포인트 사이의 각도를 180° 이하로 설정합니다.
+
+### 1.4 아크 켜고 끄기
+
+**Arc-On**
+
+[그림: 용접 명령어 화면]
+
+Arc-weld 중 Arc On 선택 : Arc On을 진행순서대로 설정할 수 있도록 배치합니다.
+
+1. 초기 대기 : 시작 위치에 도착 후 대기시간 부여 여부 설정
+2. 조건 설정 : 속도, 가속도, 용접기 전류 등의 용접 조건 설정
+3. 아크 시작 신호 발생 : 아크 발생 시 용접기 셋팅에서 설정한 신호 On
+4. 아크 발생 대기초과 시간 : Arc On을 했으나 아크가 발생하지 않으면 설정 시간 후 알람 처리
+5. 후속대기 : 아크 발생 후 제자리 대기 시간 설정 (해당 설정 시간 후 로봇 무빙)
+
+- 옵션1) 용접 중 일시정지 상황 : 일반 일시정지(아크는 On 상태로 일시 정지) / 용접신호 제어(아크를 Off 후 일시정지)
+- 옵션2) 용접구간 속도 슬라이드바 : 기본값 / 자동 100%
+- 옵션3) 아크 미발생 시 Arc On 재시도 횟수 및 재시도 간격 시간 설정
+
+**Arc-Off**
+
+[그림: 용접 명령어 화면]
+
+Arc-weld 중 Arc Off 선택 : Arc Off를 진행순서대로 설정할 수 있도록 배치합니다.
+
+1. 초기 대기 : 종료 위치에 도착 후 대기시간 부여 여부 설정
+2. 조건 설정 : 용접기 전류 등 용접 조건 설정
+3. 중간 대기 : 용접 종료 위치에서 아크 종료 전 대기 시간 설정
+4. 아크 신호 끄기
+5. 후속대기 : 아크 종료 후 제자리 대기 시간 설정 (해당 설정 시간 후 로봇 무빙)
+
+**Arc Set & Arc Condition**
+
+[그림: 용접 명령어 화면]
+
+- Arc-weld 중 Arc Set 선택 : 용접작업 진행 중 용접 조건을 변경할 때 사용합니다.
+- Arc-weld 중 Arc Condition 선택 : 용접 작업을 저장하여 필요시 사용하기 위한 명령어입니다. 용접부위가 많다면 조건을 설정하면 특정 조건 부분들을 동시에 변경할 수 있습니다.
+
+### 1.5 위빙 명령어
+
+**Weaving – 직선용접 (용접면을 기준으로 위빙 진행) / Trapezoidal (사다리 모형)**
+
+[그림: 용접 명령어 화면]
+
+- L1 : 위 방향 위빙 거리
+- L2 : 아래 방향 위빙 거리
+- Vel1 : 위 방향 위빙 속도
+- Vel2 : 아래 방향 위빙 속도
+- ΔT1~4 : 위빙 사이구간 이동 시간 제어
+- Bending(%) : 이동 시 어느정도 여유율을 가지고 이동하는지 %로 제어
+- Scale : 위빙 폭 (%)
+
+용접을 진행할 두 면의 각 포인트를 저장하면 자동 계산하여 위빙 구간을 설정합니다.
+
+- Set-point1 : 용접 1면의 포인트를 직접교시를 이용하여 가져오기 진행 후 저장
+- Set-point2 : 용접 2면의 포인트를 직접교시를 이용하여 가져오기 진행 후 저장
+
+**Weaving – Others**
+
+[그림: 용접 명령어 화면]
+
+SineWave, Triangle, C-Wave, Circle 위빙 형상의 설정 화면입니다.
+
+**Weaving2 – 곡선 등 다채로운 용접면 (TCP 기준으로 위빙 진행) / Trapezoidal (사다리 모형)**
+
+[그림: 용접 명령어 화면]
+
+- L1, L2, Vel1, Vel2, ΔT1~4, Scale : Weaving과 같습니다.
+- Torch Axis : 와이어가 나오는 방향
+- Weaving Axis : 위빙이 진행되는 방향
+- Tilt(deg) : 와이어 각도 보상값
+- Rotation(deg) : Torch Axis를 기준으로 회전값 적용
+- Distortion(deg) : Weaving Axis를 기준으로 회전값 적용
+
+**Weaving2 – Others**
+
+[그림: 용접 명령어 화면]
+
+### 1.6 아크 센싱
+
+**Arc Sensing – 용접기에서 보내온 전압 아날로그 값으로 TCP(1축) 값 보정**
+
+[그림: 용접 명령어 화면]
+
+사용 시 주의 사항
+
+[Arc-On] 기능 뒤에 [Arc-Sensing On]을 삽입해야 합니다.
+
+[Arc-Off] 기능 전에 [Arc-sensing Off]를 삽입하는 것을 권장합니다.
+
+- Sensing Input Channel : 아크 센서 신호를 받을 아날로그 신호 선택
+- Tracking Target Value : Time based setting(시간 베이스 제어 : ΔT1 후 ΔT2의 평균 전압값에 의해 제어) / Constant Target(ΔT1 후에 일정값(지정 전압)으로 트래킹)
+- ΔT1 : 아크 발생 후 과도기 시간 / ΔT2 : 과도기가 지난 후 전압이 안정되었을 때 구간
+- Frame : 기준 좌표계
+- Axis : 기준 축 (주로 수직방향을 Z축으로 설정)
+- Tracking Gain (Speed / error) : 트랙킹 민감도(속도/에러)로써 값이 높을수록 민감하게 반응
+- Variation Limit (mm) : 최대 보정치 값
+- Low Pass Filter (Hz) : 저주파 패스 필터로써 설정 값 초과 주파수에 민감하게 반응
+- Variation Speed Limit(mm/s) : 보정 속도 제한
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/analog_welding_machine)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/devices_items/advanced_analog_welder
+10.10.2 고급 아날로그 용접기
+
+# 고급 아날로그 용접기
+
+[그림]
+
+1. 용접 출력과 관련된 파라미터를 사용자 임의로 설정할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/devices_items/digital_weld_machine_setting
+10.10.3 디지털 용접기 설정
+
+# 디지털 용접기 설정
+
+[그림]
+
+1. Make 창에서 디지털 용접기 기능을 사용할 경우 해당 칸에서 세팅한 내용이 바로 표시됩니다.
+2. 변경된 설정을 저장할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/devices_items/gripper_setting
+10.10.4 그리퍼 설정
+
+# 그리퍼 설정
+
+[그림]
+
+1. Make 창에서 그리퍼 기능을 사용할 경우 해당 칸에서 세팅한 내용이 바로 표시됩니다.
+2. 변경된 설정을 저장할 수 있습니다.
+
+예제 5007
+
+## 1. 따라 하기: OnRobot 그리퍼로 잡고 놓기
+
+그리퍼를 연결하고, 위에서 설명한 Gripper 기능으로 초기화와 움직임을 설정합니다. 잡았는지 여부는 변수로 확인합니다.
+
+### 1.1 개념
+
+- 로봇과 온로봇 그리퍼를 연결하는 방법은 두 가지가 있습니다.
+1) 툴 플랜지에 연결
+2) TCP/IP 통신을 통해 온로봇 박스를 RB 컨트롤러에 연결
+- 온로봇 그리퍼 제어가 용이한 툴 플랜지 연결 방식을 권장합니다.
+- 툴 플랜지를 사용할 경우 연결 케이블을 제작해야 합니다.
+- Compute Box를 사용할 경우 TCP 통신을 통해 로봇과 연결해야 하며, IP 주소와 포트를 확인해야 합니다.
+
+[그림: 개념 화면]
+
+(On-Robot 2FG7)
+
+### 1.2 하드웨어 연결 – Tool Flange
+
+[그림: 하드웨어 연결 – Tool Flange 화면]
+
+On-Robot 8Pin Connector(왼쪽)와 RB 12Pin Connector(오른쪽)의 연결입니다.
+
+주의
+
+제작 시 쇼트(단락)가 발생하지 않도록 주의하십시오.
+
+### 1.3 하드웨어 연결 – Computer Box
+
+[그림: 하드웨어 연결 – Computer Box 화면]
+
+Robot IP Address
+
+\- IP : 162.168.1.100 (Port 502)
+
+\- Subnet mask : 255.255.255.0
+
+\- Gate way : 192.168.1.1
+
+※ On-Robot의 IP 및 포트는 고정되어 있습니다.
+
+또한 computer box를 사용할 경우 RB 소프트웨어를 최신 버전으로 업데이트하는 것을 권장합니다.
+
+### 1.4 로봇 프로그램 만들기
+
+[그림: 로봇 프로그램 화면]
+
+- Gripper (Initialization): Grip 초기화
+- Gripper (Movement): Grip 움직임
+- If OR_2FG7_STATE != 2: Grip 상태 확인
+
+[그림: 로봇 프로그램 화면]
+
+Grip Initialization(왼쪽)과 Grip Movement(오른쪽) 화면입니다.
+
+**On-Robot Grip-Status**
+
+| Code | Descrip. |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Command | Descrip. |
+|---|---|
+| OR_2FG7_POS_EXT | (External grip) Current Pos |
+| OR_2FG7_POS_INT | (Internal grip) Current Pos |
+| OR_2FG7_MIN_EXT | (External grip) Minimum Pos |
+| OR_2FG7_MAX_EXT | (External grip) Maximum Pos |
+| OR_2FG7_MIN_INT | (Internal grip) Minimum Pos |
+| OR_2FG7_MAX_INT | (Internal grip) Maximum Pos |
+| OR_2FG7_FORCE | Current Force |
+
+※ Grip 방향 : 그립 방향 선택
+
+[그림: 로봇 프로그램 화면]
+
+### 1.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/onrobot_gripper)에서 볼 수 있습니다.
+
+예제 5008
+
+## 2. 따라 하기: Robotiq 그리퍼로 잡고 놓기
+
+그리퍼를 연결하고, Gripper 기능을 초기화, 리셋, 움직임 순서로 넣어 프로그램을 만듭니다.
+
+### 2.1 개념
+
+- 로봇과 그리퍼를 연결하는 방법은 두 가지가 있습니다.
+1) 툴 플랜지에 연결
+2) RB 컨트롤러에 연결
+- Robotiq 그리퍼 제어가 용이한 툴 플랜지 연결 방식을 권장합니다.
+- 툴 플랜지를 사용할 경우 연결 케이블을 제작해야 합니다.
+- RB 컨트롤러에 연결할 경우 USB 포트를 통해 로봇과 통신해야 합니다.
+
+[그림: 개념 화면]
+
+(Robotiq Hand-E)
+
+### 2.2 하드웨어 연결 – Tool Flange
+
+[그림: 하드웨어 연결 – Tool Flange 화면]
+
+Robotiq's tool changer(왼쪽)와 RB 12Pin Connector(오른쪽)의 연결입니다. 오른쪽 커넥터 그림은 로봇 쪽에 장착되는 커넥터 모습입니다.
+
+주의
+
+제작 시 쇼트(단락)가 발생하지 않도록 주의하십시오.
+
+### 2.3 하드웨어 연결 – Control box
+
+[그림: 하드웨어 연결 – Control box 화면]
+
+### 2.4 로봇 프로그램 만들기
+
+[그림: 로봇 프로그램 화면]
+
+- Gripper (Initialization): Gripper 초기화
+- Gripper (Reset): Gripper 리셋
+- Gripper (Movement): Gripper 구동
+
+[그림: 로봇 프로그램 화면]
+
+왼쪽부터 Grip 초기화, Grip 리셋, Grip 구동 화면입니다.
+
+[참고]
+듀얼 그리퍼를 사용하는 경우, 2번째 그리퍼의 ID를 10으로 변경하고 "Gripper Connection Point"를 "Tool Flange (second, ID=10)"로 설정합니다.
+
+### 2.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/robotiq_gripper)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/devices_items/communication_i_o_map
+10.10.5 통신 I/O Map
+
+# 통신 I/O Map
+
+[그림]
+
+1. PLC의 디바이스와 컨트롤 박스의 I/O를 매핑할 수 있으며, 프로그램이 실행되지 않은 경우에도 사용 할 수 있습니다.
+2. 변경된 설정을 저장할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/devices_items/external_axis_setting
+10.10.6 부가축 설정
+
+# 부가축 설정
+
+[그림]
+
+1. 부가축의 각 파라메터에 대한 설정을 진행합니다.
+2. 변경된 설정을 저장할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/devices_items/example_5015_ft_sensor
+10.10.7 예제 5015. FT Sensor
+
+# 예제 5015. FT Sensor
+
+**사용 기능:** - Set-up, FT Sensor
+
+예제 5015
+
+## 1. 따라 하기: FT 센서 연결하고 값 확인하기
+
+**사용 기능:** Set-up, FT Sensor
+
+힘 제어를 사용하려면 먼저 외부 FT 센서가 필요합니다. 센서를 연결하고, 로봇 화면에서 힘 값이 보이는지 확인합니다.
+
+### 1.1 센서 연결하고 선택하기
+
+1. 사용할 센서의 핀맵을 확인하여 배선하신 후, 아래 그림에 표시된 포트에 연결합니다.
+
+[그림: FT 센서를 연결하는 포트]
+
+2. 사용중인 센서를 선택한 후, 하단의 [저장] 버튼을 클릭합니다.
+
+[그림: System 화면의 외부 F/T 센서 목록과 저장 버튼]
+
+3. 설정이 저장되면 로봇 팔의 전원을 먼저 차단한 후, 컨트롤 박스의 전원을 차단합니다. 이후 시스템을 재부팅하여 변경된 설정을 적용합니다.
+
+### 1.2 ROBOTOUS, AIDIN 제품의 추가 설정
+
+사용 중인 FT 센서가 **ROBOTOUS** 또는 **AIDIN** 제품인 경우, 아래 경로에서 사용자 명령을 입력해야 합니다.
+
+경로: [Make] → [유틸리티] > [기능 목록: 관절 정보] → [사용자 명령 입력]
+
+[그림: 유틸리티 아이콘]
+
+[그림: 유틸리티 창의 ① 기능 목록, ② 사용자 명령 입력, ③ 전송 버튼]
+
+제품에 따라 아래 명령어를 입력한 후 전송합니다.
+
+- ROBOTOUS 제품 : **ROBOTOUS_ID_SETTING()**
+- AIDIN제품: **AIDIN_ID_SETTING()**
+
+명령어 전송이 완료되면 전체 시스템을 재부팅합니다.
+
+### 1.3 힘과 토크 값 확인하기
+
+제품 설정이 완료되면 하단에 표시되는 Fx, Fy, Fz, Mx, My, Mz 값을 확인할 수 있습니다.
+
+[그림: 화면 오른쪽 아래의 Fx, Fy, Fz, Mx, My, Mz 값]
+
+- **Fx, Fy, Fz** : 각 축 방향의 힘(Force) 값
+- **Mx, My, Mz** : 각 축 방향의 토크(Moment) 값
+
+힘의 단위는 **N**, 토크의 단위는 **Nm**입니다.
+
+### 1.4 센서 초기화하기
+
+화면 우측의 [설정]을 통해 외부 FT 센서 초기화 및 고급 설정을 수행할 수 있습니다.
+
+[그림: 설정 아이콘]
+
+[그림: 외부 F/T 센서의 현재 신호를 보여 주는 설정 창]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/ft_sensor)에서 볼 수 있습니다.

@@ -1,0 +1,113 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog
+
+# Servo, Speed and Jog
+
+## 12.7.34 Servo J
+
+move_servo_j(jnt[j0, j1, j2, j3, j4, j5], t1, t2, gain, alpha)
+
+- j0 ~ j5 : Desired Joint angle in degree (-360 ~ 360)
+- t1 : Time to arrive at target point (t1 >= 0.002)
+- t2 : Time to maintain the motion after arrival (0.02 < t2 < 0.2)
+- gain : Velocity tracking rate (gain > 0)
+- alpha : low-pass-filter gain. Smaller gain makes the motion smoother (0 < alpha < 1)
+
+## 12.7.35 Servo L
+
+move_servo_l(pnt[x, y, z, rx, ry, rz], t1, t2, gain, alpha)
+
+- x,y,z,rx,ry,rz : Desired Cartesian posture in mm,deg unit (ZY'X'' Euler)
+- t1 : Time to arrive at target point (t1 >= 0.002)
+- t2 : Time to maintain the motion after arrival (0.02 < t2 < 0.2)
+- gain : Velocity tracking rate (gain > 0)
+- alpha : low-pass-filter gain. Smaller gain makes the motion smoother (0 < alpha < 1)
+
+## 12.7.36 Servo T
+
+move_servo_t(jnt[jt0, jt1, jt2, jt3, jt4, jt5], t1, t2, mode)
+
+- jt0 ~ jt5 : Torque values in Nm unit
+- t1 : Time to arrive at target point (t1 >= 0.002)
+- t2 : Time to maintain the motion after arrival (0.02 < t2 < 0.3)
+- mode :
+
+0 = Absolute mode : Control torque = Input torque
+
+1 = Relative mode 1 : Control torque = Input torque + Robot arm weight
+
+2 = Relative mode 2 : Control torque = Input torque + Friction compensation 30%
+
+3 = Relative mode 3 : Control torque = Input code + Robot arm weight + Friction compensation 30%
+
+## 12.7.37 Speed J
+
+move_speed_j(jnt[dj0, dj1, dj2, dj3, dj4, dj5], t1, t2, gain, alpha)
+
+- dj0 ~ dj5 : Desired Joint angle speed in degree / sec(deg/s)
+- t1 : Time to arrive at target point (t1 >= 0.002)
+- t2 : Time to maintain the motion after arrival (0.02 < t2 < 0.2)
+- gain : Speed tracking rate (gain = 1)
+- alpha : Low-pass-filter gain. Smaller gain makes the motion smoother (0 < alpha < 1)
+
+## 12.7.38 Speed L
+
+move_speed_l(pnt[dx, dy, dz, drx, dry, drz], t1, t2, gain, alpha)
+
+- dx,dy,dz,drx,dry,drz : Desired Cartesian posture speed in mm/s, deg/s unit (ZY'X'' Euler)
+- t1 : Time to arrive at target point (t1 >= 0.002)
+- t2 : Time to maintain the motion after arrival (0.02 < t2 < 0.2)
+- gain : Speed tracking rate (gain > 0)
+- alpha : low-pass-filter gain. Smaller gain makes the motion smoother (0 < alpha < 1)
+
+## 12.7.39 Jog-L
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed)
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed, acc_rate, dec_rate)
+
+- Mode
+
+0: Stop
+
+1: Global coordinate system
+
+2: Tool coordinate system
+
+3 ~ 5: User coordinate system 0~2
+- x,y,z speed
+
+mm/s unit (-250 ~ 250)
+- rx,ry,rz speed
+
+deg/s unit (-45 ~ 45)
+- Acceleration/deceleration rate
+
+Default value 1.0
+
+Range: 0~10.0
+
+Larger value means faster acceleration/deceleration, smaller value means slower acceleration/deceleration
+
+## 12.7.40 Jog-J
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed)
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed, acc_rate, dec_rate)
+
+- Mode
+
+0: Stop
+
+1: Robot arm joint
+
+2: Additional axis
+- Speed 0~5
+
+Unit: deg/s (depending on the speed limit range of each axis)
+- Acceleration/deceleration rate
+
+Default 1.0
+
+Range: 0~10.0
+
+If it is large, it accelerates/decelerates faster, if it is small, it accelerates/decelerates slowly

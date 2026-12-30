@@ -1,0 +1,63 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/vibration
+
+# Vibration and strange noise
+
+The robot vibrates or makes a strange noise. Go through the checks below in order.
+
+## Check 1. Arm stretched far out
+
+Check whether it vibrates only when the arm is stretched far out.
+
+### If it vibrates only when stretched out
+
+This may be resonance, where vibration grows in long poses.
+
+1. Change to a pose with the arm less extended.
+
+2. Lower the speed and acceleration.
+
+3. Check that the weight of the tool and object is within the payload.
+
+[Figure: Payload by model. The farther the center of gravity, the less weight the robot can carry.]
+
+Related manuals: [Robot Arm Max Payload](https://rainbowrobotics.github.io/rb_cobot_docs/manual/product_introduction/robot_arm_max_payload)
+
+### If it also vibrates in other poses
+
+Go to Check 2.
+
+## Check 2. Control by an external program
+
+Check whether it vibrates only when controlled by an external program.
+
+### If it vibrates only under external control
+
+The interval or values of the commands sent from outside may be uneven.
+
+1. Run the same motion in the RB UI and compare.
+2. If it is fine in the UI, adjust the command interval and servo command settings of the external program.
+
+### If it also vibrates when moved from the RB UI
+
+Go to Check 3.
+
+## Check 3. Without the tool or jig
+
+Check whether there is still noise or vibration after you take off the tool or jig.
+
+### If it is fine without them
+
+The tool, jig, or a cable may be interfering or loose.
+
+1. Tighten the mounting bolts of the tool and jig again.
+2. Arrange the cables so that they do not catch on or pull the arm.
+
+### If nothing changes without them
+
+The inside of a joint may need to be inspected.
+
+Move the joints one at a time to find the one making the noise, and take a video with the sound. Tell us if there was a strong collision. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#vibration-noise-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

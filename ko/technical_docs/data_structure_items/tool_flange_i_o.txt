@@ -1,0 +1,37 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/tool_flange_i_o
+
+# 툴 플랜지 I/O
+
+## 11.2.29 float tfb_analog_in[2]
+
+로봇 툴 플랜지 아날로그 입력 각 채널의 측정 정보 (단위: 전압)
+
+> Channel number: 0 ~ 1
+
+## 11.2.30 int tfb_digital_in[2]
+
+로봇 툴 플랜지 디지털 입력 각 채널의 측정 정보 (값: 0 또는 1)
+
+채널 번호: 0~1
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(tfb_digital_in[#] & 0b11) = Tool Flange Digital Input # Information
+```
+
+## 11.2.31 int tfb_digital_out[2]
+
+로봇 툴 플랜지 디지털 출력 각 채널의 정보 (값: 0 또는 1)
+
+채널 번호: 0~1
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(tfb_digital_out[#] & 0b11) = Tool Flange Digital Output # Information
+```
+
+## 11.2.32 float tfb_voltage_out
+
+로봇 툴 플랜지 출력 전압 레벨 (단위: 전압)

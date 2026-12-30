@@ -1,0 +1,179 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/collision-alarm
+
+# Häufige Kollisionsalarme
+
+Kollisionsalarme treten häufig auf, obwohl es keinen Zusammenstoß gab. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Meldung in der RB UI
+
+Folgen Sie den Schritten zu der Meldung, die beim Stoppen des Roboters in der RB UI angezeigt wurde.
+
+### Wenn Out Collision [Code : OUT] angezeigt wurde
+
+Gehen Sie zu Prüfung 2.
+
+### Wenn Out Collision [Code : ACC] oder [GYR] angezeigt wurde
+
+[Abbildung: Bildschirm Out Collision ACC. GYR sieht gleich aus.]
+
+Möglicherweise wurde eine Vibration des Werkzeugflansches als Kollision erkannt.
+
+1. Prüfen Sie, ob Sie einen pneumatischen Werkzeugwechsler verwenden oder der Roboter auf einem mobilen Roboter (AMR) montiert ist. In diesen Fällen kann es dazu kommen.
+
+2. Stellen Sie unter Setup > Cobot „TFB Vibration Sensor“ auf Off und speichern Sie.
+
+[Abbildung: Einstellungen des Werkzeugflansches unter Setup > Cobot (Nr. 5), einschließlich Ausgangsspannung und Vibrationssensor.]
+
+3. Um ihn nur in einem bestimmten Abschnitt auszuschalten, stellen Sie den Vibrationssensor im Programm mit Set auf Off.
+
+[Abbildung: Set > Vibration sensor On/Off im Programm]
+
+4. Führen Sie das Programm zur Prüfung erneut aus.
+
+Zugehörige Handbuchseiten: [Cobot-Einstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/cobot), [Vibration sensor On/Off](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/vibration_sensor)
+
+### Wenn Self Collision angezeigt wurde
+
+Siehe [Selbstkollisionsalarm (Self Collision)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/self-collision).
+
+### Wenn eine Meldung zum Arbeitsbereich oder zu einer Singularität angezeigt wurde
+
+Siehe [Alarme zu Arbeitsbereich und Singularität](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/singularity).
+
+### Wenn der Gelenkschutzfehler Input Error (M350~M355) angezeigt wurde
+
+Siehe [Eingabefehler der externen Steuerung (M350~M355)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/input-error).
+
+### Wenn sich die Stromversorgung des Roboterarms ausgeschaltet hat (M0)
+
+Siehe [Stromversorgung schaltet sich während der Nutzung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-off).
+
+### Wenn der Roboter ohne Meldung gestoppt hat
+
+Siehe [Programm läuft nicht](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-start).
+
+## Prüfung 2. Kontakt mit der Umgebung
+
+Prüfen Sie, ob der Roboter, das Werkzeug oder ein Kabel beim Stoppen etwas berührt hat oder daran gezogen wurde.
+
+Die Kollisionserkennung beruht auf Strom und Vibration der einzelnen Gelenke. Passen die Einstellungen nicht zu den tatsächlichen Betriebsbedingungen, kann ein Alarm auch ohne Zusammenstoß auftreten.
+
+### Wenn etwas berührt oder gezogen hat
+
+Möglicherweise gab es eine echte Kollision.
+
+1. Entfernen Sie den getroffenen Gegenstand oder lösen Sie das hängen gebliebene Kabel.
+
+2. Drücken Sie „Resume“, um fortzufahren, oder „Halt“, um zu beenden.
+
+[Abbildung: Bildschirm Out Collision OUT]
+
+3. Verlegen Sie Punkte oder Kabel so, dass es an derselben Stelle nicht erneut zu einer Berührung kommt.
+
+Zugehörige Handbuchseiten: [Externe Kollision (Out Collision)](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/out_collision), [Fehler während des Betriebs](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating)
+
+### Wenn nichts berührt oder gezogen hat
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Werkzeuggewicht
+
+Prüfen Sie, ob das eingegebene Werkzeuggewicht dem tatsächlichen Gewicht entspricht.
+
+Berücksichtigen Sie auch das Gewicht des gehaltenen Gegenstands.
+
+### Wenn das Gewicht abweicht oder Sie nicht sicher sind
+
+Die Differenz zwischen eingestelltem und tatsächlichem Gewicht wurde möglicherweise als Kollision gewertet.
+
+1. Öffnen Sie Setup > Tool/TCP, geben Sie Masse und Schwerpunkt des tatsächlichen Werkzeugs ein und speichern Sie.
+
+[Abbildung: Masse und Schwerpunkt unter Setup > Tool/TCP]
+
+2. Ändert sich das Gewicht bei jedem Aufnehmen eines Gegenstands, verwenden Sie die Tool List oder fügen Sie dem Programm eine Payload-Einstellung hinzu, um das Gewicht zu ändern.
+
+[Abbildung: Set > Payload im Programm]
+
+3. Aktivieren Sie den Roboter oder führen Sie das Programm zur Prüfung erneut aus.
+
+Zugehörige Handbuchseiten: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp), [Payload](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tool_payload)
+
+### Wenn das Gewicht übereinstimmt
+
+Gehen Sie zu Prüfung 4.
+
+## Prüfung 4. Zeitpunkt des Alarms
+
+Prüfen Sie, wann der Alarm auftritt.
+
+### Wenn er nur in Abschnitten mit schneller Bewegung auftritt
+
+Die Last der schnellen Bewegung wurde möglicherweise als Kollision erkannt.
+
+VORSICHT
+
+Wir raten davon ab, die Kollisionserkennung vollständig auszuschalten. Wiederholte echte Kollisionen können die Lebensdauer des Roboters beeinträchtigen.
+
+1. Verringern Sie in diesem Abschnitt Geschwindigkeit und Beschleunigung.
+
+2. Passen Sie bei Bedarf die Empfindlichkeit der Kollisionserkennung nur in diesem Abschnitt an.
+
+[Abbildung: Set > Collision Threshold im Programm]
+
+3. Führen Sie das Programm zur Prüfung erneut aus.
+
+Zugehörige Handbuchseiten: [Collision Threshold](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/collision_threshold)
+
+### Wenn er unabhängig von der Geschwindigkeit immer im selben Abschnitt auftritt
+
+Pose oder Geschwindigkeit in diesem Abschnitt haben möglicherweise die Last erhöht.
+
+VORSICHT
+
+Wir raten davon ab, die Kollisionserkennung vollständig auszuschalten. Wiederholte echte Kollisionen können die Lebensdauer des Roboters beeinträchtigen.
+
+1. Vermeiden Sie Posen mit weit ausgestrecktem Arm. Je weiter der Arm reicht, desto weniger Gewicht kann er tragen.
+
+[Abbildung: Traglast nach Modell. Je weiter der Schwerpunkt entfernt ist, desto weniger Gewicht kann der Roboter tragen.]
+
+2. Verringern Sie in diesem Abschnitt Geschwindigkeit und Beschleunigung.
+
+3. Passen Sie bei Bedarf die Empfindlichkeit der Kollisionserkennung nur in diesem Abschnitt an.
+
+Zugehörige Handbuchseiten: [Collision Threshold](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/collision_threshold)
+
+### Wenn er auch im Stillstand oder unregelmäßig auftritt
+
+Gehen Sie zu Prüfung 5.
+
+## Prüfung 5. Schwellenwert der Kollisionserkennung
+
+Prüfen Sie, ob der Schwellenwert der Kollisionserkennung niedrig eingestellt ist.
+
+Sie finden ihn unter Setup > Cobot. Je niedriger der Wert, desto geringer die Kraft, bei der der Roboter stoppt.
+
+### Wenn der Wert niedrig ist
+
+Der Roboter ist so eingestellt, dass er schon bei geringer Kraft stoppt.
+
+VORSICHT
+
+Wir raten davon ab, die Kollisionserkennung vollständig auszuschalten. Wiederholte echte Kollisionen können die Lebensdauer des Roboters beeinträchtigen.
+
+1. Erhöhen Sie unter Setup > Cobot den Schwellenwert der Kollisionserkennung geringfügig und speichern Sie. Je niedriger der Wert, desto empfindlicher ist die Erkennung.
+
+[Abbildung: Schwellenwert der Kollisionserkennung unter Setup > Cobot (Nr. 1)]
+
+2. Erhöhen Sie ihn nur schrittweise im Rahmen Ihrer Risikobeurteilung und prüfen Sie jedes Mal.
+
+Zugehörige Handbuchseiten: [Cobot-Einstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/cobot)
+
+### Wenn der Wert nicht niedrig ist
+
+Das Gelenk muss möglicherweise überprüft werden.
+
+Bewegen Sie die Gelenke einzeln per Jog und teilen Sie uns die Nummer des Gelenks mit, das den Alarm auslöst. Geben Sie die Version der Steuerbox (System Version) an. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#stops-running-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

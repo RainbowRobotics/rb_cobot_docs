@@ -1,0 +1,89 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/no-activation
+
+# El brazo robótico no se activa (códigos A)
+
+El brazo robótico no se activa. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Interruptor de parada de emergencia
+
+Observe si está pulsado el interruptor de parada de emergencia.
+
+[Figura: Posición del interruptor de parada de emergencia]
+
+### Si está pulsado
+
+El robot está en parada de emergencia.
+
+1. Compruebe que la zona alrededor del robot sea segura.
+
+2. Gire el interruptor en sentido horario para liberarlo.
+
+[Figura: Gire el interruptor de parada de emergencia en sentido horario para liberarlo.]
+
+3. Active de nuevo el robot en la RB UI.
+
+[Figura: Botón de activación (Control)]
+
+Manuales relacionados: [Interruptor de parada de emergencia](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/emc_stop_switch)
+
+### Si no está pulsado
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Código A mostrado en la RB UI
+
+Busque en la lista siguiente el código A mostrado en la RB UI y consulte el tema enlazado. Si no encuentra el código, continúe con la comprobación 3.
+
+Se muestra a la izquierda de la ventana de error, en la forma [A2]. La descripción detallada de cada código puede consultarse en la [tabla de códigos del sistema](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table).
+
+[Figura: Pantalla del error A2]
+
+- **A2** Interruptor de parada de emergencia o cable: [Errores de parada de emergencia y de comprobación de la alimentación (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-power)
+- **A1, A3, A4** Fallo en la comprobación de la alimentación: [Errores de parada de emergencia y de comprobación de la alimentación (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-power)
+- **A7** Ajuste del peso de la herramienta: [Errores de peso de la herramienta y de comunicación con la brida (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-tool)
+- **A8, A186** Comunicación con la brida de herramienta: [Errores de peso de la herramienta y de comunicación con la brida (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-tool)
+- **A9** Ángulo de instalación: [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A10, A32~A37** Es necesario comprobar el ángulo de las articulaciones (MT/PVL): [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A11** Señal del sensor de la articulación (NONI): [Cómo actuar ante un error NONI (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/noni-a11)
+- **A12, A90~A94** Entradas de seguridad (EMS, PRS, HSS, SSS): [Error de liberación del interruptor de seguridad (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/sss-a94)
+- **A14** Botón de guiado manual durante la activación: [Error de guiado manual durante la activación (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-touch)
+- **A15, A154** Discrepancia en la información del modelo del robot: [Discrepancia en la información del modelo del robot (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Ángulo de articulación fuera del rango admisible: [Ángulo de articulación fuera de rango (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Comunicación con el brazo robótico: [Errores de comunicación con el brazo robótico (A5, A130, etc.)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** La articulación no se mueve con normalidad: [Una articulación no se mueve (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-stuck)
+- **A50, A51** Comunicación interna de la caja de control: [Error de comunicación interna de la caja de control (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/inner-comm)
+- **A52~A55, A132** Alimentación interna o fusible de la caja de control: [Revisión del fusible de 24V (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/fuse-a132)
+- **A72~A77** Comprobación del ángulo de las articulaciones (MUL): [Errores de ángulo de instalación, MT/PVL y MUL](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error)
+- **A97, A127~A129** Historial de anomalías de la fuente de alimentación (SMPS): [Error de la fuente de alimentación (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/smps-error)
+- **HCT** Sobrecalentamiento de la caja de control: [Error de sobrecalentamiento de la caja de control (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/hct-error)
+- **A131** Historial de apagado por sobrecarga de una articulación: [Error por historial de sobrecarga de articulaciones (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/overload-a131)
+- **A156~A161** Accionamiento de la parada de emergencia o de un interruptor de seguridad durante la activación: [Error de liberación del interruptor de seguridad (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/sss-a94)
+
+## Comprobación 3. Estado tras volver a encender
+
+Observe si aparece el mismo código después de apagar por completo y volver a encender el equipo.
+
+Apague el equipo siguiendo el [orden de apagado](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down) y vuelva a encenderlo.
+
+[Figura: Apague el interruptor de alimentación inferior de la caja de control.]
+
+### Si se activa
+
+Es posible que haya sido un error momentáneo.
+
+1. Siga utilizándolo.
+2. Si se repite con frecuencia, [envíe el registro](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/error-code-log) y solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si aparece un código distinto
+
+Vuelva a la comprobación 2 y busque el código nuevo.
+
+### Si aparece el mismo código
+
+Es posible que sea necesario revisar los componentes.
+
+Prepare una foto de la pantalla de la RB UI en la que se vea el código y el registro. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#no-activation-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

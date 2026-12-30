@@ -1,0 +1,130 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/data_structure_items/stop_state_and_inbox
+
+# Stoppstatus und Inbox
+
+## 11.2.33 int op_stat_collisioin_occur
+
+Externe Kollision erkannt oder nicht (0 oder 1)
+
+※ Die unteren 2 Bits sind gültig
+
+## 11.2.34 int op_stat_sos_flag
+
+Gerätefehlercode des Roboterarms während des Betriebs.
+
+> 0 = Keiner
+
+> 1 = Encoder-Fehler (PVL)
+
+> 2 = CPU-Fehler
+
+> 3 = BIG-Fehler
+
+> 4 = Eingangsfehler
+
+> 5 = JAM-Fehler
+
+> 6 = Überstromfehler
+
+> 7 = Fehler Positionsgrenze
+
+> 8 = Modusfehler
+
+> 9 = Zuordnungsfehler (Match)
+
+> 10 = Überstrom-/Unterspannungsfehler
+
+> 11 = Temperaturfehler
+
+> 12 = Fehler Geschwindigkeitsüberschreitung
+
+※ Die unteren 6 Bits sind gültig
+
+## 11.2.35 int op_stat_self_collision
+
+Selbstkollision erkannt oder nicht (0 oder 1)
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(op_stat_self_collsion & 0b11) = Whether self-collision is detected (0 or 1)
+(op_stat_self_collsion>>2 & 0b11) = Last Out-collision State
+                                    1 : Out-Collision caused by motor torque
+                                    2 : Out-Collision caused by Accelerometer
+                                    3 : Out-Collision caused by Gyro sensor
+```
+
+**Die übrigen 28 Bits: Zeitzoneninformation der Steuerbox
+
+## 11.2.36 int op_stat_soft_estop_occur
+
+Flag für den Pausenzustand (0 oder 1)
+
+## 11.2.37 int op_stat_ems_flag
+
+Not-Halt-Situation der Software (Kinematik)
+
+> 0 = Keiner
+
+> 1 = Arm gestreckt
+
+> 2 = Kartesische Grenze
+
+> 3 = Gelenkgrenze
+
+> 4 = Nicht lösbar
+
+※ Die unteren 6 Bits sind gültig
+
+## 11.2.38 int information_chunk_2
+
+Informationsblock zur Übermittlung verschiedener Statusinformationen.
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(information_chunk_2 >> 0) & 0b11 = Config digital input 16 (0 or 1) (Not for user)
+(information_chunk_2 >> 2) & 0b1111111111111111 = Target welding voltage * 100
+(information_chunk_2 >> 18) & 0b11 = Is Under Robot Arm activating
+(information_chunk_2 >> 20) & 0b11 = PFL Mode
+(information_chunk_2 >> 22) & 0b11111111 = Robot Components Connection Ino
+```
+
+## 11.2.39 int information_chunk_3
+
+Informationsblock zur Übermittlung verschiedener Statusinformationen.
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(information_chunk_3 >> 0) & 0b11 = Config digital input 17 (0 or 1) (Not for user)
+(information_chunk_3 >> 2) & 0b1111111111111111 = TCP Speed(Velocity) * 10
+(information_chunk_3 >> 18) & 0b11 = Task Load Flag
+(information_chunk_3 >> 20) & 0b11 = LAN Cable Connection Info
+(information_chunk_3 >> 22) & 0b01 = is Safety EMS2 Pressed
+(information_chunk_3 >> 23) & 0b01 = is Safety PRS Pressed
+(information_chunk_3 >> 24) & 0b01 = is Safety HSS Pressed
+(information_chunk_3 >> 25) & 0b01 = is Safety SSS Pressed
+```
+
+## 11.2.40 int inbox_trap_flag[2]
+
+Von der Prüffunktion der Inbox # erkannt oder nicht. (\# = Inbox-Nummer: 0 oder 1)
+
+※ Die unteren 4 Bits sind gültig
+
+## 11.2.41 int inbox_check_mode[2]
+
+Modus der Prüffunktion der Inbox #. (\# = Inbox-Nummer: 0 oder 1)
+
+> 0 = Keiner
+
+> 1 = Mittelpunkt des Werkzeugflansches prüfen
+
+> 2 = TCP prüfen
+
+> 3 = Toolbox prüfen
+
+> 4 = Alles prüfen
+
+※ Die unteren 4 Bits sind gültig

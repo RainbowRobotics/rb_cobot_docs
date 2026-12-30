@@ -1,0 +1,36 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/debug_function
+
+# Debug Function
+
+[Figure]
+
+Function for debugging internal values. Users can make a pop-up display the value of a variable or internal parameter, similar to an Alarm.
+
+Debugging is for observing internal variables. It is mainly used to check the value of variables used in the program during program teaching / development.
+
+[Figure]
+
+After adding the debug function to the program tree, click Debug to see the popup window as above.
+
+Enter the variable name in the Name field to view how variables change. To observe several variables within the same popup, press the (Add) button to add another variable.
+
+The follow is an example on using Debug.
+
+Declare one variable type variable (my_var = 3.14) and one array type variable (my_arr = {100,200,300}) using the Assign function as shown below.
+
+[Figure]
+
+Add a Debug Function below it.
+
+Set the variables in the Debug window to observe the two previously declared variables as shown below.
+
+[Figure]
+
+Once the setting is complete, run the program (the tablet PC and the control box must be connected before execution),
+
+and the following pop-up window will appear when the Debug command is executed. The pop-up will allow the user to observe the specified variable values.
+
+[Figure]
+
+- Resume: Continues to the next command.
+- Halt: Terminates the program.

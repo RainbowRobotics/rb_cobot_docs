@@ -1,0 +1,124 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_functions_items/joint_calculation
+
+# Gelenkberechnung
+
+## 12.5.26 J = joint_add(J, J)
+
+Berechnet die Summe der Winkel zweier Joints.
+
+- Eingabe:
+
+Zwei Joint-Variablen
+
+J: Ziel-Joint 1
+
+J: Ziel-Joint 2
+
+- Rückgabewert:
+
+J: Gibt den Joint zurück, der sich aus der Addition der beiden Joints ergibt.
+
+Beispiel:
+
+```
+joint my_joint1 = {45, 15, 0, 0, 0, 90}
+joint my_joint2 = {0, 45, 45, 15, 0, 0}
+
+joint my_result = joint_add(my_joint1, my_joint2)   # my_result= {45,60,45,15,0,90}
+```
+
+## 12.5.27 J = joint_sub(J, J)
+
+Diese Funktion berechnet die Differenz zweier Gelenkwinkel.
+
+- Eingabe:
+
+Zwei Joint-Variablen
+
+J: Ziel-Joint 1
+
+J: Ziel-Joint 2
+
+- Rückgabewert:
+
+J: Gibt den Joint zurück, der sich aus der Subtraktion der beiden Joints ergibt.
+
+Beispiel:
+
+```
+joint my_joint1 = {45, 15, 0, 0, 0, 90}
+joint my_joint2 = {0, 45, 45, 15, 0, 0}
+
+joint my_result = joint_sub(my_joint1, my_joint2)   # my_result= {45,-30,-45,-15,0,90}
+```
+
+## 12.5.28 J = joint_mid(J, J)
+
+Berechnet den mittleren Joint zwischen zwei Gelenkwinkeln.
+
+- Eingabe:
+
+Zwei Joint-Variablen.
+
+J: Ziel-Joint 1
+
+J: Ziel-Joint 2
+
+- Rückgabewert:
+
+J: Gibt den Joint zurück, der in der Mitte zwischen den beiden Joints liegt.
+
+Beispiel:
+
+```
+joint my_joint1 = {45, 15, 0, 15, 0, 90}
+joint my_joint2 = {45, 15, 0, 15, 0, 0}
+
+joint my_result = joint_mid(my_joint1, my_joint2)   # my_result= {45, 15, 0, 15, 0, 45}
+```
+
+## 12.5.29 J = joint_interpolate(J, J, v)
+
+Berechnet den interpolierten Joint zwischen zwei Gelenkwinkeln.
+
+- Eingabe:
+
+Zwei Joint-Variablen und eine einzelne Variable/Zahl sind erforderlich
+
+J: Ziel-Joint 1
+
+J: Ziel-Joint 2
+
+v: Gewichtungsfaktor der Interpolation (0 ~ 1)
+
+- Rückgabewert:
+
+J: Gibt den Joint zurück, der sich aus der Interpolation zwischen den beiden Joints ergibt.
+
+Beispiel:
+
+```
+joint my_joint1 = {45, 15, 0, 15, 0, 90}
+joint my_joint2 = {45, 15, 0, 15, 0, 0}
+
+joint my_result = joint_interpolate(my_joint1, my_joint2, 0.1)
+# my_result= {45, 15, 0, 15, 0, 81}
+```
+
+## 12.5.30 J = get_joint_info()
+
+Gibt die aktuellen Gelenkwinkelinformationen zurück.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+J: Gibt die Gelenkinformationen des aktuellen Roboters im Gelenkkoordinatensystem zurück. **(Einheit: Grad)**
+
+Beispiel:
+
+```
+joint my_result = get_joint_info()  # die Gelenkwinkel des aktuellen Roboters werden in „my_result“ zurückgegeben
+```

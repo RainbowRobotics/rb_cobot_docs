@@ -1,0 +1,118 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/io-signal
+
+# Digitale E/A-Signale funktionieren nicht
+
+Die Signale eines an digitale E/A angeschlossenen Greifers, Geräts, Sensors oder Tasters funktionieren nicht. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Nicht funktionierendes Gerät
+
+Prüfen Sie, wie das nicht funktionierende Gerät angeschlossen ist.
+
+### Wenn es ein über RS485 angeschlossener Greifer ist
+
+Siehe [RS485-Greifer funktioniert nicht](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/gripper-rs485).
+
+### Wenn es ein an digitale E/A angeschlossener Greifer, ein Gerät, ein Sensor oder ein Taster ist
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Mehrere Ports gleichzeitig
+
+Prüfen Sie, ob mehrere Ports gleichzeitig ausgefallen sind oder A53 bzw. A132 angezeigt wurde.
+
+[Abbildung: Fehlerbildschirm A53 und Position der Sicherung und der Klemmen für die externe Stromversorgung]
+
+### Wenn mehrere Ports ausgefallen sind oder ein Code angezeigt wurde
+
+Siehe [Prüfung der 24V-Sicherung (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/fuse-a132).
+
+### Wenn beides nicht zutrifft
+
+Gehen Sie zu Prüfung 3.
+
+## Prüfung 3. Signaländerung in der RB UI
+
+Sehen Sie nach, ob sich das Signal auf dem Bildschirm der RB UI ändert.
+
+Sie sehen dies unter Utility in Input Signal View und Output Signal View.
+
+[Abbildung: Utility > Output Signal View]
+
+### Wenn sich der Ausgang ändert, das Gerät aber nicht reagiert
+
+Die Ursache können die Verdrahtung, die Spannung oder die Strombelastbarkeit sein.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Prüfen Sie, ob eine Seite des Geräts an DO und die andere an GND angeschlossen ist. Die Ausgänge der Steuerbox sind vom Typ PNP.
+
+[Abbildung: Verdrahtungsbeispiel für Digitalausgänge. Schließen Sie eine Seite des Geräts an DO und die andere an GND an.]
+
+3. Prüfen Sie die Stromaufnahme des Geräts. Die Grenze beträgt 1A pro Port und insgesamt 2A.
+
+4. Ist das Gerät am Werkzeugflansch angeschlossen, prüfen Sie die Ausgangsspannung (0V, 12V, 24V) unter Setup > Cobot.
+
+[Abbildung: Einstellungen des Werkzeugflansches unter Setup > Cobot (Nr. 5), einschließlich Ausgangsspannung und Vibrationssensor.]
+
+5. Der Ausgang des Werkzeugflansches ist bei Robotern N (Non-E) NPN und bei E und U PNP. Prüfen Sie, ob das Gerät vom selben Typ ist und höchstens 2A aufnimmt. Zur Generation siehe [Robotergeneration feststellen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation).
+
+Zugehörige Handbuchseiten: [Digitalausgänge der Steuerbox](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/cbox_digital_output)
+
+### Wenn sich der Eingang beim Betätigen von Sensor oder Taster nicht ändert
+
+Möglicherweise passen Sensortyp oder Verdrahtung nicht.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Schließen Sie eine Seite des Schalters an +24V und die andere an DI an.
+
+[Abbildung: Verdrahtungsbeispiel für Digitaleingänge. Schließen Sie eine Seite des Schalters an +24V und die andere an DI an.]
+
+3. Prüfen Sie, ob der Sensor vom Typ PNP ist und 24V und GND angeschlossen sind. Ab 11V wird der Eingang als eingeschaltet erkannt.
+
+[Abbildung: Verdrahtungsbeispiel für einen PNP-Sensor]
+
+4. Schalten Sie die Stromversorgung ein und prüfen Sie erneut unter Utility in Input Signal View.
+
+[Abbildung: Utility > Input Signal View. Grün bedeutet, dass das Signal eingeschaltet ist.]
+
+Zugehörige Handbuchseiten: [Digitaleingänge der Steuerbox](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/cbox_digital_input)
+
+### Wenn sich der Ausgang nicht ändert
+
+Siehe [Programm läuft nicht](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-start).
+
+## Prüfung 4. Funktion an einem anderen Port
+
+Lösen die obigen Schritte das Problem nicht, schließen Sie dieselbe Verdrahtung an einem anderen Port an und prüfen Sie, ob sie dort funktioniert.
+
+[Schalten Sie die Stromversorgung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down), bevor Sie sie umstecken.
+
+[Abbildung: Klemmenanordnung der Steuerbox]
+
+### Wenn es an einem anderen Port funktioniert
+
+Der ursprüngliche Port ist möglicherweise beschädigt.
+
+1. Schließen Sie das Gerät an den funktionierenden Port an.
+2. Ändern Sie die Portnummer im Programm.
+3. Ist eine Reparatur erforderlich, beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn es auch an einem anderen Port nicht funktioniert
+
+Das Problem liegt möglicherweise am angeschlossenen Gerät oder am Kabel.
+
+1. Prüfen Sie nach Herstellerangaben, ob das Gerät für sich allein funktioniert.
+2. Prüfen Sie, dass das Kabel nicht gebrochen ist.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#io-signal-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

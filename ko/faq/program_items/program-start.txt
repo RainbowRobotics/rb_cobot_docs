@@ -1,0 +1,76 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/program-start
+
+# 프로그램 실행 불가
+
+프로그램이 실행되지 않는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 파싱 에러 메시지
+
+RB UI에 파싱 에러(Parsing Error) 메시지가 뜨는지 봅니다.
+
+### 메시지가 뜨는 경우
+
+프로그램 파일이나 문법에 문제가 있을 수 있습니다.
+
+1. 호출하는 서브 프로그램 파일이 빠지지 않았는지 확인합니다.
+2. 파일을 읽는 명령에서 파일 이름을 큰따옴표로 묶었는지 확인합니다.
+3. 변수 이름이 숫자로 시작하지 않는지 확인합니다.
+4. 다른 태블릿에서 만든 파일이라면 UI 버전이 같은지 확인합니다.
+
+### 메시지가 뜨지 않는 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 로봇 팔의 LED
+
+로봇 팔의 LED 3개가 모두 켜져 있거나 깜빡이는지 봅니다.
+
+### 2개만 켜져 있는 경우
+
+시뮬레이션 모드라서 실제 로봇이 움직이지 않는 상태일 수 있습니다.
+
+1. 로봇 주변에 사람이 없는지 확인합니다.
+
+2. RB UI 화면 위쪽의 Real Robot을 누르고 확인합니다.
+
+[그림: 화면 위쪽에서 Simulation과 Real Robot을 바꿉니다.]
+
+3. LED 3개가 모두 켜졌는지 확인합니다.
+
+[그림: 로봇 팔의 LED 3개]
+
+관련 매뉴얼: [로봇 팔 LED 상태](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/product_introduction/robot_arm_items/robot_arm_led_status)
+
+### 1개만 켜져 있거나 꺼져 있는 경우
+
+[로봇 팔 활성화 불가 (A 코드)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/no-activation) 항목을 확인합니다.
+
+### 3개가 모두 켜져 있거나 깜빡이는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 속도 조절 바
+
+RB UI 화면 아래의 속도 조절 바가 0에 있는지 봅니다.
+
+### 0에 있는 경우
+
+속도가 0이라 움직이지 않습니다.
+
+1. 속도 조절 바를 천천히 올립니다.
+
+[그림: Make 화면. 오른쪽 아래에 속도 조절 바가 있습니다.]
+
+2. 손을 떼면 0으로 돌아간다면 Setup > Interface에서 안전 슬라이더를 끕니다.
+
+[그림: Setup > Interface의 안전 슬라이더(2번)]
+
+관련 매뉴얼: [Interface 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/interface_items/general_setting)
+
+### 0이 아닌 경우
+
+[프로그램 실행 중 멈춤](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/program-stop) 항목을 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#program-not-running-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

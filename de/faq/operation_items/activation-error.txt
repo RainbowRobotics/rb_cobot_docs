@@ -1,0 +1,56 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error
+
+# Fehler zu Montagewinkel, MT/PVL und MUL
+
+Beim Aktivieren des Roboters erscheint ein Fehler zu Montagewinkel, MT/PVL oder NONI.
+
+## A9: Montagewinkel
+
+- **A9** Prüfen Sie die Montageeinstellungen des Roboters im Setup-Menü „Cobot“.
+
+Die Einstellung des Montagewinkels weicht möglicherweise von der tatsächlichen Montage ab.
+
+1. Stellen Sie unter Setup > Cobot „Rotate Mount“ passend zur tatsächlichen Montagerichtung (Boden, Wand, Decke usw.) ein und speichern Sie.
+
+[Abbildung: Montagewinkel unter Setup > Cobot (Nr. 4)]
+
+2. Aktivieren Sie den Roboter erneut.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+3. Stimmt der Winkel, der Fehler tritt aber bei einem vor November 2021 hergestellten Roboter der [Generation N (Non-E)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation) weiterhin auf, ist möglicherweise die Batterie im Roboterarm leer. Beantragen Sie mit der Seriennummer den Service bei Ihrem Vertriebspartner.
+
+Zugehörige Handbuchseiten: [Cobot-Einstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/cobot)
+
+## A10, A32~A37: Prüfung der Gelenkwinkel erforderlich (MT/PVL)
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A10** Die Gelenkwinkel müssen geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A32** Der Winkel von Joint 0 (Base) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A33** Der Winkel von Joint 1 (Shoulder) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A34** Der Winkel von Joint 2 (Elbow) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A35** Der Winkel von Joint 3 (Wrist 1) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A36** Der Winkel von Joint 4 (Wrist 2) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A37** Der Winkel von Joint 5 (Wrist 3) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+
+Der Gelenk-Referenzpunkt muss möglicherweise neu eingestellt werden.
+
+Da sich hierbei die Referenzposition des Roboters ändert, erfolgt diese Arbeit zusammen mit dem technischen Support. Bei Robotern N (Non-E), die vor November 2021 hergestellt wurden, ist möglicherweise die interne Batterie leer. Geben Sie die Seriennummer an und teilen Sie uns mit, ob es eine starke Kollision gab oder der Roboter lange nicht verwendet wurde. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+## A72~A77: Prüfung der Gelenkwinkel (MUL)
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A72** Bei der MUL-Prüfung von Gelenk 0 ist ein Fehler aufgetreten.
+- **A73** Bei der MUL-Prüfung von Gelenk 1 ist ein Fehler aufgetreten.
+- **A74** Bei der MUL-Prüfung von Gelenk 2 ist ein Fehler aufgetreten.
+- **A75** Bei der MUL-Prüfung von Gelenk 3 ist ein Fehler aufgetreten.
+- **A76** Bei der MUL-Prüfung von Gelenk 4 ist ein Fehler aufgetreten.
+- **A77** Bei der MUL-Prüfung von Gelenk 5 ist ein Fehler aufgetreten.
+
+Möglicherweise hat sich ein Gelenk bei ausgeschalteter Stromversorgung stark gedreht.
+
+Teilen Sie uns mit, ob der Roboter bewegt oder neu installiert wurde. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a9).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

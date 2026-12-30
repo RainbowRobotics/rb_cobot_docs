@@ -1,0 +1,1132 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/devices_items/example_3006_onrobot_eye
+10.10.8 Example 3006. OnRobot Eye
+
+# Example 3006. OnRobot Eye
+
+**Features used:** Interface (OnRobot Eye)
+
+Example 3006
+
+## 1. Try it: Find workpieces and landmarks with OnRobot Eye
+
+In this example, you install the OnRobot Eye camera, find workpieces and landmarks, and move the robot. The camera needs to be set up only once at first.
+
+### 1.1 Set up OnRobot Eye
+
+1. Connect the Eye Box and the PC.
+2. Open a browser and go to 192.168.1.1.
+
+[Figure: OnRobot Eye setup screen]
+
+3. Enter the initial USERNAME and PASSWORD. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Figure: OnRobot Eye setup screen]
+
+4. Select Eyes.
+
+[Figure: OnRobot Eye setup screen]
+
+5. Check the device information.
+
+[Figure: OnRobot Eye setup screen]
+
+6. Check the Mounting Settings. Select the robot [Model] → HANWHA(NONE) (RB will be added soon.)
+
+[Figure: OnRobot Eye setup screen]
+
+7. Check the Mounting Settings.
+Select the camera mounting position → ROBOT (when the camera is mounted on the robot with the dedicated mount)
+Select the camera mounting position → EXTERNAL (when the camera is not mounted on the robot)
+
+[Figure: OnRobot Eye setup screen]
+
+8. Check the Mounting Settings. Select the rotation and tilt for the direction in which the camera is installed.
+9. Save the mounting settings.
+
+[Figure: OnRobot Eye setup screen]
+
+### 1.2 Set up Inspection
+
+**Set the camera view**
+
+1. Go to Inspection – Camera View – ADD NEW CAMERA VIEW or ADD NEW CLOSE-UP CAMERA VIEW. Select one of the two options depending on the field of view. This manual is based on Close-up Camera View.
+
+[Figure: Inspection setup screen]
+
+2. Position the robot.
+3. Set the Exposure.
+4. Set the Color White Balance.
+5. When the image looks good enough, place the Landmark. (This enables the NEXT button.)
+6. Click the NEXT button to complete the camera view calibration.
+
+[Figure: Inspection setup screen]
+
+7. Remove the Landmark. (This enables the NEXT button.)
+8. Click the NEXT button to complete the background setting.
+
+[Figure: Inspection setup screen]
+
+9. Send the current pose of the robot through the UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (This lets the Eye Box recognize the base coordinates of the RB, and the NEXT button is enabled.)
+10. Click the NEXT button.
+
+[Figure: Inspection setup screen]
+
+11. Name the camera view, then save it.
+
+[Figure: Inspection setup screen]
+
+**Set the workpiece**
+
+1. Go to Inspection → Workpiece.
+2. Select the camera view to use.
+3. Change the settings to suit the workpiece.
+
+[Figure: Inspection setup screen]
+
+4. Enter the workpiece name, then click Save.
+
+[Figure: Inspection setup screen]
+
+**Set the task**
+
+1. Go to Inspection → Task.
+2. Click ADD NEW TASK.
+
+[Figure: Inspection setup screen]
+
+3. Select the Method that suits the features of the workpiece.
+
+[Figure: Inspection setup screen]
+
+4. Enter the Task name.
+5. Click the NEXT button.
+
+[Figure: Inspection setup screen]
+
+6. Select the camera view to use.
+7. Check the parameters if necessary.
+
+[Figure: Inspection setup screen]
+
+### 1.3 Inspection commands
+
+**OnRobot Eye – Connection settings**
+
+The default IP address of OnRobot Eye is 192.168.1.1.
+
+[Figure: Function - Inspection screen]
+
+**OnRobot Eye – Send Command**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Figure: Function - Inspection screen]
+
+**OnRobot Eye – Detect Object**
+
+Select the Task by its Task number.
+
+[Figure: Function - Inspection screen]
+[Figure: Function - Inspection screen]
+
+### 1.4 Run the Inspection example
+
+[Figure: Video]
+
+1. Connect
+2. Send the robot pose (not required)
+3. Keep sending the Detect signal in the inner loop until a workpiece is detected
+4. Move to the x, y position of the detected workpiece
+5. Move to the Home pose.
+
+### 1.5 Landmark commands
+
+1. Select the Detect Object function and set the **Task number to 255**.
+2. This function returns the center coordinates of the OnRobot Landmark.
+3. You must send **the current pose of the robot beforehand**. (This lets the OnRobot Box calculate the center coordinates of the Landmark based on the robot base coordinate system.)
+
+CAUTION
+
+Landmark detection does not need the Inspection setup, but you must send the current pose of the robot beforehand.
+
+[Figure: Function - Landmark screen]
+
+### 1.6 Run the Landmark example
+
+[Figure: Video]
+
+1. Connect
+2. Send the current pose of the robot beforehand
+3. If you set the Task number of Detect Object to 255, the Eye detects the Landmark.
+4. When the Landmark is detected, the inner loop ends.
+5. Create a user coordinate system based on the Landmark.
+6. Move to 3 points based on the user coordinate system.
+7. Move to the Home pose.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/program_table
+10.11 Program Table
+
+# Set-up (Program Table)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/program_table_items/function_descriptionfunction_description
+10.11.1 Function DescriptionFunction Description
+
+# Function DescriptionFunction Description
+
+You can set up the programs to be triggered by each digital input.
+
+[Figure]
+
+1. Import the existing settings.
+2. Select the digital input port to be used.
+3. Choose the function to use. The functions are categorized as Load, Load + Play (Once), and Load + Play (Repeat).
+4. Select the project to be used via the digital input.
+5. Save the configured settings.
+
+The existing Start Program function under ‘Setup > I/O1’ in Control Box Digital Input Function Definition can only utilize one digital input and can only execute the main program currently uploaded to the control box.
+
+In contrast, Setup > Program Table allows you to load different programs for different digital inputs, enabling program execution and other functionalities.
+
+You can see the differences between the two functions in the diagram below.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/program_table_items/how_to_set_the_program_table
+10.11.2 How to Set the Program Table
+
+# How to Set the Program Table
+
+[Figure]
+
+1. You can choose one of the following options: Load the program file only, Load and execute the,  program once, Load and continuously execute the program in a loop
+
+[Figure]
+
+[Figure]
+
+2. After selecting an option, choose the .wsl file you want to execute. Register the desired program file to the desired program number slot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/program_table_items/how_to_set_digital_input
+10.11.3 How to set Digital Input
+
+# How to set Digital Input
+
+[Figure]
+
+1. If the program table has been registered to slot 0, go to Set-up > I/O1, and assign one of the available functions to Din 0 as shown above.
+
+[Figure]
+
+2. The program table entry “my_project” registered in slot 0 will be executed on the falling edge of Digital Input 0 to which it has been assigned.
+
+## 1. Details
+
+### 1.1 How to set the program table
+
+The Start Program function in 'Control Box Digital In Function Definition' of 'Setup > I/O1' can use only one digital input, and it can run only the main program currently uploaded to the control box.
+
+[Figure: Comparison of the I/O1 method of Setup and the Program Table method]
+
+In 'Setup > Program Table', you can assign different programs to different digital inputs.
+
+This lets you run additionally loaded programs.
+
+Set up – I/O1 – Function to change – F : Load & Run Program Table
+
+To use the Program Table function, the digital input signal must be set as follows.
+
+[Figure: Screen for selecting the Load & Run Program Table function in I/O1]
+
+F means falling edge.
+
+Set up – Program Table
+
+[Figure: Items ①~⑤ on the Program Table setup screen]
+
+Set the program to call through each digital input.
+
+- **①**: Loads the settings created earlier.
+- **②**: Specifies which digital input port to use.
+- **③**: Selects the function to use.
+
+The functions are Load, Load + Play(Once) and Load + Play(Repeat).
+- **④**: Selects the project to use through the digital input.
+- **⑤**: Saves the settings.
+
+Example 1014
+
+## 2. Try it: Run a program with a digital input
+
+Set the program table in the order above and check that the program runs through the digital input.
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_program_table).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/security
+10.12 Security
+
+# Set-up (Security)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/security_items/security
+10.12.1 Security
+
+# Security
+
+## 1. Function Description
+This section allows you to set passwords for different menu screens or configure display settings.
+
+[Figure]
+
+1. You can assign a password to each screen handled by the UI.
+2. - **Always Keep Screen On**: Enables the screen to remain on when using Make and Play modes.
+
+     (This prevents disconnection when the screen is off, but may drain the battery quickly, so use with caution.)
+
+- **Gesture Mode**: When enabled, you can navigate the screen using up/down gestures.
+
+## 2. How to Set a Password
+
+[Figure]
+
+1. The default password is 0000. Enter the default password and the new password you wish to set, then click the Save button at the bottom. If no pop-up appears, the password has been successfully set.
+
+[Figure]
+
+2. If a pop-up like the one shown above appears, the current password you entered is incorrect.
+
+[Figure]
+
+3. After disabling the auto-login option, enter the current password, input the new password twice, and click the Save button to complete the password setup.
+
+## 3. Screen Always On
+
+[Figure]
+
+When the "Enable" option for Screen Always-On is selected, the screen will remain on while using Make and Play modes.
+(This prevents disconnection when the screen turns off, but it may cause significant battery consumption, so use this option with consideration.)
+
+## 4. Gesture Mode
+
+[Figure]
+
+When Gesture Mode is enabled, you can switch between Make, Play, and Setup screens using up/down gestures.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/security_items/ip_list
+10.12.2 IP List
+
+# IP List
+
+[Figure]
+
+IP List is a convenient feature that allows you to pre-register multiple control box IP addresses.
+
+[Figure]
+
+[Figure]
+
+[Figure]
+
+You can check the IP List on the connection page.
+By clicking the arrow button next to the IP address field, you can easily switch to an IP address registered in the IP List.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/online_manual
+10.13 Online Manual
+
+# Set-up (Online Manual)
+
+If connected to the internet, you can easily access the Rainbow Web online manual from the tablet.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/set_hc_function
+10.14 Set Hand Controller Function
+
+# Set Hand Controller Function v6.5
+
+## 1. Browse to Setup > Interface > Hand Controller Function
+
+[Figure]
+
+## 2. Select the button you’d like to change settings
+
+[Figure]
+
+## 3. Set the direction
+
+User can set the direction for both when the button is pressed and released
+
+[Figure]
+
+## 4. Select a function
+
+Select a function you’d like to set
+
+[Figure]
+
+## 5. Set
+
+Click Set button to adjust settings
+
+[Figure]
+
+## 6. Check the changes
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/set_cb_time_zone
+10.15 Set Control Box Time Zone
+
+# Set Control Box Time Zone v7.8
+
+[TIP]
+
+If the control box time zone is not set correctly, the timestamp of the log data may not match the actual time when reviewing logs later. Therefore, it is recommended to set the time zone of the control box accurately to match the current time displayed in the top-right corner of the screen.
+
+## 1. Connect tablet with control box
+
+## 2. Browse to Set-up > Log/Utility
+
+## 3. Check the control box time zone
+
+Check the control box time zone. (This will affect correct naming of log files and further maintenance of the robot)
+
+[Figure]
+
+## 4. Browse to System > Configuration
+
+## 5. Adjust control box’s time zone to yours.
+
+[Figure]
+
+## 6. Click Save button.
+
+## 7. Reboot Control Box.
+
+## 8. In Set-up > Log/Utility, you can verify that the time zone of the log data matches the time zone configured on the control box by the user.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function
+10.16 CB Digital I/O Functions
+
+# Control Box Digital I/O Dedicated Function v221004
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition
+10.16.1 Control Box Digital Input Function Definition
+
+# Control Box Digital Input Function Definition
+
+The functions of the input ports (Din 0 to Din 15) in the control box can be set to the following special functions (R = Rising Edge, F = Falling Edge, H = High State).
+
+CAUTION
+
+- Before using Digital Input, be sure to fully understand the electrical characteristics of the digital input port provided by the manufacturer.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/basic_program_and_robot_control
+Basic Program and Robot Control
+
+# Basic Program and Robot Control
+
+## 10.16.1.1 R=Start Program (Once)
+
+Idle: Run the program currently loaded once.
+
+Pause: Restart the program.
+
+(Rising Edge)
+
+## 10.16.1.2 R=Stop Program
+
+Stops actions and running programs.
+
+(Rising Edge)
+
+## 10.16.1.3 R=Pause Program
+
+Pause the running program.
+
+(Rising Edge)
+
+## 10.16.1.4 R=FreeDriveOn / F=Off
+
+R=Use direct teaching mode.
+
+F=Don’t use direct teaching mode.
+
+## 10.16.1.5 R=Speed 100% / F=0%
+
+R=Set the speed bar to 100%.
+
+F=Set the speed bar to 0%.
+
+## 10.16.1.6 R=Real mode / F=simulation
+
+R=Change to real robot mode.
+
+F=Change to simulation mode.
+
+## 10.16.1.7 R=Initialize Robot
+
+Activate robot arm (Servo on) and switch to real robot mode.
+
+(Rising Edge)
+
+## 10.16.1.8 H=Temporary Collision off
+
+Turns off external crash detection.
+
+(High State)
+
+## 10.16.1.9 H=Auto-Initialize Key
+
+Key port for using the 'Automatic Activation with Key' setting.
+
+(High State)
+
+## 10.16.1.10 R=Resume from Out Coll. Stop
+
+Release the stop due to external collision detection.
+
+(Rising Edge)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/program_start_and_resume
+Program Start and Resume
+
+# Program Start and Resume
+
+## 10.16.1.11 R=Point Add
+
+Add the current position-information of the robot arm as a point under the Move function.
+
+(Rising Edge)
+
+## 10.16.1.12 R=Start Program (Repeat)
+
+Idle: Repeat starting the program currently loaded.
+
+Pause: Restart the program.
+
+(Rising Edge)
+
+## 10.16.1.13 R=Approach to Begin
+
+Move to the starting position (Home-pos) defined in the program currently loaded.
+
+(Rising Edge)
+
+## 10.16.1.14 R=Program Resume
+
+Restart the paused program.
+
+(Rising Edge)
+
+## 10.16.1.15 H=Quick Freedrive Change
+
+It's a function to grab the Servo-lock when exit the direct teaching mode.
+
+(High State)
+
+## 10.16.1.16 R=Pause / F=Resume Program
+
+R=Pause the program.
+
+F=Restart the program.
+
+## 10.16.1.17 F=Pause / R=Resume Program
+
+F=Pause the program.
+
+R=Restart the program.
+
+## 10.16.1.18 H=Speed 100% / F=0%
+
+H=Set the speed bar to 100%.
+
+F=Set the speed bar to 0%.
+
+## 10.16.1.19 R=Load Default Program
+
+Loads a program set as the default program.
+
+(Rising Edge)
+
+## 10.16.1.20 F=Robot Arm Power Down
+
+Turn off the DC power applied to the robot's arm.
+
+(Falling Edge)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/touch_sensing_arc_and_start_block
+Touch Sensing, Arc and Start Block
+
+# Touch Sensing, Arc and Start Block
+
+## 10.16.1.21 R=Touch Sensing
+
+When using the touch sensing function, this is the port that connects the touch sensing signal output-line from the welding machine.
+
+(Rising Edge)
+
+## 10.16.1.22 F=Touch Sensing
+
+When using the touch sensing function, this is the port that connects the touch sensing signal output-line from the welding machine.
+
+(Falling Edge)
+
+## 10.16.1.23 H=No Arc
+
+When a signal is on (if high-state), activate the No-Arc function.
+
+(High State)
+
+## 10.16.1.24 H=Program Start Block
+
+The signal cannot start the program while it is in the high-state.
+
+(High State)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/external_joint_jog
+External Joint Jog
+
+# External Joint Jog
+
+## 10.16.1.25 R=Ext.Joint 0 Plus / F=stop
+
+R=Additional axis 0 moves in the (+) direction / F=stop
+
+## 10.16.1.26 R=Ext.Joint 0 Minus / F=stop
+
+R=Additional axis 0 moves in the (-) direction / F=stop
+
+## 10.16.1.27 R=Ext.Joint 1 Plus / F=stop
+
+R=Additional axis 1 moves in the (+) direction / F=stop
+
+## 10.16.1.28 R=Ext.Joint 1 Minus / F=stop
+
+R=Additional axis 1 moves in the (-) direction / F=stop
+
+## 10.16.1.29 R=Ext.Joint 2 Plus / F=stop
+
+R=Additional axis 2 moves in the (+) direction / F=stop
+
+## 10.16.1.30 R=Ext.Joint 2 Minus / F=stop
+
+R=Additional axis 2 moves in the (-) direction / F=stop
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/safety_speed_user_coordinate_and_program_start
+Safety Speed, User Coordinate and Program Start
+
+# Safety Speed, User Coordinate and Program Start
+
+## 10.16.1.31 H=Safety Speed
+
+Switch the robot arm's motion speed to the safe speed range.
+
+(High State)
+
+## 10.16.1.32 F=User Coord 0 ← TCP frame
+
+Change the setting value of user coordinate 0 to the position/rotation of the TCP coordinate system of the current robot arm.
+
+(Falling Edge)
+
+## 10.16.1.33 F=User Coord 1 ← TCP frame
+
+Change the setting value of user coordinate 1 to the position/rotation of the TCP coordinate system of the current robot arm.
+
+(Falling Edge)
+
+## 10.16.1.34 F=User Coord 2 ← TCP frame
+
+Change the setting value of user coordinate 2 to the position/rotation of the TCP coordinate system of the current robot arm.
+
+(Falling Edge)
+
+## 10.16.1.35 F=Load & Run Program Table
+
+Loads and plays the program set at the number of the corresponding input port in the Program Table.
+
+(Falling Edge)
+
+## 10.16.1.36 R=Start Prog. (Once) / F=Stop Prog.
+
+R=Run the loaded program once / F=Stop the program
+
+## 10.16.1.37 R=Start Prog. (Repeat) / F=Stop Prog.
+
+R=Run the loaded program repeatedly / F=Stop the program
+
+## 10.16.1.38 F=Change Global Pinpoint #’s Pos
+
+Save the global pin-point as the current point value of the robot arm.
+
+(Falling Edge)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/external_joint_slow_jog
+External Joint Slow Jog
+
+# External Joint Slow Jog
+
+## 10.16.1.39 R=EXT.Joint 0 Slow Plus / F=stop
+
+R=Additional axis 0 slowly moves in the (+) direction / F=stop
+
+## 10.16.1.40 R=EXT.Joint 0 Slow Minus / F=stop
+
+R=Additional axis 0 slowly moves in the (-) direction / F=stop
+
+## 10.16.1.41 R=EXT.Joint 1 Slow Plus / F=stop
+
+R=Additional axis 1 slowly moves in the (+) direction / F=stop
+
+## 10.16.1.42 R=EXT.Joint 1 Slow Minus / F=stop
+
+R=Additional axis 1 slowly moves in the (-) direction / F=stop
+
+## 10.16.1.43 R=EXT.Joint 2 Slow Plus / F=stop
+
+R=Additional axis 2 slowly moves in the (+) direction / F=stop
+
+## 10.16.1.44 R=EXT.Joint 2 Slow Minus / F=stop
+
+R=Additional axis 2 slowly moves in the (-) direction / F=stop
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/sos_reset_point_and_speed
+SOS Reset, Point and Speed
+
+# SOS Reset, Point and Speed
+
+## 10.16.1.45 R=Reset SOS
+
+Initialize (reset) the SOS state.
+
+(Rising Edge)
+
+## 10.16.1.46 F=Reset SOS
+
+Initialize (reset) the SOS state.
+
+(Falling Edge)
+
+## 10.16.1.47 R=Delete Point
+
+Deletes the taught point.
+
+(Rising Edge)
+
+## 10.16.1.48 R=Add ARC-On
+
+Adds the Arc-On function.
+
+## 10.16.1.49 R=Add ARC-Off
+
+Adds the Arc-Off function.
+
+## 10.16.1.50 H=Speed 75% / L=0%
+
+H = Speed 75% / L = Speed 0%
+
+## 10.16.1.51 H=Speed 50% / L=0%
+
+H = Speed 50% / L = Speed 0%
+
+## 10.16.1.52 H=Speed 25% / L=0%
+
+H = Speed 25% / L = Speed 0%
+
+## 10.16.1.53 H=Speed 10% / L=0%
+
+H = Speed 10% / L = Speed 0%
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/stop_freedrive_block_and_reset
+Stop, Freedrive Block and Reset
+
+# Stop, Freedrive Block and Reset
+
+## 10.16.1.54 F=Pause Program
+
+Pauses the program.
+
+(Falling Edge)
+
+## 10.16.1.55 H=Block Freedrive Button
+
+Blocks direct teaching when High.
+
+## 10.16.1.56 L=Block Freedrive Button
+
+Blocks direct teaching when Low.
+
+## 10.16.1.57 Duplex for Safety
+
+Implements a redundant input function. The input is recognized only when both input signals are High.
+
+## 10.16.1.58 F=Stop Program
+
+Stops the program.
+
+(Falling Edge)
+
+## 10.16.1.59 F=Reset SOS / EMS State
+
+Resets the SOS alarm.
+The robot arm power is cut off, the same as when the emergency stop switch is activated.
+
+## 10.16.1.60 F=Reset Modbus Server
+
+Resets the Modbus server.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/run_user_script
+Run User Script
+
+# Run User Script
+
+## 10.16.1.61 R=Run User Script 0
+
+Executes User Script 0.
+
+## 10.16.1.62 R=Run User Script 1
+
+Executes User Script 1.
+
+## 10.16.1.63 R=Run User Script 2
+
+Executes User Script 2.
+
+## 10.16.1.64 R=Run User Script 3
+
+Executes User Script 3.
+
+## 10.16.1.65 R=Run User Script 4
+
+Executes User Script 4.
+
+## 10.16.1.66 R=Run User Script 5
+
+Executes User Script 5.
+
+## 10.16.1.67 R=Run User Script 6
+
+Executes User Script 6.
+
+## 10.16.1.68 R=Run User Script 7
+
+Executes User Script 7.
+
+## 10.16.1.69 R=Run User Script 8
+
+Executes User Script 8.
+
+## 10.16.1.70 R=Run User Script 9
+
+Executes User Script 9.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/self_collision_conditional_script_and_speed
+Self Collision, Conditional Script and Speed
+
+# Self Collision, Conditional Script and Speed
+
+## 10.16.1.71 H=Ignore Self Collision
+
+Ignores self-collision when High.
+
+## 10.16.1.72 H=Conditional Script Exe Key
+
+Executes the function assigned to the User Script when High.
+
+## 10.16.1.73 R=Speed 50% / F=100%
+
+R = Speed 50% / F = Speed 100%
+
+## 10.16.1.74 R=Speed 25% / F=100%
+
+R = Speed 25% / F = Speed 100%
+
+## 10.16.1.75 H=Speed 100% / L=75%
+
+H = Speed 100% / L = Speed 75%
+
+## 10.16.1.76 H=Speed 100% / L=50%
+
+H = Speed 100% / L = Speed 50%
+
+## 10.16.1.77 H=Speed 100% / L=25%
+
+H = Speed 100% / L = Speed 25%
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/connection_power_input_block_and_speed_bar
+Connection, Power, Input Block and Speed Bar
+
+# Connection, Power, Input Block and Speed Bar
+
+## 10.16.1.78 R=Reset UI Connection
+
+Disconnects the RB UI connection between the control box and the currently connected tablet.
+
+## 10.16.1.79 H=Block SSS Function
+
+Prevents the alarm generated when the SSS key is released by setting the SSS key to the shorted state.
+
+## 10.16.1.80 H=Auto SSS Resume Key
+
+Restarts the function that was paused when the SSS key was released.
+
+(In this case, the SSS must be shorted again.)
+
+## 10.16.1.81 R=Robot Arm PowerDown
+
+Turns off the robot power.
+
+## 10.16.1.82 H=Block D.In Special Functions
+
+Disables Digital Input special functions on Digital ports with lower numbers than the assigned port when High.
+
+(If this function is assigned to DI 8, the functions assigned to DI 0 to 7 are disabled.)
+
+## 10.16.1.83 L=Block D.In Special Functions
+
+Disables Digital Input special functions on Digital ports with lower numbers than the assigned port when Low.
+
+(If this function is assigned to DI 8, the functions assigned to DI 0 to 7 are disabled.)
+
+## 10.16.1.84 R=Global Speed Bar +
+
+Increases the speed control bar by 10%.
+
+## 10.16.1.85 R=Global Speed Bar -
+
+Decreases the speed control bar by 10%.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/joint_jog_0_2
+Joint Jog (0-2)
+
+# Joint Jog (0-2)
+
+## 10.16.1.86 R=Robot Jog Joint 0 +
+
+Moves Joint 0 in the positive direction.
+
+## 10.16.1.87 R=Robot Jog Joint 0 -
+
+Moves Joint 0 in the negative direction.
+
+## 10.16.1.88 R=Robot Jog Joint 1 +
+
+Moves Joint 1 in the positive direction.
+
+## 10.16.1.89 R=Robot Jog Joint 1 -
+
+Moves Joint 1 in the negative direction.
+
+## 10.16.1.90 R=Robot Jog Joint 2 +
+
+Moves Joint 2 in the positive direction.
+
+## 10.16.1.91 R=Robot Jog Joint 2 -
+
+Moves Joint 2 in the negative direction.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/joint_jog_3_5
+Joint Jog (3-5)
+
+# Joint Jog (3-5)
+
+## 10.16.1.92 R=Robot Jog Joint 3 +
+
+Moves Joint 3 in the positive direction.
+
+## 10.16.1.93 R=Robot Jog Joint 3 -
+
+Moves Joint 3 in the negative direction.
+
+## 10.16.1.94 R=Robot Jog Joint 4 +
+
+Moves Joint 4 in the positive direction.
+
+## 10.16.1.95 R=Robot Jog Joint 4 -
+
+Moves Joint 4 in the negative direction.
+
+## 10.16.1.96 R=Robot Jog Joint 5 +
+
+Moves Joint 5 in the positive direction.
+
+## 10.16.1.97 R=Robot Jog Joint 5 -
+
+Moves Joint 5 in the negative direction.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/global_jog_x_y_z
+Global Jog (X, Y, Z)
+
+# Global Jog (X, Y, Z)
+
+## 10.16.1.98 R=Robot Jog Global X +
+
+Moves in the positive X direction in the Global coordinate system.
+
+## 10.16.1.99 R=Robot Jog Global X -
+
+Moves in the negative X direction in the Global coordinate system.
+
+## 10.16.1.100 R=Robot Jog Global Y +
+
+Moves in the positive Y direction in the Global coordinate system.
+
+## 10.16.1.101 R=Robot Jog Global Y -
+
+Moves in the negative Y direction in the Global coordinate system.
+
+## 10.16.1.102 R=Robot Jog Global Z +
+
+Moves in the positive Z direction in the Global coordinate system.
+
+## 10.16.1.103 R=Robot Jog Global Z -
+
+Moves in the negative Z direction in the Global coordinate system.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/global_jog_rx_ry_rz
+Global Jog (RX, RY, RZ)
+
+# Global Jog (RX, RY, RZ)
+
+## 10.16.1.104 R=Robot Jog Global RX +
+
+Moves in the positive RX direction in the Global coordinate system.
+
+## 10.16.1.105 R=Robot Jog Global RX -
+
+Moves in the negative RX direction in the Global coordinate system.
+
+## 10.16.1.106 R=Robot Jog Global RY +
+
+Moves in the positive RY direction in the Global coordinate system.
+
+## 10.16.1.107 R=Robot Jog Global RY -
+
+Moves in the negative RY direction in the Global coordinate system.
+
+## 10.16.1.108 R=Robot Jog Global RZ +
+
+Moves in the positive RZ direction in the Global coordinate system.
+
+## 10.16.1.109 R=Robot Jog Global RZ -
+
+Moves in the negative RZ direction in the Global coordinate system.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/local_jog_x_y_z
+Local Jog (X, Y, Z)
+
+# Local Jog (X, Y, Z)
+
+## 10.16.1.110 R=Robot Jog Local X +
+
+Moves in the positive X direction in the Local coordinate system.
+
+## 10.16.1.111 R=Robot Jog Local X -
+
+Moves in the negative X direction in the Local coordinate system.
+
+## 10.16.1.112 R=Robot Jog Local Y +
+
+Moves in the positive Y direction in the Local coordinate system.
+
+## 10.16.1.113 R=Robot Jog Local Y -
+
+Moves in the negative Y direction in the Local coordinate system.
+
+## 10.16.1.114 R=Robot Jog Local Z +
+
+Moves in the positive Z direction in the Local coordinate system.
+
+## 10.16.1.115 R=Robot Jog Local Z -
+
+Moves in the negative Z direction in the Local coordinate system.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/local_jog_rx_ry_rz_and_program_stop
+Local Jog (RX, RY, RZ) and Program Stop
+
+# Local Jog (RX, RY, RZ) and Program Stop
+
+## 10.16.1.116 R=Robot Jog Local RX +
+
+Moves in the positive RX direction in the Local coordinate system.
+
+## 10.16.1.117 R=Robot Jog Local RX -
+
+Moves in the negative RX direction in the Local coordinate system.
+
+## 10.16.1.118 R=Robot Jog Local RY +
+
+Moves in the positive RY direction in the Local coordinate system.
+
+## 10.16.1.119 R=Robot Jog Local RY -
+
+Moves in the negative RY direction in the Local coordinate system.
+
+## 10.16.1.120 R=Robot Jog Local RZ +
+
+Moves in the positive RZ direction in the Local coordinate system.
+
+## 10.16.1.121 R=Robot Jog Local RZ -
+
+Moves in the negative RZ direction in the Local coordinate system.
+
+## 10.16.1.122 R=Stop Program & Speed 0%
+
+Stops the program and sets the speed to 0%.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/digital_io_function_items/control_box_digital_output_function_definition
+10.16.2 Control Box Digital Output Function Definition
+
+# Control Box Digital Output Function Definition
+
+The functions of the output ports (Dout 0 to Dout 15) of the control box can be set to the following special functions (R = Rising Edge, F = Falling Edge, H = High State).
+
+Output ports set to special features are not available for general use in teaching programs.
+
+CAUTION
+
+- Before using the digital output, be sure to fully understand the electrical characteristics of the digital output port provided by the manufacturer.

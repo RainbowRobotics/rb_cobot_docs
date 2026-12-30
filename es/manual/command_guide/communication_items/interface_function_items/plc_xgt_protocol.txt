@@ -1,0 +1,35 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/interface_function_items/plc_xgt_protocol
+
+# PLC(XGT Protocol)
+
+## 1. Configuración de la conexión
+
+[Figura]
+
+Función que establece la comunicación entre un PLC de LS Electric y el sistema RB. Se introducen el número de socket, la dirección IP y el puerto.
+
+También permite elegir el tipo de protocolo y si, en caso de fallo de conexión o error de comunicación, se muestra una alarma emergente o se ignora, y definir el tiempo límite de comunicación.
+
+## 2. Escritura de una única variable
+
+[Figura]
+
+Función que escribe un valor en 1 dirección del PLC. Como valor de transmisión se introduce un número o el nombre de una variable (Variable).
+
+## 3. Lectura de una única variable
+
+[Figura]
+
+Función que lee el valor de 1 dirección del PLC. El valor leído se guarda en la variable (Variable) especificada.
+
+## 4. Escritura de varios números (matriz)
+
+[Figura]
+
+Función que escribe números en la cantidad de direcciones especificada, a partir de la dirección inicial del PLC. En Array Name debe indicarse una matriz declarada previamente, y la longitud no debe superar 20, que es la longitud máxima de una matriz.
+
+## 5. Lectura de varios números (matriz)
+
+[Figura]
+
+Función que lee datos de la cantidad de direcciones especificada, a partir de la dirección inicial del PLC. En Array Name debe indicarse una matriz declarada previamente, y la longitud no debe superar 20, que es la longitud máxima de una matriz.

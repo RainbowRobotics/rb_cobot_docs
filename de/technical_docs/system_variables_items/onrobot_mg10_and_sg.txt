@@ -1,0 +1,52 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_variables_items/onrobot_mg10_and_sg
+
+# OnRobot MG10 und SG
+
+## 8.11.137 OR_MG10_STATUS
+
+Diese Variable zeigt den aktuellen Status des Greifers Modell OnRobot MG10 an. Sie ist eine Bitkombination; die folgenden Zahlen sind die Bit-Offsets.
+
+- 0: Teil gegriffen
+- 1: Teil in der Nähe
+- 2: Busy (in Betrieb)
+- 3: Magnetstärke nicht erreicht
+- 4: Smart Grip verfügbar
+- 5: Smart Grip fehlgeschlagen
+- 6: Teil verloren
+- 7: Warnung Innentemperatur
+
+## 8.11.138 OR_MG10_ERROR
+
+Diese Variable gibt den aktuellen Fehlerstatus des Greifers Modell OnRobot MG10 an. Sie ist eine Bitkombination; die folgenden Zahlen sind die Bit-Offsets.
+
+- 0: Überhitzung
+- 1: Abweichung vom Sensorziel
+- 2: Keine Motorkalibrierung
+- 3: Keine Magnetkalibrierung
+- 4: Keine Hall-Kalibrierung
+- 5: Überstrom
+- 6: Positionsfehler
+
+## 8.11.139 OR_MG10_STRENGTH
+
+Diese Variable gibt beim Modell OnRobot MG10 die Magnetstärke des aktuellen Greifers in Prozent an.
+
+## 8.11.140 OR_SG_WIDTH
+
+Diese Variable gibt beim Modell OnRobot Soft-gripper die aktuelle Öffnungsweite des Greifers an.
+
+## 8.11.141 OR_SG_MAX_WIDTH
+
+Diese Variable gibt beim Modell OnRobot Soft-gripper die maximale Öffnungsweite des Greifers an.
+
+## 8.11.142 OR_SG_MIN_WIDTH
+
+Diese Variable gibt beim Modell OnRobot Soft-gripper die minimale Öffnungsweite des Greifers an.
+
+## 8.11.143 OR_SG_STATUS
+
+Diese Variable zeigt den aktuellen Status des Greifers Modell OnRobot MG10 an. Sie ist eine Bitkombinationsvariable.
+
+- 0: Busy (in Betrieb)
+- 1: Initialisiert
+- 4-6: Fehler

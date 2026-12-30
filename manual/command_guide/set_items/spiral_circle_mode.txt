@@ -1,0 +1,23 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/spiral_circle_mode
+
+# Spiral Circle Mode
+
+[Figure]
+
+This function is used to change the circular motion into spiral motion. Draw a circle / arc when using the Circle function.
+
+If Set-Spiral mode is used over the Circle function, the existing circle / arc will be changed to spiral motion. Therefore, to implement spiral motion, this function should be inserted above the Circle function.
+
+In the property, Distance sets how much a helix moves relative to the starting point when implementing a spiral circular motion, and Rate moves by applying a ratio to the radius of the circle or arc. Therefore, 1 is 100% when using Rate.
+
+Ex 1) Only Circle is used: Create a general circle / arc trajectory
+
+[Figure]
+
+[Figure]
+
+Ex 2) Set-Spiral Mode + Circle: Spiral trajectory
+
+[Figure]
+
+[Figure]

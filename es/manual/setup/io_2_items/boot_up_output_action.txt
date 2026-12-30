@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/io_2_items/boot_up_output_action
+
+# Boot-Up Output/Action
+
+[Figura]
+
+1. Selecciona las opciones de salida digital de la caja de control justo después de su primer arranque.
+
+Los puertos configurados aquí emiten el valor configurado en el mismo momento en que finaliza el programa.
+2. - **Just after ControlBox Boot-Up** : selecciona el User Script que se ejecutará justo después del arranque de la caja de control.
+
+- **Just after Activation Done** : selecciona el User Script que se ejecutará justo después de la activación del robot.
+
+- **Just after Real-Mode** : selecciona el User Script que se ejecutará justo después de configurar el modo real.
+
+3. Guarda los ajustes modificados.
+
+Ejemplo 2022
+
+## 1. Paso a paso: automatizar desde el arranque hasta la ejecución del programa
+
+Si se asocia un script a cada uno de los tres momentos anteriores, el programa puede ejecutarse con solo encender el equipo.
+
+**Función utilizada:** Set-up › I/O 2 › Boot-Up Output/Action
+
+Se explica cómo configurar la ejecución automática del User Script deseado justo después del arranque de la caja de control, de la activación del robot y del cambio a Real-Mode.
+
+### 1.1 Selección del script para cada momento
+
+En la pantalla Set-up › I/O 2 › Boot-Up Output/Action, seleccione el User Script deseado para cada momento.
+
+[Figura: Boot-Up Output/Action]
+
+1. **Just after Control Box Boot-Up**
+Selecciona el User Script que se ejecutará justo después del arranque de la caja de control.
+2. **Just after Activation Done**
+Selecciona el User Script que se ejecutará justo después de la activación del robot.
+3. **Just after Real-Mode**
+Selecciona el User Script que se ejecutará justo después de cambiar del modo simulación al modo real.
+
+### 1.2 Asignación de los scripts
+
+Ejemplo de [UI_Script] utilizado para elaborar este manual.
+
+[Figura: Boot-Up Output/Action]
+
+| UI_Script | Descripción |
+|---|---|
+| pgmode real | Cambia el modo de funcionamiento del robot a 'Real-Robot'. |
+| mc jall init | Suministra alimentación de CC al brazo robótico, conecta los servos y lo activa. |
+| program_load_and_run(s) | Carga un programa guardado y lo ejecuta. El nombre del archivo de programa se escribe entre @, no entre ".
+Ej.) program_load_and_run(@my_project@) |
+
+Asigne la función en el menú Set-up › System › User Script Command.
+
+[Figura: Boot-Up Output/Action]
+
+En este menú, asigne la función deseada al número que prefiera, del 0 al 9. En este ejemplo se ha asignado de la siguiente manera.
+
+- 0 : mc jall init
+- 1 : pgmode real
+- 2 : program_load_and_run(@my_project_11@)
+
+### 1.3 Comprobación de la secuencia automática
+
+Una vez finalizada la configuración, el proceso se realiza automáticamente desde el arranque hasta la ejecución del programa.
+
+[Figura: Boot-Up Output/Action]
+
+1. **Just after Control Box Boot-Up** (User Script 0 · mc jall init)
+Al finalizar el arranque de la caja de control, se suministra alimentación automáticamente al brazo robótico.
+2. **Just after Activation Done** (User Script 1 · pgmode real)
+Cuando el brazo robótico recibe alimentación, cambia automáticamente a Real-Mode.
+3. **Just after Real-Mode** (User Script 2 · program_load_and_run)
+Al cambiar a Real-Mode, se ejecuta el programa llamado "my_project_11".
+
+### 1.4 Asignación de la señal de ejecución a una entrada digital
+
+PRECAUCIÓN
+
+Para ejecutar las funciones Just after configuradas, debe asignarse I/O 1 › Conditional Script Exe Key.
+
+Asigne I/O 1 › Conditional Script Exe Key.
+
+[Figura: Boot-Up Output/Action]
+
+1. **I/O 1 › Definición de las funciones de las entradas digitales de la caja de control**
+Seleccione H=Conditional Script Exe Key como función que se desea cambiar.
+2. **Selección de Din**
+Asigne la función al puerto cableado. No es necesario que el número de puerto coincida con el número de User Script.
+3. **Activación de la señal**
+En este manual, la función se ha asignado al puerto Din 15; al activarse Din 15, se realiza el proceso completo, desde justo después del arranque de la caja de control hasta la ejecución del programa.
+
+### 1.5 Ejecución y comprobación
+
+Compruebe en el vídeo cómo se ejecuta automáticamente el programa después de encender la caja de control.
+
+[Figura: Vídeo del movimiento]
+
+1. **Encendido de la caja de control**
+Active el interruptor AC principal y el interruptor Push, y mantenga encendida la señal Din 15.
+2. **Activación del brazo robótico**
+El brazo robótico recibe alimentación de CC, se conectan los servos y se activa.
+3. **Cambio a Real-Mode**
+Justo después de activarse el brazo robótico, se cambia automáticamente a Real-Mode.
+4. **Ejecución del programa**
+Se ejecuta automáticamente el programa llamado "archivo configurado".
+
+Al encender el equipo, se realizan automáticamente la activación → el cambio a Real-Mode → la ejecución del programa.
+
+[ADVERTENCIA]
+Al ejecutar el ejemplo de este manual, el brazo robótico se mueve a la **velocidad máxima** de la barra de control de velocidad.
+Incluso desde una posición distinta de Home, el programa puede **ejecutarse de inmediato, lo que puede ser peligroso**. Compruebe siempre la seguridad alrededor del robot antes de ejecutarlo.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_boot_up).

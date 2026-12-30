@@ -1,0 +1,60 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_variables_items/onrobot_sd_1
+
+# OnRobot SD (1)
+
+## 8.11.109 OR_SD_STATUS
+
+Diese Variable zeigt den Status des Modells OnRobot Sander an.
+
+## 8.11.110 OR_SD_WARNING
+
+Diese Variable gibt den Status der Warnflags des Modells OnRobot Sander an.
+
+Sie besteht aus Bitkombinationen; die Zahlen sind die Bit-Offsets.
+
+- 0: Drehzahlabweichung (RPM)
+- 1: Motorspannung
+- 2: Motorstrom
+- 3: Temperatur
+- 4: Vibration
+- 5: 30V-Pegel
+- 6: 24V-Pegel
+- 7: 12V-Pegel
+- 8: 5V-Pegel
+- 9: Fehler der Motorrampe
+- 10: Fehler des Motordrehzahlbereichs (RPM)
+- 11: Fehler: Nulldurchgang des Motors verpasst
+- 12: Fehler bei der Änderung der Motordrehzahl (RPM)
+- 13: Motor wegen Kommunikationsfehler gestoppt
+
+## 8.11.111 OR_SD_RPM
+
+Diese Variable zeigt beim Modell OnRobot Sander die aktuelle Drehzahl in RPM (Umdrehungen pro Minute) an.
+
+## 8.11.112 OR_SD_RPM_DEV
+
+Diese Variable gibt beim Modell OnRobot Sander die Drehzahlabweichung (RPM) während des Betriebs an.
+
+## 8.11.113 OR_SD_VIBRATION
+
+Diese Variable misst beim Modell OnRobot Sander die Vibrationsstärke in der Einheit G.
+
+## 8.11.114 OR_SD_ERROR
+
+Diese Variable gibt beim Modell OnRobot Sander den Fehler an, der zum Stopp des Motors geführt hat.
+
+Sie wird durch einen neuen Startbefehl zurückgesetzt und besteht aus Bitkombinationen; die Zahlen sind die Bit-Offsets.
+
+- 0: 30V-Fehler
+- 1: 24V-Fehler
+- 2: 12V-Fehler
+- 3: 5V-Fehler
+- 4: Stromfehler
+- 5: Vibrationsfehler
+- 6: Temperaturfehler
+- 7: Modbus-Zeitüberschreitungsfehler
+- 8: Fehler der Motorrampe
+- 9: Fehler des Motordrehzahlbereichs (RPM)
+- 10: Fehler: Nulldurchgang des Motors verpasst
+- 11: Fehler bei der Änderung der Motordrehzahl (RPM)
+- 12: Firmware-Update bei laufendem Motor gestartet

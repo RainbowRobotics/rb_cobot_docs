@@ -1,0 +1,1008 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/gripper_setting
+10.10.4 Configuración de la pinza
+
+# Configuración de la pinza
+
+[Figura]
+
+1. Al utilizar la función de pinza en la ventana Make, se muestra directamente la configuración realizada aquí.
+2. Permite guardar los ajustes modificados.
+
+Ejemplo 5007
+
+## 1. Paso a paso: agarrar y soltar con una pinza OnRobot
+
+Tras conectar la pinza, se configuran la inicialización y el movimiento con la función Gripper descrita anteriormente. Una variable permite comprobar si se ha agarrado el objeto.
+
+### 1.1 Concepto
+
+- Hay dos formas de conectar una pinza OnRobot al robot.
+1) Conexión a la brida de herramienta
+2) Conexión de la OnRobot Box a la caja de control RB mediante comunicación TCP/IP
+- Se recomienda la conexión a la brida de herramienta, que facilita el control de la pinza OnRobot.
+- Si se utiliza la brida de herramienta, es necesario fabricar el cable de conexión.
+- Si se utiliza la Compute Box, debe conectarse al robot mediante comunicación TCP; compruebe la dirección IP y el puerto.
+
+[Figura: Configuración de la pinza]
+
+(On-Robot 2FG7)
+
+### 1.2 Conexión del hardware – Tool Flange
+
+[Figura: Configuración de la pinza]
+
+Conexión entre el On-Robot 8Pin Connector (izquierda) y el RB 12Pin Connector (derecha).
+
+PRECAUCIÓN
+
+Al fabricar el cable, tenga cuidado de que no se produzcan cortocircuitos.
+
+### 1.3 Conexión del hardware – Computer Box
+
+[Figura: Configuración de la pinza]
+
+Robot IP Address
+
+- IP : 162.168.1.100 (Port 502)
+
+- Subnet mask : 255.255.255.0
+
+- Gate way : 192.168.1.1
+
+※ La IP y el puerto de On-Robot son fijos.
+
+Además, si se utiliza la computer box, se recomienda actualizar el software RB a la última versión.
+
+### 1.4 Creación del programa del robot
+
+[Figura: Configuración de la pinza]
+
+- Gripper (Initialization): inicialización del Grip
+- Gripper (Movement): movimiento del Grip
+- If OR_2FG7_STATE != 2: comprobación del estado del Grip
+
+[Figura: Configuración de la pinza]
+
+Pantallas de Grip Initialization (izquierda) y Grip Movement (derecha).
+
+**On-Robot Grip-Status**
+
+| Code | Descrip. |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Command | Descrip. |
+|---|---|
+| OR_2FG7_POS_EXT | (External grip) Current Pos |
+| OR_2FG7_POS_INT | (Internal grip) Current Pos |
+| OR_2FG7_MIN_EXT | (External grip) Minimum Pos |
+| OR_2FG7_MAX_EXT | (External grip) Maximum Pos |
+| OR_2FG7_MIN_INT | (Internal grip) Minimum Pos |
+| OR_2FG7_MAX_INT | (Internal grip) Maximum Pos |
+| OR_2FG7_FORCE | Current Force |
+
+※ Dirección de Grip : selección de la dirección de agarre
+
+[Figura: Configuración de la pinza]
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Ejemplo 5008
+
+## 2. Paso a paso: agarrar y soltar con una pinza Robotiq
+
+Tras conectar la pinza, se crea un programa en el que se insertan funciones Gripper en este orden: inicialización, restablecimiento y movimiento.
+
+### 2.1 Concepto
+
+- Hay dos formas de conectar la pinza al robot.
+1) Conexión a la brida de herramienta
+2) Conexión a la caja de control RB
+- Se recomienda la conexión a la brida de herramienta, que facilita el control de la pinza Robotiq.
+- Si se utiliza la brida de herramienta, es necesario fabricar el cable de conexión.
+- Si se conecta a la caja de control RB, la comunicación con el robot debe realizarse por el puerto USB.
+
+[Figura: Configuración de la pinza]
+
+(Robotiq Hand-E)
+
+### 2.2 Conexión del hardware – Tool Flange
+
+[Figura: Configuración de la pinza]
+
+Conexión entre el Robotiq's tool changer (izquierda) y el RB 12Pin Connector (derecha). La figura de la derecha muestra el conector que se monta en el lado del robot.
+
+PRECAUCIÓN
+
+Al fabricar el cable, tenga cuidado de que no se produzcan cortocircuitos.
+
+### 2.3 Conexión del hardware – Control box
+
+[Figura: Configuración de la pinza]
+
+### 2.4 Creación del programa del robot
+
+[Figura: Configuración de la pinza]
+
+- Gripper (Initialization): inicialización de Gripper
+- Gripper (Reset): restablecimiento de Gripper
+- Gripper (Movement): accionamiento de Gripper
+
+[Figura: Configuración de la pinza]
+
+De izquierda a derecha, pantallas de inicialización, restablecimiento y accionamiento del Grip.
+
+[NOTA]
+Si se utiliza una pinza doble, cambie a 10 el ID de la 2.ª pinza y configure "Gripper Connection Point" como "Tool Flange (second, ID=10)".
+
+### 2.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/communication_i_o_map
+10.10.5 Mapa de E/S de comunicación
+
+# Mapa de E/S de comunicación
+
+[Figura]
+
+1. Permite asignar los dispositivos del PLC a las E/S de la caja de control; puede utilizarse aunque no haya ningún programa en ejecución.
+2. Permite guardar los ajustes modificados.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/external_axis_setting
+10.10.6 Configuración de ejes externos
+
+# Configuración de ejes externos
+
+[Figura]
+
+1. Configure cada parámetro de los ejes externos.
+2. Permite guardar los ajustes modificados.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/example_5015_ft_sensor
+10.10.7 Ejemplo 5015. FT Sensor
+
+# Ejemplo 5015. FT Sensor
+
+**Función utilizada:** - Set-up, FT Sensor
+
+Ejemplo 5015
+
+## 1. Paso a paso: conectar un sensor FT y comprobar sus valores
+
+**Función utilizada:** Set-up, FT Sensor
+
+Para utilizar el control de fuerza se necesita primero un sensor FT externo. Conecte el sensor y compruebe que los valores de fuerza se muestren en la pantalla del robot.
+
+### 1.1 Conexión y selección del sensor
+
+1. Consulte el mapa de pines del sensor, realice el cableado y conéctelo al puerto indicado en la siguiente figura.
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+2. Seleccione el sensor utilizado y haga clic en el botón [Guardar] de la parte inferior.
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+3. Una vez guardada la configuración, corte primero la alimentación del brazo robótico y después la de la caja de control. A continuación, reinicie el sistema para aplicar los cambios.
+
+### 1.2 Configuración adicional de los productos ROBOTOUS y AIDIN
+
+Si el sensor FT utilizado es un producto de **ROBOTOUS** o **AIDIN**, debe introducirse un comando del usuario en la siguiente ruta.
+
+Ruta: [Make] → [Utility] > [Lista de funciones: información de las articulaciones] → [Introducción de comandos del usuario]
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+Introduzca y envíe el comando correspondiente al producto.
+
+- Productos ROBOTOUS : **ROBOTOUS_ID_SETTING()**
+- Productos AIDIN: **AIDIN_ID_SETTING()**
+
+Una vez enviado el comando, reinicie todo el sistema.
+
+### 1.3 Comprobación de los valores de fuerza y par
+
+Una vez configurado el producto, pueden consultarse los valores Fx, Fy, Fz, Mx, My, Mz que se muestran en la parte inferior.
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+- **Fx, Fy, Fz** : fuerza (Force) en la dirección de cada eje
+- **Mx, My, Mz** : par (Moment) en la dirección de cada eje
+
+La unidad de la fuerza es **N**, y la del par, **Nm**.
+
+### 1.4 Inicialización del sensor
+
+En [Configuración], a la derecha de la pantalla, pueden realizarse la inicialización y la configuración avanzada del sensor FT externo.
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/example_3006_onrobot_eye
+10.10.8 Ejemplo 3006. OnRobot Eye
+
+# Ejemplo 3006. OnRobot Eye
+
+**Función utilizada:** Interface (OnRobot Eye)
+
+Ejemplo 3006
+
+## 1. Paso a paso: localizar piezas y marcas de referencia con OnRobot Eye
+
+En este ejemplo se instala la cámara OnRobot Eye, se localizan la pieza y la marca de referencia (Landmark) y se mueve el robot. La cámara solo debe configurarse la primera vez.
+
+### 1.1 Configuración de OnRobot Eye
+
+1. Conecte la Eye Box al PC.
+2. Abra el navegador y acceda a 192.168.1.1.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+3. Introduzca el USERNAME y el PASSWORD iniciales. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+4. Seleccione Eyes.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+5. Compruebe la información del dispositivo.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+6. Compruebe los ajustes de montaje (Mounting Settings). [Model] del robot → seleccione HANWHA(NONE) (RB se añadirá próximamente).
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+7. Compruebe los ajustes de montaje (Mounting Settings).
+Selección de la posición de montaje de la cámara → ROBOT (si la cámara está montada en el robot con su soporte específico)
+Selección de la posición de montaje de la cámara → EXTERNAL (si la cámara no está montada en el robot)
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+8. Compruebe los ajustes de montaje (Mounting Settings). Seleccione la rotación (rotation) y la inclinación (tilt) según la orientación de la instalación.
+9. Guarde los ajustes de montaje.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+### 1.2 Configuración de Inspection
+
+**Configuración de la vista de cámara**
+
+1. Vaya a Inspection – Camera View – ADD NEW CAMERA VIEW o ADD NEW CLOSE-UP CAMERA VIEW. Seleccione una de las dos opciones según el ángulo de visión. Este manual se basa en Close-up Camera View.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+2. Coloque el robot en posición.
+3. Configure la exposición (Exposure).
+4. Configure el balance de blancos (Color White Balance).
+5. Cuando la imagen se vea suficientemente bien, coloque la Landmark. (Al hacerlo, se activa el botón NEXT.)
+6. Haga clic en el botón NEXT para completar la calibración de la vista de cámara.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+7. Retire la Landmark. (Al hacerlo, se activa el botón NEXT.)
+8. Haga clic en el botón NEXT para completar la configuración del fondo.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+9. Envíe la pose actual del robot mediante la UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (De este modo, la Eye Box reconoce las coordenadas de la base de RB y se activa el botón NEXT.)
+10. Haga clic en el botón NEXT.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+11. Asigne un nombre a la vista de cámara y guárdela.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+**Configuración de la pieza**
+
+1. Vaya a Inspection → Workpiece.
+2. Seleccione la vista de cámara que desea utilizar.
+3. Modifique la configuración según la pieza.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+4. Introduzca el nombre de la pieza y haga clic en Save.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+**Configuración de la tarea**
+
+1. Vaya a Inspection → Task.
+2. Haga clic en ADD NEW TASK.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+3. Seleccione el Method adecuado para las características de la pieza.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+4. Introduzca el nombre de la Task.
+5. Haga clic en el botón NEXT.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+6. Seleccione la vista de cámara que desea utilizar.
+7. Compruebe los parámetros si es necesario.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+### 1.3 Comandos de Inspection
+
+**OnRobot Eye – Configuración de la conexión**
+
+La dirección IP predeterminada de OnRobot Eye es 192.168.1.1.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+**OnRobot Eye – Envío de comandos**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+**OnRobot Eye – Detección de objetos**
+
+Seleccione la Task por su número.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+### 1.4 Ejecución del ejemplo de Inspection
+
+[Figura: Vídeo del movimiento]
+
+1. Realizar la conexión
+2. Enviar la postura del robot (no obligatorio)
+3. Enviar continuamente la señal Detect en el bucle interno hasta que se detecte la pieza
+4. Moverse a la posición x, y de la pieza detectada
+5. Moverse a la pose Home.
+
+### 1.5 Comandos de Landmark
+
+1. Seleccione la función Detect Object y configure el **número de Task en 255**.
+2. Esta función devuelve las coordenadas del centro de la OnRobot Landmark.
+3. Debe enviarse **previamente la pose actual del robot**. (Así, la OnRobot Box puede calcular las coordenadas del centro de la Landmark respecto al sistema de coordenadas de la base del robot.)
+
+PRECAUCIÓN
+
+La detección de la Landmark no requiere configurar Inspection, pero debe enviarse previamente la pose actual del robot.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+### 1.6 Ejecución del ejemplo de Landmark
+
+[Figura: Vídeo del movimiento]
+
+1. Realizar la conexión
+2. Enviar previamente la pose actual del robot
+3. Al configurar el número de Task de Detect Object en 255, Eye detecta la Landmark.
+4. Cuando se detecta la Landmark, finaliza el bucle interno.
+5. Se crea un sistema de coordenadas del usuario respecto a la Landmark.
+6. El robot se mueve a 3 puntos respecto al sistema de coordenadas del usuario.
+7. Moverse a la pose Home.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/program_table
+10.11 Set-up (Program Table)
+
+# Set-up (Program Table)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/program_table_items/function_descriptionfunction_description
+10.11.1 Descripción de la función
+
+# Descripción de la función
+
+Configura los programas que se cargarán con cada entrada digital.
+
+[Figura]
+
+1. Carga una configuración creada anteriormente.
+2. Indica el puerto de entrada digital que se utilizará.
+3. Selecciona la función que se utilizará. Las funciones son Load, Load + Play(Once) y Load + Play(Repeat).
+4. Selecciona el proyecto que se utilizará con la entrada digital.
+5. Guarda la configuración.
+
+La función Start Program de ‘Definición de las funciones de las entradas digitales de la caja de control’, en ‘Setup > I/O1’, solo permite utilizar una entrada digital y ejecutar únicamente el programa principal cargado en ese momento en la caja de control. ‘Setup > Program Table’ permite cargar y ejecutar programas distintos con entradas digitales distintas.
+
+La siguiente figura muestra las diferencias entre ambas funciones.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/program_table_items/how_to_set_the_program_table
+10.11.2 Cómo configurar la tabla de programas
+
+# Cómo configurar la tabla de programas
+
+[Figura]
+
+1. Las opciones permiten elegir entre solo cargar el archivo de programa, cargarlo y ejecutarlo una vez, o cargarlo y ejecutarlo de forma repetida.
+
+[Figura]
+
+[Figura]
+
+2. Después de elegir la opción, seleccione el archivo .wsl que desea ejecutar. Registre el archivo de programa deseado en el número que prefiera.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/program_table_items/how_to_set_digital_input
+10.11.3 Configuración de Digital Input
+
+# Configuración de Digital Input
+
+[Figura]
+
+1. Si ha registrado la tabla de programas en el número 0, seleccione la función de la lista anterior en Din 0 de Set-up > I/O1.
+
+[Figura]
+
+2. El programa “my_project” de la tabla de programas 0, asignado a Digital 0, se ejecuta en el Falling Edge de Digital 0.
+
+## 1. Descripción detallada
+
+### 1.1 Cómo configurar la tabla de programas
+
+La función Start Program de **'Control Box Digital In Function Definition', en 'Setup > I/O1'**, solo permite utilizar una entrada digital y ejecutar únicamente el programa principal cargado en ese momento en la caja de control.
+
+[Figura: Configuración de Digital Input]
+
+En **'Setup > Program Table'** pueden asignarse programas distintos a entradas digitales distintas.
+
+Esto permite ejecutar otros programas cargados adicionalmente.
+
+Set up – I/O1 – Función que se desea cambiar – F : Load & Run Program Table
+
+La señal de entrada digital para utilizar la función Program Table debe configurarse de la siguiente manera.
+
+[Figura: Configuración de Digital Input]
+
+F means falling edge.
+
+Set up – Program Table
+
+[Figura: Configuración de Digital Input]
+
+Configure los programas que se llamarán con cada entrada digital.
+
+- **①**: carga una configuración creada anteriormente.
+- **②**: especifica qué puerto de entrada digital se utilizará.
+- **③**: selecciona la función que se utilizará.
+
+Las funciones son Load, Load + Play(Once) y Load + Play(Repeat).
+- **④**: selecciona el proyecto que se utilizará con la entrada digital.
+- **⑤**: guarda la configuración.
+
+Ejemplo 1014
+
+## 2. Paso a paso: ejecutar un programa con una entrada digital
+
+Configure la tabla de programas con los pasos anteriores y compruebe cómo se ejecuta el programa con la entrada digital.
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_program_table).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/security
+10.12 Set-up (Security)
+
+# Set-up (Security)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/security_items/security
+10.12.1 Security
+
+# Security
+
+## 1. Descripción de la función
+Permite configurar la contraseña de cada pantalla de menú y las opciones de encendido de la pantalla.
+
+[Figura]
+
+1. Permite asignar una contraseña a cada una de las pantallas de la UI.
+2. - **Pantalla siempre encendida** : mantiene la pantalla siempre encendida al utilizar Make y Play.
+
+     (Evita que se interrumpa la conexión al apagarse la pantalla, pero consume mucha batería, por lo que debe tenerse en cuenta.)
+
+- **Modo de gestos** : si se activa, permite cambiar de pantalla con gestos hacia arriba y hacia abajo.
+
+## 2. Cómo configurar la contraseña
+
+[Figura]
+
+1. La contraseña inicial es 0000. Introduzca la contraseña inicial y la nueva, y pulse Guardar en la parte inferior. Si no aparece ninguna ventana emergente, la contraseña se ha configurado correctamente.
+
+[Figura]
+
+2. Si aparece una ventana emergente como la de la imagen anterior, la contraseña actual introducida no es correcta.
+
+[Figura]
+
+3. Desactive el inicio de sesión automático, introduzca la contraseña actual y 2 veces la nueva, y haga clic en el botón Guardar para completar la configuración.
+
+## 3. Pantalla siempre encendida
+
+[Figura]
+
+Al seleccionar “Usar” en Pantalla siempre encendida, la pantalla permanece encendida al utilizar Make y Play. ( Evita que se interrumpa la conexión al apagarse la pantalla, pero consume mucha batería, por lo que debe tenerse en cuenta. )
+
+## 4. Modo de gestos
+
+[Figura]
+
+Si se activa el modo de gestos, puede cambiarse entre las pantallas Make-Play-Setup con gestos hacia arriba y hacia abajo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/security_items/ip_list
+10.12.2 IP List
+
+# IP List
+
+[Figura]
+
+IP List es una función que permite registrar previamente varias direcciones IP de cajas de control.
+
+[Figura]
+
+[Figura]
+
+[Figura]
+
+IP List puede consultarse en la página de conexión.
+Al hacer clic en el botón de flecha situado junto al campo de dirección IP, puede cambiar fácilmente a una de las IP registradas en IP List.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/online_manual
+10.13 Set-up (Online Manual)
+
+# Set-up (Online Manual)
+
+Si dispone de conexión a Internet, puede acceder fácilmente al manual web de Rainbow desde la tablet.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/set_hc_function
+10.14 Configuración de la función del controlador de mano
+
+# Configuración de la función del controlador de mano v6.5
+
+## 1. Vaya a Setup > Interface > Hand Controller Function
+
+[Figura]
+
+## 2. Seleccione el botón cuya configuración desea cambiar
+
+[Figura]
+
+## 3. Configure la dirección
+
+Puede configurar la dirección tanto al pulsar como al soltar el botón
+
+[Figura]
+
+## 4. Selección de una función
+
+Seleccione la función que desea configurar
+
+[Figura]
+
+## 5. Aplicación
+
+Pulse el botón Set para aplicar la configuración
+
+[Figura]
+
+## 6. Comprobación de los cambios
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/set_cb_time_zone
+10.15 Configuración de la zona horaria de la caja de control
+
+# Configuración de la zona horaria de la caja de control v7.8
+
+[CONSEJO]
+Si la zona horaria de la caja de control no está bien configurada, la hora de los datos de registro puede no coincidir con la hora real al consultarlos posteriormente. Por ello, se recomienda configurar con precisión la zona horaria de la caja de control para que coincida con la hora actual que se muestra en la esquina superior derecha de la pantalla.
+
+## 1. Conexión de la tablet con la caja de control
+
+## 2. Vaya a Set-up > Log/Utility
+
+## 3. Comprobación de la zona horaria de la caja de control
+
+Compruebe la zona horaria de la caja de control. (Afecta a la correcta denominación de los archivos de registro y al mantenimiento posterior del robot)
+
+[Figura]
+
+## 4. Vaya a System > Configuration
+
+## 5. Ajuste la zona horaria de la caja de control a la suya.
+
+[Figura]
+
+## 6. Pulse el botón Save.
+
+## 7. Reinicie la caja de control.
+
+## 8. En Set-up > Log/Utility puede comprobar que la zona horaria de los datos de registro coincide con la que ha configurado en la caja de control.
+
+[Figura]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function
+10.16 Funciones especiales de las E/S digitales de la caja de control
+
+# Funciones especiales de las E/S digitales de la caja de control v221004
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition
+10.16.1 Definición de las funciones de entrada digital de la caja de control
+
+# Definición de las funciones de entrada digital de la caja de control
+
+Los puertos de entrada (Din 0 a Din 15) de la caja de control pueden configurarse con las siguientes funciones especiales (R = flanco ascendente, F = flanco descendente, H = estado High).
+
+PRECAUCIÓN
+
+- Antes de utilizar las entradas digitales, asegúrese de conocer bien las características eléctricas de los puertos de entrada digital indicadas por el fabricante.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/basic_program_and_robot_control
+Control básico del programa y del robot
+
+# Control básico del programa y del robot
+
+## 10.16.1.1 R=Start Program (Once)
+
+En reposo: ejecuta una vez el programa cargado actualmente.
+
+En pausa: reanuda el programa.
+
+(flanco ascendente)
+
+## 10.16.1.2 R=Stop Program
+
+Detiene los movimientos y los programas en ejecución.
+
+(flanco ascendente)
+
+## 10.16.1.3 R=Pause Program
+
+Pone en pausa el programa en ejecución.
+
+(flanco ascendente)
+
+## 10.16.1.4 R=FreeDriveOn / F=Off
+
+R=Utiliza el modo de guiado manual.
+
+F=No utiliza el modo de guiado manual.
+
+## 10.16.1.5 R=Speed 100% / F=0%
+
+R=Ajusta la barra de velocidad al 100%.
+
+F=Ajusta la barra de velocidad al 0%.
+
+## 10.16.1.6 R=Real mode / F=simulation
+
+R=Cambia al modo Real Robot.
+
+F=Cambia al modo Simulation.
+
+## 10.16.1.7 R=Initialize Robot
+
+Activa el brazo robótico (servo ON) y cambia al modo Real Robot.
+
+(flanco ascendente)
+
+## 10.16.1.8 H=Temporary Collision off
+
+Desactiva la detección de colisiones externas.
+
+(estado High)
+
+## 10.16.1.9 H=Auto-Initialize Key
+
+Puerto de la llave para utilizar la configuración 'Automatic Activation with Key'.
+
+(estado High)
+
+## 10.16.1.10 R=Resume from Out Coll. Stop
+
+Libera la parada debida a la detección de una colisión externa.
+
+(flanco ascendente)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/program_start_and_resume
+Ejecución y reanudación del programa
+
+# Ejecución y reanudación del programa
+
+## 10.16.1.11 R=Point Add
+
+Añade la posición actual del brazo robótico como un punto dentro de la función Move.
+
+(flanco ascendente)
+
+## 10.16.1.12 R=Start Program (Repeat)
+
+En reposo: inicia la ejecución repetida del programa cargado actualmente.
+
+En pausa: reanuda el programa.
+
+(flanco ascendente)
+
+## 10.16.1.13 R=Approach to Begin
+
+Se mueve a la posición inicial (Home-pos) definida en el programa cargado actualmente.
+
+(flanco ascendente)
+
+## 10.16.1.14 R=Program Resume
+
+Reanuda el programa en pausa.
+
+(flanco ascendente)
+
+## 10.16.1.15 H=Quick Freedrive Change
+
+Función que activa el bloqueo de los servos al salir del modo de guiado manual.
+
+(estado High)
+
+## 10.16.1.16 R=Pause / F=Resume Program
+
+R=Pone en pausa el programa.
+
+F=Reanuda el programa.
+
+## 10.16.1.17 F=Pause / R=Resume Program
+
+F=Pone en pausa el programa.
+
+R=Reanuda el programa.
+
+## 10.16.1.18 H=Speed 100% / F=0%
+
+H=Ajusta la barra de velocidad al 100%.
+
+F=Ajusta la barra de velocidad al 0%.
+
+## 10.16.1.19 R=Load Default Program
+
+Carga el programa configurado como programa predeterminado.
+
+(flanco ascendente)
+
+## 10.16.1.20 F=Robot Arm Power Down
+
+Desconecta la alimentación de CC aplicada al brazo robótico.
+
+(flanco descendente)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/touch_sensing_arc_and_start_block
+Touch Sensing, arco y bloqueo de inicio
+
+# Touch Sensing, arco y bloqueo de inicio
+
+## 10.16.1.21 R=Touch Sensing
+
+Al utilizar la función Touch Sensing, este es el puerto al que se conecta la línea de salida de la señal de touch sensing de la soldadora.
+
+(flanco ascendente)
+
+## 10.16.1.22 F=Touch Sensing
+
+Al utilizar la función Touch Sensing, este es el puerto al que se conecta la línea de salida de la señal de touch sensing de la soldadora.
+
+(flanco descendente)
+
+## 10.16.1.23 H=No Arc
+
+Cuando la señal está activada (estado High), activa la función No-Arc.
+
+(estado High)
+
+## 10.16.1.24 H=Program Start Block
+
+Mientras la señal está en estado High, no se puede iniciar el programa.
+
+(estado High)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/external_joint_jog
+Jog de los ejes externos
+
+# Jog de los ejes externos
+
+## 10.16.1.25 R=Ext.Joint 0 Plus / F=stop
+
+R=El eje adicional 0 se mueve en la dirección (+) / F=parada
+
+## 10.16.1.26 R=Ext.Joint 0 Minus / F=stop
+
+R=El eje adicional 0 se mueve en la dirección (-) / F=parada
+
+## 10.16.1.27 R=Ext.Joint 1 Plus / F=stop
+
+R=El eje adicional 1 se mueve en la dirección (+) / F=parada
+
+## 10.16.1.28 R=Ext.Joint 1 Minus / F=stop
+
+R=El eje adicional 1 se mueve en la dirección (-) / F=parada
+
+## 10.16.1.29 R=Ext.Joint 2 Plus / F=stop
+
+R=El eje adicional 2 se mueve en la dirección (+) / F=parada
+
+## 10.16.1.30 R=Ext.Joint 2 Minus / F=stop
+
+R=El eje adicional 2 se mueve en la dirección (-) / F=parada
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/safety_speed_user_coordinate_and_program_start
+Velocidad segura, sistema de coordenadas e inicio del programa
+
+# Velocidad segura, sistema de coordenadas e inicio del programa
+
+## 10.16.1.31 H=Safety Speed
+
+Cambia la velocidad de movimiento del brazo robótico al rango de velocidad segura.
+
+(estado High)
+
+## 10.16.1.32 F=User Coord 0 ← TCP frame
+
+Cambia el valor de User Coordinate 0 por la posición y rotación actuales del sistema de coordenadas del TCP del brazo robótico.
+
+(flanco descendente)
+
+## 10.16.1.33 F=User Coord 1 ← TCP frame
+
+Cambia el valor de User Coordinate 1 por la posición y rotación actuales del sistema de coordenadas del TCP del brazo robótico.
+
+(flanco descendente)
+
+## 10.16.1.34 F=User Coord 2 ← TCP frame
+
+Cambia el valor de User Coordinate 2 por la posición y rotación actuales del sistema de coordenadas del TCP del brazo robótico.
+
+(flanco descendente)
+
+## 10.16.1.35 F=Load & Run Program Table
+
+Carga y ejecuta el programa asignado en Program Table al número del puerto de entrada correspondiente.
+
+(flanco descendente)
+
+## 10.16.1.36 R=Start Prog. (Once) / F=Stop Prog.
+
+R=Ejecuta una vez el programa cargado / F=Detiene el programa
+
+## 10.16.1.37 R=Start Prog. (Repeat) / F=Stop Prog.
+
+R=Ejecuta repetidamente el programa cargado / F=Detiene el programa
+
+## 10.16.1.38 F=Change Global Pinpoint #’s Pos
+
+Guarda el punto actual del brazo robótico como Global Pin-Point.
+
+(flanco descendente)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/external_joint_slow_jog
+Jog lento de los ejes externos
+
+# Jog lento de los ejes externos
+
+## 10.16.1.39 R=EXT.Joint 0 Slow Plus / F=stop
+
+R=El eje adicional 0 se mueve lentamente en la dirección (+) / F=parada
+
+## 10.16.1.40 R=EXT.Joint 0 Slow Minus / F=stop
+
+R=El eje adicional 0 se mueve lentamente en la dirección (-) / F=parada
+
+## 10.16.1.41 R=EXT.Joint 1 Slow Plus / F=stop
+
+R=El eje adicional 1 se mueve lentamente en la dirección (+) / F=parada
+
+## 10.16.1.42 R=EXT.Joint 1 Slow Minus / F=stop
+
+R=El eje adicional 1 se mueve lentamente en la dirección (-) / F=parada
+
+## 10.16.1.43 R=EXT.Joint 2 Slow Plus / F=stop
+
+R=El eje adicional 2 se mueve lentamente en la dirección (+) / F=parada
+
+## 10.16.1.44 R=EXT.Joint 2 Slow Minus / F=stop
+
+R=El eje adicional 2 se mueve lentamente en la dirección (-) / F=parada
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/sos_reset_point_and_speed
+Restablecimiento de SOS, puntos y velocidad
+
+# Restablecimiento de SOS, puntos y velocidad
+
+## 10.16.1.45 R=Reset SOS
+
+Inicializa (restablece) el estado SOS.
+
+(flanco ascendente)
+
+## 10.16.1.46 F=Reset SOS
+
+Inicializa (restablece) el estado SOS.
+
+(flanco descendente)
+
+## 10.16.1.47 R=Delete Point
+
+Elimina el punto enseñado.
+
+(flanco ascendente)
+
+## 10.16.1.48 R=Add ARC-On
+
+Añade la función Arc-On.
+
+## 10.16.1.49 R=Add ARC-Off
+
+Añade la función Arc-Off.
+
+## 10.16.1.50 H=Speed 75% / L=0%
+
+H = velocidad 75% / L = velocidad 0%
+
+## 10.16.1.51 H=Speed 50% / L=0%
+
+H = velocidad 50% / L = velocidad 0%
+
+## 10.16.1.52 H=Speed 25% / L=0%
+
+H = velocidad 25% / L = velocidad 0%
+
+## 10.16.1.53 H=Speed 10% / L=0%
+
+H = velocidad 10% / L = velocidad 0%

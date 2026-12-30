@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/manual/en/appendix/d-1/8-1.png",n="/rb_cobot_docs/manual/en/appendix/d-1/8-2.png",a="/rb_cobot_docs/manual/en/appendix/d-1/8-3.png",p="/rb_cobot_docs/manual/en/appendix/d-1/8-4.png";export{o as _,n as a,a as b,p as c};

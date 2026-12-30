@@ -1,0 +1,817 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/user_coordinate_shift
+8.8.18 User Coordinate Shift
+
+# User Coordinate Shift
+
+[Figure]
+
+This function is to move the origin of user coordinate system temporarily.
+
+can set the user coordinate system number and shift distance you want to shift and choose which coordinate system to shift the shift distance.
+
+Example 2018
+
+## 1. Try it: Shift the origin of a user coordinate system
+
+There are two ways to shift a user coordinate system. Try each in turn: shifting it temporarily, only while the program runs, and changing it permanently by entering values in Setup.
+
+**Features used:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 1.1 Shift temporarily: User Coordinate Shift
+
+[Figure: User Coordinate Shift (temporary) screen]
+
+This function temporarily shifts the origin of a user coordinate system.
+
+1. Select the number of the user coordinate system to shift.
+2. Select the coordinate system that the shift distance is based on.
+3. Set the shift distance.
+
+[Figure: User Coordinate Shift (temporary) screen]
+
+In the program on the left of the picture above, "my_project_250917", the first and second Move L use the same point. However, after passing the red box (User Coordinate Shift), User Coordinate 0 of the second Move L is shifted by +100 along the Z axis of the Base coordinate system.
+
+[Figure: Video]
+
+### 1.2 Shift permanently: enter coordinate values
+
+[Figure: User Coordinate Shift (permanent) screen]
+
+This function lets you enter the values of a user coordinate system directly.
+
+In other words, you can specify the values you want without teaching the user coordinate system.
+
+For example, to move the existing User Coordinate 0 only along the Y axis, enter the Y offset you want.
+
+You can find this function in Set-up › Inbox/Frame › User Coordinate.
+
+[Figure: User Coordinate Shift (permanent) screen]
+
+1. Select Method 2.
+2. Select the user coordinate system to change.
+3. Enter the values to set for the user coordinate system.
+
+With these steps, you can enter the coordinate values directly without teaching the user coordinate system.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/after_collision_detect
+8.8.19 After Collision Detect
+
+# After Collision Detect
+
+[Figure]
+
+The program flow can be selected after external collision detection. Our default setting is to pause the program after detecting an external collision.
+
+After detecting a collision, a collision detection alert pops up and the program and threads are paused. If you want to terminate the program after collision detection, you can use this function to select the option as Program Stop state.
+
+- Program Pause State : Program flow is paused after external collision detection.
+- Program Stop State : Program flow stops after external collision detection.
+
+## 1. Details
+
+### 1.1 Collision detection protection mode (Action after Collision)
+
+This function sets how the robot stops when a collision is detected.
+
+Depending on the environment, you can set the robot to **stop immediately** when a collision occurs, to move a certain distance in the **opposite direction** of the collision and then stop, or to **switch to direct teaching mode**.
+
+- **Settings path**: Set-up → Cobot → Action after Collision
+- **Types**: General Stop, Evasion Stop, Free Drive Stop
+
+### 1.2 Guide to selecting the protection mode
+
+| Mode | Feature | Recommended environment |
+|---|---|---|
+| General Stop | Stops immediately | General automation work |
+| Evasion Stop | Moves in the opposite direction, then stops | When the space is not narrow and the interference must be cleared after a collision |
+| Free Drive Stop | Switches to Free Drive | When a worker must adjust the position directly |
+
+### 1.3 Three ways to stop after a collision
+
+Select how the robot behaves after it detects an external collision. There are three options.
+
+1. **General Stop**: The robot pauses when a collision is detected.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: After detecting a collision, the robot moves in the direction that reduces the external force.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: After detecting a collision, the robot arm switches to Free drive mode for a certain time to soften the impact.
+
+#### General Stop
+
+The robot pauses when a collision is detected.
+
+[Figure: Stop position and setting of General Stop]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+After detecting a collision, the robot moves in the direction that reduces the external force.
+
+[Figure: Stop point and settings of Evasion Stop]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+When a collision is detected, the robot arm switches to Free drive mode for a certain time to soften the impact.
+
+[Figure: Motion of Free Drive Stop]
+
+[Figure: Settings of Free Drive Stop]
+
+If the weight is not set, the robot is likely to drop in the direction of gravity, so be sure to set the weight.
+
+Example 5016
+
+## 2. Try it: Check the robot's reaction in each protection mode
+
+**Features used:** Set-up › Cobot
+
+Change Action after Collision on the Cobot screen of Set-up and check how the robot stops when it collides.
+
+### 2.1 General Stop
+
+When a collision is detected, the robot stops at its current position.
+
+- The most basic protection method
+
+[Figure: Video]
+
+### 2.2 Evasion Stop
+
+When a collision is detected, the robot moves a certain distance in the direction **opposite** to the collision, then stops.
+
+- Smallest: Evades the least
+- Small: Evades a little
+- Normal: Default evasion
+- Big: Evades a lot
+- Biggest: Evades the most
+
+※ The larger the evasion distance, the farther the robot moves from the collision point before it stops.
+
+[Figure: Video]
+
+### 2.3 Free Drive Stop
+
+When a collision is detected, the robot switches to direct teaching mode after a certain time.
+
+In direct teaching mode, a worker can move the robot by hand to change its position.
+
+- Free Drive Stop (0.8 sec)
+- Free Drive Stop (1.6 sec)
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+Example 1017
+
+## 3. Try it: Change how the robot stops after a collision
+
+You can select one of the three methods above in two places, Setup and the program. Setup sets the default, and the program changes it only while the program is running.
+
+### 3.1 Set it in Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figure: Action after Collision setting in Setup]
+
+### 3.2 Set it in a program
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figure: Collision Stop Mode settings window of Set]
+
+[TIP]
+When the program ends, the default setting is restored.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/disable_box_d_out
+8.8.20 Disable Box D.out
+
+# Disable Box D.out
+
+[Figure]
+
+This function temporarily disables the digital output of the control box. Even if the digital output command inserted in the program is not erased, this set command can be used to ignore the digital output command in a specific section.
+
+It can be used for development testing, etc., and by selecting an option, the output can be deactivated/activated according to the program section.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/xyz_projection
+8.8.21 Move L type XYZ Projection
+
+# Move L type XYZ Projection
+
+[Figure]
+
+This is a function to fix the target position coordinate value of L series movement (eg Move L. Move PB, Circle etc). If you select the value to be fixed and the reference coordinate system, the position coordinate value of the target point or set point is fixed to the value of the selected axis of the selected coordinate system.
+
+For example, if the base coordinate system (Global) is selected as the coordinate system and Z Projection 100mm is selected/written, the Z height of all moving target values/set coordinate values is applied collectively as 100mm.
+
+This function is also a set function, which can be activated/deactivated for each section of the program. If you want to disable it, select None in the coordinate system.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/orientation_align
+8.8.22 Move L type Orientation Align
+
+# Move L type Orientation Align
+
+[Figure]
+
+This function is to fix the target rotation coordinate value of L series movement (eg Move L. Move PB, Circle etc). Fix the rotation of L series motions with the rotation value of the selected Point.
+
+As a sub-function of the Set function, this function can be turned on or off depending on the program section. This function can be used when you want to uniformly rotate the TCP rotation at a time.
+
+## 1. Details
+
+### 1.1 How to set it up
+
+[Figure: Features screen]
+
+1. Go to Make › Setting.
+2. Select Orientation Alignment.
+3. Select the axis of the TCP (X, Y, Z).
+4. Select the coordinate system (Global, User 0~2, User Input).
+5. Select the target axis (±X, ±Y, ±Z).
+6. Click the Alignment button.
+The selected TCP axis is aligned with the target axis. The robot actually moves during this process, so **the program must be in Real Robot Mode.**
+
+Example 3007
+
+## 2. Try it: Align the tool direction with a target axis
+
+Set it up in the order above, press the Alignment button, and check how the robot moves to align the tool direction.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_align).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/user_coordinate_config
+8.8.23 User Coordinate Config
+
+# User Coordinate Config
+
+[Figure]
+
+This function allows you to temporarily change the user coordinate system settings. By selecting three points in the middle of the program flow, the user coordinate system setting can be arbitrarily changed in the middle of the program.
+
+Because it is a sub-function of Set, the user coordinate system setting returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/xyz_shift
+8.8.24 XYZ Shift
+
+# XYZ Shift
+
+[Figure]
+
+This function allows you to temporarily shift the target point. User can select a base/tool/user coordinate Config and enter shift values from the target point.
+
+At this time, select whether to apply this shift only to L type or to both L type and J type. Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/xyz_shift2
+8.8.25 XYZ Shift2
+
+# XYZ Shift2
+
+[Figure]
+
+This function allows you to temporarily shift the target point. User can select a base/tool/user coordinate Config and enter shift values from the target point.
+
+At this point, this shift is only applicable to L series operation, and both the XYZ position value and the rotation value can be entered. Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/vibration_sensor
+8.8.26 Vibration sensor On/Off
+
+# Vibration sensor On/Off
+
+[Figure]
+
+This function allows you to temporarily exclude collision detection by vibration during collision detection. Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/digital_input_simulation
+8.8.27 Digital Input Simulation
+
+# Digital Input Simulation
+
+[Figure]
+
+This function allows you to simulate Digital input signal. Create the desired input by setting the state of the port to which you want to input.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/program_flow_control
+8.8.28 Program Flow Control
+
+# Program Flow Control
+
+[Figure]
+
+This function allows you to pause and restart without using alarms and I/O when a program is running.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/high_acceleration_mode
+8.8.29 High Acceleration Mode
+
+# High Acceleration Mode
+
+[Figure]
+
+High acceleration mode reduces the time the robot's operating speed reaches the desired operating speed through changes in the reduction/acceleration profile.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/motion_time_constraints
+8.8.30 Motion Time Constraints
+
+# Motion Time Constraints
+
+[Figure]
+
+Motion Time Constraint is a function that constrains the time taken to move a point to point by the time entered.
+
+At this time, it is possible to increase time but not to reduce it. Time must be a value greater than or equal to zero.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/high_sensitivity_coll_detect
+8.8.31 High Sensitivity Coll.Detect
+
+# High Sensitivity Coll.Detect
+
+[Figure]
+
+High sensitivity Coll.Detect allows the detection of collision to be 30% more sensitive than the existing sensitivity.
+
+In Setup, the sensitivity that made collision detection the most sensitive is also 30% more sensitive than 0%.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/micro_offset_value
+8.8.32 Micro offset value
+
+# Micro offset value
+
+[Figure]
+
+User can give a slight offset based on the desired coordinate system. This function enables temporary offset settings of up to 20mm.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/user_coordinate_shift_6d
+8.8.33 User Coordinate Shift 6D
+
+# User Coordinate Shift 6D
+
+[Figure]
+
+The user can temporarily shift the user coordinate. This function allows the user to temporarily change the position, rotation of the user's coordinate.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+## 1. Details
+
+### 1.1 Features of Shift 6D
+
+- The **User Coordinate Shift 6D** function **temporarily changes** the position and orientation of an existing user coordinate system while the program is running.
+- You can change the X, Y and Z position and the Rx, Ry and Rz rotation of the user coordinate system relative to the reference coordinate system you select.
+- The shift value applies only while the program is running. When the program ends, the user coordinate system is **restored** to its saved values.
+
+[Figure: User Coordinate 0 shifted along the Z axis]
+
+Example) Shift User Coordinate 0 by **50 mm along the Z axis** of the Base coordinate system.
+
+### 1.2 How to set Shift 6D
+
+**Features used:** set-User Coordinate Shift 6D
+
+[Figure: Set icon]
+
+Click the [Set] icon on the [Make] page.
+
+Select [User Coordinate Shift 6D] as the type.
+
+[Figure: Items 1 to 3 in the User Coordinate Shift 6D window]
+
+1. Select the user coordinate system to shift while the program is running.
+2. Select the reference coordinate system for the shift.
+3. Enter the shift values you want, then press the [Set] button to apply them.
+
+Example 2024
+
+## 2. Try it: Shift -100 mm along Z and draw the same square
+
+When you shift the user coordinate system with the settings above, you can repeat the same motion at another position without teaching the points again. Check this with one square path.
+
+### 2.1 Create the program
+
+Create a square path relative to User Coordinate 0.
+
+Then copy and paste the same Move L commands and apply **User Coordinate Shift 6D**. A square of the same size is drawn at a position **shifted by -100 mm along the Z axis** of the user coordinate system.
+
+[Figure: Program with the square path (left) and the Shift 6D window with -100 entered in ΔZ (right)]
+
+### 2.2 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/user_coordinate_auto_alignment
+8.8.34 User Coordinate Auto Alignment
+
+# User Coordinate Auto Alignment
+
+[Figure]
+
+This function allows the user to change the user coordinate to the last TCP frame. It is also possible to return to the default user coordinate.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+## 1. Details
+
+### 1.1 How to set Auto Alignment
+
+[Figure: Features screen]
+
+1. Go to Make › Setting.
+2. Select User Coordinate Auto Alignment.
+3. Select the coordinate system to set.
+4. Click Activate.
+
+[Figure: Features screen]
+
+5. Click the button below. The selected user coordinate system then changes to match the current TCP frame.
+
+Example 3010
+
+## 2. Try it: Change the user coordinate system to match the TCP
+
+Run the program you set up in the steps above and check that the selected user coordinate system changes to match the current TCP.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_user_coord_auto_alignment).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/timer_setting
+8.8.35 Timer Setting
+
+# Timer Setting
+
+[Figure]
+
+User can select the timer their want to use and set the initial value of the timer. The timer starts from the initial value set by the user.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+## 1. Details
+
+### 1.1 How to use timer variables
+
+Timer variables are predefined by the manufacturer, and their names have the form SD_TIMER_#.
+
+[Figure: Timer Setting window of Set]
+
+There are 10 timer variables in total, from SD_TIMER_0 to SD_TIMER_9.
+
+Each timer variable increases automatically as time passes.
+
+You can initialize (reset) each timer to the value you want with [Timer Setting], a sub-function of [Set].
+
+Example 1010
+
+## 2. Try it: Show an alarm after 5 seconds
+
+Use the timer variable above as a Wait condition.
+
+### 2.1 Create the program
+
+This example shows an alarm when digital input signal 1 comes in or when Timer 3 exceeds 5 seconds.
+
+[Figure: Program that uses timer initialization and a Wait condition, and the Timer Setting window]
+
+Initializes (resets) the 'Timer 3' value to 0 seconds.
+
+### 2.2 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/no_arc_move_speed
+8.8.36 No-Arc Move speed
+
+# No-Arc Move speed
+
+[Figure]
+
+Set the move speed of the robot in the no-arc state where welding is not performed.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/manual_user_coordinate_6d
+8.8.37 Manual User Coordinate 6D
+
+# Manual User Coordinate 6D
+
+[Figure]
+
+You can change the user coordinate system during program execution.
+If you choose temporary change mode, the specified user coordinate system will only be applied when the program is running. If you choose permanent change mode, the value will be applied permanently.
+
+As shown in the image below, the current user coordinate system (No. 0) is set with X and Z values of 400mm in Setup-Coordinate.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+[Figure]
+
+At this point, the manual user coordinate system 6D is set as shown below, and the program is executed.
+
+[Figure]
+
+The change can be confirmed as shown below.
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/jacobian_based_speed_control
+8.8.38 Jacobian based Speed Control
+
+# Jacobian based Speed Control
+
+[Figure]
+
+This feature allows you to turn on or off an algorithm that automatically adjusts the speed when the robot approaches an undesirable posture or configuration.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/external_f_t_sensor_signal
+8.8.39 External F/T sensor signal
+
+# External F/T sensor signal
+
+[Figure]
+
+This function resets the external F/T sensor signal to 0 (N).
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/joint_to_point
+8.8.40 Joint ⇒ Point
+
+# Joint ⇒ Point
+
+[Figure]
+
+This function allows you to assign the coordinate values corresponding to a joint variable to a point variable.
+
+You can use a previously declared joint variable or pin joint and assign it to the joint name, and use a point variable or pin point for the point name.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/point_to_joint
+8.8.41 Point ⇒ Joint
+
+# Point ⇒ Joint
+
+[Figure]
+
+This function allows you to assign the joint angle corresponding to a point variable to a joint variable.
+
+You can use a previously declared point variable or pin point for the point name and a joint variable or pin joint for the joint name.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/tcp_linear_speed_limit
+8.8.42 TCP Linear Speed Limit
+
+# TCP Linear Speed Limit
+
+[Figure]
+
+This function allows you to limit the linear speed of the robot's TCP.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/force_control_displacement_limit
+8.8.43 Force Control Displacement Limit
+
+# Force Control Displacement Limit
+
+[Figure]
+
+When using force control, the robot moves in a certain direction to measure the force with the sensor. This function limits the displacement during such movement.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/motion_break
+8.8.44 Motion Break
+
+# Motion Break
+
+[Figure]
+
+This function is similar to the "Finish At" function but can be used in cases where communication is received from a thread that is not supported by the "Finish At" function to set conditions.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/vibrating_motion
+8.8.45 Vibrating Motion
+
+# Vibrating Motion
+
+[Figure]
+
+By setting an axis and specifying amplitude and frequency phase, this function makes the robot vibrate in the specified axis direction.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/move_l_deadzone_avoidance
+8.8.46 Move L Deadzone Avoidance
+
+# Move L Deadzone Avoidance
+
+[Figure]
+
+This feature enables the robot to avoid a deadzone with a diameter of 15cm from the center of the robot arm. If the robot arm approaches the deadzone, it will move to avoid it.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/axis_aligned_posture_calculation
+8.8.47 Axis Aligned Posture Calculation
+
+# Axis Aligned Posture Calculation
+
+[Figure]
+
+This function aligns the posture in the direction of the specified axis based on the point variable you designate.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/position_control_signal_smoothing
+8.8.48 Position Control Signal Smoothing
+
+# Position Control Signal Smoothing
+
+[Figure]
+
+This function applies a low-pass filter to the position control signal outputted to the robot's servo motor.
+
+Increasing the filter value can make the movement smoother, though it may deviate slightly from the original trajectory.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/disable_control_box_designated_input
+8.8.49 Disable Control Box Designated Input
+
+# Disable Control Box Designated Input
+
+[Figure]
+
+This function enables or disables special functions assigned to digital inputs on the control box under the I/O-1 section of the Setup.
+
+Because it is a sub-function of Set, it returns to the default value when the program ends.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/robot_self_vibration
+8.8.50 Robot Self Vibration
+
+# Robot Self Vibration
+
+[Figure]
+
+Robot self-vibration implements a motion where the robot vibrates according to the specified time, frequency, and vibration intensity settings.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/pfl_mode
+8.8.51 PFL Mode
+
+# PFL Mode
+
+[Figure]
+
+PFL (Power and Force Limit) Mode uses the robot's motion data and tool information to simulate the collision risk at various positions.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/gravity_compensation_mode_current_control
+8.8.52 Gravity Compensation Mode (Current Control)
+
+# Gravity Compensation Mode (Current Control)
+
+[Figure]
+
+Enabling Gravity Compensation Mode (current control) switches the robot to direct teaching mode.
+
+In this mode, the robot generates force in the direction necessary to compensate for gravity according to the amount of force set during direct teaching.
+
+Example 3015
+
+## 1. Try it: Move two robots together by teleoperation
+
+**Features used:** Make › Set › Tele-operation, Gravity Compensation
+
+Gravity compensation mode is used for teleoperation (Tele-operation). The robot that a worker moves by hand is the Master, and the robot that follows its motion is the Slave. When gravity compensation mode is on in the Master robot, you can move it lightly by hand.
+
+### 1.1 Tele-operation setup
+
+Before running the Tele-operation function, you must align the **Master robot and the Slave robot** to the same posture.
+
+[Figure: RB1 Master robot (left) and RB20 Slave robot (right) in exactly the same posture]
+
+WARNING
+
+If you run Tele-operation while the initial postures of the two robots differ, the Slave robot may make an abnormally sudden motion, which may cause safety hazards such as a collision.
+
+1. Connect the control boxes of the two robots with a LAN cable.
+
+[Figure: LAN cable on the floor (left) and the LAN ports of the two control boxes (center, right)]
+
+2. Set the IP addresses of the control boxes in the same network range.
+Ex) Control box 1 (Master) : 10.0.2.7 / Control box 2 (Slave) : 10.0.2.8
+
+### 1.2 Programs of the two robots
+
+[Figure: Teleoperation_ex program run on the Master robot]
+
+This is the program screen of the Master robot. The program settings are run only on the Master robot.
+
+[Figure: Joint impedance control program run on the Slave robot]
+
+This is the program screen of the Slave robot. On the Slave robot, only the joint impedance control function is enabled.
+
+### 1.3 Set up the Master robot
+
+**① Connect to the Slave control box**
+
+Connect to the **Slave** control box through socket communication to use the Tele-operation function.
+
+[Figure: Settings that connect to the IP address of the Slave control box with Socket Open]
+
+**② Switch to Real Robot mode**
+
+Switch the operation mode of the Slave robot from Simulation mode to Real Robot mode.
+
+[Figure: Settings that send pgmode real with Socket Send String]
+
+**③ Turn on the Tele-operation function**
+
+Enter the IP of the Slave robot, then enable the Tele-operation function.
+
+[Figure: Screen for setting On/Off, IP, Data Frequency and other items of Tele-operation Control]
+
+- **Data Frequency(Hz)**: Sets how many times per second position data is sent to the Slave robot.
+- **Speed Gain**: Sets the speed of position synchronization between the Master robot and the Slave robot.
+- **Filtering**: Decides how much of the signal noise that may occur during motion is removed, so that the robot moves more stably and smoothly. The smaller the Low pass Filter value, the smoother the motion.
+- **Torque Reflection**: Sets, as a parameter value, whether the reaction force is passed to the Master robot when an external force or collision occurs on the Slave robot.
+
+**④ Lower the speed of the Slave robot**
+
+Set the speed control bar of the Slave robot to a low value so that it moves slowly to the current posture of the Master robot.
+
+[Figure: Settings that send set_speed_bar(0.2) with Socket Send String]
+
+**⑤ Turn on gravity compensation mode**
+
+Enable gravity compensation mode (current control) of the Master robot.
+
+This function automatically compensates for the gravity torque caused by the robot's own weight, and keeps the robot stable so that it does not sag or fall.
+
+[Figure: Screen for setting Gravity Compensation Mode (Current Control)]
+
+- **Additional Force**: Sets whether to apply forces added from outside.
+- **Execution time**: Selects whether to run the command immediately or with the direct teaching button.
+
+### 1.4 Set up the Slave robot
+
+Enable joint impedance control on the Slave robot.
+
+This function applies an elastic element (spring characteristic) to each joint, so that the joint responds elastically when an external force is applied.
+
+[Figure: Stiffness and Torque Limitation settings for each joint in Joint Impedance Control]
+
+- **Stiffness**: If you lower the stiffness, the robot moves easily when an external force is applied. If you raise it, the external force causes almost no displacement.
+- **Torque Limitation**: The size of the torque that tries to return a joint to its original position when an external force pushes it. This parameter sets, in percent, how much external force each joint can withstand (allowable torque level).
+
+Set the stiffness and torque limitation values appropriately for the characteristics of the robot model. The values in this example are for the RB20-1900 model.
+
+### 1.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).

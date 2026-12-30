@@ -1,0 +1,38 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/device_icevan_items/variable_description
+
+# Beschreibung der Variablen
+
+[WARNUNG]
+
+- In der folgenden Tabelle sind die Informationen im gelben Bereich diejenigen, die von Icevan (Eismaschine) übertragen werden.
+- Die Variablen im gelben Bereich enthalten die Informationen, die Icevan über die Kommunikation an die Rainbow-Steuerbox überträgt.
+:::
+
+| Variablenname | Beschreibung | Siehe Icevan-Handbuch |
+| ICE_INFO_CONNECTED | Kommunikation mit Icevan aktiv oder nicht |  |
+| ICE_INFO_REQUESTING | *Nur für RB-Entwickler |  |
+| ICE_INFO_USING | *Nur für RB-Entwickler |  |
+| ICE_INFO_VECSIZE | *Nur für RB-Entwickler |  |
+| ICE_INFO_MODE_COMM | 1: Kommunikationsmodus / 0: Normalmodus | Kap. 1 |
+| ICE_INFO_MODE_CUP | 1: Entfernen des Bechers ignorieren / 0: Eisausgabe stoppen, wenn der Becher entfernt wird | Kap. 1 |
+| ICE_INFO_TIME_ICE | Zeit der letzten Eisausgabe |  |
+| ICE_INFO_TIME_WATER | Zeit der letzten Wasserausgabe |  |
+| ICE_INFO_AMBI_LOW | Untergrenze der eingestellten Umgebungstemperatur | Kap. 4 |
+| ICE_INFO_AMBI_HIGH | Obergrenze der eingestellten Umgebungstemperatur | Kap. 4 |
+| ICE_INFO_TEMP_AMBI | Temperatur: Umgebung | Kap. 5 |
+| ICE_INFO_TEMP_EVAPO | Temperatur: Verdampfer | Kap. 5-1 |
+| ICE_INFO_TEMP_CONDEN | Temperatur: Verflüssiger | Kap. 5-1 |
+| ICE_STATE_LAST_ICE_NO | Wenn bei der vorherigen Eisausgabe kein Eis erkannt wurde | Handbuch: ignorieren |
+| ICE_STATE_LAST_ICE_YES | Wenn bei der vorherigen Eisausgabe Eis erkannt wurde | Handbuch: ignorieren |
+| ICE_STATE_COMP_WORK | Kompressor arbeitet oder nicht (1=arbeitet) | Seite 3, obere Tabelle |
+| ICE_STATE_MOTOR_WORK | Getriebemotor arbeitet oder nicht (1=arbeitet) | Seite 3, obere Tabelle |
+| ICE_STATE_OUT_SOL | Erkennung des Magnetventils der Eisausgabe (1=erkannt) | Seite 3, obere Tabelle |
+| ICE_STATE_CUP_LEVEL | Erkennung des Becherhebels (1=erkannt) | Seite 3, obere Tabelle |
+| ICE_STATE_COMM_MODE | 1 im Kommunikationsmodus | Seite 3, obere Tabelle |
+| ICE_STATE_FULL_ICE | Signal Eis voll (1 = Eis voll) | Seite 3, obere Tabelle |
+| ICE_STATE_ERR_1 | *Nur für RB-Entwickler |  |
+| ICE_STATE_ERR_2 | *Nur für RB-Entwickler |  |
+| ICE_STATE_ERR_3 | *Nur für RB-Entwickler |  |
+| ICE_STATE_ERR_4 | *Nur für RB-Entwickler |  |
+| ICE_STATE_ERR_CODE | Fehlercode (0 = normal) | Seite 3, untere Tabelle |
+| ICE_STATE_RD | 1=Bereit zur Eisausgabe / 0=Eisausgabe beendet oder Zeitüberschreitung | Seite 3, mittlere Tabelle |

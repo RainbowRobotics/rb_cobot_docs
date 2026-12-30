@@ -1,0 +1,228 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/point_calculation
+
+# Cálculo de puntos
+
+## 12.5.17 v = point_dist(P, P)
+
+Calcula la distancia entre dos puntos.
+
+- Entrada:
+
+Dos variables de tipo Point.
+
+P: punto 1
+
+P: punto 2
+
+- Devuelve:
+
+v: devuelve un único número (distancia).
+
+Ejemplo:
+
+```
+point my_ptr1 = {100, 200, 300, 0, 0, 0}
+point my_ptr2 = {100, 200, 200, 0, 0, 0}
+
+var my_result = point_dist(my_ptr1, my_ptr2)   # my_result= 100
+```
+
+## 12.5.18 P = point_add(P, P)
+
+Calcula la suma de dos puntos.
+
+- Entrada:
+
+Dos variables de tipo Point.
+
+P: punto 1
+
+P: punto 2
+
+- Devuelve:
+
+v: devuelve el punto resultante de la suma de dos puntos.
+
+Ejemplo:
+
+```
+point my_ptr1 = {100, 0, 300, 150, 0, 30}
+point my_ptr2 = {100, 200, 300, 90, 0, 90}
+
+point my_result = point_add(my_ptr1, my_ptr2)
+
+# my_result= {200, 200, 600, -90, -30, -60}
+# x,y,z Distance values are treated as simple arithmetic operations.
+# Rx,Ry,Rz Rotation values are treated as rotation matrix operations.
+```
+
+## 12.5.19 P = point_sub(P, P)
+
+Calcula la resta de dos puntos.
+
+- Entrada:
+
+Dos variables de tipo Point.
+
+P: punto 1
+
+P: punto 2
+
+- Devuelve:
+
+v: devuelve el punto resultante de la resta de dos puntos.
+
+Ejemplo:
+
+```
+point my_ptr1 = {100, 0, 300, 150, 0, 30}
+point my_ptr2 = {100, 200, 300, 90, 0, 90}
+
+point my_result = point_sub(my_ptr1, my_ptr2)
+
+# my_result= {0, -200, 0, 0, 60, -60}
+# x,y,z Distance values are treated as simple arithmetic operations.
+# Rx,Ry,Rz Rotation values are treated as rotation matrix operations.
+```
+
+## 12.5.20 P = point_mid(P, P)
+
+Calcula el punto medio entre dos puntos.
+
+- Entrada:
+
+Dos variables de tipo Point.
+
+P: punto 1
+
+P: punto 2
+
+- Devuelve:
+
+P: devuelve el punto medio entre dos puntos.
+
+Ejemplo:
+
+```
+point my_ptr1 = {100, 0, 300, 150, 0, 30}
+point my_ptr2 = {100, 200, 300, 90, 0, 90}
+
+point my_result = point_mid(my_ptr1, my_ptr2)
+
+# my_result= {100, 100, 300, 120, -8.21, 60}
+# x,y,z Distance values are treated as simple arithmetic operations.
+# Rx,Ry,Rz Rotation values are treated as rotation matrix operations.
+```
+
+## 12.5.21 P = point_interpolate(P, P, v)
+
+Calcula el punto interpolado entre dos puntos.
+
+- Entrada:
+
+Se necesitan dos variables de tipo Point y una variable/número
+
+P: punto 1
+
+P: punto 2
+
+v: factor de ponderación de la interpolación (0 ~ 1)
+
+- Devuelve:
+
+P: devuelve el punto resultante de la interpolación entre dos puntos.
+
+Ejemplo:
+
+```
+point my_ptr1 = {100, 0, 300, 150, 0, 30}
+point my_ptr2 = {100, 200, 300, 90, 0, 90}
+
+point my_result = point_interpolate(my_ptr1, my_ptr2, 0.1)
+
+# my_result= {100, 20, 300, 144.43, -2.86, 35.37}
+# x,y,z Distance values are treated as simple arithmetic operations.
+# Rx,Ry,Rz Rotation values are treated as rotation matrix operations.
+```
+
+## 12.5.22 P = point_trans_g2u(P, v)
+
+Convierte la postura guardada en la variable Point del sistema de coordenadas global (base) al sistema de coordenadas del usuario.
+
+- Entrada:
+
+Una variable de tipo Point y un número.
+
+P: punto
+
+v: número del sistema de coordenadas del usuario **(User coordinate: 0, 1, 2)**
+
+- Devuelve:
+
+P: devuelve las coordenadas del punto convertido.
+
+Ejemplo:
+
+```
+point my_global_p
+point my_local_p = point_trans_g2u(my_global_p, 0)
+```
+
+## 12.5.23 P = point_trans_u2g(P, v)
+
+Convierte la postura guardada en la variable Point del sistema de coordenadas del usuario al sistema de coordenadas global (base).
+
+- Entrada:
+
+Una variable de tipo Point y un número.
+
+P: punto
+
+v: número del sistema de coordenadas del usuario **(User coordinate: 0, 1, 2)**
+
+- Devuelve:
+
+P: devuelve las coordenadas del punto convertido.
+
+Ejemplo:
+
+```
+point my_local_p
+point my_global_p = point_trans_u2g(my_local_p, 0)
+```
+
+## 12.5.24 P = get_tcp_info()
+
+Función que devuelve la información del TCP actual del robot.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+P: devuelve el TCP actual del robot respecto al sistema de coordenadas global. **(unidad: mm y grados)**
+
+Ejemplo:
+
+```
+point my_result = get_tcp_info()   # TCP posture information will be stored in ‘my_result’
+```
+
+## 12.5.25 P = get_tfc_info()
+
+Función que devuelve la información del TFC (centro de la brida de herramienta) actual del robot.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+P: devuelve el TFC actual del robot respecto al sistema de coordenadas global. **(unidad: mm y grados)**
+
+Ejemplo:
+
+```
+point my_result = get_tfc_info()   # TFC posture information will be stored in ‘my_result’
+```

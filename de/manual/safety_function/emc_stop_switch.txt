@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/emc_stop_switch
+
+# Not-Halt-Schalter
+
+Bei den kollaborativen Robotern der RB-Serie kann der Bediener den Roboter im Notfall mit dem Not-Halt-Schalter anhalten.
+
+Drücken Sie im Notfall den Not-Halt-Schalter, um den Roboter sofort anzuhalten.
+
+Durch Drücken des Not-Halt-Schalters werden die Befehle der Steuerbox gestoppt und alle Bewegungen beendet.
+
+[Abbildung]
+
+VORSICHT
+
+- Der Not-Halt-Schalter ist der Stoppkategorie 1 zugeordnet.
+
+- Sie heben den Not-Halt auf, indem Sie den Not-Halt-Schalter im Uhrzeigersinn drehen.
+
+- Wenn Sie einen zusätzlichen Not-Halt-Schalter benötigen, können Sie ihn an die Steuerbox anschließen.
+
+- Der Not-Halt darf nicht als Maßnahme zur Risikominderung verwendet werden, sondern nur als ergänzende Schutzeinrichtung.
+
+## 1. Not-Halt aufheben
+
+Drehen Sie den Not-Halt-Schalter im Uhrzeigersinn, um den Not-Halt aufzuheben, und aktivieren Sie den Roboter erneut.
+
+[Abbildung]
+
+## 2. LED-Status des Handbediengeräts
+
+1.	**Wenn von L1, L2 und L3  nur L1 grün leuchtet,**
+
+befindet sich das System im Modus Real Robot.
+
+2.	**Wenn von L1, L2 und L3  nur L2 grün leuchtet,**
+
+wird ein Programm im Modus Simulation ausgeführt.
+
+3.	**Wenn von L1, L2 und L3  L1 und L2 grün leuchten,**
+
+wird ein Programm im Modus Real Robot ausgeführt.
+
+4.	**Wenn von L1, L2 und L3  nur L3 rot leuchtet,**
+
+ist der Startvorgang der Steuerbox noch nicht abgeschlossen.
+
+5.	**Wenn von L1, L2 und L3  L1 und L2 grün und  L3 rot leuchten,** wurde eine Kollision erkannt.

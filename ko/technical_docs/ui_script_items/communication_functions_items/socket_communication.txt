@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/communication_functions_items/socket_communication
+
+# 소켓 통신
+
+## 12.9.5 socket_connect(v, S, v)
+
+TCP/IP 통신을 위하여 소켓 포트를 열고 상대방 서버에 접속하는 함수 입니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0 ~ 4)
+
+S: 서버의 IP 주소 (string 형태)
+
+- “192.168.0.10” 과 같은 형태로 입력
+
+- Return :
+
+없음.
+
+Example :
+
+```
+socket_connect(0, “192.168.0.10”, 5678)
+# 0 번 소켓을 사용하여, 서버 주소 “192.168.0.10”의 포트 5678 에 접속
+```
+
+## 12.9.6 socket_disconnect(v)
+
+TCP/IP 통신의 소켓 포트를 닫고 연결을 끊습니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0 ~ 4)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+socket_disconnect(0)    # 0 번 소켓 핸들러로 열려 있는 통신을 끊고 종료합니다.
+```
+
+## 12.9.7 socket_send_str(v, S)
+
+TCP/IP 통신을 통하여 문자열을 서버로 전송합니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0 ~ 4)
+
+S: 서버로 전송할 문자열
+
+- Return :
+
+없음.
+
+Example :
+
+```
+socket_send_str(0, “hello world”)   # 0 번 소켓이 연결되어 있는 서버로 “hello world”전송
+
+var my_var = 1234
+socket_send_str(0, to_str(my_var))  # 0 번 소켓이 연결되어 있는 서버로 변수 값을 문자열로 전송
+```
+
+## 12.9.8 socket_read_str(v)
+
+TCP/IP 통신을 통하여 서버로부터 수신한 문자열을 리턴 합니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0 ~ 4)
+
+- Return :
+
+S: 서버로부터 수신한 문자열
+
+Example :
+
+```
+str receive_str = socket_read_str(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_str”
+}
+
+# 0 번 소켓이 연결된 서버로부터 문자열을 수신하고, 수신된 문자열이 있을 경우 이를 알람창에 표시.
+# 서버에서 “rainbow”라고 보낼 시, receivce_str 문자열 변수에는 “rainbow”가 저장됩니다.
+```
+
+## 12.9.9 socket_read_var(v)
+
+TCP/IP 통신을 통하여 서버로부터 수신한 아스키문자열 숫자 변수 형태로 리턴 합니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0 ~ 4)
+
+- Return :
+
+v: 서버로부터 수신한 숫자
+
+Example :
+
+```
+var receive_var = socket_read_var(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_var”
+}
+
+# 0 번 소켓이 연결된 서버로부터 문자열을 수신하고, 수신된 문자열을 숫자 변수 형태로 변환, 그리고 수신이 있을 경우 이를 알람창에 표시.
+# 서버에서 “123.456”을 보낼 시, receivce_var 숫자 변수에는 123.456 이 저장됩니다.
+```

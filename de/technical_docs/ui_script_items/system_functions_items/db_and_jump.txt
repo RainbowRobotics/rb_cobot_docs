@@ -1,0 +1,156 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_functions_items/db_and_jump
+
+# DB und Sprung
+
+## 12.5.50 db_write(s, v)
+
+Schreibt eine Variable in die Datenbank
+
+- Eingabe:
+
+s: Name der Datenbank
+
+v: zu schreibender Wert.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+db_write(“my_data”, 1)
+```
+
+## 12.5.51 db_write(s, s)
+
+Schreibt einen String in die Datenbank
+
+- Eingabe:
+
+s: Name der Datenbank
+
+s: zu schreibender Wert.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+db_write(“my_name”, “rainbow”)
+```
+
+## 12.5.52 v = db_read(s), s = db_read(s)
+
+Liest Variablen- oder String-Daten aus der Datenbank
+
+- Eingabe:
+
+s: Name der Datenbank
+
+- Rückgabewert:
+
+Variable oder String
+
+Beispiel:
+
+```
+var saved_value
+str saved_name
+
+saved_valued = db_read(“my_data”)
+saved_name = db_read(“my_name”)
+```
+
+## 12.5.53 jump_to(v)
+
+Bis zu einem bestimmten Adresswert wird das Programm nicht ausgeführt.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl.
+
+v: Adresswert (0~99999)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Springt im Programmablauf bis zu der Stelle, an der jump_here(1234) erscheint.
+jump_to(1234)
+```
+
+## 12.5.54 jump_here(v)
+
+Führt das Programm ab diesem Punkt wieder aus.
+
+VORSICHT
+
+- Diese Funktion muss in der obersten Ebene (links) des Programms stehen.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl.
+
+v: Adresswert (0~99999)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Im folgenden Beispiel werden die beiden mittleren „wait“-Zeilen ignoriert.
+jump_to(1234)
+wait (1.0 sec)
+wait (2.0 sec)
+jump_here(1234)
+```
+
+## 12.5.55 jump_to_line(v)
+
+Springt zu einer bestimmten Zeile.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl.
+
+v: Adresswert (0~99999)
+
+- Die Zeilennummer ist die Nummer der obersten Ebene (links) des Programms.
+- Begin ist Zeile 0, danach folgen Zeile 1 usw.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Zu Zeile 2 gehen.
+jump_to_line(2)
+```
+
+## 12.5.56 jump_to_begin()
+
+Springt zur ersten Startzeile. Gleiche Wirkung wie jump_to_line(0).
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+jump_to_begin()
+```

@@ -1,0 +1,304 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/pattern_function
+
+# Función Pattern (patrón)
+
+[Figura]
+
+Función que define movimientos repetitivos. Se define la información del espacio en el que se repetirán los movimientos y el movimiento que se realizará en cada posición; el mismo movimiento se realiza en todos los puntos del espacio.
+
+Con esta función puede implementarse el paletizado (palletizing). Tiene 3 configuraciones subordinadas.
+
+- Pattern Property:
+define la superficie o el espacio en el que se repetirán los movimientos.
+Admite diversas formas: línea recta, plano, cubo tridimensional, puntos arbitrarios, etc.
+- Pattern Anchor:
+define el punto de referencia de los movimientos que se definirán en Pattern Action.
+- Pattern Action:
+sección en la que se definen los movimientos relativos respecto al punto de referencia configurado en Pattern Anchor. Estos movimientos relativos se repiten en todos los puntos del patrón configurados en Pattern Property.
+
+1. **[Step 1]** Configure Pattern Property de la siguiente manera.
+
+[Figura]
+
+Con esta configuración, los puntos de repetición se forman en el espacio como se muestra a continuación.
+
+[Figura]
+
+2. **[Step 2]** Defina el siguiente movimiento relativo con Pattern Anchor y Pattern Action.
+
+[Figura]
+
+3. **[Step 3]** Por último, el movimiento relativo configurado en Step-2 se aplica a todos los puntos del patrón configurados en Step-1, y se obtiene un movimiento repetitivo.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Icono y opciones subordinadas
+
+La función [Pattern] se utiliza en tareas repetitivas como el paletizado. Al definir la información del espacio de trabajo y el movimiento de cada posición, el robot realiza la misma tarea en todos los puntos del espacio.
+
+El icono de [Pattern] es el siguiente.
+
+Al hacer clic en él, se añade [Pattern] al árbol del programa, como se muestra a continuación.
+
+[Pattern] tiene las siguientes opciones subordinadas.
+
+- Pattern Property (propiedades del patrón)
+- Pattern Anchor (punto de referencia del patrón)
+- Pattern Action (movimiento del patrón)
+
+[Figura: Función Pattern (patrón)]
+
+[Figura: Función Pattern (patrón)]
+
+### 1.2 Función de Property, Anchor y Action
+
+[Pattern] tiene las siguientes opciones subordinadas.
+
+**Pattern Property:**
+
+Define el espacio en el que se realizarán los movimientos repetitivos.
+
+Admite diversas formas: línea recta, plano, cubo 3D, puntos arbitrarios, etc.
+
+**Pattern Anchor:**
+
+Punto de referencia (Reference Point) de los movimientos definidos en Pattern Action.
+
+**Pattern Action:**
+
+Define los movimientos que se realizarán respecto al punto de referencia configurado en Pattern Anchor.
+
+Los movimientos relativos definidos aquí se repiten en cada punto del patrón configurado en Pattern Property.
+
+[Figura: Función Pattern (patrón)]
+
+**[Pattern Property]**
+
+Define el espacio en el que se realizarán los movimientos repetitivos.
+
+Admite diversas formas: línea recta, plano, cubo 3D, puntos arbitrarios, etc.
+
+[Figura: Función Pattern (patrón)]
+
+Permite configurar la forma del patrón y el número de puntos que se distribuirán en ella.
+
+Con la configuración de la figura anterior, los puntos del espacio en los que se repetirá el movimiento se forman sobre el plano como en la siguiente figura.
+
+[Figura: Función Pattern (patrón)]
+
+**[Pattern Anchor]**
+
+Punto de referencia (Reference Point) de los movimientos definidos en Pattern Action.
+
+[Figura: Función Pattern (patrón)]
+
+**[Pattern Action]**
+
+Los movimientos definidos en la sección 'Pattern Action' son relativos al punto de referencia configurado en Pattern Anchor.
+
+Estos movimientos relativos se repiten en cada punto del patrón configurado en Pattern Property.
+
+Con Pattern Anchor y Pattern Action se define el movimiento relativo de la siguiente manera.
+
+[Figura: Función Pattern (patrón)]
+
+[Figura: Función Pattern (patrón)]
+
+Por último, el movimiento relativo configurado en Pattern Anchor y Pattern Action se aplica a todos los puntos del patrón configurados en Pattern Property.
+
+Por lo tanto, la misma tarea se repite en todos los puntos.
+
+Ejemplo 1011
+
+## 2. Paso a paso: crear movimientos repetitivos en un plano de 3×4
+
+Con las tres opciones descritas anteriormente, se crea un programa que repite el mismo movimiento en 12 puntos de un plano.
+
+### 2.1 Creación del programa
+
+[Figura: Función Pattern (patrón)]
+
+- **Repeat**: como el patrón plano se ha configurado con 3×4 puntos, se necesitan 12 repeticiones para completar un ciclo.
+- **Pattern**: configura los 4 puntos de las esquinas que definen el patrón plano.
+- **Pattern Anchor**: configura el Pattern Anchor Point. (Normalmente se sitúa en la misma posición que uno de los puntos de las esquinas.)
+- **MoveJ**: configura movimientos adicionales a los que se realizan en el patrón.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo del ejemplo de patrón]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_pattern).
+
+Ejemplo 5003
+
+## 3. Paso a paso: paletizar con una disposición irregular
+
+Si la disposición varía en cada capa, es difícil realizarla solo con la función Pattern. En este ejemplo se calculan por separado las posiciones de las capas impares y pares. Compárelo con el ejemplo siguiente y elija el método adecuado para su tarea.
+
+### 3.1 Concepto
+
+- Es la secuencia más básica de un programa de paletizado.
+- Este programa se basa en un PLC y en el cableado real.
+- Para Pick y Place existen dos conceptos distintos.
+
+[Figura: Función Pattern (patrón)]
+
+- (Pick-Concept1) Uso de un tope mecánico
+- (Pick-Concept2) Uso de visión para obtener la posición del producto
+- (Place-Concept1) Enseñanza individual de las capas impares/pares (10 puntos en total)
+- (Place-Concept2) Sin enseñanza (todos los puntos se obtienen por cálculo)
+
+Se utiliza el sistema de coordenadas User. Se configura en la misma dirección que el marco de la base para facilitar la enseñanza y adaptarse con flexibilidad a los cambios de posición del palé.
+
+### 3.2 Concept 1: enseñar todas las posiciones
+
+- Pick : uso de un tope mecánico
+- Place : enseñanza individual de todos los puntos
+
+**Main**
+
+[Figura: Función Pattern (patrón)]
+
+- PreProgram : se ejecuta 1 sola vez al iniciar el programa (puntos de enseñanza, valores de variables, inicialización : señales de E/S digital)
+- Repeat : Pick & Place
+- PostProgram : se ejecuta 1 sola vez al finalizar el programa
+
+**PreProgram – Teaching Points**
+
+[Figura: Función Pattern (patrón)]
+
+**Repeat – Pick & Place**
+
+[Figura: Función Pattern (patrón)]
+
+- Carpeta Pick : tras esperar la señal de preparación de Pick, el robot se mueve al Pick Point(Type: Relative, pPick) y ejecuta la carpeta Vacuum On.
+- Carpeta Place : en la carpeta Calc_count se calculan la posición y la capa de apilado, y en la carpeta Calc_Offset, el valor de offset para evitar colisiones.
+- Punto Place : Type-Relative, punto de referencia Place, sistema de coordenadas de referencia User0
+- Se ejecuta la carpeta Vacuum Off y después se actualiza Count.
+
+**Repeat – Calculate**
+
+[Figura: Función Pattern (patrón)]
+
+- Carpeta Calc_count : calcula la posición y la capa de apilado y determina la altura de la capa calculada.
+- Capa impar : el punto de enseñanza impar se guarda temporalmente en pPlace / Capa par : el punto de enseñanza par se guarda temporalmente en pPlace
+- Si el producto se coloca directamente, puede chocar con los ya apilados, por lo que se aplica un offset determinado. Con el sistema de coordenadas del usuario configurado, el valor del offset se calcula con mayor facilidad.
+
+### 3.3 Concept 2: utilizar visión y cálculo
+
+- Pick : uso de visión para obtener la posición del producto
+- Place : capas impares/pares, enseñanza de 1 solo punto (los demás se obtienen por cálculo)
+
+**Main**
+
+[Figura: Función Pattern (patrón)]
+
+**PreProgram – Teaching Points**
+
+[Figura: Función Pattern (patrón)]
+
+**Repeat – Pick & Place**
+
+[Figura: Función Pattern (patrón)]
+
+**Repeat – Receive vision data & Calculate**
+
+[Figura: Función Pattern (patrón)]
+
+- Get_Vision_Data : recibe los datos de visión en una matriz y los guarda en las variables correspondientes.
+- Carpeta Calc_count : calcula la posición de colocación y la capa de apilado.
+
+**Repeat – Calculate**
+
+[Figura: Función Pattern (patrón)]
+
+- Capas impares y pares : los puntos de enseñanza se calculan respecto a user-coordinate0.
+- Si el producto se coloca directamente, puede chocar con otros productos, por lo que se aplica un offset determinado.
+
+### 3.4 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+El vídeo de la izquierda muestra las capas impares, y el de la derecha, las pares.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/palletizing_irregular).
+
+Ejemplo 5002
+
+## 4. Paso a paso: paletizar con Pattern
+
+Para un apilado regular basta con Pattern. Con Property, Anchor y Action, descritos anteriormente, se crea un programa para apilar cajas.
+
+### 4.1 Concepto
+
+- Este es un programa de paletizado que utiliza el comando de patrón.
+- Este programa se basa en un PLC y en el cableado real.
+
+[Figura: Función Pattern (patrón)]
+
+A la izquierda se muestra el Lay-out(Top view), y a la derecha, el Lay-out(Side view).
+
+### 4.2 Creación del programa
+
+[Figura: Función Pattern (patrón)]
+
+- **PreProgram** : se ejecuta 1 sola vez al iniciar el programa (puntos de enseñanza, valores de variables, inicialización : señales de E/S digital)
+- **Repeat** : Pick & Place
+- **PostProgram** : se ejecuta 1 sola vez al finalizar el programa
+
+[Figura: Función Pattern (patrón)]
+
+- **Pin-Point** : guarda los puntos de enseñanza
+- **Assign** : declara las variables
+- **Initialize** : configura la velocidad del robot e inicializa las señales de E/S
+
+[Figura: Función Pattern (patrón)]
+
+- **Carpeta Pick** : el robot se mueve a la posición de aspiración, activa el vacío (Vaccum_On) y comprueba la sujeción.
+- **Carpeta Place** : el robot se mueve a la posición de colocación y apila con el comando Pattern.
+
+[Figura: Función Pattern (patrón)]
+
+- **Pattern Property** : configuración de la forma del patrón y del número de puntos (Cube, Point Num p1~p2 = 3, p2~p3 = 3, p1~p5 = 4)
+- **PatternAnchor** : configuración del punto de referencia del patrón
+- **PatternAction** : ejecución de movimientos y comandos a partir del punto de referencia
+
+### 4.3 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/palletizing_pattern).
+
+Ejemplo 5010
+
+## 5. Paso a paso: omitir determinados puntos del patrón
+
+Este método se utiliza cuando solo se debe actuar en algunos puntos del patrón. Los puntos impares se omiten mediante el contador del patrón.
+
+### 5.1 Concepto
+
+- Este manual explica cómo enseñar los siguientes puntos del layout utilizando únicamente 'Pattern'.
+- El programa es muy sencillo, ya que no utiliza muchas variables.
+- Es una buena referencia para omitir puntos concretos dentro de la zona del patrón.
+
+[Figura: Función Pattern (patrón)]
+
+(Layout)
+
+### 5.2 Creación y comprobación del programa
+
+[Figura: Función Pattern (patrón)]
+
+- Puntos de enseñanza: solo se utilizan 4.
+- Configuración de Pattern / Propiedades de Pattern: Plane, Point Num p1~p2 = 7, Point Num = 9
+- Punto de referencia de pattern: se recomienda utilizar PatternPoint1.
+- Configure el movimiento repetitivo de cada punto.
+① El contador del patrón se guarda en p_cnt.
+② El movimiento solo se repite cuando el resto de p_cnt corresponde a un número par. Si el resultado de la operación p_cnt % es 1, p_cnt es impar.
+- Los puntos rojos son impares. Por lo tanto, no se actúa en ellos.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/pattern_advanced).

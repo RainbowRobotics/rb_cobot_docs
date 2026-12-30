@@ -1,0 +1,215 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/external_axis_ext_axis_function
+
+# External Axis (Ext.Axis) Function
+
+[Figure]
+
+[Figure]
+
+You can control up to 6 external axes, and the axes can be moved based on the settings configured in the Device section of the Setup.
+
+Target values can be set for each axis, and speed and acceleration values should be input between 0 and 1.
+
+- For the option "Multi-Axis Operation," you can decide whether to finish all the external axis movements simultaneously or to complete each axis individually when multiple axes are operating.
+- For the option "Command Completion Condition," you can choose whether to wait for the command to finish executing before continuing or to proceed without waiting for the motion to complete.
+
+## 1. Details
+
+To use an external axis, connect the hardware, then set up the servo drive and the robot in that order.
+
+**Features used:** RS Automation, RSware, Ext.Axis, M.Point
+
+CAUTION
+
+This manual is based on the CSD7 servo drive and CSMT motor from RS Automation. If you use another servo drive or motor, the settings may differ from this manual.
+
+[Figure: RS Automation CSD7 servo drive and CSMT motor]
+
+### 1.1 Hardware connection
+
+This manual is based on the **CSD7** servo drive from RS-Automation.
+
+[Figure: Hardware connection screen]
+
+- Servo drive main power (220 VAC, single-phase or three-phase)
+- USB (mini 5-pin) : RSware configuration (external computer)
+- 3-phase motor power cable, encoder cable, ground
+- RS–RB communication cable : Pulse train control (Max pulse : 90,000 pulse/sec)
+- RB external axis board : 24V, CAN communication
+
+[Figure: Hardware connection screen]
+
+### 1.2 Servo drive settings (RSware)
+
+1. Install and run "RSware".
+2. Check "Create new file", then click OK.
+
+[Figure: Software connection: RS-ware settings screen]
+
+3. Check main power : single-phase or 3-phase
+4. Check motor model : CSMT-04BQ
+
+[Figure: Software connection: RS-ware settings screen]
+
+5. Select rotation direction : Step/Direction Negative Logic
+6. Set the gear ratio
+- Sets the pulse ratio for one motor rotation (360 degrees)
+- Set to 4000 (RB UI) : 131,072 (motor encoder) (The motor encoder value is fixed, but the pulse value in RB UI can be adjusted.)
+
+[Figure: Software connection: RS-ware settings screen]
+
+CAUTION
+
+The Encoder Pulse value in RB UI and the Pulse value in RS-ware must always be the same. Otherwise, an error may occur or the axis may not move to the correct position.
+
+Because **the encoder resolution differs** by motor model, always check the motor manual and **apply the matching resolution** when setting the gear ratio.
+
+Ex) CSMA motor ▶ 23-bit ▶ 8,388,608 / CSMT motor ▶ 17-bit ▶ 131,072
+
+7. Set the gear ratio (same as No. 6.)
+8. Check whether a backup battery is installed : Installed (set to Installed or Not Installed accordingly)
+9. Encoder Reset : Resets the current encoder position to zero
+
+[Figure: Software connection: RS-ware settings screen]
+
+### 1.3 Robot settings
+
+**Type : Rotation**
+
+[Figure: Robot settings screen]
+
+1. Set whether to use the external axis
+2. Select type : Rotation
+3. Max speed & acceleration (deg/sec)
+Ex) Reducer ratio : 101, RB Encoder : 4000 pulse
+(1) 90,000 pulse/sec × 360 deg / 4,000 pulse = 8,100 deg/sec
+(2) 8,100 pulse/sec × 1 rotation / 360 deg = 22.5 rotation/sec
+(3) 101 (reducer ratio) × 1 rotation / 22.5 rotation/sec = 4.49 sec
+(4) 360 deg / 4.49 sec = 80.19 (max speed)
+**Caution) Entering a value above this maximum causes an error.**
+4. Enter the maximum range of movement (deg)
+5. Enter the reducer ratio of the installed motor
+6. Set the jog speed and acceleration (0.0 to 1.0)
+7. Enter the encoder value of the RB external axis control board
+- The encoder pulse count of the RB external axis control board is the same as the RSware setting
+- RB default : 4,000 (recommended)
+8. Activate the external axis jogging button in the "Make" menu
+9. Load the saved data
+
+**Type : Linear**
+
+[Figure: Robot settings screen]
+
+1. Set whether to use the external axis
+2. Select type : Linear
+3. Max speed & acceleration (mm/sec)
+Ex) Distance moved per motor rotation : 35 mm
+① Reduction ratio : 360 (deg) / 35 (mm) = 10.285
+② 90,000 pulse/sec (RB external axis control board, fixed value) × 35mm / 1,000 pulse (RB encoder) = 3150 mm/sec
+**An error alarm occurs if the maximum value is exceeded.**
+4. Enter the maximum range of movement (mm)
+5. Enter the reduction ratio (Enter 10.285)
+6. Set the jog speed and acceleration (0.00 to 1.00)
+7. Enter the encoder value of the RB external axis control board
+- The encoder pulse count of the RB external axis control board must be the same as the RSware setting.
+- 1,000 (enter a value calculated with speed and precision in mind)
+8. Activate the external axis jogging button in the "Make" menu
+9. Load the saved data
+
+### 1.4 External axis calibration
+
+[Figure: Robot settings screen]
+
+1. Setting – Ext. Axis Calibration
+2. Select the external axis number
+3. Start calibration
+4. Add calibration points : Add at least 4 points.
+5. Finish calibration
+
+CAUTION
+
+The TCP must be set to calibrate the external axis (Ext. Axis) accurately.
+
+**External axis calibration - Rotation**
+
+[Figure: Robot settings screen]
+
+- Step1) Set the Tool Center Point
+- Step2) Put a mark on the rotating object so that the same point can be taught each time.
+- Step3) Click "Calibration Start"
+- Step4) Rotate the external axis at regular intervals. Each time, teach the robot so that the TCP exactly matches the teaching mark, then press "Calibration Add+". (Add at least 4 points)
+- Step5) Click "Calibration Finish"
+
+[Figure: Robot settings screen]
+
+**External axis calibration - Linear (Track)**
+
+[Figure: Robot settings screen]
+
+- Step1) Set the Tool Center Point
+- Step2) Create a reference teaching point.
+- Step3) Click "Calibration Start"
+- Step4) Move the track at regular intervals. Each time, teach the robot so that the TCP exactly matches the reference teaching point, then press "Calibration Add+". (Add at least 4 points)
+- Step5) Click "Calibration Finish"
+
+### 1.5 Move the external axis
+
+**Jogging**
+
+[Figure: Move the external axis screen]
+
+1. Activate "External Axis Jogging Button"
+2. Activate "Ext. Axis"
+
+**Move command : Ext.Axis**
+
+[Figure: Move the external axis screen]
+
+1. Mode : Absolute & Relative
+2. Target (deg / sec)
+3. Speed (deg (mm) / s)
+4. Acceleration (degree (mm) / s²)
+5. Function : Get (save the current point) & Move
+6. Option : Movement
+- Time Sync : Moves based on time
+- Moves separately from the robot arm
+7. Option : Command termination
+- Blocking
+- Sync with next move
+- Non-Block
+
+**Move command : M.Point**
+
+[Figure: Move the external axis screen]
+
+- Move : Starting point : Pro Clear + Add / Middle point : Pro Add / Last point : Pro Add + Run
+- Type : Linear movement : Normal Pnt. / Round movement : Corner Pnt.
+- Reflecting speed : Robot speed priority / Time-based speed : Time sync
+- Get : Saves the current external axis position
+- Move : Moves to the saved position
+
+Example 3004
+
+## 2. Try it: Move the external axis together with the robot
+
+Use the external axis you set up above in a program. First move the external axis alone, then move it in sync with the robot.
+
+### 2.1 Screen while running
+
+[Figure: Video]
+
+### 2.2 Robot program
+
+[Figure: Example program screen]
+
+- Ext. Axis move (separate from the robot)
+- Speed setting : Fixes all linear moves at 8 mm/s
+- Ext. Axis & robot move (synchronized with the robot)
+
+[Figure: Example program screen]
+
+- Procedure : Pro Clear(Clear points) → Pro Add(Add positions) → Pro Run (Move start)
+- The data in Pro Clear and Pro Run is not important.
+- Use Normal Pnt. and Corner Pnt. in Type as appropriate for the path.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_ext_axis).

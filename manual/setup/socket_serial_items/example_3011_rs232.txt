@@ -1,0 +1,81 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/socket_serial_items/example_3011_rs232
+
+# Example 3011. RS232
+
+**Features used:** get_box_serial_str(), box_serial_write(), to_str()
+
+## 1. Details
+
+**Features used:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Functions that send and receive data
+
+[Figure: Program that receives a string and sends a number]
+
+You can send and receive data using UI Script.
+
+The "get_box_serial_str()" function receives ASCII data through the serial port on the box side.
+
+The ASCII data must follow the format below.
+
+:RBS(**data**)@
+
+Ex) When the data is "**1234**"
+
+ASCII data to send : ":RBS**1234**@"
+
+ASCII data received : "**1234**"
+
+The "box_serial_write()" function sends ASCII data through the serial port on the box side.
+
+### 1.2 Check the serial settings
+
+[Figure: Serial settings on the Socket/Serial screen of Setup]
+
+You can check and change the serial settings in Setup › Socket/Serial › Control Box.
+
+Example 3011
+
+## 2. Try it: Exchange strings over a serial connection
+
+Follow two examples that use the two functions above.
+
+### 2.1 Example 1: Receive a string and send a number
+
+In this program, the control box receives a string sent by an external device and sends a number that increases by one every second.
+
+[Figure: Example program that receives a string and sends a number]
+
+1. Use Assign to create the variable received_data for the received string and the number to send, cnt (initial value 0).
+2. Put a 1-second Wait in Repeat.
+3. Use Script to put the value received by get_box_serial_str() in received_data.
+4. Use Script with box_serial_write() to send cnt. The number is changed to a string with to_str().
+5. Use Script to increase cnt by 1.
+
+[Figure: Video]
+
+### 2.2 Example 2: Move the robot with received values
+
+[Figure: Data send/receive program explained in Example 2]
+
+You can send and receive data using UI Script.
+
+The "get_box_serial_str()" function receives ASCII data through the serial port on the box side.
+
+The ASCII data must follow the format below.
+
+:RBS(**data**)@
+
+Ex) When the data is "**1234**"
+
+ASCII data to send : ":RBS**1234**@"
+
+ASCII data received : "**1234**"
+
+The "box_serial_write()" function sends ASCII data through the serial port on the box side.
+
+The video below shows a program that receives six joint values with the same function and moves with Move J. If the number of values received is not six, an alarm appears.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).

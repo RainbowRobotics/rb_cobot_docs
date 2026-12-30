@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions_items/rotation_and_coordinate_conversion
+
+# Rotation and Coordinate Conversion
+
+## 12.2.30 a = zyzE_to_zyxE(a), a = xyzE_to_zyxE(a), a = xyxE_to_zyxE(a), a = xzxE_to_zyxE(a), a = yzyE_to_zyxE(a), a = yxyE_to_zyxE(a), a = zxzE_to_zyxE(a)
+
+Convert Euler angles in 3by1 to Euler angles in 3by1 ZY'X''.
+
+- Input :
+
+a: Source Euler angle array (length should be 3)
+
+- Return :
+
+a: Converted Euler angle array (ZY’X’’) (length = 3)
+
+## 12.2.31 a = zyzE_to_R(a), a = xyzE_to_R(a), a = xyxE_to_R(a), a = xzxE_to_R(a), a = yzyE_to_R(a), a = yxyE_to_R(a), a = zxzE_to_R(a), a = zyxE_to_R(a)
+
+Convert Euler angles of 3by1 to Rotation Matrix.
+
+- Input :
+
+a: Source Euler angle array (length should be 3)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.32 a = RxMat(v), a = RyMat(v), a = RzMat(v)
+
+Generates a Rotation Matrix based on the input angles. Rx, Ry, and Rz represent the respective rotation axes.
+
+- Input :
+
+v: angle in degree unit
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.33 a = R_TCP
+
+Returns the current TCP's Rotation Matrix.
+
+- Input :
+
+None.
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.34 a = point_to_R(P, v)
+
+Extracts the Rotation Matrix from the input Point variable.
+
+- Input :
+
+P: target Point variable
+
+v: Option
+
+- 0 : X,Y,Z,Rx,Ry,Rz Point -> R
+- 1 : X,Y,Z,Rz,Ry,Rx Point -> R
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.35 a = Rinverse(a), a = Rtranspose(a)
+
+Finds the Inverse (Transpose) of the Rotation Matrix.
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.36 a = R_x_R(a, a)
+
+Rotation Matrix Multiplication
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.37 a = R_x_V(a, a)
+
+Rotation Matrix and Vector (3by1) Multiplication
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+a: Source Vector (length should be 3)
+
+- Return :
+
+a: Multiplied Vector (length = 3)
+
+## 12.2.38 a = R_to_zyxE(a)
+
+Convert Rotation Matrix into ZY’X’’ Euler angle
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Euler angle array (length = 3)

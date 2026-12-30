@@ -1,0 +1,72 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/sss-a94
+
+# Safety switch release error (A94)
+
+The message "Safety switch (SSS) release is not complete (A94)" appears and the robot arm does not activate.
+
+## A12, A90~A94: Safety input (EMS, PRS, HSS, SSS)
+
+[See the description of each code]
+- **A12** Please check DIN 16/17 (Protective Stop Switch) connection.
+- **M60** Control Box GP Switch Error Check Protective stop connector (Din 16/17).
+- **A90** Unable to activate robot-arm. EMS1 switch is not released yet.
+- **A91** Unable to activate robot-arm. EMS2 switch is not released yet.
+- **A92** Unable to activate robot-arm. PRS switch is not released yet.
+- **A93** Unable to activate robot-arm. HSS switch is not released yet.
+- **A94** Unable to activate robot-arm. SSS switch is not released yet.
+
+The signal at a safety terminal may be open.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off. If your equipment uses a safety device such as a door switch, do not replace it with a shorting bar.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Safety inputs such as SSS (Soft Safeguard Stop) are terminals for safety devices like door switches. If an input is not in its normal (closed) state, the robot arm cannot be activated. Check that the connected door switch or safety device is closed.
+
+[Figure: Example of a connected door switch]
+
+3. Check that a shorting bar is in place on each terminal without a safety device. The safety inputs are redundant, so both channels must be connected.
+
+[Figure: Safety terminals as shipped. The red lines are the shorting bars.]
+
+4. For A12, check the EMO and PRS terminals.
+
+[Figure: A12 error screen and the terminals to check]
+
+5. For A93, check the HSS and SSS terminals.
+
+[Figure: A93 error screen and the terminals to check]
+
+6. Turn on the power and activate the robot again.
+
+Related manuals: [Safety Input Configuration](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/config_safety_input), [Functional Safety](https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/functional_safety)
+
+## A156~A161: Emergency stop or safety switch triggered during activation
+
+[See the description of each code]
+- **A156** During the robot arm activation process, the emergency switch was activated.
+- **A157** During the robot arm activation process, EMS1 switch was activated.
+- **A158** During the robot arm activation process, EMS2 switch was activated.
+- **A159** During the robot arm activation process, PRS switch was activated.
+- **A160** During the robot arm activation process, HSS switch was activated.
+- **A161** During the robot arm activation process, SSS switch was activated.
+
+The emergency stop or a safety switch may have been triggered during activation.
+
+CAUTION
+
+If your equipment uses a safety device such as a door switch, do not replace it with a shorting bar.
+
+1. Check that the emergency stop switch is released.
+
+[Figure: Turn the emergency stop switch clockwise to release it.]
+
+2. Check that safety devices such as door switches are closed and that no wiring is loose.
+
+3. Activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a94).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

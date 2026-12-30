@@ -1,0 +1,275 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/xb_lc_and_lb_moves
+
+# Movimientos XB, LC y LB
+
+## 12.7.16 move_xb_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en MoveXB (mezcla de L y J).
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# Initialize (Clear) the point list to be used in MoveXB.
+move_xb_clear()
+```
+
+## 12.7.17 move_xb_add(P, v, v, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en MoveXB. (movimiento de tipo L)
+
+- Entrada:
+
+P: postura del TCP de destino
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐)
+
+v: tipo de mezcla (0 = mezcla en %, 1 = mezcla en mm)
+
+v: valor de mezcla (en % o mm según el tipo de mezcla)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+```
+
+## 12.7.18 move_xb_add(J, v, v, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en MoveXB. (movimiento de tipo J)
+
+- Entrada:
+
+J: postura de destino de las articulaciones
+
+v: velocidad (unidad: %)
+
+v: aceleración (unidad: %)
+
+v: tipo de mezcla (0 = mezcla en %, 1 = mezcla en mm)
+
+v: valor de mezcla (en % o mm según el tipo de mezcla)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+```
+
+## 12.7.19 move_xb_run(v, v=1)
+
+Esta función ejecuta MoveXB con los puntos añadidos mediante move_xb_add.
+
+- Entrada:
+
+v: opción de mezcla de la trayectoria
+
+- 0 = mezcla de velocidad
+- 1 = mezcla de posición
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_xb_clear()
+
+move_xb_add(pnt[100,200,300,90,0,90], 100, 400, 0, 100)
+move_xb_add(jnt[0,0, 90,0,90,0], 50, 40, 0, 100)
+
+move_xb_run(0, 0)
+```
+
+## 12.7.20 move_lc_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move LC.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_lc_clear()   # Initialize (Clear) the point list to be used in Move LC.
+```
+
+## 12.7.21 move_lc_add(P, v, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move LC.
+
+- Entrada:
+
+P: postura del TCP de destino.
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: propiedad (0 o 1)
+
+- 0 = paso con movimiento lineal
+- 1 = paso con movimiento circular
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_add(my_point1, 50, 1)   # add ‘my_point1’ to the Move LC list with velocity 50mm/s.
+move_lc_add(my_point2, 100, 0)  # add ‘my_point2’ to the Move LC list with velocity 100mm/s.
+```
+
+## 12.7.22 move_lc_run(v, v, v=1)
+
+Esta función ejecuta Move LC con los puntos añadidos mediante move_lc_add.
+
+- Entrada:
+
+v: aceleración
+
+v: opciones de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+- 2 = reservado (N/A)
+- 3 = Smooth (similar a Intended, pero con un cambio de rotación suave)
+- 4 = reservado (N/A)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lc_clear()  # clear the Move LC list
+
+move_lc_add(my_point1, 50, 1)   # add ‘my_point1’ to the list
+move_lc_add(my_point2, 100, 0)  # add ‘my_point2’ to the list
+
+move_lc_run(200, 1)   # Use the linear & circular motion to move up to my_point2.
+                      # In this case, the rotation value taught by the user is used for the rotation value.
+```
+
+## 12.7.23 move_lb_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move LB.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_lb_clear()   # Initialize (Clear) the point list to be used in Move LB.
+```
+
+## 12.7.24 move_lb_add(P, v)
+
+Esta función añade a la lista los puntos que se utilizan en Move LB.
+
+- Entrada:
+
+P: postura del TCP de destino.
+
+v: distancia de mezcla (unidad: mm)
+
+**※ A diferencia de Move PB, no admite la mezcla por relación (Ratio).**
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_add(my_point1, 20)  # add ‘my_point1’ to the Move LB list + blending distance = 20mm
+move_lb_add(my_point2, 20)  # add ‘my_point2’ to the Move LB list + blending distance = 20mm
+```
+
+## 12.7.25 move_lb_run(v, v, v, v=1)
+
+Esta función ejecuta Move LB con los puntos añadidos mediante move_lb_add.
+
+- Entrada:
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐)
+
+v: opciones de orientación
+
+- 0 = Intended (sigue el valor de rotación enseñado por el usuario)
+- 1 = Constant (mantiene el valor de rotación de la posición inicial)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_lb_clear()  # clear Move LB list.
+
+move_lb_add(my_point1, 20)   # add ‘my_point1’ to the Move LB list.
+move_lb_add(my_point2, 20)   # add ‘my_point2’ to the Move LB list.
+
+move_lb_run(50, 20, 1)  # Move to ‘my_point2’ using the previously set distance 20mm blending option.
+                        # At this time, the rotation value maintains the same value as the starting position.
+```

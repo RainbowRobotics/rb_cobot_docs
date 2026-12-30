@@ -1,0 +1,56 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-error
+
+# Errores de ángulo de instalación, MT/PVL y MUL
+
+Durante la activación del robot aparece un error de ángulo de instalación o un error MT/PVL o NONI.
+
+## A9: ángulo de instalación
+
+- **A9** Compruebe el ángulo de instalación del robot en el menú 'Cobot' de la configuración.
+
+Es posible que el ángulo de instalación configurado no coincida con el real.
+
+1. Ajuste el ángulo de instalación de Setup > Cobot a la dirección real de montaje (suelo, pared, techo, etc.) y guárdelo.
+
+[Figura: Ángulo de instalación en Setup > Cobot (n.º 4)]
+
+2. Active de nuevo el robot.
+
+[Figura: Botón de activación (Control)]
+
+3. Si el ángulo de instalación es correcto, pero el error persiste y el robot es de la [generación N (Non-E)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation), fabricada antes de 11/2021, es posible que se haya agotado la batería del interior del brazo robótico. Anote el número de serie y solicite servicio técnico al distribuidor donde adquirió el producto.
+
+Manuales relacionados: [Configuración de Cobot](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/cobot)
+
+## A10, A32~A37: es necesario comprobar el ángulo de las articulaciones (MT/PVL)
+
+[Ver la descripción de cada código]
+- **A10** Se requiere comprobar el ángulo de las articulaciones (error MT/PVL). Realice el reajuste del punto de referencia de la articulación junto con el equipo de soporte técnico.
+- **A32** Se requiere comprobar el ángulo de la articulación 0 (base) (error MT/PVL). Realice el reajuste del punto de referencia de la articulación junto con el equipo de soporte técnico.
+- **A33** Se requiere comprobar el ángulo de la articulación 1 (hombro) (error MT/PVL). Realice el reajuste del punto de referencia de la articulación junto con el equipo de soporte técnico.
+- **A34** Se requiere comprobar el ángulo de la articulación 2 (codo) (error MT/PVL). Realice el reajuste del punto de referencia de la articulación junto con el equipo de soporte técnico.
+- **A35** Se requiere comprobar el ángulo de la articulación 3 (muñeca 1) (error MT/PVL). Realice el reajuste del punto de referencia de la articulación junto con el equipo de soporte técnico.
+- **A36** Se requiere comprobar el ángulo de la articulación 4 (muñeca 2) (error MT/PVL). Realice el reajuste del punto de referencia de la articulación junto con el equipo de soporte técnico.
+- **A37** Se requiere comprobar el ángulo de la articulación 5 (muñeca 3) (error MT/PVL). Realice el reajuste del punto de referencia de la articulación junto con el equipo de soporte técnico.
+
+Es posible que sea necesario reajustar el punto de referencia de la articulación.
+
+Este trabajo modifica la posición de referencia del robot, por lo que se realiza junto con el equipo de soporte técnico. En los robots N (Non-E) fabricados antes de 11/2021 es posible que se haya agotado la batería interna. Anote también el número de serie. Indique además si hubo una colisión fuerte o si el robot estuvo mucho tiempo sin usarse. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+## A72~A77: comprobación del ángulo de las articulaciones (MUL)
+
+[Ver la descripción de cada código]
+- **A72** Se ha producido un error en la comprobación MUL de la articulación 0.
+- **A73** Se ha producido un error en la comprobación MUL de la articulación 1.
+- **A74** Se ha producido un error en la comprobación MUL de la articulación 2.
+- **A75** Se ha producido un error en la comprobación MUL de la articulación 3.
+- **A76** Se ha producido un error en la comprobación MUL de la articulación 4.
+- **A77** Se ha producido un error en la comprobación MUL de la articulación 5.
+
+Es posible que la articulación haya girado mucho mientras el equipo estaba apagado.
+
+Indique si el robot se transportó o se reinstaló. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a9).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

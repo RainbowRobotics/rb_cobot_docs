@@ -1,0 +1,159 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/joint_tcp_and_external_force_sensor
+
+# Articulaciones, TCP y sensor de fuerza externo
+
+## 8.11.12 SD_J#_ANG
+
+SD_J0_ANG
+
+SD_J1_ANG
+
+SD_J2_ANG
+
+SD_J3_ANG
+
+SD_J4_ANG
+
+SD_J5_ANG
+
+Variables que indican los ángulos del encoder de las articulaciones del brazo robótico.
+
+(unidad: grados)
+
+## 8.11.13 SD_J#_CUR
+
+SD_J0_CUR
+
+SD_J1_CUR
+
+SD_J2_CUR
+
+SD_J3_CUR
+
+SD_J4_CUR
+
+SD_J5_CUR
+
+Variables que indican la corriente de las articulaciones del brazo robótico.
+
+(unidad: A)
+
+## 8.11.14 SD_EXT_AXIS_\#
+
+SD_EXT_AXIS_0
+
+SD_EXT_AXIS_1
+
+SD_EXT_AXIS_2
+
+SD_EXT_AXIS_3
+
+SD_EXT_AXIS_4
+
+SD_EXT_AXIS_5
+
+Variables que indican los valores de comando de las articulaciones de los ejes externos.
+
+(unidad: grados)
+
+## 8.11.15 SD_EXJ#_ANG
+
+SD_EXJ0_ANG
+
+SD_EXJ1_ANG
+
+SD_EXJ2_ANG
+
+SD_EXJ3_ANG
+
+SD_EXJ4_ANG
+
+SD_EXJ5_ANG
+
+Variables que indican los ángulos del encoder de las articulaciones de los ejes externos.
+
+(unidad: grados)
+
+## 8.11.16 SD_BEGIN_J\#
+
+SD_BEGIN_J0
+
+SD_BEGIN_J1
+
+SD_BEGIN_J2
+
+SD_BEGIN_J3
+
+SD_BEGIN_J4
+
+SD_BEGIN_J5
+
+Variables que indican los ángulos de las articulaciones configurados en la posición Begin.
+
+(unidad: grados)
+
+## 8.11.17 SD_TCP_X
+
+SD_TCP_X
+
+SD_TCP_Y
+
+SD_TCP_Z
+
+SD_TCP_RX
+
+SD_TCP_RY
+
+SD_TCP_RZ
+
+Variables que indican la posición y la orientación del TCP (Tool Center Point) respecto al sistema de coordenadas de la base (global).
+
+(unidad: mm y grados)
+
+## 8.11.18 SD_TCP_X_REF
+
+SD_TCP_X_REF
+
+SD_TCP_Y_REF
+
+SD_TCP_Z_REF
+
+SD_TCP_RX_REF
+
+SD_TCP_RY_REF
+
+SD_TCP_RZ_REF
+
+Variables que indican la posición y la orientación del TCP respecto al sistema de coordenadas de la base (global).
+
+(unidad: mm y grados)
+
+## 8.11.19 SD_EFT_FX
+
+SD_EFT_FX
+
+SD_EFT_FY
+
+SD_EFT_FZ
+
+SD_EFT_MX
+
+SD_EFT_MY
+
+SD_EFT_MZ
+
+Variables que indican los valores recibidos del sensor externo de fuerza y par.
+
+FX, FY, FZ indican la fuerza (N), y MX, MY, MZ, el par (Nm).
+
+Los ejes de referencia X, Y, Z siguen el sistema de coordenadas del fabricante del sensor.
+
+(unidad: N, Nm)
+
+## 8.11.20 SD_EFT_F_SIZE
+
+Variables que indican la magnitud de la fuerza (suma de los tres ejes) medida por el sensor de fuerza externo. (N)
+
+## 8.11.21 SD_EFT_M_SIZE
+
+Esta variable indica la magnitud del momento (suma de los tres ejes) medida por el sensor de fuerza externo (Nm).

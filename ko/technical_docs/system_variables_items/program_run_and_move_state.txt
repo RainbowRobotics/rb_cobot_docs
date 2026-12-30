@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/program_run_and_move_state
+
+# 프로그램 실행·이동 상태
+
+## 8.11.67 SD_IS_RUN_IN_MAKE
+
+현재 프로그램 RUN이 Make 창에서 실행되었는지를 나타내는 변수입니다.
+
+- 1: Make 창에서 프로그램 RUN
+
+## 8.11.68 SD_IS_RUN_IN_PLAY
+
+현재 프로그램 RUN이 Play 창에서 실행되었는지를 나타내는 변수입니다.
+
+- 1: Play 창에서 프로그램 RUN
+
+## 8.11.69 SD_IS_INTENDED_STOP
+
+프로그램의 정지가 의도된 것인지를 나타내는 변수입니다.
+
+## 8.11.70 SD_MOVE_INDEX
+
+Move PB/ITPL/PRO 등 연속동작 명령어로 실행되었을 때, 현재 어느 웨이 포인트를 지나고 있는지 포인트 번호를 나타내는 변수입니다. (정수 형태의 숫자)
+
+## 8.11.71 SD_MOVE_INDEX_F
+
+Move PB/ITPL/PRO 등 연속동작 명령어로 실행되었을 때, 현재 어느 웨이 포인트를 지나고 있는지 포인트 번호를 나타내는 변수입니다. (소수점 비율 변화 까지 포함)
+
+## 8.11.72 SD_MOVE_PROPERTY
+
+현재 동작중인 속성이 무엇인지 (J or L or PB …. or PRO …) 를 나타내는 변수입니다.
+
+## 8.11.73 SD_CURRENT_DELTA
+
+로봇 팔 각 관절의 예측된 전류와 실측 된 전류의 차이 값의 크기를 나타냅니다. (mA)
+
+## 8.11.74 SD_FORCE_TRAVEL_DIS
+
+힘 제어 (Force) 기능을 사용할 때, 힘 제어 알고리즘에 의해 변형된 궤적의 크기를 나타냅니다. (mm)
+
+## 8.11.75 SD_EMG_BUTTON_STATE
+
+비상정지 버튼의 상태를 나타내는 변수입니다.
+
+## 8.11.76 SD_IS_IN_MAIN
+
+프로그램이 메인을 실행(= 1)하고 있는지, 서브 프로그램을 실행(= 0)하고 있는지 나타내는 변수입니다

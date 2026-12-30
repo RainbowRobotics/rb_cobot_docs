@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/emc_stop_switch
+
+# Emergency Stop Switch
+
+The collaborative robot RB Series allows the operator to use the emergency stop switch to stop the robot in preparation for an emergency situation.
+
+In the event of an emergency, you must press the emergency stop switch button to immediately stop the robot.
+
+By pressing the emergency stop button, the user will stop commands sent from the robot control box and terminate any motion.
+
+[Figure]
+
+CAUTION
+
+- The emergency stop switch is designated as stop category 1.
+
+- You can cancel the emergency stop function by turning the emergency stop switch clockwise.
+
+- If you need an additional emergency stop switch, you can use it through the control panel.
+
+- Emergency stop should not be used as a risk reduction method, but should be used as a secondary protective device.
+
+## 1. Releasing the Emergency Stop
+
+Turn the emergency stop switch clockwise to release the emergency stop and re-activate the robot.
+
+[Figure]
+
+## 2. Hand Controller LED Status
+
+1.	**When  only L1 is illuminated in green  among L1, L2, and L3,**
+
+it indicates that the system is in Real Robot mode.
+
+2.	**When  only L2 is illuminated in green  among L1, L2, and L3,**
+
+it indicates that a program is running in Simulation mode.
+
+3.	**When  L1 and L2 are illuminated in green  among L1, L2, and L3,**
+
+it indicates that a program is running in Real Robot mode.
+
+4.	**When   only L3 is illuminated in red  among L1, L2, and L3,**
+
+it indicates that the control box has not completed booting.
+
+5.	**When  L1 and L2 are illuminated in green  and  L3 is illuminated in red  among L1, L2, and L3,** it indicates that a collision has been detected.

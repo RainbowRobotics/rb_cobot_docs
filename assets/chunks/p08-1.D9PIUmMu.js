@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/example_manual/common/how_to_use_dword/p04-1.jpg",_="/rb_cobot_docs/example_manual/common/how_to_use_dword/p07-1.jpg",m="/rb_cobot_docs/example_manual/common/how_to_use_dword/p05-1.jpg",s="/rb_cobot_docs/example_manual/common/how_to_use_dword/p08-1.jpg";export{o as _,_ as a,m as b,s as c};

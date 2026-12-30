@@ -1,0 +1,189 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/script_items/example_3017_count_up
+
+# Example 3017. Count-Up
+
+**Features used:** UI Script › Assign, Script
+
+With count-up and the `to_str_int()` function, you can call several teaching points saved with the same naming rule in order.
+
+You do not have to register each teaching point in a Move command one by one, so programs with many points stay simple.
+
+## 1. Details
+
+### 1.1 How count-up works
+
+For example, suppose the following points are saved.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Each time the loop runs, the value of the count variable increases, and that number is added to the end of the point name.
+
+```text
+1st time: ppick_1
+2nd time: ppick_2
+3rd time: ppick_3
+4th time: ppick_4
+```
+
+### 1.2 Function that changes a number to a string
+
+This is the function in [UI_Script] used in this manual.
+
+It converts a number to a string so that you can use it.
+
+[Figure: Description of the to_str_int function, which changes a number to an integer string]
+
+### 1.3 Advantages of this function
+
+- You do not have to register many teaching points in Move commands one by one.
+- A repeated program structure can be made simple.
+- Even if the number of points changes, you only need to change the repeat count.
+- You can manage point names by a rule.
+
+### 1.4 Precautions
+
+- Teaching point names must be written with the same rule.
+- The number in the point name must match the value of the count variable.
+- All points called in the program must be created beforehand.
+- If a point name that does not exist is made, the move command may not run normally.
+- The to_str_int() function converts only the integer part of a number to a string.
+- If you do not enter the base string again inside the loop, the previous numbers may accumulate.
+
+Example 3017
+
+## 2. Try it: Move through four points in turn
+
+Use the method above to create a program that moves from ppick_1 to ppick_4 in order. See the finished program first, then look at it line by line.
+
+### 2.1 Finished program
+
+This is the example program used in this manual.
+
+Each time the loop runs, ppick_★ is run in order.
+
+[Figure: Program that moves from ppick_1 to ppick_4 in order]
+
+### 2.2 Prepare the loop
+
+**① Create the teaching points**
+
+Save the points to move to, using the same naming rule.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Make the front part of all the point names the same, and increase only the last number in order.
+
+**② Initialize the count variable**
+
+```text
+my_cnt = 1
+```
+
+The first point to call is `ppick_1`, so set the initial value of the count variable `my_cnt` to 1.
+
+**③ Set the repeat count**
+
+```text
+Repeat → 4 times
+```
+
+Set the repeat count to the number of points to call.
+
+This example uses 4 points in total, from `ppick_1` to `ppick_4`, so it repeats 4 times.
+
+### 2.3 Make the point name and move
+
+**④ Enter the base string of the point name**
+
+```text
+my_ppick = “ppick_”
+```
+
+Save `ppick_`, the common part of the teaching point names, in the string variable `my_ppick`.
+
+This command runs inside the loop, so the variable is reset in every repeat to the base string for making the point name.
+
+**⑤ Convert the count value to a string**
+
+```text
+my_ppick = my_ppick + to_str_int(my_cnt)
+```
+
+Convert the count variable `my_cnt` to a string with the `to_str_int()` function, then add it after the base string `ppick_`.
+
+The first repeat is processed as follows.
+
+```text
+my_ppick = “ppick_” + “1”
+```
+
+Result:
+
+```text
+my_ppick = “ppick_1”
+```
+
+**⑥ Apply the string to the point variable**
+
+```text
+my_pnt = my_ppick
+```
+
+Apply the point name saved in the string variable `my_ppick` to the Point variable `my_pnt`.
+
+In each repeat, the teaching point that `my_pnt` refers to changes as follows.
+
+```text
+1st time: my_pnt → ppick_1
+2nd time: my_pnt → ppick_2
+3rd time: my_pnt → ppick_3
+4th time: my_pnt → ppick_4
+```
+
+**⑦ Increase the count value**
+
+```text
+my_cnt ++
+```
+
+After making the current point name, increase the count value by 1.
+
+```text
+1→2→3→4
+```
+
+This way, the next repeat calls the teaching point with the next number.
+
+**⑧ Move to the point**
+
+```text
+Move L → my_pnt
+```
+
+The robot moves to the teaching point applied to the point variable `my_pnt`.
+
+When the loop has run 4 times, the robot has moved in the following order.
+
+```text
+ppick_1 → ppick_2 → ppick_3 → ppick_4
+```
+
+### 2.4 Whole order of execution
+
+Initialize the count variable → Run the loop → Enter the base string “ppick_” → Convert the count value to a string → Make the point name → Apply the name to the point variable → Move to that point → Increase the count value → Repeat
+
+This example is a program that calls the points taught in order from `ppick_1` to `ppick_4` by counting up.
+
+The count variable `my_cnt` is converted to a string with the `to_str_int()` function, then combined with the common point name `ppick_` to make the name of each point. The point name is applied to the point variable `my_pnt`, and each time the loop runs, the robot moves to the point with the next number.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_count_up).

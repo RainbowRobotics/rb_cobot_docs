@@ -1,0 +1,69 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/motion_items/linear_movement_type
+
+# Linearbewegungen (Linear)
+
+Linearbewegungsbefehle erzeugen eine Bewegung, indem die Position des TCP im kartesischen Koordinatensystem festgelegt wird.
+
+Diese Befehle verwenden kartesische Koordinaten (x-, y-, z-Werte und Drehungen) als Zielwerte der Bewegung.
+
+Dazu gehören Move L, Move PB (früher Move LB), Move JL, Move ITPL und Move Pro.
+
+- Move L (Move Linear):
+
+Der TCP bewegt sich geradlinig vom Startpunkt (aktuelle Position) zum Zielpunkt (eingestellte Position).
+
+Die Werkzeugausrichtung dreht sich um den kleinstmöglichen Winkel.
+
+TCP-Bewegung und Änderung der Ausrichtung werden an den Vorgang angepasst, der länger dauert.
+
+- Move PB (Move Point Blend, früher Move LB):
+
+Der TCP bewegt sich vom Startpunkt (aktuelle Position) aus nach der Methode von Move L ohne Halt fließend von Punkt zu Punkt.
+
+Jedem Punkt wird ein Überschleifabstand (Blend) zugewiesen. Die vorherige und die nächste Bahn werden abgeschnitten und durch einen Bogen verbunden, sodass der TCP einer fließenden Bahn folgt.
+
+Ist der eingestellte Überschleifabstand größer als die halbe Länge der angrenzenden Bahnen, wird er automatisch auf die Hälfte der kürzeren Bahn angepasst.
+
+Das Überschleifen kann an jedem Zwischenpunkt als Abstand oder in Prozent (%) eingestellt werden. Auch die Geschwindigkeit lässt sich für jeden Zwischenpunkt einzeln einstellen.
+
+Move PB hat drei Modi:
+
+Constant-Modus: Die Werkzeugausrichtung bleibt während der Bewegung so wie am Startpunkt (aktuelle Position).
+
+Intended-Modus: Die Werkzeugausrichtung ändert sich entsprechend der an jedem Punkt gespeicherten Ausrichtung.
+
+Smooth-Modus: Anders als im Intended-Modus, in dem die Änderungsrate von X, Y, Z und Ausrichtung konstant bleibt, ändert sich die Ausrichtung im Smooth-Modus nahe Start- und Endpunkt langsamer.
+
+- Move JL (Move J with Linear Input):
+
+Wie bei Move L wird der kartesische Wert des Zielpunkts eingegeben.
+
+Der Punkt wird jedoch nicht geradlinig, sondern nach der Methode von Move J angefahren.
+
+Die Eingabe im kartesischen Koordinatensystem wird durch inverse Kinematik in Zielgelenkwinkel umgerechnet und an Move J übergeben.
+
+- Move ITPL (Move Interpolation):
+
+Der TCP bewegt sich vom Startpunkt (aktuelle Position) aus nach der Methode von Move L ohne Halt fließend von Punkt zu Punkt.
+
+Während Move PB die Bahnen überschleift, ohne die Wegpunkte exakt zu durchfahren, bewegt sich Move ITPL auf einer Bahn, die genau durch jeden Wegpunkt führt. Eine Einstellung zum Überschleifen ist daher nicht nötig.
+
+Move ITPL hat sechs Modi:
+
+Constant-Modus: Die Werkzeugausrichtung bleibt während der Bewegung so wie am Startpunkt (aktuelle Position).
+
+Intended-Modus: Die Werkzeugausrichtung ändert sich entsprechend der an jedem Punkt gespeicherten Ausrichtung.
+
+Smooth-Modus: Anders als im Intended-Modus, in dem die Änderungsrate von X, Y, Z und Ausrichtung konstant bleibt, ändert sich die Ausrichtung im Smooth-Modus nahe Start- und Endpunkt langsamer.
+
+Außerdem lässt sich die Geschwindigkeit für jeden Zwischenpunkt einzeln einstellen.
+
+- Move Pro (Move Process):
+
+Der TCP bewegt sich vom Startpunkt (aktuelle Position) aus nach der Methode von Move L ohne Halt fließend von Punkt zu Punkt.
+
+Als Eingabe dienen kartesische Koordinaten (X, Y, Z usw.). An Zwischenpunkten können Radius oder Verhältnis des Überschleifens eingestellt werden. Auch die Geschwindigkeit lässt sich für jeden Wegpunkt einzeln einstellen.
+
+Mit allgemeinen Punkten und Eckpunkten bewegt sich der TCP fließend auf einer Bahn, die genau durch jeden Wegpunkt führt.
+
+Move Pro hat wie Move PB drei Modi: Constant, Intended und Smooth.

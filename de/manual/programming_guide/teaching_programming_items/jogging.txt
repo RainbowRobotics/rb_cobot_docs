@@ -1,0 +1,51 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/jogging
+
+# Jogging
+
+[Abbildung]
+
+Es gibt vier Jog-Modi.
+
+| Modus 1 [Abbildung] | TCP-Bewegung im kartesischen Koordinatensystem bezogen auf das Basiskoordinatensystem (Global). |
+| Modus 2 [Abbildung] | TCP-Bewegung im kartesischen Koordinatensystem bezogen auf das Werkzeugkoordinatensystem (Local). |
+| Modus 3 [Abbildung] | TCP-Bewegung im kartesischen Koordinatensystem bezogen auf das Benutzerkoordinatensystem. |
+| Modus 4 [Abbildung] | Winkelbewegung der Gelenke. |
+
+[Abbildung]
+
+Das Jogging kann auf zwei Arten gesteuert werden:
+
+- Smooth: Für eine kontinuierliche Bewegung des Roboters. Halten Sie „+“ oder „-“ gedrückt, bewegt sich der Roboter fortlaufend, bis Sie die Schaltfläche loslassen.
+- Tick: Für eine schrittweise Bewegung des Roboters. Bei jedem Klick bewegt sich der Roboter um einen vom Benutzer festgelegten Betrag.
+
+[TIPP]
+
+- Die Steuerungsart wählen Sie mit einer Umschaltfläche oben rechts auf dem Bildschirm „Make“.
+
+- Unter „Setup-Interface“ legen Sie fest, wie weit sich der Roboter bei jedem Drücken von „Tick“ bewegt.
+
+Sie können den Wert auch direkt im folgenden Popup-Fenster ändern.
+
+[Abbildung]
+
+[WARNUNG]
+
+1. Vergewissern Sie sich vor dem Jogging, dass sich keine Hindernisse oder Personen im Arbeitsraum des Roboters befinden.
+2. Es wird dringend empfohlen, die Funktion „Safety Slider“ (Sicherheitsschieberegler) unter „Setup-Interface“ zu verwenden. Sie ist werkseitig deaktiviert. Aktivieren Sie sie vor der Verwendung.
+:::
+
+[Abbildung]
+
+[ Jog-Modus 1: TCP-Jog mit globalen Koordinaten ]
+
+[Abbildung]
+
+[ Jog-Modus 2: TCP-Jog mit lokalen Koordinaten ]
+
+[Abbildung]
+
+[ Jog-Modus 3: TCP-Jog mit Benutzerkoordinaten ]
+
+[Abbildung]
+
+[ Jog-Modus 4: Joint-Jog mit Gelenkkoordinaten ]

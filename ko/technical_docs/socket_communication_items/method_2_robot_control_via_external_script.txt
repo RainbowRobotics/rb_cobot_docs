@@ -1,0 +1,55 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication_items/method_2_robot_control_via_external_script
+
+# [방식 2] 외부 제어 스크립트를 통한 로봇 제어
+
+[그림]
+
+- RB 시스템은 TCP/IP 의 서버로 동작합니다. (포트 5000/5001 사용)
+- 기본적으로 RB 의 UI 를 사용하는 것이 아니라, 사용자가 직접 운용 프로그램을 원하는 개발 언어로 만드는 방식입니다.
+- RB 에서 규정한 전용 스크립트 문법에 맞게 사용자가 문자열을 보냅니다.
+- 사용자의 개발 언어는 상관없습니다. (JAVA, C#, C/C++, Python 등)
+- 사용자의 개발 언어에 상관없이 문법에 맞는 스크립트 문자열을 규정된 포트로 전송만 하면 됩니다.
+- 5000 번 포트는 사용자의 명령어를 RB 시스템에 보내는데 사용합니다. (동작 명령 등)
+- 5001 번 포트는 RB 시스템의 상태 정보를 사용자에게 알려주는데 사용합니다. (관절 각도, 동작 여부, 각종 상태 정보 등)
+
+[그림]
+
+외부 제어 스크립트를 통한 제어의 자세한 설명은 [부록 E 외부 스크립트 제어 API](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/ext_script_api)에 있습니다.
+로봇 동작 명령어 스크립트의 경우 두 가지 형태가 존재합니다.
+
+- 서술형 ([부록 E 외부 스크립트 제어 API](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/ext_script_api)에 설명)
+- 함수형 ([12. RB/Ui 스크립트](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script)에 설명)
+
+어떤 형태를 사용해도 상관없습니다. 명령어를 5000번 포트로 보내기만 하면 됩니다.
+
+## 1. Example 1 - Move J
+
+아래 예시는 Move J로 6개 관절을 0,45,90,0,90,0도로 이동하기 위한 서술형과 함수형 두 형태의 예시입니다.
+
+### 1.1 서술형 명령어 예시:
+
+```
+“jointall 0.3, 0.1, 0, 45, 90, 0, 90, 0”
+```
+
+### 1.2 함수형 명령어 예시:
+
+```
+“move_j(jnt[0, 45, 90, 0, 90, 0], 60, 80)”
+```
+
+## 2. Example 2 - Move L
+
+아래 예시는 Move L로 직교좌표계 100,200,300,0,90,0으로 이동하기 위한 서술형과 함수형 두 형태의 예시입니다.
+
+### 2.1 서술형 명령어 예시:
+
+```
+“movetcp 0.2, 0.1, 100, 200, 300, 0, 90, 0”
+```
+
+### 2.2 함수형 명령어 예시:
+
+```
+“move_l(pnt[100, 200, 300, 0, 90, 0], 100, 300)”
+```

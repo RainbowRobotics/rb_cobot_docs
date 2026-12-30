@@ -1,0 +1,101 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/data_structure_items/header_time_joint_and_tcp
+
+# Encabezado, tiempo, articulaciones y TCP
+
+## 11.2.1 char header[4]
+
+Encabezado de esta estructura de datos
+
+```C++
+header[0] = 0x24
+header[1] = size & 0xFF
+header[2] = (size >> 8) & 0xFF
+header[3] = 0x03; // Type of this data
+```
+
+## 11.2.2 float time
+
+Temporizador básico (unidad: segundos)
+
+## 11.2.3 float jnt_ref[6]
+
+Ángulo de referencia de cada articulación. (unidad: grados)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.4 float jnt_ang[6]
+
+Ángulo real (medido por el encoder) de cada articulación. (unidad: grados)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.5 float jnt_cur[6]
+
+Corriente medida de cada articulación. (unidad: amperios)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.6 float tcp_ref[6]
+
+Información de la postura del TCP según los ángulos de referencia de las articulaciones (unidad: mm y grados)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+## 11.2.7 float tcp_pos[6]
+
+Información de la postura del TCP según los ángulos del encoder de las articulaciones (unidad: mm y grados)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+>
+> - Actualmente se transmite sobrescrito con el valor de referencia.

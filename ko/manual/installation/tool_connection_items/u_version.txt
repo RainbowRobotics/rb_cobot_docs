@@ -1,0 +1,42 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/tool_connection_items/u_version
+
+# U Version
+
+[그림]
+
+- **[로봇 측]** I/O connector A : Binder / M8 male panel mount connector, **[케이블 측]** 8pin / 76 6319 1111 00008-0200
+- **[로봇 측]** I/O connector B : Binder / M8 female panel mount connector, **[케이블 측]** 8pin / 76 6618 1111 00008-0200
+
+| 포트 | 레이아웃 / (로봇 측) | 핀번호 | U Version / A Port | U Version / B Port | 색상 (A, B 동일) |
+| Tool I/O | [그림] A: Robot=Male [그림] B: Robot=Female | 1 | D+(RS485+) | NC | 흰색 (White) |
+| 2 | D-(RS485-) | NC | 갈색 (Brown) |
+| 3 | Digital Input 1 (PNP) | Digital Input 3 (PNP) | 녹색 (Green) |
+| 4 | Digital Input 0 (PNP) | Digital Input 2 (PNP) | 노란색 (Yellow) |
+| 5 | Power(+) | Power(+) | 회색 (Grey) |
+| 6 | Digital Output 1 (PNP) | Digital Input 5 (PNP) | 분홍색 (Pink) |
+| 7 | Digital Output 0 (PNP) | Digital Input 4 (PNP) | 파랑색 (Blue) |
+| 8 | Ground (-) | Ground (-) | 빨강색 (Red) |
+
+- Non-E Version 과 E Version, U Version은 서로 툴 플랜지의 사양이 다릅니다.
+- [공통 내용] 내부 전원 공급은 GUI의 I/O 탭에서 0V, 12V, 24V로 설정할 수 있습니다.
+
+| - | 최소 | 형식 | 최대 | 단위 |
+| 24V 모드의 공급전압 | - | 24 | - | V |
+| 12V 모드의 공급전압 | - | 12 | - | V |
+| 두 모드의 공급전류 | - | - | 2000 | mA |
+
+- [Non-E Version] 툴 디지털 출력은 NPN 방식으로 적용되어 있습니다. 디지털 출력을 활성화하면, 해당 포트의 연결은 GND(ground)로 이어집니다.
+
+비활성화 시, 해당 출력 포트는 개방됩니다(오픈-컬렉터/오픈-드레인). 전기 사양은 다음과 같습니다.
+
+| Non-E Version | 최소 | 형식 | 최대 | 단위 |
+| 개방 시 전압 | 0 | - | 24 | V |
+| GND를 통한 전류 | 0 | - | 2000 | mA |
+
+- [E, U Version] 툴 디지털 출력은 PNP 방식으로 적용되어 있습니다. 디지털 출력을 활성화하면, 해당 포트의 연결은 VCC로 이어집니다.
+
+비활성화 시, 해당 출력 포트는 개방됩니다(오픈-컬렉터/오픈-드레인). 전기 사양은 다음과 같습니다.
+
+| E, U Version | 최소 | 형식 | 최대 | 단위 |
+| 개방 시 전압 | 0 | - | 24 | V |
+| VCC를 통한 전류 | 0 | - | 50 | mA |

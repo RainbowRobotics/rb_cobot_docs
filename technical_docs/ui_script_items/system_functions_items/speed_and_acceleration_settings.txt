@@ -1,0 +1,153 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions_items/speed_and_acceleration_settings
+
+# Speed and Acceleration Settings
+
+## 12.5.37 set_speed_multiply(v)
+
+Sets the overall speed (velocity) multiplier.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Single variable type or constant number
+
+v: Multiply value **(0 ~ 2) (default: 1)**
+
+- Return :
+
+None.
+
+Example :
+
+```
+var speed_override = 1.5
+set_speed_multiply(speed_override)  # Desired-speed = 1.5 x original-speed
+```
+
+## 12.5.38 set_acc_multiply(v)
+
+Sets the overall acceleration multiplier.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Single variable type or constant number
+
+v: Multiply value **(0 ~ 2) (default: 1)**
+
+- Return :
+
+None.
+
+Example :
+
+```
+var acc_override = 0.5
+set_acc_multiply(acc_override)  # Desired-acceleration = 0.5 x original-acceleration
+```
+
+## 12.5.39 set_speed_acc_j(v, v)
+
+Sets fixed joint velocity/acceleration for J-series motions (Move J, Move JB, Move JL).
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Speed/ Velocity (Unit: 𝒅𝒆𝒈/𝒔)
+
+Does not lock the speed for negative input.
+
+v: Acceleration (Unit: 𝒅𝒆𝒈/𝒔𝟐)
+
+Does not lock the acceleration for negative input.
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_speed_acc_j(10, 3)  # Ignoring the speed/acceleration set for each point of Move,
+                        # set speed as 10 𝑑𝑒𝑔/𝑠, and acceleration as 3 𝑑𝑒𝑔/𝑠2.
+
+set_speed_acc_j(-1, 5)  # Ignoring the acceleration set for each point of Move,
+                        # set acceleration as 5𝑑𝑒𝑔/𝑠2.
+```
+
+## 12.5.40 set_speed_acc_l(v, v)
+
+Sets fixed linear velocity/acceleration for L-series motions (Move L, Move PB, Move LB, Move ITPL).
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Speed/ Velocity (Unit: 𝒎𝒎/𝒔)
+
+Does not lock the speed for negative input.
+
+v: Acceleration (Unit: 𝒎𝒎/𝒔𝟐)
+
+Does not lock the acceleration for negative input.
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_speed_acc_l(15, 5)  # Ignoring the speed/acceleration set for each point of Move,
+                        # set speed as 15 𝑚𝑚/𝑠, and acceleration as 5 𝑚𝑚/𝑠2.
+
+set_speed_acc_l(5, -1)  # Ignoring the speed set for each point of Move,
+                        # set speed as 5𝑚𝑚/𝑠.
+```
+
+## 12.5.41 set_speed_bar(v)
+
+Set the overall speed control bar. (bottom speed control bar in UI).
+
+CAUTION
+
+- When running a program on the UI Make page, this function does not work if the safety slide bar option is turned on.
+
+- Input :
+
+Single variable type or constant number
+
+v: Desired speed control bar position **(0 ~ 1)**
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_speed_bar(0.5)  # Set the speed control bar to 50%.
+```

@@ -1,0 +1,44 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/fuse-a132
+
+# 24V fuse check (A132)
+
+This is how to check the 24V fuse in the control box when an A132 error appears.
+
+## A52~A55, A132: Control box internal power or fuse
+
+[See the description of each code]
+- **A52** Control Box 48 SMPS Error. Check cable connection Fuse may have been disconnected.
+- **A53** Control Box 24 SMPS Error. Check cable connection Fuse may have been disconnected.
+- **A54** Control Box 12 SMPS Error. Check cable connection Fuse may have been disconnected.
+- **A55** Control Box 5 SMPS Error. Check cable connection Fuse may have been disconnected.
+- **A132** Fail to get IO Board state data. Check IO board cable connection state. 24V IO Fuse may have been disconnected or broken. Control Box 24V SMPS may be damaged.
+- **M68** Control Box 48 SMPS Error Check cable connection. Fuse may have been disconnected.
+- **M69** Control Box 24 SMPS Error Check cable connection. Fuse may have been disconnected.
+- **M70** Control Box 12 SMPS Error Check cable connection. Fuse may have been disconnected.
+- **M71** Control Box 5 SMPS Error Check cable connection. Fuse may have been disconnected.
+
+The 24V wiring may be shorted, or the fuse may be blown.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off. Do not use a fuse with a different rating.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Find and fix any short in the wiring connected to the 24V terminals. Start with the wiring you added or changed most recently.
+
+3. Check that the shorting bars on the FUSE and external power terminals have not come out.
+
+[Figure: A53 error screen, and the location of the fuse and external power terminals]
+
+4. With the power off, check whether the 3A fuse in the FUSE holder is blown.
+
+[Figure: FUSE (24V, 3A) and external power terminals]
+
+5. If it is blown, fix the shorted wiring first, then replace it with the same 3A fuse. If the short remains, the new fuse can blow again.
+
+6. Turn on the power and check again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a132).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

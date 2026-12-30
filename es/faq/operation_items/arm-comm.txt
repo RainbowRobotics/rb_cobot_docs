@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/arm-comm
+
+# Errores de comunicación con el brazo robótico (A5, A130, etc.)
+
+Aparece un error que indica que la caja de control y el brazo robótico no se comunican.
+
+## A5, A38~A43, A130, A134, A135: comunicación con el brazo robótico
+
+[Ver la descripción de cada código]
+- **A5** Fallo en la comprobación del controlador del motor. Compruebe la conexión del robot.
+- **A130** Vuelva a comprobar si el cable entre la caja de control y el robot está conectado.
+- **A134** No se ha recibido correctamente la información de las articulaciones 0 1 2. Hay un problema en el canal de comunicación inferior. Compruebe la conexión del cable principal del brazo robótico.
+- **A135** No se ha recibido correctamente la información de las articulaciones 3 4 5. Hay un problema en el canal de comunicación superior. Compruebe la conexión del cable principal del brazo robótico.
+- **M64** Vuelva a comprobar si el cable entre la caja de control y el robot está conectado.
+- **M65** Error en la comprobación de la conexión del controlador del motor del robot
+- **A38** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 0 (base). Compruebe la conexión del robot.
+- **A39** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 1 (hombro). Compruebe la conexión del robot.
+- **A40** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 2 (codo). Compruebe la conexión del robot.
+- **A41** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 3 (muñeca 1). Compruebe la conexión del robot.
+- **A42** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 4 (muñeca 2). Compruebe la conexión del robot.
+- **A43** Fallo en la comprobación del controlador del motor. No se ha podido comprobar el dispositivo de la articulación 5 (muñeca 3). Compruebe la conexión del robot.
+
+Es posible que la caja de control y el brazo robótico no puedan comunicarse.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Desconecte el cable principal del lado de la caja de control y vuelva a insertarlo hasta el fondo. Compruebe también que no haya pines doblados.
+
+[Figura: Extremo del cable principal del lado de la caja de control. Es el conector con pines.]
+
+3. Vuelva a conectar del mismo modo el lado del brazo robótico.
+
+[Figura: Extremo del cable principal del lado del brazo robótico. Es el conector con orificios.]
+
+4. Si ha cambiado el cable o utiliza el de otro robot, compruebe que sea de la misma [generación de robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation). N y U no son compatibles aunque ambos tengan 10 pines.
+
+[Figura: Conector del cable principal según la generación. N y U tienen el mismo número de pines, pero su cableado es distinto.]
+
+5. Encienda el equipo y active de nuevo el robot.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a5).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

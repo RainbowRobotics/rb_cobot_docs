@@ -1,0 +1,736 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/example_5017_fanuc_focas_protocol
+Beispiel 5017. FANUC (Focas Protocol)
+
+# Beispiel 5017. FANUC (Focas Protocol)
+
+Diese Anleitung erklärt, wie das FANUC Focas Protocol mit der RB-Steuerbox verbunden wird.
+
+**Verwendete Funktionen:** Make › Interface › FANUC (Focas Protocol)
+
+Richten Sie die Kommunikation über das Focas Protocol zwischen dem RBC-System und FANUC ein.
+
+## 1. Einzelheiten
+
+### 1.1 RB Driver installieren und Steuerbox verbinden
+
+[Abbildung: Bildschirm des Rainbow Robotics Driver Manager mit den Schritten Connect, Select, Download und Install]
+
+1. **App RB Driver installieren**
+Laden Sie [RB_Driver.apk] von der Seite [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download#software-driver) herunter und installieren Sie die Datei. Das App-Symbol ist unten abgebildet.
+
+[Abbildung: Symbol der App RB Driver]
+
+2. **Driver-App und Steuerbox verbinden**
+Klicken Sie auf Schritt 1 [Connect], um die Driver-App mit der Steuerbox zu verbinden. Die Verbindung erfolgt über USB.
+3. **Treiber herunterladen und installieren**
+Wählen Sie in Schritt 2 [Select] Fanuc (Focas) → Schritt 3 [Download] → Schritt 4 [Install]. Wenn der Installationshinweis erscheint, klicken Sie auf [OK] und starten Sie die Steuerbox neu.
+
+**Video zur Installation von RB Driver**
+
+[Abbildung: Video]
+
+Die Installation läuft in folgender Reihenfolge ab.
+
+1. **Schritt 1**: Connect
+2. **Schritt 2**: Fanuc (Focas) wählen
+3. **Schritt 3**: Download
+4. **Schritt 4**: Steuerbox nach Install neu starten
+
+### 1.2 In einem Programm mit FANUC verbinden
+
+Make → Interface → FANUC (Focas Protocol)
+
+[Abbildung: Symbol Interface auf der Seite Make und die Punkte 1 bis 3 im Fenster FANUC (Focas Protocol)]
+
+1. **Seite Make öffnen**
+Klicken Sie auf der Seite Make auf das Symbol Interface.
+2. **FANUC (Focas Protocol)**
+Wählen Sie unter Device Type FANUC (Focas Protocol).
+3. **Verbinden**
+Wählen Sie unter Function [Connection Configure] und geben Sie eine FANUC-IP-Adresse im selben Netzwerkbereich wie die Steuerbox ein.
+
+### 1.3 IP-Bereich von Steuerbox und FANUC prüfen
+
+[Abbildung: Anzeige der IP-Adresse auf dem Bildschirm Socket/Serial von RB UI (links) und auf dem Bildschirm der allgemeinen Einstellungen von FANUC (rechts)]
+
+1. **Seite Set-up öffnen**
+Prüfen Sie die IP-Adresse der Steuerbox unter Set-up → Socket/Serial. (IP der Steuerbox: 10.36.15.111)
+2. **IP-Bereich angleichen**
+Die IP-Adresse von FANUC muss im selben Bereich wie die der Steuerbox liegen. In dieser Anleitung werden die folgenden IPs verwendet.
+
+| Gerät | IP-Adresse |
+|---|---|
+| Steuerbox | 10.36.15.111 |
+| FANUC | 10.36.15.200 |
+
+### 1.4 Verbindung mit Ping Test prüfen
+
+[Abbildung: Bildschirm Socket/Serial mit der Meldung über den erfolgreichen Ping Test]
+
+1. **Socket/Serial öffnen**
+Öffnen Sie Set-up → Socket/Serial.
+2. **Ping Test ausführen**
+Geben Sie unter Ping Test die FANUC-IP-Adresse ein und drücken Sie [Test].
+3. **Verbindung prüfen**
+Erscheint die Meldung „Ping Test to 10.36.15.200 success“, sind FANUC und Steuerbox verbunden.
+
+### 1.5 Referenztabelle der PMC-Typen
+
+| Adressbereich | D | Anwendungsbeispiel |
+|---|---|---|
+| R — Internes Relais | Bitsignale innerhalb der PMC | Austausch von Status- und Anforderungssignalen wie Roboter bereit, Bearbeitung der Werkzeugmaschine abgeschlossen, Arbeitsanforderung an den Roboter und Betriebsfreigabe der Werkzeugmaschine |
+| T — Timer | Timerdaten der PMC | Verarbeitung von Zeitbedingungen wie Wartezeit auf die Antwort nach einer Anforderung und Bewegungsverzögerung |
+| C — Zähler | Zählerdaten der PMC | Verwaltung laufender Summen wie Anzahl fertiger Teile und Anzahl der Beladungen |
+| D — Datentabelle | Werte in der Datentabelle der PMC | Austausch numerischer Daten wie Teilenummer, Auftragsnummer, Menge und Statuscode |
+
+Eine Beschreibung der Adressbereiche finden Sie im offiziellen FOCAS-Handbuch.
+
+Beispiel 5017
+
+## 2. Schritt für Schritt: Daten mit FANUC austauschen
+
+Erstellen Sie nach der Prüfung der Verbindung Beispielprogramme, die Daten austauschen. Die Einstellung der FANUC-Verbindung ist bei allen drei Beispielen gleich. Jedes Beispiel verwendet andere Adressen und Werte.
+
+### 2.1 Gemeinsam: Einstellungen der FANUC-Verbindung
+
+[Abbildung: Eingabe von IP-Adresse und Portnummer von FANUC in Connection Configure]
+
+1. **FANUC-IP-Adresse**
+Geben Sie unter FANUC IP Addr die IP-Adresse von FANUC ein. Sie liegt im selben Bereich wie die der Steuerbox. (FANUC-IP: 10.36.15.200, IP der Steuerbox: 10.36.15.111)
+2. **Portnummer**
+FANUC Port Num ist fest auf 8193 eingestellt. (Port Num: 8193)
+
+### 2.2 Beispiel 1: Einen Wert in eine R-Adresse schreiben
+
+Dieses Beispiel schreibt den Wert 10 in die R-Adresse 0.
+
+[Abbildung: Einstellungen von Write Single variable, die den Wert 10 in die R-Adresse 0 schreiben]
+
+1. **Einstellung der FANUC-Verbindung**
+Stellt beim Programmstart mit [Socket Number 0] die Verbindung zu FANUC her.
+2. **Wert 10 in die R-Adresse 0 schreiben**
+Write Variable schreibt den Wert in die PMC-Adresse R 0 von FANUC. (Zu sendender Wert: 10, Adresse: PMC R · 0, Typ: Byte (1))
+
+**Bildschirm während der Ausführung des Roboterprogramms**
+
+[Abbildung: Video]
+
+1. FANUC-Verbindung: **Socket 0**
+2. R-Adresse 0: **Wert 10 schreiben**
+
+**Video des tatsächlichen FANUC-Bildschirms**
+
+[Abbildung: Video]
+
+Prüfen Sie auf dem Bildschirm die folgende Adresse.
+
+1. PMC-Adresse: **R0000**
+2. Geschriebener Wert (DEC): **10**
+3. Angezeigter Wert (HEX): **0A**
+
+### 2.3 Beispiel 2: Einen Wert in eine D-Adresse schreiben
+
+Dieses Beispiel schreibt den Wert 255 in die D-Adresse 7.
+
+[Abbildung: Einstellungen von Write Single variable, die den Wert 255 in die D-Adresse 7 schreiben]
+
+1. **Einstellung der FANUC-Verbindung**
+Stellt beim Programmstart mit Socket 0 die Verbindung zu FANUC her.
+2. **Wert 255 in die D-Adresse 7 schreiben**
+Write Variable schreibt den Wert in die PMC-Adresse D 7 von FANUC. (Zu sendender Wert: 255, Adresse: PMC D · 7, Typ: Byte (1))
+
+**Video des tatsächlichen FANUC-Bildschirms**
+
+[Abbildung: Video]
+
+Prüfen Sie auf dem Bildschirm die folgende Adresse.
+
+1. PMC-Adresse: **D0007**
+2. Geschriebener Wert (DEC): **255**
+3. Angezeigter Wert (HEX): **FF**
+
+### 2.4 Beispiel 3: Ein Array in R-Adressen schreiben
+
+Dieses Beispiel schreibt die Arraywerte {10, 11} in zwei Adressen ab der R-Adresse 1.
+
+[Abbildung: Einstellungen von Write Array, die ein Array ab der R-Adresse 1 schreiben]
+
+1. **Einstellung der FANUC-Verbindung**
+Stellt beim Programmstart mit [Socket Number 0] die Verbindung zu FANUC her.
+2. **Variable zuweisen**
+Weisen Sie dem Array my_arr1 {10, 11} zu.
+
+3. **Arraywerte ab der R-Adresse 1 schreiben**
+Wählen Sie [Write Array], um die Werte ab der PMC-Adresse R 1 zu schreiben. (Array · Länge: my_arr1 · 2, Startadresse: PMC R · 1, Typ: Byte (1))
+
+**Video des tatsächlichen FANUC-Bildschirms**
+
+[Abbildung: Video]
+
+Prüfen Sie auf dem Bildschirm die folgende Adresse.
+
+1. PMC-Adressen: **R0001, R0002**
+2. Wert von R0001: **10 (0A)**
+3. Wert von R0002: **11 (0B)**
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/focas_protocol).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/end_effector
+8.6 Endeffektorfunktionen
+
+# Endeffektorfunktionen
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/end_effector_items/tcp_set_function
+8.6.1 Funktion TCP Set
+
+# Funktion TCP Set
+
+[Abbildung]
+
+[Abbildung]
+
+Ändert den TCP-Wert während der Programmausführung auf einen unter Setup-Tool List gespeicherten TCP-Wert.
+
+Insgesamt fünf Werkzeuge können als TCP eingestellt werden. Der TCP-Wert bleibt bestehen, bis er erneut geändert oder das Programm beendet wird.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/end_effector_items/gripper_function
+8.6.2 Funktion Gripper (Greifer)
+
+# Funktion Gripper (Greifer)
+
+[Abbildung]
+
+Diese Funktion ist speziell für Greifer kollaborativer Roboter bestimmt. Greifer verschiedener Hersteller wie Robotiq können damit bequem getestet und in das Programm eingefügt werden.
+
+Die Funktion vereinfacht die Nutzung von Greifern, die nicht über einfache E/A, sondern über serielle Kommunikation wie RS485 oder mit CRC angesteuert werden und daher aufwendig zu programmieren sind.
+
+Fügen Sie die Funktion Gripper in den Programmbaum ein und klicken Sie wie unten gezeigt darauf.
+
+[Abbildung]
+
+① Wählen Sie das Greiferprodukt.
+
+② Wählen Sie den Anschlussort des Greifers (Control Box, Tool Flange).
+
+③ Wählen Sie die gewünschte Greiferfunktion.
+
+VORSICHT
+
+- Die Produktliste der Greiferfunktion wird auf Benutzeranfragen hin erweitert.
+
+Beispiel 5007
+
+## 1. Schritt für Schritt: Pick and Place mit einem OnRobot-Greifer
+
+Schließen Sie den Greifer an und richten Sie dann Initialisierung und Bewegung mit der oben erklärten Funktion Gripper ein. Ob das Produkt gegriffen ist, prüfen Sie mit einer Variablen.
+
+### 1.1 Konzept
+
+- Roboter und OnRobot-Greifer können auf zwei Arten verbunden werden.
+1) Anschluss am Werkzeugflansch
+2) Anschluss der OnRobot-Box an die RB-Steuerung über TCP/IP-Kommunikation
+- Empfohlen wird der Anschluss am Werkzeugflansch, da sich der OnRobot-Greifer so einfach steuern lässt.
+- Bei Verwendung des Werkzeugflansches müssen Sie ein Verbindungskabel anfertigen.
+- Bei Verwendung der Compute Box müssen Sie diese über TCP-Kommunikation mit dem Roboter verbinden und IP-Adresse und Port prüfen.
+
+[Abbildung: Bildschirm Konzept]
+
+(On-Robot 2FG7)
+
+### 1.2 Hardwareanschluss – Werkzeugflansch
+
+[Abbildung: Hardwareanschluss – Bildschirm Werkzeugflansch]
+
+Verbindung zwischen dem 8-poligen Stecker von On-Robot (links) und dem 12-poligen Stecker von RB (rechts).
+
+VORSICHT
+
+Achten Sie beim Anfertigen des Kabels darauf, keinen Kurzschluss zu verursachen.
+
+### 1.3 Hardwareanschluss – Computer Box
+
+[Abbildung: Hardwareanschluss – Bildschirm Computer Box]
+
+IP-Adresse des Roboters
+
+\- IP : 162.168.1.100 (Port 502)
+
+\- Subnetzmaske : 255.255.255.0
+
+\- Gateway : 192.168.1.1
+
+※ IP und Port von On-Robot sind fest vorgegeben.
+
+Bei Verwendung der Computer Box wird außerdem empfohlen, die RB-Software auf die neueste Version zu aktualisieren.
+
+### 1.4 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- Gripper (Initialization): Greifer initialisieren
+- Gripper (Movement): Greifer bewegen
+- If OR_2FG7_STATE != 2: Greifzustand prüfen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+Bildschirme Grip Initialization (links) und Grip Movement (rechts).
+
+**On-Robot Grip-Status**
+
+| Code | Beschreibung |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Befehl | Beschreibung |
+|---|---|
+| OR_2FG7_POS_EXT | (Außengriff) Aktuelle Position |
+| OR_2FG7_POS_INT | (Innengriff) Aktuelle Position |
+| OR_2FG7_MIN_EXT | (Außengriff) Minimale Position |
+| OR_2FG7_MAX_EXT | (Außengriff) Maximale Position |
+| OR_2FG7_MIN_INT | (Innengriff) Minimale Position |
+| OR_2FG7_MAX_INT | (Innengriff) Maximale Position |
+| OR_2FG7_FORCE | Aktuelle Kraft |
+
+※ Grip direction : Greifrichtung wählen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+### 1.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Beispiel 5008
+
+## 2. Schritt für Schritt: Pick and Place mit einem Robotiq-Greifer
+
+Schließen Sie den Greifer an und erstellen Sie dann mit der Funktion Gripper ein Programm in der Reihenfolge Initialisierung, Reset, Bewegung.
+
+### 2.1 Konzept
+
+- Roboter und Greifer können auf zwei Arten verbunden werden.
+1) Anschluss am Werkzeugflansch
+2) Anschluss an der RB-Steuerung
+- Empfohlen wird der Anschluss am Werkzeugflansch, da sich der Robotiq-Greifer so einfach steuern lässt.
+- Bei Verwendung des Werkzeugflansches müssen Sie ein Verbindungskabel anfertigen.
+- Beim Anschluss an der RB-Steuerung muss die Kommunikation mit dem Roboter über den USB-Anschluss erfolgen.
+
+[Abbildung: Bildschirm Konzept]
+
+(Robotiq Hand-E)
+
+### 2.2 Hardwareanschluss – Werkzeugflansch
+
+[Abbildung: Hardwareanschluss – Bildschirm Werkzeugflansch]
+
+Verbindung zwischen dem Werkzeugwechsler von Robotiq (links) und dem 12-poligen Stecker von RB (rechts). Das rechte Bild zeigt den Steckverbinder auf der Roboterseite.
+
+VORSICHT
+
+Achten Sie beim Anfertigen des Kabels darauf, keinen Kurzschluss zu verursachen.
+
+### 2.3 Hardwareanschluss – Steuerbox
+
+[Abbildung: Hardwareanschluss – Bildschirm Steuerbox]
+
+### 2.4 Roboterprogramm erstellen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+- Gripper (Initialization): Greifer initialisieren
+- Gripper (Reset): Greifer zurücksetzen
+- Gripper (Movement): Greifer bewegen
+
+[Abbildung: Bildschirm Roboterprogramm]
+
+Von links: Bildschirme Grip initialization, Grip reset und Grip movement.
+
+[HINWEIS]
+Wenn Sie zwei Greifer verwenden, ändern Sie die ID des zweiten Greifers auf 10 und stellen Sie „Gripper Connection Point“ auf „Tool Flange (second, ID=10)“ ein.
+
+### 2.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/force_control
+8.7 Kraftregelung
+
+# Kraftregelung
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/force_control_items/force_function
+8.7.1 Funktion Force (Kraft)
+
+# Funktion Force (Kraft)
+
+[Abbildung]
+
+Diese Funktion dient der Kraftregelung. Die Bahn der Bewegungen unterhalb der Kraftregelungsfunktion wird automatisch so angepasst, dass die eingestellte Kraft aufgebracht wird.
+
+[Abbildung]
+
+Wählen Sie den gewünschten Modus der Kraftregelung und den zu verwendenden Sensor und geben Sie den Sollwert der Kraftregelung ein.
+
+Links in der folgenden Abbildung ist nur die normale Bewegung zu sehen. Die Bewegung beginnt in der Luft über der Fläche und endet in der Luft.
+
+Wird diese Bewegung unverändert als Unterelement der Kraftregelung eingefügt, drückt der Roboter mit einer bestimmten Kraft auf den Boden (wenn die Kraftregelung in Richtung Boden eingestellt ist).
+
+[Abbildung]
+
+[(L) Vor Anwendung der Kraftregelung / (R) Nach Anwendung der Kraftregelung]
+
+## 1. Einzelheiten
+
+### 1.1 Funktionsweise der Kraftregelung
+
+Die Funktion [Force] dient der Kraftregelung.
+
+Fügen Sie dazu die gewünschten Bewegungsbefehle unter [Force] ein.
+
+Der Roboter bewegt sich, indem zur Grundbahn eine Bahn für die Kraftregelung addiert wird.
+
+[Abbildung: Abbildung, in der Original Path und Desired Force zum Force-Controlled Path addiert werden]
+
+Links in der folgenden Abbildung ist nur die normale Bewegung zu sehen.
+
+Die Bewegung beginnt in der Luft über der Fläche und endet in der Luft.
+
+Wird diese Bewegung unverändert unter die Kraftregelung gesetzt, wird daraus eine Bewegung, die mit einer bestimmten Kraft auf den Boden drückt.
+
+(Wenn die Kraftregelung in Richtung Boden eingestellt ist)
+
+[Abbildung: Normale Bewegung (links) und unter Force eingefügte Bewegung (rechts)]
+
+### 1.2 Benötigte Ausrüstung
+
+**[F/T-Sensor]**
+
+Für die Funktion [Force] benötigen Sie einen externen F/T-Sensor (Force/Torque, Kraft/Drehmoment).
+
+Es muss ein von Rainbow Robotics unterstützter F/T-Sensor montiert werden.
+
+Die Liste der unterstützten F/T-Sensoren finden Sie unter [Setup page] → [Interface].
+
+Verfügt der Rainbow-Roboterarm über einen eingebauten F/T-Sensor, ist kein externer F/T-Sensor erforderlich.
+
+(Derzeit unterstützte externe F/T-Sensoren: Robotiq FT300, OnRobot HEX, Robotous RFT usw.)
+
+[Abbildung: Drei externe F/T-Sensoren]
+
+**[Werkzeug]**
+
+Montieren Sie das Werkzeug.
+
+Als Werkzeug kommen verschiedene Geräte infrage, etwa ein Schleifgerät oder ein Polierwerkzeug.
+
+Wählen und montieren Sie ein für die Aufgabe geeignetes Werkzeug.
+
+[Abbildung: Schleifgerät und Polierwerkzeug]
+
+Für die Funktion [Force] können verschiedene Sensoren und Werkzeuge kombiniert werden.
+
+[Abbildung: Beispiele für die Kombination eines Robotiq-FT300-Sensors mit einem Winkelschleifer (links) und eines OnRobot-HEX-Sensors mit einem Schleifgerät (rechts)]
+
+Beispiel 5015
+
+## 2. Schritt für Schritt: FT-Sensor anschließen und Werte prüfen
+
+**Verwendete Funktionen:** Set-up, FT Sensor
+
+Für die Kraftregelung benötigen Sie zunächst einen externen FT-Sensor. Schließen Sie den Sensor an und prüfen Sie, ob die Kraftwerte auf dem Roboterbildschirm erscheinen.
+
+### 2.1 Sensor anschließen und auswählen
+
+1. Prüfen und verdrahten Sie die Pinbelegung Ihres Sensors und schließen Sie ihn an den in der folgenden Abbildung gezeigten Anschluss an.
+
+[Abbildung: Anschluss für den FT-Sensor]
+
+2. Wählen Sie den verwendeten Sensor und klicken Sie unten auf die Schaltfläche [Save].
+
+[Abbildung: Liste der externen F/T-Sensoren und Schaltfläche Save auf dem Bildschirm System]
+
+3. Schalten Sie nach dem Speichern der Einstellungen zuerst die Stromversorgung des Roboterarms und dann die der Steuerbox aus. Starten Sie das System anschließend neu, damit die geänderten Einstellungen übernommen werden.
+
+### 2.2 Zusätzliche Einstellungen für Produkte von ROBOTOUS und AIDIN
+
+Bei einem FT-Sensor von **ROBOTOUS** oder **AIDIN** müssen Sie im folgenden Pfad einen Benutzerbefehl eingeben.
+
+Pfad: [Make] → [Utility] > [Function list: Status] → [User Manual Command]
+
+[Abbildung: Symbol Utility]
+
+[Abbildung: ① Funktionsliste, ② User Manual Command und ③ Schaltfläche Send im Fenster Utility]
+
+Geben Sie den folgenden Befehl für Ihr Produkt ein und senden Sie ihn.
+
+- Produkte von ROBOTOUS: **ROBOTOUS_ID_SETTING()**
+- Produkte von AIDIN: **AIDIN_ID_SETTING()**
+
+Starten Sie nach dem Senden des Befehls das gesamte System neu.
+
+### 2.3 Kraft- und Drehmomentwerte prüfen
+
+Nach Abschluss der Produkteinstellungen können Sie die unten angezeigten Werte Fx, Fy, Fz, Mx, My und Mz prüfen.
+
+[Abbildung: Werte Fx, Fy, Fz, Mx, My und Mz unten rechts auf dem Bildschirm]
+
+- **Fx, Fy, Fz**: Kraft in Richtung der jeweiligen Achse
+- **Mx, My, Mz**: Drehmoment (Moment) in Richtung der jeweiligen Achse
+
+Die Einheit der Kraft ist **N**, die Einheit des Drehmoments ist **Nm**.
+
+### 2.4 Sensor initialisieren
+
+Über [Setting] rechts auf dem Bildschirm können Sie den externen FT-Sensor initialisieren und erweiterte Einstellungen vornehmen.
+
+[Abbildung: Symbol Setting]
+
+[Abbildung: Einstellungsfenster mit dem aktuellen Signal des externen F/T-Sensors]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).
+
+Beispiel 3002
+
+## 3. Schritt für Schritt: Oberfläche mit konstanter Kraft schleifen
+
+**Verwendete Funktionen:** Force-Control / Move L,PB / Interface-Modbus
+
+Erstellen Sie mit der oben erklärten Kraftregelung ein Programm, das eine gekrümmte Oberfläche mit einer Kraft von 20N schleift. Für die Funktion [Force] empfehlen wir das folgende Vorgehen. Es ist nur eine Empfehlung und nicht vorgeschrieben.
+
+- **Schritt 1**: Hardware montieren
+- **Schritt 2**: TCP und Sensor einstellen
+- **Schritt 3**: Programm/Grundbahn teachen
+- **Schritt 4**: Ein-/Ausschaltsignale des Schleifgeräts hinzufügen
+- **Schritt 5**: Grundbahn unter die Funktion [Force] setzen
+- **Schritt 6**: Robotergeschwindigkeit und Parameter der Kraftfunktion auf die gewünschte Produktqualität abstimmen
+
+### 3.1 Schritt 1: Hardware montieren
+
+**[Beispielaufbau]**
+
+Als Beispiel wird in diesem Dokument ein Roboter mit montiertem OnRobot-HEX-Sensor und OnRobot Sander betrachtet.
+
+[Abbildung: Roboter mit montiertem OnRobot-HEX-Sensor und Schleifgerät sowie die Verkabelung von Sensor und Schleifgerät mit der Steuerbox]
+
+### 3.2 Schritt 2: TCP und Sensor einstellen
+
+**TCP-Position einstellen**
+
+Die Funktion [Force] verändert die TCP-Position so, dass die gewünschte Kraft aufgebracht wird.
+
+Daher muss der TCP des montierten Werkzeugs vorab eingestellt werden.
+
+Stellen Sie die Werte der TCP-Position passend zu den Abmessungen des montierten Werkzeugs ein.
+
+Die TCP-Position kann unter [Setup page] → [Tool] geändert werden.
+
+Geben Sie die richtigen Abmessungen bezogen auf das Werkzeug-Referenzkoordinatensystem von Rainbow Robotics ein.
+
+[Abbildung: Werkzeug-Referenzkoordinatensystem von Rainbow Robotics]
+
+Im Allgemeinen wird der TCP in die Nähe des „Kraftangriffspunkts“ gelegt.
+
+[Abbildung: Punkt eines Schleifers, an dem die Kraft angreift (roter Punkt)]
+
+In der folgenden Abbildung beträgt die Werkzeuglänge oben 180 mm, also TCP = [0, -180, 0], und unten 140 mm, also TCP = [0, -140, 0].
+
+[Abbildung: Zwei Beispiele für die Eingabe der TCP-Werte je nach Werkzeuglänge]
+
+Ragt das Werkzeug zur Seite, geben Sie die Längen in allen drei Richtungen ein. In diesem Fall gilt TCP = [-300, -180, 60].
+
+[Abbildung: Beispiel, in dem der TCP 300 mm, 180 mm und 60 mm vom Werkzeugflansch entfernt ist]
+
+**F/T-Sensor auswählen**
+
+Der angeschlossene externe F/T-Sensor muss außerdem unter [Setup page] → [Interface] ausgewählt werden.
+
+Nach dem Auswählen und Speichern müssen Sie das gesamte System neu starten, um Daten vom externen F/T-Sensor zu empfangen.
+
+[Abbildung: Auswahl des externen F/T-Sensors auf dem Bildschirm Interface]
+
+Sind Verkabelung und Softwareeinstellungen korrekt, sehen Sie unten rechts auf der [Make page], wie sich die Sensorwerte ändern.
+
+Die Sensorwerte in diesem Bereich werden bezogen auf das Koordinatensystem des Sensorherstellers angezeigt.
+
+[Abbildung: Sensorwerte unten rechts auf dem Bildschirm Make]
+
+**Bei Verwendung des F/T-Sensors OnRobot HEX**
+
+Stellen Sie die IP-Adresse des Systems wie folgt ein.
+
+OnRobot-Produkte werden nicht direkt an die Steuerbox, sondern über die OnRobot Compute Box angeschlossen.
+
+[Abbildung: Mit einem LAN-Kabel an die Steuerbox angeschlossene Compute Box mit der festen IP-Adresse 192.168.1.1]
+
+Die IP-Adresse der OnRobot Compute Box ist standardmäßig fest auf **192.168.1.1** eingestellt.
+
+Daher muss die IP-Adresse der Steuerbox des Roboters geändert werden.
+
+Wir empfehlen einen Wert zwischen **192.168.1.10 und 192.168.1.100**.
+
+- IP: 192.168.1.10
+- Netzmaske: 255.255.255.0
+- Gateway: 192.168.1.1
+
+Die IP-Adresse der Steuerbox des Roboters können Sie unter [Setup page] → [Socket/Serial] einstellen.
+
+Diese Werte können je nach Netzwerkumgebung abweichen.
+
+[Abbildung: IP-Adresseinstellungen der Steuerbox auf dem Bildschirm Socket/Serial]
+
+### 3.3 Schritt 3: Programm / Grundbahn teachen
+
+Wie bereits erwähnt, **benötigt die Kraftregelung eine Grundbahn.**
+
+Betrachten wir ein Beispiel, in dem eine Oberfläche wie unten gezeigt geschliffen wird.
+
+[Abbildung: Grundbahn, die entlang der Oberfläche verläuft und zu Home zurückkehrt]
+
+Zur Vereinfachung werden die einzelnen Punkte wie folgt benannt.
+
+[Abbildung: Grundbahn mit den Punkten StartPoint, P1, P2, P3 und Home]
+
+**Schritt 3-1: Teachen Sie die folgenden Punkte mit der Funktion Jog oder der Handführung (Direct Teaching).**
+
+[Abbildung: Mit Move L und Move PB erstelltes Programm und die Roboterposition an jedem Punkt]
+
+Stellen Sie bei Verwendung von Move PB (Point Blend) die Rotationsoption auf [Intended], damit die Drehung des Werkzeugs berücksichtigt wird.
+
+[Abbildung: Bildschirm zur Auswahl von Intended als Rotationsoption von Move PB]
+
+Nach Erreichen des Zielpunkts soll das Werkzeug um 50 mm angehoben werden. Verwenden Sie dazu die Option MoveL-relative wie unten gezeigt.
+
+[Abbildung: Bildschirm zum Einstellen des Point des letzten Move L auf den Typ Relative]
+
+**Schritt 3-2: Bahngeschwindigkeit einstellen**
+
+Bei Arbeiten wie dem Schleifen muss die Geschwindigkeit für jeden Abschnitt angepasst werden.
+
+Fügen Sie zur einfachen Steuerung der Geschwindigkeit vor und nach dem Schleifabschnitt die Funktion [Set-TCP Linear Speed Limit] ein.
+
+[Abbildung: Programm mit TCP Linear Speed Limit vor und nach dem Schleifabschnitt und das zugehörige Einstellungsfenster]
+
+Ist diese Funktion vor dem Schleifabschnitt eingefügt, beträgt die lineare Geschwindigkeit 100 mm/s, wenn die Speed Bar auf 100% steht.
+
+**Schritt 3-3: Kollisionserkennung deaktivieren**
+
+Die Anpresskraft kann eine Fehlerkennung (unnötige Kollisionserkennung) verursachen. Deaktivieren Sie daher vorübergehend die Kollisionserkennung.
+
+[Abbildung: Befehl Set zum Ausschalten der Kollisionserkennung und das zugehörige Einstellungsfenster]
+
+Nach Schritt 3-1 bis Schritt 3-3 entsteht die folgende TCP-Bahn.
+
+[Abbildung: TCP-Bahn, die entlang der Oberfläche verläuft und zur ersten Position zurückkehrt]
+
+Da „StartingPoint“, „p1“, „p2“ und „p3“ bei Berührung der Oberfläche geteacht wurden, bewegt sich der Roboter schabend (berührend) über die Zieloberfläche.
+
+Daher muss die Bahn in die Luft verschoben werden. (Wichtig !!!)
+
+**Schritt 3-4: Zielpunkte verschieben**
+
+[Abbildung: Befehl Set zum Einschalten von XYZ Shift mit Einstellungsfenster und Befehl Set zum Ausschalten der Funktion Shift]
+
+Wird in Schritt 3-4 die Funktion Shift angewendet, ändert sich die TCP-Bahn wie unten gezeigt.
+
+[Abbildung: TCP-Bahn vor (links) und nach (rechts) Anwendung von Shift]
+
+Wichtig: Warum die Bewegung in der Luft beginnen muss
+
+Beim Start der Funktion [Force] wird der aktuelle Sensorwert als 0 übernommen.
+
+Daher muss die auf das Werkzeug wirkende Kraft beim Start der Funktion [Force] 0 sein.
+
+Die Funktion [Force] muss also immer in der Luft beginnen.
+
+### 3.4 Schritt 4: Ein-/Ausschaltsignale des Schleifgeräts hinzufügen
+
+In diesem Schritt werden **Befehle zum EIN-/AUSSCHALTEN des OnRobot Sander hinzugefügt**.
+
+Wenn Sie ein anderes Schleifgerät oder Polierwerkzeug verwenden, ist dieser Schritt möglicherweise nicht relevant.
+
+Der OnRobot Sander ist **wie der F/T-Sensor an die OnRobot Compute Box angeschlossen.**
+
+Zur Steuerung des Sander über die Compute Box wird **Modbus-TCP-Kommunikation** verwendet.
+
+Die Modbus-TCP-Kommunikation können Sie **über die Funktion [Interface]** nutzen.
+
+(Einzelheiten zu Modbus TCP finden Sie unter [Beispiel 2007. Modbus Client Interrupt](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/modbus_tcp_client_function).)
+
+1. Verbinden Sie die OnRobot Compute Box über Modbus-TCP-Kommunikation. Laut den technischen Unterlagen von OnRobot muss die Device ID 65 verwendet werden.
+
+[Abbildung: Bildschirm zur Eingabe von IP-Adresse und Device ID 65 in Connection Configure von Interface]
+
+2. Stellen Sie die Drehzahl des Sander auf 9000 ein. Laut OnRobot-Handbuch wird die Motordrehzahl über Address 1 eingestellt. Wenn Sie einen Wert zwischen 1000 und 9000 an Address 1 senden, wird die Betriebsdrehzahl des Sander eingestellt.
+
+[Abbildung: Einstellungen, die 9000 an Address 1 senden]
+
+3. Fügen Sie die Befehle zum Ein- und Ausschalten des Sander ein. Laut OnRobot-Handbuch steuert Address 0 das EIN/AUS des Motors. Senden Sie 1 an Address 0, wird der Motor eingeschaltet. Senden Sie 0 an Address 0, wird der Motor ausgeschaltet.
+
+[Abbildung: Einstellungen, die 1 zum Einschalten und 0 zum Ausschalten des Motors an Address 0 senden]
+
+4. Fügen Sie nach dem Einschalten des Motors die Funktion [Wait] ein, um zu warten, bis die gewünschte Drehzahl erreicht ist.
+
+[Abbildung: Programm mit einem Wait von 1 Sekunde nach dem Einschalten des Motors]
+
+### 3.5 Schritt 5: Grundbahn unter die Funktion [Force] setzen
+
+Fügen Sie der Grundbahn nun mit der Funktion [Force] die gewünschte Kraft hinzu.
+
+Setzen Sie die Bewegungsbefehle des Schleifabschnitts unter die Funktion [Force].
+
+[Abbildung: Programm vor (links) und nach (rechts) dem Verschieben von Move PB unter Force]
+
+Die Funktion [Wait] wird auch verwendet, um die Zeit zu berücksichtigen, die das Werkzeug nach Beginn der Kraftregelung zum Absenken auf die Oberfläche benötigt. (Gelbe Linie in der obigen Abbildung)
+
+Mit den folgenden Einstellungen drückt die Kraftregelung mit einer Kraft von 20N (etwa 2kg) auf die Oberfläche.
+
+[Abbildung: Fenster Force Control mit einem Sollwert von -20N für die Y-Achse]
+
+Die in Schritt 5 eingestellte Kraftregelung wird zur ursprünglichen Bahn aus Schritt 3-4 addiert. Der Roboter drückt daher während der Bewegung auf die Oberfläche.
+
+[Abbildung: Endgültige Bahn aus ursprünglicher Bahn und Kraftregelungseinstellungen]
+
+### 3.6 Schritt 6: Parameter auf die gewünschte Produktqualität abstimmen
+
+Beim Schleifen oder Polieren können die folgenden Punkte die Produktqualität beeinflussen.
+
+Stimmen Sie die folgenden Parameter fein ab, um die gewünschte Qualität zu erreichen.
+
+- Verfahrgeschwindigkeit des Roboters
+- Bahn (Gleichmäßigkeit der Grundbahn)
+- Drehzahl des Schleif-/Poliergeräts
+- Material / Eigenschaften des Schleifpapiers
+- Anpresskraft
+
+### 3.7 Ausführen und prüfen
+
+Diese Videos zeigen die Kraftregelung bei verschiedenen Arbeiten.
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+### 3.8 Hinweis: Bei Verwendung des Robotiq FT300
+
+Schließen Sie den Sensor Robotiq FT300 wie unten gezeigt an die Steuerbox an.
+
+[Abbildung: Verkabelung des Robotiq FT300 mit USB und 24V-Versorgung der Steuerbox]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_force_control).

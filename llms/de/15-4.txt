@@ -1,0 +1,682 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/plc_connectivity_items/communication_with_plc_hmi
+15.6.1 Kommunikation mit SPS/HMI (Fortsetzung 2)
+
+### 6.5 Ausführen und prüfen
+
+**RB-TCP-Daten auf der SPS lesen**
+
+[Abbildung: Video]
+
+**SPS-Daten auf dem RB lesen**
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_profinet).
+
+Beispiel 2009
+
+## 7. Schritt für Schritt: Mit einer Siemens-SPS kommunizieren (S7 Protocol)
+
+Richten Sie die SPS im TIA Portal ein und lesen und schreiben Sie dann einen Wert und ein Array.
+
+**Verwendete Funktionen:** Interface (Siemens PLC – S7 Protocol)
+
+### 7.1 S7 Protocol und Interface
+
+S7 Protocol ist eine Kommunikationsart, die von Siemens-SPS bereitgestellt wird. Die Siemens-SPS arbeitet als Server, das RB-System als Client. Im RB-System können Sie die S7-Protocol-Kommunikation über eine Unterfunktion von [Interface] verwenden.
+
+Klicken Sie auf das Symbol [Interface], um die Funktion [Interface] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm Symbol und Merkmale]
+
+Die Funktion [Interface – Siemens PLC(S7 Protocol)] hat die folgenden Unteroptionen.
+
+- Connection Configure (Verbindung einrichten)
+- Write Single variable (einzelne Variable schreiben)
+- Read Single variable (einzelne Variable lesen)
+- Write Array (Array schreiben)
+- Read Array (Array lesen)
+
+### 7.2 SPS einrichten (TIA Portal)
+
+※ In diesem Beispiel werden CPU 1212C DC/DC/DC und TIA Portal V16 verwendet.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Um die IP-Adresse zu ändern, müssen Sie zuerst diesen Punkt bearbeiten. Im Beispiel ist die IP-Adresse der SPS auf 192.168.0.100 eingestellt.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Aktivieren Sie für die Kommunikation mit der Robotersteuerung das Kontrollkästchen „Permit access with PUT/GET communication from remote partner“.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Fügen Sie unter „Watch and force tables“ eine neue Tabelle hinzu (Add new watch table), um die Änderungen der Adressen zu beobachten.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Geben Sie die Adressen ein, die Sie beobachten möchten.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+VORSICHT
+
+Verwenden Sie in einem DB nicht gleichzeitig Bytes und Wörter. Verwenden Sie für beide jeweils einen eigenen DB.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Wählen Sie „Extended download to device...“.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Drücken Sie die Schaltfläche Start search, um nach verbindbaren SPS zu suchen. Wählen Sie die gewünschte SPS und drücken Sie unten die Schaltfläche Load. Die aktuelle IP-Adresse der SPS darf von der für die Kommunikation verwendeten IP-Adresse abweichen.
+
+[Abbildung: Bildschirm S7-Protocol-Einstellungen im TIA Portal]
+
+Sie können die Inhalte ändern. Fahren Sie so fort, dass das Programm geladen wird.
+
+### 7.3 Interface – S7 Protocol
+
+**Connection Configure**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion stellt für die S7-Protocol-Kommunikation eine Verbindung zum SPS-Server her. Geben Sie die IP-Adresse der SPS ein.
+
+**Write Single Variable**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion sendet die gewünschte Zahl an eine bestimmte Adresse der SPS. Von den SPS-Adressen können M.B, M.W, D.B und D.W verwendet werden.
+
+**Read Single Variable**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion liest die an einer bestimmten Adresse der SPS gespeicherten Daten und speichert sie in einer Variablen des Robotersystems. Die Daten können in einem festgelegten Intervall gelesen werden, bis der gewünschte Wert eintrifft (Continue reading to target), oder nur einmal (Simple read).
+
+**Write Array**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion sendet die gewünschten Zahlen an bestimmte Adressen der SPS. Von den SPS-Adressen können M.B, M.W, D.B und D.W verwendet werden. Bei Verwendung von DB-Daten gilt die folgende Regel. (Adresse N von DB #: Adresse = # x 1000 + N)
+
+**Read Array**
+
+[Abbildung: Bildschirm Interface – S7 Protocol]
+
+Diese Funktion liest mehrere an bestimmten Adressen der SPS gespeicherte Datenwerte und speichert sie in einem Array des Robotersystems.
+
+### 7.4 Beispiel 1: Einzelne Daten lesen/schreiben
+
+[Abbildung: Bildschirm Beispiel 1: Einzelne Daten lesen/schreiben]
+
+1. Stellt die Verbindung zur SPS her.
+2. Deklariert die Variablen zum Lesen/Schreiben.
+3. Schreibt den Wert von „mw_send“ in MW0 der SPS.
+4. Schreibt den Wert von „dbw_send“ in DB2 Offset 0 der SPS.
+5. Liest den Wert von MW2 der SPS und speichert ihn in der Variablen „mw_read“.
+6. Liest den Wert von DB2 Offset 2 der SPS und speichert ihn in der Variablen „dbw_read“.
+7. Ändert die in die SPS geschriebenen Datenwerte.
+
+[Abbildung: Bildschirm Beispiel 1: Einzelne Daten lesen/schreiben]
+
+Schreiben Sie den Wert von „dbw_send“ in DB2 Offset 0 der SPS. Wählen Sie den Datentyp Word (DB_W). Der Offset ist 0, die Adresse also 2000 + 0 = 2000. Da es sich um DB2 handelt, wird die Adresse 2 × 1000 = 2000 verwendet.
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+### 7.5 Beispiel 2: Array-Daten lesen/schreiben
+
+[Abbildung: Bildschirm Beispiel 2: Array-Daten lesen/schreiben]
+
+1. Stellt die Verbindung zur SPS her.
+2. Deklariert die Arrays zum Lesen/Schreiben.
+3. Schreibt die Werte von „mw_send“ in MW0 und MW2 der SPS.
+4. Schreibt die Werte von „dbw_send“ in DB2 Offset 0 ~ 2 der SPS.
+5. Liest die Werte von MW4 und MW6 der SPS und speichert sie im Array „mw_read“.
+6. Liest die Werte von DB2 Offset 4 ~ 6 der SPS und speichert sie im Array „dbw_read“.
+7. Ändert die in die SPS geschriebenen Datenwerte.
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_siemens_s7).
+
+Beispiel 2014
+
+## 8. Schritt für Schritt: Logik ohne externe SPS erstellen (Software PLC)
+
+**Verwendete Funktionen:** Set-up › Software PLC
+
+Sie können im Roboter eine einfache SPS-Logik erstellen, ohne eine externe SPS anzuschließen. Sehen Sie sich zuerst die Einrichtung an und prüfen Sie dann, ob sich Werte und Ausgänge mit den Eingängen ändern.
+
+### 8.1 Software PLC einrichten
+
+- Mit dieser Funktion können Sie auch ohne externe SPS einfach eine SPS in der UI erstellen.
+- Sie befindet sich unter Set-up > System > Software PLC.
+
+[Abbildung: Menü Set-up (links) und Registerkarte Software PLC auf dem Bildschirm System (rechts)]
+
+1. Registrieren Sie den gewünschten Zustand.
+- On (Always): Arbeitet immer, unabhängig davon, ob ein Programm läuft.
+- On (Idle): Arbeitet, wenn kein Programm läuft.
+- On (Non-Idle): Arbeitet, während ein Programm läuft.
+
+[Abbildung: Bildschirm zur Auswahl des Zustands aus On (Always), On (Idle) und On (Non-Idle)]
+
+2. Tragen Sie die gewünschte Logik in Input1, Operator und Input2 ein.
+3. Erfüllen Input1 und Input2 die Bedingung von Operator, wird Output ausgeführt.
+
+[Abbildung: Liste von Input 1 (links) und Liste von Operator (rechts)]
+
+4. Wird zum Beispiel Digitaleingang 0 High (True), wird Digitalausgang 0 High, unabhängig davon, ob ein Programm läuft.
+
+[Abbildung: Einstellungen, die DIGITAL_OUT_0 auf High setzen, wenn DIGITAL_IN_0 High ist]
+
+### 8.2 Ausführen und prüfen
+
+In diesem Beispiel wird der Wert einer Benutzervariablen (MOD_USER) geändert, wenn ein Digitaleingang eingeht.
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+### 8.3 Zwei Eingänge mit einem Dummy kombinieren
+
+Ein Dummy ist ein Signal, das ein Zwischenergebnis kurzzeitig hält.
+
+[Abbildung: Einstellungen, die DO 12 ausgeben, wenn Dummy 0 oder Dummy 1 eingeschaltet wird]
+
+- DI 13 = High → Dummy 0
+- DI 14 = High → Dummy 1
+- Dummy 0 oder Dummy 1 → DO 12
+
+Wird Dummy0 oder Dummy1 High, wird Ausgang 12 eingeschaltet.
+
+[Abbildung: Video]
+
+### 8.4 Mehrere Ausgänge mit einem Dummy ausgeben
+
+[Abbildung: Einstellungen, die mit DI 15 Dummy 0 einschalten, um DO 12 und DO 13 gemeinsam auszugeben]
+
+Mit Dummy 0 werden Digital_Out_12 und Digital_Out_13 High, wenn Digital_In_15 High wird.
+
+Mit einem Dummy erhalten Sie also aus einem Eingangssignal mehrere Ausgangssignale.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_sw_plc).
+
+Beispiel 3012
+
+## 9. Schritt für Schritt: Mit einer Allen-Bradley-SPS kommunizieren (EtherNet/IP)
+
+Richten Sie die SPS in Studio5000 ein und fügen Sie die EDS-Datei des RB hinzu. Lesen Sie dann den Roboterstatus und senden Sie Befehle.
+
+**Verwendete Funktionen:** Set-up › Interface › EtherNet/IP
+
+### 9.1 Studio5000 verbinden (PC – SPS, USB-Verbindung)
+
+1. Communications → Who Active
+2. Wählen Sie den gewünschten Port und klicken Sie auf Go online.
+
+[Abbildung: Bildschirm Studio5000 verbinden (PC – SPS, USB-Verbindung)]
+
+3. Download → Download → Downloading (Online Mode)
+
+[Abbildung: Bildschirm Studio5000 verbinden (PC – SPS, USB-Verbindung)]
+
+### 9.2 IP der SPS einstellen
+
+1. Ethernet → module properties
+2. Geben Sie die IP-Adresse ein und klicken Sie auf Apply.
+
+[Abbildung: Bildschirm IP der SPS einstellen]
+
+### 9.3 EDS (RB) hinzufügen
+
+1. EDS Hardware Installation Tool ausführen → Auf Add klicken → Browse... (Datei RainbowRobotics_EDS hinzufügen)
+
+[Abbildung: Bildschirm EDS (RB) hinzufügen]
+
+2. Next → Next → Next → Finish
+
+[Abbildung: Bildschirm EDS (RB) hinzufügen]
+
+3. Ethernet → New Module
+4. Auf Rainbow-Robotics klicken → Create
+
+[Abbildung: Bildschirm EDS (RB) hinzufügen]
+
+5. IP einstellen → OK
+
+[Abbildung: Bildschirm EDS (RB) hinzufügen]
+
+### 9.4 Tags Data prüfen
+
+1. Logic → Monitor Tags
+2. Tag – Expand All "Data" Members
+
+[Abbildung: Bildschirm Tags Data]
+
+3. Monitor Tags
+
+[Abbildung: Bildschirm Tags Data]
+
+### 9.5 Ethernet-IP des RB einstellen
+
+1. Set up → Socket/Serial → Control-Box Address
+
+[Abbildung: Bildschirm Ethernet-IP des RB einstellen]
+
+2. Set up → Interface → EtherNet/IP, ProfiNet, OPC-UA → EtherNet/IP On
+
+[Abbildung: Bildschirm Ethernet-IP des RB einstellen]
+
+### 9.6 Ausführen und prüfen
+
+**Roboter → SPS, I.Data** (2~3 : BOX_DIGITAL_OUT_0~15)
+
+[Abbildung: Video]
+
+**Roboter → SPS, I.Data** (50 : STATE_IS_TP_CONNECTED, 51 : STATE_IS_PROGRAM_RUN)
+
+[Abbildung: Video]
+
+**SPS → Roboter, O.Data** (1 : BOX_DIGITAL_OUT_MASK_0~15, 2 : BOX_DIGITAL_OUT_0~15)
+
+[Abbildung: Video]
+
+**SPS → Roboter, O.Data** (40 : CTRL_START_PROG_ONCE, 41 : CTRL_START_PROG_REPEAT, 42 : CTRL_PAUSE_PROG, 43 : CTRL_STOP_PROG)
+
+[Abbildung: Video]
+
+VORSICHT
+
+In die Werte von Data 40~49 müssen Sie 100~109 eintragen.
+
+### 9.7 RB EDS Tags Map
+
+**I.Data**
+
+[Abbildung: Bildschirm RB EDS Tags Map]
+
+[Abbildung: Bildschirm RB EDS Tags Map]
+
+**O.Data**
+
+[Abbildung: Bildschirm RB EDS Tags Map]
+
+[Abbildung: Bildschirm RB EDS Tags Map]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_allen_bradley).
+
+Beispiel 3013
+
+## 10. Schritt für Schritt: Mit einer KEYENCE-SPS kommunizieren (MC Protocol)
+
+Richten Sie die SPS in KV STUDIO ein und erstellen Sie dann ein Programm, das die Werte des DM-Bereichs liest und schreibt.
+
+**Verwendete Funktionen:** Interface (Mitsubishi PLC (MC Protocol))
+
+### 10.1 KEYENCE-SPS einrichten (KV STUDIO)
+
+1. Erstellen Sie ein neues Projekt. (Create New Project)
+2. Create New Project → OK. Geben Sie den Projektnamen ein und wählen Sie das Zielgerätemodell.
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+3. setting → Yes
+4. Confirm unit setting information → Read unit setting(U)
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+5. Unit editor
+6. Leading DM No. einstellen
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+7. IP address, MC protocol(Enable, Binary, port) einstellen
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+8. Online edit mode
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+9. Online edit mode: Device default – Set, Set – Setup device – OK
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+10. Device value window einstellen: Monitor/Simulator – Device value batch edit/read window, Add device – Batch insert
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+11. Device value window einstellen: Batch insert Set (Select device: DM) – OK
+
+[Abbildung: Bildschirm KEYENCE-SPS einrichten (KV STUDIO)]
+
+### 10.2 RB einrichten
+
+[Abbildung: Bildschirm RB einrichten]
+
+- Set up – Socket/Serial
+- Control box IP address: passend zur IP der SPS einstellen
+
+### 10.3 DM-Werte lesen (Read)
+
+**Programm DM Read**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+- Assign – Variable, Array
+- Interface – Function: Connection Configure
+- Interface – Function: Read Single variable (D305 -> var1)
+- Interface – Function: Read Array (D300 ~ D319 -> arr1)
+- Debug: var1, arr1
+
+**Interface – Function : Connection Configure**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+- Device Type: Mitsubishi PLC(MC Protocol)
+- Function: Connection Configure
+Diese Funktion stellt für die MC-Protocol-Kommunikation eine Verbindung zum SPS-Server her.
+- Geben Sie IP-Adresse und Portnummer der SPS ein.
+- Protocol Type: MC3-E Binary
+
+**Interface – Function : Read Single variable**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+- Function : Read Single variable
+Diese Funktion liest die an einer bestimmten Adresse der SPS gespeicherten Daten und speichert sie in einer Variablen des Robotersystems.
+- RB Variable Name : var1
+- PLC D Address : D305
+- D305 → var1
+
+**Interface – Function : Read Array**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+- Function : Read Array
+Diese Funktion liest die an bestimmten Adressen der SPS gespeicherten Daten und speichert sie in einer Array-Variablen des Robotersystems.
+- RB Array Name : arr1
+- PLC Start Address(DM) : D300, Length : 20
+- D300 ~ D319 → arr1
+
+**Werte von DM Read**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Read]
+
+### 10.4 DM-Werte schreiben (Write)
+
+**Programm DM Write**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+- Assign – Variable : var1 = 317
+- Assign – Array : arr1 = {0,1,2,3,4,5,6,7,8,9}
+- Interface – Function: Connection Configure
+- Interface – Function : Write Single variable (var1 : 317 -> D317)
+- Interface – Function : Write Array (arr1 = {0,1,2,3,4,5,6,7,8,9} -> D300 ~ D309)
+
+**Interface – Function : Connection Configure**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+- Device Type: Mitsubishi PLC(MC Protocol)
+- Function: Connection Configure
+Diese Funktion stellt für die MC-Protocol-Kommunikation eine Verbindung zum SPS-Server her.
+- Geben Sie IP-Adresse und Portnummer der SPS ein.
+- Protocol Type: MC3-E Binary
+
+**Interface – Function : Write Single variable**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+- Function : Write Single variable
+Diese Funktion sendet die gewünschte Zahl an eine bestimmte Adresse der SPS.
+- RB Trans. Value Name : var1
+- PLC D Address : D317
+- var1 → D317
+
+**Interface – Function : Write Array**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+- Function : Write Array
+Diese Funktion sendet das gewünschte Zahlen-Array an bestimmte Adressen der SPS.
+- RB Array Name : arr1, Length : 10
+- PLC Start Address : D300
+- arr1 = {0,1,2,3,4,5,6,7,8,9} → D300 ~ D309
+
+**Werte von DM Read**
+
+[Abbildung: Bildschirm KEYENCE PLC MC Protocol Test – DM Write]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_keyence_mc_protocol).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/virtual_controlbox
+15.7 Virtuelle Steuerbox (OLP)
+
+# Installation der virtuellen Steuerbox v7.2
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/virtual_controlbox_items/installing_the_virtualbox_platform
+15.7.1 Installieren der VirtualBox-Plattform
+
+# Installieren der VirtualBox-Plattform
+
+**VirtualBox auf dem Benutzer-PC installieren**
+
+(1)	Klicken Sie unter dem folgenden Link (https://www.virtualbox.org/wiki/Downloads) auf die Schaltfläche Windows hosts, um die Installationsdatei herunterzuladen. Zum Betrieb der virtuellen Steuerbox ist ein virtuelles Linux-System erforderlich, daher muss das obige Programm installiert werden.
+
+[Abbildung]
+
+(2)	Installieren Sie das Programm ohne weitere Einstellungen über die Schaltflächen Next/Yes.
+
+[Abbildung]
+
+(3)	Starten Sie das Programm nach Abschluss der Installation.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/virtual_controlbox_items/installing_and_running_the_simulator_program
+15.7.2 Installieren und Starten des Programms der virtuellen Steuerbox
+
+# Installieren und Starten des Programms der virtuellen Steuerbox
+
+**Starten der virtuellen Steuerbox mit VirtualBox**
+
+(1)	Öffnen Sie die Einstellung **Tools->Network**.
+
+[Abbildung]
+
+(2)	Gehen Sie zu Tools → Network, öffnen Sie den Bereich Adapter und stellen Sie die Netzwerkadresse wie folgt ein. Geben Sie zum Beispiel „_10.0.2.100_“ ein.
+Verwenden Sie bereits eine IP-Adresse im Bereich _10.0.2.100_, können Sie eine andere, nicht belegte IP-Adresse zuweisen.
+Klicken Sie nach Eingabe der IP-Adresse zur Bestätigung auf die Schaltfläche „OK“.
+
+[Abbildung]
+
+(3)	Öffnen Sie die offizielle Website von Rainbow Robotics und gehen Sie zu Tech Support → Cobot Resources.
+
+[Abbildung]
+
+(4)	Klicken Sie oben auf der Seite der technischen Dokumente für Cobots von Rainbow Robotics auf die Registerkarte „Downloads“.
+
+[Abbildung]
+
+(5)	Suchen Sie auf der Seite [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download#software-simulator) unter „Software > Virtuelle Steuerbox“ die „Virtuelle Steuerbox 8.4.4“ und klicken Sie auf „OVA“, um sie herunterzuladen.
+
+(6)	Kehren Sie zu VirtualBox zurück und gehen Sie zu File → Import Appliance.
+
+[Abbildung]
+
+(7)	Importieren Sie die in Schritt (5) heruntergeladene Datei RBVirtualSimulator.ova.
+
+[Abbildung]
+
+(8)	Prüfen Sie im Einstellungsbereich unten, ob die Konfiguration mit dem Referenzbild übereinstimmt. Klicken Sie dann auf „Finish“, um den Vorgang abzuschließen.
+
+[Abbildung]
+
+(9) Wurde das virtuelle System erfolgreich hinzugefügt, wird links RBVirtualSimulator registriert.
+
+[Abbildung]
+
+(10) Tritt beim Ausführen ein Fehler auf, klicken Sie auf die Schaltfläche „Change Network Settings“.
+
+[Abbildung]
+
+(11) Klicken Sie links auf RBVirtualSimulator und dann oben auf „Settings“. Öffnen Sie den Bereich „Network“. Stellen Sie für Adapter 1 „Attached to:“ auf „Host-Only Adapter“. Wählen Sie im Feld „Name:“ den „VirtualBox Host-Only Ethernet Adapter“. Klicken Sie zuletzt auf „OK“, um die Einstellungen zu speichern.
+
+[Abbildung]
+
+(12) Starten Sie RBVirtualSimulator nach Abschluss der Einstellungen neu.
+Die virtuelle Steuerbox sollte nun erfolgreich hochfahren. Warten Sie, bis auf dem Bildschirm die Meldung „***daemon started successfully**“ erscheint.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/virtual_controlbox_items/running_and_connecting_rb_virtual_control_box_rb
+15.7.3 Starten und Verbinden der virtuellen RB-Steuerbox – RB Window UI
+
+# Starten und Verbinden der virtuellen RB-Steuerbox – RB Window UI
+
+**Starten und Verbinden der virtuellen RB-Steuerbox – Programm RB Window UI**
+
+(1)	Entpacken Sie die Windows-Datei, die Sie unter „Neueste Software“ auf der Seite [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download) heruntergeladen haben, und starten Sie RB_window.exe.
+
+    (2)	Starten Sie die RB Window UI und klicken Sie auf die Schaltfläche „Network (
+     [Abbildung]
+    )“.
+
+Stellen Sie in den Tablet-Verbindungseinstellungen Mode auf TCP/IP Connection und geben Sie als IP-Adresse 10.0.2.7 ein. (Da der IP-Bereich von VirtualBox 10.0.2.100 ist, wird 10.0.2.7 verwendet. Passen Sie diese Adresse an den von Ihnen eingestellten IP-Bereich an.)
+
+[Abbildung]
+
+(3)	Bei erfolgreicher Verbindung erscheint neben „Network Connected“ ein grünes Licht.
+
+[Abbildung]
+
+(4)	Im Simulationsmodus können Sie die gewünschten Roboterposen testen.
+
+(Da es sich um eine virtuelle Steuerbox handelt, ist der Modus Real Robot nicht verfügbar.)
+
+[Abbildung]
+
+(5)	Kann die RB Window UI keine Verbindung zur virtuellen Steuerbox herstellen, prüfen Sie die statische IP-Adresse, die dem „VirtualBox-Host-Only Ethernet Adapter“ auf Ihrem PC zugewiesen ist.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/robodk_setup_basic
+15.8 Grundlagen von RoboDK (OLP)
+
+# Grundlegende Einrichtung von RoboDK v1.5
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/robodk_setup_basic_items/how_to_setup_robodk_olp
+15.8.1 Einrichtung von RoboDK OLP
+
+# Einrichtung von RoboDK OLP
+
+RoboDK ist ein kommerzielles/kostenloses Werkzeug zur Offline-Programmierung von Robotern.
+
+## 1. RoboDK herunterladen
+
+Öffnen Sie die Website von RoboDK. (https://robodk.com)
+
+Melden Sie sich an bzw. registrieren Sie sich und laden Sie die passende Version für das Betriebssystem Ihres PCs herunter.
+
+## 2. RoboDK installieren und starten
+
+Installieren Sie RoboDK mit der heruntergeladenen Installationsdatei und starten Sie RoboDK.
+
+## 3. 3D-Datei des Hintergrunds/der Arbeitsumgebung einfügen/importieren
+
+[Abbildung]
+[Abbildung]
+
+## 4. Laden Sie das gewünschte Robotermodell herunter und öffnen Sie es.
+
+[Abbildung]
+
+(Nach Rainbow suchen)
+[Abbildung]
+
+[Abbildung]
+[Abbildung]
+[Abbildung]
+
+## 5. Laden Sie das gewünschte Werkzeug-/Greifermodell.
+
+Ordnen Sie nach dem Laden der Datei die Werkzeugmodelldatei in der Baumansicht links als Unterelement des Roboterarms ein.
+
+[Abbildung]
+[Abbildung]
+
+## 6. Position und Orientierung der 3D-Hintergrunddatei ausrichten
+
+Doppelklicken Sie auf den Hintergrund (Frame). Ändern Sie X, Y, Z, Rx, Ry, Rz, um Position und Rotation der 3D-Datei des Arbeitsraums anzupassen.
+
+[Abbildung]
+[Abbildung]
+[Abbildung]
+
+## 7. Roboterarm positionieren und ausrichten
+
+Doppelklicken Sie auf das Objekt des Roboterarms, um seine Befestigung auf die gewünschte Position und Rotation einzustellen.
+
+[Abbildung]
+[Abbildung]
+
+## 8. Werkzeug positionieren und ausrichten
+
+Doppelklicken Sie auf die 3D-Datei des eingefügten Werkzeugs.
+
+[Abbildung]
+
+Wie in der folgenden Abbildung erscheint rechts das Einstellungsfenster. Klicken Sie auf [More Options].
+
+[Abbildung]
+
+In der folgenden Abbildung wird im rechten Einstellungsbildschirm im oberen Bereich das TCP-Koordinatensystem und im unteren Bereich die Befestigungsposition und -richtung des Werkzeugs eingestellt.
+
+[Abbildung]
+
+Passen Sie den unteren Bereich an, um Position und Orientierung des Werkzeugs wie gewünscht einzustellen.
+
+[Abbildung]
+
+Passen Sie den oberen Bereich an, um die gewünschte Position und Richtung des TCP einzustellen.
+
+[Abbildung]
+
+## 9. Roboter-Jog
+
+Doppelklicken Sie nach Abschluss der obigen Schritte 1 bis 8 auf das Robotermodell.
+
+[Abbildung]
+
+Rechts erscheint wie unten gezeigt das Jog-Fenster. Möglich sind TCP-basierter und gelenkbasierter Jog.
+
+[Abbildung]
+[Abbildung]
+
+## 10. Testen mit verschiedenen RoboDK-Funktionen
+
+Die Grundeinstellung ist abgeschlossen.
+
+RoboDK bietet verschiedene integrierte Funktionen, z. B. das Erstellen virtueller Zielpunkte und das Testen von Move-J-/Move-L-Bewegungen.
+
+Ausführliche Hinweise zur Verwendung von RoboDK finden Sie auf der Website von RoboDK.
+
+[Abbildung]
+[Abbildung]
+[Abbildung]

@@ -1,0 +1,163 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/teaching_programming_items/point_function
+
+# Función Point
+
+[Figura]
+
+Como se ha explicado en la función Move, Point es una función subordinada de Move.
+
+Move especifica el atributo del movimiento, y Point configura la información del punto de destino al que se moverá el brazo robótico según dicho atributo.
+
+El valor de destino que se configura en Point depende del atributo de movimiento configurado en Move.
+
+- Puntos subordinados de la familia de movimiento articular (Move J, Move JB):
+
+se configuran los ángulos de las 6 articulaciones de la postura de destino
+
+- Puntos subordinados de la familia de movimiento lineal (Move L, Move PB (antes Move LB), Move JL, Move ITPL, Move Pro):
+
+se configuran las coordenadas cartesianas del punto de destino o de paso
+
+La estructura básica de la ventana emergente de configuración de Point es la siguiente.
+
+[Figura]
+
+Cada zona se describe en la siguiente tabla.
+
+|  | Descripción |
+| ① | Permite asignar un nombre al punto. / No es obligatorio. / Si se asigna un nombre, la información de posición del punto puede utilizarse después como una variable. |
+| ② | Opción para elegir el tipo de configuración del punto. / Los puntos subordinados de Move J tienen tres opciones de configuración, / y los de Move L, cuatro. / Al crear un punto, el tipo predeterminado es ‘Absolute’. |
+| ③ | Configura la velocidad y la aceleración hasta el punto de destino. |
+| ④ | Obtiene la información de la postura/los ángulos actuales del robot. / Tras llevar el robot al punto/postura deseado con el jog o el guiado manual, pulse Obtener (Get) para incorporar esa información al punto. / Para guardar la nueva información, debe pulsarse el botón Aplicar (Set) (n.º 8). / Según el tipo de punto (n.º 2), este botón puede estar disponible o no. |
+| ⑤ | Función para moverse a la postura especificada. / El robot se mueve a la postura guardada mientras se mantiene pulsado el botón. / El desplazamiento es de tipo Joint movement. Al completarse, aparece un mensaje emergente que lo indica. / Según el tipo de punto (n.º 2), este botón puede estar disponible o no. |
+| ⑥ | Función para moverse a la postura especificada. / El robot se mueve a la postura guardada mientras se mantiene pulsado el botón. / El desplazamiento es de tipo Linear Movement. Al completarse, aparece un mensaje emergente que lo indica. / Según el tipo de punto (n.º 2), este botón puede estar disponible o no. |
+| ⑦ | Especifica la condición de salida del movimiento (se introduce en Finish at) y el tiempo de salida (se introduce en Stopping time). No es obligatorio. / Si no se introduce, el movimiento termina con normalidad al llegar al punto/postura de destino. / Si se configuran una condición y un tiempo de salida, aunque no se haya llegado al punto/postura de destino, / al cumplirse la condición el movimiento se detiene en el tiempo de salida configurado y se pasa al siguiente movimiento. / El valor mínimo del tiempo de salida es 0 segundos. |
+| ⑧ | Guarda los ajustes modificados. |
+| ⑨ | Cierra la ventana de configuración. Si hay ajustes modificados, debe pulsarse el botón Set (n.º 8). |
+
+※ El siguiente esquema muestra la función del elemento n.º 4 de la tabla anterior, Obtener (Get).
+
+1. Moverse a la postura/posición deseada con el jog o el guiado manual
+
+    [Figura]
+
+2. Pulsar el botón Obtener (Get) para cargar la información de la postura/posición actual
+
+    [Figura]
+
+3. Comprobar que se haya aplicado y guardar
+
+    [Figura]
+
+※ El siguiente esquema muestra la función del elemento n.º 7 de la tabla anterior, Finish at/Stopping time.
+
+1. Si no se utiliza la función Finish at (campo vacío)
+
+El movimiento termina al llegar al punto de destino configurado y se ejecuta el siguiente comando
+
+    [Figura]
+
+2. Si se utiliza la función Finish at (se introduce una expresión condicional)
+
+Al cumplirse la condición de Finish at, el movimiento termina aunque no se haya llegado al punto de destino y se ejecuta el siguiente comando
+
+Si la condición no se cumple durante el movimiento, se llega con normalidad al punto de destino y se ejecuta el siguiente comando
+
+    [Figura]
+
+## 1. Opciones de configuración según el tipo de Move
+
+Según el tipo de Move, existen las siguientes opciones de configuración.
+
+| Puntos subordinados de la familia de movimiento articular |
+| Opción | Absolute | Ángulos de destino de las articulaciones; se utilizan valores fijos. / Lleve el robot a la postura deseada con el jog o el guiado manual y utilice la función Get (obtener) / para configurar los ángulos de las articulaciones. |
+| Variable | El usuario puede introducir libremente los ángulos de destino de las articulaciones. / Lleve el robot a la postura deseada con el jog o el guiado manual y utilice la función Get (obtener) / para configurar los ángulos de las articulaciones. / Admite variables y operaciones matemáticas. |
+| Relative | Configura la variación de los ángulos respecto a la postura anterior. / Si se introduce 0 en la variación de todas las articulaciones, el comando indica al robot / que se mueva a la misma postura angular que la anterior. / Admite variables y operaciones matemáticas. |
+
+| Puntos subordinados de la familia de movimiento lineal |
+| Opción | Absolute | Coordenadas cartesianas de destino; se utilizan valores fijos. / Mueva el TCP del robot con el jog o el guiado manual y utilice la función Get (obtener) / para configurar las coordenadas cartesianas. / El sistema de coordenadas de referencia es el sistema de coordenadas Base del brazo robótico / (sistema de coordenadas predeterminado del fabricante). |
+| Variable | El usuario puede introducir libremente las coordenadas cartesianas de destino. / El sistema de coordenadas de referencia es el sistema de coordenadas Base del brazo robótico / (sistema de coordenadas predeterminado del fabricante). / Mueva el TCP del robot con el jog o el guiado manual y utilice la función Get (obtener) / para configurar las coordenadas cartesianas. / Admite variables y operaciones matemáticas. |
+| Relative | Permite especificar el punto de destino mediante una distancia/un ángulo relativos (offset) / respecto al punto anterior o a un punto determinado. / En Reference Point (punto de referencia) se elige el punto a partir del cual se realiza el desplazamiento relativo. / El valor predeterminado es PT_LAST_TCP, que representa el último punto de llegada. / También puede tomarse como referencia cualquier otro point. / En Reference Frame (sistema de coordenadas de referencia) se elige el sistema de coordenadas / respecto al que se especifica el desplazamiento relativo. / El valor predeterminado es Frame_Base, que representa el sistema de coordenadas Base del brazo robótico. / Puede cambiarse al sistema de coordenadas del usuario o al sistema local de la herramienta. / Admite variables y operaciones matemáticas. |
+| User / Coordinate | Es similar a Variable, pero configura el punto de destino respecto a un sistema de coordenadas / del usuario. / En Reference Frame (sistema de coordenadas de referencia) puede seleccionarse / el sistema de coordenadas del usuario que se tomará como referencia. / Al seleccionar el sistema de referencia y utilizar la función Get (obtener), / la información de postura/posición actual del robot se introduce automáticamente respecto al sistema seleccionado. / Por ejemplo, si se selecciona el sistema de coordenadas del usuario n.º 0 y se introduce 0 en todas las coordenadas cartesianas, / el TCP se mueve al origen de ese sistema de coordenadas. / Admite variables y operaciones matemáticas. |
+
+La composición de la UI según el tipo de punto es la siguiente.
+
+## 2. Composición de la UI de la familia de movimiento articular
+
+- Familia de movimiento articular - Absolute
+
+[Figura]
+
+① Opción Absolute.
+
+② Con el botón Obtener (Get) se guardan los valores de postura/ángulo del robot.
+
+- Familia de movimiento articular - Variable
+
+[Figura]
+
+① Opción Variable.
+
+② El usuario puede introducir directamente los ángulos de las articulaciones de la postura de destino o introducir variables en forma de expresiones.
+
+- Familia de movimiento articular - Relative
+
+[Figura]
+
+① Opción Relative.
+
+② Se introduce en unidades de ángulo cuánto se moverá cada articulación respecto al ángulo anterior. Admite variables y expresiones.
+
+## 3. Composición de la UI de la familia de movimiento lineal
+
+- Familia de movimiento lineal - Absolute
+
+[Figura]
+
+① Opción Absolute.
+
+② Con el botón Obtener (Get) se guardan los valores de postura/posición del robot. El sistema de referencia de las coordenadas cartesianas es el de la base del robot.
+
+- Familia de movimiento lineal - Variable
+
+[Figura]
+
+① Opción Variable.
+
+② El usuario puede introducir libremente las coordenadas cartesianas de destino. También puede introducir variables en forma de expresiones.
+
+El sistema de referencia de las coordenadas cartesianas es el de la base del brazo robótico.
+
+- Familia de movimiento lineal - Relative
+
+[Figura]
+
+① Opción Relative.
+
+② Se introduce el offset de distancia/ángulo del desplazamiento relativo. También pueden utilizarse variables.
+
+③ Permite elegir el punto a partir del cual se realiza el desplazamiento relativo. El valor predeterminado es PT_LAST_TCP, que representa el último punto de llegada. También puede tomarse como referencia cualquier otro punto.
+
+④ Permite elegir el sistema de coordenadas respecto al que se especifica el desplazamiento relativo.
+
+El valor predeterminado es Frame_Base, que representa el sistema de coordenadas Base del brazo robótico. Puede cambiarse al sistema de coordenadas del usuario o al sistema local de la herramienta.
+
+- Familia de movimiento lineal - User coordinate
+
+[Figura]
+
+① Opción User Coordinate (sistema de coordenadas del usuario).
+
+② Es similar a Variable, pero configura el punto de destino respecto a un sistema de coordenadas del usuario. También pueden introducirse variables.
+
+③ Permite seleccionar el sistema de coordenadas del usuario que se tomará como referencia.
+
+④ Al seleccionar el sistema de referencia y utilizar la función Obtener (Get), la información de postura/posición actual del robot se introduce automáticamente respecto al sistema seleccionado.
+
+PRECAUCIÓN
+
+- El sistema de coordenadas del usuario (User-Coordinate) puede configurarse en el menú Coordinate de la pantalla Setup o con la función de configuración (Setting) de la pantalla Make.
+
+- Pueden configurarse y utilizarse hasta 3 sistemas de coordenadas del usuario.
+
+- De fábrica, el sistema de coordenadas del usuario está configurado igual que el sistema de coordenadas de la base del robot.

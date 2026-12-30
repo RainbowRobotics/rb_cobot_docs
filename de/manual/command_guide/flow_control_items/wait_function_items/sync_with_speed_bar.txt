@@ -1,0 +1,18 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/sync_with_speed_bar
+
+# Sync with Speed-bar
+
+Wählen Sie den Modus „Wait (Time Condition)“.
+
+[Abbildung: Einstellung Sync im Modus Time Condition]
+
+Geben Sie die Wartezeit im zweiten roten Feld ein.
+
+Die Zeit (Einheit: Sekunden) kann auch in Schritten von 0.01 Sekunden eingestellt werden.
+
+Im Sync-Modus wird die Wartezeit mit dem Geschwindigkeitsregler synchronisiert.
+
+```text
+Wait time 3 sec + Speed bar 100% => Wait 3 seconds
+Wait time 1.5 sec + Speed bar 30% => Wait 4.5 seconds
+```

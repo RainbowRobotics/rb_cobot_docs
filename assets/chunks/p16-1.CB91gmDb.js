@@ -1,0 +1,1 @@
+const o="/rb_cobot_docs/example_manual/common/analog_welding_machine/p13-1.jpg",a="/rb_cobot_docs/example_manual/common/analog_welding_machine/p15-1.jpg",_="/rb_cobot_docs/example_manual/common/analog_welding_machine/p16-1.jpg";export{o as _,a,_ as b};

@@ -1,0 +1,161 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/movement_functions_items/jb_and_jb2_moves
+
+# Movimientos JB y JB2
+
+## 12.7.28 move_jb_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move JB.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+move_jb_clear()   # Initialize (Clear) the point list to be used in Move JB.
+```
+
+## 12.7.29 move_jb_add(J)
+
+Esta función añade a la lista los ángulos de las articulaciones que se utilizan en Move JB.
+
+- Entrada:
+
+J: ángulos de destino de las articulaciones
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+move_jb_add(my_joint1)  # add ‘my_joint1’ to the Move JB list.
+move_jb_add(my_joint2)  # add ‘my_joint2’ to the Move JB list.
+```
+
+## 12.7.30 move_jb_run(v, v, v=1)
+
+Esta función ejecuta Move JB con los puntos añadidos mediante move_jb_add.
+
+- Entrada:
+
+v: velocidad (𝒅𝒆𝒈/𝒔)
+
+v: aceleración (𝒅𝒆𝒈/𝒔𝟐)
+
+v: indicador de espera **(predeterminado: 1)**
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+move_jb_clear()         # Clear the Move JB list.
+
+move_jb_add(my_joint1)  # add ‘my_joint1’ to the Move JB list.
+move_jb_add(my_joint2)  # add ‘my_joint2’ to the Move JB list.
+
+move_jb_run(50, 20)     # Moves smoothly without stopping to the previously set joint angles.
+```
+
+## 12.7.31 move_jb2_clear()
+
+Inicializa (borra) la lista de puntos que se utilizará en Move JB2 (mezcla basada en el tiempo).
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+# Initialize (Clear) the point list to be used in Move JB2.
+move_jb2_clear()
+```
+
+## 12.7.32 move_jb2_add(J, v, v, 0, v)
+
+Esta función añade a la lista los ángulos de las articulaciones que se utilizan en Move JB2.
+
+- Entrada:
+
+J: ángulos de destino de las articulaciones
+
+v: velocidad (𝒅𝒆𝒈/𝒔)
+
+v: aceleración (𝒅𝒆𝒈/𝒔𝟐)
+
+0: dummy
+
+v: relación de mezcla (%)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+# add ‘my_joint1’ to the Move JB2 list. (with 50% blend rate)
+move_jb2_add(my_joint1, 60, 80, 0, 50)
+
+# add ‘my_joint2’ to the Move JB2 list. (with 100% blend rate)
+move_jb2_add(my_joint2, 90, 100, 0, 100)
+```
+
+## 12.7.33 move_jb2_run( v=1)
+
+Esta función ejecuta Move JB2 con los puntos añadidos mediante move_jb_add2.
+
+- Entrada:
+
+v: indicador de espera (predeterminado: 1)
+
+- 0 = sin espera (Non-Block).
+- 1 = espera a que finalice el movimiento (Block).
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+jnt my_joint1 = {0, 0,0,0,0,0}
+jnt my_joint2 = {90,30,15,0,0,0}
+
+# Clear the Move JB2 list.
+move_jb2_clear()
+
+# add ‘my_joint1’ to the Move JB2 list.
+move_jb2_add(my_joint1, 10, 20, 0, 100)
+# add ‘my_joint2’ to the Move JB2 list.
+move_jb2_add(my_joint2, 60, 80, 0, 80)
+
+# Moves smoothly without stopping to the previously set joint angles.
+move_jb2_run()
+```

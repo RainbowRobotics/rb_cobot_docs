@@ -1,0 +1,173 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/example_3006_onrobot_eye
+
+# Ejemplo 3006. OnRobot Eye
+
+**Función utilizada:** Interface (OnRobot Eye)
+
+Ejemplo 3006
+
+## 1. Paso a paso: localizar piezas y marcas de referencia con OnRobot Eye
+
+En este ejemplo se instala la cámara OnRobot Eye, se localizan la pieza y la marca de referencia (Landmark) y se mueve el robot. La cámara solo debe configurarse la primera vez.
+
+### 1.1 Configuración de OnRobot Eye
+
+1. Conecte la Eye Box al PC.
+2. Abra el navegador y acceda a 192.168.1.1.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+3. Introduzca el USERNAME y el PASSWORD iniciales. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+4. Seleccione Eyes.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+5. Compruebe la información del dispositivo.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+6. Compruebe los ajustes de montaje (Mounting Settings). [Model] del robot → seleccione HANWHA(NONE) (RB se añadirá próximamente).
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+7. Compruebe los ajustes de montaje (Mounting Settings).
+Selección de la posición de montaje de la cámara → ROBOT (si la cámara está montada en el robot con su soporte específico)
+Selección de la posición de montaje de la cámara → EXTERNAL (si la cámara no está montada en el robot)
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+8. Compruebe los ajustes de montaje (Mounting Settings). Seleccione la rotación (rotation) y la inclinación (tilt) según la orientación de la instalación.
+9. Guarde los ajustes de montaje.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+### 1.2 Configuración de Inspection
+
+**Configuración de la vista de cámara**
+
+1. Vaya a Inspection – Camera View – ADD NEW CAMERA VIEW o ADD NEW CLOSE-UP CAMERA VIEW. Seleccione una de las dos opciones según el ángulo de visión. Este manual se basa en Close-up Camera View.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+2. Coloque el robot en posición.
+3. Configure la exposición (Exposure).
+4. Configure el balance de blancos (Color White Balance).
+5. Cuando la imagen se vea suficientemente bien, coloque la Landmark. (Al hacerlo, se activa el botón NEXT.)
+6. Haga clic en el botón NEXT para completar la calibración de la vista de cámara.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+7. Retire la Landmark. (Al hacerlo, se activa el botón NEXT.)
+8. Haga clic en el botón NEXT para completar la configuración del fondo.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+9. Envíe la pose actual del robot mediante la UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (De este modo, la Eye Box reconoce las coordenadas de la base de RB y se activa el botón NEXT.)
+10. Haga clic en el botón NEXT.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+11. Asigne un nombre a la vista de cámara y guárdela.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+**Configuración de la pieza**
+
+1. Vaya a Inspection → Workpiece.
+2. Seleccione la vista de cámara que desea utilizar.
+3. Modifique la configuración según la pieza.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+4. Introduzca el nombre de la pieza y haga clic en Save.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+**Configuración de la tarea**
+
+1. Vaya a Inspection → Task.
+2. Haga clic en ADD NEW TASK.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+3. Seleccione el Method adecuado para las características de la pieza.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+4. Introduzca el nombre de la Task.
+5. Haga clic en el botón NEXT.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+6. Seleccione la vista de cámara que desea utilizar.
+7. Compruebe los parámetros si es necesario.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+### 1.3 Comandos de Inspection
+
+**OnRobot Eye – Configuración de la conexión**
+
+La dirección IP predeterminada de OnRobot Eye es 192.168.1.1.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+**OnRobot Eye – Envío de comandos**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+**OnRobot Eye – Detección de objetos**
+
+Seleccione la Task por su número.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+### 1.4 Ejecución del ejemplo de Inspection
+
+[Figura: Vídeo del movimiento]
+
+1. Realizar la conexión
+2. Enviar la postura del robot (no obligatorio)
+3. Enviar continuamente la señal Detect en el bucle interno hasta que se detecte la pieza
+4. Moverse a la posición x, y de la pieza detectada
+5. Moverse a la pose Home.
+
+### 1.5 Comandos de Landmark
+
+1. Seleccione la función Detect Object y configure el **número de Task en 255**.
+2. Esta función devuelve las coordenadas del centro de la OnRobot Landmark.
+3. Debe enviarse **previamente la pose actual del robot**. (Así, la OnRobot Box puede calcular las coordenadas del centro de la Landmark respecto al sistema de coordenadas de la base del robot.)
+
+PRECAUCIÓN
+
+La detección de la Landmark no requiere configurar Inspection, pero debe enviarse previamente la pose actual del robot.
+
+[Figura: Ejemplo 3006. OnRobot Eye]
+
+### 1.6 Ejecución del ejemplo de Landmark
+
+[Figura: Vídeo del movimiento]
+
+1. Realizar la conexión
+2. Enviar previamente la pose actual del robot
+3. Al configurar el número de Task de Detect Object en 255, Eye detecta la Landmark.
+4. Cuando se detecta la Landmark, finaliza el bucle interno.
+5. Se crea un sistema de coordenadas del usuario respecto a la Landmark.
+6. El robot se mueve a 3 puntos respecto al sistema de coordenadas del usuario.
+7. Moverse a la pose Home.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).

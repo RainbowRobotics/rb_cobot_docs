@@ -1,0 +1,94 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script
+
+# RB UI Script v6.10
+
+## 1. Details
+
+### 1.1 What is User Script?
+
+[Figure: Cover of the RB UI Script manual]
+
+User Script can use the functions provided in the [Ui_Script] manual, or it can be written following the RB syntax.
+
+How to download the [UI_Script] manual is explained right below.
+
+### 1.2 Download the Ui Script manual
+
+1. On the official Rainbow Robotics website, click “Tech support” > “Cobot Tech Resource” at the top.
+
+[Figure: Selecting Cobot Tech Resources from Tech support in the top menu of the website]
+
+2. A new page with the technical resources for Rainbow Robotics collaborative robots opens. On that page, click “Download” at the top to go to the [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download#documents) page.
+
+[Figure: Download menu at the top of the technical resources page]
+
+3. Find ‘Ui Script’ in ‘Manuals & technical docs’ and download it.
+
+### 1.3 Where to enter User Script
+
+- You can use it in Set-up > System > User Script Command.
+- You can also use it in combination with Set-up > I/O 1.
+
+[Figure: User Script Command on the System screen of Set-up]
+
+Example 2015
+
+## 2. Try it: Run a script with a digital input
+
+**Features used:** User Script, Set-up › User Script Command, I/O 1
+
+Put a script in the User Script Command explained above, assign it to a digital input and run it. Follow three examples in turn: unit pulse output, calculation and running a program.
+
+### 2.1 Example 1: Output a unit pulse
+
+[Figure: Note icon of the program tree, the program syntax, and the unit pulse settings window of Digital Out]
+
+- Click the note icon in the Make tab to see the syntax with which the current RB program tree runs.
+- The example above outputs signal 2 as a unit pulse in Digital Out.
+- Click the note mark at the top of the program tree window (red box on the left of the figure above) to check how a unit pulse is written in RB.
+
+If you want to output Digital Out as a unit pulse, enter the RB syntax you checked with the note mark in Set-up > System > User Script Command.
+
+[Figure: Screen with the unit pulse output command entered in User Script Command 0]
+
+Assign the digital output entered in User Script Command 0 to Set-up > I/O 1 > D in 13.
+
+[Figure: Screen with Run User Script 0 assigned to Din 13 in I/O 1 (left) and the digital input/output state (right)]
+
+As a result, when Digital Input 13 becomes High, the Digital 2 signal assigned to User Script 0 becomes High as a unit pulse.
+
+### 2.2 Example 2: Put a calculation result in a variable
+
+Use a function from the [Ui_Script] manual and enter it in User Script Command 1.
+
+[Figure: Description of the square root function sqrt (left) and the screen with it entered in User Script Command 1 (right)]
+
+Assign User Script 1, written above, to Digital 14.
+
+To assign it, select User Script 1 in the function list and click set.
+
+[Figure: Screen with Run User Script 1 assigned to Din 14]
+
+When the assigned Digital 14 becomes High, the value entered in User Script Command 1 runs.
+
+[Figure: Screen with Din 14 turned on (left) and the notice window showing the value of my_result (right)]
+
+### 2.3 Example 3: Load and run a saved program
+
+Use a function from the [Ui_Script] manual and enter it in User Script Command 2.
+
+In User Script Command, enter strings with @, not “.
+
+[Figure: Description of the program_load_and_run function (left) and the screen with it entered in User Script Command 2 (right)]
+
+Assign User Script 2, written above, to Digital 15.
+
+To assign it, select User Script 2 in the function list and click set.
+
+[Figure: Screen with Run User Script 2 assigned to Din 15]
+
+When the assigned Digital 15 becomes High, the program named in User Script Command 2 is loaded and runs.
+
+[Figure: Screen in which Din 15 turns on and the program is loaded and runs]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ui_script).

@@ -1,0 +1,77 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors
+
+# Detección de errores del controlador de articulación
+
+El robot se detiene cuando el controlador de articulación determina que es difícil controlarlo.
+
+Existen los siguientes tipos.
+
+| BIG Error | Se produce cuando la diferencia entre la referencia de entrada y el encoder supera un determinado valor |
+| JAM Error | Se produce cuando el valor del encoder no cambia, pero circula una corriente superior a un determinado valor durante más de un tiempo determinado |
+| CUR Error | Se produce cuando circula una corriente superior a un determinado valor durante más de un tiempo determinado |
+| Temperature Error | Se produce cuando la temperatura de la placa de control alcanza o supera un determinado valor |
+| Mode Error | Se produce cuando el modo de control ordenado por el controlador principal / no coincide con el modo actual del controlador de articulación |
+
+## 1. Descripción detallada
+
+### 1.1 Función de movimiento de emergencia
+
+Cuando el robot no puede moverse con normalidad porque ha quedado atrapado en un obstáculo o se ha producido un error, esta función libera temporalmente los frenos de manera forzada para poder mover el robot manualmente.
+
+Según el entorno de uso y las articulaciones que deban moverse, pueden utilizarse los 3 métodos de movimiento de emergencia siguientes.
+
+- **Movimiento de emergencia de las articulaciones inferiores**: libera los frenos de las 3 articulaciones inferiores para moverlas manualmente
+- **Movimiento de emergencia de las articulaciones superiores**: libera los frenos de las 3 articulaciones superiores para moverlas manualmente
+- **Guiado manual de emergencia**: mueve el robot manualmente con la función de guiado manual en una situación de emergencia
+
+### 1.2 Guía para elegir el movimiento de emergencia
+
+| Tipo | Características | Entorno recomendado |
+|---|---|---|
+| 3 articulaciones inferiores | Libera los frenos de las articulaciones 0 a 2 | Cuando sea necesario mover las articulaciones inferiores |
+| 3 articulaciones superiores | Libera los frenos de las articulaciones 3 a 5 | Cuando sea necesario mover las articulaciones superiores |
+| Guiado manual de emergencia | Libera los frenos de todas las articulaciones | Cuando sea necesario mover todas las articulaciones |
+
+Ejemplo 3019
+
+## 2. Paso a paso: liberar un robot atrapado con el movimiento de emergencia
+
+Procedimiento para liberar los frenos y mover el robot con la mano cuando un error impide moverlo.
+
+Ruta de configuración:  [Figura: Detección de errores del controlador de articulación]  →  [Figura: Detección de errores del controlador de articulación]  → Seleccionar el método 1~3
+
+### 2.1 Conexión de la caja de control
+
+[Figura: Detección de errores del controlador de articulación]  (Conexión): utilice este icono para abrir la ventana de conexión del robot.
+
+[Figura: Detección de errores del controlador de articulación]
+
+Haga clic en el botón de conexión para conectar la caja de control y la RB UI.
+
+[Figura: Detección de errores del controlador de articulación]
+
+Compruebe que el primer cuadro, [Red conectada], esté iluminado en verde.
+
+[Figura: Detección de errores del controlador de articulación]
+
+### 2.2 Liberación de los frenos y movimiento del robot
+
+A la derecha del estado del robot, haga clic en el icono  [Figura: Detección de errores del controlador de articulación]  para abrir la ventana de la función de movimiento de emergencia.
+
+[Figura: Detección de errores del controlador de articulación]
+
+Elija entre [Método 1~3] el más adecuado para el entorno de uso.
+
+[Figura: Detección de errores del controlador de articulación]
+
+Pulse Aceptar en la ventana de advertencia para liberar los frenos de manera forzada.
+
+[Figura: Detección de errores del controlador de articulación]
+
+### 2.3 Corte de la alimentación del brazo robótico
+
+Tras liberar los frenos de manera forzada y mover el brazo robótico para resolver el atrapamiento, **debe hacer clic en el botón [Cortar la alimentación del brazo robótico] para cortar su alimentación.**
+
+[Figura: Detección de errores del controlador de articulación]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_emergency_move).

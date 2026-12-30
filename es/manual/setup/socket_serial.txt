@@ -1,0 +1,28 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/socket_serial
+
+# Set-up (Socket/Serial)
+
+Permite configurar la comunicación Serial con la herramienta del robot y la caja de control.
+
+[Figura]
+
+1. Permite asignar la dirección IP propia de la caja de control.
+
+La dirección IP predeterminada de la caja de control es 10.0.2.7.
+
+Para conectar la tablet PC y la caja de control de forma inalámbrica, o un PC y la caja de control mediante un cable LAN, las direcciones IP deben pertenecer al mismo rango.
+
+Para la prueba Ping, introduzca la dirección IP del equipo conectado a la caja de control y pulse el botón de prueba para comprobar el estado de la conexión.
+2. - **Modo de script externo de alta velocidad** : normalmente, el control mediante scripts externos utiliza un ciclo de control de 10ms; el modo de alta velocidad admite 1.8ms.
+
+- **Command Port(5000)** : puerto que se utiliza para enviar comandos desde un dispositivo externo a la caja de control al utilizar el control mediante scripts externos (para más información, consulte el apéndice E, API de control mediante scripts externos).
+
+- **Data Port(5001)** : puerto que se utiliza cuando un dispositivo externo recibe datos de la caja de control (para más información, consulte Data Structure).
+
+- **Modbus Server Port(502)** : puerto que se utiliza para la comunicación Modbus.
+
+1. - **Tool Flange** : permite configurar la velocidad de comunicación, el bit de paridad, etc., del RS485 de la brida de herramienta.
+
+- **Control Box** : permite configurar la velocidad de comunicación, el bit de paridad, etc., del RS485 de la caja de control.
+
+2. Guarda los ajustes modificados.

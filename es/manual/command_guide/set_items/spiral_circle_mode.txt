@@ -1,0 +1,23 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/spiral_circle_mode
+
+# Configuración del movimiento circular en espiral (Spiral Circle Mode)
+
+[Figura]
+
+Función que convierte el movimiento circular en un movimiento en espiral (Spiral). Si solo se utiliza la función Circle, se traza un círculo/arco.
+
+Si se aplica Set-Spiral mode encima de la función Circle, el círculo/arco se convierte en una espiral. Por ello, para obtener una espiral, esta función debe insertarse encima de la función Circle.
+
+En los atributos, Distance configura cuánto se desplaza una vuelta de la espiral respecto al punto inicial, y Rate desplaza el movimiento aplicando un porcentaje al radio del círculo o del arco. Por ello, al utilizar Rate, 1 equivale al 100%.
+
+Ej. 1) Si solo se utiliza Circle: trayectoria normal de círculo/arco
+
+[Figura]
+
+[Figura]
+
+Ej. 2) Set-Spiral Mode + función Circle: trayectoria en espiral
+
+[Figura]
+
+[Figura]

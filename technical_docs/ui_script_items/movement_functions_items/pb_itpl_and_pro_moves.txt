@@ -1,0 +1,280 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/movement_functions_items/pb_itpl_and_pro_moves
+
+# PB, ITPL and PRO Moves
+
+## 12.7.7 move_pb_clear()
+
+Initialize (Clear) the point list to be used in Move PB.
+
+- Input :
+
+None.
+
+- Return :
+
+None.
+
+Example :
+
+```
+move_pb_clear()   # Initialize (Clear) the point list to be used in Move PB.
+```
+
+## 12.7.8 move_pb_add(P, v, v, v)
+
+This function adds the points used in Move PB to the list.
+
+- Input :
+
+P: Target TCP posture
+
+v: Speed (Unit: 𝒎𝒎/𝒔)
+
+v: Blending option
+
+- 0 = Blend based on Ratio.
+- 1 = Blend based on Distance.
+
+v: Blending value (0 ~ 1 / distance (mm))
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move PB list with speed=50mm + 50% blending option
+move_pb_add(my_point1, 50, 0, 0.5)
+
+# add ‘my_point2’ to the Move PB list with speed=100mm + 50mm blending option
+move_pb_add(my_point2, 100, 1, 50)
+```
+
+## 12.7.9 move_pb_run(v, v, v=1)
+
+This function executes Move PB using the points added in move_pb_add.
+
+- Input :
+
+v: Acceleration (Unit: 𝒎𝒎/𝒔𝟐 )
+
+v: Orientation option
+
+- 0 = Intended (Follows the rotation value taught by the user)
+- 1 = Constant (Keep the rotation value of the starting position)
+
+v: Wait flag **(default: 1)**
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_pb_clear()                     # Clear the Move PB list.
+move_pb_add(my_point1, 50, 0, 0.5)  # add the desired point to the list (my_point1)
+move_pb_add(my_point2, 100, 1, 50)  # add the desired point to the list (my_point2)
+
+move_pb_run(200, 1)                 # Move to my_point2 using the previously set blending options.
+                                    # At this time, the rotation value maintains the same value as the starting position.
+```
+
+## 12.7.10 move_itpl_clear()
+
+Initialize (Clear) the point list to be used in Move ITPL.
+
+- Input :
+
+None.
+
+- Return :
+
+None.
+
+Example :
+
+```
+move_itpl_clear()   # Initialize (Clear) the point list to be used in Move ITPL.
+```
+
+## 12.7.11 move_itpl_add(P, v)
+
+This function adds the points used in Move ITPL to the list.
+
+- Input :
+
+P: Target TCP posture.
+
+v: Speed (Unit: 𝒎𝒎/𝒔)
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move ITPL list with speed=50mm
+move_itpl_add(my_point1, 50)
+
+# add ‘my_point2’ to the Move ITPL list with speed=100mm
+move_itpl_add(my_point2, 100)
+```
+
+## 12.7.12 move_itpl_run(v, v, v=1)
+
+This function executes Move ITPL using the points added in move_itpl_add.
+
+- Input :
+
+v: Acceleration
+
+v: Orientation/motion option
+
+- 0 = Intended (Follows the rotation value taught by the user)
+- 1 = Constant (Keep the rotation value of the starting position)
+- 2 = Reserved (N/A)
+- 3 = Smooth (Similar to Intended, but with a smooth rate of rotation change)
+- 4 = Reserved (N/A)
+- 5 = CA-Intended (CA mode Intended)
+- 6 = CA-Constant (CA mode Constant)
+- 7 = Reserved (N/A)
+- 8 = CA-Smooth (CA mode Smooth)
+
+    CA: Combined Arc mode
+
+v: Wait flag **(default: 1)**
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_itpl_clear()               # Clear the Move ITPL list
+
+move_itpl_add(my_point1, 50)    # add ‘my_point1’ to the Move ITPL list with speed = 50mm/s
+move_itpl_add(my_point2, 100)   # add ‘my_point2’ to the Move ITPL list with speed = 100mm/s
+
+move_itpl_run(200, 1)           # Move to ‘my_point2’ with move_itpl type movement.
+                                # In this case, the rotation value taught by the user is used.
+```
+
+## 12.7.13 move_pro_clear()
+
+Initialize (Clear) the point list to be used in Move Pro.
+
+- Input :
+
+None.
+
+- Return :
+
+None.
+
+Example :
+
+```
+# Initialize (Clear) the point list to be used in Move Pro.
+move_pro_clear()
+```
+
+## 12.7.14 move_pro_add(P, v, v, v)
+
+This function adds the points used in Move Pro to the list.
+
+- Input :
+
+P: Target TCP posture
+
+v: Speed (Unit: 𝒎𝒎/𝒔)
+
+v: Point Type
+
+- 0 = Linear
+- 1 = Corner (Circle)
+- 2 = Blend(dist)
+- 3 = Blend (%)
+
+v: Blending value (used for type 2 and 3)
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# add ‘my_point1’ to the Move Pro list with speed=50mm as Linear-Waypoint
+move_pro_add(my_point1, 50, 0, 0)
+
+# add ‘my_point2’ to the Move PB list with speed=100mm as Circular(Corner)-Waypoint
+move_pro_add(my_point2, 100, 1, 0)
+```
+
+## 12.7.15 move_pro_run(v, v, v=1)
+
+This function executes Move Pro using the points added in move_pro_add.
+
+- Input :
+
+v: Acceleration (Unit: 𝒎𝒎/𝒔𝟐 )
+
+v: Orientation option
+
+- 0 = Intended (Follows the rotation value taught by the user)
+- 1 = Constant (Keep the rotation value of the starting position)
+
+v: Wait flag (default: 1)
+
+- 0 = No Wait (Non-Block).
+- 1 = Wait for the movement to complete (Block).
+
+- Return :
+
+None.
+
+Example :
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# Clear the Move Pro list.
+move_pro_clear()
+
+# add the desired point to the list (my_point1) - Linear
+move_pro_add(my_point1, 50, 0, 0)
+
+# add the desired point to the list (my_point2) - Circular (Corner)
+move_pro_add(my_point2, 100, 1, 0)
+
+# add the desired point to the list - Linear
+move_pro_add(pnt[150, 0, 400,0,0,0], 100, 0, 0)
+
+move_pro_run(200, 0)
+```

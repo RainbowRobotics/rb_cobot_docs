@@ -1,0 +1,222 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/robot_operation
+9.1 Puesta en marcha del robot
+
+# Puesta en marcha del robot
+
+Para poner en marcha el robot, vaya a la pantalla de ejecución (Play).
+
+ADVERTENCIA
+
+- Antes de poner en marcha el brazo robótico, el usuario debe realizar una evaluación de riesgos completa del sistema robótico y aplicar todas las funciones de seguridad disponibles para el robot.
+
+- La inicialización del robot puede fallar si este presenta algún problema o si el ángulo de instalación, la configuración de la carga, etc., no son correctos.
+
+- Al ejecutar un programa en la pantalla Play, el robot real se mueve sin pasar por Simulation. Familiarícese bien con su manejo antes de utilizarla.
+
+- Durante el funcionamiento no es posible cambiar a otras pantallas, como Make o Setup. Para cambiar de pantalla, detenga antes por completo el programa en ejecución.
+
+- Durante el funcionamiento puede desconectarse el cable USB que une la tablet de la UI y la caja de control.
+
+La pantalla de ejecución es la siguiente.
+
+[Figura]
+
+- Compruebe el estado de conexión del robot. Si no está conectado, consulte [5.5 Conexión de la UI (USB)](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_usb) o [5.6 Conexión de la UI (Wi-Fi)](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_wifi) y
+
+      [Figura]
+    utilice este icono para conectarse al robot. Tenga en cuenta las precauciones correspondientes.
+
+- Cargue el proyecto guardado. Para cargar proyectos, consulte [7.5.2 Cargar un archivo](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/programming_guide/program_management_items/load_file).
+- Una vez terminados todos los ajustes, pulse el botón PLAY de la parte inferior de la pantalla.
+- Si el robot no se encuentra en la posición inicial, aparece una ventana de aviso. Pulse el botón de aproximación para llevar el robot a la posición inicial.
+- De forma predeterminada, al poner en marcha el robot en la pantalla de ejecución, el proyecto se repite indefinidamente. Pulse el botón de número de repeticiones de la parte inferior para especificar cuántas veces debe repetirse.
+- La velocidad puede ajustarse incluso durante la ejecución del trabajo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/robot_status_check
+9.2 Comprobación del estado del robot
+
+# Comprobación del estado del robot
+
+En la pantalla de ejecución puede comprobarse el estado del brazo robótico en funcionamiento.
+
+[Figura]
+
+1. Visor del flujo del programa.
+2. Visor 3D.
+3. Ajusta el punto de vista del visor 3D.
+4. Muestra información como el estado y las variables del sistema.
+5. Contiene los controles de reproducción, parada y ajuste de la velocidad.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating
+9.3 Solución de incidencias durante el funcionamiento del robot
+
+# Solución de incidencias durante el funcionamiento del robot
+
+Durante el funcionamiento del robot pueden producirse diversos problemas, cada uno con su forma de resolverlo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/out_collision
+9.3.1 Colisión externa (Out Collision)
+
+# Colisión externa (Out Collision)
+
+[Figura]
+
+[Figura]
+
+[Figura]
+
+El robot pone en pausa el trabajo cuando choca con un objeto externo durante el funcionamiento.
+
+En las figuras anteriores aparecen los códigos de colisión externa, cuyo significado es el siguiente.
+
+- OUT : los sensores de corriente de las articulaciones miden una sobrecorriente causada por una colisión
+- ACC, GYR : se mide en el robot una vibración rápida e instantánea causada por una colisión
+
+En primer lugar, elimine la causa de la colisión externa. Después hay dos opciones.
+
+Para interrumpir el trabajo del robot y realizar el mantenimiento, pulse el botón Halt y finalice el trabajo.
+
+Para continuar el trabajo que estaba realizando el robot, pulse el botón Resume y reanúdelo.
+
+**cf) Recuperación TOK TOK**
+
+Si el robot está en pausa por una colisión externa, golpee suavemente 2 veces el extremo del brazo robótico para salir de la pausa (el efecto es el mismo que el del botón Resume).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/self_collision
+9.3.2 Autocolisión (Self Collision)
+
+# Autocolisión (Self Collision)
+
+[Figura]
+[Figura]
+
+El robot detiene el trabajo cuando una parte de él sale del área de trabajo especificada, como en la primera figura, o cuando se aproxima a un movimiento con riesgo de colisión consigo mismo, como en la segunda figura.
+
+Debe devolver el robot a su estado normal con la función de guiado manual, mediante el botón de enseñanza. A continuación, revise los movimientos enseñados y la configuración del área de trabajo.
+
+Si se produce en el modo Simulation de la pantalla Make, puede recuperarse de las siguientes formas.
+
+- Sacar el robot de la autocolisión con los botones de movimiento del robot.
+- Cambiar temporalmente al modo Real para recibir la información de las articulaciones del robot real.
+- Pulsar el botón de enseñanza para recibir la información de las articulaciones del robot real.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/alarm_message
+9.3.3 Mensaje de alarma
+
+# Mensaje de alarma
+
+[Figura]
+
+El robot pone en pausa el trabajo cuando se ejecuta la función de mensaje Alarm durante el programa.
+
+Pulse el botón Resume para continuar el trabajo o el botón Halt para detenerlo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/tablet_pc_disconnection
+9.3.4 Desconexión de la tablet PC
+
+# Desconexión de la tablet PC
+
+[Figura]
+
+Se produce cuando se desconectan la caja de control (controlador) y la tablet PC, o cuando se corta de manera forzada la alimentación principal (220V) de la caja de control del robot.
+
+Si el cable USB está dañado, debe sustituirse. Si la conexión no se mantiene, pruebe con otro puerto USB.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/interruption_of_external_power_supply
+9.3.5 Interrupción de la alimentación externa
+
+# Interrupción de la alimentación externa
+
+[Figura]
+
+Se produce cuando se interrumpe la alimentación del brazo robótico. Aparece al pulsar el interruptor de parada de emergencia.
+
+Restablezca correctamente el interruptor de parada de emergencia y vuelva a inicializar el robot antes de utilizarlo.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors
+9.3.6 Detección de errores del controlador de articulación
+
+# Detección de errores del controlador de articulación
+
+El robot se detiene cuando el controlador de articulación determina que es difícil controlarlo.
+
+Existen los siguientes tipos.
+
+| BIG Error | Se produce cuando la diferencia entre la referencia de entrada y el encoder supera un determinado valor |
+| JAM Error | Se produce cuando el valor del encoder no cambia, pero circula una corriente superior a un determinado valor durante más de un tiempo determinado |
+| CUR Error | Se produce cuando circula una corriente superior a un determinado valor durante más de un tiempo determinado |
+| Temperature Error | Se produce cuando la temperatura de la placa de control alcanza o supera un determinado valor |
+| Mode Error | Se produce cuando el modo de control ordenado por el controlador principal / no coincide con el modo actual del controlador de articulación |
+
+## 1. Descripción detallada
+
+### 1.1 Función de movimiento de emergencia
+
+Cuando el robot no puede moverse con normalidad porque ha quedado atrapado en un obstáculo o se ha producido un error, esta función libera temporalmente los frenos de manera forzada para poder mover el robot manualmente.
+
+Según el entorno de uso y las articulaciones que deban moverse, pueden utilizarse los 3 métodos de movimiento de emergencia siguientes.
+
+- **Movimiento de emergencia de las articulaciones inferiores**: libera los frenos de las 3 articulaciones inferiores para moverlas manualmente
+- **Movimiento de emergencia de las articulaciones superiores**: libera los frenos de las 3 articulaciones superiores para moverlas manualmente
+- **Guiado manual de emergencia**: mueve el robot manualmente con la función de guiado manual en una situación de emergencia
+
+### 1.2 Guía para elegir el movimiento de emergencia
+
+| Tipo | Características | Entorno recomendado |
+|---|---|---|
+| 3 articulaciones inferiores | Libera los frenos de las articulaciones 0 a 2 | Cuando sea necesario mover las articulaciones inferiores |
+| 3 articulaciones superiores | Libera los frenos de las articulaciones 3 a 5 | Cuando sea necesario mover las articulaciones superiores |
+| Guiado manual de emergencia | Libera los frenos de todas las articulaciones | Cuando sea necesario mover todas las articulaciones |
+
+Ejemplo 3019
+
+## 2. Paso a paso: liberar un robot atrapado con el movimiento de emergencia
+
+Procedimiento para liberar los frenos y mover el robot con la mano cuando un error impide moverlo.
+
+Ruta de configuración:  [Figura: Detección de errores del controlador de articulación]  →  [Figura: Detección de errores del controlador de articulación]  → Seleccionar el método 1~3
+
+### 2.1 Conexión de la caja de control
+
+[Figura: Detección de errores del controlador de articulación]  (Conexión): utilice este icono para abrir la ventana de conexión del robot.
+
+[Figura: Detección de errores del controlador de articulación]
+
+Haga clic en el botón de conexión para conectar la caja de control y la RB UI.
+
+[Figura: Detección de errores del controlador de articulación]
+
+Compruebe que el primer cuadro, [Red conectada], esté iluminado en verde.
+
+[Figura: Detección de errores del controlador de articulación]
+
+### 2.2 Liberación de los frenos y movimiento del robot
+
+A la derecha del estado del robot, haga clic en el icono  [Figura: Detección de errores del controlador de articulación]  para abrir la ventana de la función de movimiento de emergencia.
+
+[Figura: Detección de errores del controlador de articulación]
+
+Elija entre [Método 1~3] el más adecuado para el entorno de uso.
+
+[Figura: Detección de errores del controlador de articulación]
+
+Pulse Aceptar en la ventana de advertencia para liberar los frenos de manera forzada.
+
+[Figura: Detección de errores del controlador de articulación]
+
+### 2.3 Corte de la alimentación del brazo robótico
+
+Tras liberar los frenos de manera forzada y mover el brazo robótico para resolver el atrapamiento, **debe hacer clic en el botón [Cortar la alimentación del brazo robótico] para cortar su alimentación.**
+
+[Figura: Detección de errores del controlador de articulación]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_emergency_move).

@@ -1,0 +1,624 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/high_sensitivity_coll_detect
+8.8.31 High Sensitivity Coll.Detect (hochempfindliche Kollisionserkennung)
+
+# High Sensitivity Coll.Detect (hochempfindliche Kollisionserkennung)
+
+[Abbildung]
+
+Mit High Sensitivity Coll.Detect wird die Kollisionserkennung um 30% empfindlicher als die bestehende Empfindlichkeit.
+
+Auch gegenüber der empfindlichsten Einstellung 0% in Setup ist die Erkennung damit um 30% empfindlicher.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/micro_offset_value
+8.8.32 Micro offset value (Mikro-Offset)
+
+# Micro offset value (Mikro-Offset)
+
+[Abbildung]
+
+Fügt bezogen auf das gewünschte Koordinatensystem einen kleinen Offset hinzu. Mit dieser Funktion kann vorübergehend ein Offset von bis zu 20mm eingestellt werden.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_shift_6d
+8.8.33 User Coordinate Shift 6D (Benutzerkoordinatensystem in 6D verschieben)
+
+# User Coordinate Shift 6D (Benutzerkoordinatensystem in 6D verschieben)
+
+[Abbildung]
+
+Mit dieser Funktion können Position und Drehung des Benutzerkoordinatensystems vorübergehend geändert werden.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+## 1. Einzelheiten
+
+### 1.1 Merkmale von Shift 6D
+
+- Die Funktion **User Coordinate Shift 6D** **ändert** Position und Orientierung eines bestehenden Benutzerkoordinatensystems während des Programmlaufs **vorübergehend**.
+- Position (X, Y, Z) und Drehung (Rx, Ry, Rz) des Benutzerkoordinatensystems können bezogen auf das gewählte Referenzkoordinatensystem geändert werden.
+- Der Verschiebungswert gilt nur während des Programmlaufs. Bei Programmende wird das Benutzerkoordinatensystem auf die gespeicherten Werte **zurückgesetzt**.
+
+[Abbildung: Entlang der Z-Achse verschobene User Coordinate 0]
+
+Beispiel) User Coordinate 0 um **50 mm entlang der Z-Achse** des Basiskoordinatensystems verschieben.
+
+### 1.2 Shift 6D einstellen
+
+**Verwendete Funktionen:** set-User Coordinate Shift 6D
+
+[Abbildung: Symbol Set]
+
+Klicken Sie auf der Seite [Make] auf das Symbol [Set].
+
+Wählen Sie als Typ [User Coordinate Shift 6D].
+
+[Abbildung: Punkte 1 bis 3 im Fenster User Coordinate Shift 6D]
+
+1. Wählen Sie das Benutzerkoordinatensystem, das während des Programmlaufs verschoben werden soll.
+2. Wählen Sie das Referenzkoordinatensystem für die Verschiebung.
+3. Geben Sie die gewünschten Verschiebungswerte ein und drücken Sie zum Übernehmen die Schaltfläche [Set].
+
+Beispiel 2024
+
+## 2. Schritt für Schritt: Um -100 mm in Z verschieben und dasselbe Quadrat zeichnen
+
+Wenn Sie das Benutzerkoordinatensystem mit den obigen Einstellungen verschieben, können Sie dieselbe Bewegung an einer anderen Position wiederholen, ohne die Punkte erneut zu teachen. Prüfen Sie dies mit einer quadratischen Bahn.
+
+### 2.1 Programm erstellen
+
+Erstellen Sie eine quadratische Bahn bezogen auf User Coordinate 0.
+
+Kopieren Sie dann dieselben Move-L-Befehle, fügen Sie sie ein und wenden Sie **User Coordinate Shift 6D** an. An einer **um -100 mm entlang der Z-Achse** des Benutzerkoordinatensystems **verschobenen** Position wird ein gleich großes Quadrat gezeichnet.
+
+[Abbildung: Programm mit der quadratischen Bahn (links) und Fenster Shift 6D mit -100 in ΔZ (rechts)]
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_auto_alignment
+8.8.34 User Coordinate Auto Alignment (Benutzerkoordinatensystem automatisch ausrichten)
+
+# User Coordinate Auto Alignment (Benutzerkoordinatensystem automatisch ausrichten)
+
+[Abbildung]
+
+Mit dieser Funktion wird das Benutzerkoordinatensystem auf das letzte TCP-Koordinatensystem geändert. Das Benutzerkoordinatensystem kann auch wieder auf den Standard zurückgesetzt werden.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+## 1. Einzelheiten
+
+### 1.1 Auto Alignment einstellen
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+1. Öffnen Sie Make › Setting.
+2. Wählen Sie User Coordinate Auto Alignment.
+3. Wählen Sie das einzustellende Koordinatensystem.
+4. Klicken Sie auf Activate.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+5. Klicken Sie auf die unten gezeigte Schaltfläche. Das gewählte Benutzerkoordinatensystem wird dann an das aktuelle TCP-Koordinatensystem angepasst.
+
+Beispiel 3010
+
+## 2. Schritt für Schritt: Benutzerkoordinatensystem an den TCP anpassen
+
+Führen Sie das in den obigen Schritten eingerichtete Programm aus und prüfen Sie, ob das gewählte Benutzerkoordinatensystem an den aktuellen TCP angepasst wird.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_user_coord_auto_alignment).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/timer_setting
+8.8.35 Timer Setting (Timereinstellung)
+
+# Timer Setting (Timereinstellung)
+
+[Abbildung]
+
+Wählen Sie den gewünschten Timer und legen Sie seinen Anfangswert fest. Der Timer startet ab dem eingestellten Anfangswert.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+## 1. Einzelheiten
+
+### 1.1 Timervariablen verwenden
+
+Timervariablen sind vom Hersteller vorab definiert. Ihre Namen haben die Form SD_TIMER_#.
+
+[Abbildung: Fenster Timer Setting von Set]
+
+Insgesamt gibt es 10 Timervariablen von SD_TIMER_0 bis SD_TIMER_9.
+
+Jede Timervariable erhöht sich mit der Zeit automatisch.
+
+Mit [Timer Setting], einer Unterfunktion von [Set], können Sie jeden Timer auf den gewünschten Wert initialisieren (zurücksetzen).
+
+Beispiel 1010
+
+## 2. Schritt für Schritt: Nach 5 Sekunden einen Alarm anzeigen
+
+Verwenden Sie die obige Timervariable als Bedingung für Wait.
+
+### 2.1 Programm erstellen
+
+Dieses Beispiel zeigt einen Alarm an, wenn das Digitaleingangssignal 1 anliegt oder Timer 3 den Wert von 5 Sekunden überschreitet.
+
+[Abbildung: Programm mit Timerinitialisierung und Wait-Bedingung sowie das Fenster Timer Setting]
+
+Initialisiert (setzt zurück) den Wert von 'Timer 3' auf 0 Sekunden.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/no_arc_move_speed
+8.8.36 No-Arc Move speed (Verfahrgeschwindigkeit ohne Lichtbogen)
+
+# No-Arc Move speed (Verfahrgeschwindigkeit ohne Lichtbogen)
+
+[Abbildung]
+
+Stellt die Verfahrgeschwindigkeit des Roboters im Zustand ohne Lichtbogen ein, in dem nicht geschweißt wird.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/manual_user_coordinate_6d
+8.8.37 Manual User Coordinate 6D (Benutzerkoordinatensystem manuell in 6D)
+
+# Manual User Coordinate 6D (Benutzerkoordinatensystem manuell in 6D)
+
+[Abbildung]
+
+Mit dieser Funktion kann das Benutzerkoordinatensystem während des Programmlaufs geändert werden.
+Im Modus der vorübergehenden Änderung gilt das angegebene Benutzerkoordinatensystem nur während des Programmlaufs. Im Modus der dauerhaften Änderung wird der Wert dauerhaft übernommen.
+
+Wie im folgenden Bild gezeigt, ist das aktuelle Benutzerkoordinatensystem (Nr. 0) in Setup-Coordinate mit X- und Z-Werten von 400mm eingestellt.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+[Abbildung]
+
+Stellen Sie nun Manual User Coordinate 6D wie unten gezeigt ein und führen Sie das Programm aus.
+
+[Abbildung]
+
+Die Änderung ist wie unten gezeigt zu erkennen.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/jacobian_based_speed_control
+8.8.38 Jacobian based Speed Control (Jacobi-basierte Geschwindigkeitsregelung)
+
+# Jacobian based Speed Control (Jacobi-basierte Geschwindigkeitsregelung)
+
+[Abbildung]
+
+Schaltet einen Algorithmus ein oder aus, der die Geschwindigkeit automatisch anpasst, wenn sich der Roboter einer ungünstigen Pose oder Konfiguration nähert.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/external_f_t_sensor_signal
+8.8.39 External F/T sensor signal (Signal des externen F/T-Sensors)
+
+# External F/T sensor signal (Signal des externen F/T-Sensors)
+
+[Abbildung]
+
+Diese Funktion setzt das Signal des externen F/T-Sensors auf 0 (N) zurück.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/joint_to_point
+8.8.40 Joint ⇒ Point (Gelenk ⇒ Punkt)
+
+# Joint ⇒ Point (Gelenk ⇒ Punkt)
+
+[Abbildung]
+
+Diese Funktion weist die einer Gelenkvariablen entsprechenden Koordinatenwerte einer Punktvariablen zu.
+
+Geben Sie als Gelenknamen eine zuvor deklarierte Gelenkvariable oder einen Pin Joint und als Punktnamen eine Punktvariable oder einen Pin Point an.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/point_to_joint
+8.8.41 Point ⇒ Joint (Punkt ⇒ Gelenk)
+
+# Point ⇒ Joint (Punkt ⇒ Gelenk)
+
+[Abbildung]
+
+Diese Funktion weist die einer Punktvariablen entsprechenden Gelenkwinkel einer Gelenkvariablen zu.
+
+Geben Sie als Punktnamen eine zuvor deklarierte Punktvariable oder einen Pin Point und als Gelenknamen eine Gelenkvariable oder einen Pin Joint an.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tcp_linear_speed_limit
+8.8.42 TCP Linear Speed Limit (Begrenzung der linearen TCP-Geschwindigkeit)
+
+# TCP Linear Speed Limit (Begrenzung der linearen TCP-Geschwindigkeit)
+
+[Abbildung]
+
+Mit dieser Funktion kann die lineare Geschwindigkeit des TCP begrenzt werden.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/force_control_displacement_limit
+8.8.43 Force Control Displacement Limit (Wegbegrenzung bei Kraftregelung)
+
+# Force Control Displacement Limit (Wegbegrenzung bei Kraftregelung)
+
+[Abbildung]
+
+Bei der Kraftregelung bewegt sich der Roboter in eine bestimmte Richtung, um die Kraft mit dem Sensor zu messen. Diese Funktion begrenzt den dabei zurückgelegten Weg.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/motion_break
+8.8.44 Motion Break (Bewegung abbrechen)
+
+# Motion Break (Bewegung abbrechen)
+
+[Abbildung]
+
+Diese Funktion ähnelt „Finish At“. Sie kann jedoch auch verwendet werden, wenn die Bedingung aus einer in einem Thread empfangenen Kommunikation stammt, die „Finish At“ nicht unterstützt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/vibrating_motion
+8.8.45 Vibrating Motion (Schwingbewegung)
+
+# Vibrating Motion (Schwingbewegung)
+
+[Abbildung]
+
+Durch Festlegen einer Achse sowie von Amplitude und Frequenzphase schwingt der Roboter in Richtung der angegebenen Achse.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/move_l_deadzone_avoidance
+8.8.46 Move L Deadzone Avoidance (Totzone bei Move L umfahren)
+
+# Move L Deadzone Avoidance (Totzone bei Move L umfahren)
+
+[Abbildung]
+
+Mit dieser Funktion umfährt der Roboter eine Totzone mit einem Durchmesser von 15cm um die Mitte des Roboterarms. Nähert sich der Roboterarm der Totzone, weicht er ihr aus.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/axis_aligned_posture_calculation
+8.8.47 Axis Aligned Posture Calculation (achsparallele Pose berechnen)
+
+# Axis Aligned Posture Calculation (achsparallele Pose berechnen)
+
+[Abbildung]
+
+Diese Funktion richtet die Pose auf Basis der von Ihnen angegebenen Punktvariablen in Richtung der angegebenen Achse aus.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/position_control_signal_smoothing
+8.8.48 Position Control Signal Smoothing (Glättung des Positionsregelsignals)
+
+# Position Control Signal Smoothing (Glättung des Positionsregelsignals)
+
+[Abbildung]
+
+Diese Funktion wendet einen Tiefpassfilter auf das an den Servomotor des Roboters ausgegebene Positionsregelsignal an.
+
+Ein höherer Filterwert macht die Bewegung gleichmäßiger, kann aber zu einer leichten Abweichung von der ursprünglichen Bahn führen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/disable_control_box_designated_input
+8.8.49 Disable Control Box Designated Input (zugewiesene Eingänge der Steuerbox deaktivieren)
+
+# Disable Control Box Designated Input (zugewiesene Eingänge der Steuerbox deaktivieren)
+
+[Abbildung]
+
+Diese Funktion aktiviert oder deaktiviert Sonderfunktionen, die den Digitaleingängen der Steuerbox im Bereich I/O-1 von Setup zugewiesen sind.
+
+Da es sich um eine Unterfunktion von Set handelt, wird bei Programmende der Standardwert wiederhergestellt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/robot_self_vibration
+8.8.50 Robot Self Vibration (Eigenschwingung des Roboters)
+
+# Robot Self Vibration (Eigenschwingung des Roboters)
+
+[Abbildung]
+
+Mit dieser Funktion führt der Roboter entsprechend der eingestellten Zeit, Frequenz und Schwingungsstärke eine Schwingbewegung aus.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/pfl_mode
+8.8.51 PFL Mode (Leistungs- und Kraftbegrenzung)
+
+# PFL Mode (Leistungs- und Kraftbegrenzung)
+
+[Abbildung]
+
+Der PFL-Modus (Power and Force Limit) simuliert anhand der Bewegungsdaten und Werkzeuginformationen des Roboters das Kollisionsrisiko an verschiedenen Positionen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/gravity_compensation_mode_current_control
+8.8.52 Gravity Compensation Mode (Current Control) (Schwerkraftkompensation, Stromregelung)
+
+# Gravity Compensation Mode (Current Control) (Schwerkraftkompensation, Stromregelung)
+
+[Abbildung]
+
+Wird der Modus Gravity Compensation (Stromregelung) aktiviert, wechselt der Roboter in den Modus der Handführung (Direct Teaching).
+
+In diesem Modus erzeugt der Roboter entsprechend der bei der Handführung eingestellten Kraft eine Kraft in der Richtung, die zum Ausgleich der Schwerkraft erforderlich ist.
+
+Beispiel 3015
+
+## 1. Schritt für Schritt: Zwei Roboter per Teleoperation gemeinsam bewegen
+
+**Verwendete Funktionen:** Make › Set › Tele-operation, Gravity Compensation
+
+Der Modus Schwerkraftkompensation wird für die Teleoperation (Tele-operation) verwendet. Der von einer Person mit der Hand bewegte Roboter ist der Master, der ihm folgende Roboter ist der Slave. Bei aktivierter Schwerkraftkompensation lässt sich der Master-Roboter leicht mit der Hand bewegen.
+
+### 1.1 Aufbau der Teleoperation
+
+Vor dem Ausführen der Funktion Tele-operation müssen **Master-Roboter und Slave-Roboter** in dieselbe Pose gebracht werden.
+
+[Abbildung: Master-Roboter RB1 (links) und Slave-Roboter RB20 (rechts) in genau derselben Pose]
+
+WARNUNG
+
+Wird Tele-operation bei unterschiedlichen Ausgangsposen der beiden Roboter ausgeführt, kann der Slave-Roboter eine ungewöhnlich plötzliche Bewegung ausführen. Dies kann zu Gefährdungen wie einer Kollision führen.
+
+1. Verbinden Sie die Steuerboxen der beiden Roboter mit einem LAN-Kabel.
+
+[Abbildung: LAN-Kabel auf dem Boden (links) und LAN-Anschlüsse der beiden Steuerboxen (Mitte, rechts)]
+
+2. Stellen Sie die IP-Adressen der Steuerboxen im selben Netzwerkbereich ein.
+Bsp.: Steuerbox 1 (Master): 10.0.2.7 / Steuerbox 2 (Slave): 10.0.2.8
+
+### 1.2 Programme der beiden Roboter
+
+[Abbildung: Auf dem Master-Roboter ausgeführtes Programm Teleoperation_ex]
+
+Dies ist der Programmbildschirm des Master-Roboters. Die Programmeinstellungen werden nur auf dem Master-Roboter ausgeführt.
+
+[Abbildung: Auf dem Slave-Roboter ausgeführtes Programm der Gelenk-Impedanzregelung]
+
+Dies ist der Programmbildschirm des Slave-Roboters. Auf dem Slave-Roboter wird nur die Funktion der Gelenk-Impedanzregelung aktiviert.
+
+### 1.3 Master-Roboter einrichten
+
+**① Mit der Slave-Steuerbox verbinden**
+
+Stellen Sie für die Funktion Tele-operation über Socket-Kommunikation die Verbindung zur **Slave**-Steuerbox her.
+
+[Abbildung: Einstellungen, die mit Socket Open die Verbindung zur IP-Adresse der Slave-Steuerbox herstellen]
+
+**② In den Modus Real Robot wechseln**
+
+Schalten Sie den Betriebsmodus des Slave-Roboters von Simulation auf Real Robot um.
+
+[Abbildung: Einstellungen, die mit Socket Send String pgmode real senden]
+
+**③ Funktion Tele-operation einschalten**
+
+Geben Sie die IP des Slave-Roboters ein und aktivieren Sie die Funktion Tele-operation.
+
+[Abbildung: Bildschirm zum Einstellen von On/Off, IP, Data Frequency und weiteren Punkten von Tele-operation Control]
+
+- **Data Frequency(Hz)**: Legt fest, wie oft pro Sekunde Positionsdaten an den Slave-Roboter gesendet werden.
+- **Speed Gain**: Legt die Geschwindigkeit der Positionssynchronisierung zwischen Master-Roboter und Slave-Roboter fest.
+- **Filtering**: Bestimmt, wie stark mögliches Signalrauschen während der Bewegung entfernt wird, damit sich der Roboter stabiler und gleichmäßiger bewegt. Je kleiner der Wert von Low pass Filter, desto gleichmäßiger die Bewegung.
+- **Torque Reflection**: Legt als Parameterwert fest, ob bei einer äußeren Kraft oder Kollision am Slave-Roboter die Reaktionskraft an den Master-Roboter weitergegeben wird.
+
+**④ Geschwindigkeit des Slave-Roboters verringern**
+
+Stellen Sie die Speed-Bar des Slave-Roboters auf einen niedrigen Wert, damit er langsam in die aktuelle Pose des Master-Roboters fährt.
+
+[Abbildung: Einstellungen, die mit Socket Send String set_speed_bar(0.2) senden]
+
+**⑤ Schwerkraftkompensation einschalten**
+
+Aktivieren Sie den Modus Schwerkraftkompensation (Stromregelung) des Master-Roboters.
+
+Diese Funktion gleicht das durch das Eigengewicht des Roboters verursachte Schwerkraftmoment automatisch aus und hält den Roboter stabil, damit er nicht absinkt oder fällt.
+
+[Abbildung: Bildschirm zum Einstellen von Gravity Compensation Mode (Current Control)]
+
+- **Additional Force**: Legt fest, ob von außen zusätzliche Kräfte aufgebracht werden.
+- **Execution time**: Legt fest, ob der Befehl sofort oder mit der Taste für die Handführung ausgeführt wird.
+
+### 1.4 Slave-Roboter einrichten
+
+Aktivieren Sie auf dem Slave-Roboter die Gelenk-Impedanzregelung.
+
+Diese Funktion versieht jedes Gelenk mit einem elastischen Element (Federeigenschaft), sodass es bei einer äußeren Kraft elastisch reagiert.
+
+[Abbildung: Einstellungen von Stiffness und Torque Limitation für jedes Gelenk in Joint Impedance Control]
+
+- **Stiffness**: Bei geringerer Steifigkeit bewegt sich der Roboter unter einer äußeren Kraft leicht. Bei höherer Steifigkeit verursacht die äußere Kraft fast keine Verschiebung.
+- **Torque Limitation**: Größe des Drehmoments, das ein durch eine äußere Kraft verschobenes Gelenk in seine ursprüngliche Position zurückführen will. Dieser Parameter legt in Prozent fest, welcher äußeren Kraft jedes Gelenk standhalten kann (zulässiges Drehmoment).
+
+Stellen Sie die Werte für Steifigkeit und Drehmomentbegrenzung passend zu den Eigenschaften des Robotermodells ein. Die Werte in diesem Beispiel gelten für das Modell RB20-1900.
+
+### 1.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/landmark_based_fitting
+8.8.53 Landmark based Fitting (Anpassung anhand von Landmarken)
+
+# Landmark based Fitting (Anpassung anhand von Landmarken)
+
+[Abbildung]
+
+Diese Funktion berechnet anhand von drei benutzerdefinierten Landmarken automatisch einen Offset und wendet ihn auf die Roboterbahn an.
+
+Geben Sie als Referenzpunkte die bei der ersten Handführung definierten Teach-Daten ein. Geben Sie als aktuelle Landmarken die mit Sensoren, z. B. einem Bildverarbeitungssystem, ermittelten Positionsdaten ein.
+
+## 1. Einzelheiten
+
+### 1.1 Funktion und Einstellungen
+
+[Abbildung: Einstellungsfenster Landmark-based Fitting von Set]
+
+Landmark-based Fitting korrigiert eine zuvor geteachte Roboterbahn automatisch passend zur aktuellen Position des Werkstücks.
+
+Auch wenn sich Position oder Winkel des Werkstücks ändern, wird die gesamte Bahn anhand der angegebenen Referenzpunkte (Landmarken) automatisch transformiert. So kann dieselbe Arbeit ohne erneutes Teachen ausgeführt werden.
+
+[Abbildung: Funktionsliste von Landmark-based Fitting]
+
+Funktionsliste:
+
+- **off**: Deaktiviert Landmark-based Fitting
+- **L type Move**: Wendet die Anpassung nur auf Bewegungen vom Typ L an
+- **L & J type Move**: Wendet die Anpassung auf Move L und Move J an
+- **J type Move**: Wendet die Anpassung nur auf Bewegungen vom Typ Move J an
+
+**Tolerance (mm)**: Überschreitet die Differenz zwischen aktuellen Landmarken und Referenz-Landmarken den eingegebenen Wert, wird vor einer fehlgeschlagenen Anpassung gewarnt.
+
+### 1.2 Ablauf
+
+- **Schritt 1**: Referenz-Landmarken teachen
+- **Schritt 2**: Aktuelle Landmarken teachen
+- **Schritt 3**: Koordinatentransformation berechnen
+
+Berechnet werden Verschiebung, Drehung und Neigung der Ebene.
+- **Schritt 4**: Gesamte Bahn automatisch korrigieren
+
+Die berechnete Transformation wird auf das gesamte bestehende Programm angewendet.
+
+Dadurch kann ohne erneutes Teachen des Programms eine zur aktuellen Werkstückposition passende Bewegung ausgeführt werden.
+
+### 1.3 Anwendungsbeispiele
+
+**Anwendungsbeispiel 1. Geänderte Position der Vorrichtung**
+
+- Die Roboterbahn wurde an der bisherigen Position der Vorrichtung geteacht
+- Die Vorrichtung wird ausgetauscht und ihre Position verschiebt sich leicht
+- Landmarken erneut messen
+- Das gesamte bestehende Programm wird automatisch korrigiert
+- → Arbeiten ohne erneutes Teachen
+
+**Anwendungsbeispiel 2. Pick & Place mit Bildverarbeitung**
+
+- Eine Kamera erfasst die Produktposition
+- Die Produktposition ist jedes Mal anders
+- Die Bahn wird anhand der erkannten Landmarken automatisch korrigiert
+- → Flexible Automatisierung ist möglich
+
+**Anwendungsbeispiel 3. Schweißen/Dosieren**
+
+- Das Produkt wird leicht verdreht zugeführt
+- Die Drehung der Bahn wird anhand der Landmarken korrigiert
+- → Eine genaue Bahn bleibt erhalten
+
+Hinweise zur Verwendung
+
+- Wir empfehlen, die Landmarken weit genug voneinander entfernt zu platzieren.
+
+- Liegen die Landmarken zu nah beieinander, kann die Korrektur ungenauer werden.
+
+- Bei einem großen Messfehler der Landmarken kann auch der Fehler der gesamten Bahn zunehmen.
+
+- Eine Verformung des Werkstücks selbst kann nicht korrigiert werden.
+
+Beispiel 1029
+
+## 2. Schritt für Schritt: Bahn für ein verschobenes Werkstück korrigieren
+
+Führen Sie die obigen Schritte mit einer quadratischen Bahn durch. Erstellen Sie die Bahn mit den Referenz-Landmarken und prüfen Sie, wie sie sich beim Verschieben oder Drehen des Werkstücks ändert.
+
+### 2.1 Landmarken und Bahn erstellen
+
+[Abbildung: 3 Referenz-Landmarken und die quadratische Bahn]
+
+Erstellen Sie 3 Referenz-Landmarken (weiß), My_p1, My_p2 und My_p3, sowie eine quadratische Bahn.
+
+[Abbildung: Vergleich der Bahnen von Referenz-Landmarken (weiß) und aktuellen Landmarken (schwarz)]
+
+- **Referenz-Landmarken (weiß)**: My_p1, My_p2, My_p3
+- **Aktuelle Landmarken (schwarz)**: My_p11, My_p22, My_p33
+
+Das anhand der 3 Referenz-Landmarken (weiß) geteachte Quadrat wird entsprechend der Positionsänderung der 3 aktuellen Landmarken automatisch auf eine neue Position und einen neuen Winkel (schwarz) umgerechnet.
+
+### 2.2 Bei verschobenem Werkstück
+
+[Abbildung: Mit den Referenz-Landmarken geteachtes weißes Quadrat]
+[Abbildung: Mit den aktuellen Landmarken korrigiertes schwarzes Quadrat]
+
+Das anhand der 3 Referenz-Landmarken (weiß) geteachte Quadrat wird entsprechend der Positionsänderung der 3 aktuellen Landmarken automatisch auf eine neue Position und einen neuen Winkel (schwarz) umgerechnet.
+
+[Abbildung: Anwendungsvideo 1]
+
+[Abbildung: Anwendungsvideo 2]
+
+- **Video 1**: Anhand der 3 Referenz-Landmarken (weiß) geteachtes Quadrat: vor Anwendung der Landmarken
+- **Video 2**: Aus der Positionsänderung der 3 aktuellen Landmarken (schwarz) automatisch berechnete neue Position und neuer Winkel: nach Anwendung der Landmarken automatisch korrigiert
+
+### 2.3 Bei um 30 Grad gedrehtem Werkstück
+
+[Abbildung: Positionen der Landmarken vor und nach der Drehung um 30 Grad]
+
+Drehen Sie das Werkstück um etwa 30 Grad und teachen Sie die 3 aktuellen Landmarken, die den bisherigen Positionen der Referenz-Landmarken entsprechen, erneut.
+
+Dadurch wird auch bei gedrehtem Werkstück automatisch dieselbe Arbeitsbahn wie vor der Drehung erzeugt.
+
+- **Referenz-Landmarken**: My_p1, My_p2, My_p3
+- **Aktuelle Landmarken**: My_p111, My_p222, My_p333
+
+[Abbildung: Um etwa 30 Grad gedrehtes Werkstück und die quadratische Bahn]
+
+[Abbildung: Anwendungsvideo]
+
+Drehen Sie das Werkstück um etwa 30 Grad und teachen Sie die 3 aktuellen Landmarken, die den bisherigen Positionen der Referenz-Landmarken entsprechen, erneut.
+
+Dadurch wird auch bei gedrehtem Werkstück automatisch dieselbe Arbeitsbahn wie vor der Drehung erzeugt. (Drehung um 30 Grad)
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/wrist_joint_1_fixation_mode
+8.8.54 Wrist joint 1 fixation mode (Handgelenk 1 fixieren)
+
+# Wrist joint 1 fixation mode (Handgelenk 1 fixieren)
+
+[Abbildung]
+
+Schränkt bei Bewegungen vom Typ L die Bewegung von Handgelenk 1 (Wrist 1) ein.
+
+※Diese Funktion gilt nur für S-Pipe-Roboter.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/user_coordinate_configuration_based_on_point
+8.8.55 User Coordinate Configuration based on Point (Benutzerkoordinatensystem anhand eines Punkts)
+
+# User Coordinate Configuration based on Point (Benutzerkoordinatensystem anhand eines Punkts)
+
+[Abbildung]
+
+Richtet das Benutzerkoordinatensystem anhand der Informationen des Zielpunkts ein.

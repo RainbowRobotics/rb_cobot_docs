@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/program_run_and_move_state
+
+# Ejecución del programa y estado de movimiento
+
+## 8.11.67 SD_IS_RUN_IN_MAKE
+
+Esta variable indica si el programa actual se ha ejecutado desde la ventana "Make".
+
+- 1: programa ejecutado desde la ventana Make.
+
+## 8.11.68 SD_IS_RUN_IN_PLAY
+
+Esta variable indica si el programa actual se ha ejecutado desde la ventana "Play".
+
+- 1: programa ejecutado desde la ventana Play.
+
+## 8.11.69 SD_IS_INTENDED_STOP
+
+Esta variable indica si la parada del programa ha sido intencionada.
+
+## 8.11.70 SD_MOVE_INDEX
+
+Esta variable indica el número del punto de paso por el que se pasa al ejecutar comandos de movimiento continuo, como Move PB, ITPL o PRO. (valor entero)
+
+## 8.11.71 SD_MOVE_INDEX_F
+
+Esta variable indica el número del punto de paso por el que se pasa durante los comandos de movimiento continuo, como Move PB, ITPL o PRO, con decimales que reflejan el progreso.
+
+## 8.11.72 SD_MOVE_PROPERTY
+
+Esta variable indica el tipo de movimiento que se está ejecutando (p. ej., J, L, PB, PRO, etc.).
+
+## 8.11.73 SD_CURRENT_DELTA
+
+Esta variable indica la diferencia entre la corriente prevista y la corriente real medida en cada articulación del brazo robótico. (mA)
+
+## 8.11.74 SD_FORCE_TRAVEL_DIS
+
+Al utilizar la función de control de fuerza, esta variable indica la desviación de la trayectoria causada por el algoritmo de control de fuerza. (mm)
+
+## 8.11.75 SD_EMG_BUTTON_STATE
+
+Esta variable indica el estado del botón de parada de emergencia.
+
+## 8.11.76 SD_IS_IN_MAIN
+
+Esta variable indica si se está ejecutando el programa principal (= 1) o un subprograma (= 0).

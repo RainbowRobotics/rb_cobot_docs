@@ -1,0 +1,37 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/introduction
+
+# Introducción
+
+Este capítulo presenta información de seguridad importante que los integradores de sistemas y los usuarios de los robots colaborativos RB Series deben leer y comprender antes de encender el robot.
+
+La RB Series ofrece diversas funciones de seguridad e interfaces para dispositivos de seguridad que permiten proteger a los usuarios y los equipos.
+
+Las funciones e interfaces de seguridad cumplen los requisitos de Category 3, Performance Level d (PL d), descritos en la norma ISO 13849-1, y de Hardware Fault Tolerance 1, Safety Integrity Level 2 (SIL 2), descritos en la norma IEC 62061.
+
+PRECAUCIÓN
+
+- El integrador del sistema debe realizar una evaluación de riesgos para cada instalación del robot y, según sus resultados, configurar el espacio de trabajo con las funciones de supervisión y las interfaces de seguridad.
+
+- Si se detecta un fallo en las funciones o interfaces de seguridad del robot, se inicia una parada Stop Category 0.
+
+- Algunos ejemplos de fallos son la rotura de un cable del circuito de parada de emergencia, el cableado incorrecto de un dispositivo de seguridad adicional o su cableado no redundante (véase el apartado 5 de este capítulo).
+
+- El integrador del sistema y el operador deben saber que el robot ejecuta internamente funciones de supervisión de seguridad. Durante el trabajo, estas funciones pueden detener el robot en el modo de parada especificado no solo cuando se accionan el interruptor de parada de emergencia o los dispositivos de parada de protección, sino también cuando se superan los límites físicos de posición, velocidad, cantidad de movimiento, etc., del brazo robótico (véase el apartado 3 de este capítulo).
+
+- El integrador del sistema y el operador deben tener en cuenta que transcurre un tiempo y se recorre una distancia hasta que el robot se detiene por los fallos y las funciones de supervisión de seguridad descritos anteriormente. El integrador del sistema debe realizar la evaluación de riesgos teniendo en cuenta la distancia y el tiempo de parada (véase el apartado 4 de este capítulo).
+
+- El integrador del sistema y el operador deben definir el rango de movimiento del robot teniendo en cuenta que existen funciones de supervisión de seguridad que limitan los movimientos de las articulaciones y del robot/TCP. El TCP es la posición resultante de sumar un offset al punto central del extremo del brazo robótico.
+
+ADVERTENCIA
+
+- El integrador del sistema debe realizar la evaluación de riesgos antes de encender el robot. Si se utiliza el robot o se especifican los parámetros de forma distinta a lo determinado en dicha evaluación, pueden existir riesgos que no se hayan reducido suficientemente.
+
+- Al cablear dispositivos de seguridad adicionales, la alimentación del robot y del panel de control debe estar completamente desconectada.
+
+- Al montar dispositivos de seguridad adicionales, deben tomarse medidas para que no presenten problemas mecánicos durante el uso.
+
+      Por ejemplo, si se utiliza una cortina fotoeléctrica, debe fijarse firmemente al suelo o a un soporte para evitar desplazamientos y vibraciones durante el funcionamiento del robot.
+
+- Todas las interfaces de las funciones de seguridad funcionan a 24V. Conectar dispositivos de otra tensión puede dañar los equipos o provocar un incendio.
+
+- Las señales de los dispositivos montados en la Tool Flange no están incluidas en las funciones de seguridad. No conecte dispositivos de seguridad al cable de la Tool Flange.

@@ -1,0 +1,63 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/vibration
+
+# Vibraciones y ruidos anómalos
+
+El robot vibra o emite un ruido extraño. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Postura con el brazo muy extendido
+
+Compruebe si solo vibra en posturas con el brazo muy extendido.
+
+### Si solo vibra en posturas extendidas
+
+Puede tratarse de un fenómeno de resonancia, que aumenta la vibración en posturas extendidas.
+
+1. Cambie a una postura con el brazo menos extendido.
+
+2. Reduzca la velocidad y la aceleración.
+
+3. Compruebe que el peso de la herramienta y del objeto esté dentro de la carga útil.
+
+[Figura: Carga útil por modelo. Cuanto más lejos está el centro de gravedad, menor es el peso que puede levantar.]
+
+Manuales relacionados: [Carga útil máxima](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/product_introduction/robot_arm_max_payload)
+
+### Si también vibra en otras posturas
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Control desde un programa externo
+
+Compruebe si solo vibra al controlarlo desde un programa externo.
+
+### Si solo vibra al controlarlo desde un programa externo
+
+Es posible que el periodo o los valores de los comandos enviados desde el exterior sean irregulares.
+
+1. Ejecute el mismo movimiento con la RB UI y compare.
+2. Si con la UI funciona bien, ajuste el periodo de los comandos del programa externo y los parámetros de los comandos Servo.
+
+### Si también vibra al moverlo con la RB UI
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Estado sin la herramienta ni el utillaje
+
+Compruebe si el ruido o la vibración persisten al retirar la herramienta o el utillaje.
+
+### Si desaparecen al retirarlos
+
+Es posible que la herramienta, el utillaje o los cables interfieran o estén flojos.
+
+1. Vuelva a apretar los pernos de fijación de la herramienta y del utillaje.
+2. Ordene los cables para que no se enganchen en el brazo ni queden tirantes.
+
+### Si persisten al retirarlos
+
+Es posible que sea necesario revisar el interior de la articulación.
+
+Mueva las articulaciones una a una para localizar la que hace ruido y grabe un vídeo en el que se oiga. Indique también si hubo una colisión fuerte. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#vibration-noise-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

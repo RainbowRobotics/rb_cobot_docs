@@ -1,0 +1,32 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication_items/basic_concept_description
+
+# 기본 개요
+
+Rainbow Robotics 에서 제공하는 TCP/IP 소켓 통신을 이용한 어플리케이션 개발에는 크게 두 가지 방식을 사용할 수 있습니다.
+
+## 1. 일반 소켓 통신을 통한 데이터 교환
+
+- Rainbow Robotics 시스템은 TCP/IP 의 서버 또는 클라이언트가 될 수 있습니다.
+- 상대방 PC/시스템과 유효한 데이터 (숫자, 배열, 문자열 등) 만 주고 받는 방식입니다.
+- 사용자는 Rainbow Robotics 의 UI 를 이용하여 프로그램을 구성합니다.
+- 상대방 PC/시스템에서 특정 데이터를 보내면, 해당 데이터를 활용하여 동작/프로그램을 수행 가능합니다.
+
+[그림]
+
+## 2. 외부 제어 스크립트를 통한 로봇 제어
+
+- Rainbow Robotics 시스템은 TCP/IP 의 서버로 동작합니다. (포트 5000/5001 사용)
+- 기본적으로 Rainbow Robotics 의 UI를 사용하는 것이 아니라, 사용자가 직접 운용 프로그램을 원하는 개발 언어로 만드는 방식입니다.
+- Rainbow Robotics 에서 규정한 전용 스크립트 문법에 맞게 사용자가 문자열을 보냅니다.
+- 사용자의 개발 언어는 상관없습니다. (JAVA, C++, Python 등)
+- 문법에 맞는 스크립트 문자열을 규정된 포트로 전송만 하면 됩니다.
+
+[그림]
+
+TCP/IP 소켓 통신을 위해서는 사전에 Rainbow Robotics 컨트롤 박스의 IP 주소가 세팅 되어야 합니다.
+
+IP 주소 및 Netmask 등은 UI Program을 통해서 세팅합니다.
+
+Setup 페이지의 System 란에서 설정 및 확인 가능합니다.
+
+[그림]

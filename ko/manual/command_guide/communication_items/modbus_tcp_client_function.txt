@@ -1,0 +1,389 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/modbus_tcp_client_function
+
+# 모드버스(Modbus) 기능
+
+[그림]
+
+모드버스 클라이언트 기능입니다. 특정 IP/주소에 데이터를 요청하고, 반환된 데이터를 가져올 수 있는 기능을 제공합니다.
+
+데이터 요청 주기와 형식 등을 지정 가능합니다. 모드버스 TCP의 포트 번호는 **502**로 고정되어 있습니다 (Modbus 표준).
+
+모드버스 TCP 서버와 관련된 프로토콜 및 형식은 부록 I 모드 버스 서버에 정리되어 있으며, 모드버스 TCP 클라이언트 기능은 프로그램 최 상단의 Pre.P 하위에 추가하여야 합니다.
+
+[그림]
+
+1. 모드버스 클라이언트로 접속할 서버의 IP 주소 입력란
+2. 구분을 위한 ID 입력란
+3. 신호 타입 Read bit(1bit), Read word(16bit), Write bit(1bit), Write word(16bit) 중 하나를 선택합니다.
+4. 서버에서 접근할 주소 값을 입력하는 란
+5. Read/Write를 수행할 주기를 선택하는 란(Hz 단위)
+6. Read의 경우 읽은 값을 저장할 변수명을 선언합니다. Write의 경우 출력할 변수명을 설정합니다.
+7. 5번에서 설정한 변수의 초기값
+8. 사용할 신호를 추가하는 버튼
+
+아래는 모드버스 클라이언트 기능 설정에 대한 예시입니다.
+
+[그림]
+
+- 예시 1)
+
+서버 (IP: 192.168.0.100)의 주소 100에 있는 word 타입 정보를 읽어서 mod_return_value라는 변수에 넣는 기능. 정보를 읽는 주기는 1Hz 구성.
+- 예시 2)
+
+서버 (IP: 192.168.0.100)의 주소 200에 mod_write_bit에 저장된 값을 쓰는 기능. 100Hz의 주기로 mod_write_bit의 값을 서버로 전송.
+
+## 1. 세부 설명
+
+### 1.1 Modbus 클라이언트의 두 가지 방식
+
+MODBUS TCP/IP는 자동화 장비의 모니터링과 제어를 위해 사용되는 단순하고 제조사에 종속되지 않는 산업용 통신 프로토콜인 MODBUS 계열의 한 종류입니다.
+
+RB 시스템은 Modbus 서버 모드(= Slave 모드)와 클라이언트 모드(= Master 모드)를 모두 지원합니다.
+
+[그림: 특징 화면]
+
+**이 문서는 RB 시스템이 Modbus 클라이언트로 동작하는 경우를 설명합니다.**
+
+RB 시스템을 Modbus 클라이언트 모드로 사용하는 방법에는 두 가지가 있습니다.
+
+**[Polling method]**
+미리 정의된 데이터를 Modbus 서버와 주기적으로 교환하는 방식입니다. 데이터 변경 여부와 관계없이 일정한 주기로 데이터를 계속 읽거나 쓰는 방식입니다.
+
+**[Interrupt method]**
+사용자가 데이터를 읽거나 쓰고자 할 때만 통신하는 방식입니다. 로봇 프로그램에서 데이터를 읽거나 쓰고 싶은 위치에 특정 명령을 넣어 사용하는 방법입니다.
+
+[그림: 특징 화면]
+
+예제 2007
+
+## 2. 따라 하기: 필요할 때만 읽고 쓰기 (Interrupt 방식)
+
+원하는 순간에만 통신하는 방식입니다. Interface로 서버에 연결한 다음, 데이터를 읽거나 쓸 위치에 명령을 넣습니다.
+
+**사용 기능:** Interface
+
+### 2.1 프로그램에 Interface 넣기
+
+**이 문서는 [Interrupt 방식]을 다룹니다.**
+
+RB 시스템에서는 [Interface]의 하위 기능을 통해 **Modbus 클라이언트 Interrupt** 통신을 사용할 수 있습니다.
+
+[Interface] 아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Interface] 기능이 삽입됩니다.
+
+[그림: 특징 화면]
+
+[Interface - Modbus] 기능에는 다음과 같은 하위 옵션이 있습니다.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+### 2.2 서버 연결하기: Connection Configure
+
+[그림: 기능 설명 : Interface-Modbus Client 화면]
+
+Modbus 통신을 위해 Modbus 서버와 연결하는 기능입니다.
+
+Modbus 서버의 IP 주소와 포트 번호를 입력합니다. (일반적으로 포트 번호 502를 사용합니다.)
+
+### 2.3 값 하나 주고받기
+
+**Write Single Variable**
+
+[그림: 기능 설명 : Interface-Modbus Client 화면]
+
+Modbus 서버의 특정 주소에 원하는 숫자 데이터를 전송하는 기능입니다.
+
+사용자는 Modbus 서버 측에서 지정한 Function Code와 주소 값을 사용해야 합니다.
+
+**Read Single Variable**
+
+[그림: 기능 설명 : Interface-Modbus Client 화면]
+
+Modbus 서버의 특정 주소에 저장된 데이터를 읽어 로봇 프로그램의 사용자 변수에 저장하는 기능입니다.
+
+사용자는 Modbus 서버 측에서 지정한 Function Code와 주소 값을 사용해야 합니다.
+
+### 2.4 배열 주고받기
+
+**Write Array**
+
+[그림: 기능 설명 : Interface-Modbus Client 화면]
+
+Modbus 서버의 특정 주소들에 원하는 숫자 데이터들을 전송하는 기능입니다.
+
+사용자는 Modbus 서버 측에서 지정한 Function Code와 주소 값을 사용해야 합니다.
+
+**Read Array**
+
+[그림: 기능 설명 : Interface-Modbus Client 화면]
+
+Modbus 서버의 특정 주소들에 저장된 여러 데이터를 읽어 로봇 프로그램의 사용자 배열(Array)에 저장하는 기능입니다.
+
+사용자는 Modbus 서버 측에서 지정한 Function Code와 주소 값을 사용해야 합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_modbus_client_interrupt)에서 볼 수 있습니다.
+
+예제 2006
+
+## 3. 따라 하기: 주기적으로 읽고 쓰기 (Polling 방식)
+
+정해진 주기로 계속 통신하는 방식입니다. Modbus 기능을 PreProgram 아래에 넣고, 시뮬레이터를 서버로 두어 확인합니다.
+
+**사용 기능:** Modsim64 (Modbus Server simulation)
+
+### 3.1 프로그램에 Modbus 넣기
+
+**이 문서는 [Polling 방식]을 다룹니다.**
+
+RB 시스템에서는 [Modbus] 기능을 통해 **Modbus 클라이언트 Polling** 통신을 사용할 수 있습니다.
+
+[Modbus] 아이콘은 아래와 같습니다. 아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Modbus] 기능이 삽입됩니다.
+
+[그림: 특징 화면]
+
+[Modbus] 기능은 PreProgram 아래에 삽입해야 합니다. (프로그램의 최상단에 배치/선언)
+
+### 3.2 주소와 주기 설정하기
+
+[그림: 기능 설명 화면]
+
+1. 서버의 IP 주소를 입력합니다.
+2. 신호 타입을 선택합니다. (Read bit (1bit), Read word (16bit), Write bit (1bit), Write word (16bit))
+3. 서버 측 엔드포인트 연결 주소를 입력합니다.
+4. 분당 읽기/쓰기 요청 주파수(Hz)를 선택합니다.
+5. Read 방식일 경우 읽은 값을 저장할 변수 이름을 입력합니다. Write 방식일 경우 출력할 변수 이름을 설정합니다.
+6. 5번 단계에서 설정한 변수의 초기값을 입력합니다.
+7. 신호를 추가하는 버튼입니다.
+
+[그림: 기능 설명 화면]
+
+위의 그림과 같이 설정하면 로봇 프로그램이 실행되는 동안 Modbus 서버와 자동으로 통신이 이루어집니다.
+
+변수 'my_tx_val'의 값은 25Hz 주기로 서버 주소 456으로 전송되며, 서버 주소 123에 저장된 값은 50Hz 주기로 변수 'my_rx_val'에 저장됩니다.
+
+[그림: 기능 설명 화면]
+
+### 3.3 시뮬레이터 준비하기
+
+테스트를 위해 ModSim64 프로그램을 다음과 같이 설정합니다. ModSim64는 Modbus 서버로 동작할 수 있는 시뮬레이터입니다.
+
+[그림: 예제 화면]
+
+왼쪽은 Modbus Server 모드 설정, 오른쪽 위는 Bit 데이터, 오른쪽 아래는 Word 데이터 설정입니다.
+
+### 3.4 읽기(Read)
+
+[그림: 예제 화면]
+
+- 서버 주소 1의 비트 값이 50Hz 주기로 'read_b' 변수에 저장됩니다.
+- 서버 주소 20의 워드 값이 50Hz 주기로 'read_w' 변수에 저장됩니다.
+
+[그림: 동작 영상]
+
+왼쪽은 Robot (Modbus Client), 오른쪽은 Simulator (Modbus Server) 화면입니다.
+
+### 3.5 쓰기(Write)
+
+[그림: 예제 화면]
+
+- 'write_b'의 값을 50Hz 주기로 서버 주소 4에 전송합니다.
+- 'write_w'의 값을 50Hz 주기로 서버 주소 24에 전송합니다.
+
+[그림: 동작 영상]
+
+왼쪽은 Robot (Modbus Client), 오른쪽은 Simulator (Modbus Server) 화면입니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_modbus_client_polling)에서 볼 수 있습니다.
+
+예제
+
+## 4. 따라 하기: LS ELECTRIC PLC와 Modbus TCP로 통신하기
+
+실제 PLC와 연결하는 예제입니다. RB 시스템이 클라이언트인 경우와 서버인 경우를 모두 다룹니다.
+
+**사용 기능:** 모드버스(Modbus TCP), 프로그램 시작 전 구간(Pre. Program)
+
+LS ELECTRIC PLC와 RB 시스템을 Modbus TCP로 통신하는 두 가지 방법을 설명합니다. PLC 설정은 XG5000 소프트웨어를 사용합니다.
+
+1. RB SYS가 client, LS PLC가 server인 경우
+2. LS PLC가 client, RB SYS가 server인 경우
+
+### 4.1 RB SYS가 client, LS PLC가 server인 경우
+
+**1) XG5000 소프트웨어 설정**
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+1. '새로 만들기'를 클릭합니다.
+2. 프로젝트 이름을 생성하고 CPU를 선택합니다.
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+3. '온라인 > 접속'을 클릭합니다.
+4. '온라인 > 진단 > I/O 정보'를 클릭합니다.
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+5. 'I/O 동기화'를 클릭한 후 '확인'을 클릭합니다.
+6. '예'를 클릭한 후 '확인'을 클릭합니다.
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+7. 네트워크 구성에 연결된 이더넷 모듈을 더블 클릭합니다.
+8. IP를 설정합니다.
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+9. 서버 모드 → 모드버스 서버를 선택합니다.
+10. 사용하고자 하는 디바이스를 설정합니다. (실제로 사용하는 주소는 비트 쓰기, 워드 쓰기 주소만 사용)
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+11. 더미 프로그램을 작성합니다.
+12. '온라인 > 쓰기'를 선택합니다.
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+13. '확인'을 선택합니다. → PLC는 STOP 상태로 진행합니다.
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+14. '디바이스 모니터'를 선택합니다.
+15. '디바이스 D, P'를 선택합니다.
+
+**2) RB SYS 프로그램 구성**
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+- 모드버스 명령은 반드시 시작전에 생성해야 합니다.
+- 첫 번째 모드버스: 워드 단위 읽기/쓰기, 두 번째 모드버스: 비트 단위 읽기/쓰기
+- 스크립트 test_w=test_w+1: 워드 단위 쓰기 변수를 1씩 증가시킵니다.
+- If/Else 스크립트: 비트 단위 쓰기 변수를 토글합니다.
+- Monitoring: 변수를 모니터링합니다.
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+- IP: PLC의 IP 주소
+- Read word 선택, 주소 0 → D1000, 25Hz의 주기, test_r이라는 변수 생성, 초기값은 52
+- Write word 선택, 주소 1 → D1001, 25Hz의 주기, test_w라는 변수 생성, 초기값은 23
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+- IP: PLC의 IP 주소
+- Read bit 선택, 주소 0 → P100, 25Hz의 주기, test_rb라는 변수 생성, 초기값은 0
+- Write bit 선택, 주소 1 → P101, 25Hz의 주기, test_wb라는 변수 생성, 초기값은 0
+
+[그림: RB SYS가 client, LS PLC가 server인 경우 화면]
+
+실시간으로 확인할 변수 이름을 설정합니다.
+
+**3) 예제 영상**
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+P1000은 P100에서 확인 가능합니다.
+
+### 4.2 LS PLC가 client, RB SYS가 server인 경우
+
+**1) XG5000 소프트웨어 설정**
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+1. '새로 만들기'를 클릭합니다.
+2. 프로젝트 이름을 생성하고 CPU를 선택합니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+3. '온라인 > 접속'을 클릭합니다.
+4. '온라인 > 진단 > I/O 정보'를 클릭합니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+5. 'I/O 동기화'를 클릭한 후 '확인'을 클릭합니다.
+6. '예'를 클릭한 후 '확인'을 클릭합니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+7. 네트워크 구성에 연결된 이더넷 모듈을 더블 클릭합니다.
+8. IP를 설정합니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+9. 네트워크 구성에 연결된 이더넷 모듈을 우클릭 → 항목 추가 → P2P 통신을 선택합니다.
+10. P2P 번호를 선택한 후 P2P 01 생성을 확인합니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+11. P2P 채널을 더블 클릭합니다.
+12. 컨트롤 박스의 IP 주소를 입력하고 모드버스 TCP 클라이언트를 선택합니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+13. P2P 블록을 더블 클릭하면 다음과 같은 P2P 01 블록 창이 생성됩니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+- 앞서 설정한 P2P 채널을 선택합니다.
+- Read/Write를 선택합니다.
+- 원하는 기동 조건을 기입합니다. (예에서는 1초 주기 Clock)
+- 방식은 개별을 선택합니다. (연속 지원 X)
+- 데이터 타입은 WORD를 선택합니다. (BIT 지원 X)
+- 상대국은 체크 해제합니다.
+- 설정에서 읽고 쓸 주소 및 디바이스를 설정합니다.
+
+**Read의 경우**
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+1. 설정을 클릭합니다.
+2. 기본 값으로 0x30000을 확인합니다.
+3. 원하는 주소 값을 Hex로 입력합니다. (이때, 만 단위 앞자리를 4로 반드시 수정) 예: 128번 주소 → 0x40080
+4. 읽어온 주소 값을 저장할 디바이스 영역을 설정합니다.
+
+**Write의 경우**
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+1. 설정을 클릭합니다.
+2. 전달할 디바이스 영역을 지정합니다.
+3. 원하는 주소 값을 Hex로 입력합니다. (이때, 만 단위 앞자리를 4로 고정) 예: 129번 주소 → 0x40081
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+모드버스 TCP 클라이언트 설정이 완료됩니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+14. 더미 프로그램을 작성합니다.
+15. '온라인 > 쓰기'를 선택합니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+16. '확인'을 선택합니다. → PLC는 STOP 상태로 진행합니다.
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+17. '디바이스 모니터'를 선택합니다.
+18. '디바이스 D'를 선택합니다.
+
+**2) RB SYS 프로그램 구성**
+
+[그림: LS PLC가 client, RB SYS가 server인 경우 화면]
+
+- 스크립트 SD_MOD_USER_1++: 모드버스 사용자 변수를 1씩 증가시킵니다.
+- Monitoring: 변수를 모니터링합니다. (SD_MOD_USER_0 → 주소 128(0x40080), SD_MOD_USER_1 → 주소 129(0x40081))
+
+**3) 예제 영상**
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/others/modbus_tcp_ls_electric)에서 볼 수 있습니다.

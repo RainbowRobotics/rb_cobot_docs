@@ -1,0 +1,150 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/repeat_function
+
+# Funktion Repeat
+
+[Abbildung]
+
+Wiederholungsanweisung. Wiederholt die untergeordneten Befehle nach einer Bedingung oder Anzahl. Es gibt vier Modi.
+
+1. Eine festgelegte Anzahl von Malen wiederholen
+2. Do While: Wiederholt, solange die Bedingung wahr ist, wird aber beim ersten Mal auch dann ausgeführt, wenn die Bedingung nicht wahr ist
+3. Wiederholen, solange die Bedingung wahr ist
+4. Wiederholung beenden, wenn die Bedingung wahr ist
+
+Nach dem Klicken auf Repeat erscheint ein Popup-Menü mit den vier Modi. Wählen Sie die gewünschte Funktion.
+
+## 1. Einzelheiten
+
+Die vier Modi werden nacheinander erklärt. Sehen Sie sich zu jedem Modus zuerst die Einstellung an und prüfen Sie dann im anschließenden Video, wie er wiederholt.
+
+### 1.1 Symbol und Unteroptionen
+
+Mit der Funktion [Repeat] führen Sie einen bestimmten Programmteil wiederholt aus.
+
+Das Symbol [Repeat] ist unten abgebildet.
+
+Klicken Sie auf das Symbol, um die Funktion [Repeat] wie unten gezeigt in den Programmbaum einzufügen.
+
+Die Funktion [Repeat] hat die folgenden Unteroptionen.
+
+- Time Condition
+- Do While Method
+- Holding Condition
+- Exit Condition
+
+[Abbildung: Symbol Repeat]
+
+[Abbildung: In den Programmbaum eingefügte Funktion Repeat]
+
+### 1.2 Eine festgelegte Anzahl von Malen wiederholen (Time Condition)
+
+[Abbildung]
+
+Bsp.) Wiederholt einmal.
+
+Wählen Sie den Modus „Repeat (Time Condition)“.
+
+[Abbildung: Eingabefeld für die Anzahl der Wiederholungen im Modus Time Condition]
+
+Geben Sie im roten Bereich die Anzahl der Wiederholungen ein.
+
+Es können nur ganze Zahlen eingegeben werden.
+
+Bei -1 wird endlos wiederholt (Endlosschleife).
+
+### 1.3 Wiederholen, solange die Bedingung wahr ist, mindestens einmal (Do While)
+
+[Abbildung]
+
+Bsp.) Wiederholt, solange die unter Condition eingegebene Bedingung wahr ist, mindestens aber einmal, auch wenn sie nicht wahr ist.
+
+Wählen Sie den Modus „Repeat (Do While Method)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Do While Method]
+
+In diesem Modus wird wiederholt, solange die Bedingung True ist, und beendet, wenn sie False wird.
+
+**(Die erste Wiederholung wird unabhängig von der Bedingung immer ausgeführt.)**
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.4 Wiederholen, solange die Bedingung wahr ist (Holding Condition)
+
+[Abbildung]
+
+Bsp.) Wiederholt, solange die unter Condition eingegebene Bedingung wahr ist.
+
+Wählen Sie den Modus „Repeat (Holding Condition)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Holding Condition]
+
+In diesem Modus wird wiederholt, solange die Bedingung True ist, und beendet, wenn sie False wird.
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.5 Wiederholung beenden, wenn die Bedingung wahr ist (Exit Condition)
+
+[Abbildung]
+
+Bsp.) Beendet die Wiederholung, wenn die unter Condition eingegebene Bedingung wahr ist, und führt den nächsten Befehl aus.
+
+Wählen Sie den Modus „Repeat (Exit Condition)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Exit Condition]
+
+In diesem Modus endet die Wiederholung, wenn die Bedingung True wird. Solange sie False ist, wird wiederholt.
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+Beispiel 1004
+
+## 2. Schritt für Schritt: In vier Modi wiederholen
+
+Führen Sie die vier oben erklärten Modi nacheinander aus und vergleichen Sie, wann die Wiederholung endet.
+
+### 2.1 3 Mal wiederholen (Time Condition)
+
+[Abbildung: Video Repeat (Time Condition)]
+
+Wiederholt [Wait] und [Alarm] insgesamt 3 Mal.
+
+### 2.2 Bis 3 Sekunden wiederholen (Do While Method)
+
+[Abbildung: Video Repeat (Do While Method)]
+
+Solange SD_TIME kleiner als 3 ist, ist die Bedingung „True“ und es wird wiederholt. Sobald SD_TIME 3 überschreitet, endet die Wiederholung.
+
+### 2.3 Bis 3 Sekunden wiederholen (Holding Condition)
+
+[Abbildung: Video Repeat (Holding Condition)]
+
+Solange SD_TIME kleiner als 3 ist, ist die Bedingung „True“ und es wird wiederholt. Sobald SD_TIME 3 überschreitet, endet die Wiederholung.
+
+### 2.4 Nach 2 Sekunden beenden (Exit Condition)
+
+[Abbildung: Video Repeat (Exit Condition)]
+
+Solange SD_TIME kleiner als 2 ist, ist die Bedingung „False“ und es wird wiederholt. Sobald SD_TIME größer als 2 wird, endet die Wiederholung.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_repeat).

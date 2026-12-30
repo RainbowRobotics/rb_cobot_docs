@@ -1,0 +1,39 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/control_box_i_o
+
+# E/S de la caja de control
+
+## 8.11.42 SD_ANALOG_IN_0~3
+
+Esta variable indica los valores (0~10V) de los 4 puertos de entrada analógica de la caja de control.
+
+## 8.11.43 SD_ANALOG_OUT_0~3
+
+Esta variable indica los valores (0~10V) de los 4 puertos de salida analógica de la caja de control.
+
+## 8.11.44 SD_DIGITAL_IN_0~15
+
+Esta variable indica los valores (0 o 1) de los 16 puertos de entrada digital de la caja de control.
+
+## 8.11.45 SD_DIGITAL_OUT_0~15
+
+Esta variable indica los valores (0 o 1) de los 16 puertos de salida digital de la caja de control.
+
+## 8.11.46 SD_DIGITAL_IN_0_LOW_TIME ~ SD_DIGITAL_IN_15_LOW_TIME
+
+## 8.11.47 DIN_0_LOW_TIME ~ DIN_15_LOW_TIME
+
+Esta variable registra el tiempo durante el que una señal (Digital IN 0~15) permanece en 0 (Low).
+
+El temporizador se restablece cuando la señal pasa de 1 (High) a 0 (Low) y puede utilizarse para medir tiempos.
+
+- SD_DIGITAL_IN_0_LOW_TIME y DIN_0_LOW_TIME son la misma variable, guardada en la misma área.
+
+## 8.11.48 SD_DIGITAL_IN_0_HIGH_TIME ~ SD_DIGITAL_IN_15_HIGH_TIME
+
+## 8.11.49 DIN_0_HIGH_TIME ~ DIN_15_HIGH_TIME
+
+Esta variable registra el tiempo durante el que una señal (Digital IN 0~15) permanece en 1 (High).
+
+El temporizador se restablece cuando la señal pasa de 0 (Low) a 1 (High) y puede utilizarse para medir tiempos.
+
+- SD_DIGITAL_IN_0_HIGH_TIME y DIN_0_HIGH_TIME son la misma variable, guardada en la misma área.

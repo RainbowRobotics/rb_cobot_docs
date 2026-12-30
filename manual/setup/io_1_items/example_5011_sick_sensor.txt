@@ -1,0 +1,99 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/io_1_items/example_5011_sick_sensor
+
+# Example 5011. Sick Sensor
+
+**Features used:** Set-up › I/O1
+
+## 1. Details
+
+### 1.1 Sensor wiring (Pin Map)
+
+17-wire connection cable with open cable ends (voltage supply and local inputs/outputs, open ends, 17 wires)
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+### 1.2 Safety Designer settings
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Install Safety Designer, then run it.
+2. Select New project.
+3. Double-click Configuration in the red box at the bottom.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+To search for or connect the Sensor, you must supply DC power and connect the LAN cable of the Sensor to your PC.
+
+1. Select "Search".
+2. Double-click the "search icon" to find the SICK devices connected to the PC.
+3. Double-click the information of the found device in Device management.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Double-click the sensor in Device overview.
+2. A window opens in which you can set up the sensor, check its state and test it.
+3. You must log in to do further work.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Click the login icon.
+2. Enter the Password, then click Login.
+3. You can set the IP in Navigation → Network settings → Ethernet.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. If you click Application in Configuration, you can select whether the sensor is mounted on a fixed object or on a moving object such as mobile equipment.
+2. After changing the settings, click Transfer to Device to send the changed values to the device. Click Read from Device to load the settings saved in the device.
+
+### 1.3 Field settings
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Click Configuration → Fields to check what the sensor detects.
+2. You can add Field sets and Fields to set areas, and set the Field type for each area.
+3. You can set the shape and size of a Field with the icons provided.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. As in the example above, set the Field type, shape and size you want to use, then click Transfer to device to save the settings in the sensor.
+2. Until you Transfer the settings, the sensor works with the data saved earlier.
+
+### 1.4 Input/output settings
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Click Configuration → Input and outputs, local.
+2. To check the detailed settings of the functions assigned to the OSSD and other pins, click the icon of the function and see the settings window on the right. To wire signals other than the OSSD, you must use Uni-I/O.
+3. To use the function of each pin, drag the icon from the Outputs item with the mouse and place it in the empty area of that pin.
+
+[Figure: Sensor Set (nanoScan3-Pro) screen]
+
+1. Click Configuration → Monitoring cases.
+2. If you move Field sets with the mouse, they are automatically placed at position 3.
+3. Assign the output functions you need, such as OSSD and Uni I/O, to the Field areas you set.
+
+In this example, redundant OSSD1 is set for the 0.25m Field and redundant OSSD2 (Uni-I/O 02, 03) is set for the 0.5m Field. Uni outputs 1 and 4 are assigned to the 0.75m and 1.0m Fields.
+
+Example 5011
+
+## 2. Try it: Stop the robot with a sensor signal
+
+When the sensor is set up, connect its signals to the robot. Set the robot to stop or slow down when the sensor detects a person or an object.
+
+[Figure: RB Set screen]
+
+1. Connect the OSSD or Uni signals configured in the SICK sensor to the Digital Input terminals you want to use, then set the function to use in the I/O1 menu. (Set up – I/O1 – Control Box Digital In Function Definition)
+2. Input functions with a Safety Sensor are generally assigned to functions such as Stop Program, Pause Program and speed change. They are used to limit the robot motion by stopping the robot or adjusting its speed when the sensor is triggered.
+3. You can also use the Thread function to check the detection state of the sensor at a set interval. (Thread example)
+
+[Figure: RB Set screen]
+
+1. Go to the I/O2 → Advanced Digital Input → Input Signal Debouncing menu.
+2. This function recognizes a Digital Input signal as an input only when it stays stable for the set time or longer. You can specify this holding time.
+3. For fault detection or an integrity check, OSSD signals contain pulses that periodically turn the signal OFF for a very short time (a few ms or less). Therefore, we recommend setting this value to about 5 ms.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/sick_sensor).

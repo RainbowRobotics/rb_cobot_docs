@@ -1,0 +1,150 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/gripper_setting
+
+# Configuración de la pinza
+
+[Figura]
+
+1. Al utilizar la función de pinza en la ventana Make, se muestra directamente la configuración realizada aquí.
+2. Permite guardar los ajustes modificados.
+
+Ejemplo 5007
+
+## 1. Paso a paso: agarrar y soltar con una pinza OnRobot
+
+Tras conectar la pinza, se configuran la inicialización y el movimiento con la función Gripper descrita anteriormente. Una variable permite comprobar si se ha agarrado el objeto.
+
+### 1.1 Concepto
+
+- Hay dos formas de conectar una pinza OnRobot al robot.
+1) Conexión a la brida de herramienta
+2) Conexión de la OnRobot Box a la caja de control RB mediante comunicación TCP/IP
+- Se recomienda la conexión a la brida de herramienta, que facilita el control de la pinza OnRobot.
+- Si se utiliza la brida de herramienta, es necesario fabricar el cable de conexión.
+- Si se utiliza la Compute Box, debe conectarse al robot mediante comunicación TCP; compruebe la dirección IP y el puerto.
+
+[Figura: Configuración de la pinza]
+
+(On-Robot 2FG7)
+
+### 1.2 Conexión del hardware – Tool Flange
+
+[Figura: Configuración de la pinza]
+
+Conexión entre el On-Robot 8Pin Connector (izquierda) y el RB 12Pin Connector (derecha).
+
+PRECAUCIÓN
+
+Al fabricar el cable, tenga cuidado de que no se produzcan cortocircuitos.
+
+### 1.3 Conexión del hardware – Computer Box
+
+[Figura: Configuración de la pinza]
+
+Robot IP Address
+
+- IP : 162.168.1.100 (Port 502)
+
+- Subnet mask : 255.255.255.0
+
+- Gate way : 192.168.1.1
+
+※ La IP y el puerto de On-Robot son fijos.
+
+Además, si se utiliza la computer box, se recomienda actualizar el software RB a la última versión.
+
+### 1.4 Creación del programa del robot
+
+[Figura: Configuración de la pinza]
+
+- Gripper (Initialization): inicialización del Grip
+- Gripper (Movement): movimiento del Grip
+- If OR_2FG7_STATE != 2: comprobación del estado del Grip
+
+[Figura: Configuración de la pinza]
+
+Pantallas de Grip Initialization (izquierda) y Grip Movement (derecha).
+
+**On-Robot Grip-Status**
+
+| Code | Descrip. |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Command | Descrip. |
+|---|---|
+| OR_2FG7_POS_EXT | (External grip) Current Pos |
+| OR_2FG7_POS_INT | (Internal grip) Current Pos |
+| OR_2FG7_MIN_EXT | (External grip) Minimum Pos |
+| OR_2FG7_MAX_EXT | (External grip) Maximum Pos |
+| OR_2FG7_MIN_INT | (Internal grip) Minimum Pos |
+| OR_2FG7_MAX_INT | (Internal grip) Maximum Pos |
+| OR_2FG7_FORCE | Current Force |
+
+※ Dirección de Grip : selección de la dirección de agarre
+
+[Figura: Configuración de la pinza]
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Ejemplo 5008
+
+## 2. Paso a paso: agarrar y soltar con una pinza Robotiq
+
+Tras conectar la pinza, se crea un programa en el que se insertan funciones Gripper en este orden: inicialización, restablecimiento y movimiento.
+
+### 2.1 Concepto
+
+- Hay dos formas de conectar la pinza al robot.
+1) Conexión a la brida de herramienta
+2) Conexión a la caja de control RB
+- Se recomienda la conexión a la brida de herramienta, que facilita el control de la pinza Robotiq.
+- Si se utiliza la brida de herramienta, es necesario fabricar el cable de conexión.
+- Si se conecta a la caja de control RB, la comunicación con el robot debe realizarse por el puerto USB.
+
+[Figura: Configuración de la pinza]
+
+(Robotiq Hand-E)
+
+### 2.2 Conexión del hardware – Tool Flange
+
+[Figura: Configuración de la pinza]
+
+Conexión entre el Robotiq's tool changer (izquierda) y el RB 12Pin Connector (derecha). La figura de la derecha muestra el conector que se monta en el lado del robot.
+
+PRECAUCIÓN
+
+Al fabricar el cable, tenga cuidado de que no se produzcan cortocircuitos.
+
+### 2.3 Conexión del hardware – Control box
+
+[Figura: Configuración de la pinza]
+
+### 2.4 Creación del programa del robot
+
+[Figura: Configuración de la pinza]
+
+- Gripper (Initialization): inicialización de Gripper
+- Gripper (Reset): restablecimiento de Gripper
+- Gripper (Movement): accionamiento de Gripper
+
+[Figura: Configuración de la pinza]
+
+De izquierda a derecha, pantallas de inicialización, restablecimiento y accionamiento del Grip.
+
+[NOTA]
+Si se utiliza una pinza doble, cambie a 10 el ID de la 2.ª pinza y configure "Gripper Connection Point" como "Tool Flange (second, ID=10)".
+
+### 2.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).

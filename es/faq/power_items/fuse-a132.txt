@@ -1,0 +1,44 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/fuse-a132
+
+# Revisión del fusible de 24V (A132)
+
+Cómo revisar el fusible de 24V de la caja de control cuando aparece el error A132.
+
+## A52~A55, A132: alimentación interna o fusible de la caja de control
+
+[Ver la descripción de cada código]
+- **A52** Error de la SMPS 48 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **A53** Error de la SMPS 24 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **A54** Error de la SMPS 12 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **A55** Error de la SMPS 5 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **A132** Fallo en la recepción de los datos de estado de la placa IO. Compruebe la conexión de los cables de la placa IO. Es posible que se haya fundido el fusible IO de 24V. Es posible que la SMPS de 24V de la caja de control esté dañada.
+- **M68** Error de la SMPS 48 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **M69** Error de la SMPS 24 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **M70** Error de la SMPS 12 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **M71** Error de la SMPS 5 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+
+Puede tratarse de un cortocircuito en el cableado de 24V o de un fusible fundido.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada. No utilice fusibles de una capacidad distinta de la especificada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Localice y repare el cortocircuito en el cableado conectado a los terminales de 24V. Empiece por el cableado añadido o modificado recientemente.
+
+3. Compruebe que no se hayan soltado los puentes de FUSE y de los terminales de alimentación externa.
+
+[Figura: Pantalla del error A53 y posición del fusible y de los terminales de alimentación externa]
+
+4. Con la alimentación apagada, compruebe si se ha fundido el fusible de 3A situado en FUSE.
+
+[Figura: FUSE (24V, 3A) y terminales de alimentación externa]
+
+5. Si se ha fundido, repare primero el cableado en cortocircuito y sustitúyalo después por otro fusible de 3A. Si el cortocircuito persiste, el fusible nuevo también puede fundirse.
+
+6. Encienda el equipo y vuelva a comprobarlo.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a132).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

@@ -1,0 +1,56 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/alarm_halt_function
+
+# Función Alarm/Halt (alarma)
+
+[Figura]
+
+## 1. Alarm
+
+Función que muestra un mensaje emergente de alarma (Alarm). Permite insertar un mensaje de alarma en una condición o un punto determinados para solicitar la confirmación del usuario.
+
+Tras insertar la función de alarma en el programa y hacer clic en ella, aparece la siguiente ventana de configuración.
+
+[Figura]
+
+El usuario puede introducir el título y el contenido de la ventana de alarma.
+
+Tras configurarla y ejecutar el programa, en el momento en que se ejecuta el comando Alarm aparece la siguiente ventana emergente.
+
+[Figura]
+
+- Continuar (Resume): continúa con el siguiente comando.
+- Detener (Halt): finaliza el programa en este punto.
+
+Mientras se ejecuta la función Alarm, el flujo del programa queda en pausa.
+
+Si se pulsa el botón Continuar (Resume) en la ventana emergente, se ejecuta el siguiente comando; si se pulsa el botón Detener (Halt), el programa se detiene en ese punto.
+
+Al utilizar la función Alarm, se pone en pausa el programa principal y, al mismo tiempo, los flujos que se estén ejecutando en los Thread.
+
+## 2. Halt
+
+Función Halt, que finaliza el programa.
+
+Utilícela cuando el programa deba finalizar al cumplirse una condición determinada.
+
+Se divide en Halt (finalizar), Sub.P Halt (finalizar el subprograma) y Folder Halt (finalizar la carpeta).
+
+Halt finaliza el programa principal, tanto si se ejecuta en el programa principal como en un subprograma.
+
+Sub.P Halt debe utilizarse dentro de un subprograma; al ejecutarse, finaliza el subprograma y vuelve al programa principal.
+
+Folder Halt debe utilizarse dentro de una carpeta; al ejecutarse, finaliza la carpeta y se ejecutan los comandos situados a continuación.
+
+Consulte el siguiente diagrama.
+
+[Figura]
+
+En el siguiente ejemplo, el programa evalúa la condición If y llama a la función Halt si es verdadera.
+
+En ese caso, el programa finaliza en esa posición y no se ejecutan los siguientes comandos.
+
+[Figura]
+
+PRECAUCIÓN
+
+- Al ejecutarse la función Halt, finaliza no solo el programa principal, sino también la función Thread.

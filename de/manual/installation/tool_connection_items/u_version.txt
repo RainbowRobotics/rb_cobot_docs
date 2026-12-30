@@ -1,0 +1,42 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection_items/u_version
+
+# U-Version
+
+[Abbildung]
+
+- **[Roboterseite]** E/A-Steckverbinder A : Binder / M8, Einbaustecker (Stift), **[Kabelseite]** 8-polig / 76 6319 1111 00008-0200
+- **[Roboterseite]** E/A-Steckverbinder B : Binder / M8, Einbaustecker (Buchse), **[Kabelseite]** 8-polig / 76 6618 1111 00008-0200
+
+| Anschluss | Anordnung / (Roboterseite) | Pin-Nr. | U-Version / Anschluss A | U-Version / Anschluss B | Farbe (A=B) |
+| Werkzeug-E/A | [Abbildung] A: Roboter = Stift [Abbildung] B: Roboter = Buchse | 1 | D+(RS485+) | NC | Weiß |
+| 2 | D-(RS485-) | NC | Braun |
+| 3 | Digitaleingang 1 (PNP) | Digitaleingang 3 (PNP) | Grün |
+| 4 | Digitaleingang 0 (PNP) | Digitaleingang 2 (PNP) | Gelb |
+| 5 | Spannung (+) | Spannung (+) | Grau |
+| 6 | Digitalausgang 1 (PNP) | Digitaleingang 5 (PNP) | Rosa |
+| 7 | Digitalausgang 0 (PNP) | Digitaleingang 4 (PNP) | Blau |
+| 8 | Masse (-) | Masse (-) | Rot |
+
+- Non-E-Version, E-Version und U-Version haben unterschiedliche technische Daten am Werkzeugflansch.
+- [Gemeinsam] Die interne Stromversorgung kann in der Benutzeroberfläche auf der Registerkarte I/O auf 0V, 12V oder 24V eingestellt werden.
+
+| - | Min. | Nennwert | Max. | Einheit |
+| Versorgungsspannung im 24V-Modus | - | 24 | - | V |
+| Versorgungsspannung im 12V-Modus | - | 12 | - | V |
+| Versorgungsstrom in beiden Modi | - | - | 2000 | mA |
+
+- [Non-E-Version] Der Digitalausgang am Werkzeug arbeitet nach dem NPN-Prinzip. Ist der Digitalausgang aktiviert, wird der Anschluss mit Masse (GND) verbunden.
+
+Ist er deaktiviert, ist der Ausgang offen (Open Collector/Open Drain). Die elektrischen Daten lauten wie folgt.
+
+| Non-E-Version | Min. | Nennwert | Max. | Einheit |
+| Leerlaufspannung | 0 | - | 24 | V |
+| Strom über GND | 0 | - | 2000 | mA |
+
+- [E-, U-Version] Der Digitalausgang am Werkzeug arbeitet nach dem PNP-Prinzip. Ist der Digitalausgang aktiviert, wird der Anschluss mit VCC verbunden.
+
+Ist er deaktiviert, ist der Ausgang offen (Open Collector/Open Drain). Die elektrischen Daten lauten wie folgt.
+
+| E-, U-Version | Min. | Nennwert | Max. | Einheit |
+| Leerlaufspannung | 0 | - | 24 | V |
+| Strom über VCC | 0 | - | 50 | mA |

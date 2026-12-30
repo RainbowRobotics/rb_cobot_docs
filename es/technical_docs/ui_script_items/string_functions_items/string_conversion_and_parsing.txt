@@ -1,0 +1,122 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/string_functions_items/string_conversion_and_parsing
+
+# Conversión y separación de cadenas
+
+## 12.3.7 v = to_num(s)
+
+Convierte los números en forma de caracteres (cadena) en números reales
+
+- Entrada:
+
+Una variable de tipo cadena o una cadena constante.
+
+s: variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+v: devuelve un único número
+
+Ejemplo:
+
+```
+str my_string = “123.45”
+var my_result = to_num(my_string)   # my_result= 123.45
+```
+
+## 12.3.8 s = to_str (v), s = to_str (a), s = to_str (P), s = to_str (J)
+
+## 12.3.9 s = to_str_raw (v), s = to_str_raw (a), s = to_str_raw (P), s = to_str_raw (J)
+
+Convierte los tipos variable/point/joint en una expresión de tipo cadena
+
+- Entrada:
+
+Una variable de tipo variable, matriz, point o joint
+
+v/a/P/J: variable, matriz, número, point o joint
+
+- Devuelve:
+
+s: cadena devuelta
+
+Ejemplo:
+
+```
+var my_value = 123.45
+str my_result = to_str(my_value)        # my_result= “123.45”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str(my_point)        # my_result=“{100,200,300,90,0,0}”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str(my_joint)        # my_result= “{90,0,0,90,0,0}”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str_raw(my_point)    # my_result=“100,200,300,90,0,0”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str_raw(my_joint)    # my_result= “90,0,0,90,0,0”
+```
+
+## 12.3.10 s = to_str_int(v)
+
+Convierte un número en una cadena de números enteros.
+
+- Entrada:
+
+Una variable de tipo cadena o una cadena constante.
+
+s: variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+s: cadena devuelta
+
+Ejemplo:
+
+```
+var my_value = 123.45
+str my_result = to_str_int(my_value)    # my_result= “123”
+```
+
+## 12.3.11 a = str_parse(s, s, s, s)
+
+Analiza una cadena con encabezado (header) y final (tail) y la guarda en forma de matriz numérica.
+
+- Entrada:
+
+s: cadena de origen. Variable de tipo cadena o cadena constante
+
+s: cadena de encabezado (header). Variable de tipo cadena o cadena constante
+
+s: cadena final (tail). Variable de tipo cadena o cadena constante
+
+s: cadena separadora. Variable de tipo cadena o cadena constante
+
+- Devuelve:
+
+a: matriz devuelta
+
+Ejemplo:
+
+```
+str my_source_str = “S43,22,31,44,-5”
+var my_result = str_parse(my_source_str, “S”, “”, “,”)
+# my_result[0] = 5 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44, my_result[5] = -5
+
+str my_source_str = “S{43/22/31/44}E”
+var my_result = str_parse(my_source_str, “S{”, “}E”, “/”)
+# my_result[0] = 4 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44
+
+str my_source_str = “-100,200,-300”
+var my_result = str_parse(my_source_str, “”, “”, “,”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+
+str my_source_str = “STX-100$200$-300ETX”
+var my_result = str_parse(my_source_str, “STX”, “ETX”, “$”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+```

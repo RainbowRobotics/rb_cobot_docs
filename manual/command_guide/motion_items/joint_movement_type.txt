@@ -1,0 +1,17 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/motion_items/joint_movement_type
+
+# Joint Movement Type
+
+The Joint Movement Commands generate movement by setting the angular value of each individual joint (in degrees). The sub-elements are Move J and Move JB.
+
+- Move J (Move Joint):
+
+Sets each joint angle to the values contained within the target Point.
+
+The movement speeds for all joints are slowed relative to the joint that requires the most movement time.
+
+- Move JB (Move Joint Blend):
+
+Starting from the initial arm configuration, the arm will move smoothly between each Point without stopping by using the Move J method.
+
+Move JB has two modes: time-based blend and direction-based blend.

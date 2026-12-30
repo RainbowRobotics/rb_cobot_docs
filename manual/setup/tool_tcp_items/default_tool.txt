@@ -1,0 +1,206 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/tool_tcp_items/default_tool
+
+# Default Tool
+
+You can configure the settings related to the installed tool.
+
+[Figure]
+
+1. The Tool Center Point (TCP) coordinate system for each robot model is displayed.
+
+Enter the values on the right based on this coordinate system.
+2. Set the load applied to the robot.
+
+The mass should be entered in the 'Mass' field (unit: kg), and the input range varies depending on the robot model's rated load.
+
+The distance to the center of gravity is entered in the 'Center of gravity' field (unit: mm).
+3. Configure the TCP coordinate system. You can set the linear position (X, Y, Z) and rotation angles (RX, RY, RZ).
+4. Set the range of the tool area based on the TCP coordinate system. The area within this range is treated as a self-collision zone.
+5. Save the changed settings.
+
+## 1. Details
+
+### 1.1 Tool list
+
+When you use several tools, you can save the information of each tool separately on this page.
+
+You can set it in the Set-up → Tool/TCP → Tool List menu.
+
+[Figure: List of saved tools on the Tool List screen]
+
+You can set the name, TCP and Payload separately for each tool.
+
+[Figure: Screens for setting the name, TCP and Payload of tool 1 (left) and tool 2 (right)]
+
+### 1.2 When you need Auto TCP
+
+**Features used:** Setting › Auto TCP
+
+- When the work needs an accurate TCP point
+- When you do not know the mechanical design values of the tool but must set the TCP point
+
+### 1.3 How the TCP is found automatically
+
+RB has two methods: the 4-point method and the 8-point method. You can complete the TCP setting by showing the robot the position of the tool end from several positions. Therefore, prepare an object with a pointed end for the TCP setting.
+
+[Figure: Function description screen]
+
+Example 2016
+
+## 2. Try it: Draw the same square with two tools
+
+**Features used:** Set-up › Tool/TCP › ToolList
+
+Use the two tools saved above in one program. Learn how to teach so that the robot goes to the same position even when the tool changes.
+
+### 2.1 Select the tool to teach with
+
+[Figure: Move L program that draws a square]
+
+Teach the motion that draws a square. For example, if you want to use multiple tools in one program, the taught positions must not change whichever tool you use.
+
+[Figure: Screen for selecting a tool in Tool List Select of Setting]
+
+In Setting on the right of the screen, set the TCP you will use for teaching.
+
+### 2.2 Teach the points for each tool
+
+Teach with the first tool.
+
+[Figure: Screen for checking that the tool has changed to Tool_1 and teaching the points]
+
+1. Check that it has changed to the current TCP.
+2. After changing to the tool you will use, teach the points to move to.
+
+Teach with the second tool in the same way.
+
+[Figure: Screen for checking that the tool has changed to tool_2 and teaching the points]
+
+1. Check that it has changed to the current TCP.
+2. After changing to the tool you will use, teach the points to move to.
+
+[Figure: Screen that compares the point values taught with the two tools]
+
+Even for points at the same place, the values differ depending on the TCP setting.
+
+### 2.3 Change the tool in the program
+
+Click the TCP Set icon on the Make page.
+
+[Figure: TCP Set icon]
+
+[Figure: ① List and ② Option in the Tool Changer window]
+
+1. Select the tool to use in the List.
+2. Select the option for using the tool.
+- Change only the TCP
+- Change only the Payload
+- Change both the TCP and the Payload
+
+### 2.4 Check the finished program
+
+[Figure: Program with separate Move L commands for each tool]
+
+- The Move L in the **red box** runs with the TCP and Payload of the tool saved as Tool_test_1.
+- The Move L in the **blue box** runs with the TCP and Payload of the tool saved as Tool_test_2.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_tool_tcp).
+
+Example 3005
+
+## 3. Try it: Find the TCP automatically with four postures
+
+You can find the TCP even if you do not know the design values of the tool. Prepare an object with a pointed end, and save four postures with the tool end touching that object.
+
+1. Click the settings.
+
+[Figure: How to set Auto TCP screen]
+
+2. Select Auto TCP or High Precision Auto TCP.
+
+[Figure: How to set Auto TCP screen]
+
+3. Click Activate. The settings screen then appears.
+
+[Figure: How to set Auto TCP screen]
+
+4. Adjust the posture so that the two end points touch each other.
+
+[Figure: How to set Auto TCP screen]
+
+5. Click Get for Posture1.
+
+[Figure: How to set Auto TCP screen]
+
+6. Make a second posture with the two end points touching each other.
+
+[Figure: How to set Auto TCP screen]
+
+7. Click Get for Posture2.
+
+[Figure: How to set Auto TCP screen]
+
+8. Make a third posture with the two end points touching each other.
+
+[Figure: How to set Auto TCP screen]
+
+9. Click Get for Posture3.
+
+[Figure: How to set Auto TCP screen]
+
+10. Make a fourth posture with the two end points touching each other.
+
+[Figure: How to set Auto TCP screen]
+
+11. Click Get for Posture4.
+
+[Figure: How to set Auto TCP screen]
+
+12. Click Change TCP Info.
+
+[Figure: How to set Auto TCP screen]
+
+13. Click OK.
+
+[Figure: How to set Auto TCP screen]
+
+14. Click OK.
+
+[Figure: How to set Auto TCP screen]
+
+15. Check the result.
+After the setting is complete, you can test RX, RY and RZ movements. You can see the robot rotate around the tool end point.
+
+[Figure: How to set Auto TCP screen]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_auto_tcp).
+
+Example 3009
+
+## 4. Try it: Match the TCP direction to a coordinate system
+
+Keep the position of the TCP as it is, and change only its orientation to match the selected coordinate system.
+
+### 4.1 Set it up
+
+[Figure: Features screen]
+
+1. Go to Make › Setting.
+2. Select TCP Orientation Change (Frame).
+3. Select the activate checkbox.
+
+[Figure: Features screen]
+
+4. Select the target frame.
+5. Click the green button below.
+The current TCP orientation changes to match the selected frame.
+
+[Figure: Features screen]
+
+6. You can check the changed TCP orientation in **Setup › Tool/TCP**.
+
+### 4.2 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_tcp_orientation_change).

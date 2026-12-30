@@ -1,0 +1,40 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/io_control_items/d_out_digital_out_function_items/example_5001_bit_comb_program_op
+
+# 예제 5001. Bit Comb. Program Op.
+
+## 1. 세부 설명
+
+### 1.1 작업 개념
+
+- 세 개의 컵 중에서 지정된 컵을 집어 배출 위치에 놓는 작업입니다.
+- 그리퍼는 [디지털 출력 4]에 연결되어 있습니다.
+- PLC로부터 [디지털 입력 0~3의 비트 조합]을 통해 집을 컵 번호를 전달받습니다.
+- PLC가 로봇의 디지털 입력 4에 신호를 주면, 로봇은 디지털 입력 0~3을 비트 조합하여 컵 번호를 인식합니다.
+- 이후 수신한 번호를 디지털 출력 0~3을 통해 PLC로 다시 전송하고 작업을 수행합니다.
+- 작업이 완료되면 디지털 출력 0~3을 0으로 다시 전송하여 PLC에 작업 완료를 알립니다.
+
+[그림: 개념 화면]
+
+### 1.2 PLC와 로봇의 신호 순서
+
+| 순서 | PLC | ROBOT |
+|---|---|---|
+| 1 | 컵 번호 전송(비트 조합) | |
+| 2 | 컵 번호 준비 신호 설정(로봇 D.In 4) | |
+| 3 | | D.In 4 신호 대기 |
+| 4 | | 비트 조합 읽기(D.In 0~3) |
+| 5 | | 비트 조합 값을 D.Out 0~3을 통해 반환 |
+| 6 | 로봇의 D.In 4 신호 초기화 | |
+| 7 | 로봇의 D.In 0~3 신호 초기화 | 로봇 동작 |
+| 8 | | D.Out 0~3 초기화 |
+| 9 | 처음으로 복귀 | 처음으로 복귀 |
+
+예제 5001
+
+## 2. 따라 하기: PLC가 알려 준 번호의 컵 옮기기
+
+위의 신호 순서를 그대로 프로그램으로 옮기면 다음과 같습니다.
+
+[그림: 예제 프로그램 화면]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/bit_comb_program_operation)에서 볼 수 있습니다.

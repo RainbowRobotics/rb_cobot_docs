@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/system_variables_items/socket_and_motion_info
+
+# 소켓·동작 정보
+
+## 12.6.28 SD_SOCK_IS_OPEN_#
+
+SD_SOCK_IS_OPEN_0
+
+SD_SOCK_IS_OPEN_1
+
+SD_SOCK_IS_OPEN_2
+
+SD_SOCK_IS_OPEN_3
+
+SD_SOCK_IS_OPEN_4
+
+해당 번호의 소켓이 정상으로 open 되었는지, 서버와 정상 연결되었는지 여부를 나타내는 변수입니다. **(소켓 번호 : 0~4)**
+
+## 12.6.29 SD_SOCK_LAST_READ_#
+
+SD_SOCK_LAST_READ_0
+
+SD_SOCK_LAST_READ_1
+
+SD_SOCK_LAST_READ_2
+
+SD_SOCK_LAST_READ_3
+
+SD_SOCK_LAST_READ_4
+
+해당 번호의 소켓으로 read 기능이 정상적으로 수행되었는지 여부를 나타내는 변수입니다 **(소켓 번호 : 0~4)**
+
+## 12.6.30 SD_HAND_TOKTOK
+
+로봇 외부로부터 톡톡 치는 행위가 발생되었는지 여부를 나타내는 변수입니다.
+
+## 12.6.31 SD_FINISH_AT_EVENT
+
+로봇의 동작 탈출 조건 방식으로 동작이 끝났는지 여부를 저장합니다.
+
+만약 동작 목표 지점까지 도달해서 동작이 끝난 것이라면 이 변수는 0, 만약 FinishAt 조건이 만족되어 동작이 끝난 것이라면 이 변수는 1 이 됩니다.
+
+## 12.6.32 SD_TCP_VEL_REF
+
+현재 TCP 의 지령 선형 속도를 나타내는 변수입니다.
+
+## 12.6.33 SD_MOTION_TIME
+
+단위 동작의 시간을 저장하는 변수입니다. 다음 동작이 실행되면 다시 0부터 시작됩니다.

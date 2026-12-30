@@ -1,0 +1,224 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/variable_types_and_declaration
+
+# Declaración de variables y conceptos básicos
+
+UI Script de Rainbow Robotics admite los siguientes tipos de datos.
+
+- **var** : guarda un único número.
+- **arr** : guarda una matriz de varios números. (hasta 20 elementos)
+- **str** : guarda una cadena.
+- **point, pnt** : guarda la información de una postura (x, y, z, Rx, Ry, Rz).
+- **joint, jnt** : guarda los ángulos de las articulaciones (J0, J1, J2, J3, J4, J5).
+- **vec** : vector que gestiona números.
+
+(Para los vectores de números y cadenas, consulte aparte el **capítulo 10**.)
+
+A continuación se muestra un ejemplo de declaración de variables.
+
+## 1. var
+
+Ejemplo:
+
+```
+var my_val          # Assign variable without initial value (initial value is 0)
+var my_val = 1      # Assign variable with initial value
+```
+
+## 2. arr
+
+Ejemplo:
+
+```
+arr my_arr              # Assign array without initial value (initial value is {0, 0, … , 0})
+arr my_arr = {1, 2, 3}  # Assign array with initial value
+```
+
+## 3. str
+
+Ejemplo:
+
+```
+str my_str              # Assign string without initial value (initial value is “”)
+str my_str = “Hello”    # Assign string with initial value
+```
+
+## 4. point, pnt
+
+Ejemplo:
+
+```
+point my_point          # Assign point without initial value (initial value is {0, 0, 0, 0, 0, 0})
+point my_point = {100, 200, 300, 90, 0, 90}   # Assign point with initial value
+pnt my_point = {50, 100, 100, 90, 0, 0}       # Assign point with initial value
+```
+
+## 5. joint, jnt
+
+Ejemplo:
+
+```
+joint my_joint          # Assign joint without initial value (initial value is {0, 0, 0, 0, 0, 0})
+joint my_joint = {0, 0, 0, 90, 0, 0}    # Assign joint with initial value
+jnt my_joint = {30,0,0,90,0,0}          # Assign joint with initial value
+```
+
+## 6. Abreviaturas
+
+En este documento se utilizan las siguientes abreviaturas.
+
+| Abreviatura |  |
+| v | tipo variable (var) |
+| a | tipo matriz (arr) |
+| s | tipo cadena (str) |
+| P | tipo Point (pnt) |
+| J | tipo Joint (jnt) |
+
+## 7. Tipo Point y tipo Joint
+
+Las variables de tipo Point y Joint pueden utilizarse como variables temporales sin nombre.
+
+- Point temporal: pnt[x, y, z, Rx, Ry, Rz]
+- Joint temporal: jnt[J0, J1, J2, J3, J4, J5]
+
+Estas variables temporales pueden utilizarse directamente sin declarar un nombre y
+se emplean de la siguiente manera.
+
+- **Método 1** : ejemplo en el que se declara una variable y se utiliza en una función.
+- **Método 2** : ejemplo en el que se utiliza la variable temporal como argumento de la función sin declarar una variable.
+
+Método 1:
+
+```
+jnt my_angle = {0,0,90,0,90,0}  # Assign joint type with name ‘my_angle’.
+move_j(my_angle, 60, 80)        # Use ‘my_angle’ as an input argument of function ‘move_j’.
+
+pnt my_point = {100, 200, 300, 90, 0, 0}  # Assign point type with name ‘my_point’.
+move_l(my_point, 20, 5)                   # Use ‘my_point’ as an input argument of function ‘move_l’
+```
+
+Método 2:
+
+```
+move_j(jnt[0,0,90,0,90,0], 60, 80)       # temporary joint type is used as an input argument of function ‘move_j’.
+move_l(pnt[100,200,300,90,0,0], 60, 80)  # temporary point type is used as an input argument of function ‘move_l’.
+```
+
+Los ejemplos anteriores utilizan las funciones move_j(J, v, v) y move_l(P, v, v).
+
+Para obtener más información sobre estas funciones, consulte el capítulo 7. Funciones de movimiento.
+
+## 8. Ejemplos de UI Script
+
+Rainbow UI Script puede utilizarse de la siguiente manera
+
+Ejemplo 1. Operación matemática sencilla
+
+```
+var a = 1                # Assign variable, name is ‘a’ and init-value 1
+var b = 2                # Assign variable, name is ‘b’ and init-value 2
+var c                    # Assign variable, name is ‘c’
+c = a *b + 5 + sqrt(4)   # ‘c’ stores the result value of 9
+```
+
+Ejemplo 2. Movimiento básico
+
+```
+joint target_angle = {0, 0, 90, 0, 90, 0}   # Assign joint type, name is ‘target_angle’
+
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+target_angle[0] = target_angle[0] + 45      # Add 45 degrees to the axis-0 value from the previous value.
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+target_angle[0] = target_angle[0] + 45      # Add 45 degrees to the axis-0 value from the previous value.
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+
+move_j(jnt[0, 0, 0, 0, 0, 0], 60, 80)       # move arm with ‘move_j’ to zero-home posture
+```
+
+Ejemplo 3. Función de cadenas
+
+```
+str my_text = “123.78”                  # Assign string with name ‘my_text’
+
+var result_1 = to_num_int(my_text)      # 123 is stored in variable ‘result_1’
+var result_2 = to_num(my_text)          # 123.78 is stored in variable ‘result_2’
+var result_3 = round( to_num(my_text) ) # 124 is stored in variable ‘result_3’
+
+str my_text2 = “abc”                    # Assign string with name ‘my_text2’
+str my_text3 = my_text + my_text2       # “123.78abc” is stored in string ‘my_text3’
+```
+
+## 9. Operadores
+
+Pueden utilizarse los siguientes operadores de comparación y lógicos.
+
+### 9.1 Operadores de comparación
+
+1. A >= B
+- 1 (True) si el lado izquierdo es mayor o igual que el derecho; de lo contrario, 0 (False)
+2. A <= B
+- 1 (True) si el lado derecho es mayor o igual que el izquierdo; de lo contrario, 0 (False)
+3. A == B
+- 1 (True) si ambos lados son iguales; de lo contrario, 0 (False)
+4. A != B
+-1 (True) si ambos lados no son iguales; de lo contrario, 0 (False)
+
+### 9.2 Operadores lógicos
+
+A && B
+
+A and B
+
+A AND B
+
+A And B
+
+- 1 (True) solo si ambos lados son True; de lo contrario, 0 (False)
+
+A || B
+
+A or B
+
+A OR B
+
+A Or B
+
+- 1 (True) si alguno de los lados es True; 0 (False) si ambos son False
+
+### 9.3 True y False
+
+Los valores TRUE y FALSE utilizados en las operaciones de comparación/lógicas corresponden a los siguientes valores.
+
+True = TRUE = true = 1
+
+False = FALSE = false = 0
+
+Por lo tanto, los dos ejemplos siguientes son la **misma expresión**.
+
+Ejemplo 1.
+
+```
+if (SD_SOCK_IS_OPEN_0 == True){
+    // something to do
+}
+```
+
+Ejemplo 2.
+
+```
+if (SD_SOCK_IS_OPEN_0 == 1){
+    // something to do
+}
+```
+
+## 10. Unidades
+
+La sintaxis de Script de Rainbow Robotics utiliza las siguientes unidades.
+
+- Ángulo: grados
+- Posición: mm (0.001m)
+
+En la sintaxis de Script de Rainbow Robotics se utiliza la siguiente notación de rotación.
+
+- Ángulos de Euler Z-Y’-X’’ (grados)
+
+[Figura]

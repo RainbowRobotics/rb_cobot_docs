@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/pickit_commands_1
+
+# Comandos de Pickit (1)
+
+## 8.11.158 PICKIT_POS
+
+Esta variable guarda la posición del objeto recibida de la cámara de visión PICK-IT.
+
+(Tipo: Point)
+
+## 8.11.159 RC_PICKIT_NO_COMMAND
+
+Esta variable envía la posición actual de la brida del robot al sistema de visión PICK-IT.
+
+Se utiliza para comprobar el estado de conexión del robot y actualizar la vista 3D de la interfaz web.
+
+## 8.11.160 RC_PICKIT_CHECK_MODE
+
+Esta variable indica el modo del sistema de visión en el comando Robot>PickIt de PICK-IT.
+
+## 8.11.161 RC_PICKIT_CAPTURE_IMAGE
+
+Con esta variable se captura la imagen actual de la cámara en el comando Robot>PickIt de PICK-IT.
+
+## 8.11.162 RC_PICKIT_PROCESS_IMAGE
+
+Esta variable inicia la detección de objetos con la imagen capturada mediante **RC_PICKIT_CAPTURE_IMAGE** en el comando Robot>PickIt de PICK-IT.
+
+## 8.11.163 RC_PICKIT_LOOK_FOR_OBJECTS
+
+Este comando solicita la búsqueda de objetos en la pantalla actual en el comando Robot>PickIt de PICK-IT.
+
+## 8.11.164 RC_PICKIT_LOOK_FOR_OBJECTS_WITH_RETRIES
+
+Este comando solicita la búsqueda de objetos en la pantalla actual en el comando Robot>PickIt de PICK-IT.
+
+Es similar al comando RC_PICKIT_LOOK_FOR_OBJECTS, pero, si no se encuentra ningún objeto, vuelve a intentarlo al cabo de un tiempo.
+
+## 8.11.165 RC_PICKIT_NEXT_OBJECT
+
+Este comando solicita que se devuelva el siguiente objeto detectado de la tabla de objetos en el comando Robot>PickIt de PICK-IT.
+
+Se utiliza cuando se detectan varios objetos en una sola búsqueda.
+
+## 8.11.166 RC_PICKIT_GET_PICK_POINT_DATA
+
+Este comando solicita el ID del punto de recogida y los valores de offset del último objeto solicitado en el comando Robot>PickIt de PICK-IT.
+
+Con este comando, el robot puede obtener puntos de recogida flexibles y variados.

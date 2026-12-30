@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/activation-tool
+
+# Errores de peso de la herramienta y de comunicación con la brida (A7, A8)
+
+En la RB UI aparece el error A7 o A8.
+
+## A7: ajuste del peso de la herramienta
+
+- **A7** Ha fallado la comprobación de la carga aplicada a las articulaciones del brazo robótico. Compruebe que la carga configurada en el menú Tool de la página Setup sea similar a la real. Compruebe si el brazo robótico ha quedado atrapado con algún elemento del entorno. En ese caso, es necesario resolverlo liberando manualmente los frenos de las articulaciones.
+
+Es posible que el ajuste del peso de la herramienta no sea correcto o que el brazo esté atrapado.
+
+1. Introduzca en Setup > Tool/TCP la masa y el centro de gravedad de la herramienta real y guárdelos.
+
+[Figura: Masa y centro de gravedad en Setup > Tool/TCP]
+
+2. Compruebe que el brazo no esté atrapado con ningún objeto cercano. Si lo está, libérelo siguiendo [Cómo realizar el movimiento de emergencia](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/emergency-move).
+
+3. Active de nuevo el robot.
+
+[Figura: Botón de activación (Control)]
+
+Manuales relacionados: [Configuración del peso de la herramienta y del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/tool_tcp)
+
+## A8, A186: comunicación con la brida de herramienta
+
+- **A8** ¡Fallo en la comprobación del dispositivo de la brida de herramienta! Compruebe la conexión del robot.
+- **A186** La comunicación con la brida de herramienta es inestable durante el proceso de activación del brazo robótico.
+- **M66** Error en la comprobación de la conexión de la placa de la brida de herramienta del robot
+- **M67** Tiempo de espera agotado en la conexión de datos de la brida de herramienta del robot
+
+Es posible que no haya comunicación con la brida de herramienta.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Desconecte el cable principal del lado de la caja de control y vuelva a insertarlo hasta el fondo. Compruebe también que no haya pines doblados.
+
+[Figura: Extremo del cable principal del lado de la caja de control. Es el conector con pines.]
+
+3. Vuelva a conectar del mismo modo el lado del brazo robótico.
+
+[Figura: Extremo del cable principal del lado del brazo robótico. Es el conector con orificios.]
+
+4. Desconecte el dispositivo conectado a la brida de herramienta.
+
+5. Encienda el equipo y active de nuevo el robot.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a7).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

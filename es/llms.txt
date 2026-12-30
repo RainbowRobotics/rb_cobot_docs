@@ -1,0 +1,212 @@
+# Manual web de los cobots de la serie RB (RBC) de Rainbow Robotics: índice para IA
+
+- Este archivo es el índice del manual. Busque la línea relacionada con la pregunta y abra la dirección .txt que aparece encima para leer el texto.
+- Cada página de esos archivos empieza con una dirección SOURCE. Cítela en la respuesta.
+- Busque los códigos del sistema (A, M, etc.) en los archivos con un rango de "Códigos", y los síntomas y soluciones en las FAQ.
+- [Figura] indica que la página original contiene una imagen. Remita al lector a la dirección SOURCE cuando la imagen sea necesaria.
+- Buscar un distribuidor: https://rainbow-robotics.com/%ea%b3%a0%ea%b0%9d%ec%a7%80%ec%9b%90/%eb%8c%80%eb%a6%ac%ec%a0%90-%ec%b0%be%ea%b8%b0/
+
+## Prefacio
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/intro-1.txt
+  Prefacio / Cómo leer este manual
+
+## 1. Presentación del producto
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/1-1.txt
+  1.1 Sistema de robot colaborativo / 1.2 Configuración del sistema / 1.3 Brazo robótico / 1.3.1 Nombres de las partes / 1.3.2 Forma y dimensiones del brazo robótico / 1.3.3 Uso de RB5-850EA#, RB3-1200EA#, RB10-1300EA#, RB16-900EA#, RB6-920ESA#, RB20-1900ESA# (modelos con tubos neumáticos y cables integrados) / 1.3.4 Estado de los LED del brazo robótico / 1.4 Caja de control del robot / 1.4.1 Caja de control de pie (CB06, CB06-1, CB06-2) / 1.4.2 Caja de control compacta (CB07) / 1.4.3 Caja de control de CC (CB08) / 1.4.4 Caja de control de CC (CB09) / 1.5 Tablet PC (opcional) / 1.5.1 Para la caja de control / 1.6 Rango de movimiento del robot / 1.7 Área de trabajo del robot / 1.8 Carga útil máxima del brazo robótico / 1.9 Parámetros D.H. / 1.9.1 Parámetros Denavit-Hartenberg (DH) / 1.10 Cinemática inversa analítica / 1.10.1 Cinemática inversa analítica
+
+## 2. Seguridad y precauciones
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/2-1.txt
+  2.1 Indicaciones de seguridad del manual de usuario / 2.2 Advertencias y precauciones generales de seguridad / 2.3 Uso previsto / 2.4 Peligros potenciales / 2.5 Limitación de responsabilidad / 2.6 Transporte y traslado / 2.6.1 Precauciones durante el traslado / 2.7 Seguridad del usuario / 2.8 Controlador de seguridad / 2.9 Evaluación de riesgos
+
+## 3. Funciones de seguridad
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/3-1.txt
+  3.1 Introducción / 3.2 Categorías de parada / 3.3 Seguridad funcional / 3.4 Ubicación de los dispositivos de seguridad / 3.5 Interruptor de parada de emergencia / 3.6 Modos de funcionamiento / 3.7 Entorno de uso / 3.8 Mantenimiento de las funciones de seguridad / 3.9 Normas aplicadas
+
+## 4. Instalación
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/4-1.txt
+  4.1 Precauciones durante la instalación / 4.2 Lugar de instalación / 4.3 Tipos de instalación / 4.4 Fijación del robot / 4.5 Conexión de la herramienta al robot / 4.5.1 Non-E, E Version / 4.5.2 U Version / 4.5.3 Ejemplos de uso de Non-E Version / 4.5.4 Ejemplos de uso de E Version y U Version / 4.6 Conexión de cables / 4.6.1 Conexión del cable entre la caja de control y el brazo robótico / 4.6.2 Conexión de la alimentación a la caja de control del robot / 4.7 Descripción general de las E/S de la caja de control del robot / 4.8 Configuración de las entradas de seguridad / 4.8.1 Configuración inicial de seguridad / 4.8.2 Parada de protección de seguridad y reinicio automático / 4.8.3 Entrada de Enabling Device (Option) / 4.9 Configuración de las E/S digitales de uso general / 4.9.1 Control de una carga con una salida digital / 4.9.2 Control de una entrada digital con un botón / 4.9.3 Comunicación con otros equipos o PLC / 4.10 Configuración de las E/S analógicas de uso general / 4.10.1 Salida analógica / 4.10.2 Entrada analógica / 4.10.3 Descripción de la pantalla LCD de estado
+
+## 5. Primeros pasos
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/5-1.txt
+  5.1 Encendido y apagado de la caja de control del robot / 5.2 Encendido de la tablet PC / 5.3 Guía de inicio para el usuario / 5.3.1 Instalación del robot / 5.3.2 Manejo del robot / 5.3.3 Apéndice (resolución de problemas) / 5.4 Configuración de la tablet Android / 5.4.1 Configuración básica de la tablet Android para usar Rainbow UI / 5.4.2 Cómo resolver los fallos de conexión USB / 5.5 Conexión de la UI (USB) / 5.5.1 Procedimiento de configuración de la conexión USB / 5.6 Conexión de la UI (Wi-Fi) / 5.6.1 Procedimiento de configuración de la conexión Wireless UI / 5.6.2 Conexión de la UI con la caja de control mediante TCP/IP / 5.7 Conexión de la UI por TCP/inalámbrica / 5.7.1 Actualización del software a la última versión / 5.7.2 Instalación de RB Driver / 5.7.3 Configuración de la dirección IP (UI en Android OS) / 5.7.4 Configuración de la dirección IP (UI en Windows OS) / 5.7.5 Conexión de la UI con la caja de control mediante comunicación TCP/IP / 5.8 Uso de la UI en Linux
+
+## 6. Descripción general del software
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/6-1.txt
+  6.1 Configuración básica de la UI / 6.1.1 Make (programación) / 6.1.2 Pantalla de inicio / 6.1.3 Pantalla principal / 6.1.4 Play (ejecución) / 6.1.5 Setup (configuración) / 6.2 Utilidades de operación / 6.2.1 Subfunciones de Setting / Selección de la lista de herramientas / Joystick / Sistema de coordenadas del usuario / Origen de las coordenadas del usuario / TCP automático / TCP automático de alta precisión / Sensor F/T externo / Centro de gravedad y masa automáticos / Grabación de movimientos / Registro de E/S / Control del hilo de soldadura / Cambio de orientación del TCP (Frame) / Alineación automática de las coordenadas del usuario / Calibración del eje externo / Plano de seguridad / Rango de seguridad de las articulaciones / Pin Point global / Alineación de la orientación / Consulta del último registro del sistema / Calibración del origen de las articulaciones in situ / 6.2.2 Subfunciones de Utility / 6.2.3 Función Monitor / 6.2.4 Función de vista 3D / 6.3 Personalización de la UI / 6.3.1 Personalización de la aplicación de UI por el usuario / 6.4 Importación de modelos del entorno y la herramienta
+
+## 7. Guía de programación
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/7-1.txt
+  7.1 Descripción de los iconos y de la pantalla de trabajo / 7.1.1 Make / 7.2 Preparación del entorno de enseñanza / 7.2.1 Conexión de la tablet PC y la caja de control / 7.2.2 Creación de un proyecto nuevo / 7.3 Enseñanza (creación de programas del usuario) / 7.3.1 Movimiento del robot / 7.3.2 Guiado manual (Direct-teaching / gravity compensation) / 7.3.3 Uso del jog / 7.3.4 Modo de robot real y modo de simulación / 7.3.5 Enseñanza de los movimientos del robot / 7.3.6 Diferencias entre Move J y Move L / 7.3.7 Diferencias entre Move L, Move PB y Move ITPL
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/7-2.txt
+  7.3.8 Cambio del atributo de movimiento de Move / 7.3.9 Función Point / 7.3.10 Conversión del atributo de movimiento / 7.3.11 Ejemplo de enseñanza/creación de un programa de movimiento / 7.3.12 Postura inicial del movimiento / 7.3.13 Detección de colisiones durante el movimiento / 7.4 Edición de programas / 7.4.1 Cortar / pegar / 7.4.2 Copiar / pegar / 7.4.3 Eliminar / 7.4.4 Mover / 7.4.5 Desactivar
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/7-3.txt
+  7.5 Gestión de programas / 7.5.1 Guardar un proyecto / 7.5.2 Cargar un archivo / 7.5.3 Guardar con otro nombre / 7.6 Configuración de los sistemas de coordenadas / 7.6.1 Sistema de coordenadas Global / 7.6.2 Sistema de coordenadas Local
+
+## 8. Guía de comandos
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-1.txt
+  8.1 Funciones de movimiento / 8.1.1 Función Home (inicio) / 8.1.2 Familia de movimiento articular (Joint Movement Type) / 8.1.3 Familia de movimiento lineal (Linear Movement Type) / 8.1.4 Función Pin Point / 8.1.5 Función Circle (movimiento circular) / 8.1.6 Función Pin Joint / 8.2 Funciones de movimiento avanzadas / 8.2.1 Función Pattern (patrón)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-2.txt
+  8.2.2 Función de macros de movimiento (M.Macro) / 8.2.3 Función de ejes externos (Ext.Axis) / 8.2.4 Función Point+ (M.Point) / 8.2.5 Función G Code / 8.2.6 Función Conveyor (transportador) / 8.2.7 Función Replay / 8.2.8 Función de manejo manual (Manual.D) / 8.3 Funciones de control de flujo / 8.3.1 Función Folder (carpeta) / 8.3.2 Función Debug (depuración) / 8.3.3 Función If (sentencia condicional) / 8.3.4 If / else if / else / 8.3.5 Función Wait (espera)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-3.txt
+  Icono y características / Wait (Time Condition) / Wait (Holding Condition) / Wait (Exit Condition) / Wait (Holding Condition(for Digital Input)) / Wait (Exit Condition(for Digital Input)) / Sync with Speed-bar / Time out / Esperar el tiempo especificado (Time Condition) / Esperar mientras la condición sea verdadera (Holding Condition) / Terminar la espera cuando la condición sea verdadera (Exit Condition) / Esperar mientras la condición de entrada sea verdadera (Holding Condition(for Digital Input)) / Terminar la espera cuando la condición de entrada sea verdadera (Exit Condition(for Digital Input)) / 8.3.6 Función Text (notas) / 8.3.7 Función Alarm/Halt (alarma) / 8.3.8 Función Switch / 8.3.9 Función Pre/Post Program (antes/después del programa) / 8.3.10 Función Repeat (repetición) / 8.3.11 Función Break (interrumpir la repetición)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-4.txt
+  8.3.12 Función Thread / 8.3.13 Función Sub.P (subrutina) / 8.4 Funciones de control de E/S / 8.4.1 Función D.Out (salida digital) / Concepto / Lectura de una digital Bit-Combination signal / Escritura de una digital Bit-Combination signal / Salida individual / Salida por combinación de bits / Conmutación de señal / Salida de todas las señales / Salida de pulso unitario / Modulación por ancho de pulso (PWM) / Salida basada en condiciones / Ejemplo 5001. Bit Comb. Program Op. / 8.4.2 Función An.Out (salida analógica) / 8.4.3 Función Tool.Out (salida de la herramienta) / 8.4.4 Función I/O Extend (expansión de E/S) / 8.5 Funciones de comunicación / 8.5.1 Función de comunicación serie (RS485)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-5.txt
+  8.5.2 Función Socket (comunicación por socket) / 8.5.3 Función Modbus / 8.5.4 Función Interface (interfaz) / HMI(MemLink) / PLC(MC Protocol) / Music Player
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-6.txt
+  PLC(XGT Protocol) / CSV File / Pickit / Modbus Client(Interrupt) / OMRON PLC(FINS Protocol) / Siemens PLC(S7 Protocol) / OnRobot Eye / Ejemplo 2013. How to read CSV FILE / Ejemplo 5013. 3D Vision (Mech Mind) / Ejemplo 5017. FANUC (Focas Protocol) / 8.6 Funciones del efector final / 8.6.1 Función TCP Set (configuración del TCP)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-7.txt
+  8.6.2 Función Gripper (pinza) / 8.7 Control de fuerza / 8.7.1 Función Force (fuerza) / 8.7.2 Función TouchSen. (detección táctil)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-8.txt
+  8.8 Función Set (configuración) / 8.8.1 Restablecimiento del temporizador (Time) / 8.8.2 Ajuste de la sensibilidad de la detección de colisiones (Collision Threshold) / 8.8.3 Configuración de la carga del TCP (Tool Payload) / 8.8.4 Desplazamiento del movimiento (Linear Move Offset) / 8.8.5 Configuración de la función Inbox (Inbox) / 8.8.6 Configuración temporal de la posición del TCP (TCP Position)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-9.txt
+  8.8.7 Configuración del área de seguridad de la herramienta (Tool Collision Box) / 8.8.8 Configuración del área de seguridad de trabajo (Global Workspace) / 8.8.9 Configuración del área de Inbox (Inbox Size) / 8.8.10 On/Off de la detección de colisiones (Collision On/Off) / 8.8.11 Ajuste global de la velocidad (Speed Override) / 8.8.12 Ajuste global de la aceleración (Acceleration Override) / 8.8.13 Configuración de la comunicación serie (Serial Configuration) / 8.8.14 Configuración directa de la velocidad de movimiento (Fixed Vel/Acc) / 8.8.15 Configuración del movimiento circular en espiral (Spiral Circle Mode)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-10.txt
+  8.8.16 Control de la barra de velocidad (Speed Bar Control) / 8.8.17 Modo de parada del robot tras detectar una colisión (Collision Stop Mode) / 8.8.18 Desplazamiento del sistema de coordenadas del usuario (User Coordinate Shift) / 8.8.19 Flujo del programa tras detectar una colisión (After Collision Detect) / 8.8.20 Control temporal de las salidas de la caja de control (Disable Box D.out) / 8.8.21 Fijación de la posición XYZ en movimientos de la familia L (XYZ Projection) / 8.8.22 Fijación de la rotación en movimientos de la familia L (Orientation Align) / 8.8.23 Configuración temporal del sistema de coordenadas del usuario (User Coordinate Config) / 8.8.24 Desplazamiento de la posición del punto de destino (XYZ Shift) / 8.8.25 Desplazamiento de la posición del punto de destino (XYZ Shift2) / 8.8.26 On/Off de la detección del sensor de vibración (Vibration sensor) / 8.8.27 Simulación de señales de entrada digital (Digital Input Simulation) / 8.8.28 Control del flujo del programa (Program Flow Control) / 8.8.29 Modo de alta aceleración (High Acceleration Mode) / 8.8.30 Restricción del tiempo de movimiento (Motion Time Constraints) / 8.8.31 Detección de colisiones de alta sensibilidad (High Sensitivity Coll. Detect) / 8.8.32 Ajuste fino del desplazamiento (Micro offset value) / 8.8.33 Desplazamiento 6D del sistema de coordenadas del usuario (User Coordinate Shift 6D)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-11.txt
+  8.8.34 Alineación automática del sistema de coordenadas del usuario (User Coordinate Auto Alignment) / 8.8.35 Configuración del temporizador (Timer Setting) / 8.8.36 Velocidad de movimiento sin arco (No-Arc Move speed) / 8.8.37 Sistema de coordenadas del usuario manual 6D (Manual User Coordinate 6D) / 8.8.38 Ajuste de la velocidad basado en el jacobiano (Jacobian based Speed Control) / 8.8.39 Señal del sensor F/T externo (External F/T sensor signal) / 8.8.40 Joint ⇒ Point / 8.8.41 Point ⇒ Joint / 8.8.42 Límite de velocidad lineal del TCP (TCP Linear Speed Limit) / 8.8.43 Límite de desplazamiento del control de fuerza (Force Control Displacement Limit) / 8.8.44 Finalización forzada del movimiento (Motion Break) / 8.8.45 Movimiento vibratorio (Vibrating Motion) / 8.8.46 Evitación de la zona muerta en Move L (Move L Deadzone Avoidance) / 8.8.47 Cálculo de la postura alineada con los ejes (Axis Aligned Posture Calculation) / 8.8.48 Smoothing de la señal de control de posición (Position control Signal Smoothing) / 8.8.49 Desactivación de los Input de la caja de control (Disable Control Box Designated Input) / 8.8.50 Autovibración del robot (Robot Self Vibration) / 8.8.51 Modo PFL (PFL Mode) / 8.8.52 Modo de compensación de la gravedad (control de corriente) (Gravity Compensation Mode(Current Control)) / 8.8.53 Ajuste basado en Landmark (Landmark Based Fitting) / 8.8.54 Modo de fijación de la articulación de muñeca 1 (Wrist joint 1 fixation mode) / 8.8.55 Configuración del sistema de coordenadas del usuario a partir de puntos (User Coordinate Configuration based on Point) / 8.8.56 Tele-operation Control / 8.8.57 Restricción del uso de la Speed Bar (Speed Bar Operation Restriction) / 8.8.58 Función de espera tras el movimiento (Wait function after movement) / 8.8.59 Salida digital basada en la distancia de movimiento (D.Out based on Movement Distance)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-12.txt
+  8.8.60 Añadir a la pila de tareas (Push to Task-Stack) / 8.8.61 Extraer de la pila de tareas (Pull from Task-Stack) / 8.8.62 Vaciar la pila de tareas (Clear Task-Stack) / 8.8.63 Número de elementos de la pila de tareas (Count of Task-Stack) / 8.8.64 Modo de control de impedancia (Impedance Control Mode) / 8.8.65 Rango límite de posición de las articulaciones (Joint Position Limit Range) / 8.8.66 Control de impedancia de las articulaciones (Joint Impedance Control) / 8.8.67 Desactivación de las funciones especiales de Output de la caja de control (Disable Control Box Designated Output) / 8.9 Funciones de variables
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-13.txt
+  8.9.1 Función Assign (declaración de variables) / 8.9.2 Función User Input (entrada del usuario) / 8.9.3 Función Monitor (supervisión) / 8.10 Funciones de soldadura / 8.10.1 Función ArcSensing (detección de arco) / 8.10.2 Función ArcWeld (soldadura por arco) / 8.10.3 Función D.Weld (máquina de soldar) / 8.10.4 Función Weaving (oscilación)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-14.txt
+  8.10.5 Función Weaving2 (oscilación 2) / 8.11 Variables del sistema / 8.11.1~8.11.7 Variables globales, Modbus y temporizador / 8.11.8~8.11.11 EtherNet/IP (EIP) / 8.11.12~8.11.21 Articulaciones, TCP y sensor de fuerza externo / 8.11.22~8.11.31 Estado del robot y modo de funcionamiento / 8.11.32~8.11.41 Inicialización, estado de parada e Inbox / 8.11.42~8.11.49 E/S de la caja de control / 8.11.50~8.11.57 E/S ampliadas y E/S de la brida de herramienta / 8.11.58~8.11.66 Información de movimiento, socket y alimentación / 8.11.67~8.11.76 Ejecución del programa y estado de movimiento / 8.11.77~8.11.84 Postura Home/Begin e información de bits / 8.11.85~8.11.91 OnRobot 2FG7 / 8.11.92~8.11.99 OnRobot RG / 8.11.100~8.11.108 OnRobot 3FG / 8.11.109~8.11.114 OnRobot SD (1)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-15.txt
+  8.11.115~8.11.120 OnRobot SD (2) / 8.11.121~8.11.126 OnRobot VG y VGP20 (1) / 8.11.127~8.11.136 OnRobot VGP20 (2) / 8.11.137~8.11.143 OnRobot MG10 y SG / 8.11.144~8.11.148 OnRobot Eye: estado e inspección / 8.11.149~8.11.154 OnRobot Eye: coordenadas / 8.11.155~8.11.157 Pinza JRT / 8.11.158~8.11.166 Comandos de Pickit (1) / 8.11.167~8.11.173 Comandos de Pickit (2) / 8.11.174~8.11.183 Estado de Pickit / 8.11.184~8.11.189 Resultados de Pickit (1) / 8.11.190~8.11.194 Resultados de Pickit (2) / 8.11.195~8.11.202 Formas de objeto de Pickit / 8.11.203~8.11.212 Coordenadas y puntos de Pickit / 8.11.213~8.11.218 Conexión y modo de Icevan / 8.11.219~8.11.225 Tiempo y temperatura de Icevan / 8.11.226~8.11.231 Estado de Icevan (1) / 8.11.232~8.11.236 Estado de Icevan (2) / 8.11.237~8.11.241 Estado de SETECH / 8.11.242~8.11.247 SETECH NG (1) / 8.11.248~8.11.252 SETECH NG (2) / 8.11.253~8.11.261 Soldadura por arco y transportador / 8.12 Función Script / 8.12.1 Ejemplo 2019. How to Use DWORD
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/8-16.txt
+  8.12.2 Ejemplo 2015. How to Use Ui Script / 8.12.3 Ejemplo 2021. Input Data / 8.12.4 Ejemplo 3017. Count-Up
+
+## 9. Funcionamiento del robot y resolución de problemas
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/9-1.txt
+  9.1 Puesta en marcha del robot / 9.2 Comprobación del estado del robot / 9.3 Solución de incidencias durante el funcionamiento del robot / 9.3.1 Colisión externa (Out Collision) / 9.3.2 Autocolisión (Self Collision) / 9.3.3 Mensaje de alarma / 9.3.4 Desconexión de la tablet PC / 9.3.5 Interrupción de la alimentación externa / 9.3.6 Detección de errores del controlador de articulación
+
+## 10. Configuración del entorno
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/10-1.txt
+  10.1 Set-up (Cobot) / 10.1.1 General / 10.1.2 Límites de las articulaciones / 10.2 Set-up (System) / 10.2.1 General / 10.2.2 Software PLC / 10.2.3 Configuración del sistema / 10.2.4 User Script Command / 10.3 Set-up (Tool/TCP) / 10.3.1 Default Tool / 10.3.2 Tool List / 10.3.3 Carga adicional en los eslabones / 10.4 Set-up (Log/Utility)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/10-2.txt
+  10.4.1 Log / 10.4.2 Utility / 10.5 Set-up (Socket/Serial) / 10.5.1 Ejemplo 2023. Friend Cobot IP / 10.5.2 Ejemplo 2001. TCP Socket / 10.5.3 Ejemplo 3011. RS232 / 10.6 Set-up (I/O 1) / 10.6.1 Definición de las funciones de las entradas digitales de la caja de control / 10.6.2 Definición de las funciones de las salidas digitales de la caja de control / 10.6.3 Etiquetas de las entradas de la caja de control / 10.6.4 Etiquetas de las salidas de la caja de control / 10.6.5 Funciones especiales de los puertos de E/S de la caja de control / 10.6.6 Ejemplo 5011. Sick Sensor / 10.7 Set-up (I/O 2) / 10.7.1 Pre/Post Program I/O / 10.7.2 Boot-Up Output/Action / 10.7.3 Tool I/O Special Function / 10.8 Set-up (Inbox/Frame)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/10-3.txt
+  10.8.1 Inbox / 10.8.2 User Coordinate / 10.9 Set-up (Interface) / 10.9.1 Configuración general / 10.9.2 Función de los botones del controlador de mano / 10.9.3 EtherNet/IP, ProfiNet, OPC-UA, REST API / 10.9.4 OnRobot Box / 10.10 Set-up (Devices) / 10.10.1 Configuración de la soldadora analógica / 10.10.2 Soldadora analógica avanzada / 10.10.3 Configuración de la soldadora digital
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/10-4.txt
+  10.10.4 Configuración de la pinza / 10.10.5 Mapa de E/S de comunicación / 10.10.6 Configuración de ejes externos / 10.10.7 Ejemplo 5015. FT Sensor / 10.10.8 Ejemplo 3006. OnRobot Eye / 10.11 Set-up (Program Table) / 10.11.1 Descripción de la función / 10.11.2 Cómo configurar la tabla de programas / 10.11.3 Configuración de Digital Input / 10.12 Set-up (Security) / 10.12.1 Security / 10.12.2 IP List / 10.13 Set-up (Online Manual) / 10.14 Configuración de la función del controlador de mano / 10.15 Configuración de la zona horaria de la caja de control / 10.16 Funciones especiales de las E/S digitales de la caja de control / 10.16.1 Definición de las funciones de entrada digital de la caja de control / Control básico del programa y del robot / Ejecución y reanudación del programa / Touch Sensing, arco y bloqueo de inicio / Jog de los ejes externos / Velocidad segura, sistema de coordenadas e inicio del programa / Jog lento de los ejes externos / Restablecimiento de SOS, puntos y velocidad
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/10-5.txt
+  Parada, bloqueo del guiado manual e inicialización / Ejecución de scripts del usuario / Autocolisión, script condicional y velocidad / Conexión, alimentación, bloqueo de entradas y barra de velocidad / Jog de articulaciones (0~2) / Jog de articulaciones (3~5) / Jog global (X, Y, Z) / Jog global (RX, RY, RZ) / Jog local (X, Y, Z) / Jog local (RX, RY, RZ) y parada del programa / 10.16.2 Definición de las funciones de salida digital de la caja de control / Estado del programa y del robot, bypass de entradas / Movimiento, alimentación, detección de colisiones e Inbox / Pantalla de ejecución, modo y señales / Programa, posición del TCP y alarmas / Controlador de mano, Inbox y sincronización de salidas / SOS, parada de emergencia y límite de velocidad / Carga, teleoperación y entradas de seguridad
+
+## 11. Guía de comunicación e integración
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/11-1.txt
+  11.1 Comunicación por socket: conceptos básicos / 11.1.1 Descripción general básica / 11.1.2 [Método 1] Intercambio de datos mediante comunicación por socket general / 11.1.3 [Método 2] Control del robot mediante scripts de control externo / 11.1.4 Otros / 11.2 Estructura de datos de Request / 11.2.1~11.2.7 Encabezado, tiempo, articulaciones y TCP / 11.2.8~11.2.12 E/S de la caja de control y temperatura / 11.2.13~11.2.21 Estado de la tarea y del robot / 11.2.22~11.2.28 Información de las articulaciones, modo e inicialización / 11.2.29~11.2.32 E/S de la brida de herramienta / 11.2.33~11.2.41 Estado de parada e Inbox / 11.2.42~11.2.48 Sensor de fuerza, E/S ampliadas y placa de seguridad / 11.3 Seguridad de los puertos de comunicación / 11.3.1 Descripción general de los puertos de comunicación / 11.3.2 Seguridad de la comunicación / 11.3.3 Material de referencia
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/11-2.txt
+  11.4 Ejecución de programas (Modbus) / 11.4.1 Ejemplo 2012. Execute Prog. (Modbus) / 11.5 Mapa de la hoja de datos Ethernet de RB / 11.5.1 Input Data / 11.5.2 Output Data
+
+## 12. Script de RB/UI
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/12-1.txt
+  Descripción general de RB/UI Script / 12.1 Declaración de variables y conceptos básicos / 12.2 Funciones y constantes matemáticas / 12.2.1~12.2.6 Funciones trigonométricas / 12.2.7~12.2.14 Funciones trigonométricas inversas / 12.2.15~12.2.17 Constantes / 12.2.18~12.2.26 Funciones matemáticas generales / 12.2.27~12.2.29 Funciones de matrices / 12.2.30~12.2.38 Rotación y conversión de coordenadas / 12.3 Funciones de cadenas / 12.3.1~12.3.6 Tratamiento de cadenas / 12.3.7~12.3.11 Conversión y separación de cadenas / 12.4 Funciones de bits / 12.5 Funciones del sistema / 12.5.1~12.5.5 Parada, inicialización y cambio de modo / 12.5.6~12.5.12 Carga y ejecución de programas / 12.5.13~12.5.16 Patrones y cálculo cinemático
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/12-2.txt
+  12.5.17~12.5.25 Cálculo de puntos / 12.5.26~12.5.30 Cálculo de articulaciones / 12.5.31~12.5.36 Configuración de la herramienta y la detección de colisiones / 12.5.37~12.5.41 Configuración de velocidad y aceleración / 12.5.42~12.5.49 Salidas, comunicación serie, alimentación y guiado manual / 12.5.50~12.5.56 DB y salto / 12.6 Variables del sistema / 12.6.1~12.6.8 Tiempo, articulaciones y TCP / 12.6.9~12.6.15 Estado del robot e inicialización / 12.6.16~12.6.19 E/S de la brida de herramienta / 12.6.20~12.6.27 Estado de parada e Inbox / 12.6.28~12.6.33 Socket e información de movimiento / 12.6.34~12.6.39 Alimentación y estado de ejecución / 12.7 Funciones de movimiento
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/12-3.txt
+  12.7.1~12.7.6 Movimientos básicos (L, J, JL) / 12.7.7~12.7.15 Movimientos PB, ITPL y PRO / 12.7.16~12.7.25 Movimientos XB, LC y LB / 12.7.26~12.7.27 Movimientos circulares / 12.7.28~12.7.33 Movimientos JB y JB2 / 12.7.34~12.7.40 Servo, Speed y Jog / 12.8 Funciones de pinzas y sensores / 12.8.1~12.8.9 Robotiq Hand-E y 2F / 12.8.10~12.8.15 Robotiq EPick y RH-P12-RN
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/12-4.txt
+  12.8.16~12.8.23 Pinza JRT / 12.8.24~12.8.28 DH AG95 y SETECH / 12.9 Funciones de comunicación / 12.9.1~12.9.4 Comunicación MC / 12.9.5~12.9.9 Comunicación por socket / 12.9.10~12.9.13 Comunicación HMI / 12.10 Vectores (VECTOR)
+
+## 13. Administración del sistema
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/13-1.txt
+  13.1 Actualización del sistema / 13.1.1 Cómo actualizar el software / 13.2 Copia de seguridad de los registros / 13.2.1 Datos de registro / 13.2.2 Ubicación de los archivos de registro / 13.3 Copia de seguridad de los archivos internos de la caja de control / 13.3.1 Copia de seguridad de los archivos internos de la caja de control / 13.3.2 Ubicación de los archivos de la copia de seguridad
+
+## 14. Mantenimiento
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/14-1.txt
+  14.1 Elementos y periodicidad de inspección / 14.1.1 Elementos y periodicidad de inspección del robot colaborativo / 14.2 Inspección del brazo robótico / 14.2.1 Inspección del estado exterior del brazo robótico / 14.2.2 Inspección del origen de los encoders del brazo robótico / 14.2.3 Inspección de los frenos de los motores y del movimiento manual del brazo robótico / 14.2.4 Inspección de las líneas neumáticas integradas / 14.3 Inspección de la caja de control del robot / 14.3.1 Inspección del estado exterior de la caja de control / 14.3.2 Inspección eléctrica de la alimentación de entrada / 14.3.3 Gestión de la versión del software de la caja de control / 14.4 Inspección de otras conexiones y del cableado / 14.5 Tabla de códigos del sistema
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/14-2.txt
+  14.5.1 Códigos de mensajes de activación (A) (Códigos: A1~A168)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/14-3.txt
+  14.5.1 Códigos de mensajes de activación (A) (continuación 2) (Códigos: A169~A234)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/14-4.txt
+  14.5.2 Códigos de mensajes generales (M) (Códigos: M0~M356)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/14-5.txt
+  14.5.2 Códigos de mensajes generales (M) (continuación 2) (Códigos: M357~M645)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/14-6.txt
+  14.5.2 Códigos de mensajes generales (M) (continuación 3) (Códigos: M646~M812)
+
+## 15. Devices & OLP
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/15-1.txt
+  15.1 Soldadora analógica: conceptos básicos / 15.1.1 Conexiones y configuración / 15.1.2 Ejemplo de uso sencillo / 15.1.3 Ejemplo 5009. Analog Welding / 15.2 Robotiq Devices / 15.2.1 Conexión del hardware / 15.2.2 Uso del software / 15.3 Sensor F/T de Robotiq / 15.3.1 Conexión del hardware / 15.3.2 Uso del software / 15.4 Sensor F/T de Robotous / 15.4.1 Conexión del hardware / 15.4.2 Uso del software / 15.5 Icevan / 15.5.1 Configuración básica / 15.5.2 Descripción de las variables / 15.5.3 Descripción de las funciones / 15.6 Comunicación con PLC/HMI / 15.6.1 Guía de conexión de la comunicación con PLC / 15.7 Caja de control virtual (OLP) / 15.7.1 Instalación de la plataforma VirtualBox / 15.7.2 Instalación y ejecución del programa de la caja de control virtual / 15.7.3 Caja de control virtual RB: instalación y ejecución de RB WindowUI / 15.8 Conceptos básicos de RoboDK (OLP) / 15.8.1 Configuración básica de RoboDK OLP
+
+## Apéndice
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/x1-1.txt
+  A. Especificaciones técnicas del sistema / A.1 Brazo robótico / A.2 Caja de control de pie / A.3 Caja de control compacta / A.4 Caja de control de CC / B. Dimensiones de la superficie de instalación del robot / B.1 RB5-850E / RB3-1200E / RB6-920ES Series / B.2 RB10-1300E / RB16-900E / RB6-1700E Series / B.3 RB3-730ES Series / B.4 RB20-1900ES / RB30-1400ES / RB20-1800E Series / B.5 RB1-500ES Series / B.6 RB35-2100E Series / C. Sección transversal de la brida de herramienta / C.1 RB5-850E / RB3-1200E / RB6-920ES Series / C.2 RB10-1300E / RB16-900E / RB6-1700E Series / C.3 RB3-730ES Series / C.4 RB20-1900ES / RB30-1400ES / RB20-1800E Series / C.5 RB1-500ES Series / C.6 RB35-2100E Series / D. Esquemas eléctricos de la caja de control / D.1 Caja de control de pie (CB06) / D.2 Caja de control de pie (CB06-1) / D.3 Caja de control de pie (CB06-2) / D.4 Caja de control compacta (CB07) / D.5 Caja de control de CC (CB08, CB09) / D-1. Entradas digitales de la caja de control / D-1.1 Esquema del circuito interno de las entradas digitales [DI00 ~ DI15] / D-1.2 Uso de los elementos de entrada Digital [DI00 ~ DI15] / D-1.3 Características de las entradas Digital [DI00 ~ DI15] / D-1.4 Esquema del circuito interno de las entradas Digital [DI16 - DI17] / D-1.5 Características de las entradas Digital [DI16 - DI17] / D-1.6 Entorno de prueba / D-1.7 Uso de sensores PNP / D-1.8 Cableado de un 3-Position Enabling Device / D-1.9 Cableado de equipos de seguridad / D-2. Salidas digitales de la caja de control / D-2.1 Esquema del circuito interno de las salidas Digital [DO00 ~ DO15] / D-2.2 Uso de los elementos de salida Digital [DO00 ~ DO15] / D-2.3 Características de las salidas Digital [DI00 ~ DI15] / D-2.4 Entorno de prueba / D-3. Entradas digitales de la brida de herramienta / D-3.1 Esquema del circuito interno de las entradas Digital / D-3.2 Características de las entradas Digital / D-3.3 Entorno de prueba / D-3.4 Uso de sensores PNP / D-4. Salidas digitales de la brida de herramienta / D-4.1 Esquema del circuito interno de las salidas Digital / D-4.2 Características de las salidas Digital / D-4.3 Entorno de prueba / D-4.4 Precauciones de uso / E. API de control mediante scripts externos / E.1 Concepto
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/x1-2.txt
+  E.2 API de scripts de control externo / G. Tiempo y distancia de parada / G.1 RB5-850E Series / G.2 RB3-1200E Series / G.3 RB10-1300E Series / G.4 RB16-900E Series / G.5 RB3-730ES Series / G.6 RB6-920ES Series / G.7 RB20-1900ES Series / G.8 RB1-500ES Series / G.9 RB6-1700E Series / G.10 RB30-1400ES Series / G.11 RB20-1800E Series / G.12 RB35-2100E Series / H. Placa de características / H.1 Brazo robótico / H.2 Caja de control / I. Servidor Modbus TCP / I.1 Descripción general / I.2 Exception Code / I.3 Bit Address Map
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/x1-3.txt
+  I.4 Word(16 bit) Address Map / I.5 Ejemplo 2005. Modbus Server / I.6 Ejemplo Modbus TCP using Q series / L. Dispositivo de parada mecánica (Brake System) / M. Reglamento sobre normas de seguridad y salud en el trabajo y Aviso oficial sobre inspecciones de seguridad (Corea) / M.1 Reglamento sobre normas de seguridad y salud en el trabajo, sección 13: Robots industriales
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/x1-4.txt
+  M.2 Aviso oficial sobre inspecciones de seguridad [Anexo 14]: criterios de inspección de robots industriales / N. Lista de comprobación para la prevención de colisiones del robot
+
+## FAQ
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/faq-1.txt
+  Buscar por síntoma / Conexión y arranque / El equipo no se enciende / Bloqueo en la pantalla "Please Wait" / Comprobación de la pantalla de arranque con un monitor / La tablet no se conecta por USB / La conexión se interrumpe durante el uso / Alimentación y caja de control / El equipo se apaga durante el uso / Error de la fuente de alimentación (A97, M58) / Error de sobrecalentamiento de la caja de control (HCT) / Revisión del fusible de 24V (A132) / Error de comunicación interna de la caja de control (A50, A51)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/faq-2.txt
+  Comprobación por separado del brazo robótico y la caja de control / Humo u olor a quemado / Orden de apagado / Funcionamiento del robot y alarmas / Alarmas repetidas de detección de colisiones / Alarma de autocolisión (Self Collision) / Alarmas de área de trabajo y de singularidad / Error de sobrecorriente en una articulación (CUR) / Una articulación no se mueve (JAM, BIG) / Error por historial de sobrecarga de articulaciones (A131)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/faq-3.txt
+  El brazo robótico no se activa (códigos A) / Errores de parada de emergencia y de comprobación de la alimentación (A1~A4) / Errores de peso de la herramienta y de comunicación con la brida (A7, A8) / Errores de ángulo de instalación, MT/PVL y MUL / Cómo actuar ante un error NONI (A11) / Error de liberación del interruptor de seguridad (A94) / Error de guiado manual durante la activación (A14) / Discrepancia en la información del modelo del robot (A15, A154)
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/faq-4.txt
+  Ángulo de articulación fuera de rango (A17, A20~A31) / Errores de comunicación con el brazo robótico (A5, A130, etc.) / El brazo robótico desciende al cortar la alimentación / Vibraciones y ruidos anómalos / Cómo realizar el movimiento de emergencia / Programas y posiciones / El programa no se ejecuta / El programa se detiene durante la ejecución / Desviación de las posiciones enseñadas / Integración externa
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/faq-5.txt
+  Control desde un dispositivo externo (PLC, etc.) / Sin comunicación con equipos externos / Error de entrada de control externo (M350~M355) / La pinza RS485 no funciona / Las señales de E/S digitales no funcionan / Software y copias de seguridad / Aviso de versiones no coincidentes y actualización / Actualización desde la versión 5.x o anterior
+
+https://rainbowrobotics.github.io/rb_cobot_docs/llms/es/faq-6.txt
+  Sustitución de la tablet y copia de seguridad de programas / Versiones del robot y compatibilidad / Identificación de la generación del robot (N, E, U) / Compatibilidad del cable del robot / Tipo de salida y corriente de la brida de herramienta / Consulta de errores y contacto / Consulta de códigos de error y envío de registros / Qué preparar antes de contactar
+

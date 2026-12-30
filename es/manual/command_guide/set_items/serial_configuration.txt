@@ -1,0 +1,83 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/serial_configuration
+
+# Configuración de la comunicación serie (Serial Configuration)
+
+[Figura]
+
+Configura temporalmente la velocidad (Baud Rate) y el protocolo (Stop bit / Parity) de la comunicación serie. Tiene el mismo significado que la configuración de Setup-Serial.
+
+## 1. Descripción detallada
+
+**Funciones utilizadas:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Funciones para intercambiar datos
+
+[Figura: Configuración de la comunicación serie (Serial Configuration)]
+
+El usuario puede enviar y recibir datos con UI Script.
+
+La función "get_box_serial_str()" recibe datos ASCII por el puerto serie de la caja.
+
+Los datos ASCII deben tener el siguiente formato.
+
+:RBS(**data**)@
+
+Ej.) Si los datos son "**1234**"
+
+Datos ASCII enviados : ":RBS**1234**@"
+
+Datos ASCII recibidos : "**1234**"
+
+La función "box_serial_write()" envía datos ASCII por el puerto serie de la caja.
+
+### 1.2 Comprobación de la configuración serie
+
+[Figura: Configuración de la comunicación serie (Serial Configuration)]
+
+El usuario puede comprobar y modificar la configuración serie en Setup › Socket/Serial › Control Box.
+
+Ejemplo 3011
+
+## 2. Paso a paso: intercambiar cadenas por el puerto serie
+
+Se realizan 2 ejemplos que utilizan las dos funciones anteriores.
+
+### 2.1 Ejemplo 1: recibir una cadena y enviar un número
+
+En este programa, la caja de control recibe la cadena enviada por un dispositivo externo y envía cada segundo un número que aumenta de uno en uno.
+
+[Figura: Configuración de la comunicación serie (Serial Configuration)]
+
+1. Con Assign, cree la variable received_data, para guardar la cadena recibida, y cnt, el número que se enviará (valor inicial 0).
+2. Añada un Wait de 1 segundo dentro de Repeat.
+3. Con Script, guarde en received_data el valor recibido con get_box_serial_str().
+4. Con Script, envíe cnt mediante box_serial_write(). El número se convierte en cadena con to_str().
+5. Con Script, aumente cnt en 1.
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 Ejemplo 2: mover el robot con los valores recibidos
+
+[Figura: Configuración de la comunicación serie (Serial Configuration)]
+
+El usuario puede enviar y recibir datos con UI Script.
+
+La función "get_box_serial_str()" recibe datos ASCII por el puerto serie de la caja.
+
+Los datos ASCII deben tener el siguiente formato.
+
+:RBS(**data**)@
+
+Ej.) Si los datos son "**1234**"
+
+Datos ASCII enviados : ":RBS**1234**@"
+
+Datos ASCII recibidos : "**1234**"
+
+La función "box_serial_write()" envía datos ASCII por el puerto serie de la caja.
+
+El siguiente vídeo muestra un programa que, con las mismas funciones, recibe 6 valores de articulación y mueve el robot con Move J. Si no se reciben 6 valores, se muestra una alarma.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).

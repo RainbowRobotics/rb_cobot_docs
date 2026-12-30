@@ -1,0 +1,25 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_robotous_ft_items/hardware_connection
+
+# 하드웨어 결선
+
+주의
+
+- 결선 재구성 시, 시스템 전원이 꺼진 상태에서 진행하세요.
+
+- 센서에 관한 자세한 정보는 센서 제조사 홈페이지를 참고하세요.
+
+- [http://www.robotous.com/main](http://www.robotous.com/main)
+
+[그림]
+
+- 센서의 전원은 안정적인 DC 5V 전원이 공급되어야 합니다.
+- CAN 통신 선은 트위스트/쉴드 캐이블을 사용해야 합니다.
+- RB 제품과 사용 전, Robotous의 CAN 통신은 아래와 같이 사전 설정되어야 합니다.
+
+> CAN baud rate : 1Mbit/s
+
+> Command CAN ID (Robot > Sensor) : 0xF0 (=240)
+
+> Data CAN ID (Sensor > Robot) : 0xF1 (=241) & 0xF2 (=242)
+
+위의 세 가지 CAN ID 설정은, 센서 사용 전에 센서에 세팅 되어야 합니다.

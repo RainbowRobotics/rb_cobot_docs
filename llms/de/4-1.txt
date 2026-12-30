@@ -1,0 +1,499 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/installation_precaution
+4.1 Vorsichtsmaßnahmen bei der Installation
+
+# Vorsichtsmaßnahmen bei der Installation
+
+Installateure müssen den Roboter gemäß den Richtlinien der ISO 12100 und ISO 10218-2 installieren und betreiben und die einschlägigen Anforderungen internationaler Normen wie ISO/TS 15066 sowie der nationalen Gesetze einhalten.
+
+Der Hersteller haftet nicht für Unfälle, die durch Nichteinhaltung der einschlägigen Anforderungen internationaler Normen, durch Nichteinhaltung der einschlägigen Anforderungen nationaler Gesetze und Vorschriften oder durch das Unterlassen der im vorherigen Kapitel beschriebenen Risikobeurteilung entstehen.
+
+Unsere Roboter müssen gemäß den Prüfnormen der (koreanischen) „Industrial Safety and Health Regulations“ und der „Safety Inspection Notice“ installiert werden. Einzelheiten finden Sie in Anhang M.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/installation_location
+4.2 Installationsort
+
+# Installationsort
+
+Der Hersteller empfiehlt, dass der Installationsort die folgenden Bedingungen erfüllt.
+
+- Erdbebensicheres Gebäude
+- Keine Leckagen
+- Keine entflammbaren oder explosiven Stoffe
+- Konstante Temperatur und Luftfeuchtigkeit
+- Geringer Staubeintrag
+
+VORSICHT
+
+    Wird das System nicht an einem empfehlungsgemäßen Ort installiert, können Leistung und Lebensdauer des Roboters abnehmen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/examples_of_installation
+4.3 Installationsbeispiele
+
+# Installationsbeispiele
+
+Der Roboterarm kann auf dem Boden, an der Wand oder an einer beliebigen anderen Stelle installiert sowie auf einer festen Säule montiert werden. Die Säule gehört nicht zum Lieferumfang.
+
+Außerdem kann er an Wänden, Decken oder in einem beliebigen Winkel installiert werden. Bei einer Installation, die nicht auf ebener Fläche erfolgt, muss der Installationswinkel in den Systemeinstellungen eingegeben werden.
+
+[Abbildung]
+
+[ Installation auf waagerechter Fläche ]
+
+[Abbildung]
+
+[ Installation auf einer festen Säule ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/mounting_the_robot
+4.4 Roboter befestigen
+
+# Roboter befestigen
+
+Für den Roboterarm der Serie RB3-730ES wird die Befestigung mit vier Schrauben M6 × 25 mm empfohlen, für die übrigen Roboterarme mit vier Schrauben M8 × 30 mm.
+
+[Abbildung]
+
+VORSICHT
+
+1. Befestigen Sie den Roboter so fest, dass sich die Schrauben nicht lösen können.
+2. Installieren Sie den Roboter auf einer stabilen Fläche, die dem Gesamtgewicht des Roboters und der vom Roboter erzeugten Last standhält.
+3. Achten Sie darauf, dass die Montagefläche des Roboterarms vollständig auf der Aufstellfläche aufliegt.
+4. Lösen Sie niemals die werkseitig am Roboter montierten Schrauben. Vergewissern Sie sich vor dem Betrieb des Roboterarms, dass alle Schrauben fest angezogen sind.
+5. Wenn die Schrauben nicht richtig angezogen sind oder zum Beispiel eine Halterung falsch montiert ist, kann das Produkt beschädigt oder die Sicherheit des Benutzers ernsthaft gefährdet werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection
+4.5 Werkzeug anschließen
+
+# Werkzeug anschließen
+
+Befestigen Sie das Werkzeug mit vier M6-Schrauben am Werkzeugflansch (Norm: ISO 9409-1-50-4-M6).
+
+- Werkzeuge und M6-Schrauben gehören nicht zum Lieferumfang.
+- Die Befestigung kann je nach Werkzeug unterschiedlich sein. Wenden Sie sich für Einzelheiten an den Hersteller des Werkzeugs.
+
+[Abbildung]
+
+- Schließen Sie nach der Befestigung des Werkzeugs am Werkzeugflansch die erforderlichen Kabel an die E/A-Anschlüsse des Werkzeugflansches oder der Steuerbox an.
+- Die technischen Daten des E/A-Steckverbinders am Werkzeugflansch hängen vom Robotermodell ab.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection_items/non_e_e_version
+4.5.1 Non-E- und E-Version
+
+# Non-E- und E-Version
+
+[Abbildung]
+
+- E/A-Steckverbinder A : **[Roboterseite]** Sam Woo Electronics/M12 x P0.5, runde Buchse, **[Kabelseite]** 12-polig/SW-10W-12(P)
+
+| Anschluss | Anordnung / (Roboterseite) | Pin-Nr. | Signal / (Non-E-Version) | Signal / (E-Version) |
+| Werkzeug-E/A | [Abbildung] | 1 | Digitalausgang A | Digitalausgang A |
+| 2 | Digitalausgang B | Digitalausgang B |
+| 3 | 0/12/24 VCC | 0/12/24 VCC |
+| 4 | Masse | Masse |
+| 5 | Digitaleingang A | Digitaleingang A |
+| 6 | Digitaleingang B | Digitaleingang B |
+| 7 | Analogeingang A | Digitaleingang C |
+| 8 | Analogeingang B | Digitaleingang D |
+| 9 | RS485+ | RS485+ |
+| 10 | RS485- | RS485- |
+| 11 | Gemeinsame Masse | Digitaleingang E |
+| 12 | Gemeinsame Masse | Digitaleingang F |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection_items/u_version
+4.5.2 U-Version
+
+# U-Version
+
+[Abbildung]
+
+- **[Roboterseite]** E/A-Steckverbinder A : Binder / M8, Einbaustecker (Stift), **[Kabelseite]** 8-polig / 76 6319 1111 00008-0200
+- **[Roboterseite]** E/A-Steckverbinder B : Binder / M8, Einbaustecker (Buchse), **[Kabelseite]** 8-polig / 76 6618 1111 00008-0200
+
+| Anschluss | Anordnung / (Roboterseite) | Pin-Nr. | U-Version / Anschluss A | U-Version / Anschluss B | Farbe (A=B) |
+| Werkzeug-E/A | [Abbildung] A: Roboter = Stift [Abbildung] B: Roboter = Buchse | 1 | D+(RS485+) | NC | Weiß |
+| 2 | D-(RS485-) | NC | Braun |
+| 3 | Digitaleingang 1 (PNP) | Digitaleingang 3 (PNP) | Grün |
+| 4 | Digitaleingang 0 (PNP) | Digitaleingang 2 (PNP) | Gelb |
+| 5 | Spannung (+) | Spannung (+) | Grau |
+| 6 | Digitalausgang 1 (PNP) | Digitaleingang 5 (PNP) | Rosa |
+| 7 | Digitalausgang 0 (PNP) | Digitaleingang 4 (PNP) | Blau |
+| 8 | Masse (-) | Masse (-) | Rot |
+
+- Non-E-Version, E-Version und U-Version haben unterschiedliche technische Daten am Werkzeugflansch.
+- [Gemeinsam] Die interne Stromversorgung kann in der Benutzeroberfläche auf der Registerkarte I/O auf 0V, 12V oder 24V eingestellt werden.
+
+| - | Min. | Nennwert | Max. | Einheit |
+| Versorgungsspannung im 24V-Modus | - | 24 | - | V |
+| Versorgungsspannung im 12V-Modus | - | 12 | - | V |
+| Versorgungsstrom in beiden Modi | - | - | 2000 | mA |
+
+- [Non-E-Version] Der Digitalausgang am Werkzeug arbeitet nach dem NPN-Prinzip. Ist der Digitalausgang aktiviert, wird der Anschluss mit Masse (GND) verbunden.
+
+Ist er deaktiviert, ist der Ausgang offen (Open Collector/Open Drain). Die elektrischen Daten lauten wie folgt.
+
+| Non-E-Version | Min. | Nennwert | Max. | Einheit |
+| Leerlaufspannung | 0 | - | 24 | V |
+| Strom über GND | 0 | - | 2000 | mA |
+
+- [E-, U-Version] Der Digitalausgang am Werkzeug arbeitet nach dem PNP-Prinzip. Ist der Digitalausgang aktiviert, wird der Anschluss mit VCC verbunden.
+
+Ist er deaktiviert, ist der Ausgang offen (Open Collector/Open Drain). Die elektrischen Daten lauten wie folgt.
+
+| E-, U-Version | Min. | Nennwert | Max. | Einheit |
+| Leerlaufspannung | 0 | - | 24 | V |
+| Strom über VCC | 0 | - | 50 | mA |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection_items/non_e_version_usage_examples
+4.5.3 Anwendungsbeispiele für die Non-E-Version
+
+# Anwendungsbeispiele für die Non-E-Version
+
+- Die folgende Abbildung zeigt, wie eine Last mit 12V oder 24V ein- und ausgeschaltet wird. Der Spannungspegel kann im Block Tool Out festgelegt werden.
+
+[Abbildung]
+
+[TIPP]
+Bei Werkzeugen mit induktiver Last wird dringend empfohlen, zum Schutz eine Diode zu verwenden.
+
+[Abbildung]
+
+- Die Digitaleingänge am Werkzeug arbeiten nach dem PNP-Prinzip mit Pull-down-Widerständen. Ist ein Eingang nicht angeschlossen (Floating), wird er daher als Low (0) gelesen. Die elektrischen Daten lauten wie folgt.
+
+| - | Min. | Nennwert | Max. | Einheit |
+| Eingangsspannung | 0 | - | 24 | V |
+| Low-Pegel | - | - | 9 | V |
+| High-Pegel | 10 | - | - | V |
+
+- Die folgende Abbildung zeigt, wie der Digitaleingang für einen einfachen Schalter verwendet wird.
+
+[Abbildung]
+
+- Der Analogeingang am Werkzeug misst die Spannung nicht differenziell. Die Messbereiche sind wie folgt.
+
+| - | Min. | Nennwert | Max. | Einheit |
+| Eingangsspannung | 0 | - | 10 | V |
+| Auflösung | - | 12 | - | Bit |
+
+- Die folgende Abbildung zeigt, wie ein analoger Sensor mit nicht differenziellem Spannungsausgang an den Werkzeugflansch angeschlossen wird.
+
+[Abbildung]
+
+- Die folgende Abbildung zeigt, wie ein analoger Sensor mit differenziellem Spannungsausgang an den Werkzeugflansch angeschlossen wird.
+
+Wird der negative Ausgang des Sensors mit GND (Masse) verbunden, arbeitet er wie ein nicht differenzieller Sensor.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/tool_connection_items/e_version_u_version_usage_examples
+4.5.4 Anwendungsbeispiele für E-Version und U-Version
+
+# Anwendungsbeispiele für E-Version und U-Version
+
+- Um den Digitalausgang am Werkzeug zu nutzen, wird die Last wie unten gezeigt mit einer 12V- oder 24V-Versorgung eingeschaltet.
+
+Die Ausgangsspannung legen Sie im Block Tool Out fest.
+
+[Abbildung]
+
+[TIPP]
+Bei Werkzeugen mit induktiver Last wird dringend empfohlen, zum Schutz eine Diode zu verwenden.
+
+[Abbildung]
+
+- Der Digitaleingang am Werkzeug arbeitet nach dem PNP-Prinzip. Ist an der Eingangsklemme nichts angeschlossen (Floating), wird der Eingang daher als Low (0) gelesen. Die elektrischen Daten lauten wie folgt.
+
+| - | Min. | Nennwert | Max. | Einheit |
+| Eingangsspannung | 0 | - | 24 | V |
+| Low-Pegel | - | - | 3 | V |
+| High-Pegel | 4 | - | - | V |
+
+- Die folgende Abbildung zeigt, wie einfache Taster an den Digitaleingang am Werkzeug angeschlossen werden.
+
+[Abbildung]
+
+- E-Version und U-Version unterstützen keinen Analogeingang am Werkzeug.
+
+VORSICHT
+
+- Weitere Einzelheiten zu technischen Daten und Verdrahtung finden Sie in Anhang D.
+
+- Die Schnittzeichnung des Werkzeugflansches finden Sie in Anhang C.
+
+Der Werkzeugflansch unterstützt die serielle Kommunikation über RS485 mit den folgenden Einstellungen.
+
+| Baudrate | 9600, 19200, 38400, 57600, 115200, 1M |
+| Stoppbit | 1,2 |
+| Parität | None, Even, Odd |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/cable_connection
+4.6 Kabelanschluss
+
+# Kabelanschluss
+
+Die Kabel der Steuerbox werden wie folgt angeschlossen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/cable_connection_items/connecting_the_robot_arm_to_the_robot_control
+4.6.1 Roboterarm mit dem Roboterarmkabel an die Steuerbox anschließen
+
+# Roboterarm mit dem Roboterarmkabel an die Steuerbox anschließen
+
+Schließen Sie den Buchsenstecker am Roboterarm und den Stiftstecker an der Steuerbox an. Prüfen Sie, ob die Stifte im Stecker verbogen sind.
+
+[Abbildung]
+
+[ Anschluss für das Roboterarmkabel ]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/cable_connection_items/connecting_the_power_cable_to_robot_control_box
+4.6.2 Netzkabel an die Steuerbox anschließen
+
+# Netzkabel an die Steuerbox anschließen
+
+Schließen Sie das Netzkabel wie in der folgenden Abbildung an den Netzanschluss an.
+
+[Abbildung]
+
+[ Anschluss für das AC-Netzkabel ]
+
+[Abbildung]
+
+[ Anschluss für das DC-Netzkabel ]
+
+Die technischen Daten der Stromversorgung lauten wie folgt.
+
+- AC-Stromversorgung
+
+| Eingangsspannung | 100 ~ 240 VAC |
+| Eingangsfrequenz | 50 ~ 60 Hz |
+
+- DC-Stromversorgung
+
+| Eingangsspannung | 48 VDC |
+
+VORSICHT
+
+- Ziehen Sie Roboterkabel, Netzkabel oder Teach-Pendant nicht ab, solange der Roboter eingeschaltet ist.
+
+- Bei AC- und DC-Versorgung müssen die Peripheriegeräte eine gemeinsame Masse haben.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/overview_cbox_io
+4.7 Übersicht der E/A der Steuerbox
+
+# Übersicht der E/A der Steuerbox
+
+Um externe Geräte mit der Steuerbox zu verbinden, schließen Sie die E/A der Steuerbox an das jeweilige Gerät an.
+
+Die E/A der Steuerbox sind sehr flexibel und eignen sich für den Anschluss verschiedener Geräte wie Relais, SPS und Not-Halt-Taster.
+
+Die elektrischen Schnittstellen im Inneren der Steuerbox sind wie folgt angeordnet.
+
+[Abbildung]
+
+Die technischen Daten der Stromversorgung und der digitalen E/A der Steuerbox lauten wie folgt.
+
+Alle digitalen E/A entsprechen der Norm IEC 61131-2.
+
+- IEC 61131-2: IEC-Norm für speicherprogrammierbare Steuerungen
+
+| Klemme | Parameter | Min. | Typ | Max. | Einheit |
+| Digitalausgang |
+| [ DOx ] | Strom | 0 | - | 1 | A |
+| [ DOx ] | Spannungsabfall | 0 | - | 0.5 | V |
+| [ DOx ] | Leckstrom | 0 | - | 0.1 | mA |
+| [ DOx ] | Typ | - | PNP | - | Typ |
+| [ DOx ] | IEC 61131-2 | - | 1A | - | Typ |
+| Digitaleingang |
+| [ DIx ] | Spannung | -3 | - | 30 | V |
+| [ DIx ] | OFF-Bereich | -3 | - | 5 | V |
+| [ DIx ] | ON-Bereich | 11 | - | 30 | V |
+| [ DIx ] | Strom (11-30V) | 2 | - | 15 | mA |
+| [ DIx ] | Typ | - | PNP+ | - | Typ |
+| [ DIx ] | IEC 61131-2 | - | 1 | - | Typ |
+
+VORSICHT
+
+- Schalten Sie die Steuerbox aus, bevor Sie die E/A-Verdrahtung festziehen.
+
+- Schäden am Produkt durch Unachtsamkeit des Benutzers (Kurzschluss der 24-V-Versorgung, falsche Verdrahtung usw.) sind von der Produktgarantie ausgeschlossen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_safety_input
+4.8 Konfiguration der Sicherheitseingänge
+
+# Konfiguration der Sicherheitseingänge
+
+Zur Sicherheit der Benutzer müssen alle sicherheitsrelevanten E/A mehrfach redundant ausgelegt werden. Sicherheitsgeräte und -einrichtungen müssen gemäß den Anweisungen in Kapitel 2 (Sicherheit) und Kapitel 4 (Installation) installiert werden.
+
+Zu den Sicherheitseingängen gehört der Schutzhalt. Der Not-Halt-Eingang dient dem Not-Halt des Roboters, der Schutzhalt-Eingang dem Schutz des Roboters auf allen Sicherheitsstufen.
+
+WARNUNG
+
+- Schließen Sie ein Sicherheitssignal niemals an eine SPS an, die keine Sicherheits-SPS ist.
+
+- Die Nichtbeachtung dieser Warnungen kann zu einem unsicheren Betrieb und damit zu schweren Verletzungen oder zum Tod führen.
+
+- Sicherheitssignale und allgemeine E/A-Signale müssen getrennt sein.
+
+VORSICHT
+
+- Die Ein- und Ausgänge aller Sicherheitsklassen sind redundant.
+
+- Die Kanäle müssen voneinander getrennt sein, damit ein Signalfehler die Sicherheitsfunktion nicht außer Kraft setzt.
+
+- Die Sicherheitsfunktion muss vor der Installation des Roboters überprüft werden. Prüfen Sie die Sicherheitsfunktion außerdem regelmäßig auf Auffälligkeiten.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_safety_input_items/initial_safety_configuration
+4.8.1 Sicherheitskonfiguration bei Auslieferung
+
+# Sicherheitskonfiguration bei Auslieferung
+
+Der Roboter wird mit der Standard-Sicherheitskonfiguration ausgeliefert, sodass er ohne weitere Konfiguration verwendet werden kann. Die Sicherheitskonfiguration bei Auslieferung ist wie folgt.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_safety_input_items/safety_protection_stop_and_automatic_restart
+4.8.2 Schutzhalt und automatischer Wiederanlauf
+
+# Schutzhalt und automatischer Wiederanlauf
+
+Ein Beispiel für eine Schutzeinrichtung ist ein Türschalter, der den Roboter beim Öffnen der Tür anhält. Die Abbildung zeigt, wie diese Funktionen konfiguriert werden:
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_safety_input_items/enabling_device_input_option
+4.8.3 Zustimmeinrichtung als Eingang (Option)
+
+# Zustimmeinrichtung als Eingang (Option)
+
+Schließen Sie die Zustimmeinrichtung über den 3-Stufen-Schalter an den Eingang an.
+
+Befindet sich der 3-Stufen-Zustimmschalter in der Betriebsstellung (Mittelstellung), kann sich der Roboter bewegen. Wird der 3-Stufen-Zustimmschalter durchgedrückt, befindet er sich in der Aus-Stellung und der Roboterarm bewegt sich nicht.
+
+Rainbow Robotics liefert keine Zustimmeinrichtung mit. Bei Bedarf ist eine Zustimmeinrichtung als Option erhältlich. Zur Konfiguration siehe Folgendes:
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_general_dio
+4.9 Konfiguration der digitalen Universal-E/A
+
+# Konfiguration der digitalen Universal-E/A
+
+Alle digitalen E/A können als digitale Universal-E/A verwendet werden. Um andere externe Geräte mit dem Roboter zu nutzen, verbinden Sie die E/A der Steuerbox mit dem jeweiligen Gerät.
+
+Über die digitalen Universal-E/A lassen sich Geräte wie Relais oder SPS-Systeme anbinden.
+
+In dieser Konfiguration ist der Ausgang immer LOW, solange kein Programm läuft. Die folgenden Unterabschnitte zeigen Beispiele.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_general_dio_items/electric_load_control_with_digital_output
+4.9.1 Elektrische Last mit dem Digitalausgang steuern
+
+# Elektrische Last mit dem Digitalausgang steuern
+
+Die folgende Abbildung zeigt, wie eine elektrische Last über den Digitalausgang gesteuert wird.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_general_dio_items/control_of_digital_input_with_a_button
+4.9.2 Digitaleingang mit einem Taster steuern
+
+# Digitaleingang mit einem Taster steuern
+
+Die folgende Abbildung zeigt, wie ein Taster auf einfache Weise an den Digitaleingang angeschlossen wird.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_general_dio_items/communication_with_other_system_or_plc
+4.9.3 Kommunikation mit anderen Systemen oder einer SPS
+
+# Kommunikation mit anderen Systemen oder einer SPS
+
+Wenn das andere System PNP bereitstellt und eine gemeinsame Masse verwendet, können die digitalen E/A für die Kommunikation mit diesem System konfiguriert werden. Der Anschluss ist in der folgenden Abbildung dargestellt.
+
+[Abbildung]
+
+[TIPP]
+Einzelheiten zu technischen Daten und Verdrahtung finden Sie in Anhang D.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_general_aio
+4.10 Konfiguration der analogen Universal-E/A
+
+# Konfiguration der analogen Universal-E/A
+
+Für eine hohe Zuverlässigkeit wird Folgendes empfohlen.
+
+- Verwenden Sie den analogen GND, der dem E/A am nächsten liegt.
+- Gerät und Steuerbox verwenden denselben GND. Die analogen E/A sind nicht von der Steuerbox isoliert.
+- Verwenden Sie geschirmte oder verdrillte Kabel. Verbinden Sie den Schirm mit dem GND an der Klemme Power (J12).
+
+| Klemme | Parameter | Min. | Typ | Max. | Einheit |
+| Eingang im Spannungsmodus |
+| AIx - AG | Spannung | 0 | - | 10 | V |
+| AIx - AG | Auflösung | - | 16 | - | Bit |
+| Ausgang im Spannungsmodus |
+| AOx – AG | Spannung | 0 | - | 10 | V |
+| AOx – AG | Auflösung | - | 16 | - | Bit |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_general_aio_items/analog_output
+4.10.1 Analogausgang
+
+# Analogausgang
+
+Mit dem Analogausgang lässt sich die Geschwindigkeit eines Förderbands steuern. Die folgende Abbildung zeigt ein einfaches Beispiel.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_general_aio_items/analog_input
+4.10.2 Analogeingang
+
+# Analogeingang
+
+Der Ausgangswert eines analogen Sensors kann von der Steuerbox als Analogeingang genutzt werden. Die folgende Abbildung zeigt den einfachen Anschluss eines analogen Sensors.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_general_aio_items/lcd_status_display
+4.10.3 LCD-Statusanzeige
+
+# LCD-Statusanzeige
+
+[Abbildung]
+
+1. Anzeigefeld (1): Zeigt Informationen zum Systemstatus an.
+
+- Please Wait: Der Haupt-PC in der Steuerbox startet.
+
+- default: Der Haupt-PC in der Steuerbox ist bereit.
+2. Anzeigefeld (2): Zeigt Informationen zu Betrieb und Status des Roboters an.
+3. Aktionssymbol:
+Zustand gesperrt ( [Abbildung] ) oder
+freigegeben ( [Abbildung] ),
+Wiedergabe ( [Abbildung] ) oder
+Stopp ( [Abbildung] ),
+Kollision ( [Abbildung] ) oder
+sicher ( [Abbildung] )
+
+).
+4. Leistungsaufnahme: Zeigt die gesamte Leistungsaufnahme in Watt (W) an.
+5. Systemversion: Informationen zur Systemversion.

@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/basic_program_and_robot_control
+
+# 프로그램·로봇 기본 제어
+
+## 10.16.1.1 R=Start Program (Once)
+
+Idle 상황: 현재 컨트롤 박스에 로드되어 있는 프로그램을 1회 실행합니다.
+
+일시 정지 상황: 프로그램을 재시작 합니다.
+
+(Rising Edge)
+
+## 10.16.1.2 R=Stop Program
+
+재생 중인 동작 및 프로그램을 정지합니다.
+
+(Rising Edge)
+
+## 10.16.1.3 R=Pause Program
+
+재생 중인 프로그램을 일시 정지합니다.
+
+(Rising Edge)
+
+## 10.16.1.4 R=FreeDriveOn / F=Off
+
+R=직접 교시 모드를 시작합니다.
+
+F=직접 교시 모드를 종료합니다.
+
+## 10.16.1.5 R=Speed 100% / F=0%
+
+R=속도 바를 100% 로 설정합니다.
+
+F=속도 바를 0% 로 설정합니다.
+
+## 10.16.1.6 R=Real mode / F=simulation
+
+R=리얼 로봇 모드로 전환합니다.
+
+F=시뮬레이션 모드로 전환합니다.
+
+## 10.16.1.7 R=Initialize Robot
+
+로봇 팔을 활성화 (서보 온) 및 리얼 로봇 모드 전환합니다.
+
+(Rising Edge)
+
+## 10.16.1.8 H=Temporary Collision off
+
+외부 충돌 감지 기능을 Off 합니다.
+
+(High State)
+
+## 10.16.1.9 H=Auto-Initialize Key
+
+‘자동 활성화 with Key’ 설정의 사용을 위한 Key 포트 입니다.
+
+(High State)
+
+## 10.16.1.10 R=Resume from Out Coll. Stop
+
+외부 충돌 감지로 인한 정지 상태를 해제합니다.
+
+(Rising Edge)

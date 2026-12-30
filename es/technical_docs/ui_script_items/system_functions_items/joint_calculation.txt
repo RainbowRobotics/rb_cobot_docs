@@ -1,0 +1,124 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/joint_calculation
+
+# Cálculo de articulaciones
+
+## 12.5.26 J = joint_add(J, J)
+
+Calcula la suma de los ángulos de dos Joints.
+
+- Entrada:
+
+Dos variables de tipo Joint
+
+J: Joint 1
+
+J: Joint 2
+
+- Devuelve:
+
+J: devuelve el Joint resultante de la suma de dos Joints.
+
+Ejemplo:
+
+```
+joint my_joint1 = {45, 15, 0, 0, 0, 90}
+joint my_joint2 = {0, 45, 45, 15, 0, 0}
+
+joint my_result = joint_add(my_joint1, my_joint2)   # my_result= {45,60,45,15,0,90}
+```
+
+## 12.5.27 J = joint_sub(J, J)
+
+Función que calcula la resta de los ángulos de dos Joints.
+
+- Entrada:
+
+Dos variables de tipo Joint
+
+J: Joint 1
+
+J: Joint 2
+
+- Devuelve:
+
+J: devuelve el Joint resultante de la resta de dos Joints.
+
+Ejemplo:
+
+```
+joint my_joint1 = {45, 15, 0, 0, 0, 90}
+joint my_joint2 = {0, 45, 45, 15, 0, 0}
+
+joint my_result = joint_sub(my_joint1, my_joint2)   # my_result= {45,-30,-45,-15,0,90}
+```
+
+## 12.5.28 J = joint_mid(J, J)
+
+Calcula el Joint intermedio entre los ángulos de dos Joints.
+
+- Entrada:
+
+Dos variables de tipo Joint.
+
+J: Joint 1
+
+J: Joint 2
+
+- Devuelve:
+
+J: devuelve el Joint intermedio entre dos Joints.
+
+Ejemplo:
+
+```
+joint my_joint1 = {45, 15, 0, 15, 0, 90}
+joint my_joint2 = {45, 15, 0, 15, 0, 0}
+
+joint my_result = joint_mid(my_joint1, my_joint2)   # my_result= {45, 15, 0, 15, 0, 45}
+```
+
+## 12.5.29 J = joint_interpolate(J, J, v)
+
+Calcula el Joint interpolado entre los ángulos de dos Joints.
+
+- Entrada:
+
+Se necesitan dos variables de tipo Joint y una variable/número
+
+J: Joint 1
+
+J: Joint 2
+
+v: factor de ponderación de la interpolación (0 ~ 1)
+
+- Devuelve:
+
+J: devuelve el Joint resultante de la interpolación entre dos Joints.
+
+Ejemplo:
+
+```
+joint my_joint1 = {45, 15, 0, 15, 0, 90}
+joint my_joint2 = {45, 15, 0, 15, 0, 0}
+
+joint my_result = joint_interpolate(my_joint1, my_joint2, 0.1)
+# my_result= {45, 15, 0, 15, 0, 81}
+```
+
+## 12.5.30 J = get_joint_info()
+
+Devuelve los ángulos actuales de las articulaciones.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+J: devuelve la información actual de las articulaciones del robot respecto al sistema de coordenadas de las articulaciones. **(unidad: grados)**
+
+Ejemplo:
+
+```
+joint my_result = get_joint_info()  # current robot’s joint angles will be return to ‘my_result’
+```

@@ -1,0 +1,96 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/connection_items/please-wait
+
+# "Please Wait" 화면에서 멈춤
+
+컨트롤 박스 LCD에 "Please Wait"가 계속 표시되고 다음 화면으로 넘어가지 않는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 위쪽 메인 전원 스위치의 불
+
+컨트롤 박스 위쪽 메인 전원 스위치에 불이 들어와 있는지 봅니다.
+
+### 불이 꺼져 있는 경우
+
+내부 PC가 켜지지 않은 상태일 수 있습니다.
+
+1. 위쪽 메인 전원 스위치를 눌러 켭니다. 아래쪽 전원을 켠 뒤 이 스위치를 따로 눌러야 하는 제품이 있습니다.
+
+[그림: 위쪽 메인 전원 스위치. LCD가 "Please Wait"에서 "default"로 바뀌면 부팅이 끝난 것입니다.]
+
+2. LCD가 "default"나 작업 파일 이름으로 바뀔 때까지 기다립니다.
+
+### 불이 들어와 있는 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 부팅 시간
+
+10분 정도 기다리며 LCD가 "default"나 작업 파일 이름으로 바뀌는지 봅니다.
+
+전원을 켜면 내부 PC가 부팅되는 동안 LCD에 "Please Wait"가 표시되고, 준비가 끝나면 "default"나 작업 파일 이름으로 바뀝니다. 몇 분 정도 걸릴 수 있습니다.
+
+### 시간이 걸리지만 바뀌는 경우
+
+부팅은 되지만 시간이 오래 걸립니다.
+
+1. 그대로 사용할 수 있습니다.
+2. 전보다 눈에 띄게 느려졌다면 내부 배터리나 저장 장치 점검이 필요할 수 있습니다.
+
+### 계속 "Please Wait"인 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. USB와 LAN 케이블을 뺀 상태의 부팅
+
+USB와 LAN 케이블을 모두 빼고 다시 켰을 때 부팅되는지 봅니다.
+
+[전원을 끄고](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down) 케이블을 뺀 뒤 잠시 기다렸다가 다시 켜서 확인해 주세요.
+
+### 부팅되는 경우
+
+연결한 주변 장치나 케이블의 영향일 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+2. 케이블을 하나만 연결하고 다시 켭니다.
+3. 같은 방법으로 하나씩 늘려 가며 문제가 되는 장치나 케이블을 찾아 뺍니다.
+
+### 그대로인 경우
+
+[모니터로 부팅 화면 확인](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/connection_items/boot-monitor) 항목을 확인합니다. 모니터가 없으면 확인 4로 넘어갑니다.
+
+## 확인 4. 증상이 나타나기 직전의 상황
+
+증상이 나타나기 직전에 있었던 일에 맞는 조치를 진행합니다.
+
+### 오래 꺼 두었거나 정전이 있었던 경우
+
+내부 PC의 설정 저장용 배터리가 방전됐을 수 있습니다.
+
+주의
+
+구형 컨트롤 박스(CB02, CB03)에서 발생할 수 있는 증상입니다.
+
+1. 컨트롤 박스의 USB 포트에 키보드를 연결합니다.
+2. F1 키를 누르고 LCD 화면이 바뀌는지 확인합니다.
+3. LCD 화면이 바뀌지 않으면 F10 키를 눌러 저장하고 나갑니다. 다른 설정은 바꾸지 마세요.
+4. LCD가 "default"나 작업 파일 이름으로 바뀌는지 확인합니다.
+5. 부팅된 뒤에도 전원을 켤 때마다 같은 증상이 발생할 수 있습니다. 내부 배터리 교체가 필요하면 구매하신 대리점에 AS를 접수해 주세요.
+
+### 소프트웨어를 업데이트한 경우
+
+업데이트가 정상으로 끝나지 않았을 수 있습니다.
+
+전원을 반복해서 켜고 끄지 말아 주세요. 업데이트한 버전을 함께 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+### 특별한 일이 없었던 경우
+
+내부 저장 장치, 보드, 통신 케이블 점검이 필요합니다.
+
+LCD 사진과 함께 스위치 램프, 팬 소리가 어땠는지 알려 주세요. 로봇 팔과 컨트롤 박스의 시리얼 번호도 함께 적어 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#no-boot-q2)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

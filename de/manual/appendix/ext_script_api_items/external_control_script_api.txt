@@ -1,0 +1,122 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api_items/external_control_script_api
+
+# Skript-API für die externe Steuerung
+
+Die in diesem Dokument beschriebenen Skripte ähneln den Skripten im Arbeitsdokument „.wsl“, das mit dem Tablet erstellt wird. Es handelt sich jedoch um eigene Skripte für die externe Steuerung.
+
+Arbeitsdokumente enthalten Anweisungen zur Ablaufsteuerung wie „repeat“, „if-else“ und „break“. Der Abschluss einer Anweisung führt daher nicht direkt zur Aktion; auch die übergeordnete Anweisung muss abgeschlossen sein.
+
+Angenommen, innerhalb der Befehlsfunktion Move befinden sich Point-Funktionen.
+
+1 :
+
+```
+move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+    point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+}
+```
+
+2 :
+
+```
+move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+```
+
+1 und 2 unterscheiden sich darin, ob am Ende ein „}“ steht.
+
+In beiden Fällen ist die point-Anweisung abgeschlossen. Anders als bei 1 ist bei 2 jedoch die übergeordnete move-Anweisung nicht abgeschlossen. Diese Syntax kann daher nicht ausgeführt werden und der Parser wartet auf den Abschluss der Anweisung.
+
+3 :
+
+```
+folder( ) {
+    move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+    }
+```
+
+Nach derselben Logik wird auch hier nichts ausgeführt, da der Parser auf den Abschluss der folder-Anweisung wartet.
+
+Für die externe Steuerung ist dieses Verfahren jedoch nicht geeignet.
+Der Benutzer erwartet, dass der Befehl beim Senden über die externe Steuerung sofort ausgewertet wird und der Roboter reagiert.
+Es werden nicht wie in Beispiel 3 mehrere Befehle gesendet, um mehrere Textzeilen zu vervollständigen.
+
+Bei der externen Steuerung muss daher jeder Befehl einzeln als Zeichenkette gesendet werden.
+
+Die externe Steuerung kann nicht auf Funktionen zur Ablaufsteuerung zugreifen.
+
+Befehle des Arbeitsdokuments wie „repeat“, „if-else“, „break“ oder „wait“ stehen extern nicht zur Verfügung und müssen in der externen Steuerung durch eine gleichwertige Struktur und Logik ersetzt werden.
+
+Zunächst werden die Skripte für Initialisierung, Beenden und Wechsel des Betriebsmodus erklärt.
+
+1.  mc :
+
+| Skript | mc jall init |
+| Beschr. | Dieser Befehl startet die Initialisierung |
+| Beispiel | “mc jall init” |
+
+2.  shutdown :
+
+| Skript | shutdown |
+| Beschr. | Dieser Befehl beendet den Roboterbetrieb und schaltet die Stromversorgung aus. |
+| Beispiel | “shutdown” |
+
+3.  pgmode :
+
+| Skript | pgmode mode_type |
+| Beschr. | Dieser Befehl wechselt zwischen den Modi Real und Simulation. / Der Betriebsmodus wird mit mode_type gewählt. / Es gibt zwei Betriebsmodi: 'real' und 'simulation'. / Im Modus 'real' bewegt sich der Roboter bei einem Bewegungsbefehl tatsächlich. / Im Modus 'simulation' wird bei einem Bewegungsbefehl / nur die interne Referenz geändert. Der Roboter bewegt sich nicht. / Bei der ersten Initialisierung des Roboters ist der Modus 'simulation' voreingestellt. |
+| Beispiel | “pgmode real” / “pgmode simulation” |
+
+Zuletzt wird das Skript task erklärt.
+
+## 1. task
+
+| Skript | task load work_file_name |
+| Beschr. | Dieser Befehl lädt eine zuvor erstellte Arbeitsdatei. / Als work_file_name wird der Name der '.wsl'-Datei verwendet. / Die Erweiterung '.wsl' wird dabei weggelassen. / Es werden nur der relative Pfad und der Dateiname eingegeben. / Diese Datei ist keine Datei auf dem Pendant, / sondern eine Datei, die mindestens einmal über das Pendant in die Steuerbox geladen oder dort gespeichert wurde. / Daher kann die Datei auch ohne angeschlossenes Pendant geladen werden. |
+| Beispiel | “task load test_file” |
+
+| Skript | task play option |
+| Beschr. | Dieser Befehl führt die geladene Arbeitsdatei aus. / Als option wird nichts oder „once“ eingegeben. / Bleibt option leer, wird die Arbeitsdatei bis zur eingestellten Anzahl der Wiederholungen ausgeführt. / Bei „once“ wird die Arbeitsdatei einmal ausgeführt. |
+| Beispiel | “task play” / “task play once” |
+
+| Skript | task repeat num |
+| Beschr. | Dieser Befehl legt die Anzahl der Wiederholungen der Arbeitsdatei fest. / Als num wird die Anzahl der Wiederholungen als ganze Zahl eingegeben. / Mit -1 wird die Arbeitsdatei unbegrenzt wiederholt. / Die mit diesem Befehl eingestellte Anzahl gilt bis zum Ausschalten. / Nach einem Neustart des Roboters gilt der im Pendant eingestellte Wert. |
+| Beispiel | “task repeat 5” / “task repeat -1” |
+
+| Skript | task pause |
+| Beschr. | Dieser Befehl pausiert den laufenden Roboterbetrieb. / Er kann für alle Bewegungen durch externe Steuerbefehle und für mit „task play“ gestartete Arbeitsdateien verwendet werden. / Aus dem pausierten Zustand kann der Betrieb mit dem Befehl „task resume_a“ fortgesetzt werden. / Ein pausierter Roboter gilt nicht als beendet. / Andere Betriebsbefehle der externen Steuerung werden daher ignoriert. |
+| Beispiel | “task pause” |
+
+| Skript | task stop |
+| Beschr. | Dieser Befehl stoppt den laufenden Roboterbetrieb. / Er kann für alle Bewegungen durch externe Steuerbefehle und für mit „task play“ gestartete Arbeitsdateien verwendet werden. / Ein gestoppter Betrieb kann mit „task resume_a“ nicht fortgesetzt werden. / Der Betrieb ist vollständig beendet. / Bewegt sich der Roboter beim Stoppbefehl schnell, kann er abrupt anhalten. / Es wird empfohlen, „task stop“ nach „task pause“ auszuführen. |
+| Beispiel | “task pause” |
+
+| Skript | task resume_a |
+| Beschr. | Dieser Befehl setzt den Roboterbetrieb fort, der durch den Befehl „task pause“ oder durch einen Alarm- oder Debug-Befehl in der Arbeitsdatei pausiert wurde. |
+| Beispiel | “task resume_a” |
+
+| Skript | task resume_b |
+| Beschr. | Dieser Befehl setzt den Roboterbetrieb fort, der wegen einer erkannten externen Kollision pausiert wurde. |
+| Beispiel | “task resume_b” |
+
+Für die externe Steuerung muss der externe Computer mit der Steuerbox verbunden sein.
+
+Die Verbindung erfolgt über TCP/IP-Kommunikation. Die zugehörige IP-Adresse kann im Pendant eingestellt werden und wird auf dem LCD-Panel der Steuerbox angezeigt.
+
+Für die externe Steuerung sind die Ports 5000 und 5001 geöffnet.
+
+Port 5000 empfängt Befehle. Über Port 5001 werden Daten zum Roboterstatus angefordert und gesendet.
+
+Der Einfachheit halber heißt Port 5000 Befehlsport und Port 5001 Datenport.
+
+Die oben beschriebenen Skriptbefehle werden an den Befehlsport gesendet.
+
+Der Befehlsport filtert den ersten Befehl. Beginnt er nicht mit einem der oben beschriebenen Skriptbefehle wie „mc“ oder „pgmode“, lautet die Antwort „The command is not allowed.“ Wird ein gültiger Befehl im richtigen Format an den Parser übergeben, lautet die Antwort „The command was executed.“
+
+Weitere Skriptbefehle finden Sie unter Technische Dokumente > RB/Ui Script.
+
+Wird der Befehl „reqdata“ an den Datenport gesendet, werden über den Datenport Informationen zum aktuellen Roboterstatus zurückgegeben. Einzelheiten finden Sie unter Technische Dokumente > Datenstruktur von reqdata.

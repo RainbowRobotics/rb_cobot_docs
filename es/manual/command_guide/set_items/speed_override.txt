@@ -1,0 +1,92 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_override
+
+# Ajuste global de la velocidad (Speed Override)
+
+[Figura]
+
+Función que modifica a la vez los valores de velocidad configurados en los puntos de las funciones de movimiento durante la enseñanza.
+
+Admite valores de entre 0~2.0, y puede introducirse un valor guardado en una variable. A continuación se muestra un ejemplo.
+
+[Figura]
+
+En el ejemplo anterior, delante de Move J se ha insertado Set-Speed-Override 1.5.
+
+Por ello, Move J se ejecuta como si se hubiera configurado una velocidad 1.5 veces mayor.
+
+Entre Move J y Move L se ha utilizado Set-Speed-Override 0.70. Por ello, Move L se ejecuta como si se hubiera configurado una velocidad de 0.70 veces la original.
+
+## 1. Descripción detallada
+
+### 1.1 Significado de los valores de velocidad y aceleración
+
+La velocidad y la aceleración configuradas en cada [Point] de Move son porcentajes de la velocidad máxima/aceleración máxima del robot.
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+Si la velocidad/aceleración se configura en 40%/10%, como en la figura anterior, significa que se configuran una **velocidad del 40% y una aceleración del 10%** respecto a los valores máximos del robot.
+
+En la parte inferior de la UI se encuentra la Speed-control Bar, como se muestra en la figura, llamada de forma abreviada Speed-Bar.
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+La Speed-Bar gestiona el porcentaje de velocidad de todos los movimientos y de la ejecución.
+
+Es un porcentaje que multiplica la velocidad de movimiento configurada en el programa.
+
+El siguiente ejemplo muestra la relación entre la velocidad configurada en [Point] y el valor de la Speed-Bar, así como el resultado.
+
+En las dos situaciones siguientes, la velocidad de [Point] está configurada en 73% y la aceleración en 10%.
+
+La velocidad final depende de la posición de la Speed-Bar. Aquí se muestran como ejemplo dos casos: 50% y 100%.
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Factores de velocidad y aceleración (Override)
+
+Con <Speed-Override> y <Acceleration-Override>, funciones subordinadas de [Set], el usuario puede configurar a la vez los factores de velocidad y aceleración de un tramo del programa.
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+### 1.3 Velocidad y aceleración fijas (Fixed Vel/Acc)
+
+El usuario puede aplicar de forma global (forzada) la velocidad/aceleración que desee, con independencia de los valores configurados en cada [Point]. En este caso, los valores no se introducen en porcentaje (%), sino en unidades físicas (Physical Unit).
+
+Los valores de velocidad/aceleración especificados con esta función se aplican de forma forzada, sin tener en cuenta los porcentajes configurados en cada [Point].
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+Los valores iniciales de 'Speed' y 'Acc.' están configurados en 45% y 30%, respectivamente. En cada paso, el valor de la Speed-Bar puede cambiarse a 10%, 50%, etc. Sin embargo, como la velocidad de las articulaciones se ha configurado por separado, el cambio de la Speed-Bar no le afecta. Esta opción permite controlar la velocidad/aceleración de las articulaciones mediante valores numéricos concretos. Es decir, la velocidad y la aceleración articulares/lineales son independientes de la Speed-Bar, que se aplica en la última fase del programa.
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+### 1.4 Control de la barra de velocidad (Speed Bar Control)
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+El usuario puede controlar la Speed-Bar de la UI haciendo clic directamente en ella. También puede controlarse con <Speed Bar Control>, función subordinada de [Set].
+
+[Figura: Ajuste global de la velocidad (Speed Override)]
+
+Ejemplo 1006
+
+## 2. Paso a paso: comparar velocidades cambiando el valor de la Speed-Bar
+
+Compruebe cómo varía la velocidad final al ejecutar el mismo programa cambiando solo el valor de la Speed-Bar.
+
+[Figura: Vídeo 1 sobre el significado de la velocidad/aceleración en [Point]]
+
+[Figura: Vídeo 2 sobre el significado de la velocidad/aceleración en [Point]]
+
+En ambos vídeos, la velocidad configurada en [Point] es la misma, pero la velocidad final calculada varía según el valor de la Speed-Bar.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).

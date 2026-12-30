@@ -1,0 +1,17 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/config_general_aio
+
+# General Purpose Analog I/O Configuration
+
+The following methods are recommended for high reliability.
+
+- Use analog GND closest to I/O.
+- Equipment and control box use the same GND. Analog I/O is not isolated from the robot control box.
+- Use shielded or twisted-pair cable. Connect to the GND shield on the Power (J12) terminal.
+
+| Terminal | Parameter | Min | Type | Max | Unit |
+| Voltage mode Input |
+| AIx - AG | Voltage | 0 | - | 10 | V |
+| AIx - AG | Resolution | - | 16 | - | Bit |
+| Voltage mode Output |
+| AOx – AG | Voltage | 0 | - | 10 | V |
+| AOx – AG | Resolution | - | 16 | - | Bit |

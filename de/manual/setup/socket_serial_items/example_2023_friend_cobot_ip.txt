@@ -1,0 +1,59 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/socket_serial_items/example_2023_friend_cobot_ip
+
+# Beispiel 2023. Friend Cobot IP
+
+**Verwendete Funktionen:** Set-up › Socket/Serial › Friend Cobot IP
+
+Beispiel 2023
+
+## 1. Schritt für Schritt: Daten zwischen zwei Steuerboxen gemeinsam nutzen
+
+Verbinden Sie zwei Steuerboxen direkt mit einem Kabel und lesen Sie auf der einen Seite einen auf der anderen Seite geänderten Wert.
+
+### 1.1 Steuerboxen verbinden
+
+Verbinden Sie die beiden Steuerboxen direkt mit einem LAN-Kabel (LAN – LAN).
+
+[Abbildung: Mit einem Kabel verbundene LAN-Anschlüsse der beiden Steuerboxen]
+
+### 1.2 IP-Adressen einstellen
+
+**Set-up → Socket/Serial → General**
+
+Stellen Sie für die Socket-Kommunikation beide Steuerboxen auf denselben IP-Bereich ein.
+
+[Abbildung: IP-Adresseinstellungen der Steuerboxen Client (links) und Server (rechts)]
+
+**Set-up → Socket/Serial → Advanced**
+
+Geben Sie im Element **Friend Cobot IP** der **Client**-Steuerbox die **IP-Adresse** der **Server**-Steuerbox ein.
+
+[Abbildung: Einstellungen für Friend Cobot Link an den Steuerboxen Client (links) und Server (rechts)]
+
+### 1.3 Client-Wert auf dem Server lesen
+
+[Abbildung: Programme, in denen der Client (links) RB_1_DATA_8 erhöht und der Server (rechts) den Wert prüft]
+
+**RB_1_DATA_**(0~9) sind Variablen zum Speichern der Daten der **Client**-Seite.
+
+In diesem Beispiel werden die Daten der **Client**-Steuerbox in der Variablen **RB_1_DATA**_8 gespeichert und die als **Server** arbeitende Steuerbox liest den Wert.
+
+Bsp.: Erhöht die Client-Steuerbox den Wert von RB_1_DATA_8 jeweils um 10, kann der erhöhte Wert auf der Server-Steuerbox geprüft werden.
+
+[Abbildung: Video]
+
+### 1.4 Server-Wert auf dem Client lesen
+
+[Abbildung: Programme, in denen der Client (links) den Wert prüft und der Server (rechts) RB_0_DATA_9 erhöht]
+
+**RB_0_DATA_**(0~9) sind Variablen zum Speichern der Daten der **Server**-Seite.
+
+In diesem Beispiel werden die Daten der **Server**-Steuerbox in der Variablen **RB_0_DATA**_9 gespeichert und die als **Client** arbeitende Steuerbox liest den Wert.
+
+Bsp.: Erhöht die Server-Steuerbox den Wert von RB_0_DATA_9 jeweils um 100, kann der erhöhte Wert auf der Client-Steuerbox geprüft werden.
+
+[Abbildung: Video]
+
+Linkes Video: RB-Steuerbox **Client** / rechtes Video: RB-Steuerbox **Server** (auf dem Server wird jeweils 100 addiert und an den Client gesendet)
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_friend_cobot_ip).

@@ -1,0 +1,280 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/pb_itpl_and_pro_moves
+
+# PB-, ITPL- und PRO-Bewegungen
+
+## 12.7.7 move_pb_clear()
+
+Initialisiert (löscht) die in Move PB verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_pb_clear()   # Initialisiert (löscht) die in Move PB verwendete Punktliste.
+```
+
+## 12.7.8 move_pb_add(P, v, v, v)
+
+Diese Funktion fügt die in Move PB verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Überschleifoption
+
+- 0 = Überschleifen nach Verhältnis.
+- 1 = Überschleifen nach Abstand.
+
+v: Überschleifwert (0 ~ 1 / Abstand (mm))
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# „my_point1“ mit Geschwindigkeit=50mm + 50% Überschleifoption zur Move-PB-Liste hinzufügen
+move_pb_add(my_point1, 50, 0, 0.5)
+
+# „my_point2“ mit Geschwindigkeit=100mm + 50mm Überschleifoption zur Move-PB-Liste hinzufügen
+move_pb_add(my_point2, 100, 1, 50)
+```
+
+## 12.7.9 move_pb_run(v, v, v=1)
+
+Diese Funktion führt Move PB mit den über move_pb_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐 )
+
+v: Orientierungsoption
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_pb_clear()                     # Move-PB-Liste löschen.
+move_pb_add(my_point1, 50, 0, 0.5)  # den gewünschten Punkt zur Liste hinzufügen (my_point1)
+move_pb_add(my_point2, 100, 1, 50)  # den gewünschten Punkt zur Liste hinzufügen (my_point2)
+
+move_pb_run(200, 1)                 # Bewegt sich mit den zuvor eingestellten Überschleifoptionen zu my_point2.
+                                    # Der Rotationswert bleibt dabei gleich wie an der Startposition.
+```
+
+## 12.7.10 move_itpl_clear()
+
+Initialisiert (löscht) die in Move ITPL verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+move_itpl_clear()   # Initialisiert (löscht) die in Move ITPL verwendete Punktliste.
+```
+
+## 12.7.11 move_itpl_add(P, v)
+
+Diese Funktion fügt die in Move ITPL verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose.
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# „my_point1“ mit Geschwindigkeit=50mm zur Move-ITPL-Liste hinzufügen
+move_itpl_add(my_point1, 50)
+
+# „my_point2“ mit Geschwindigkeit=100mm zur Move-ITPL-Liste hinzufügen
+move_itpl_add(my_point2, 100)
+```
+
+## 12.7.12 move_itpl_run(v, v, v=1)
+
+Diese Funktion führt Move ITPL mit den über move_itpl_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Beschleunigung
+
+v: Orientierungs-/Bewegungsoption
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+- 2 = Reserviert (N/A)
+- 3 = Smooth (ähnlich wie Intended, aber mit gleichmäßiger Änderung der Rotation)
+- 4 = Reserviert (N/A)
+- 5 = CA-Intended (CA-Modus Intended)
+- 6 = CA-Constant (CA-Modus Constant)
+- 7 = Reserviert (N/A)
+- 8 = CA-Smooth (CA-Modus Smooth)
+
+    CA: Combined-Arc-Modus
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+move_itpl_clear()               # Move-ITPL-Liste löschen
+
+move_itpl_add(my_point1, 50)    # „my_point1“ mit Geschwindigkeit = 50mm/s zur Move-ITPL-Liste hinzufügen
+move_itpl_add(my_point2, 100)   # „my_point2“ mit Geschwindigkeit = 100mm/s zur Move-ITPL-Liste hinzufügen
+
+move_itpl_run(200, 1)           # Bewegt sich mit einer Bewegung vom Typ move_itpl zu „my_point2“.
+                                # Dabei wird der vom Benutzer geteachte Rotationswert verwendet.
+```
+
+## 12.7.13 move_pro_clear()
+
+Initialisiert (löscht) die in Move Pro verwendete Punktliste.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+# Initialisiert (löscht) die in Move Pro verwendete Punktliste.
+move_pro_clear()
+```
+
+## 12.7.14 move_pro_add(P, v, v, v)
+
+Diese Funktion fügt die in Move Pro verwendeten Punkte zur Liste hinzu.
+
+- Eingabe:
+
+P: Ziel-TCP-Pose
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Punkttyp
+
+- 0 = Linear
+- 1 = Corner (Kreis)
+- 2 = Blend(dist)
+- 3 = Blend (%)
+
+v: Überschleifwert (für Typ 2 und 3)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# „my_point1“ mit Geschwindigkeit=50mm als Linear-Wegpunkt zur Move-Pro-Liste hinzufügen
+move_pro_add(my_point1, 50, 0, 0)
+
+# „my_point2“ mit Geschwindigkeit=100mm als Circular-(Corner-)Wegpunkt zur Move-Pro-Liste hinzufügen
+move_pro_add(my_point2, 100, 1, 0)
+```
+
+## 12.7.15 move_pro_run(v, v, v=1)
+
+Diese Funktion führt Move Pro mit den über move_pro_add hinzugefügten Punkten aus.
+
+- Eingabe:
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐 )
+
+v: Orientierungsoption
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+
+v: Warte-Flag (Standard: 1)
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,200,0,0,0,0}
+point my_point2 = {150,0,50,0,0,0}
+
+# Move-Pro-Liste löschen.
+move_pro_clear()
+
+# den gewünschten Punkt zur Liste hinzufügen (my_point1) - Linear
+move_pro_add(my_point1, 50, 0, 0)
+
+# den gewünschten Punkt zur Liste hinzufügen (my_point2) - Circular (Corner)
+move_pro_add(my_point2, 100, 1, 0)
+
+# den gewünschten Punkt zur Liste hinzufügen - Linear
+move_pro_add(pnt[150, 0, 400,0,0,0], 100, 0, 0)
+
+move_pro_run(200, 0)
+```

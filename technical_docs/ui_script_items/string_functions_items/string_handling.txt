@@ -1,0 +1,160 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/string_functions_items/string_handling
+
+# String Handling
+
+## 12.3.1 v = str_empty(s)
+
+This function returns the presence or absence of data in a string.
+
+- Input :
+
+Single string type variable or constant string.
+
+s: string type variable or constant string
+
+- Return :
+
+v : return single number 0 or 1 **(if string is empty 1, if it is not empty 0)**
+
+Example :
+
+```
+string my_str1 = “rainbow”
+string my_str2
+
+var my_result1 = str_empty(my_str1)    # my_result1= 0
+var my_result2 = str_empty(my_str2)    # my_result2= 1
+```
+
+## 12.3.2 v = str_find(s, s)
+
+A function that returns the index of a string's position within another string.
+
+- Input :
+
+Two string type variables or constant strings.
+
+s: reference string
+
+s: string to find (target)
+
+- Return :
+
+v: Returns a single number corresponding to the index.
+
+: If it does not exist, it returns -1.
+
+Example :
+
+```
+string my_str1 = “rainbow_robotics”
+string my_str2 = “robotics”
+
+var my_result = str_find(my_str1, my_str2)  # my_result= 8
+```
+
+## 12.3.3 v = str_len(s)
+
+A function that returns the length of a string.
+
+- Input :
+
+Single string type variable or constant string.
+
+s: string type variable or constant string
+
+- Return :
+
+v: return single number (length of the string)
+
+Example :
+
+```
+string my_str = “rainbow_robotics”
+var my_result = str_len(my_str)    # my_result= 16
+```
+
+## 12.3.4 s = str_sub(s, v, v)
+
+A function that truncates a string and returns part of it.
+
+- Input :
+
+Single string type variable or constant string, and two variable types.
+
+s: reference string
+
+v: starting index for truncation (variable type or number)
+
+v: length for truncation (variable type or number)
+
+- Return :
+
+s: return truncated string
+
+Example :
+
+```
+string my_str = “rainbow_robotics”
+string my_result = str_sub(my_str, 3, 7)    # my_result= “nbow_ro”
+```
+
+## 12.3.5 s = str_cat(s, s)
+
+A function that concatenates strings together.
+
+- Input :
+
+Two string type variables or constant strings.
+
+s: First string
+
+s: Second string
+
+- Return :
+
+s: return added string
+
+Example :
+
+```
+string my_str1 = “hi”
+string my_str2 = “rainbow”
+
+string my_res = str_cat(my_str1, my_str2)     # my_res= “hirainbow”
+string my_res2 = my_str1 + my_str2            # ’+’ operator returns same result
+string my_res3 = “My name” + “ is “ + “RB!”   # my_res3= “My name is RB!”
+```
+
+## 12.3.6 v = str_cmp(s, s)
+
+A function that compares strings with each other.
+
+- Input :
+
+Two string type variables or constant strings.
+
+s: single string for reference
+
+s: single string for comparing target
+
+- Return :
+
+v: Returns 0 if the strings are equal, or a single non-zero number if they are different.
+
+If the strings are not equal, compares the first unequal character and returns a single number with a value greater
+than zero if the base string is greater than the comparison string and less than zero if the string is less than.
+
+Example :
+
+```
+string my_str1 = “hello”
+string my_str2 = “hello”
+string my_str3 = “hgello”
+string my_str4 = “Hello”
+
+var my_result1 = str_cmp(my_str1, my_str2)  # my_result1= 0
+var my_result2 = str_cmp(my_str2, my_str3)  # my_result2= -2  … compare e(101) and g(103)
+var my_result3 = str_cmp(my_str3, my_str2)  # my_result3= 2   … compare g(103) and e(101)
+var my_result4 = str_cmp(my_str1, my_str4)  # my_result4= 32  … compare h(104) and (72)
+```

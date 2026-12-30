@@ -1,0 +1,994 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/welding_items/weaving2_function
+8.10.5 Función Weaving2 (oscilación 2)
+
+# Función Weaving2 (oscilación 2)
+
+[Figura]
+
+[Figura]
+
+La diferencia entre Weaving y Weaving2 es que Weaving toma como referencia las superficies que se van a soldar, configuradas como set point, mientras que Weaving2 oscila respecto al frame del TCP.
+
+## 1. Descripción detallada
+
+### 1.1 Diferencia entre Weaving y Weaving2
+
+Weaving y Weaving2 se diferencian en la referencia con la que se genera la trayectoria de oscilación.
+
+- **Weaving** genera la trayectoria de oscilación tomando como puntos de referencia (Set Point) las superficies de la pieza que se va a soldar.
+- **Weaving2** genera la trayectoria de oscilación respecto al sistema de coordenadas del TCP.
+
+Por ello, antes de utilizar Weaving2 debe configurarse correctamente el TCP.
+
+### 1.2 Anchura y velocidad de oscilación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **Trapezoidal**: genera una trayectoria de oscilación trapezoidal. (Es la más utilizada para obtener la forma habitual del cordón de soldadura.)
+- **L1(mm)**: amplitud hacia arriba respecto a la línea central de la oscilación. Cuanto mayor es el valor, mayor es la anchura de oscilación.
+- **L2(mm)**: amplitud hacia abajo respecto a la línea central de la oscilación. Cuanto mayor es el valor, mayor es la anchura de oscilación.
+Si L1 y L2 son distintos, se genera una oscilación asimétrica.
+- **Vel 1(mm/s)**: velocidad en el tramo ascendente. Cuanto mayor es el valor, mayor es la frecuencia de oscilación.
+- **Vel 2(mm/s)**: velocidad en el tramo descendente. Cuanto mayor es el valor, mayor es la frecuencia de oscilación.
+Si Vel1 y Vel2 son distintos, se genera una oscilación asimétrica.
+
+### 1.3 Tiempos de oscilación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **△T1(sec)**: tiempo de permanencia en la parte superior. (Tiempo que la antorcha permanece arriba.)
+- **△T2(sec)**: tiempo de transición de la parte superior a la inferior.
+- **△T3(sec)**: tiempo de permanencia en la parte inferior.
+- **△T4(sec)**: tiempo de transición de la parte inferior a la superior.
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+Si se introduce un valor negativo en ΔT1 ~ ΔT4, en ese tramo no se realiza el avance y el robot permanece parado durante el tiempo especificado.
+
+### 1.4 Tamaño y forma de la oscilación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **Scale**: factor de escala de toda la oscilación.
+100 = tamaño original / 50 = mitad del tamaño / 200 = 2 veces el tamaño
+- **Offset(mm)**: desplaza la propia línea central de la oscilación. Se utiliza para ajustar con precisión la posición del cordón de soldadura. (No puede superar la amplitud máxima (L1, L2).)
+- **Bending**: configura la trayectoria de oscilación para que se curve hacia el interior de la superficie de soldadura.
+- **Swing**: gira el ángulo de oscilación de la antorcha.
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+### 1.5 Ejes y ángulos
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **Torch Axis**: especifica el eje del TCP que se utiliza como dirección de la antorcha.
+- **Weaving Axis**: eje en el que se produce realmente la oscilación.
+- **Tilt(deg)**: añade un ángulo de inclinación respecto al eje de la antorcha.
+- **Rotation(deg)**: ángulo de rotación respecto a la dirección de avance.
+- **Distortion(deg)**: tuerce el eje de oscilación para generar una oscilación asimétrica.
+
+### 1.6 Plano de oscilación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- **Weaving Plane**
+- Real time TCP based: genera el plano de oscilación a partir de la orientación actual del TCP. Se utiliza principalmente cuando la oscilación debe realizarse respecto a la dirección de la antorcha.
+- Trajectory based: genera el plano a partir de la trayectoria del robot. Se utiliza principalmente cuando debe mantenerse una anchura de oscilación constante en trayectorias rectas o curvas.
+- **Drag Rate(%)**: corrige la distorsión de la trayectoria de oscilación debida a la velocidad del robot en la dirección de avance.
+- User Euler Ang: los Euler Angled introducidos se convierten internamente en una Rotation Matrix y se utilizan para calcular el plano de oscilación.
+Si se utiliza esta función, Tilt, Rotation y Distortion deben ser 0.
+
+Ejemplo 5014
+
+## 2. Paso a paso: ajustar el TCP y crear una trayectoria de soldadura con Weaving2
+
+**Funciones utilizadas:** Make › Setting › Auto TCP, Cambio de orientación del TCP, Weaving2
+
+Como se ha explicado, Weaving2 se mueve respecto al sistema de coordenadas del TCP. Por ello, primero se ajusta el TCP y después se crea el programa.
+
+### 2.1 Orden de configuración del TCP
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+1. Configure la posición del TCP respecto al extremo de la antorcha.
+2. Configure la orientación (Orientation) del TCP en la misma dirección que el sistema de coordenadas Base.
+
+PRECAUCIÓN
+
+Si la posición o la orientación del TCP no se configuran correctamente, puede generarse una trayectoria de oscilación en una dirección distinta de la deseada.
+
+### 2.2 Configuración de la posición del TCP
+
+1. Seleccione [Setting] → [Auto TCP], a la derecha de la pantalla [Make].
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+2. Fije un objeto puntiagudo que sirva de punto de referencia del TCP, de modo que no se mueva.
+3. Mueva el robot, toque el mismo punto 4 veces en total con posturas distintas y obtenga cada postura.
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+4. Una vez medidos los 4 puntos, la posición del Auto TCP se calcula y se aplica automáticamente.
+
+### 2.3 Configuración de la orientación del TCP
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+Antes de modificar la orientación del TCP, alinee el TCP de modo que la dirección de la antorcha coincida con el eje Z del sistema de coordenadas Base.
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+La parte derecha de la figura anterior muestra un ejemplo en el que la orientación del sistema de coordenadas del TCP es la misma que la del sistema de coordenadas Base.
+
+### 2.4 Creación del programa
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+- Antes de ejecutar la función de soldadura, reduzca suficientemente la velocidad del robot. (Parte izquierda de la figura anterior)
+- La parte derecha de la figura anterior muestra valores de ejemplo de los parámetros de Weaving2.
+
+### 2.5 Ejecución y comprobación
+
+[Figura: Función Weaving2 (oscilación 2)]
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/weaving2).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables
+8.11 Variables del sistema
+
+# Variables del sistema v220801
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/global_variables_modbus_and_timer
+8.11.1~8.11.7 Variables globales, Modbus y temporizador
+
+# Variables globales, Modbus y temporizador
+
+## 8.11.1 GLOB_PIN_0 ~ GLOB_PIN_39
+
+Variables que guardan la posición y la orientación (posición y rotación) de los Points globales guardados en el sistema.
+
+(Tipo: Point)
+
+## 8.11.2 GLOB_PIN_0_J ~ GLOB_PIN_39_J
+
+Variables que guardan los ángulos de las articulaciones de los Points globales guardados en el sistema (unidad: grados).
+
+(Tipo: Joint)
+
+## 8.11.3 _ROM_0~9
+
+Datos no volátiles guardados en el sistema: los valores se conservan aunque termine el programa o se apague la caja de control.
+
+## 8.11.4 _GDATA_0~19 (_GLOBAL_0~19)
+
+Variables globales predeterminadas del sistema que pueden utilizarse en todos los programas.
+
+_GDATA_0~19y _GLOBAL_0~19 son las mismas variables, guardadas en la misma área.
+
+## 8.11.5 SD_MOD_USER_0~127 (SD_MOD_ADDR_128~255)
+
+Área disponible para el usuario cuando el robot actúa como servidor ModbusTCP.
+
+Esta variable pertenece al área Word (16 bits) y puede representar valores de hasta 65,536 (216).
+
+SD_MOD_USER_0~127 y SD_MOD_ADDR_128~255 son las mismas variables, guardadas en la misma área.
+
+Por ejemplo, el valor de la dirección 128 corresponde a SD_MOD_USER_0 o SD_MOD_ADDR_128.
+
+## 8.11.6 SD_MODBUS_CLIENT_NUM
+
+Cuando el robot actúa como servidor ModbusTCP, esta variable indica el número de clientes conectados.
+
+## 8.11.7 SD_TIMER_0~9
+
+Variables que representan el tiempo y permiten controlar hasta 9 temporizadores independientes.
+
+Los temporizadores pueden seleccionarse e inicializarse mediante Set-Timer Setting en la ventana Make.
+
+Durante la ejecución del programa, el tiempo aumenta automáticamente; se utiliza principalmente para funciones de temporización.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/ethernet_ip_eip
+8.11.8~8.11.11 EtherNet/IP (EIP)
+
+# EtherNet/IP (EIP)
+
+## 8.11.8 EIP_INT_R2P_0~19 (EIP_R2P_INT_0~19)
+
+Variables para transmitir datos enteros a un PLC mediante comunicación Ethernet/IP.
+
+EIP_INT_R2P_0~19 y EIP_R2P_INT_0~19 son las mismas variables, guardadas en la misma área.
+
+## 8.11.9 EIP_INT_P2R_0~19 (EIP_P2R_INT_0~19)
+
+Variables para recibir datos enteros de un PLC mediante comunicación Ethernet/IP.
+
+EIP_INT_P2R_0~19 y EIP_P2R_INT_0~19 son las mismas variables, guardadas en la misma área.
+
+## 8.11.10 EIP_REAL_R2P_0~19 (EIP_R2P_REAL_0~19)
+
+Variables para transmitir datos de coma flotante a un PLC mediante comunicación Ethernet/IP.
+
+EIP_REAL_R2P_0~19 y EIP_R2P_REAL_0~19 son las mismas variables, guardadas en la misma área.
+
+## 8.11.11 EIP_REAL_P2R_0~19 (EIP_P2R_REAL_0~19)
+
+Variables para recibir datos de coma flotante de un PLC mediante comunicación Ethernet/IP.
+
+EIP_REAL_P2R_0~19 y EIP_P2R_REAL_0~19 son las mismas variables, guardadas en la misma área.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/joint_tcp_and_external_force_sensor
+8.11.12~8.11.21 Articulaciones, TCP y sensor de fuerza externo
+
+# Articulaciones, TCP y sensor de fuerza externo
+
+## 8.11.12 SD_J#_ANG
+
+SD_J0_ANG
+
+SD_J1_ANG
+
+SD_J2_ANG
+
+SD_J3_ANG
+
+SD_J4_ANG
+
+SD_J5_ANG
+
+Variables que indican los ángulos del encoder de las articulaciones del brazo robótico.
+
+(unidad: grados)
+
+## 8.11.13 SD_J#_CUR
+
+SD_J0_CUR
+
+SD_J1_CUR
+
+SD_J2_CUR
+
+SD_J3_CUR
+
+SD_J4_CUR
+
+SD_J5_CUR
+
+Variables que indican la corriente de las articulaciones del brazo robótico.
+
+(unidad: A)
+
+## 8.11.14 SD_EXT_AXIS_\#
+
+SD_EXT_AXIS_0
+
+SD_EXT_AXIS_1
+
+SD_EXT_AXIS_2
+
+SD_EXT_AXIS_3
+
+SD_EXT_AXIS_4
+
+SD_EXT_AXIS_5
+
+Variables que indican los valores de comando de las articulaciones de los ejes externos.
+
+(unidad: grados)
+
+## 8.11.15 SD_EXJ#_ANG
+
+SD_EXJ0_ANG
+
+SD_EXJ1_ANG
+
+SD_EXJ2_ANG
+
+SD_EXJ3_ANG
+
+SD_EXJ4_ANG
+
+SD_EXJ5_ANG
+
+Variables que indican los ángulos del encoder de las articulaciones de los ejes externos.
+
+(unidad: grados)
+
+## 8.11.16 SD_BEGIN_J\#
+
+SD_BEGIN_J0
+
+SD_BEGIN_J1
+
+SD_BEGIN_J2
+
+SD_BEGIN_J3
+
+SD_BEGIN_J4
+
+SD_BEGIN_J5
+
+Variables que indican los ángulos de las articulaciones configurados en la posición Begin.
+
+(unidad: grados)
+
+## 8.11.17 SD_TCP_X
+
+SD_TCP_X
+
+SD_TCP_Y
+
+SD_TCP_Z
+
+SD_TCP_RX
+
+SD_TCP_RY
+
+SD_TCP_RZ
+
+Variables que indican la posición y la orientación del TCP (Tool Center Point) respecto al sistema de coordenadas de la base (global).
+
+(unidad: mm y grados)
+
+## 8.11.18 SD_TCP_X_REF
+
+SD_TCP_X_REF
+
+SD_TCP_Y_REF
+
+SD_TCP_Z_REF
+
+SD_TCP_RX_REF
+
+SD_TCP_RY_REF
+
+SD_TCP_RZ_REF
+
+Variables que indican la posición y la orientación del TCP respecto al sistema de coordenadas de la base (global).
+
+(unidad: mm y grados)
+
+## 8.11.19 SD_EFT_FX
+
+SD_EFT_FX
+
+SD_EFT_FY
+
+SD_EFT_FZ
+
+SD_EFT_MX
+
+SD_EFT_MY
+
+SD_EFT_MZ
+
+Variables que indican los valores recibidos del sensor externo de fuerza y par.
+
+FX, FY, FZ indican la fuerza (N), y MX, MY, MZ, el par (Nm).
+
+Los ejes de referencia X, Y, Z siguen el sistema de coordenadas del fabricante del sensor.
+
+(unidad: N, Nm)
+
+## 8.11.20 SD_EFT_F_SIZE
+
+Variables que indican la magnitud de la fuerza (suma de los tres ejes) medida por el sensor de fuerza externo. (N)
+
+## 8.11.21 SD_EFT_M_SIZE
+
+Esta variable indica la magnitud del momento (suma de los tres ejes) medida por el sensor de fuerza externo (Nm).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/robot_state_and_operating_mode
+8.11.22~8.11.31 Estado del robot y modo de funcionamiento
+
+# Estado del robot y modo de funcionamiento
+
+## 8.11.22 SD_TEMPERATURE_MC#
+
+SD_TEMPERATURE_MC0
+
+SD_TEMPERATURE_MC1
+
+SD_TEMPERATURE_MC2
+
+SD_TEMPERATURE_MC3
+
+SD_TEMPERATURE_MC4
+
+SD_TEMPERATURE_MC5
+
+Esta variable indica la temperatura actual de cada articulación del robot.
+
+(unidad: grados Celsius)
+
+## 8.11.23 SD_POWER_STATE
+
+Esta variable gestiona a nivel de bits la información de alimentación de la caja de control.
+
+- SD_POWER_STATE >> 0 & 0x01 : indica si funciona el SMPS de 48V.
+- SD_POWER_STATE >> 1 & 0x01 : información de funcionamiento del circuito de conmutación de alimentación.
+- SD_POWER_STATE >> 2 & 0x01 : indica si funciona el SMPS de 24V.
+- SD_POWER_STATE >> 3 & 0x01 : estado de la línea de conmutación de 48V.
+- SD_POWER_STATE >> 4 & 0x01 : estado de funcionamiento de la conmutación de alimentación del PC.
+- SD_POWER_STATE >> 5 & 0x01 : estado de funcionamiento de la conmutación de E-stop.
+
+## 8.11.24 SD_DEFAULT_SPEED
+
+Esta variable indica la relación de velocidad predeterminada. La barra de control de velocidad de la UI muestra valores entre 0 y 1.
+
+## 8.11.25 SD_ROBOT_STATE
+
+Esta variable indica si el robot está ejecutando un comando de movimiento.
+
+- 1 = En reposo
+- Otros = En movimiento
+
+## 8.11.26 SD_TASK_RUN_STATE
+
+Esta variable indica el estado básico de ejecución del programa.
+
+- 1 = Programa sin ejecutar / en reposo
+- 2 = Programa en ejecución
+- 3 = Programa en ejecución, pero en estado ‘Paused’
+
+## 8.11.27 SD_COLLISION_DETECT_STATE
+
+Esta variable indica si la función de detección de colisiones externas está activada o desactivada.
+
+- 0 = La detección de colisiones externas está desactivada.
+- 1 = La detección de colisiones externas está activada.
+
+## 8.11.28 SD_COLL_DURING_MOVE
+
+Esta variable indica si se ha producido una colisión durante el movimiento.
+
+Si hay un historial de colisión durante el movimiento, el valor de esta variable es 1.
+
+## 8.11.29 SD_IS_FREE_DRIVE_MODE
+
+Esta variable indica el estado del modo de guiado manual.
+
+- 0 = El guiado manual está desactivado.
+- 1 = El guiado manual está activado.
+
+## 8.11.30 SD_TFB_BUTTON
+
+Esta variable indica el estado del botón de guiado manual de la brida de herramienta.
+
+## 8.11.31 SD_PG_MODE
+
+Esta variable indica el modo de funcionamiento del robot.
+
+- 0 = modo Real
+- 1 = modo Simulation
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/initialization_stop_state_and_inbox
+8.11.32~8.11.41 Inicialización, estado de parada e Inbox
+
+# Inicialización, estado de parada e Inbox
+
+## 8.11.32 SD_INIT_STATE_INFO
+
+Esta variable del sistema indica la etapa de activación del robot.
+
+- 0 = predeterminado
+- 1 = comprobación de la alimentación
+- 2 = comprobación de los dispositivos
+- 3 = comprobación de la inicialización de los servos
+- 4 = comprobación de los parámetros
+- 5 = comprobación de la carga útil
+- 6 = activación finalizada
+
+## 8.11.33 SD_INIT_ERR
+
+Esta variable del sistema indica la información de los errores de activación del robot.
+
+## 8.11.34 SD_OP_STAT_COLLISION_OCCUR
+
+Esta variable indica si el robot ha sufrido una colisión.
+
+- 0 = En reposo
+- 1 = Se ha producido una colisión externa
+
+## 8.11.35 SD_OP_STAT_SOS_FLAG
+
+Esta variable indica si hay algún problema en la alimentación de la caja de control, en el controlador de las articulaciones u otros.
+
+- 0 = Ninguno
+- 1 = Error de encoder (PVL)
+- 2 = Error de CPU
+- 3 = Error Big
+- 4 = Error de entrada (Input)
+- 5 = Error JAM
+- 6 = Error de sobrecorriente
+- 7 = Error de límite de posición
+- 8 = Error de modo
+- 9 = Error de coincidencia (Match)
+- 10 = Error de sobrecorriente/baja tensión
+- 11 = Error de temperatura
+- 12 = Error de exceso de velocidad
+
+## 8.11.36 SD_OP_STAT_SELF_COLLISION
+
+Esta variable indica si el robot ha entrado en el rango de autocolisión durante el movimiento.
+
+- 0 = En reposo
+- 1 = Ha entrado en el rango de autocolisión
+
+## 8.11.37 SD_OP_STAT_SOFT_ESTOP_OCCUR
+
+Esta variable indica si el robot (programa) está en estado de pausa.
+
+- 0 = En reposo
+- 1 = Estado de pausa
+
+## 8.11.38 SD_OP_STAT_EMS_FLAG
+
+Esta variable indica si el algoritmo de cálculo de la posición del robot no obtiene solución o si se ha alcanzado el límite de una articulación.
+
+- 0 = Ninguno
+- 1 = Brazo estirado (Arm Stretch)
+- 2 = Límite cartesiano
+- 3 = Límite de articulación
+- 4 = Sin solución
+
+## 8.11.39 SD_DIGITAL_IN_CONFIG_0, SD_DIGITAL_IN_CONFIG_1
+
+Estas dos variables indican la información de los dos terminales de parada de seguridad (Din 16 y 17).
+
+## 8.11.40 SD_INBOX_TRAP_FLAG_0~1
+
+Esta variable indica si se ha producido un evento configurado en el modo Inbox.
+
+## 8.11.41 SD_INBOX_CHECK_MODE_0~1
+
+Esta variable indica el modo de Inbox configurado al utilizar la función Inbox.
+
+- 0: Sin comprobación
+- 1: Check Tool Flange Center (supervisa si el centro de la brida de herramienta entra en un área determinada)
+- 2: Check Tool Center Point (supervisa si el TCP configurado entra en un área determinada)
+- 3: Check Tool Box (supervisa si la caja virtual configurada entra en un área determinada)
+- 4: Check All (supervisa si se cumple en un área determinada cualquiera de las tres condiciones anteriores)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/control_box_i_o
+8.11.42~8.11.49 E/S de la caja de control
+
+# E/S de la caja de control
+
+## 8.11.42 SD_ANALOG_IN_0~3
+
+Esta variable indica los valores (0~10V) de los 4 puertos de entrada analógica de la caja de control.
+
+## 8.11.43 SD_ANALOG_OUT_0~3
+
+Esta variable indica los valores (0~10V) de los 4 puertos de salida analógica de la caja de control.
+
+## 8.11.44 SD_DIGITAL_IN_0~15
+
+Esta variable indica los valores (0 o 1) de los 16 puertos de entrada digital de la caja de control.
+
+## 8.11.45 SD_DIGITAL_OUT_0~15
+
+Esta variable indica los valores (0 o 1) de los 16 puertos de salida digital de la caja de control.
+
+## 8.11.46 SD_DIGITAL_IN_0_LOW_TIME ~ SD_DIGITAL_IN_15_LOW_TIME
+
+## 8.11.47 DIN_0_LOW_TIME ~ DIN_15_LOW_TIME
+
+Esta variable registra el tiempo durante el que una señal (Digital IN 0~15) permanece en 0 (Low).
+
+El temporizador se restablece cuando la señal pasa de 1 (High) a 0 (Low) y puede utilizarse para medir tiempos.
+
+- SD_DIGITAL_IN_0_LOW_TIME y DIN_0_LOW_TIME son la misma variable, guardada en la misma área.
+
+## 8.11.48 SD_DIGITAL_IN_0_HIGH_TIME ~ SD_DIGITAL_IN_15_HIGH_TIME
+
+## 8.11.49 DIN_0_HIGH_TIME ~ DIN_15_HIGH_TIME
+
+Esta variable registra el tiempo durante el que una señal (Digital IN 0~15) permanece en 1 (High).
+
+El temporizador se restablece cuando la señal pasa de 0 (Low) a 1 (High) y puede utilizarse para medir tiempos.
+
+- SD_DIGITAL_IN_0_HIGH_TIME y DIN_0_HIGH_TIME son la misma variable, guardada en la misma área.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/extended_i_o_and_tool_flange_i_o
+8.11.50~8.11.57 E/S ampliadas y E/S de la brida de herramienta
+
+# E/S ampliadas y E/S de la brida de herramienta
+
+## 8.11.50 SD_EX_ANALOG_IN_0~3
+
+Esta variable indica los valores (0~10V) de los 4 puertos de entrada analógica de la placa de E/S ampliadas.
+
+## 8.11.51 SD_EX_ANALOG_OUT_0~3
+
+Esta variable indica los valores (0~10V) de los 4 puertos de salida analógica de la placa de E/S ampliadas.
+
+## 8.11.52 SD_EX_DIGITAL_IN_0~15
+
+Esta variable indica los valores (0 o 1) de los 16 puertos de entrada digital de la placa de E/S ampliadas.
+
+## 8.11.53 SD_EX_DIGITAL_OUT_0~15
+
+Esta variable indica los valores (0 o 1) de los 16 puertos de salida digital de la placa de E/S ampliadas.
+
+## 8.11.54 SD_TFB_ANALOG_IN_0~1
+
+Esta variable indica los valores (0~10V) de los 2 puertos de entrada analógica de la placa de la brida de herramienta (TFB).
+
+## 8.11.55 SD_TFB_DIGITAL_IN_0~1
+
+Esta variable indica los valores (0 o 1) de los 2 puertos de entrada digital de la placa de la brida de herramienta (TFB).
+
+## 8.11.56 SD_TFB_DIGITAL_OUT_0~1
+
+Esta variable indica los valores (0 o 1) de los 2 puertos de salida digital de la placa de la brida de herramienta (TFB).
+
+## 8.11.57 SD_TFB_VOLTAGE_OUT
+
+Esta variable indica la tensión de salida de la placa de la brida de herramienta (TFB).
+
+- Controla 3 valores de tensión de salida: 0V, 12V, 24V
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/motion_info_socket_and_power
+8.11.58~8.11.66 Información de movimiento, socket y alimentación
+
+# Información de movimiento, socket y alimentación
+
+## 8.11.58 SD_HAND_TOKTOK
+
+Esta variable indica si se ha producido un "tapping" (toque) externo en el robot.
+
+## 8.11.59 SD_FINISH_AT_EVENT
+
+Condición de finalización del movimiento (función Finish At); indica si el robot ha completado el movimiento.
+
+Cuando comienza un nuevo movimiento, esta variable se restablece automáticamente a 0.
+
+- 0: el movimiento ha finalizado al alcanzar el punto de destino.
+- 1: el movimiento ha finalizado al cumplirse la condición FinishAt.
+
+## 8.11.60 SD_TCP_VEL_REF
+
+Esta variable indica la velocidad lineal de comando del TCP actual. (mm/s)
+
+## 8.11.61 SD_MOTION_TIME
+
+Esta variable guarda el tiempo transcurrido desde que se ejecuta el movimiento. Se restablece cuando comienza el siguiente movimiento. (segundos)
+
+## 8.11.62 SD_SOCK_IS_OPEN_0~4
+
+Cuando el sistema robótico se utiliza como cliente, esta variable indica si el número de socket correspondiente (0 ~ 4) se ha abierto correctamente (conectado al servidor).
+
+Cuando el sistema robótico se utiliza como servidor, indica si hay un cliente conectado al servidor.
+
+## 8.11.63 SD_SOCK_LAST_READ_0~4
+
+Esta variable indica si la última operación de lectura realizada en el número de socket correspondiente (0~4) ha tenido éxito o ha fallado.
+
+## 8.11.64 SD_ARM_POWER
+
+Esta variable indica la potencia que consume el brazo robótico.
+
+## 8.11.65 SD_ARM_POWER_AMP
+
+Esta variable indica la corriente que utiliza el brazo robótico.
+
+## 8.11.66 SD_IS_TPU_CONNECT
+
+Esta variable indica el estado de conexión entre la consola de enseñanza (TPU) / tablet y la caja de control.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/program_run_and_move_state
+8.11.67~8.11.76 Ejecución del programa y estado de movimiento
+
+# Ejecución del programa y estado de movimiento
+
+## 8.11.67 SD_IS_RUN_IN_MAKE
+
+Esta variable indica si el programa actual se ha ejecutado desde la ventana "Make".
+
+- 1: programa ejecutado desde la ventana Make.
+
+## 8.11.68 SD_IS_RUN_IN_PLAY
+
+Esta variable indica si el programa actual se ha ejecutado desde la ventana "Play".
+
+- 1: programa ejecutado desde la ventana Play.
+
+## 8.11.69 SD_IS_INTENDED_STOP
+
+Esta variable indica si la parada del programa ha sido intencionada.
+
+## 8.11.70 SD_MOVE_INDEX
+
+Esta variable indica el número del punto de paso por el que se pasa al ejecutar comandos de movimiento continuo, como Move PB, ITPL o PRO. (valor entero)
+
+## 8.11.71 SD_MOVE_INDEX_F
+
+Esta variable indica el número del punto de paso por el que se pasa durante los comandos de movimiento continuo, como Move PB, ITPL o PRO, con decimales que reflejan el progreso.
+
+## 8.11.72 SD_MOVE_PROPERTY
+
+Esta variable indica el tipo de movimiento que se está ejecutando (p. ej., J, L, PB, PRO, etc.).
+
+## 8.11.73 SD_CURRENT_DELTA
+
+Esta variable indica la diferencia entre la corriente prevista y la corriente real medida en cada articulación del brazo robótico. (mA)
+
+## 8.11.74 SD_FORCE_TRAVEL_DIS
+
+Al utilizar la función de control de fuerza, esta variable indica la desviación de la trayectoria causada por el algoritmo de control de fuerza. (mm)
+
+## 8.11.75 SD_EMG_BUTTON_STATE
+
+Esta variable indica el estado del botón de parada de emergencia.
+
+## 8.11.76 SD_IS_IN_MAIN
+
+Esta variable indica si se está ejecutando el programa principal (= 1) o un subprograma (= 0).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/home_begin_posture_and_bit_info
+8.11.77~8.11.84 Postura Home/Begin e información de bits
+
+# Postura Home/Begin e información de bits
+
+## 8.11.77 SD_IS_HOME
+
+Esta variable indica si el robot está en la posición Home (BEGIN).
+
+## 8.11.78 SD_IS_BEGIN
+
+Esta variable también indica si el robot está en la posición Home (BEGIN).
+
+## 8.11.79 SD_ID_NUMBER
+
+Esta variable indica el ID del sistema, que puede cambiarse en la configuración (Setup).
+
+## 8.11.80 SD_TF_LRF_DISTANCE
+
+Esta variable indica la distancia medida por el sensor láser TF. (mm)
+
+## 8.11.81 SD_BIT_\#_\#
+
+SD_BIT_0_3
+
+SD_BIT_4_7
+
+SD_BIT_8_11
+
+SD_BIT_12_15
+
+Esta variable indica el número que resulta de la combinación binaria de cuatro puertos de entrada digital de la caja de control.
+
+- Combinación de cuatro entradas digitales: puede representar valores de 0 a 15 (2⁴-1).
+
+## 8.11.82 SD_BIT_0_7
+
+Esta variable indica el número que resulta de la combinación binaria de ocho puertos de entrada digital (puertos 0 a 7) de la caja de control.
+
+- Combinación de ocho entradas digitales: puede representar valores de 0 a 255 (2⁸-1).
+
+## 8.11.83 SD_BIT_0_11
+
+Esta variable indica el número que resulta de la combinación binaria de doce puertos de entrada digital (puertos 0 a 11) de la caja de control.
+
+- Combinación de doce entradas digitales: puede representar valores de 0 a 4,095 (2¹²-1).
+
+## 8.11.84 SD_BIT_0_15
+
+Esta variable indica el número que resulta de la combinación binaria de dieciséis puertos de entrada digital (puertos 0 a 15) de la caja de control.
+
+- Combinación de dieciséis entradas digitales: puede representar valores de 0 a 65,535 (2¹⁶-1).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/onrobot_2fg7
+8.11.85~8.11.91 OnRobot 2FG7
+
+# OnRobot 2FG7
+
+## 8.11.85 OR_2FG7_STATE
+
+Esta variable indica el estado de la pinza del modelo OnRobot 2FG7.
+
+- 1: ocupada
+- 2: agarre detectado
+- 3: error (sin calibrar)
+- 4: error (sensor lineal)
+
+## 8.11.86 OR_2FG7_POS_EXT
+
+Esta variable indica la posición actual de la pinza en agarre externo en el modelo OnRobot 2FG7.
+
+## 8.11.87 OR_2FG7_POS_INT
+
+Esta variable indica la posición actual de la pinza en agarre interno en el modelo OnRobot 2FG7.
+
+## 8.11.88 OR_2FG7_MIN_EXT
+
+Esta variable indica la posición mínima de la pinza en agarre externo en el modelo OnRobot 2FG7.
+
+## 8.11.89 OR_2FG7_MAX_EXT
+
+Esta variable indica la posición máxima de la pinza en agarre externo en el modelo OnRobot 2FG7.
+
+## 8.11.90 OR_2FG7_MIN_INT
+
+Esta variable indica la posición mínima de la pinza en agarre interno en el modelo OnRobot 2FG7.
+
+## 8.11.91 OR_2FG7_MAX_INT
+
+Esta variable indica la posición máxima de la pinza en agarre interno en el modelo OnRobot 2FG7.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/onrobot_rg
+8.11.92~8.11.99 OnRobot RG
+
+# OnRobot RG
+
+## 8.11.92 OR_RG_BUSY
+
+Esta variable indica el estado de funcionamiento de la pinza del modelo OnRobot RG.
+
+- 0: la pinza no está en movimiento y puede recibir el siguiente comando.
+- 1: la pinza está en movimiento y no puede recibir el siguiente comando.
+
+## 8.11.93 OR_RG_GRIP
+
+Esta variable indica si la pinza está agarrando un producto.
+
+- 0: agarre no detectado.
+- 1: agarre detectado.
+
+## 8.11.94 OR_RG_S1_PUSHED
+
+Esta variable indica si está pulsado el interruptor de seguridad 1 del modelo OnRobot RG.
+
+- 0: el interruptor de seguridad 1 no está pulsado.
+- 1: el interruptor de seguridad 1 está pulsado.
+
+## 8.11.95 OR_RG_S1_TRIGGERED
+
+Esta variable indica si está activado el circuito de seguridad 1 del modelo OnRobot RG.
+
+- 0: el circuito de seguridad 1 no está activado.
+- 1: el circuito de seguridad 1 está activado.
+
+## 8.11.96 OR_RG_S2_PUSHED
+
+Esta variable indica si está pulsado el interruptor de seguridad 2 del modelo OnRobot RG.
+
+- 0: el interruptor de seguridad 2 no está pulsado.
+- 1: el interruptor de seguridad 2 está pulsado.
+
+## 8.11.97 OR_RG_S2_TRIGGERED
+
+Esta variable indica si está activado el circuito de seguridad 2 del modelo OnRobot RG.
+
+- 0: el circuito de seguridad 2 no está activado.
+- 1: el circuito de seguridad 2 está activado.
+
+## 8.11.98 OR_RG_ERROR
+
+Esta variable indica si se ha producido algún error relacionado con la seguridad en el modelo OnRobot RG.
+
+## 8.11.99 OR_RG_WIDTH
+
+Esta variable indica la distancia entre los dedos de la pinza del modelo OnRobot RG.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/onrobot_3fg
+8.11.100~8.11.108 OnRobot 3FG
+
+# OnRobot 3FG
+
+## 8.11.100 OR_3FG_MIN_D
+
+Esta variable indica el diámetro mínimo alcanzable según la posición, la longitud y el diámetro de los dedos en el modelo OnRobot 3FG.
+
+## 8.11.101 OR_3FG_MAX_D
+
+Esta variable indica el diámetro máximo alcanzable según la posición, la longitud y el diámetro de los dedos en el modelo OnRobot 3FG.
+
+## 8.11.102 OR_3FG_RAW_D
+
+Esta variable indica el diámetro de los dedos en el modelo OnRobot 3FG.
+
+## 8.11.103 OR_3FG_REAL_D
+
+Esta variable indica el diámetro teniendo en cuenta el offset del grosor de los dedos en el modelo OnRobot 3FG.
+
+## 8.11.104 OR_3FG_FORCE
+
+Esta variable indica la fuerza que aplica actualmente el modelo OnRobot 3FG.
+
+## 8.11.105 OR_3FG_BUSY
+
+Esta variable indica si la pinza del modelo OnRobot 3FG está en movimiento.
+
+## 8.11.106 OR_3FG_GRIP
+
+Esta variable indica si la pinza del modelo OnRobot 3FG ha agarrado un objeto.
+
+## 8.11.107 OR_3FG_FORCE_GRIP
+
+Esta variable indica si la pinza del modelo OnRobot 3FG agarra un objeto con control de fuerza.
+
+## 8.11.108 OR_3FG_CALIB
+
+Esta variable indica el estado de calibración de la pinza del modelo OnRobot 3FG.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/onrobot_sd_1
+8.11.109~8.11.114 OnRobot SD (1)
+
+# OnRobot SD (1)
+
+## 8.11.109 OR_SD_STATUS
+
+Esta variable indica el estado del modelo OnRobot Sander.
+
+## 8.11.110 OR_SD_WARNING
+
+Esta variable indica el estado del indicador de advertencia del modelo OnRobot Sander.
+
+Se compone de una combinación de bits; los números son los offsets de los bits.
+
+- 0: desviación de RPM
+- 1: tensión del motor
+- 2: corriente del motor
+- 3: temperatura
+- 4: vibración
+- 5: nivel de 30V
+- 6: nivel de 24V
+- 7: nivel de 12V
+- 8: nivel de 5V
+- 9: error de rampa del motor
+- 10: error de rango de RPM del motor
+- 11: error de cruce por cero del motor
+- 12: error de cambio de RPM del motor
+- 13: motor detenido por un error de comunicación
+
+## 8.11.111 OR_SD_RPM
+
+Esta variable indica la velocidad de rotación actual en RPM (revoluciones por minuto) del modelo OnRobot Sander.
+
+## 8.11.112 OR_SD_RPM_DEV
+
+Esta variable indica la desviación de RPM durante el funcionamiento del modelo OnRobot Sander.
+
+## 8.11.113 OR_SD_VIBRATION
+
+Esta variable mide la magnitud de la vibración en unidades de fuerza G del modelo OnRobot Sander.
+
+## 8.11.114 OR_SD_ERROR
+
+Esta variable indica el error que ha causado la parada del motor en el modelo OnRobot Sander.
+
+Se restablece con un nuevo comando de inicio y se compone de una combinación de bits; los números son los offsets de los bits.
+
+- 0: error de 30V
+- 1: error de 24V
+- 2: error de 12V
+- 3: error de 5V
+- 4: error de corriente
+- 5: error de vibración
+- 6: error de temperatura
+- 7: error de tiempo de espera de Modbus
+- 8: error de rampa del motor
+- 9: error de rango de RPM del motor
+- 10: error de cruce por cero del motor
+- 11: error de cambio de RPM del motor
+- 12: actualización de firmware iniciada con el motor en marcha

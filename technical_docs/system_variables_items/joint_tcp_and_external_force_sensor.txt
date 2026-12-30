@@ -1,0 +1,159 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/joint_tcp_and_external_force_sensor
+
+# Joint, TCP and External Force Sensor
+
+## 8.11.12 SD_J#_ANG
+
+SD_J0_ANG
+
+SD_J1_ANG
+
+SD_J2_ANG
+
+SD_J3_ANG
+
+SD_J4_ANG
+
+SD_J5_ANG
+
+Variables representing the encoder angle values of the robot arm's joints.
+
+(Unit: degree)
+
+## 8.11.13 SD_J#_CUR
+
+SD_J0_CUR
+
+SD_J1_CUR
+
+SD_J2_CUR
+
+SD_J3_CUR
+
+SD_J4_CUR
+
+SD_J5_CUR
+
+Variables representing the current values of the robot arm's joints.
+
+(Unit: A)
+
+## 8.11.14 SD_EXT_AXIS_\#
+
+SD_EXT_AXIS_0
+
+SD_EXT_AXIS_1
+
+SD_EXT_AXIS_2
+
+SD_EXT_AXIS_3
+
+SD_EXT_AXIS_4
+
+SD_EXT_AXIS_5
+
+Variables representing the command values for the external axis joints.
+
+(Unit: degree)
+
+## 8.11.15 SD_EXJ#_ANG
+
+SD_EXJ0_ANG
+
+SD_EXJ1_ANG
+
+SD_EXJ2_ANG
+
+SD_EXJ3_ANG
+
+SD_EXJ4_ANG
+
+SD_EXJ5_ANG
+
+Variables representing the encoder angle values of the external axis joints.
+
+(Unit: degree)
+
+## 8.11.16 SD_BEGIN_J\#
+
+SD_BEGIN_J0
+
+SD_BEGIN_J1
+
+SD_BEGIN_J2
+
+SD_BEGIN_J3
+
+SD_BEGIN_J4
+
+SD_BEGIN_J5
+
+Variables representing the joint angle values set at the Begin position.
+
+(Unit: degree)
+
+## 8.11.17 SD_TCP_X
+
+SD_TCP_X
+
+SD_TCP_Y
+
+SD_TCP_Z
+
+SD_TCP_RX
+
+SD_TCP_RY
+
+SD_TCP_RZ
+
+Variables representing the position and orientation of the TCP (Tool Center Point) relative to the base (global) coordinate system.
+
+(Unit: mm & degree)
+
+## 8.11.18 SD_TCP_X_REF
+
+SD_TCP_X_REF
+
+SD_TCP_Y_REF
+
+SD_TCP_Z_REF
+
+SD_TCP_RX_REF
+
+SD_TCP_RY_REF
+
+SD_TCP_RZ_REF
+
+Variables representing the position and orientation of the TCP relative to the base (global) coordinate system.
+
+(Unit: mm & degree)
+
+## 8.11.19 SD_EFT_FX
+
+SD_EFT_FX
+
+SD_EFT_FY
+
+SD_EFT_FZ
+
+SD_EFT_MX
+
+SD_EFT_MY
+
+SD_EFT_MZ
+
+Variables representing the sensor values received from the External Force Torque sensor.
+
+FX, FY, FZ indicate force (N), while MX, MY, MZ represent torque (Nm).
+
+The reference axes for X, Y, Z values follow the coordinate system of the sensor manufacturer.
+
+(Unit: N, Nm)
+
+## 8.11.20 SD_EFT_F_SIZE
+
+Variables representing the magnitude of force (sum of the three axes) as measured by the External Force Transducer. (N)
+
+## 8.11.21 SD_EFT_M_SIZE
+
+This variable represents the magnitude of the moment torque (sum of the three axes) from the External Force Transducer (Nm).

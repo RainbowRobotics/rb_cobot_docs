@@ -1,0 +1,63 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/devices_items/example_5015_ft_sensor
+
+# Ejemplo 5015. FT Sensor
+
+**Función utilizada:** - Set-up, FT Sensor
+
+Ejemplo 5015
+
+## 1. Paso a paso: conectar un sensor FT y comprobar sus valores
+
+**Función utilizada:** Set-up, FT Sensor
+
+Para utilizar el control de fuerza se necesita primero un sensor FT externo. Conecte el sensor y compruebe que los valores de fuerza se muestren en la pantalla del robot.
+
+### 1.1 Conexión y selección del sensor
+
+1. Consulte el mapa de pines del sensor, realice el cableado y conéctelo al puerto indicado en la siguiente figura.
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+2. Seleccione el sensor utilizado y haga clic en el botón [Guardar] de la parte inferior.
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+3. Una vez guardada la configuración, corte primero la alimentación del brazo robótico y después la de la caja de control. A continuación, reinicie el sistema para aplicar los cambios.
+
+### 1.2 Configuración adicional de los productos ROBOTOUS y AIDIN
+
+Si el sensor FT utilizado es un producto de **ROBOTOUS** o **AIDIN**, debe introducirse un comando del usuario en la siguiente ruta.
+
+Ruta: [Make] → [Utility] > [Lista de funciones: información de las articulaciones] → [Introducción de comandos del usuario]
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+Introduzca y envíe el comando correspondiente al producto.
+
+- Productos ROBOTOUS : **ROBOTOUS_ID_SETTING()**
+- Productos AIDIN: **AIDIN_ID_SETTING()**
+
+Una vez enviado el comando, reinicie todo el sistema.
+
+### 1.3 Comprobación de los valores de fuerza y par
+
+Una vez configurado el producto, pueden consultarse los valores Fx, Fy, Fz, Mx, My, Mz que se muestran en la parte inferior.
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+- **Fx, Fy, Fz** : fuerza (Force) en la dirección de cada eje
+- **Mx, My, Mz** : par (Moment) en la dirección de cada eje
+
+La unidad de la fuerza es **N**, y la del par, **Nm**.
+
+### 1.4 Inicialización del sensor
+
+En [Configuración], a la derecha de la pantalla, pueden realizarse la inicialización y la configuración avanzada del sensor FT externo.
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+[Figura: Ejemplo 5015. FT Sensor]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).

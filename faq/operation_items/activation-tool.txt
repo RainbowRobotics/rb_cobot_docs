@@ -1,0 +1,54 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-tool
+
+# Tool weight and tool flange errors (A7, A8)
+
+An A7 or A8 error appears in the RB UI.
+
+## A7: Tool weight setting
+
+- **A7** Failure in the process of checking the load applied to the robotic arm joint. Check if the load setting is set similar to the actual situation in the Tool menu of the Setup page. Or inspect the robot arm to see if there is a stuck situation with the external environment. When a stuck situation occurs, the situation must be resolved by manually releasing the joint brake.
+
+The tool weight setting may be wrong, or the arm may be caught on something.
+
+1. In Setup > Tool/TCP, enter the mass and center of gravity of the actual tool and save.
+
+[Figure: Mass and center of gravity in Setup > Tool/TCP]
+
+2. Check that the arm is not caught on anything nearby. If it is, free it as described in [How to use Emergency Move](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/emergency-move).
+
+3. Activate the robot again.
+
+[Figure: Activation (Control) button]
+
+Related manuals: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/tool_tcp)
+
+## A8, A186: Tool flange communication
+
+- **A8** Tool Flange Check Fail! Please check the Robot Connection.
+- **A186** During the robot arm activation process, communication with Tool Flange is unstable.
+- **M66** Robot Tool Flange Board (TFB) connection check Fail.
+- **M67** Robot Tool Flange DAQ time out.
+
+The tool flange may not be communicating.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Unplug the main cable at the control box side and plug it all the way back in. Also check that no pin is bent.
+
+[Figure: Control box side of the main cable. This connector has pins.]
+
+3. Replug the robot arm side in the same way.
+
+[Figure: Robot arm side of the main cable. This connector has holes.]
+
+4. Disconnect the device connected to the tool flange.
+
+5. Turn on the power and activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a7).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

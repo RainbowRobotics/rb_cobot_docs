@@ -1,0 +1,672 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/inbox
+8.8.5 Inbox (Bereichsprüfung)
+
+# Inbox (Bereichsprüfung)
+
+[Abbildung]
+
+Aktiviert die Funktion Inbox Checking. Sie prüft, ob sich ein bestimmter Teil des Roboters in einem vorab definierten Bereich befindet (festgelegt auf dem Bildschirm Setup oder mit der Funktion Set). Folgende Teile des Roboters können geprüft werden.
+
+- Check Tool Flange Center: Prüft, ob die Mitte des Werkzeugflansches am Ende des Roboterarms in den festgelegten Bereich eingetreten ist.
+- Check Tool Center Point: Prüft, ob der eingestellte TCP am Ende des Roboterarms in den festgelegten Bereich eingetreten ist.
+- Check Tool Box: Prüft, ob die virtuell am Ende des Roboterarms eingestellte Box in den festgelegten Bereich eingetreten ist.
+- Check All: Alle oben genannten Punkte.
+
+Größe und Position der Box können im Setup-Modus auf dem Bildschirm Inbox (oder mit der Funktion Set) eingestellt werden.
+
+Insgesamt können 2 Inboxen eingerichtet werden. Ob sich der gewählte Teil im festgelegten Bereich befindet, kann über SD_INBOX_TRAP_FLAG_0 bzw. SD_INBOX_TRAP_FLAG_1 in den Daten des Typs Shared Data abgefragt werden.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+**Verwendete Funktionen:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Position und Größe der Inbox
+
+Position und Größe der Inbox können an zwei Stellen eingestellt werden: auf dem Bildschirm Setup und über das Symbol Set. Beide bieten dieselbe Funktion.
+
+**Setup - Inbox**
+
+[Abbildung: Bildschirm Inbox von Setup]
+
+Eingabebereich für Mittelpunkt und Größe der Boxen von Inbox 0 und 1.
+
+Das Koordinatensystem entspricht dem des Herstellers (Basiskoordinatensystem des Roboters).
+
+Speichert die Änderungen.
+
+**Make - Set - Inbox Size**
+
+[Abbildung: Einstellungsfenster Inbox Size von Set]
+
+[Abbildung: Symbol Set]
+
+Stellt Position und Größe der Inbox vorübergehend ein.
+
+Diese Funktion entspricht der unter Setup → Inbox eingestellten Inbox-Funktion.
+
+Nach Programmende gelten wieder die gespeicherten Standardwerte.
+
+**Zusammenhang zwischen Setup und Set**
+
+[Abbildung: Inbox-Einstellung ① in Setup und Einstellung Inbox Size ② im Programm]
+
+① und ② haben dieselbe Bedeutung. ① stellt Position und Größe der Inbox in Setup ein, ② im Programm.
+
+### 1.2 Zu prüfender Teil (Mode)
+
+**Make - Set - Inbox**
+
+Sie können die **Funktion Inbox Checking aktivieren**.
+
+Die Funktion Inbox Checking prüft, ob sich ein bestimmter Teil des Roboters in einem **vorab definierten Bereich (auf dem Bildschirm Setup oder mit der Funktion Set eingestellt)** befindet.
+
+Folgende Teile des Roboters können geprüft werden.
+
+[Abbildung: Fenster von Set zur Auswahl des Modus von Inbox Checking]
+
+- Ob sich die Mitte des Werkzeugflansches im festgelegten Bereich befindet
+- Ob sich der TCP im festgelegten Bereich befindet
+- Ob sich ein Teil des Greifers (Tool Box) im festgelegten Bereich befindet
+- Alle oben genannten Punkte
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Abbildung: In der Variablenüberwachung angezeigter Wert von SD_INBOX_CHECK_MODE]
+
+Diese Variable zeigt den Inbox-Modus an, der bei Verwendung der Funktion Inbox eingestellt ist.
+
+- 0: Keine Prüfung
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Prüfergebnis verwenden
+
+**Als Variable verwenden**
+
+Größe und Position der Box können Sie auf dem Bildschirm Inbox des Setup-Modus (oder mit der Funktion Set) einstellen.
+
+Nach dem Aktivieren der Funktion Inbox Checking können Sie den Wert in Funktionen wie Script und If verwenden.
+
+Wählen Sie unter 'Type' „Shared Data“. Unter „List“ steht dann die Variable **SD_INBOX_TRAP_FLAG_0** (Inbox 0) bzw. **SD_INBOX_TRAP_FLAG_1** (Inbox 1) zur Verfügung.
+
+[Abbildung: Abbildung, in der SD_INBOX_TRAP_FLAG_1 TRUE wird, wenn sich das Roboterwerkzeug in Inbox 1 befindet, und Bildschirm zur Auswahl dieser Variablen unter List in der Eingabehilfe von Script]
+
+**Über einen Digitalausgang prüfen (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Abbildung: Einstellungen auf dem Bildschirm I/O, die den Inbox-Zustand einem Digitalausgang zuweisen]
+
+Der Zustand der Inbox kann über einen Digitalausgang geprüft werden.
+
+Beispiel 1016
+
+## 2. Schritt für Schritt: Digitalausgang innerhalb der Inbox einschalten
+
+Verwenden Sie alle obigen Einstellungen. In diesem Programm bewegt sich der Roboter zwischen zwei Punkten hin und her. Beim Eintritt in Inbox 0 wird der Digitalausgang 0 eingeschaltet, beim Eintritt in Inbox 1 der Digitalausgang 1.
+
+### 2.1 Programm erstellen
+
+1. Fügen Sie Set im Abschnitt vor dem Programmstart (PreProgram) ein und stellen Sie Mode von Inbox 0 und 1 auf Check Tool Flange Center.
+2. Stellen Sie Position und Größe von Inbox 0 und 1 mit Inbox Size von Set ein.
+3. Fügen Sie Move J in Repeat ein und erstellen Sie die 2 Punkte, zwischen denen sich der Roboter bewegt.
+4. Fügen Sie If in das Repeat eines General Thread ein. Bei SD_INBOX_TRAP_FLAG_0 == true geben Sie an D.Out 0 H aus, andernfalls L.
+5. Geben Sie auf dieselbe Weise bei SD_INBOX_TRAP_FLAG_1 == true an D.Out 1 H aus, andernfalls L.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tcp_position
+8.8.6 TCP Position (TCP-Position)
+
+# TCP Position (TCP-Position)
+
+[Abbildung]
+
+Stellt vorübergehend einen relativen Offset der TCP-Position des Werkzeugs ein. Die Funktion entspricht dem Menü End Effector in Setup-Tool.
+
+## 1. Einzelheiten
+
+Traglast, TCP-Position und Selbstkollisionsbox müssen bei jedem Werkzeugwechsel gemeinsam geprüft werden.
+
+### 1.1 Mittenposition des Roboterendes (TCP-Position)
+
+Geben Sie TCP-Position und Orientierung des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Felder der TCP-Position auf dem Bildschirm Tool/TCP]
+
+- **X, Y, Z**: Position des TCP bezogen auf den Werkzeugflansch
+- **RX, RY, RZ**: Drehung des TCP-Koordinatensystems
+
+Der TCP (Tool Center Point) ist der Bezugspunkt, an dem die eigentliche Arbeit ausgeführt wird, zum Beispiel das Ende eines Greifers oder die Spitze eines Schweißbrenners.
+
+Wenn Sie die TCP-Werte ändern, ändert sich der vom Roboter erkannte Arbeitsbezugspunkt. Werden zuvor geteachte Punkte mit Befehlen vom Typ Move L ausgeführt, können tatsächliche Position und Bahn daher von den bisherigen abweichen.
+
+**Stellen Sie für genaues Arbeiten zuerst die TCP-Position des Werkzeugs ein und teachen Sie danach.**
+
+### 1.2 Traglast (Payload)
+
+Geben Sie Masse und Schwerpunktposition des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Traglasteinstellungen auf dem Bildschirm Tool/TCP]
+
+- **Mass**: Geben Sie das tatsächliche Gewicht des montierten Werkzeugs ein.
+- **Center of mass**: Geben Sie die Position des Werkzeugschwerpunkts ein.
+
+Weicht der Traglastwert des Werkzeugs vom tatsächlichen Wert ab, ist die Schwerkraftkompensation des Roboters möglicherweise ungenau. Der Roboter kann sich dann bei der **Handführung (Direct Teaching)** schwer oder leicht anfühlen und sich in eine unbeabsichtigte Richtung bewegen.
+
+| Beispiel | Tatsächliche Werkzeugmasse | Eingestellte Werkzeugmasse | Ergebnis |
+| EX1 | 10kg | 0kg | Beim Start der Handführung wird das Gewicht des Werkzeugs nicht ausgeglichen. Der Roboter kann daher nach unten absinken. |
+| EX2 | 1kg | 10kg | Beim Start der Handführung kann der Roboter wegen zu starker Schwerkraftkompensation nach oben steigen. |
+
+### 1.3 Größe der Selbstkollisionsbox
+
+Legen Sie um das am Roboterende montierte Werkzeug einen virtuellen quaderförmigen Kollisionsbereich fest.
+
+[Abbildung: Größeneinstellungen der Selbstkollisionsbox auf dem Bildschirm Tool/TCP]
+
+- **Position**: Position der Mitte der Kollisionsbox
+- **X-width, Y-width, Z-width**: Größe der Box in Richtung der jeweiligen Achse
+
+Auf Basis der eingegebenen Position und Größe wird eine virtuelle Kollisionsbox um das Werkzeug erzeugt. Wird während der Bewegung eine Berührung der Box mit dem Roboterkörper festgestellt, wird eine Selbstkollision erkannt und die Roboterbewegung eingeschränkt oder gestoppt.
+
+[TIPP]
+
+- Ist die Selbstkollisionsbox kleiner als das tatsächliche Werkzeug, werden Kollisionen zwischen Werkzeug und Roboterkörper möglicherweise nicht vollständig erkannt.
+- Ist die Selbstkollisionsbox viel größer als das tatsächliche Werkzeug, kann eine Selbstkollision auch dort erkannt werden, wo keine tatsächliche Kollision auftritt.
+- Geben Sie nach einem Werkzeugwechsel die Einstellungen für Traglast, TCP-Position und Selbstkollisionsbox passend zum neuen Werkzeug erneut ein.
+
+Beispiel 1030
+
+## 2. Schritt für Schritt: Kollisionsbox des Werkzeugs anwenden und prüfen
+
+Nach Eingabe der oben erklärten Position und Größe erscheint die Kollisionsbox um das Werkzeug. Berührt die Box den Roboterkörper, wird eine Selbstkollision erkannt.
+
+[Abbildung: Bildschirm mit angewendeter Position und Größe der Selbstkollisionsbox]
+
+[Abbildung: Bildschirm bei erkannter Selbstkollision]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/tool_collision_box
+8.8.7 Tool Collision Box (Kollisionsbox des Werkzeugs)
+
+# Tool Collision Box (Kollisionsbox des Werkzeugs)
+
+[Abbildung]
+
+Stellt vorübergehend Größe und Position einer virtuellen Box um den Greifer zur Vermeidung von Selbstkollisionen ein. Die Funktion entspricht Tool Setting for Collision Check in Setup-Tool.
+
+## 1. Einzelheiten
+
+Traglast, TCP-Position und Selbstkollisionsbox müssen bei jedem Werkzeugwechsel gemeinsam geprüft werden.
+
+### 1.1 Größe der Selbstkollisionsbox
+
+Legen Sie um das am Roboterende montierte Werkzeug einen virtuellen quaderförmigen Kollisionsbereich fest.
+
+[Abbildung: Größeneinstellungen der Selbstkollisionsbox auf dem Bildschirm Tool/TCP]
+
+- **Position**: Position der Mitte der Kollisionsbox
+- **X-width, Y-width, Z-width**: Größe der Box in Richtung der jeweiligen Achse
+
+Auf Basis der eingegebenen Position und Größe wird eine virtuelle Kollisionsbox um das Werkzeug erzeugt. Wird während der Bewegung eine Berührung der Box mit dem Roboterkörper festgestellt, wird eine Selbstkollision erkannt und die Roboterbewegung eingeschränkt oder gestoppt.
+
+[TIPP]
+
+- Ist die Selbstkollisionsbox kleiner als das tatsächliche Werkzeug, werden Kollisionen zwischen Werkzeug und Roboterkörper möglicherweise nicht vollständig erkannt.
+- Ist die Selbstkollisionsbox viel größer als das tatsächliche Werkzeug, kann eine Selbstkollision auch dort erkannt werden, wo keine tatsächliche Kollision auftritt.
+- Geben Sie nach einem Werkzeugwechsel die Einstellungen für Traglast, TCP-Position und Selbstkollisionsbox passend zum neuen Werkzeug erneut ein.
+
+### 1.2 Mittenposition des Roboterendes (TCP-Position)
+
+Geben Sie TCP-Position und Orientierung des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Felder der TCP-Position auf dem Bildschirm Tool/TCP]
+
+- **X, Y, Z**: Position des TCP bezogen auf den Werkzeugflansch
+- **RX, RY, RZ**: Drehung des TCP-Koordinatensystems
+
+Der TCP (Tool Center Point) ist der Bezugspunkt, an dem die eigentliche Arbeit ausgeführt wird, zum Beispiel das Ende eines Greifers oder die Spitze eines Schweißbrenners.
+
+Wenn Sie die TCP-Werte ändern, ändert sich der vom Roboter erkannte Arbeitsbezugspunkt. Werden zuvor geteachte Punkte mit Befehlen vom Typ Move L ausgeführt, können tatsächliche Position und Bahn daher von den bisherigen abweichen.
+
+**Stellen Sie für genaues Arbeiten zuerst die TCP-Position des Werkzeugs ein und teachen Sie danach.**
+
+### 1.3 Traglast (Payload)
+
+Geben Sie Masse und Schwerpunktposition des am Roboterende montierten Werkzeugs ein.
+
+[Abbildung: Traglasteinstellungen auf dem Bildschirm Tool/TCP]
+
+- **Mass**: Geben Sie das tatsächliche Gewicht des montierten Werkzeugs ein.
+- **Center of mass**: Geben Sie die Position des Werkzeugschwerpunkts ein.
+
+Weicht der Traglastwert des Werkzeugs vom tatsächlichen Wert ab, ist die Schwerkraftkompensation des Roboters möglicherweise ungenau. Der Roboter kann sich dann bei der **Handführung (Direct Teaching)** schwer oder leicht anfühlen und sich in eine unbeabsichtigte Richtung bewegen.
+
+| Beispiel | Tatsächliche Werkzeugmasse | Eingestellte Werkzeugmasse | Ergebnis |
+| EX1 | 10kg | 0kg | Beim Start der Handführung wird das Gewicht des Werkzeugs nicht ausgeglichen. Der Roboter kann daher nach unten absinken. |
+| EX2 | 1kg | 10kg | Beim Start der Handführung kann der Roboter wegen zu starker Schwerkraftkompensation nach oben steigen. |
+
+Beispiel 1030
+
+## 2. Schritt für Schritt: Kollisionsbox des Werkzeugs anwenden und prüfen
+
+Nach Eingabe der oben erklärten Position und Größe erscheint die Kollisionsbox um das Werkzeug. Berührt die Box den Roboterkörper, wird eine Selbstkollision erkannt.
+
+[Abbildung: Bildschirm mit angewendeter Position und Größe der Selbstkollisionsbox]
+
+[Abbildung: Bildschirm bei erkannter Selbstkollision]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/global_workspace
+8.8.8 Global Workspace (globaler Arbeitsbereich)
+
+# Global Workspace (globaler Arbeitsbereich)
+
+[Abbildung]
+
+Legt vorübergehend die Grenzen des Arbeitsbereichs zur Vermeidung von Kollisionen fest. Die Funktion entspricht dem Menü Workspace Limits in Setup-Cobot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/inbox_size
+8.8.9 Inbox Size (Größe der Inbox)
+
+# Inbox Size (Größe der Inbox)
+
+[Abbildung]
+
+Stellt Position und Größe der Inbox vorübergehend ein. Die Funktion entspricht den Inbox-Einstellungen in Setup-Inbox.
+
+## 1. Einzelheiten
+
+**Verwendete Funktionen:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Position und Größe der Inbox
+
+Position und Größe der Inbox können an zwei Stellen eingestellt werden: auf dem Bildschirm Setup und über das Symbol Set. Beide bieten dieselbe Funktion.
+
+**Setup - Inbox**
+
+[Abbildung: Bildschirm Inbox von Setup]
+
+Eingabebereich für Mittelpunkt und Größe der Boxen von Inbox 0 und 1.
+
+Das Koordinatensystem entspricht dem des Herstellers (Basiskoordinatensystem des Roboters).
+
+Speichert die Änderungen.
+
+**Make - Set - Inbox Size**
+
+[Abbildung: Einstellungsfenster Inbox Size von Set]
+
+[Abbildung: Symbol Set]
+
+Stellt Position und Größe der Inbox vorübergehend ein.
+
+Diese Funktion entspricht der unter Setup → Inbox eingestellten Inbox-Funktion.
+
+Nach Programmende gelten wieder die gespeicherten Standardwerte.
+
+**Zusammenhang zwischen Setup und Set**
+
+[Abbildung: Inbox-Einstellung ① in Setup und Einstellung Inbox Size ② im Programm]
+
+① und ② haben dieselbe Bedeutung. ① stellt Position und Größe der Inbox in Setup ein, ② im Programm.
+
+### 1.2 Zu prüfender Teil (Mode)
+
+**Make - Set - Inbox**
+
+Sie können die **Funktion Inbox Checking aktivieren**.
+
+Die Funktion Inbox Checking prüft, ob sich ein bestimmter Teil des Roboters in einem **vorab definierten Bereich (auf dem Bildschirm Setup oder mit der Funktion Set eingestellt)** befindet.
+
+Folgende Teile des Roboters können geprüft werden.
+
+[Abbildung: Fenster von Set zur Auswahl des Modus von Inbox Checking]
+
+- Ob sich die Mitte des Werkzeugflansches im festgelegten Bereich befindet
+- Ob sich der TCP im festgelegten Bereich befindet
+- Ob sich ein Teil des Greifers (Tool Box) im festgelegten Bereich befindet
+- Alle oben genannten Punkte
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Abbildung: In der Variablenüberwachung angezeigter Wert von SD_INBOX_CHECK_MODE]
+
+Diese Variable zeigt den Inbox-Modus an, der bei Verwendung der Funktion Inbox eingestellt ist.
+
+- 0: Keine Prüfung
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Prüfergebnis verwenden
+
+**Als Variable verwenden**
+
+Größe und Position der Box können Sie auf dem Bildschirm Inbox des Setup-Modus (oder mit der Funktion Set) einstellen.
+
+Nach dem Aktivieren der Funktion Inbox Checking können Sie den Wert in Funktionen wie Script und If verwenden.
+
+Wählen Sie unter 'Type' „Shared Data“. Unter „List“ steht dann die Variable **SD_INBOX_TRAP_FLAG_0** (Inbox 0) bzw. **SD_INBOX_TRAP_FLAG_1** (Inbox 1) zur Verfügung.
+
+[Abbildung: Abbildung, in der SD_INBOX_TRAP_FLAG_1 TRUE wird, wenn sich das Roboterwerkzeug in Inbox 1 befindet, und Bildschirm zur Auswahl dieser Variablen unter List in der Eingabehilfe von Script]
+
+**Über einen Digitalausgang prüfen (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Abbildung: Einstellungen auf dem Bildschirm I/O, die den Inbox-Zustand einem Digitalausgang zuweisen]
+
+Der Zustand der Inbox kann über einen Digitalausgang geprüft werden.
+
+Beispiel 1016
+
+## 2. Schritt für Schritt: Digitalausgang innerhalb der Inbox einschalten
+
+Verwenden Sie alle obigen Einstellungen. In diesem Programm bewegt sich der Roboter zwischen zwei Punkten hin und her. Beim Eintritt in Inbox 0 wird der Digitalausgang 0 eingeschaltet, beim Eintritt in Inbox 1 der Digitalausgang 1.
+
+### 2.1 Programm erstellen
+
+1. Fügen Sie Set im Abschnitt vor dem Programmstart (PreProgram) ein und stellen Sie Mode von Inbox 0 und 1 auf Check Tool Flange Center.
+2. Stellen Sie Position und Größe von Inbox 0 und 1 mit Inbox Size von Set ein.
+3. Fügen Sie Move J in Repeat ein und erstellen Sie die 2 Punkte, zwischen denen sich der Roboter bewegt.
+4. Fügen Sie If in das Repeat eines General Thread ein. Bei SD_INBOX_TRAP_FLAG_0 == true geben Sie an D.Out 0 H aus, andernfalls L.
+5. Geben Sie auf dieselbe Weise bei SD_INBOX_TRAP_FLAG_1 == true an D.Out 1 H aus, andernfalls L.
+
+### 2.2 Ausführen und prüfen
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/collision_on_off
+8.8.10 Collision On/Off (Kollisionserkennung ein/aus)
+
+# Collision On/Off (Kollisionserkennung ein/aus)
+
+[Abbildung]
+
+Legt vorübergehend fest, ob die Erkennung externer Kollisionen verwendet wird. Die Funktion entspricht dem Kontrollkästchen Enable Collision in Setup-Cobot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/speed_override
+8.8.11 Speed Override (Geschwindigkeit überschreiben)
+
+# Speed Override (Geschwindigkeit überschreiben)
+
+[Abbildung]
+
+Ändert vorübergehend den Skalierungsfaktor der Geschwindigkeit für die Funktionen Move und Point. Sie können einen Wert zwischen 0 und 2.0 oder eine vorab definierte Variable eingeben.
+
+[Abbildung]
+
+Im obigen Beispiel ist vor Move J Set-Speed Override 1.5 eingestellt.
+
+Move J wird daher so ausgeführt, als wäre das 1.5-Fache der eingestellten Geschwindigkeit eingestellt.
+
+Zwischen Move J und Move L wurde Set-Speed Override 0.70 verwendet. Move L wird daher so ausgeführt, als wäre das 0.70-Fache der eingestellten Geschwindigkeit eingestellt.
+
+## 1. Einzelheiten
+
+### 1.1 Bedeutung der Geschwindigkeits- und Beschleunigungswerte
+
+Geschwindigkeit und Beschleunigung in jedem [Point] von Move sind Anteile der maximalen Geschwindigkeit bzw. Beschleunigung, mit der sich der Roboter bewegen kann.
+
+[Abbildung: Felder für Geschwindigkeit und Beschleunigung im Einstellungsfenster Point]
+
+Eine Einstellung von 40%/10% wie in der obigen Abbildung bedeutet 40% der maximalen Geschwindigkeit und 10% der maximalen Beschleunigung des Roboters.
+
+Unten im UI-Programm befindet sich wie in der Abbildung eine Speed-control Bar, kurz Speed-Bar genannt.
+
+[Abbildung: Speed-Bar unten in der UI]
+
+Die Speed-Bar regelt das Verhältnis der gesamten Bewegungs-/Ausführungsgeschwindigkeit.
+
+Es ist ein Faktor, mit dem die im Programm eingestellte Bewegungsgeschwindigkeit multipliziert wird.
+
+Das folgende Beispiel zeigt den Zusammenhang zwischen der in [Point] eingestellten Geschwindigkeit und der Speed-Bar sowie das Ergebnis.
+
+In beiden Fällen sind in [Point] die Geschwindigkeit auf 73% und die Beschleunigung auf 10% eingestellt.
+
+Die endgültige Bewegungsgeschwindigkeit hängt von der Stellung der Speed-Bar ab. Als Beispiele sind hier die beiden Fälle 50% und 100% dargestellt.
+
+[Abbildung: Vergleich der endgültigen Bewegungsgeschwindigkeit bei einer Speed-Bar von 50% und 100%]
+
+| Speed bar | Endgültige Bewegungsgeschwindigkeit | Endgültige Bewegungsbeschleunigung |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Verhältnis von Geschwindigkeit und Beschleunigung (Override)
+
+Mit <Speed-Override> und <Acceleration-Override>, Unterfunktionen der Funktion [Set], können Sie das Verhältnis von Geschwindigkeit und Beschleunigung für jeden Programmabschnitt auf einmal einstellen.
+
+[Abbildung: Fenster Speed Override]
+
+[Abbildung: Fenster Acceleration Override]
+
+[Abbildung: Änderung von Geschwindigkeit und Beschleunigung an jedem Point durch die Override-Einstellungen]
+
+### 1.3 Feste Geschwindigkeit und Beschleunigung (Fixed Vel/Acc)
+
+Sie können die gewünschte Geschwindigkeit/Beschleunigung unabhängig von den in jedem [Point] eingestellten Werten auf einmal anwenden (erzwingen). Geben Sie die Werte in physikalischen Einheiten und nicht in Prozent (%) ein.
+
+Die mit dieser Funktion angegebene Geschwindigkeit/Beschleunigung wird unabhängig von den in jedem [Point] eingestellten Verhältnissen erzwungen.
+
+[Abbildung: Einstellungsfenster des Joint-Typs von Fixed Vel/Acc]
+[Abbildung: Einstellungsfenster des Linear-Typs von Fixed Vel/Acc]
+
+Die Anfangswerte von 'Speed' und 'Acc.' sind auf 45% und 30% eingestellt. Der Wert der Speed-Bar kann in jedem Schritt auf 10%, 50% usw. geändert werden. Da die Gelenkgeschwindigkeit jedoch separat eingestellt ist, wirkt sich eine Änderung der Speed-Bar nicht auf sie aus. Mit dieser Option lassen sich Gelenkgeschwindigkeit und -beschleunigung präzise über Zahlenwerte steuern. Die Gelenk-/Lineargeschwindigkeit und -beschleunigung sind also unabhängig von der Speed-Bar, die in der letzten Stufe des Programms angewendet wird.
+
+[Abbildung: Gelenkgeschwindigkeit an jedem Point bei fester Gelenkgeschwindigkeit und unterschiedlichen Werten der Speed-Bar]
+
+### 1.4 Speed Bar Control (Steuerung der Speed Bar)
+
+[Abbildung: Fenster Speed Bar Control]
+
+Sie können die Speed-Bar des UI-Programms direkt anklicken und so steuern. Alternativ steuern Sie sie mit <Speed Bar Control>, einer Unterfunktion von [Set].
+
+[Abbildung: Programm mit Einstellung der Speed bar]
+
+Beispiel 1006
+
+## 2. Schritt für Schritt: Geschwindigkeiten bei geänderter Speed Bar vergleichen
+
+Führen Sie dasselbe Programm nur mit geändertem Wert der Speed-Bar aus und prüfen Sie, wie sich die endgültige Geschwindigkeit unterscheidet.
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 1]
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 2]
+
+Die Geschwindigkeitseinstellung in [Point] ist in beiden Videos gleich. Die endgültige Geschwindigkeit unterscheidet sich jedoch je nach Wert der Speed-Bar.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/acceleration_override
+8.8.12 Acceleration Override (Beschleunigung überschreiben)
+
+# Acceleration Override (Beschleunigung überschreiben)
+
+[Abbildung]
+
+Ändert vorübergehend den Skalierungsfaktor der Beschleunigung für die Funktionen Move und Point. Sie können einen Wert zwischen 0 und 2.0 oder eine vorab definierte Variable eingeben.
+
+[Abbildung]
+
+Der folgende Code zeigt, wie sich Geschwindigkeit und Beschleunigung mit Speed Override und Acceleration Override ändern.
+
+Geschwindigkeit und Beschleunigung sind anfangs auf 45% bzw. 30% eingestellt und ändern sich je nach Skalierung.
+
+## 1. Einzelheiten
+
+### 1.1 Bedeutung der Geschwindigkeits- und Beschleunigungswerte
+
+Geschwindigkeit und Beschleunigung in jedem [Point] von Move sind Anteile der maximalen Geschwindigkeit bzw. Beschleunigung, mit der sich der Roboter bewegen kann.
+
+[Abbildung: Felder für Geschwindigkeit und Beschleunigung im Einstellungsfenster Point]
+
+Eine Einstellung von 40%/10% wie in der obigen Abbildung bedeutet 40% der maximalen Geschwindigkeit und 10% der maximalen Beschleunigung des Roboters.
+
+Unten im UI-Programm befindet sich wie in der Abbildung eine Speed-control Bar, kurz Speed-Bar genannt.
+
+[Abbildung: Speed-Bar unten in der UI]
+
+Die Speed-Bar regelt das Verhältnis der gesamten Bewegungs-/Ausführungsgeschwindigkeit.
+
+Es ist ein Faktor, mit dem die im Programm eingestellte Bewegungsgeschwindigkeit multipliziert wird.
+
+Das folgende Beispiel zeigt den Zusammenhang zwischen der in [Point] eingestellten Geschwindigkeit und der Speed-Bar sowie das Ergebnis.
+
+In beiden Fällen sind in [Point] die Geschwindigkeit auf 73% und die Beschleunigung auf 10% eingestellt.
+
+Die endgültige Bewegungsgeschwindigkeit hängt von der Stellung der Speed-Bar ab. Als Beispiele sind hier die beiden Fälle 50% und 100% dargestellt.
+
+[Abbildung: Vergleich der endgültigen Bewegungsgeschwindigkeit bei einer Speed-Bar von 50% und 100%]
+
+| Speed bar | Endgültige Bewegungsgeschwindigkeit | Endgültige Bewegungsbeschleunigung |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Verhältnis von Geschwindigkeit und Beschleunigung (Override)
+
+Mit <Speed-Override> und <Acceleration-Override>, Unterfunktionen der Funktion [Set], können Sie das Verhältnis von Geschwindigkeit und Beschleunigung für jeden Programmabschnitt auf einmal einstellen.
+
+[Abbildung: Fenster Speed Override]
+
+[Abbildung: Fenster Acceleration Override]
+
+[Abbildung: Änderung von Geschwindigkeit und Beschleunigung an jedem Point durch die Override-Einstellungen]
+
+### 1.3 Feste Geschwindigkeit und Beschleunigung (Fixed Vel/Acc)
+
+Sie können die gewünschte Geschwindigkeit/Beschleunigung unabhängig von den in jedem [Point] eingestellten Werten auf einmal anwenden (erzwingen). Geben Sie die Werte in physikalischen Einheiten und nicht in Prozent (%) ein.
+
+Die mit dieser Funktion angegebene Geschwindigkeit/Beschleunigung wird unabhängig von den in jedem [Point] eingestellten Verhältnissen erzwungen.
+
+[Abbildung: Einstellungsfenster des Joint-Typs von Fixed Vel/Acc]
+[Abbildung: Einstellungsfenster des Linear-Typs von Fixed Vel/Acc]
+
+Die Anfangswerte von 'Speed' und 'Acc.' sind auf 45% und 30% eingestellt. Der Wert der Speed-Bar kann in jedem Schritt auf 10%, 50% usw. geändert werden. Da die Gelenkgeschwindigkeit jedoch separat eingestellt ist, wirkt sich eine Änderung der Speed-Bar nicht auf sie aus. Mit dieser Option lassen sich Gelenkgeschwindigkeit und -beschleunigung präzise über Zahlenwerte steuern. Die Gelenk-/Lineargeschwindigkeit und -beschleunigung sind also unabhängig von der Speed-Bar, die in der letzten Stufe des Programms angewendet wird.
+
+[Abbildung: Gelenkgeschwindigkeit an jedem Point bei fester Gelenkgeschwindigkeit und unterschiedlichen Werten der Speed-Bar]
+
+### 1.4 Speed Bar Control (Steuerung der Speed Bar)
+
+[Abbildung: Fenster Speed Bar Control]
+
+Sie können die Speed-Bar des UI-Programms direkt anklicken und so steuern. Alternativ steuern Sie sie mit <Speed Bar Control>, einer Unterfunktion von [Set].
+
+[Abbildung: Programm mit Einstellung der Speed bar]
+
+Beispiel 1006
+
+## 2. Schritt für Schritt: Geschwindigkeiten bei geänderter Speed Bar vergleichen
+
+Führen Sie dasselbe Programm nur mit geändertem Wert der Speed-Bar aus und prüfen Sie, wie sich die endgültige Geschwindigkeit unterscheidet.
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 1]
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 2]
+
+Die Geschwindigkeitseinstellung in [Point] ist in beiden Videos gleich. Die endgültige Geschwindigkeit unterscheidet sich jedoch je nach Wert der Speed-Bar.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/serial_configuration
+8.8.13 Serial Configuration (serielle Einstellungen)
+
+# Serial Configuration (serielle Einstellungen)
+
+[Abbildung]
+
+Stellt Baudrate, Stoppbit und Parität der seriellen Kommunikation vorübergehend ein. Die Bedeutung entspricht den Einstellungen in Setup-Serial.
+
+## 1. Einzelheiten
+
+**Verwendete Funktionen:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Funktionen zum Senden und Empfangen von Daten
+
+[Abbildung: Programm, das eine Zeichenkette empfängt und eine Zahl sendet]
+
+Mit UI Script können Sie Daten senden und empfangen.
+
+Die Funktion „get_box_serial_str()“ empfängt ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Die ASCII-Daten müssen dem folgenden Format entsprechen.
+
+:RBS(**Daten**)@
+
+Bsp.: Bei den Daten „**1234**“
+
+Zu sendende ASCII-Daten: „:RBS**1234**@“
+
+Empfangene ASCII-Daten: „**1234**“
+
+Die Funktion „box_serial_write()“ sendet ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+### 1.2 Serielle Einstellungen prüfen
+
+[Abbildung: Serielle Einstellungen auf dem Bildschirm Socket/Serial von Setup]
+
+Unter Setup › Socket/Serial › Control Box können Sie die seriellen Einstellungen prüfen und ändern.
+
+Beispiel 3011
+
+## 2. Schritt für Schritt: Zeichenketten über eine serielle Verbindung austauschen
+
+Führen Sie zwei Beispiele mit den beiden oben genannten Funktionen durch.
+
+### 2.1 Beispiel 1: Zeichenkette empfangen und Zahl senden
+
+In diesem Programm empfängt die Steuerbox eine von einem externen Gerät gesendete Zeichenkette und sendet eine Zahl, die sich jede Sekunde um eins erhöht.
+
+[Abbildung: Beispielprogramm, das eine Zeichenkette empfängt und eine Zahl sendet]
+
+1. Erstellen Sie mit Assign die Variable received_data für die empfangene Zeichenkette und die zu sendende Zahl cnt (Anfangswert 0).
+2. Fügen Sie in Repeat ein Wait von 1 Sekunde ein.
+3. Übernehmen Sie mit Script den von get_box_serial_str() empfangenen Wert in received_data.
+4. Senden Sie cnt mit Script und box_serial_write(). Die Zahl wird mit to_str() in eine Zeichenkette umgewandelt.
+5. Erhöhen Sie cnt mit Script um 1.
+
+[Abbildung: Video]
+
+### 2.2 Beispiel 2: Roboter mit empfangenen Werten bewegen
+
+[Abbildung: In Beispiel 2 erklärtes Programm zum Senden/Empfangen von Daten]
+
+Mit UI Script können Sie Daten senden und empfangen.
+
+Die Funktion „get_box_serial_str()“ empfängt ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Die ASCII-Daten müssen dem folgenden Format entsprechen.
+
+:RBS(**Daten**)@
+
+Bsp.: Bei den Daten „**1234**“
+
+Zu sendende ASCII-Daten: „:RBS**1234**@“
+
+Empfangene ASCII-Daten: „**1234**“
+
+Die Funktion „box_serial_write()“ sendet ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Das folgende Video zeigt ein Programm, das mit derselben Funktion sechs Gelenkwerte empfängt und mit Move J verfährt. Sind es nicht sechs empfangene Werte, erscheint ein Alarm.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).

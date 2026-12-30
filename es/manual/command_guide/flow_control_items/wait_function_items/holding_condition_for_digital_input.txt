@@ -1,0 +1,15 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/flow_control_items/wait_function_items/holding_condition_for_digital_input
+
+# Esperar mientras la condición de entrada sea verdadera (Holding Condition(for Digital Input))
+
+[Figura]
+
+- Ej.) Si las condiciones de la ventana de entradas digitales son verdaderas, la espera continúa
+
+La función Time Out evita que el programa espere indefinidamente cuando la condición de entrada no puede llegar a ser falsa.
+
+Transcurrido el tiempo introducido, se sale de la espera.
+
+En el operador lógico pueden utilizarse las condiciones And y Or.
+
+(En la figura anterior se utiliza la condición And, por lo que solo se espera cuando la entrada digital 0 está en High y la entrada digital 1 está en Low.)

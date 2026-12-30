@@ -1,0 +1,26 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/example_exit_condition
+
+# Wait (Exit Condition)
+
+Select the 'Wait (Exit Condition)' mode.
+
+[Figure: Condition input box in Exit Condition mode]
+
+In this mode, it stops waiting when the condition becomes True and keeps waiting while it is False.
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## Video
+
+[Figure: Wait (Exit Condition) video]
+
+While the variable SD_TIME is less than 2, the condition is 'False', so it keeps waiting.
+
+The moment SD_TIME becomes greater than 2 (= the condition becomes True), the waiting ends.

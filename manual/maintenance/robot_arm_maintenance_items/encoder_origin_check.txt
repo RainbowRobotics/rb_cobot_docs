@@ -1,0 +1,26 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/robot_arm_maintenance_items/encoder_origin_check
+
+# Robot Arm Encoder Origin Check
+
+## 1. Purpose
+
+- Check for a shifted robot arm origin so that it can be returned to its original position.
+
+## 2. Inspection Method
+
+- Move the robot to the origin as shown in the pictures below, then check whether any axis is out of alignment.
+
+[Figure: UI screen in the origin pose with all joints at 0 degrees]
+[Figure: Origin alignment mark of a joint, marked with a red circle]
+
+## 3. Inspection Interval
+
+- 12 months / when a problem occurs
+
+## 4. Troubleshooting and Action
+
+- Activate “Set-up – Utility – Joint Maintenance/Recovery”, release the brake of the misaligned axis, and align it to the origin. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/log_utility_items/utility))
+
+[Figure: Joint Maintenance/Recovery area in the Utility menu of Setup]
+
+- After aligning the origin, initialize the encoder with the reset function. Perform the initialization twice for each axis, then reboot the control box.

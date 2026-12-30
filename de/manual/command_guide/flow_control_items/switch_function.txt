@@ -1,0 +1,64 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/switch_function
+
+# Funktion Switch
+
+[Abbildung]
+
+Switch-Anweisung. Je nach Bedingung können Verzweigungen eingerichtet werden, damit der Roboter unterschiedliche Befehle ausführt. Möglich sind Switch-/case-Anweisungen.
+
+Klicken Sie auf die im Programmbaum eingefügte Funktion Switch. Das folgende Popup-Fenster erscheint. Geben Sie hier das Kriterium für die Switch-Anweisung ein.
+
+[Abbildung]
+
+Beim Erstellen einer Switch-Anweisung wird automatisch „default“ angelegt. Weitere Fälle fügen Sie mit der Schaltfläche (+ Add case) hinzu.
+
+Nach dem Klicken auf (+ Add case) erscheint das folgende Fenster. Geben Sie den Bedingungswert in das Feld ein und speichern Sie mit Set.
+
+[Abbildung]
+
+## 1. Einzelheiten
+
+### 1.1 Verwendung von Switch Schritt für Schritt
+
+[Abbildung: Symbol Switch]
+
+Diese Funktion verzweigt je nach Wert einer Variablen.
+
+Stimmt der Wert der Switch-Variablen mit der Nummer eines Case überein, wird dieser Case ausgeführt.
+
+Die Funktion Switch wird in den folgenden Schritten verwendet.
+
+1. Variable deklarieren. (Bsp.: switch_var = 0)
+2. Switch-Variable auswählen. (Bsp.: switch_var)
+3. Case hinzufügen.
+4. Case-Nummer festlegen.
+
+[Abbildung: In den Programmbaum eingefügtes Switch]
+
+[Abbildung: Eingabefeld Switch Variable und Schaltfläche Add case]
+
+[Abbildung: Fenster Case Number]
+
+Beim Hinzufügen eines Case wird ein Case-Ordner angelegt.
+
+Doppeltippen Sie auf den Case-Ordner, um die Case-Nummer festzulegen.
+
+Erreicht das Programm die Switch-Anweisung, wird der Case ausgeführt, der dem Wert der Switch-Variablen entspricht.
+
+[Abbildung: Switch-Programm, das für jeden Case einen Alarm ausführt]
+
+Ist der Wert der Switch-Variablen 1, wird Case 1 ausgeführt.
+
+Ist der Wert 2, wird Case 2 ausgeführt.
+
+Andernfalls wird Case Default ausgeführt.
+
+Beispiel 1021
+
+## 2. Schritt für Schritt: Zur Variablen passenden Case ausführen
+
+Führen Sie das oben erstellte Programm aus und prüfen Sie, ob der zum Variablenwert passende Case ausgeführt wird.
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_switch).

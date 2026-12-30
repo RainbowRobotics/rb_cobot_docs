@@ -1,0 +1,635 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting
+Buscar por síntoma
+
+# Buscar por síntoma
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection
+Conexión y arranque
+
+# Conexión y arranque
+
+Seleccione a continuación el tema que desea consultar.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/no-power
+El equipo no se enciende
+
+# El equipo no se enciende
+
+La caja de control no se enciende. Compruebe primero si recibe alimentación mediante la pantalla LCD y el sonido del ventilador.
+
+## Compruebe primero: la pantalla LCD y el sonido del ventilador
+
+Tras encender el equipo, observe si se ilumina la pantalla LCD y escuche si suena el ventilador de la caja de control.
+
+[Figura: Pantalla LCD. La línea 1 muestra el estado del sistema y la línea 2, el movimiento y el estado del robot.]
+
+### Si la LCD se ilumina o se oye el ventilador
+
+Consulte [Bloqueo en la pantalla "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/please-wait).
+
+### Si no ocurre ninguna de las dos cosas
+
+Es posible que la caja de control no reciba alimentación.
+
+1. Compruebe que el interruptor de alimentación inferior de la caja de control esté en ON.
+
+[Figura: Interruptor de alimentación inferior de la caja de control]
+
+2. Inserte el cable de alimentación hasta el fondo, respetando la orientación.
+
+[Figura: Inserte el cable de alimentación hasta el fondo, respetando la orientación del conector.]
+
+3. Compruebe que el disyuntor y la toma de corriente tengan electricidad. En los productos de DC, compruebe la batería y la fuente de alimentación.
+
+Manuales relacionados: [Encendido y apagado de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/start/control_box_on_off)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#no-boot-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/please-wait
+Bloqueo en la pantalla "Please Wait"
+
+# Bloqueo en la pantalla "Please Wait"
+
+La LCD de la caja de control muestra "Please Wait" de forma continua y no pasa a la pantalla siguiente. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Luz del interruptor de alimentación principal superior
+
+Observe si está iluminado el interruptor de alimentación principal situado en la parte superior de la caja de control.
+
+### Si la luz está apagada
+
+Es posible que el PC interno no se haya encendido.
+
+1. Pulse el interruptor de alimentación principal superior para encenderlo. En algunos productos es necesario pulsar este interruptor por separado después de encender la alimentación inferior.
+
+[Figura: Interruptor de alimentación principal superior. El arranque ha terminado cuando la LCD cambia de "Please Wait" a "default".]
+
+2. Espere a que la LCD cambie a "default" o al nombre del archivo de trabajo.
+
+### Si la luz está encendida
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Tiempo de arranque
+
+Espere unos 10 minutos y observe si la LCD cambia a "default" o al nombre del archivo de trabajo.
+
+Al encender el equipo, la LCD muestra "Please Wait" mientras arranca el PC interno y, cuando está listo, cambia a "default" o al nombre del archivo de trabajo. Puede tardar unos minutos.
+
+### Si tarda, pero cambia
+
+El equipo arranca, pero tarda mucho.
+
+1. Puede seguir utilizándolo.
+2. Si se ha vuelto notablemente más lento que antes, puede ser necesario revisar la batería interna o la unidad de almacenamiento.
+
+### Si sigue en "Please Wait"
+
+Continúe con la comprobación 3.
+
+## Comprobación 3. Arranque sin los cables USB y LAN
+
+Desconecte todos los cables USB y LAN, vuelva a encender el equipo y observe si arranca.
+
+[Apague el equipo](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down), desconecte los cables, espere un momento y vuelva a encenderlo para comprobarlo.
+
+### Si arranca
+
+Puede deberse a un periférico o a un cable conectado.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+2. Conecte un solo cable y vuelva a encender el equipo.
+3. Añada los cables uno a uno del mismo modo hasta encontrar el dispositivo o cable que causa el problema y retírelo.
+
+### Si sigue igual
+
+Consulte [Comprobación de la pantalla de arranque con un monitor](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/boot-monitor). Si no dispone de un monitor, continúe con la comprobación 4.
+
+## Comprobación 4. Situación justo antes del síntoma
+
+Aplique la solución que corresponda a lo ocurrido justo antes de que apareciera el síntoma.
+
+### Si el equipo estuvo apagado mucho tiempo o hubo un corte eléctrico
+
+Es posible que se haya agotado la batería que conserva la configuración del PC interno.
+
+PRECAUCIÓN
+
+Este síntoma puede darse en cajas de control antiguas (CB02, CB03).
+
+1. Conecte un teclado al puerto USB de la caja de control.
+2. Pulse la tecla F1 y compruebe si cambia la pantalla LCD.
+3. Si la pantalla LCD no cambia, pulse la tecla F10 para guardar y salir. No modifique ningún otro ajuste.
+4. Compruebe que la LCD cambie a "default" o al nombre del archivo de trabajo.
+5. Aunque el equipo arranque, el síntoma puede repetirse cada vez que se encienda. Si es necesario sustituir la batería interna, solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si se actualizó el software
+
+Es posible que la actualización no haya terminado correctamente.
+
+No encienda y apague el equipo repetidamente. Indique también la versión a la que actualizó. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no ocurrió nada en particular
+
+Es necesario revisar la unidad de almacenamiento interna, las placas y los cables de comunicación.
+
+Indique cómo estaban la luz del interruptor y el sonido del ventilador, junto con una foto de la LCD. Anote también los números de serie del brazo robótico y de la caja de control. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#no-boot-q2).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/boot-monitor
+Comprobación de la pantalla de arranque con un monitor
+
+# Comprobación de la pantalla de arranque con un monitor
+
+Si la caja de control se queda en "Please Wait", puede conectarle un monitor HDMI para ver la pantalla de arranque.
+
+## Compruebe primero: qué se ve en el monitor
+
+[Apague el equipo](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down) y conecte el monitor HDMI. Encienda primero el monitor y después la caja de control.
+
+### Si aparece un aviso en inglés para pulsar F1 o la pantalla de configuración (BIOS)
+
+Es posible que se haya agotado la batería que conserva la configuración del PC interno.
+
+PRECAUCIÓN
+
+Este síntoma puede darse en cajas de control antiguas (CB02, CB03).
+
+1. Conecte un teclado al puerto USB de la caja de control.
+
+2. Pulse la tecla F1 y compruebe si cambia la pantalla LCD.
+
+3. Si la pantalla LCD no cambia, pulse la tecla F10 para guardar y salir. No modifique ningún otro ajuste.
+
+4. Compruebe que la LCD cambie a "default" o al nombre del archivo de trabajo.
+
+[Figura: Interruptor de alimentación principal superior. El arranque ha terminado cuando la LCD cambia de "Please Wait" a "default".]
+
+5. Aunque el equipo arranque, el síntoma puede repetirse cada vez que se encienda. Si es necesario sustituir la batería interna, solicite servicio técnico al distribuidor donde adquirió el producto.
+
+### Si aparece otro texto o una pantalla de error
+
+Es necesario revisar lo que muestra el monitor.
+
+Prepare una foto de la pantalla del monitor. Anote también el número de serie de la caja de control. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no se ve nada
+
+Es posible que el PC interno no se encienda.
+
+Indique cómo estaban la luz del interruptor y el sonido del ventilador, junto con una foto de la LCD. Anote también el número de serie de la caja de control. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+### Si no dispone de un monitor
+
+Realice la comprobación 4 de [Bloqueo en la pantalla "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/please-wait).
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#no-boot-hdmi).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/usb-connection
+La tablet no se conecta por USB
+
+# La tablet no se conecta por USB
+
+La tablet y la caja de control no se conectan por USB. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Indicación de la LCD de la caja de control
+
+Compruebe en la LCD si la caja de control ha terminado de arrancar.
+
+[Figura: Interruptor de alimentación principal superior. El arranque ha terminado cuando la LCD cambia de "Please Wait" a "default".]
+
+### Si aparece un mensaje relacionado con "USB Permission"
+
+Es posible que la tablet no haya autorizado la depuración por USB.
+
+1. Desconecte el cable USB de la tablet y pulse "Revocar autorizaciones de depuración por USB" en las opciones de desarrollador.
+
+[Figura: "Revocar autorizaciones de depuración por USB"]
+
+2. Desactive la depuración por USB y vuelva a activarla.
+
+[Figura: "Depuración por USB" en las opciones de desarrollador]
+
+3. Vuelva a conectar el cable y, cuando aparezca la ventana, seleccione "Permitir siempre desde este ordenador" y pulse Permitir.
+
+[Figura: Seleccione "Permitir siempre desde este ordenador" y pulse Permitir.]
+
+Manuales relacionados: [Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting)
+
+### Si aparece "Please Wait"
+
+Consulte [Bloqueo en la pantalla "Please Wait"](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/please-wait).
+
+### Si aparece "default" o el nombre del archivo de trabajo
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Síntoma de conexión
+
+Compruebe si no se conecta desde el principio o si se conecta y se interrumpe durante el uso.
+
+### Si no se conecta desde el principio
+
+Continúe con la comprobación 3.
+
+### Si se conecta, pero se interrumpe durante el uso
+
+Consulte [La conexión se interrumpe durante el uso](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/connection-drop).
+
+## Comprobación 3. Estado de la conexión del cable USB
+
+Compruebe que el cable USB esté insertado hasta el fondo en ambos extremos y que no quede flojo al moverlo.
+
+### Si está flojo o no está seguro
+
+Compruebe primero la conexión del cable USB.
+
+1. Desconecte el cable USB tanto del lado de la tablet como del lado de la caja de control y vuelva a insertarlo hasta el fondo.
+
+[Figura: La tablet se conecta al puerto USB del interior de la caja de control.]
+
+2. Compruebe que el cable no esté doblado, aplastado ni flojo.
+
+3. Si utiliza un cable alargador o un concentrador USB, retírelo y conecte directamente.
+
+4. Algunos cables solo sirven para cargar; pruebe con otro cable que permita la transmisión de datos.
+
+### Si está bien insertado
+
+Continúe con la comprobación 4.
+
+## Comprobación 4. Configuración USB de la tablet
+
+En las opciones de desarrollador, la "Configuración USB predeterminada" debe ser MIDI y la "Depuración por USB" debe estar activada.
+
+### Si la configuración es distinta o no está seguro
+
+Compruebe la configuración USB de la tablet.
+
+1. Compruebe que el método de conexión de la RB UI sea "USB connection".
+
+[Figura: Seleccione "USB connection" como método de conexión.]
+
+2. Si las opciones de desarrollador no aparecen en los ajustes de la tablet, pulse "Número de compilación" 7 veces o más en Información de la tablet > Información de software.
+
+[Figura: "Número de compilación" en la información de software]
+
+3. Abra Ajustes de la tablet > Opciones de desarrollador > "Configuración USB predeterminada".
+
+[Figura: "Configuración USB predeterminada" en las opciones de desarrollador]
+
+4. Seleccione MIDI. Si ya está en MIDI, elija otra opción y vuelva a cambiar a MIDI.
+
+[Figura: Seleccione MIDI.]
+
+5. Desactive la depuración por USB y vuelva a activarla.
+
+6. Desconecte y vuelva a conectar el cable USB y, cuando aparezca la ventana, seleccione "Permitir siempre". Esta ventana solo aparece una vez, en la primera conexión.
+
+7. Si no se conecta de inmediato, repita el proceso anterior 2~3 veces.
+
+Manuales relacionados: [Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting), [Conexión de la UI (USB)](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_connection_usb)
+
+### Si la configuración es la misma
+
+Continúe con la comprobación 5.
+
+## Comprobación 5. Otro cable u otra tablet
+
+Compruebe si se conecta con otro cable o con otra tablet.
+
+### Si se conecta
+
+El problema puede estar en el cable o en la tablet que utilizaba.
+
+1. Sustitúyalos por el cable o la tablet que sí se conecta.
+
+### Si tampoco se conecta
+
+El problema puede estar en la configuración de la tablet o en el puerto USB de la caja de control.
+
+1. Pruebe con otro puerto USB de la caja de control.
+
+2. [Apague el equipo](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down), vuelva a encenderlo y, cuando la LCD cambie a "default", intente conectar.
+
+3. Vuelva a comprobar la configuración de la tablet desde el principio.
+
+4. Si la versión de la UI y la de la caja de control son muy distintas, la conexión puede ser inestable. Si dispone de una tablet que se conecte, compare ambas versiones.
+
+[Figura: Indicación de versiones en la pantalla principal. System es la versión de la caja de control y UI, la de la aplicación.]
+
+Manuales relacionados: [Configuración de la tablet Android](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/android_tablet_setting), [Cómo actualizar el software](https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#no-connection-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/connection_items/connection-drop
+La conexión se interrumpe durante el uso
+
+# La conexión se interrumpe durante el uso
+
+La conexión se establece, pero se interrumpe durante el uso.
+
+## Solución
+
+Es posible que el cable no haga buen contacto o que se haya cambiado a otra aplicación.
+
+1. Desconecte el cable USB tanto del lado de la tablet como del lado de la caja de control y vuelva a insertarlo hasta el fondo.
+
+[Figura: La tablet se conecta al puerto USB del interior de la caja de control.]
+
+2. Compruebe que el cable no esté doblado, aplastado ni flojo.
+
+3. Si utiliza un cable alargador o un concentrador USB, retírelo y conecte directamente.
+
+4. Algunos cables solo sirven para cargar; pruebe con otro cable que permita la transmisión de datos.
+
+5. Si utiliza la red inalámbrica o LAN, compruebe del mismo modo el cable LAN y la alimentación del router.
+
+6. Mantenga la RB UI siempre en pantalla mientras trabaja.
+
+Manuales relacionados: [Desconexión de la tablet PC](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/tablet_pc_disconnection)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#no-connection-q2).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power
+Alimentación y caja de control
+
+# Alimentación y caja de control
+
+Seleccione a continuación el tema que desea consultar.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-off
+El equipo se apaga durante el uso
+
+# El equipo se apaga durante el uso
+
+El equipo se apaga de repente mientras se utiliza el robot. Realice las comprobaciones siguientes en orden.
+
+## Comprobación 1. Alcance del apagado
+
+Observe si solo se ha apagado el brazo robótico o si también se ha apagado la LCD de la caja de control.
+
+[Figura: Pantalla LCD. La línea 1 muestra el estado del sistema y la línea 2, el movimiento y el estado del robot.]
+
+### Si se ha apagado todo, incluida la LCD
+
+Es posible que se haya interrumpido la alimentación de la caja de control.
+
+1. Compruebe que el cable de alimentación esté insertado hasta el fondo.
+
+[Figura: Inserte el cable de alimentación hasta el fondo, respetando la orientación del conector.]
+
+2. Compruebe si ha saltado el disyuntor.
+
+3. Compruebe si el equipo se apaga al encenderse otros equipos que comparten la misma alimentación.
+
+### Si solo se ha apagado el brazo robótico
+
+Continúe con la comprobación 2.
+
+## Comprobación 2. Código de error de la RB UI
+
+Compruebe qué código de error aparece en la RB UI.
+
+M0 es un aviso de que se ha apagado el brazo robótico.
+
+### Si solo aparece M0 o no hay ningún código
+
+Continúe con la comprobación 3.
+
+### Si aparece A97 o M58
+
+Consulte [Error de la fuente de alimentación (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/smps-error).
+
+### Si aparece un error JAM, BIG o CUR
+
+Consulte [Error de sobrecorriente en una articulación (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/cur-error).
+
+### Si aparece un error HCT
+
+Consulte [Error de sobrecalentamiento de la caja de control (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/hct-error).
+
+### Si aparece otro código
+
+Consulte [El brazo robótico no se activa (códigos A)](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/no-activation).
+
+## Comprobación 3. Interruptor de parada de emergencia y dispositivos de seguridad conectados
+
+Compruebe si hay conectado a la caja de control un interruptor de parada de emergencia, un dispositivo de seguridad o una señal externa de corte de alimentación.
+
+### Si hay algún dispositivo conectado
+
+Es posible que la alimentación se haya cortado por un mal contacto del interruptor o del cableado.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada. En instalaciones que utilicen dispositivos de seguridad, como interruptores de puerta, no los sustituya por puentes.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Compruebe el apriete de los tornillos y el cableado de los terminales de seguridad.
+
+[Figura: Ejemplo de conexión de un interruptor de puerta]
+
+3. Compruebe que el conector del interruptor no esté flojo y que no haya cables rotos.
+
+4. Si ha asignado la función de corte de alimentación a una entrada digital, compruebe si se recibe esa señal.
+
+Manuales relacionados: [Configuración de las entradas de seguridad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_safety_input)
+
+### Si no hay ningún dispositivo conectado
+
+Continúe con la comprobación 4.
+
+## Comprobación 4. Acción en el momento del apagado
+
+Compruebe si solo se apaga durante una acción concreta, como atornillar, presionar o accionar la herramienta.
+
+### Si solo se apaga durante una acción concreta
+
+Puede deberse al impacto o a la carga de esa acción.
+
+1. Reduzca la fuerza de presión y la velocidad.
+2. Compruebe que la corriente que consume la herramienta esté dentro del rango admisible de la caja de control.
+3. Vuelva a ejecutar la misma acción para comprobarlo.
+
+### Si no se puede prever cuándo se apagará
+
+Es necesario revisar el registro.
+
+Los registros se borran con el tiempo. Envíe el registro justo después del apagado y anote la hora en que ocurrió. Cuando lo tenga todo listo, solicite servicio técnico al distribuidor donde adquirió el producto. ([Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact))
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#power-off-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/smps-error
+Error de la fuente de alimentación (A97, M58)
+
+# Error de la fuente de alimentación (A97, M58)
+
+En la RB UI aparece el error A97 o M58.
+
+## A97, A127~A129: historial de anomalías de la fuente de alimentación (SMPS)
+
+[Ver la descripción de cada código]
+- **A97** Queda un historial de sobrecorriente o de baja tensión en la fuente de alimentación SMPS de la caja de control. Es necesario reiniciar la caja de control. Si el problema persiste, consulte al fabricante.
+- **A127** Queda un historial de sobrecorriente o de baja tensión en la SMPS SWE12 de la caja de control. Puede haber un problema en la conexión a tierra de la caja de control. Si el problema persiste, consulte al fabricante.
+- **A128** Queda un historial de sobrecorriente o de baja tensión en la SMPS SWE1 de la caja de control. Puede haber un problema en la conexión a tierra de la caja de control. Si el problema persiste, consulte al fabricante.
+- **A129** Queda un historial de sobrecorriente o de baja tensión en la SMPS SWE2 de la caja de control. Puede haber un problema en la conexión a tierra de la caja de control. Si el problema persiste, consulte al fabricante.
+- **M58** Error de la SMPS de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+
+Es posible que se haya producido una sobrecorriente o una baja tensión en la fuente de alimentación (SMPS).
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Espere 30 minutos o más con el equipo apagado.
+
+3. Compruebe que no haya cortocircuitos en el cableado de 24V conectado a la caja de control.
+
+[Figura: Disposición de los terminales de la caja de control]
+
+4. Encienda el equipo y active de nuevo el robot.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a97).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/hct-error
+Error de sobrecalentamiento de la caja de control (HCT)
+
+# Error de sobrecalentamiento de la caja de control (HCT)
+
+La caja de control está caliente y en la RB UI aparece el error HCT.
+
+## HCT: sobrecalentamiento de la caja de control
+
+- **HCT** Error en el que aparece HCT en la RB UI o en el registro.
+
+Es posible que la caja de control se haya sobrecalentado.
+
+PRECAUCIÓN
+
+Puede ocurrir cuando la temperatura ambiente es alta o ha habido una colisión fuerte.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down). Apague también el interruptor de alimentación inferior.
+
+[Figura: Apague el interruptor de alimentación inferior de la caja de control.]
+
+2. Espere 30~40 minutos con el equipo apagado.
+
+3. Compruebe la temperatura alrededor de la caja de control. La temperatura máxima de funcionamiento admisible es de 50°C.
+
+4. Vuelva a encender el equipo y active el robot.
+
+[Figura: Botón de activación (Control)]
+
+Manuales relacionados: [Entorno de uso](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/operating_environment)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-hct).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/fuse-a132
+Revisión del fusible de 24V (A132)
+
+# Revisión del fusible de 24V (A132)
+
+Cómo revisar el fusible de 24V de la caja de control cuando aparece el error A132.
+
+## A52~A55, A132: alimentación interna o fusible de la caja de control
+
+[Ver la descripción de cada código]
+- **A52** Error de la SMPS 48 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **A53** Error de la SMPS 24 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **A54** Error de la SMPS 12 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **A55** Error de la SMPS 5 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **A132** Fallo en la recepción de los datos de estado de la placa IO. Compruebe la conexión de los cables de la placa IO. Es posible que se haya fundido el fusible IO de 24V. Es posible que la SMPS de 24V de la caja de control esté dañada.
+- **M68** Error de la SMPS 48 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **M69** Error de la SMPS 24 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **M70** Error de la SMPS 12 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+- **M71** Error de la SMPS 5 de la caja de control. Compruebe la conexión de los cables. Es posible que se haya fundido un fusible.
+
+Puede tratarse de un cortocircuito en el cableado de 24V o de un fusible fundido.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada. No utilice fusibles de una capacidad distinta de la especificada.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Localice y repare el cortocircuito en el cableado conectado a los terminales de 24V. Empiece por el cableado añadido o modificado recientemente.
+
+3. Compruebe que no se hayan soltado los puentes de FUSE y de los terminales de alimentación externa.
+
+[Figura: Pantalla del error A53 y posición del fusible y de los terminales de alimentación externa]
+
+4. Con la alimentación apagada, compruebe si se ha fundido el fusible de 3A situado en FUSE.
+
+[Figura: FUSE (24V, 3A) y terminales de alimentación externa]
+
+5. Si se ha fundido, repare primero el cableado en cortocircuito y sustitúyalo después por otro fusible de 3A. Si el cortocircuito persiste, el fusible nuevo también puede fundirse.
+
+6. Encienda el equipo y vuelva a comprobarlo.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a132).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/inner-comm
+Error de comunicación interna de la caja de control (A50, A51)
+
+# Error de comunicación interna de la caja de control (A50, A51)
+
+En la RB UI aparece el error A50 o A51.
+
+## A50, A51: comunicación interna de la caja de control
+
+- **A50** Error de conexión L2C de la caja de control. Compruebe el cable LAN entre el PC de control y la interfaz de comunicación.
+- **A51** Error de conexión SafetyMCU de la caja de control. Consulte al fabricante.
+- **M72** Error de conexión L2C de la caja de control. Compruebe el cable LAN entre el PC de control y la interfaz de comunicación.
+- **M73** Error de conexión SafetyMCU de la caja de control. Consulte al fabricante.
+
+Es posible que haya un problema en la comunicación interna de la caja de control.
+
+1. [Apague por completo el equipo](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down) y vuelva a encenderlo.
+
+2. Active de nuevo el robot después de que la LCD cambie a "default".
+
+[Figura: Interruptor de alimentación principal superior. El arranque ha terminado cuando la LCD cambia de "Please Wait" a "default".]
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a50).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

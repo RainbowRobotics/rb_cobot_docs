@@ -1,0 +1,209 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/collision_detection_during_operation
+
+# Collision detection during operation
+
+The RB Series has two built-in collision detection functions:
+
+- External Collision Detection (Out-Collision Detection)
+- Internal Collision Detection (Self-Collision Detection)
+
+[Figure]
+
+[ (L) External Collision / (R) Internal Collision ]
+
+## 1. Details
+
+### 1.1 External collision detection function (Out Collision Detection)
+
+- Detects external impacts/collisions that are not defined beforehand.
+- Detects unexpected collisions with people or the surroundings.
+- The collision sensitivity can be changed in Setup.
+- While a program is running, the collision sensitivity can be changed in real time with the Set function.
+- For accurate collision detection, the payload, center of gravity and other values of the Tool must be set correctly.
+- If you operate with sensitive collision detection settings, motions with sudden acceleration/deceleration may be recognized as collisions.
+
+If an external collision is detected while the robot arm is actually moving in Real mode, the popup below appears.
+
+[Figure]
+
+- Resume button: Check the situation and continue the motion.
+- Halt button: Ends the program.
+
+In the popup window above, press the Resume button to continue the robot motion, or the Halt button to end the program.
+
+You can also tap the robot twice with your hand to continue the motion, just like pressing the Resume button.
+
+[Figure]
+
+### 1.2 Self-collision detection function (Self-Collision Detection)
+
+- When you give a motion command, the robot predicts in advance that it would collide with itself, and stops.
+- The robot also stops itself when it would go beyond the preset work area (Workspace), not only when it would collide with itself. The work area is set on the Setup screen.
+- You can also set a virtual collision detection box on the tool. If the box is expected to collide with the robot itself or to go out of the surrounding area, the robot stops itself.
+
+The virtual box on the tool is set in Setup-Tool.
+
+In the figure below, the user made a mistake with the jog and drove the robot toward itself. Just before the collision, the robot predicts it and stops, and a red warning appears in the user UI.
+
+[Figure]
+
+In the figure below, the user tried to leave the set work area while operating/teaching the robot. The robot stops itself just before leaving the work area, and a red warning appears in the user UI.
+
+[Figure]
+
+In the figure below, the user set a virtual collision prevention box on the tool, and the box is about to collide with the robot during operation.
+
+The robot predicts the collision and stops itself, and a red warning appears in the user UI.
+
+[Figure]
+
+If the robot stops because of self-collision detection while operating in Real Robot mode, use the direct teaching function to move the robot to a safe posture, then continue.
+
+### 1.3 Three ways to stop after a collision
+
+Select how the robot behaves after it detects an external collision. There are three options.
+
+1. **General Stop**: The robot pauses when a collision is detected.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: After detecting a collision, the robot moves in the direction that reduces the external force.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: After detecting a collision, the robot arm switches to Free drive mode for a certain time to soften the impact.
+
+#### General Stop
+
+The robot pauses when a collision is detected.
+
+[Figure: Stop position and setting of General Stop]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+After detecting a collision, the robot moves in the direction that reduces the external force.
+
+[Figure: Stop point and settings of Evasion Stop]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+When a collision is detected, the robot arm switches to Free drive mode for a certain time to soften the impact.
+
+[Figure: Motion of Free Drive Stop]
+
+[Figure: Settings of Free Drive Stop]
+
+If the weight is not set, the robot is likely to drop in the direction of gravity, so be sure to set the weight.
+
+### 1.4 Collision detection protection mode (Action after Collision)
+
+This function sets how the robot stops when a collision is detected.
+
+Depending on the environment, you can set the robot to **stop immediately** when a collision occurs, to move a certain distance in the **opposite direction** of the collision and then stop, or to **switch to direct teaching mode**.
+
+- **Settings path**: Set-up → Cobot → Action after Collision
+- **Types**: General Stop, Evasion Stop, Free Drive Stop
+
+### 1.5 Guide to selecting the protection mode
+
+| Mode | Feature | Recommended environment |
+|---|---|---|
+| General Stop | Stops immediately | General automation work |
+| Evasion Stop | Moves in the opposite direction, then stops | When the space is not narrow and the interference must be cleared after a collision |
+| Free Drive Stop | Switches to Free Drive | When a worker must adjust the position directly |
+
+Example 1017
+
+## 2. Try it: Change how the robot stops after a collision
+
+You can select one of the three methods above in two places, Setup and the program. Setup sets the default, and the program changes it only while the program is running.
+
+### 2.1 Set it in Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figure: Action after Collision setting in Setup]
+
+### 2.2 Set it in a program
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figure: Collision Stop Mode settings window of Set]
+
+[TIP]
+When the program ends, the default setting is restored.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Example 5016
+
+## 3. Try it: Check the robot's reaction in each protection mode
+
+**Features used:** Set-up › Cobot
+
+Change Action after Collision on the Cobot screen of Set-up and check how the robot stops when it collides.
+
+### 3.1 General Stop
+
+When a collision is detected, the robot stops at its current position.
+
+- The most basic protection method
+
+[Figure: Video]
+
+### 3.2 Evasion Stop
+
+When a collision is detected, the robot moves a certain distance in the direction **opposite** to the collision, then stops.
+
+- Smallest: Evades the least
+- Small: Evades a little
+- Normal: Default evasion
+- Big: Evades a lot
+- Biggest: Evades the most
+
+※ The larger the evasion distance, the farther the robot moves from the collision point before it stops.
+
+[Figure: Video]
+
+### 3.3 Free Drive Stop
+
+When a collision is detected, the robot switches to direct teaching mode after a certain time.
+
+In direct teaching mode, a worker can move the robot by hand to change its position.
+
+- Free Drive Stop (0.8 sec)
+- Free Drive Stop (1.6 sec)
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).
+
+Example 1009
+
+## 4. Try it: Tap the robot twice to resume (Hand TokTok)
+
+You can use the tap function explained above not only to restart a robot stopped by a collision, but also to get a worker's confirmation.
+
+### 4.1 Turn on the vibration sensor
+
+You must set 'TFB Vibration Sensor' to On as shown below.
+
+If it is not set, the TokTok function does not work. You can change this setting in the 'Setup' menu.
+
+[Figure: TFB Vibration Sensor setting in the Setup menu]
+
+### 4.2 Restart a program stopped by an external collision
+
+When the RB robot detects an external collision, the robot motion and the program flow pause.
+
+You can then resume the motion and the program by tapping the last joint of the robot twice.
+
+[Figure: Resuming the program and motion by tapping the robot twice at an external collision alarm]
+
+### 4.3 Wait for a worker's confirmation
+
+The system variable SD_HAND_TOKTOK stores whether the user has tapped the robot twice.
+
+You can use it when you need the user's confirmation or interaction with the robot.
+
+When the user lightly taps the end of the robot twice, the value of SD_HAND_TOKTOK changes to True.
+
+In the example below, the [Wait] command pauses the program flow and waits. When the Hand TokTok signal is received, the program flow resumes.
+
+[Figure: Program that uses SD_HAND_TOKTOK as the Wait condition]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_hand_toktok).

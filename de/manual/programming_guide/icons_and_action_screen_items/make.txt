@@ -1,0 +1,116 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/icons_and_action_screen_items/make
+
+# Make
+
+Bestandteile des Bildschirms Make
+
+[Abbildung]
+
+| Nr. | Beschreibung |
+| ① | Zeigt die Programmliste in Baumform an. |
+| ② | Zeigt den Winkel jedes Gelenks des Roboterarms und die kartesische Position des TCP an. |
+| ③ | TCP-Jog: Ändert die Position in kartesischen Koordinaten. (Basis-, Werkzeug- oder benutzerdefiniertes Koordinatensystem wählbar) / Joint-Jog: Ändert den Winkel jedes Gelenks. |
+| ④ | Schaltfläche zum Umschalten zwischen den Modi Simulation und Real. / ※ Um den echten Roboterarm zu bewegen, muss der Modus Real gewählt sein. |
+| ⑤ | Lädt gespeicherte Projekte und erstellt neue Projekte. |
+| ⑥ | Startet oder stoppt das Programm und enthält den Regler für die Bewegungsgeschwindigkeit. |
+| ⑦ | Enthält verschiedene Bearbeitungswerkzeuge wie Kopieren/Einfügen/Auskommentieren. |
+| ⑧ | Enthält die verschiedenen Programmfunktionen (Befehle/Aktionen). / Über den Pfeil rechts werden weitere Funktionen angezeigt. |
+| ⑨ | Legt die Jog-Methode fest: Smooth-Modus oder Tick-Modus. |
+
+[TIPP]
+
+- Teachen: Programmieren der Roboterbewegung, indem der Roboter von Hand bewegt wird
+- TCP (Tool Center Point): Der im Basiskoordinatensystem des Roboters definierte Werkzeugmittelpunkt. Er kann auch der Ursprung des Endeffektors sein.
+
+[Abbildung: Standardansicht]
+
+[Abbildung: Ansicht mit erweiterten Symbolen]
+
+[Abbildung: Ansicht nur mit Programm]
+
+## 1. Teach-Symbole (Funktionssymbole, Bildschirm Make)
+
+| Symbol | Beschreibung |
+| [Abbildung] | Legt die Bewegungsarten des Roboterarms beim Teachen fest. / Es gibt zwei Grundbewegungen: Move J / bewegt jedes Gelenk auf den angegebenen Zielwinkel, / Move L bewegt den TCP geradlinig zu den angegebenen TCP-Zielwerten. / Darauf aufbauend gibt es weitere / Bewegungen: Move JB, Move PB, Move JL, / Move ITPL und Move Pro, insgesamt also sieben integrierte Bewegungen. |
+| [Abbildung] | Mit dieser Funktion werden die Zielwerte als Unterelemente der Bewegungen eingegeben. / Bei Move J und Move JB sind die Zielwerte Gelenkwinkel. / Bei Move L, Move PB, Move JL, Move Pro und Move ITPL sind die Zielwerte / die kartesischen Koordinaten des TCP (x, y, z, rx, ry, rz). |
+| [Abbildung] | Neben Move gibt es eine eigene Funktion für Kreisbewegungen. / In einem Modus werden ein Startpunkt und zwei weitere Punkte / angegeben und ein Bogen durch alle drei Punkte gezeichnet. / In einem anderen Modus wird ein Kreis anhand von Mittelpunkt / und Drehachse gezeichnet. |
+| [Abbildung] | Diese Funktion speichert bestimmte Posen-/Positionsdaten als Variable, / die dann in anderen Bewegungsfunktionen aufgerufen werden kann. / Die Funktion selbst fährt diese Position jedoch nicht an. |
+| [Abbildung] | Die Funktion Pin Joint speichert bestimmte Gelenkwinkel als Variablen. / Sie fährt die angegebene Position nicht an. / Die Gelenkwinkel werden als Variablen gespeichert und können / in anderen Bewegungsfunktionen aufgerufen werden. |
+| [Abbildung] | Diese Funktion bewegt den Roboter entweder in die Startposition des Programms oder / in die Nullstellung der Gelenke. / Als Bewegungsart kann Move J oder Move L gewählt werden. |
+| [Abbildung] | Mit dieser Funktion wartet der Roboter auf eine Bedingung oder eine bestimmte Zeit. / Es gibt 5 Modi: / eine bestimmte Zeit warten, warten, solange eine Bedingung wahr ist, / das Warten beenden, wenn eine Bedingung wahr wird, / warten, solange eine Eingangsbedingung wahr ist, und / das Warten beenden, wenn eine Eingangsbedingung wahr wird. |
+| [Abbildung] | Diese Funktion gliedert Programmbefehle in Module, indem sie sie als Unterelemente gruppiert. / Jeder Ordner kann eigens benannt werden, was die Verwaltung des Programms erleichtert. |
+| [Abbildung] | Mit diesem Symbol fügen Sie dem Programm einen Kommentar oder eine Notiz hinzu. |
+| [Abbildung] | Diese Funktion beendet das Programm oder zeigt eine Alarmmeldung als Popup an. / Es gibt vier Optionen: Programm beenden, nur das Unterprogramm beenden, / nur die Unterprogramme des Ordners beenden und Alarmmeldung als Popup anzeigen. |
+| [Abbildung] | Die Funktion Debug dient zum Prüfen interner Werte. / Es gibt zwei Optionen: Debug Pop-up und User Log. / Mit Debug Pop-up lassen Sie sich bestimmte Variablenwerte oder / interne Parameter in einem Popup anzeigen. / Mit User Log schreiben Sie eine Zeichenkette oder String-Variable in das Protokollsystem. / Zu häufiges Protokollieren kann das System jedoch beeinträchtigen. |
+| [Abbildung] | Die Benutzereingabe hält das laufende Programm an, damit der Benutzer den Wert / einer Variablen/eines Arrays/Punkts/Zeichens/Global/ROM eingeben und ändern kann. / Je nach Situation können Sie den Wert ändern, ignorieren oder überspringen. |
+| [Abbildung] | Mit dieser Funktion steuern Sie zusätzlich zum Roboter externe Achsen. / Bis zu 6 können hinzugefügt werden. |
+| [Abbildung] | Mit diesem Symbol erstellen Sie eine bedingte Anweisung. / Mit If, Else if und Else erstellen Sie je nach Bedingung unterschiedliche Verzweigungen im Bewegungsprogramm. |
+| [Abbildung] | Mit diesem Symbol erstellen Sie eine weitere Art von bedingter Anweisung. Bei Switch definieren Sie jeden Fall einzeln. |
+| [Abbildung] | Diese Funktion umfasst das Pre Program, das nur einmal am Anfang ausgeführt wird, und das Post Program, / das die Funktionen nach dem Programmende festlegt. / Läuft das Programm wiederholt, etwa im Modus Play, wird das Pre Program nur einmal ausgeführt. / Einmalige Befehle wie Variablendeklaration oder Kommunikationseinstellung können Sie im Pre Program verwalten. / Die Funktionen im Post Program werden nach dem Programmende der Reihe nach ausgeführt. / Bewegungsbefehle können im Post Program nicht verwendet werden. |
+| [Abbildung] | Mit der Funktion Set stellen Sie verschiedene Parameter, / die normalerweise im Menü Setup festgelegt werden, direkt im Programm ein. / So können Sie bestimmte Einstellungen während der Programmausführung ändern. |
+| [Abbildung] | Mit der TCP-Einstellung ändern Sie den TCP-Wert während der / Programmausführung vorübergehend, indem Sie einen gespeicherten TCP-Wert laden. / TCP-Werte können vorab in der Tool List auf der Seite Setup gespeichert werden. |
+| [Abbildung] | Mit dieser Funktion für den manuellen Betrieb können Sie das Programm anhalten und / während der Ausführung die Handführung verwenden. |
+| [Abbildung] | Diese Funktion bewegt Robotergelenke und externe Achse gleichzeitig. |
+| [Abbildung] | Dies ist eine Schleifenfunktion. Sie wiederholt das Unterprogramm nach einer Bedingung oder Anzahl. / Es gibt vier Modi: / eine bestimmte Anzahl wiederholen, wiederholen, solange eine Bedingung wahr ist, / Do While (wird mindestens einmal ausgeführt und fortgesetzt, solange die Bedingung wahr ist) / und die Schleife beenden, wenn die Bedingung wahr wird. |
+| [Abbildung] | Diese Funktion verlässt eine Schleife zwangsweise. Sie wird unter der Wiederholfunktion verwendet. / Auch wenn für die Schleife eine Bedingung festgelegt ist, / kann sie mit Break vorzeitig verlassen werden. / Mit Continue springt der Programmablauf an den Anfang der Schleife. / Mit Jump springen Sie zu einer mit Here markierten Stelle in der Programmlogik. / Außerdem gibt es eine Funktion zum Springen zu einem Ordner oder zum Sprungziel. |
+| [Abbildung] | Die Funktion Thread hat zwei Optionen: / einen allgemeinen oder Non-stop-Thread hinzufügen und einen Event-Thread aufrufen. / Es gibt fünf Thread-Eigenschaften: allgemeiner Thread, Non-stop-Thread, Non-stop-Thread 2, / allgemeiner Event-Thread und Event-Non-stop-Thread. / Die Unterelemente des Threads laufen parallel zum Hauptprogramm. / Bewegungsbefehle können jedoch nicht unter der Funktion Thread eingefügt werden. |
+| [Abbildung] | Die G-Code-Funktion ist verfügbar, wenn eine G-Code-Datei im angegebenen Ordner liegt. / Der Roboter fährt die im G-Code definierte Bahn ab. |
+| [Abbildung] | Diese Funktion spielt eine mit der Bewegungsaufzeichnung gespeicherte Bewegung ab. / Die per Handführung aufgezeichnete Bewegung kann als Typ J oder L wiedergegeben werden. |
+| [Abbildung] | Diese Funktion passt die TCP-Position anhand des Schweißstroms an, der als Analogeingang zurückgemeldet wird. / Der Benutzer muss das Strom-/Spannungssignal an den Analogeingangsbereich (0~10V) von Rainbow anpassen. |
+| [Abbildung] | Diese Funktion erzeugt automatisch vordefinierte Bewegungen. / Es stehen mehrere vordefinierte Bewegungen zur Verfügung. Über die Parameter erstellen Sie die gewünschte Bewegung. |
+| [Abbildung] | Dieser Befehl steuert die Digitalausgänge der Steuerbox. Es gibt sieben Funktionen: / Einzelausgabe, Ausgabe als Bitkombination, Signal umschalten (Toggle), alle Signale ausgeben, / Einzelpuls, Pulsweitenmodulation (PWM) und bedingte Ausgabe. / Das gewählte Signal wird über den gewählten der 16 Anschlüsse ausgegeben. / Jeder Anschluss kann auf High, Low oder Bypass gesetzt werden. |
+| [Abbildung] | Dieser Befehl steuert die Analogausgänge der Steuerbox. / Die gewählte Spannung wird über den gewählten der vier Analoganschlüsse ausgegeben. / Jeder Anschluss kann eine Spannung von 0~10V ausgeben. / Es gibt zwei Funktionen: einzelne Analogausgabe und geschwindigkeitsabhängige Analogausgabe. |
+| [Abbildung] | Der Werkzeugflansch hat zwei Digitalausgänge. Diesen beiden Digitalausgängen können Sie Signale zuweisen. / Außerdem kann der Spannungspegel (0V, 12V oder 24V) des Ausgangs am Werkzeugflansch eingestellt werden. |
+| [Abbildung] | Dies ist die Greiferfunktion. Funktionen für Greifer anderer Hersteller sind vorinstalliert. / Wählen Sie den gewünschten Greifer und dessen Funktion aus, / um den Greifer einfach automatisch zu betreiben. |
+| [Abbildung] | Diese Funktion ist verfügbar, wenn ein E/A-Erweiterungsmodul angeschlossen ist. / Sie konfigurieren damit die Digital-/Analogausgänge des E/A-Erweiterungsmoduls. / Die Funktionsweise entspricht den normalen Digital- und Analogausgängen. |
+| [Abbildung] | Dies ist eine Makrofunktion speziell für das Lichtbogenschweißen. / Sie fasst Funktionen, die mit D.out oder Wait umgesetzt werden können, / in einem Makro zusammen, damit sie schnell verwendet werden können. / Die Einstellungen für das Schweißgerät nehmen Sie unter Setup > Device vor. |
+| [Abbildung] | Diese Funktion dient zur Verwendung digitaler Schweißgeräte. / Wählen Sie zuerst die Marke des digitalen Schweißgeräts / und dann Modus und Optionen, um das Schweißgerät einfach zu bedienen. |
+| [Abbildung] | Mit dieser Skriptfunktion schreiben Sie eigene Skripte. / Sie eignet sich für Berechnungen, Ersetzungen von Variablen / und Zuweisungen, die über die Grundfunktionen hinausgehen. |
+| [Abbildung] | Mit der Funktion Assign werden Variablen deklariert. Es gibt fünf Typen: / variable für einzelne Zahlen, / array für Zahlenfelder, / point für Positionsdaten (x, y, z, rx, ry, rz), / joint für Gelenkwinkel und string für Text. |
+| [Abbildung] | Diese Funktion legt Variablen (Einzelvariablen, Arrays, Punktvariablen usw.) fest, / die während der Programmausführung in Echtzeit überwacht werden. / Die festgelegten Variablen können Sie während der Ausführung in Echtzeit beobachten, / indem Sie rechts auf der Seite Make/Play auf das Symbol Monitor klicken. |
+| [Abbildung] | Diese Funktion gibt Daten über RS485/232 am Werkzeugflansch/an der Steuerbox aus. / Die Ausgabe ist im ASCII-Modus oder im Hex-Modus möglich. / Das Kommunikationsprotokoll wird im Menü Setup > Socket/Serial eingestellt. |
+| [Abbildung] | Dies ist die Socket-Kommunikationsfunktion. / Sie öffnet einen Socket, verbindet sich mit einem Server, sendet Anfragen / und empfängt bestimmte Daten vom Server. / Bis zu fünf verschiedene Server können gleichzeitig verbunden werden. |
+| [Abbildung] | Dies ist die Modbus-Client-Funktion. / Sie fordert Daten von einer bestimmten IP/Adresse an und liest die zurückgegebenen Daten. / Intervall und Format der Anfrage können festgelegt werden. / Für den in diesem Produkt enthaltenen Modbus-Server gibt es ein eigenes Protokoll. |
+| [Abbildung] | Diese Funktion bündelt Funktionen zur einfachen Verwendung externer Produkte wie HMI und SPS. / Wählen Sie das gewünschte Produkt und dessen Funktion aus. |
+| [Abbildung] | Diese Funktion fügt eine vorhandene Programmdatei (Teach-Datei) in das aktuelle Projekt ein. / Es gibt drei Optionen: Unterprogramm aufrufen, Befehlsinhalt kopieren und Programm wechseln. / Beim Aufruf als Unterprogramm kann das Unterprojekt angezeigt, aber nicht geändert werden. / Für Änderungen muss das Unterprojekt separat geöffnet werden. / Mit „Befehlsinhalt kopieren“ wird eine andere Programmdatei in bearbeitbarer Form eingefügt. / Während der Unterprogrammaufruf das Programm nur aufruft, / wird es hier in änderbarer Form kopiert. / „Programm wechseln“ ersetzt das Hauptprogramm durch ein anderes Projekt. |
+| [Abbildung] | Diese Funktion definiert sich wiederholende Aktionen. / Sie legt den Raum für die Wiederholung und die Aktionen an jeder Position fest. / An allen definierten Punkten werden dieselben Aktionen ausgeführt. / Diese Funktion eignet sich zum Palettieren. |
+| [Abbildung] | Dies ist die Funktion zur Förderbandverfolgung (Conveyor Tracking). / Sind Geschwindigkeit und Richtung des Förderbands eingestellt, werden die Unteraktionen / (L, PB, ITPL, Pro, Circle) der Conveyor-Funktion mit der Bewegung des Förderbands überlagert. |
+| [Abbildung] | Dies ist die Kraftregelungsfunktion. / Sie wählen Richtung und Koordinatensystem der gewünschten Kraft. / Auf die Unteraktionen wird die Kraftregelung automatisch angewendet. |
+| [Abbildung] | Diese Funktion dient speziell für Pendelbewegungen (Weaving). / Darunter liegende Bewegungen wie die L-Reihe und Circle werden mit den Pendeloptionen kombiniert. / Verfügbare Pendelmuster sind Trapezoidal, SineWave, Triangle, C-Wave und Circle. |
+| [Abbildung] | Diese Funktion dient speziell für Pendelbewegungen (Weaving). / Anders als bei der bisherigen Pendelfunktion ist hier das TCP-Koordinatensystem die Referenz. / Darunter liegende Bewegungen wie die L-Reihe und Circle werden mit den Pendeloptionen kombiniert. / Verfügbare Pendelmuster sind Trapezoidal, SineWave, Triangle, C-Wave und Circle. |
+| [Abbildung] | Diese Funktion wird für Schweißanwendungen verwendet. / Sie erkennt die Bewegung des Grundwerkstoffs und berücksichtigt Bewegung und Richtung beim Schweißen. |
+
+## 2. Bearbeitungssymbole (links auf dem Bildschirm Make)
+
+| Symbol | Beschreibung |
+| [Abbildung] | Verschiebt Befehle jeweils um eine Position nach oben oder unten. |
+| [Abbildung] | Macht Schritte rückgängig oder stellt sie wieder her, bis zu 50 Mal. |
+| [Abbildung] | Kopiert den ausgewählten Befehl, um ihn an anderer Stelle einzufügen. |
+| [Abbildung] | Fügt den kopierten oder ausgeschnittenen Befehl an der ausgewählten Stelle ein. |
+| [Abbildung] | Schneidet den ausgewählten Befehl aus. Er kann an anderer Stelle eingefügt werden. |
+| [Abbildung] | Löscht den ausgewählten Befehl. |
+| [Abbildung] | Auskommentieren: Verhindert die Ausführung des ausgewählten Befehls. / Auskommentierte Befehle bleiben im Programm, werden aber nicht ausgeführt. / Drücken Sie die Schaltfläche bei einem auskommentierten Befehl erneut, wird er wieder aktiv. |
+| [Abbildung] | Hebt die gewünschte Programmzeile hervor (Markierung). / So können Sie wichtige Programmzeilen kennzeichnen. / Es gibt zwei Farben: Blau und Rosa. |
+
+## 3. Jog und weitere Hilfsfunktionen (rechts auf dem Bildschirm Make)
+
+| Symbol | Beschreibung |
+| [Abbildung] | Bewegt den TCP im globalen Koordinatensystem, das fest mit der Basis verbunden ist. |
+| [Abbildung] | Bewegt den TCP im lokalen Koordinatensystem (Werkzeugkoordinatensystem), / das fest mit dem TCP verbunden ist. |
+| [Abbildung] | Bewegt den TCP im benutzerdefinierten Koordinatensystem / (User Coordinate). |
+| [Abbildung] | Bewegt jedes Gelenk des Roboterarms einzeln. |
+| [Abbildung] | Sammlung von Einstellungen wie Benutzerkoordinatensystem, / automatische TCP-Ermittlung und weitere Einstellungen, die sich mit Jog einfach nutzen lassen. / Grundsätzlich können diese Einstellungen auch im Menü Setup vorgenommen werden. |
+| [Abbildung] | Sammlung von Funktionen zum Anzeigen von Status- und Einstellwerten / wie E/A-Status des Systems, / Benutzerkoordinatensysteme sowie Strom und Temperatur des Roboters. |
+| [Abbildung] | Fenster zur Echtzeitbeobachtung der mit der Funktion Monitor / ausgewählten Variablen. / Zusätzlich zu den ausgewählten Variablen werden auch häufig benötigte / Systemvariablen angezeigt. |
+| [Abbildung] | Mit dieser Funktion wählen Sie den UI-Modus. / Der UI-Modus kann passend zu Kenntnisstand und Umgebung gewählt werden. / Es gibt vier Modi: Expert Mode, Beginner Mode, / Welding Mode (Analog) und Welding Mode (Digital). |
+
+## 4. Schaltflächen für Systemfunktionen
+
+| Symbol | Beschreibung |
+| [Abbildung] | Mit diesem Symbol wechseln Sie zum Startbildschirm oder zu einer anderen Seite. / (Es befindet sich oben links.) |
+| [Abbildung] | Mit diesem Symbol schalten Sie die Benutzeroberfläche aus. / Ist der Tablet-PC mit dem Roboter verbunden, / wird auch der Roboter ausgeschaltet. / Hier finden Sie auch die Funktion Screen Lock. (Das Symbol befindet sich unten rechts.) |
+
+[TIPP]
+
+- Die einzelnen Funktionen werden später ausführlich beschrieben.
+:::

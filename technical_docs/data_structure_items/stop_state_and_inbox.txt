@@ -1,0 +1,130 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/stop_state_and_inbox
+
+# Stop State and Inbox
+
+## 11.2.33 int op_stat_collisioin_occur
+
+Whether out-collision is detected (0 or 1)
+
+※ lower 2bits are valid
+
+## 11.2.34 int op_stat_sos_flag
+
+Robot Arm device error code during operation.
+
+> 0 = None
+
+> 1 = Encoder err (PVL)
+
+> 2 = CPU err
+
+> 3 = Big err
+
+> 4 = Input err
+
+> 5 = JAM err
+
+> 6 = Over current err
+
+> 7 = Position bound err
+
+> 8 = Mode err
+
+> 9 = Match err
+
+> 10 = Over current/Low voltage err
+
+> 11 = Temperature err
+
+> 12 = Speed over err
+
+※ lower 6bits are valid
+
+## 11.2.35 int op_stat_self_collision
+
+Whether self-collision is detected (0 or 1)
+
+It consists of a combination of bits.
+
+```C++
+(op_stat_self_collsion & 0b11) = Whether self-collision is detected (0 or 1)
+(op_stat_self_collsion>>2 & 0b11) = Last Out-collision State
+                                    1 : Out-Collision caused by motor torque
+                                    2 : Out-Collision caused by Accelerometer
+                                    3 : Out-Collision caused by Gyro sensor
+```
+
+**other 28 bits: control box time zone info
+
+## 11.2.36 int op_stat_soft_estop_occur
+
+Pause state flag (0 or 1)
+
+## 11.2.37 int op_stat_ems_flag
+
+Software (kinematics) emergency stop situation
+
+> 0 = None
+
+> 1 = Arm Stretch
+
+> 2 = Cartesian Limit
+
+> 3 = Joint Limit
+
+> 4 = Un-solvable
+
+※ lower 6bits are valid
+
+## 11.2.38 int information_chunk_2
+
+Information chunk to deliver various state information.
+
+It consists of a combination of bits.
+
+```C++
+(information_chunk_2 >> 0) & 0b11 = Config digital input 16 (0 or 1) (Not for user)
+(information_chunk_2 >> 2) & 0b1111111111111111 = Target welding voltage * 100
+(information_chunk_2 >> 18) & 0b11 = Is Under Robot Arm activating
+(information_chunk_2 >> 20) & 0b11 = PFL Mode
+(information_chunk_2 >> 22) & 0b11111111 = Robot Components Connection Ino
+```
+
+## 11.2.39 int information_chunk_3
+
+Information chunk to deliver various state information.
+
+It consists of a combination of bits.
+
+```C++
+(information_chunk_3 >> 0) & 0b11 = Config digital input 17 (0 or 1) (Not for user)
+(information_chunk_3 >> 2) & 0b1111111111111111 = TCP Speed(Velocity) * 10
+(information_chunk_3 >> 18) & 0b11 = Task Load Flag
+(information_chunk_3 >> 20) & 0b11 = LAN Cable Connection Info
+(information_chunk_3 >> 22) & 0b01 = is Safety EMS2 Pressed
+(information_chunk_3 >> 23) & 0b01 = is Safety PRS Pressed
+(information_chunk_3 >> 24) & 0b01 = is Safety HSS Pressed
+(information_chunk_3 >> 25) & 0b01 = is Safety SSS Pressed
+```
+
+## 11.2.40 int inbox_trap_flag[2]
+
+Whether or not detected by the Inbox # check-function. (\# = In Box number: 0 or 1)
+
+※ lower 4bits are valid
+
+## 11.2.41 int inbox_check_mode[2]
+
+Check-function mode of Inbox #. (\# = In Box number: 0 or 1)
+
+> 0 = None
+
+> 1 = Check Tool Flange center
+
+> 2 = Check TCP
+
+> 3 = Check Tool Box
+
+> 4 = Check all
+
+※ lower 4bits are valid

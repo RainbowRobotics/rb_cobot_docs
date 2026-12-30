@@ -1,0 +1,110 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/inbox_size
+
+# 인박스 영역 설정(Inbox Size)
+
+[그림]
+
+Inbox의 위치와 크기를 임시로 설정합니다. Setup-Inbox에서 설정하는 것과 같은 물리적 의미를 갖습니다.
+
+## 1. 세부 설명
+
+**사용 기능:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Inbox의 위치와 크기
+
+Inbox의 위치와 크기는 Setup 화면과 Set 아이콘, 두 곳에서 설정할 수 있습니다. 두 곳은 동일한 기능을 제공합니다.
+
+**Setup - Inbox**
+
+[그림: Setup의 Inbox 화면]
+
+Inbox 0과 1의 박스 중심점과 크기를 지정하기 위한 입력 패널입니다.
+
+좌표계는 제조사의 좌표계(로봇 Base 좌표계)와 동일합니다.
+
+변경 사항을 저장합니다.
+
+**Make - Set - Inbox Size**
+
+[그림: Set의 Inbox Size 설정 창]
+
+[그림: Set 아이콘]
+
+Inbox의 위치와 크기를 임시로 설정합니다.
+
+이 기능은 Setup → Inbox에서 설정하는 Inbox 기능과 동일한 기능을 제공합니다.
+
+프로그램이 종료되면 저장된 기본값으로 돌아갑니다.
+
+**Setup과 Set의 관계**
+
+[그림: Setup의 Inbox 설정 ①과 프로그램의 Inbox Size 설정 ②]
+
+①과 ②는 동일한 의미를 가집니다. ①은 Setup에서, ②는 프로그램에서 Inbox의 위치와 크기를 설정한 것입니다.
+
+### 1.2 확인할 부위(Mode)
+
+**Make - Set - Inbox**
+
+사용자가 **Inbox Checking 기능을 활성화**할 수 있습니다.
+
+Inbox Checking 기능은 로봇의 특정 부분이 **미리 정의된 영역(Setup 화면 또는 Set 기능을 통해 설정된 영역)** 안에 있는지를 확인하는 기능입니다.
+
+확인할 수 있는 로봇의 부분은 다음과 같습니다.
+
+[그림: Set의 Inbox Checking 모드 선택 창]
+
+- 툴 플랜지 중심이 지정된 영역 안에 있는지 여부
+- TCP가 지정된 영역 안에 있는지 여부
+- 그리퍼(툴 박스)의 일부가 지정된 영역 안에 있는지 여부
+- 위의 모든 항목
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[그림: 변수 모니터에 표시된 SD_INBOX_CHECK_MODE 값]
+
+Inbox 기능을 사용할 때, 설정된 Inbox 모드를 나타내는 변수입니다.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 확인 결과 사용하기
+
+**변수로 사용하기**
+
+박스의 크기와 위치는 Setup 모드의 Inbox 화면(또는 Set 기능)을 통해 설정할 수 있습니다.
+
+Inbox Checking 기능을 활성화한 후, 사용자는 Script, If 등과 같은 기능을 통해 해당 값을 활용할 수 있습니다.
+
+'Type' 항목에서 “Shared Data”를 선택합니다. 그 다음 “List” 항목에서 **SD_INBOX_TRAP_FLAG_0** (Inbox 0) 또는 **SD_INBOX_TRAP_FLAG_1** (Inbox 1) 변수를 사용할 수 있습니다.
+
+[그림: 로봇 툴이 Inbox 1 안에 있으면 SD_INBOX_TRAP_FLAG_1이 TRUE가 되는 그림과, Script 입력 도우미의 List에서 이 변수를 선택하는 화면]
+
+**디지털 출력으로 확인하기 (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[그림: I/O 화면에서 Inbox 상태를 디지털 출력에 할당하는 설정]
+
+Inbox의 상태는 디지털 출력(Digital Output)을 통해 확인할 수 있습니다.
+
+예제 1016
+
+## 2. 따라 하기: Inbox에 들어오면 디지털 출력 켜기
+
+위의 설정을 모두 사용해 봅니다. 로봇이 두 지점을 오가는 동안, Inbox 0에 들어오면 디지털 출력 0번이, Inbox 1에 들어오면 1번이 켜지는 프로그램입니다.
+
+### 2.1 프로그램 만들기
+
+1. 프로그램 시작 전 구간(PreProgram)에 Set을 넣고, Inbox 0과 1의 Mode를 Check Tool Flange Center로 설정합니다.
+2. Set의 Inbox Size로 Inbox 0과 1의 위치와 크기를 설정합니다.
+3. Repeat 안에 Move J를 넣고, 로봇이 오갈 포인트 2개를 만듭니다.
+4. General Thread의 Repeat 안에 If를 넣고, SD_INBOX_TRAP_FLAG_0 == true이면 D.Out 0번을 H, 아니면 L로 출력합니다.
+5. 같은 방법으로 SD_INBOX_TRAP_FLAG_1 == true이면 D.Out 1번을 H, 아니면 L로 출력합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_inbox)에서 볼 수 있습니다.

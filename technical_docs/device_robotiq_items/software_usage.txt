@@ -1,0 +1,105 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_robotiq_items/software_usage
+
+# Software Usage
+
+CAUTION
+
+- Before connecting the device, proceed with the connection process with the power off state.
+
+- The UI screen configuration may differ depending on the software version.
+
+## 1. Robotiq Hand-E
+
+Make page > Command Actions > Gripper
+
+[Figure]
+
+## 2. Robotiq 2F-85
+
+Make page > Command Actions > Gripper
+
+[Figure]
+
+## 3. Robotiq 2F-140
+
+Make page > Command Actions > Gripper
+
+[Figure]
+
+## 4. Robotiq EPick
+
+Make page > Command Actions > Gripper
+
+[Figure]
+
+## 5. FT300 calibration
+
+Make page > Right side bar > Setting
+
+[Figure]
+
+## 6. Auto COM (COG) finding with the FT300
+
+Make page > Right side bar > Setting
+
+[Figure]
+
+## 7. Force control with the FT300
+
+Make page > Command Actions > Force
+
+[Figure]
+
+Example 5008
+
+## 8. Try it: Pick and place with a Robotiq gripper
+
+Connect the gripper, then create a program with the Gripper function in the order initialization, reset, movement.
+
+### 8.1 Concept
+
+- There are two ways to connect the robot and the gripper.
+1) Connect to the tool flange
+2) Connect to the RB controller
+- We recommend the tool flange connection because it makes the Robotiq gripper easy to control.
+- If you use the tool flange, you must make a connection cable.
+- If you connect to the RB controller, you must communicate with the robot through the USB port.
+
+[Figure: Concept screen]
+
+(Robotiq Hand-E)
+
+### 8.2 Hardware connection – Tool Flange
+
+[Figure: Hardware connection – Tool Flange screen]
+
+Connection between Robotiq's tool changer (left) and the RB 12Pin Connector (right). The connector picture on the right shows the connector mounted on the robot side.
+
+CAUTION
+
+Be careful not to cause a short circuit when making the cable.
+
+### 8.3 Hardware connection – Control box
+
+[Figure: Hardware connection – Control box screen]
+
+### 8.4 Create the robot program
+
+[Figure: Robot program screen]
+
+- Gripper (Initialization): Gripper initialization
+- Gripper (Reset): Gripper reset
+- Gripper (Movement): Gripper movement
+
+[Figure: Robot program screen]
+
+From left, the Grip initialization, Grip reset and Grip movement screens.
+
+[Note]
+If you use dual grippers, change the ID of the second gripper to 10 and set "Gripper Connection Point" to "Tool Flange (second, ID=10)".
+
+### 8.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).

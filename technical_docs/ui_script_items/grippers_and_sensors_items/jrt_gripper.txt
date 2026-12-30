@@ -1,0 +1,203 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/grippers_and_sensors_items/jrt_gripper
+
+# JRT Gripper
+
+## 12.8.16 gripper_jrt_jegb485_init(v)
+
+JRT – JEGB485 gripper initialization.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb485_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.17 gripper_jrt_jegb485_go(v, v)
+
+JRT – JEGB485 gripper movement.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target position % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb485_go(1, 100)  # Move the gripper connected to the control box to 100% position.
+```
+
+## 12.8.18 gripper_jrt_jegb485_go(v, v, v, v)
+
+JRT – JEGB485 gripper movement with advanced setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target position % (Range: 0~100)
+
+v: Target Velocity % (Range: 0~100)
+
+v: Target acceleration % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb485_go(1, 100, 50, 50)
+# Move the gripper connected to the control box to 100% position. (with speed & acceleration 50%)
+```
+
+## 12.8.19 gripper_jrt_jegb485_set(v, v, v, v)
+
+JRT – JEGB485 gripper setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target Velocity % (Range: 0~100)
+
+v: Target acceleration % (Range: 0~100)
+
+v: Target Force % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb485_set(1, 50, 30, 20)
+# Set the motion properties speed/acceleration/force of the gripper connected to the control box to 50, 30, and 20%, respectively
+```
+
+## 12.8.20 gripper_jrt_jegb4140_init(v)
+
+JRT – JEGB4140 gripper initialization.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb4140_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.21 gripper_jrt_jegb4140_go(v, v)
+
+JRT – JEGB4140 gripper movement.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target position % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb4140_go(1, 100)  # Move the gripper connected to the control box to 100% position.
+```
+
+## 12.8.22 gripper_jrt_jegb4140_go(v, v, v, v)
+
+JRT – JEGB4140 gripper movement with advanced setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target position % (Range: 0~100)
+
+v: Target Velocity % (Range: 0~100)
+
+v: Target acceleration % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb4140_go(1, 100, 50, 50)
+# Move the gripper connected to the control box to 100% position. (with speed & acceleration 50%)
+```
+
+## 12.8.23 gripper_jrt_jegb4140_set(v, v, v, v)
+
+JRT – JEGB4140 gripper setting.
+
+- Input :
+
+v: Connection port for the Gripper/Sensor.
+
+- 0 = RS485 of the Tool Flange board.
+- 1 = RS485 of the Control Box.
+
+v: Target Velocity % (Range: 0~100)
+
+v: Target acceleration % (Range: 0~100)
+
+v: Target Force % (Range: 0~100)
+
+- Return :
+
+None.
+
+Example :
+
+```
+gripper_jrt_jegb4140_set(1, 50, 30, 20)
+# Set the motion properties speed/acceleration/force of the gripper connected to the control box to 50, 30, and 20%, respectively
+```

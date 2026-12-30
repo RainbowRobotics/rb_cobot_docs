@@ -1,0 +1,97 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/software_update_items/how_to_update_software
+
+# Cómo actualizar el software
+
+ADVERTENCIA
+
+- Las actualizaciones del sistema deben realizarse siempre mediante una conexión USB.
+
+- Se recomienda hacer una copia de seguridad de los archivos de programa (.wsl) de la UI de la tablet antes de actualizar el sistema.
+
+## 1. La actualización del sistema de Rainbow Robotics se realiza en dos pasos.
+
+Actualización de la UI mediante la instalación del APK → actualización del software del sistema (caja de control)
+
+## 2. Copia de seguridad de los archivos de programa
+
+Conecte la tablet a un PC, obtenga los archivos de programa (.wsl) en la siguiente ruta y guarde una copia.
+
+- Se recomienda guardar la copia de estos archivos antes de continuar con el siguiente paso.
+
+Tablet > Android > data > com.rainbow.cobot > files > work > copiar los archivos .wsl
+
+## 3. Actualización del programa de UI
+
+El programa de UI para tablet de Rainbow Robotics se distribuye en formato APK.
+
+Es un archivo de instalación igual que el de cualquier aplicación Android. Por tanto, para actualizar el programa de UI, copie el archivo APK en la tablet e instálelo.
+
+[ADVERTENCIA]
+
+- Rainbow Robotics recomienda eliminar la aplicación existente antes de instalar la nueva.
+- Al eliminar la aplicación existente también se borran los archivos de programa (.wsl); por ello, haga la copia de seguridad del paso 2 antes de continuar.
+- Si se actualiza sin eliminar la aplicación existente, se conservan los archivos de programa (wsl) y los demás ajustes. Aun así, se recomienda realizar la copia de seguridad del paso 2.
+:::
+
+Copie en la tablet el archivo APK distribuido → instale el APK
+
+## 4. Conexión entre la tablet PC y la caja de control
+
+Conecte la tablet a la caja de control con un cable USB y ejecute el programa de UI. Después de ejecutarlo, establezca la comunicación entre la tablet y la caja de control.
+
+- Si la comunicación entre la tablet y la caja de control es correcta, la primera casilla se ilumina en azul. Por motivos de seguridad, se recomienda no inicializar el brazo robótico.
+
+    Inicio de la UI → Make o Setup → pulse el botón ‘State’ de la parte superior derecha
+     [Figura]
+    → Connect
+
+## 5. Acceso a la actualización del software del sistema y activación
+
+Vaya a la ruta de actualización del software del sistema, como se muestra a continuación.
+
+Inicio de la UI → Setup → pestaña System
+
+[Figura]
+
+En la sección [Software Update] de la izquierda, marque la casilla Activate.
+
+[Figura]
+
+## 6. Ejecución de la actualización del software del sistema de la caja de control
+
+Aparece el botón Update; púlselo para abrir una ventana emergente.
+
+En la parte superior de la pantalla, pulse **System reboot after software update.**
+
+[Figura]
+
+Pulse el botón “OK” para actualizar el software de la caja de control.
+
+[Figura]
+
+Si la actualización finaliza correctamente después de pulsar OK, el PC de la caja de control se reinicia automáticamente en 5 ~ 15 segundos.
+
+[Figura]
+
+- Durante el reinicio, en el LCD de la caja de control se muestra “Please Wait…”. Esto indica que la caja de control se está reiniciando.
+- Una vez finalizado el reinicio, en el LCD de la caja de control se muestra “Normal Operation” (u otro mensaje, como “USB CONNECTED”).
+
+## 7. Comprobación de la actualización del software
+
+Vuelva a conectar la tablet con la UI y la caja de control.
+
+    Inicio de la UI → Make → pulse el botón ‘State’
+     [Figura]
+    → Connect
+
+Al volver a la pantalla de inicio de la UI, la versión del software se muestra en la parte superior izquierda (o en la superior derecha o inferior izquierda, según la versión de la UI). Compruebe que se haya actualizado a la versión correcta.
+
+"System Version" es la versión de software de la caja de control, y "UI Version", la versión de software de la tablet PC.
+
+[Figura]
+
+[Figura]
+
+Si la actualización ha finalizado correctamente, debe aparecer
+
+System Version: 25122404 [8.0.4], Ui Version: 8.0.4

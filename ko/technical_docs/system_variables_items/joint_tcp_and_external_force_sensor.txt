@@ -1,0 +1,159 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/joint_tcp_and_external_force_sensor
+
+# 관절·TCP·외부 힘 센서
+
+## 8.11.12 SD_J#_ANG
+
+SD_J0_ANG
+
+SD_J1_ANG
+
+SD_J2_ANG
+
+SD_J3_ANG
+
+SD_J4_ANG
+
+SD_J5_ANG
+
+로봇 팔의 관절 엔코더 각도 값을 나타내는 변수입니다.
+
+(단위: degree)
+
+## 8.11.13 SD_J#_CUR
+
+SD_J0_CUR
+
+SD_J1_CUR
+
+SD_J2_CUR
+
+SD_J3_CUR
+
+SD_J4_CUR
+
+SD_J5_CUR
+
+로봇 팔의 관절 전류 값을 나타내는 변수입니다.
+
+(단위: A)
+
+## 8.11.14 SD_EXT_AXIS_#
+
+SD_EXT_AXIS_0
+
+SD_EXT_AXIS_1
+
+SD_EXT_AXIS_2
+
+SD_EXT_AXIS_3
+
+SD_EXT_AXIS_4
+
+SD_EXT_AXIS_5
+
+부가축의 관절 지령 값을 나타내는 변수입니다.
+
+(단위: degree)
+
+## 8.11.15 SD_EXJ#_ANG
+
+SD_EXJ0_ANG
+
+SD_EXJ1_ANG
+
+SD_EXJ2_ANG
+
+SD_EXJ3_ANG
+
+SD_EXJ4_ANG
+
+SD_EXJ5_ANG
+
+부가축의 관절 엔코더 각도 값을 나타내는 변수입니다.
+
+(단위: degree)
+
+## 8.11.16 SD_BEGIN_J#
+
+SD_BEGIN_J0
+
+SD_BEGIN_J1
+
+SD_BEGIN_J2
+
+SD_BEGIN_J3
+
+SD_BEGIN_J4
+
+SD_BEGIN_J5
+
+Begin 위치에 설정된 각 관절 각도 값을 나타내는 변수입니다.
+
+(단위: degree)
+
+## 8.11.17 SD_TCP_X
+
+SD_TCP_X
+
+SD_TCP_Y
+
+SD_TCP_Z
+
+SD_TCP_RX
+
+SD_TCP_RY
+
+SD_TCP_RZ
+
+베이스 (글로벌) 좌표계를 기준으로 TCP의 위치/회전 값을 나타냅니다.
+
+(단위: mm & degree)
+
+## 8.11.18 SD_TCP_X_REF
+
+SD_TCP_X_REF
+
+SD_TCP_Y_REF
+
+SD_TCP_Z_REF
+
+SD_TCP_RX_REF
+
+SD_TCP_RY_REF
+
+SD_TCP_RZ_REF
+
+베이스 (글로벌) 좌표계를 기준으로 TCP의 위치/회전 값을 나타냅니다.
+
+(단위: mm & degree)
+
+## 8.11.19 SD_EFT_FX
+
+SD_EFT_FX
+
+SD_EFT_FY
+
+SD_EFT_FZ
+
+SD_EFT_MX
+
+SD_EFT_MY
+
+SD_EFT_MZ
+
+외부 힘 센서(External Force Torque sensor)에서 전달받은 센서 값을 나타내는 변수입니다.
+
+FX, FY, FZ는 힘 (N)을 나타내며, MX, MY, MZ는 토크 (Nm)를 의미합니다.
+
+각 X, Y, Z 값들의 기준 축은 센서 제조사의 좌표계를 기준으로 합니다.
+
+(단위: N, Nm)
+
+## 8.11.20 SD_EFT_F_SIZE
+
+외부 힘 센서(External Force Transducer)에서 힘의 크기 (3축의 합)를 나타내는 변수입니다. (N)
+
+## 8.11.21 SD_EFT_M_SIZE
+
+외부 힘 센서(External Force Transducer)에서 모멘트 토크의 크기 (3축의 합)를 나타내는 변수입니다. (Nm)

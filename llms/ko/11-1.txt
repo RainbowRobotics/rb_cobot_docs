@@ -1,0 +1,1276 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication
+11.1 소켓 통신 기본
+
+# 소켓 통신 활용 기본 안내서 v2.0
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication_items/basic_concept_description
+11.1.1 기본 개요
+
+# 기본 개요
+
+Rainbow Robotics 에서 제공하는 TCP/IP 소켓 통신을 이용한 어플리케이션 개발에는 크게 두 가지 방식을 사용할 수 있습니다.
+
+## 1. 일반 소켓 통신을 통한 데이터 교환
+
+- Rainbow Robotics 시스템은 TCP/IP 의 서버 또는 클라이언트가 될 수 있습니다.
+- 상대방 PC/시스템과 유효한 데이터 (숫자, 배열, 문자열 등) 만 주고 받는 방식입니다.
+- 사용자는 Rainbow Robotics 의 UI 를 이용하여 프로그램을 구성합니다.
+- 상대방 PC/시스템에서 특정 데이터를 보내면, 해당 데이터를 활용하여 동작/프로그램을 수행 가능합니다.
+
+[그림]
+
+## 2. 외부 제어 스크립트를 통한 로봇 제어
+
+- Rainbow Robotics 시스템은 TCP/IP 의 서버로 동작합니다. (포트 5000/5001 사용)
+- 기본적으로 Rainbow Robotics 의 UI를 사용하는 것이 아니라, 사용자가 직접 운용 프로그램을 원하는 개발 언어로 만드는 방식입니다.
+- Rainbow Robotics 에서 규정한 전용 스크립트 문법에 맞게 사용자가 문자열을 보냅니다.
+- 사용자의 개발 언어는 상관없습니다. (JAVA, C++, Python 등)
+- 문법에 맞는 스크립트 문자열을 규정된 포트로 전송만 하면 됩니다.
+
+[그림]
+
+TCP/IP 소켓 통신을 위해서는 사전에 Rainbow Robotics 컨트롤 박스의 IP 주소가 세팅 되어야 합니다.
+
+IP 주소 및 Netmask 등은 UI Program을 통해서 세팅합니다.
+
+Setup 페이지의 System 란에서 설정 및 확인 가능합니다.
+
+[그림]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication_items/method_1_data_exchange_based_on_general_tcp
+11.1.2 [방식 1] 일반 소켓 통신을 통한 데이터 교환
+
+# [방식 1] 일반 소켓 통신을 통한 데이터 교환
+
+[그림]
+
+- RB 시스템은 TCP/IP 의 서버 또는 클라이언트가 될 수 있습니다.
+- RB 시스템이 서버일 경우 사용자 시스템은 클라이언트이고 RB 시스템이 클라이언트일 경우 사용자 시스템은 서버로 작동시키면 됩니다.
+
+어느 쪽을 서버로 사용할지는 사용자의 편의에 따라 선택하면 됩니다.
+- 상대방 PC/시스템과 유효한 데이터 (숫자, 배열, 문자열 등) 만 주고 받는 방식입니다.
+- 사용자는 RB 의 UI 프로그램을 이용하여 프로그램을 구성합니다.
+- 상대방 PC/시스템에서 특정 데이터를 보내면, 해당 데이터를 활용하여 동작/프로그램을 수행 가능합니다.
+- 주고 받는 데이터는 기본적으로 Ascii String(문자열) 입니다.
+- 문자열을 주고 받고, 필요에 따라 문자열 함수를 활용하여, 문자열을 숫자 또는 배열 등으로 변환하여 사용 가능합니다.
+- 양 쪽 시스템의 IP 주소는 사용자가 설정 가능합니다.
+- 통신할 포트의 경우 예약된 포트 번호 (1000번 미만 포트들, 2000, 2001, 5000, 5001)를 제외한 모든 번호가 사용 가능합니다.
+
+아래의 예시는 [**방식 1**]을 사용했을 때 로봇 프로그램 구성의 간단한 예시입니다.
+
+본 안내서에서는 아래의 예시 및 예시에 사용된 기능을 별도로 설명하지 않습니다.
+
+각 기능에 대한 설명과 다양한 예시는 별도의 ‘소켓 통신 예시 문서’를 통해 참고하세요.
+
+[그림]
+
+[ RB 시스템을 TCP 클라이언트로 사용할 경우 예 ]
+
+[그림]
+
+[ RB 시스템을 TCP 서버로 사용할 경우 예 ]
+
+## 1. 세부 설명
+
+### 1.1 Socket 기능 살펴보기
+
+[Socket] 기능은 TCP/IP 통신을 사용하여 상대 시스템과 데이터를 송수신할 때 사용됩니다.
+
+로봇 컨트롤 박스는 소켓 통신에서 서버 또는 클라이언트로 동작할 수 있습니다.
+
+[Socket] 아이콘은 아래와 같습니다.
+
+[그림: Socket 아이콘]
+
+아이콘을 클릭하면 아래와 같이 프로그램 트리에 [Socket] 기능이 삽입됩니다.
+
+[그림: 프로그램 트리에 삽입된 Socket 명령]
+
+[Socket] 기능에는 다음과 같은 하위 옵션이 있습니다. 서로 다른 연결을 관리하는 5개의 소켓 핸들러(0 ~ 4)를 사용할 수 있습니다.
+
+- Open
+- Close
+- Read String
+- Send String
+- Read ASCII Variable
+- Read ASCII Array
+
+### 1.2 Socket의 하위 옵션
+
+**Open**
+
+선택한 소켓 핸들러(0 ~ 4)를 열고 상대 서버와 연결합니다.
+
+이 옵션을 사용하려면 연결하려는 서버의 IP 주소와 포트 번호를 설정해야 합니다.
+
+[그림: Socket 설정 창에서 Type을 Open으로 선택한 화면]
+
+IP 주소에 0.0.0.0을 입력하면 해당 소켓 핸들러는 소켓 **서버**로 동작하며, Port에 입력한 번호로 포트를 엽니다.
+
+**Close**
+
+상대 시스템과의 통신을 종료하고 소켓 핸들러를 종료합니다.
+
+[그림: Socket 설정 창에서 Type을 Close로 선택한 화면]
+
+**Read String**
+
+소켓 통신을 통해 수신한 ASCII 문자열을 선택한 String 변수에 저장하는 기능입니다.
+
+[그림: Socket 설정 창에서 Type을 Read String으로 선택한 화면]
+
+**Send String**
+
+소켓 통신을 통해 원하는 문자열을 상대 시스템으로 전송하는 기능입니다.
+
+사용자는 입력 창에 문자열을 직접 입력하거나, 미리 정의된 문자열(String) 타입 변수를 전송할 수 있습니다.
+
+[그림: Socket 설정 창에서 Type을 Send String으로 선택한 화면]
+
+**Read ASCII Variable**
+
+소켓을 통해 수신한 문자열이 숫자 형태인 경우, 이를 숫자로 변환하여 선택한 Variable 변수에 저장하는 기능입니다.
+
+[그림: Socket 설정 창에서 Type을 Read ASCII Variable로 선택한 화면]
+
+**Read ASCII Array**
+
+소켓을 통해 수신한 문자열이 숫자 배열 형태인 경우, 이를 숫자 배열로 변환하여 선택한 Array 변수에 저장하는 기능입니다.
+
+[그림: Socket 설정 창에서 Type을 Read ASCII Array로 선택한 화면]
+
+### 1.3 데이터 형식 규칙과 시스템 변수
+
+[Socket]의 Read ASCII Variable, ASCII Array, String 옵션을 사용하기 위해서는 다른 시스템에서 수신되는 데이터 형식이 반드시 다음과 같은 형식을 따라야 합니다.
+
+**Read ASCII Variable**
+
+수신된 문자열이 숫자로만 구성되어 있을 경우 <Read ASCII Variable>을 통해 읽을 수 있습니다.
+
+변환된 숫자는 **Variable** 변수에 저장됩니다.
+
+- Ex) “123.456” => 123.456
+- Ex) “123.456s” : 숫자로만 이루어진 문자열이 아니므로 변환할 수 없습니다.
+
+**Read ASCII Array**
+
+수신된 문자열이 숫자 배열 형식(“{#, #, #, #}”)일 경우 <Read ASCII Array>를 통해 배열로 읽을 수 있습니다. 변환된 숫자 배열은 **Array** 변수에 저장됩니다.
+
+- Ex) “{100, 200, 300}” => {100, 200, 300}
+- Ex) “{100, 200, 300s}” : 순수 숫자 배열 형식이 아니므로 변환할 수 없습니다.
+
+**시스템 변수**
+
+RB Series에는 소켓 상태와 소켓을 통해 들어오는 데이터를 확인할 수 있도록 기본 시스템 변수가 제공됩니다. 내부 변수는 아래와 같으며, Script Function 또는 변수에 접근할 수 있는 기능(예: If)을 통해 사용할 수 있습니다.
+
+- **SD_SOCK_IS_OPEN_#** (#은 소켓 번호 0 ~ 4)
+소켓이 열려 있는지 또는 서버와 연결되어 있는지를 저장하는 변수입니다.
+사용자가 <Socket-Open>을 통해 소켓을 열거나 연결한 후, ‘If (SD_SOCK_IS_OPEN_#)’를 사용하여 해당 소켓이 정상적으로 연결(bind)되었는지 확인할 수 있습니다.
+- **SD_SOCK_LAST_READ_#** (#은 소켓 번호 0 ~ 4)
+마지막 Read 함수의 실행 결과를 저장하는 변수입니다. 이를 통해 Read 함수가 정상적으로 실행되었는지 확인할 수 있습니다.
+예를 들어 Socket 기능에서 ReadAsciiVariable 옵션을 사용한 후, ‘If (SD_SOCK_LAST_READ_0)’를 사용하여 마지막 Read 함수가 정상적으로 수행되었는지 확인할 수 있습니다. 서버로부터 데이터가 수신되지 않은 경우 이 변수의 값은 0이 됩니다.
+
+예제 2001
+
+## 2. 따라 하기: 클라이언트와 서버로 데이터 주고받기
+
+**사용 기능:** Socket, Script
+
+위에서 설명한 옵션과 시스템 변수로 실제 프로그램을 만듭니다. 먼저 RB 시스템을 클라이언트로, 다음에는 서버로 사용합니다.
+
+### 2.1 RB 시스템을 Socket Client로 사용하기
+
+**프로그램 만들기**
+
+[그림: 서버에 연결해 문자열을 주고받는 클라이언트 프로그램과 줄마다의 설명]
+
+1. 포트 번호 5555를 사용하여 서버 ‘192.168.200.50’에 연결합니다.
+2. 소켓이 서버에 정상적으로 연결되었는지 확인합니다. (True = 연결됨, False = 연결 실패)
+3. 문자열 “Hello!!”을 서버로 전송합니다.
+4. 서버로부터 문자열을 수신한 후, 해당 문자열 데이터를 문자열 변수 **recv_str**에 저장합니다.
+5. 수신에 문제가 없는지 확인한 후, 수신된 문자열을 [Debug] 기능을 통해 표시합니다.
+이때 SD_SOCK_LAST_READ_# 변수는 Read 함수가 성공하면 True를 반환합니다.
+
+**소켓 명령 설정하기**
+
+프로그램의 각 소켓 명령은 아래와 같이 설정합니다.
+
+[그림: 프로그램의 Open, Send String, Read String 명령과 각각의 설정 창]
+
+**실행해서 확인하기**
+
+[그림: 동작 영상]
+
+### 2.2 RB 시스템을 Socket Server로 사용하기
+
+**프로그램 만들기**
+
+[그림: 서버로 동작하며 숫자를 받아 표시하는 프로그램과 줄마다의 설명]
+
+1. IP 주소에 0.0.0.0을 입력하면 RB 시스템은 서버 모드로 동작합니다.
+2. 서버 모드에서는 **SD_SOCK_IS_OPEN_#** 변수를 통해 클라이언트가 연결되었는지 여부를 확인할 수 있습니다.
+3. 문자열 “Hello client”를 클라이언트로 전송합니다.
+4. 클라이언트로부터 숫자를 수신한 후, 해당 숫자 데이터를 변수 **recv_var**에 저장합니다.
+5. 수신에 문제가 없는지 확인한 후, 수신된 변수를 [Debug] 기능을 통해 표시합니다.
+이때 SD_SOCK_LAST_READ_# 변수는 Read 함수가 성공하면 **True**를 반환합니다.
+
+**소켓 명령 설정하기**
+
+프로그램의 각 소켓 명령은 아래와 같이 설정합니다.
+
+[그림: 프로그램의 Open, Send String, Read ASCII Variable 명령과 각각의 설정 창]
+
+**실행해서 확인하기**
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_tcp_socket)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication_items/method_2_robot_control_via_external_script
+11.1.3 [방식 2] 외부 제어 스크립트를 통한 로봇 제어
+
+# [방식 2] 외부 제어 스크립트를 통한 로봇 제어
+
+[그림]
+
+- RB 시스템은 TCP/IP 의 서버로 동작합니다. (포트 5000/5001 사용)
+- 기본적으로 RB 의 UI 를 사용하는 것이 아니라, 사용자가 직접 운용 프로그램을 원하는 개발 언어로 만드는 방식입니다.
+- RB 에서 규정한 전용 스크립트 문법에 맞게 사용자가 문자열을 보냅니다.
+- 사용자의 개발 언어는 상관없습니다. (JAVA, C#, C/C++, Python 등)
+- 사용자의 개발 언어에 상관없이 문법에 맞는 스크립트 문자열을 규정된 포트로 전송만 하면 됩니다.
+- 5000 번 포트는 사용자의 명령어를 RB 시스템에 보내는데 사용합니다. (동작 명령 등)
+- 5001 번 포트는 RB 시스템의 상태 정보를 사용자에게 알려주는데 사용합니다. (관절 각도, 동작 여부, 각종 상태 정보 등)
+
+[그림]
+
+외부 제어 스크립트를 통한 제어의 자세한 설명은 [부록 E 외부 스크립트 제어 API](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/ext_script_api)에 있습니다.
+로봇 동작 명령어 스크립트의 경우 두 가지 형태가 존재합니다.
+
+- 서술형 ([부록 E 외부 스크립트 제어 API](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/ext_script_api)에 설명)
+- 함수형 ([12. RB/Ui 스크립트](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script)에 설명)
+
+어떤 형태를 사용해도 상관없습니다. 명령어를 5000번 포트로 보내기만 하면 됩니다.
+
+## 1. Example 1 - Move J
+
+아래 예시는 Move J로 6개 관절을 0,45,90,0,90,0도로 이동하기 위한 서술형과 함수형 두 형태의 예시입니다.
+
+### 1.1 서술형 명령어 예시:
+
+```
+“jointall 0.3, 0.1, 0, 45, 90, 0, 90, 0”
+```
+
+### 1.2 함수형 명령어 예시:
+
+```
+“move_j(jnt[0, 45, 90, 0, 90, 0], 60, 80)”
+```
+
+## 2. Example 2 - Move L
+
+아래 예시는 Move L로 직교좌표계 100,200,300,0,90,0으로 이동하기 위한 서술형과 함수형 두 형태의 예시입니다.
+
+### 2.1 서술형 명령어 예시:
+
+```
+“movetcp 0.2, 0.1, 100, 200, 300, 0, 90, 0”
+```
+
+### 2.2 함수형 명령어 예시:
+
+```
+“move_l(pnt[100, 200, 300, 0, 90, 0], 100, 300)”
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_communication_items/etc
+11.1.4 기타
+
+# 기타
+
+Rainbow Robotics 에서는 '외부제어 스크립트' 예시 프로그램을 제공합니다.
+
+- 예시 프로그램에 대한 설명은 [부록 E 외부 스크립트 제어 API](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/ext_script_api)에 서술되어 있습니다.
+- 예시 프로그램은 두 가지 언어로 제공됩니다. (C++ & C#)
+- 예시 프로그램은 C++과 C#으로 구성되어 있지만, 앞서 설명된 것과 같이 사용자 개발 언어는 자유입니다.
+- Python, JAVA 등 다른 프로그래밍 언어를 사용해도 상관 없습니다.
+- TCP/IP 소켓 포트 5000/5001로 규정된 문법의 스크립트가 문자열 형태로 전송만 되면 됩니다.
+
+## 1. 예시 프로그램 1
+
+1. C++ 언어 기반
+
+2. Qt (IDE 개발 프로그램) 5.8 기반으로 제공 (Qt는 기본적으로 무료이며, 가장 편리한 Window Gui 개발 프로그램 입니다.)
+- https://www.qt.io/ (Qt 5.8버전 다운로드)
+
+## 2. 예시 프로그램 2
+
+1. C# 언어 기반
+2. Microsoft Visual Studio (VS) 기반으로 제공
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure
+11.2 Request 데이터 구조
+
+# 데이터 구조 (reqdata) v6.10
+
+주의
+
+- 이 문서는 포트 5001을 통해 획득 가능한 상태 데이터의 구조를 설명한 자료입니다.
+
+- 내용은 소프트웨어 버전에 따라 변경될 수 있으며, 본 문서는 버전 4.3.1을 기준으로 작성되었습니다.
+
+```C++
+// --------------------------------------------------------------------
+// Based on Software Version 4.3.1
+// --------------------------------------------------------------------
+#define MAX_SHARED_DATA 145
+// --------------------------------------------------------------------
+
+typedef union{
+  struct{
+    char header[4];
+    // Byte count ~: 4
+    float time;
+    float jnt_ref[6];
+    float jnt_ang[6];
+    float jnt_cur[6];
+    // Byte count ~: 80
+    float tcp_ref[6];
+    float tcp_pos[6];
+    // Byte count ~: 128
+    float analog_in[4];
+    float analog_out[4];
+    int digital_in[16];
+    int digital_out[16];
+    // Byte count ~: 288
+    float jnt_temperature[6];
+    // Byte count ~: 312
+    int task_pc;
+    int task_repeat;
+    int task_run_id;
+    int task_run_num;
+    int task_run_time;
+    int task_state;
+    // Byte count ~: 336
+    float default_speed;
+    int robot_state;
+    int information_chunk_1;  // information bit combination
+    // Byte count ~: 348
+    float reserved_1[6];
+    int jnt_info[6];
+    // Byte count ~: 396
+    int collision_detect_onoff;
+    int is_freedrive_mode;
+    int real_vs_simulation_mode;
+    // Byte count ~: 408
+    int init_state_info;
+    int init_error;
+    // Byte count ~: 416
+    float tfb_analog_in[2];
+    int tfb_digital_in[2];
+    int tfb_digital_out[2];
+    float tfb_voltage_out;
+    // Byte count ~: 444
+
+    int op_stat_collision_occur;
+    int op_stat_sos_flag;
+    int op_stat_self_collision;
+    int op_stat_soft_estop_occur;
+    int op_stat_ems_flag;
+    // Byte count ~: 464
+    int information_chunk_2;
+    int information_chunk_3;
+    // Byte count ~: 472
+    int inbox_trap_flag[2];
+    int inbox_check_mode[2];
+    // Byte count ~: 488
+    float eft_fx;
+    float eft_fy;
+    float eft_fz;
+    float eft_mx;
+    float eft_my;
+    float eft_mz;
+    // Byte count ~: 512
+    int information_chunk_4;
+    // Byte count ~: 516
+    float extend_io1_analog_in[4];
+    float extend_io1_analog_out[4];
+    unsigned int extend_io1_digital_info;
+    // Byte count ~: 552
+    float aa_joint_ref[6];
+    // Byte count ~: 576
+    unsigned int safety_board_stat_info;
+    // Byte count ~: 580
+
+  }sdata;
+  float fdata[MAX_SHARED_DATA];
+  int idata[MAX_SHARED_DATA];
+}systemSTAT;
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/header_time_joint_and_tcp
+11.2.1~11.2.7 헤더·시간·관절·TCP
+
+# 헤더·시간·관절·TCP
+
+## 11.2.1 char header[4]
+
+이 데이터 구조의 헤더
+
+```C++
+header[0] = 0x24
+header[1] = size & 0xFF
+header[2] = (size >> 8) & 0xFF
+header[3] = 0x03; // Type of this data
+```
+
+## 11.2.2 float time
+
+기본 타이머 (단위: 초)
+
+## 11.2.3 float jnt_ref[6]
+
+각 관절의 기준 각도 (단위: 도)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.4 float jnt_ang[6]
+
+각 관절의 실측 엔코더 각도 (단위: 도)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.5 float jnt_cur[6]
+
+각 관절의 실측 전류 (단위: 암페어)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.6 float tcp_ref[6]
+
+기준 관절 각도 기반의 TCP 자세 정보 (단위: mm 및 도)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+## 11.2.7 float tcp_pos[6]
+
+엔코더 관절 각도 기반의 TCP 자세 정보 (단위: mm 및 도)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+>
+> - 현재 기준값을 기반으로 덮어쓰는 방식으로 전송되고 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/control_box_i_o_and_temperature
+11.2.8~11.2.12 컨트롤 박스 I/O·온도
+
+# 컨트롤 박스 I/O·온도
+
+## 11.2.8 float analog_in[4]
+
+컨트롤 박스 아날로그 입력 각 채널의 측정 정보 (단위: 전압)
+
+> Channel number: 0 ~ 3
+
+## 11.2.9 float analog_out[4]
+
+컨트롤 박스 아날로그 출력 각 채널의 정보 (단위: 전압)
+
+> Channel number: 0 ~ 3
+
+## 11.2.10 int digital_in[16]
+
+컨트롤 박스 디지털 입력 각 채널의 측정 정보 (값: 0 또는 1)
+
+> Channel number: 0 ~ 15
+
+## 11.2.11 int digital_out[16]
+
+컨트롤 박스 디지털 출력 각 채널의 정보 (값: 0 또는 1)
+
+> Channel number: 0 ~ 15
+
+## 11.2.12 float jnt_temperature[6]
+
+각 관절의 실측 온도 (단위: 섭씨 °C)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/task_and_robot_state
+11.2.13~11.2.21 작업·로봇 상태
+
+# 작업·로봇 상태
+
+## 11.2.13 int task_pc (Not for user)
+
+STEP 기능 수행 중의 목표 프로그램 카운터 위치
+
+## 11.2.14 int task_repeat (Not for user)
+
+PLAY 페이지에서의 대상 프로그램 실행 번호
+
+## 11.2.15 int task_run_id (Not for user)
+
+현재 실행 중인 프로그램의 카운터 위치
+
+## 11.2.16 int task_run_num (Not for user)
+
+PLAY 페이지에서 현재 실행 중인 프로그램 번호
+
+## 11.2.17 int task_run_time (Not for user)
+
+프로그램 시작 이후 경과 시간 (단위: 초)
+
+## 11.2.18 int task_state
+
+‘프로그램 실행’의 기본 상태
+
+> 1 = Program not run / Idle
+
+> 3 = Program is running
+
+> 2 = Program is running + but ‘Paused’ state
+
+## 11.2.19 float default_speed
+
+로봇 동작의 기본 속도 배율 값 (= UI의 속도 바) (값 범위: 0 ~ 1)
+
+## 11.2.20 int robot_state
+
+이동(모션) 상태
+
+```C++
+if (robot_state == 1) {
+  // no motion command, idle
+} else {
+  // robot motion command is executing
+}
+
+1 = No motion command / Idle
+3 = Executing motion command(s)
+5 = No motion (Move) command + but executing Conveyor or Force control mode
+60 + index = Under Move PB/ITPL/Pro command / index is passing waypoint number
+560 + index = Under MoveXB command / index is passing waypoint number
+```
+
+## 11.2.21 int information_chunk_1
+
+전원 등 다양한 상태 정보를 전달하는 정보 청크입니다.
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(information_chunk_1 >> 0) & 0b01 = Control Box’s 48V input state
+(information_chunk_1 >> 1) & 0b01 = Control Box’s 48V output state
+(information_chunk_1 >> 2) & 0b01 = Control Box’s 24V input state
+(information_chunk_1 >> 3) & 0b01 = Control Box’s E-Stop state 1
+(information_chunk_1 >> 4) & 0b01 = Control Box’s User Switch state
+(information_chunk_1 >> 5) & 0b01 = Control Box’s E-Stop state 2
+(information_chunk_1 >> 6) & 0b01 = Whether DC power is applied to the robot arm
+(information_chunk_1 >> 7) & 0b01 = TFB’s Direct teaching button is pressed
+(information_chunk_1 >> 8) & 0b01 = Hand Controller Button A
+(information_chunk_1 >> 9) & 0b01 = Hand Controller Button B
+(information_chunk_1 >> 10) & 0b01 = Hand Controller Button C
+(information_chunk_1 >> 11) & 0b01 = Hand Controller Button D
+(information_chunk_1 >> 12) & 0b01 = Is SOS State
+(information_chunk_1 >> 13) & 0b01 = Is Lan2Can Connected
+(information_chunk_1 >> 14) & 0b01 = GP A Port
+(information_chunk_1 >> 15) & 0b01 = GP B Port
+(information_chunk_1 >> 16) & 0b111111 = Control Box CPU temperature x 0.5
+(information_chunk_1 >> 22) & 0b111111 = Control Box MotherBoard temperature x 0.5
+(information_chunk_1 >> 28) & 0b01 = Is ProfiNet Talking
+(information_chunk_1 >> 29) & 0b01 = Is EtherNet/IP Talking
+(information_chunk_1 >> 30) & 0b01 = Program Load state
+                                    (Whenever the Program load process is successful, 1 and 0 are continuously converted.)
+(information_chunk_1 >> 31) & 0b01 = Program Transmit state (via TCP/IP Tablet UI, not for user)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/joint_info_mode_and_initialization
+11.2.22~11.2.28 관절 정보·모드·초기화
+
+# 관절 정보·모드·초기화
+
+## 11.2.22 float reserved_1[6]
+
+사용됨 / 미사용
+
+## 11.2.23 int jnt_info[6]
+
+각 관절의 기본 상태
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+각 int형(4바이트)은 비트들의 조합으로 구성되어 있습니다.
+
+```C++
+(jnt_info[#] >> 0) & 0b01 = Joint #’s FET state
+(jnt_info[#] >> 1) & 0b01 = Joint #’s RUN state
+(jnt_info[#] >> 2) & 0b01 = Joint #’s INIT state
+(jnt_info[#] >> 3) & 0b01 = Joint #’s MODE state
+(jnt_info[#] >> 4) & 0b01 = Joint #’s encoder state (Nonius err)
+(jnt_info[#] >> 5) & 0b01 = Joint #’s encoder state (LowBatt err)
+(jnt_info[#] >> 6) & 0b01 = Joint #’s encoder state (Calibration mode)
+(jnt_info[#] >> 7) & 0b01 = Joint #’s encoder state (Multi-turn err)
+
+(jnt_info[#] >> 8) & 0b01 = Joint #’s Error state (JAM err)
+(jnt_info[#] >> 9) & 0b01 = Joint #’s Error state (CUR err)
+(jnt_info[#] >> 10) & 0b01 = Joint #’s Error state (BIG err)
+(jnt_info[#] >> 11) & 0b01 = Joint #’s Error state (INP err)
+(jnt_info[#] >> 12) & 0b01 = Joint #’s Error state (FLT err)
+(jnt_info[#] >> 13) & 0b01 = Joint #’s Error state (TMP err)
+(jnt_info[#] >> 14) & 0b01 = Joint #’s Error state (PS1 err)
+(jnt_info[#] >> 15) & 0b01 = Joint #’s Error state (PS2 err)
+```
+
+**bits 16 ~ 31 are reserved.**
+
+예제 :
+
+```
+In position control mode: RUN = 1 / MODE = 0
+In direct teaching (current control mode): RUN = 0 / MODE = 1
+```
+
+## 11.2.24 int collision_detect_onoff
+
+외부 충돌 감지 On/Off 상태
+
+> 0 = Off
+
+> 1 = On
+
+## 11.2.25 int is_free_drive_mode
+
+프리드라이브(중력 보상) On/Off 상태
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(is_free_drive_mode & 0b11) = Free Drive (Direct Teaching) On/Off 1 or 0
+```
+
+## 11.2.26 int real_vs_simulation_mode
+
+운영 모드: 시뮬레이션 모드 = 1 / 실제 로봇 모드 = 0
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(real_vs_simulation_mode & 0b1111) = Real vs Simulation : Simulation = 1, Real Robot = 0
+```
+
+## 11.2.27 int init_state_info
+
+비트 조합으로 구성되어 있습니다.
+
+(First 6 bits: init_state_info & 0b111111)
+
+Robot arm activation (Initialization) stage info (0 -> 6)
+
+> 0: default
+
+> 1: Power check
+
+> 2: Device check
+
+> 3: Servo Initialization check
+
+> 4: Parameter check
+
+> 5: Payload check
+
+> 6: Activation done
+
+## 11.2.28 int init_error (Not for user)
+
+로봇 팔 활성화(초기화) 중 발생한 에러 코드 (UI에 반환되는 값)
+
+비트 조합으로 구성되어 있습니다.
+
+(First 12 bits: init_error & 0b111111111111)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/tool_flange_i_o
+11.2.29~11.2.32 툴 플랜지 I/O
+
+# 툴 플랜지 I/O
+
+## 11.2.29 float tfb_analog_in[2]
+
+로봇 툴 플랜지 아날로그 입력 각 채널의 측정 정보 (단위: 전압)
+
+> Channel number: 0 ~ 1
+
+## 11.2.30 int tfb_digital_in[2]
+
+로봇 툴 플랜지 디지털 입력 각 채널의 측정 정보 (값: 0 또는 1)
+
+채널 번호: 0~1
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(tfb_digital_in[#] & 0b11) = Tool Flange Digital Input # Information
+```
+
+## 11.2.31 int tfb_digital_out[2]
+
+로봇 툴 플랜지 디지털 출력 각 채널의 정보 (값: 0 또는 1)
+
+채널 번호: 0~1
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(tfb_digital_out[#] & 0b11) = Tool Flange Digital Output # Information
+```
+
+## 11.2.32 float tfb_voltage_out
+
+로봇 툴 플랜지 출력 전압 레벨 (단위: 전압)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/stop_state_and_inbox
+11.2.33~11.2.41 정지 상태·인박스
+
+# 정지 상태·인박스
+
+## 11.2.33 int op_stat_collisioin_occur
+
+외부 충돌 감지 여부 (값: 0 또는 1)
+
+※ 하위 2비트만 유효합니다.
+
+## 11.2.34 int op_stat_sos_flag
+
+로봇 팔 동작 중 발생한 디바이스 오류 코드
+
+> 0 = None
+
+> 1 = Encoder err (PVL)
+
+> 2 = CPU err
+
+> 3 = Big err
+
+> 4 = Input err
+
+> 5 = JAM err
+
+> 6 = Over current err
+
+> 7 = Position bound err
+
+> 8 = Mode err
+
+> 9 = Match err
+
+> 10 = Over current/Low voltage err
+
+> 11 = Temperature err
+
+> 12 = Speed over err
+
+※ 하위 6비트만 유효합니다.
+
+## 11.2.35 int op_stat_self_collision
+
+자체 충돌(Self-Collision) 감지 여부 (값: 0 또는 1)
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(op_stat_self_collsion & 0b11) = Whether self-collision is detected (0 or 1)
+(op_stat_self_collsion>>2 & 0b11) = Last Out-collision State
+                                    1 : Out-Collision caused by motor torque
+                                    2 : Out-Collision caused by Accelerometer
+                                    3 : Out-Collision caused by Gyro sensor
+```
+
+**나머지 28비트: 컨트롤 박스의 시간대(Time Zone) 정보
+
+## 11.2.36 int op_stat_soft_estop_occur
+
+일시 정지 상태 플래그 (값: 0 또는 1)
+
+## 11.2.37 int op_stat_ems_flag
+
+소프트웨어(기구학) 기반 비상 정지 상황
+
+> 0 = None
+
+> 1 = Arm Stretch
+
+> 2 = Cartesian Limit
+
+> 3 = Joint Limit
+
+> 4 = Un-solvable
+
+※ 하위 6비트만 유효합니다.
+
+## 11.2.38 int information_chunk_2
+
+다양한 상태 정보를 전달하는 정보 청크입니다.
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(information_chunk_2 >> 0) & 0b11 = Config digital input 16 (0 or 1) (Not for user)
+(information_chunk_2 >> 2) & 0b1111111111111111 = Target welding voltage * 100
+(information_chunk_2 >> 18) & 0b11 = Is Under Robot Arm activating
+(information_chunk_2 >> 20) & 0b11 = PFL Mode
+(information_chunk_2 >> 22) & 0b11111111 = Robot Components Connection Ino
+```
+
+## 11.2.39 int information_chunk_3
+
+다양한 상태 정보를 전달하는 정보 블록입니다.
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(information_chunk_3 >> 0) & 0b11 = Config digital input 17 (0 or 1) (Not for user)
+(information_chunk_3 >> 2) & 0b1111111111111111 = TCP Speed(Velocity) * 10
+(information_chunk_3 >> 18) & 0b11 = Task Load Flag
+(information_chunk_3 >> 20) & 0b11 = LAN Cable Connection Info
+(information_chunk_3 >> 22) & 0b01 = is Safety EMS2 Pressed
+(information_chunk_3 >> 23) & 0b01 = is Safety PRS Pressed
+(information_chunk_3 >> 24) & 0b01 = is Safety HSS Pressed
+(information_chunk_3 >> 25) & 0b01 = is Safety SSS Pressed
+```
+
+## 11.2.40 int inbox_trap_flag[2]
+
+Inbox # 확인 기능에 의해 감지되었는지 여부 (\# = In Box number: 0 or 1)
+
+※ 하위 4비트만 유효합니다.
+
+## 11.2.41 int inbox_check_mode[2]
+
+Inbox #의 확인 기능 모드 (\# = In Box number: 0 or 1)
+
+> 0 = None
+
+> 1 = Check Tool Flange center
+
+> 2 = Check TCP
+
+> 3 = Check Tool Box
+
+> 4 = Check all
+
+※ 하위 4비트만 유효합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/force_sensor_extended_i_o_and_safety_board
+11.2.42~11.2.48 힘 센서·확장 I/O·안전 보드
+
+# 힘 센서·확장 I/O·안전 보드
+
+## 11.2.42 float eft_fx, eft_fy, eft_fz, eft_mx, eft_my, eft_mz
+
+외부 F/T (force/torque) 센서 값
+
+> Fx, Fy, Fz (unit: N)
+
+> Mx, My, Mz (unit: Nm)
+
+## 11.2.43 int information_chunk_4
+
+다양한 상태 정보를 전달하는 정보 블록입니다.
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(information_chunk_4 >> 0) & 0b11 = No-Arc Function On/Off (0 or 1)
+(information_chunk_4 >> 2) & 0b111111 = Selected Tool List number
+(information_chunk_4 >> 8) & 0b11 = External Joint (External axis) Jog On/Off (0 or 1)
+(information_chunk_4 >> 10) & 0b01 = Tool Flange Digital Input 2
+(information_chunk_4 >> 11) & 0b01 = Tool Flange Digital Input 3
+(information_chunk_4 >> 12) & 0b01 = Tool Flange Digital Input 4
+(information_chunk_4 >> 13) & 0b01 = Tool Flange Digital Input 5
+(information_chunk_4 >> 14) & 0b01 = Arc Light On state (Not for user)
+(information_chunk_4 >> 15) & 0b1111111111111 = Target welding current * 10
+(information_chunk_4 >> 28) & 0b11 = Target welding voltage option (0 or 1)
+(information_chunk_4 >> 30) & 0b01 = Is Program intended stop
+(information_chunk_4 >> 31) & 0b01 = Is Home Posture
+```
+
+## 11.2.44 float extend_io1_analog_in[4]
+
+확장 I/O 보드의 채널별 아날로그 입력 측정 정보 (단위: 전압)
+
+> Channel number: 0 ~ 3
+
+## 11.2.45 float extend_io1_analog_out[4]
+
+확장 I/O 보드의 채널별 아날로그 출력 정보 (단위: 전압)
+
+> Channel number: 0 ~ 3
+
+## 11.2.46 unsigned int extend_io1_digital_info
+
+확장 I/O 보드의 디지털 입출력 정보
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(extend_io1_digital_info >> 0) & 0b01 = Extend I/O digital input # 0
+(extend_io1_digital_info >> 1) & 0b01 = Extend I/O digital input # 1
+.
+.
+(extend_io1_digital_info >> 15) & 0b01 = Extend I/O digital input # 15
+(extend_io1_digital_info >> 16) & 0b01 = Extend I/O digital output # 0
+(extend_io1_digital_info >> 17) & 0b01 = Extend I/O digital output # 1
+.
+.
+(extend_io1_digital_info >> 31) & 0b01 = Extend I/O digital input # 15
+```
+
+## 11.2.47 float aa_joint_ref[6]
+
+각 외부 관절(보조 관절)의 기준 각도 (단위: 도)
+
+> Channel number: 0 ~ 5
+
+## 11.2.48 unsigned int safety_board_stat_info (Not for user)
+
+컨트롤 박스의 세이프티 보드에 관한 데이터 블록
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_security
+11.3 통신 포트 보안
+
+# 통신 포트 보안에 관한 기본 안내서 v2.0
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_security_items/communication_ports_overview
+11.3.1 통신 포트 개요
+
+# 통신 포트 개요
+
+Rainbow Robotics (레인보우 로보틱스) 의 로봇 컨트롤 박스 (Robot-Control Box)에서는 아래와 같은 네트워크 통신이 제공됩니다.
+
+-
+      로봇 제어 및 데이터 수집 등을 위한 네트워크
+
+- 로봇 제어: 5000 번 포트
+
+- 로봇 데이터 수집: 5001 번 포트
+
+-
+      산업용 통신 및 일반 데이더 송수신 용 네트워크
+
+- Modbus TCP: 502 번 포트
+
+- Mitsubishi MC 통신: 사용자 지정 포트
+
+- LS Elec. XGT 통신: 2004 번 포트
+
+- OMRON FINS 통신: 사용자 지정 포트
+
+- SIEMENS S7 통신: 102 번 포트
+
+- HMI MemLink 통신: 사용자 지정 포트
+
+- 일반 소켓 통신: 사용자 지정 포트
+
+위와 같이 5000, 5001 포트는 _항상_ 열려있으며, 나머지 데이터 네트워크 포트는 사용자의 명시적인 사용여부 설정/프로그램이 있어야만 사용 가능합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_security_items/communication_security
+11.3.2 통신 보안
+
+# 통신 보안
+
+앞선 1장에서, _보안이 요구되는 포트는 **5000번과 5001번** 포트_ 입니다.
+
+나머지 데이터 포트는 사용자가 명시적으로 해당 기능을 사용 해야지만 사용되는 포트이기 때문입니다.
+
+5000번 5001번 포트는 항상 열려있는 (open) 포트이기 때문에, 아래와 같은 두 가지 방법으로 네트워크 보안 구성을 할 수 있습니다.
+
+## 1. 라우터/허브 단계에서 로봇 시스템으로 가는 5000/5001번 포트 차단
+
+- 가장 간단하고, 확실한 방법입니다.
+- 자동화 시스템 내부 네트워크와 외부 네트워크를 중계하는 라우터 (Router) 단계에서 포트를 막는 방법입니다. (포트 포워딩 차단)
+- 외부에서 들어오는 5000/5001번 포트를 내부로 접근 못하도록 막는 방식입니다.
+
+[그림]
+
+## 2. 소프트웨어적인 키/문법을 통한 엑세스 차단
+
+- 위의 2.1과 같은 방식으로 포트가 차단되어 있지 않더라도, 5000/5001 포트를 통해 제어/데이터 수신을 하기 위해서는 규정된 키와 문법이 필요합니다.
+- 이를 통해서, 허가되지 않은 키 또는 규정되지 않은 문법으로 외부에서 엑세스 할 경우, 로봇은 동작을 멈추고, 해당 통신은 시스템에 영향을 미치지 않습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/socket_security_items/others
+11.3.3 참고 자료
+
+# 참고 자료
+
+아래의 표는 데이터 송/수신용 기능/네트워크의 사용 범주를 나타냅니다.
+
+| Manufacturer | Communication | Feature |
+| SIEMENS | S7 Protocol | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| OMRON | FINS | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| MITSUBISHI | MC Protocol 1E-Binary | Server = PLC, Client = Robot |
+| MC Protocol 3E-Binary | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| LS ELEC. | XGT Protocol | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| PROFACE | Memory Link | Server = HMI, Client = Robot |
+| M2I-TOP | Memory Link | Server = HMI, Client = Robot |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/execute_modbus_comm
+11.4 프로그램 실행 (Modbus)
+
+# Modbus 통신을 이용한 프로그램 실행 방법 v6.5
+
+| Word Address |
+| Address | Function | Read | Write | Comments |
+| 50 | Is Robot Activated | O | X | 0 or 1 |
+| 51 | Is Real-mode | O | X | 0 or 1 |
+| 52 | Is Collision Detected | O | X | 0 or 1 |
+| 53 | Is Robot arm power engaged | O | X | 0 or 1 |
+| 54 | Is Direct teaching mode | O | X | 0 or 1 |
+| 55 | Is Robot moving | O | X | 0 or 1 |
+| 56 | Is Pause state | O | X | 0 or 1 |
+| 57 | Is Teaching pendant is connected | O | X | 0 or 1 |
+| 58 | Is Program Run | O | X | 0 or 1 |
+| 59 | Is No-Arc mode is on | O | X | 0 or 1 |
+| 60 | Is EMG button released | O | X | 0 or 1 |
+| 61 | Is First Program Run | O | X | 0 or 1 |
+
+[ State of the robot arm ]
+
+| Word Address |
+| Address | Function | Read | Write | Comments |
+| 100 | Command: Start Program Once | O | O | Rising Edge is command |
+| 101 | Command: Start Program Repeat | O | O | Rising Edge is command |
+| 102 | Command: Pause Program | O | O | Rising Edge is command |
+| 103 | Command: Stop Program | O | O | Rising Edge is command |
+| 104 | Command: Resume from pause | O | O | Rising Edge is command |
+| 105 | Command: Resume from collision | O | O | Rising Edge is command |
+| 106 | Command: Load default Program | O | O | Rising Edge is command |
+| 107 | Command: Robot Arm activation | O | O | Rising Edge is command |
+| 108 | Command: Change to Real-mode | O | O | Rising Edge is command |
+| 109 | Command: Power off the robot arm | O | O | Rising Edge is command |
+
+[ 로봇 팔 운용을 위한 기본 명령어 ]
+
+1. 로봇 팔 활성화
+
+- Modbus Address 107(Robot Arm activation) Write
+
+     ⇒ Modbus Address 50(Is Robot Activated) Read
+
+2. 리얼 모드로 전환
+
+- Modbus Address 108(Change to Real-mode) Write
+
+     ⇒ Modbus Address 51(Is Real-mode) Read
+
+3. 프로그램 시작
+
+- Modbus Address 100(Start Program Once) Write (In case of executing the program once)
+
+     ⇒ Modbus Address 58(Is Program Run) Read
+- Modbus Address 101(Start Program Repeat) Write (In case of executing the program repeatedly)
+
+     ⇒ Modbus Address 58(Is Program Run) Read
+
+4. 프로그램 정지
+
+- Modbus Address 103(Stop Program) Write
+
+     ⇒ Modbus Address 58(Is Program Run) Read
+
+5. 로봇 팔 전원 끄기
+
+- Modbus Address 109(Power off the robot arm) Write
+
+     ⇒ Modbus Address 50(Is Robot Activated) Read
+
+[위험]
+주소 100번부터 109번까지에 값을 기록하는 경우, 주소 값과 동일한 값을 기록해야 합니다.
+
+이미 기록된 명령을 다시 기록할 경우에는, 이전에 기록된 값과 다른 값으로 덮어쓴 후 전송해야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/execute_modbus_comm_items/example_2012_execute_prog_modbus
+11.4.1 예제 2012. Execute Prog. (Modbus)
+
+# 예제 2012. Execute Prog. (Modbus)
+
+## 1. 세부 설명
+
+### 1.1 상태를 읽는 주소
+
+**로봇 팔 상태**
+
+| Address | Function | Read | Write | Comments |
+|---|---|---|---|---|
+| 50 | Is Robot Activated | o | x | 0 or 1 |
+| 51 | Is Real-mode | o | x | 0 or 1 |
+| 52 | Is Collision Detected | o | x | 0 or 1 |
+| 53 | Is Robot arm power engaged | o | x | 0 or 1 |
+| 54 | Is Direct Teaching mode | o | x | 0 or 1 |
+| 55 | Is Robot moving | o | x | 0 or 1 |
+| 56 | Is Pause state | o | x | 0 or 1 |
+| 57 | Is Teaching pendant is connected | o | x | 0 or 1 |
+| 58 | Is Program Run | o | x | 0 or 1 |
+| 59 | Is No-Arc mode is on | o | x | 0 or 1 |
+| 60 | Is EMG button released | o | x | 0 or 1 |
+| 61 | Is First Program Run | o | x | 0 or 1 |
+
+### 1.2 명령을 쓰는 주소
+
+**로봇 팔을 동작시키기 위한 기본 명령**
+
+| Address | Function | Read | Write | Comments |
+|---|---|---|---|---|
+| 100 | Command: Start Program Once | o | o | Rising Edge is command |
+| 101 | Command: Start Program Repeat | o | o | Rising Edge is command |
+| 102 | Command: Pause Program | o | o | Rising Edge is command |
+| 103 | Command: Stop Program | o | o | Rising Edge is command |
+| 104 | Command: Resume from pause | o | o | Rising Edge is command |
+| 105 | Command: Resume from collision | o | o | Rising Edge is command |
+| 106 | Command: Load default Program | o | o | Rising Edge is command |
+| 107 | Command: Robot Arm activation | o | o | Rising Edge is command |
+| 108 | Command: Change to Real-mode | o | o | Rising Edge is command |
+| 109 | Command: Power off the robot arm | o | o | Rising Edge is command |
+
+### 1.3 명령을 다시 보낼 때
+
+[경고]
+주소 100 ~ 109에 값을 쓸 경우, 반드시 해당 주소와 동일한 값을 작성해야 합니다.
+이미 작성된 명령을 다시 실행하려면, 먼저 다른 값으로 덮어쓴 후 다시 명령 값을 전송해야 합니다.
+
+예제 2012
+
+## 2. 따라 하기: Modbus로 로봇을 켜고 프로그램 실행하기
+
+위의 주소를 순서대로 읽고 써서, 로봇 팔을 켜는 것부터 전원을 끄는 것까지 진행합니다.
+
+### 2.1 실행 순서
+
+1. **로봇 팔 활성화**
+Modbus Address 107(Robot Arm activation) Write → Modbus Address 50(Is Robot Activated) Read
+2. **Real-mode 전환**
+Modbus Address 108(Change to Real-mode) Write → Modbus Address 51(Is Real-mode) Read
+3. **프로그램 시작**
+Modbus Address 100(Start Program Once) Write (프로그램을 1회 실행할 경우)
+Modbus Address 101(Start Program Repeat) Write (프로그램을 반복 실행할 경우)
+→ Modbus Address 58(Is Program Run) Read
+4. **프로그램 정지**
+Modbus Address 103(Stop Program) Write → Modbus Address 58(Is Program Run) Read
+5. **로봇 팔 전원 종료**
+Modbus Address 109(Power off the robot arm) Write → Modbus Address 50(Is Robot Activated) Read
+
+### 2.2 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_execute_modbus_comm)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/rb_eds_map
+11.5 RB 이더넷 데이터 시트 맵
+
+# RB 이더넷 데이터 시트 맵

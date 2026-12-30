@@ -1,0 +1,162 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/advanced_motion_items/motion_macro_m_macro_function
+
+# Función de macros de movimiento (M.Macro)
+
+[Figura]
+
+[Figura]
+
+Genera automáticamente movimientos según el tipo de macro (Flat plane, Rounded Plane(R), Rounded Plane(H), Triangle Plane, 3D Round Plane, Expanding Spiral(M), Expanding Spiral(P), Shrinking Spiral).
+
+La enseñanza debe realizarse según cada macro; al configurar los parámetros según la forma deseada, el movimiento se genera automáticamente sin enseñar cada punto.
+
+## 1. Descripción detallada
+
+### 1.1 Icono y características
+
+[M.Macro] es la abreviatura de Motion Macro.
+
+Para utilizar M.Macro, asigne previamente los puntos necesarios para cada función de la lista y aplique la configuración detallada; el robot se moverá según dicha configuración.
+
+El brazo robótico puede realizar movimientos de diversas formas, como triángulos, rectángulos, círculos o superficies inclinadas.
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+### 1.2 Flat Plane
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+Deben asignarse los puntos de las esquinas del plano, **P1, P2, P3, P4**, que definen un rectángulo. En 'Rotation options' hay tres opciones: **Constant, Intended, Smooth**.
+
+**Constant** mantiene la postura del primer punto, e **Intended** aplica la postura de cada punto. Con **Smooth**, la velocidad del brazo robótico disminuye a medida que se acerca a los puntos inicial y final.
+
+El valor '**Margin**' establece una distancia determinada respecto al rectángulo.
+
+Configure cada opción según la figura anterior.
+
+El usuario puede configurar el número de líneas en '**Number of intervals**' y ajustar la velocidad de las líneas de las esquinas en '**Speed Mag**.'.
+
+[Figura: Vídeo de Flat Plane]
+
+### 1.3 Rounded Plane (R)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Rounded Plane (R)]** utiliza 6 puntos sobre una superficie curva.
+
+Se añaden 2 puntos de distinta altura, que forman la curvatura de la superficie. Margin, Number of Interval, Speed y Acceleration se configuran igual que en Flat Plane.
+
+[Figura: Vídeo de Rounded Plane (R)]
+
+### 1.4 Rounded Plane (H)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Rounded Plane (H)]** tiene 6 puntos.
+
+Como en el caso anterior, la superficie es curva, pero la principal diferencia es que su forma es cóncava.
+
+[Figura: Vídeo de Rounded Plane (H)]
+
+[CONSEJO]
+Para la composición de los puntos, consulte '1.3 Rounded Plane (R)'.
+
+### 1.5 Triangle Plane
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Triangle Plane]** requiere asignar 3 puntos.
+
+El punto inicial es el mismo que el punto Begin del programa. **'C.Margin'** es el valor que configura la curvatura de los vértices, como en la figura anterior.
+
+[Figura: Vídeo de Triangle Plane]
+
+### 1.6 3D Round Plane
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[3D Round Plane]** requiere asignar 9 puntos sobre el plano.
+
+Los puntos forman una superficie curva esférica.
+
+Number of intervals, Margin, etc., tienen el mismo significado que en los casos anteriores.
+
+La posición inicial debe configurarse igual que P1.
+
+[Figura: Vídeo de 3D Round Plane]
+
+### 1.7 Expanding Spiral (M)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Expanding Spiral (M)]** no requiere puntos.
+
+Solo necesita el punto inicial que sirve de referencia para el movimiento en espiral. 'Number of pinning wheels (N)' es el número de vueltas de la espiral.
+
+[Figura: Vídeo de Expanding Spiral (M)]
+
+### 1.8 Expanding Spiral (P)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Expanding Spiral (P)]** requiere un punto [TP].
+
+Este punto es la última posición del movimiento.
+
+Esta opción no permite configurar la altura ni cambiar la postura.
+
+**'Number of pinning wheels(N)'** es el número de vueltas de la espiral.
+
+[Figura: Vídeo de Expanding Spiral (P)]
+
+### 1.9 Shrinking Spiral (P)
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[Shrinking Spiral (P)]** requiere un punto [TP].
+
+Este punto es el último y se encuentra en el centro de la espiral.
+
+Esta opción no permite configurar la altura ni cambiar la postura.
+
+'Number of pinning wheels(N)' es el número de vueltas de la espiral.
+
+[Figura: Vídeo de Shrinking Spiral (P)]
+
+Ejemplo 1023
+
+## 2. Paso a paso: detener el movimiento de la macro al cumplirse una condición (Finish at)
+
+Todas las macros anteriores recorren la trayectoria definida hasta el final. Con Finish at, el movimiento puede detenerse cuando se cumpla la condición deseada.
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+**[M.Macro]** admite la función **Finish at**.
+
+En Finish at pueden introducirse diversas condiciones lógicas.
+
+Cuando la condición pasa a ser True, el brazo robótico se detiene dentro del **Stopping Time** configurado.
+
+[Figura: Vídeo de Finish at with M.Macro]
+
+[Figura: Función de macros de movimiento (M.Macro)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_motion_macro).

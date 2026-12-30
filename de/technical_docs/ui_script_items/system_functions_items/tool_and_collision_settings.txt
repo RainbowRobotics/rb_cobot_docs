@@ -1,0 +1,196 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_functions_items/tool_and_collision_settings
+
+# Werkzeug- und Kollisionseinstellungen
+
+## 12.5.31 set_payload_info(v, v, v, v)
+
+Stellt die Werkzeugtraglast bezogen auf das Standard-Werkzeugkoordinatensystem des Herstellers ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Wird diese Funktion im Programmablauf nicht aufgerufen, gilt der auf der Seite Setup eingestellte Wert.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Vier Variablentypen oder konstante Zahlen.
+
+v: Gewicht der Traglast **(Einheit: kg)**
+
+v: x-Achsen-Wert des Schwerpunkts der Traglast **(Einheit: mm)**
+
+v: y-Achsen-Wert des Schwerpunkts der Traglast **(Einheit: mm)**
+
+v: z-Achsen-Wert des Schwerpunkts der Traglast **(Einheit: mm)**
+
+- Die drei Werte beziehen sich auf das Standard-Werkzeugkoordinatensystem des Herstellers.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_payload_info(3, 0, -50, 0)  # Traglast auf 3kg und Schwerpunkt auf (0mm,-50mm, 0mm) einstellen.
+```
+
+## 12.5.32 set_tcp_info(v, v, v, v, v, v)
+
+Stellt Position und Orientierung des TCP bezogen auf das Standard-Werkzeugkoordinatensystem des Herstellers ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Wird diese Funktion im Programmablauf nicht aufgerufen, gilt der auf der Seite Setup eingestellte Wert.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Sechs Variablentypen oder konstante Zahlen.
+
+v: x-Wert des TCP **(Einheit: mm)**
+
+v: y-Wert des TCP **(Einheit: mm)**
+
+v: z-Wert des TCP **(Einheit: mm)**
+
+v: Rx-Wert des TCP **(Einheit: Grad)**
+
+v: Ry-Wert des TCP **(Einheit: Grad)**
+
+v: Rz-Wert des TCP **(Einheit: Grad)**
+
+- Die sechs Werte beziehen sich auf das Standard-Werkzeugkoordinatensystem des Herstellers.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_tcp_info(0, -100, 0, 0, 0, 0)  # TCP-Position auf (0mm,-100mm, 0mm) einstellen.
+```
+
+## 12.5.33 set_collision_onoff(v)
+
+Diese Funktion schaltet die Kollisionserkennung ein/aus.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Wird diese Funktion im Programmablauf nicht aufgerufen, gilt der auf der Seite Setup eingestellte Wert.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: 0 ist aus, 1 ist ein.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_collision_onoff(1)  # Kollisionserkennung einschalten.
+```
+
+## 12.5.34 set_collision_th(v)
+
+Stellt die Kollisionsempfindlichkeit (Schwellenwert) ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Wird diese Funktion im Programmablauf nicht aufgerufen, gilt der auf der Seite Setup eingestellte Wert.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Wert zwischen 0 ~ 1. Je niedriger der Wert, desto empfindlicher die Reaktion auf Kollisionen. (0 ~ 1)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_collision_th(0.1)   # Schwellenwert der Kollision auf 10% einstellen.
+```
+
+## 12.5.35 set_collision_mode(v)
+
+Stellt den Stoppmodus nach der Kollisionserkennung ein.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Wird diese Funktion im Programmablauf nicht aufgerufen, gilt der auf der Seite Setup eingestellte Wert.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Stoppmodus.
+
+- 0 = General Stop (allgemeiner Stopp)
+- 1 = Evasion Stop (Ausweichstopp)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_collision_mode(1)
+# Nach dem Erkennen einer Kollision bewegt sich der Roboter ein wenig in die Richtung, in der er der äußeren Kraft ausweicht, und stoppt dann.
+```
+
+## 12.5.36 set_collision_after(v)
+
+Legt den Programmablauf nach der Kollisionserkennung fest.
+
+VORSICHT
+
+- Der mit dieser Funktion eingestellte Wert wird nach Programmende auf den Standardwert zurückgesetzt.
+
+- Während des Programmablaufs bleibt der eingestellte Wert erhalten, bis diese Funktion erneut aufgerufen wird.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Stoppmodus
+
+- 0 = Programmablauf pausieren **(Standard)**
+- 1 = Programmablauf anhalten/stoppen
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+set_collision_after(1)  # Nach dem Erkennen einer externen Kollision wird der Programmablauf gestoppt (beendet).
+```

@@ -1,0 +1,26 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/wait_function_items/example_holding_condition
+
+# Wait (Holding Condition)
+
+Wählen Sie den Modus „Wait (Holding Condition)“.
+
+[Abbildung: Eingabefeld für die Bedingung im Modus Holding Condition]
+
+In diesem Modus wird gewartet, solange die Bedingung True ist. Wird sie False, endet das Warten.
+
+Geben Sie die Bedingung im zweiten roten Feld ein.
+
+Für Bedingungen können Sie Digitaleingänge/-ausgänge, Variablen und andere Elemente verwenden.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## Video
+
+[Abbildung: Video Wait (Holding Condition)]
+
+Solange die Variable SD_TIME kleiner als 5 ist, ist die Bedingung „True“.
+
+Das Programm wartet 5 Sekunden bei [Wait].

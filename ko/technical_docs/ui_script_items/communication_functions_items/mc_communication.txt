@@ -1,0 +1,132 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/communication_functions_items/mc_communication
+
+# MC 통신
+
+## 12.9.1 mc_comm_set_bit(v, S, v, v=1)
+
+Mitsubishi 등의 PLC 장비에서 제공하는 MC 통신 포멧으로 원하는 비트 데이터 (1 bit)를 원하는 주소 값에 보냅니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0 ~ 4)
+
+S: PLC 장비의 메모리 주소 값 (string 형태)
+
+- 주소값은 D..., X... 등의 형태로, PLC 장비가 제공하는 범주의 주소 값
+
+v: PLC 메모리에 보내고 싶은 값 (0 또는 1)
+
+v: Handshake 시그널 수신 대기 최대 시간 / Timeout 시간 **(단위: 초) (기본값: 1)**
+
+- Return :
+
+v: PLC 로부터 유효 (Handshake) 시그널 수신 여부
+- 0: 수신 실패
+- 1: 수신 성공
+
+Example :
+
+```
+str target_address = “D2000”
+var target_write_value = 1
+var is_tx_success = mc_comm_set_bit(0, target_address, target_write_value)
+# 0 번 소켓을 사용하여, PLC 주소 D2000 에 값 1 를 보냅니다.
+
+# 또는 아래와 같이 쓸 수 있습니다.
+var is_tx_success = mc_comm_set_bit(0, “D2000”, 1)
+```
+
+## 12.9.2 mc_comm_set_word(v, S, v, v=1)
+
+Mitsubishi 등의 PLC 장비에서 제공하는 MC 통신 포멧으로 원하는 워드 데이터 (1 word = 16 bit)를 원하는 주소 값에 보냅니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0 ~ 4)
+
+S: PLC 장비의 메모리 주소 값 (string 형태)
+
+- 주소값은 D..., X... 등의 형태로, PLC 장비가 제공하는 범주의 주소 값
+
+v: PLC 메모리에 보내고 싶은 값
+
+v: Handshake 시그널 수신 대기 최대 시간 / Timeout 시간 **(단위: 초) (기본값: 1)**
+
+- Return :
+
+v: PLC 로부터 유효 (Handshake) 시그널 수신 여부
+- 0: 수신 실패
+- 1: 수신 성공
+
+Example :
+
+```
+str target_address = “D2000”
+var target_write_value = 150
+var is_tx_success = mc_comm_set_word(0, target_address, target_write_value)
+# 0 번 소켓을 사용하여, PLC 주소 D2000 에 값 150 을 보냅니다.
+
+# 또는 아래와 같이 쓸 수 있습니다.
+var is_tx_success = mc_comm_set_word(0, “D2000”, 150)
+```
+
+## 12.9.3 mc_comm_req_bit(v, S, v=1)
+
+Mitsubishi 등의 PLC 장비의 특정 주소 값의 비트 데이터(1 bit)를 요청 및 수신합니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0 ~ 4)
+
+S: PLC 장비의 메모리 주소 값 (string 형태)
+
+- 주소값은 D..., X... 등의 형태로, PLC 장비가 제공하는 범주의 주소 값
+
+v: Handshake 시그널 수신 대기 최대 시간 / Timeout 시간 **(단위: 초) (기본값: 1)**
+
+- Return :
+
+v: PLC 로부터 받은 비트 데이터 값 입니다.
+- -1: 수신 실패
+- 0 또는 1: 수신된 비트 데이터 값
+
+Example :
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_bit(0, target_address)
+# 0 번 소켓을 사용하여, PLC 주소 D2000 의 비트 값을 요청/수신 합니다.
+
+# 또는 아래와 같이 쓸 수 있습니다.
+var rx_data = mc_comm_req_bit(0, “D2000”)
+```
+
+## 12.9.4 mc_comm_req_word(v, S, v=1)
+
+Mitsubishi 등의 PLC 장비의 특정 주소 값의 워드 데이터(1 word = 1 bit)를 요청 및 수신합니다.
+
+- Input :
+
+v: 소켓 통신 핸들러 번호 입니다. (0~4)
+
+S: PLC 장비의 메모리 주소 값 (string 형태)
+
+- 주소값은 D..., X... 등의 형태로, PLC 장비가 제공하는 범주의 주소 값
+
+v: Handshake 시그널 수신 대기 최대 시간 / Timeout 시간 **(단위: 초) (기본값: 1)**
+
+- Return :
+
+v: PLC 로부터 받은 비트 데이터 값 입니다.
+- -1: 수신 실패
+
+Example :
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_word(0, target_address)
+# 0 번 소켓을 사용하여, PLC 주소 D2000 의 워드 값을 요청/수신 합니다.
+
+# 또는 아래와 같이 쓸 수 있습니다.
+var rx_data = mc_comm_req_word(0, “D2000”)
+```

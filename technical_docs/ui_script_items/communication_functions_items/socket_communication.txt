@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/communication_functions_items/socket_communication
+
+# Socket Communication
+
+## 12.9.5 socket_connect(v, S, v)
+
+Opens a socket port for TCP/IP communication and connects to the server.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+S: IP address of the target server (string type)
+
+- i.e. ”192.168.0.10”
+
+- Return :
+
+None.
+
+Example :
+
+```
+socket_connect(0, “192.168.0.10”, 5678)
+# Using socket 0, connect to port 5678 of the server address “192.168.0.10”
+```
+
+## 12.9.6 socket_disconnect(v)
+
+Closes the socket port for TCP/IP communication and disconnects.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+- Return :
+
+None.
+
+Example :
+
+```
+socket_disconnect(0)    # Disconnect opened communication on socket 0 and exit.
+```
+
+## 12.9.7 socket_send_str(v, S)
+
+Transmits a string to the server through TCP/IP communication.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+S: Target string for the transmission.
+
+- Return :
+
+None.
+
+Example :
+
+```
+socket_send_str(0, “hello world”)   # Send “hello world” to the server where socket 0 is connected.
+
+var my_var = 1234
+socket_send_str(0, to_str(my_var))  # Transmit the variable value as a string to the server connected to socket 0
+```
+
+## 12.9.8 socket_read_str(v)
+
+Returns the string received from the server through TCP/IP communication.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+- Return :
+
+S: Received string from the server
+
+Example :
+
+```
+str receive_str = socket_read_str(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_str”
+}
+
+# Receives a string from the server connected to socket 0, and if there is a received string, it is displayed in the alarm window.
+# When the server sends “rainbow”, “rainbow” is stored in the receivce_str string variable.
+```
+
+## 12.9.9 socket_read_var(v)
+
+If the string received from the server through TCP/IP communication is in the form of a number, it is returned as a number.
+
+- Input :
+
+v: Index of Socket-Handler. (0 ~ 4)
+
+- Return :
+
+v: Received number from the server
+
+Example :
+
+```
+var receive_var = socket_read_var(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_var”
+}
+
+# Receives a string from the server connected to socket 0, and converts the received string into a numeric variable. And if there is a reception, it is displayed in the alarm window.
+# When the server sends “123.456”, 123.456 is stored in the receivce_var.
+```

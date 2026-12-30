@@ -1,0 +1,866 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/landmark_based_fitting
+8.8.53 Landmark based Fitting
+
+# Landmark based Fitting
+
+[Figure]
+
+This function automatically calculates and applies an offset to the robot's trajectory based on three user-defined landmarks.
+
+For reference points, input the teaching information defined initially during direct teaching. For current landmarks, input the positional information acquired through sensors, such as vision systems.
+
+## 1. Details
+
+### 1.1 Function and settings
+
+[Figure: Landmark-based Fitting settings window of Set]
+
+Landmark-based Fitting automatically corrects a robot path taught earlier to match the current position of the workpiece.
+
+Even if the position or angle of the workpiece changes, the whole path is transformed automatically using the reference points (Landmarks) you specify, so you can do the same work without teaching the path again.
+
+[Figure: Function list of Landmark-based Fitting]
+
+Function list:
+
+- **off**: Disables Landmark-based Fitting
+- **L type Move**: Applies fitting only to L-type motions
+- **L & J type Move**: Applies fitting to both Move L and Move J
+- **J type Move**: Applies fitting only to Move J-type motions
+
+**Tolerance (mm)**: If the difference between the current landmarks and the reference landmarks is more than the value entered, a fitting failure warning is raised.
+
+### 1.2 Steps
+
+- **Step1**: Teach the reference Landmark points
+- **Step2**: Teach the current Landmark points
+- **Step3**: Calculate the coordinate transformation
+
+The translation, rotation and tilt of the plane are calculated.
+- **Step4**: Correct the whole path automatically
+
+The calculated transformation is applied to the whole existing program.
+
+Therefore, you can run a motion that matches the current workpiece position without teaching the program again.
+
+### 1.3 Application examples
+
+**Application example 1. Jig position change**
+
+- The robot path has been taught at the existing Jig position
+- The Jig is replaced and its position moves slightly
+- Measure the Landmarks again
+- The whole existing program is corrected automatically
+- → You can work without teaching again
+
+**Application example 2. Vision-based Pick & Place**
+
+- A camera detects the product position
+- The product position is different each time
+- The path is corrected automatically based on the detected Landmarks
+- → Flexible automation is possible
+
+**Application example 3. Welding/dispensing work**
+
+- The product comes in slightly rotated
+- The path rotation is corrected based on the Landmarks
+- → An accurate path can be maintained
+
+Precautions for use
+
+- We recommend placing the Landmarks far enough apart from each other.
+
+- If the Landmarks are too close together, the correction may be less accurate.
+
+- If the Landmark measurement error is large, the error of the whole path may also increase.
+
+- Deformation of the workpiece itself cannot be corrected.
+
+Example 1029
+
+## 2. Try it: Correct the path for a moved workpiece
+
+Follow the steps above with one square path. Make the path with the reference landmarks, then check how it changes when the workpiece is moved or rotated.
+
+### 2.1 Make the landmarks and the path
+
+[Figure: 3 reference landmarks and the square trajectory]
+
+Create 3 reference landmarks (white), My_p1, My_p2 and My_p3, and a square trajectory.
+
+[Figure: Comparison of the trajectories of the reference landmarks (white) and the current landmarks (black)]
+
+- **Reference landmarks (white)**: My_p1, My_p2, My_p3
+- **Current landmarks (black)**: My_p11, My_p22, My_p33
+
+The square taught based on the 3 reference landmarks (white) is automatically recalculated to a new position and angle (black) according to the position change of the 3 current landmarks.
+
+### 2.2 When the workpiece is moved
+
+[Figure: White square taught with the reference landmarks]
+[Figure: Black square corrected with the current landmarks]
+
+The square taught based on the 3 reference landmarks (white) is automatically recalculated to a new position and angle (black) according to the position change of the 3 current landmarks.
+
+[Figure: Application video 1]
+
+[Figure: Application video 2]
+
+- **Video 1**: Square taught based on the 3 reference landmarks (white): before applying the landmarks
+- **Video 2**: New position and angle calculated automatically from the position change of the 3 current landmarks (black): after applying the landmarks, corrected automatically
+
+### 2.3 When the workpiece is rotated 30 degrees
+
+[Figure: Landmark positions before and after the 30-degree rotation]
+
+After rotating the workpiece about 30 degrees, teach again the 3 current landmarks that correspond to the existing reference landmark positions.
+
+As a result, the same work trajectory as before the rotation is made automatically even with the workpiece rotated.
+
+- **Reference landmarks**: My_p1, My_p2, My_p3
+- **Current landmarks**: My_p111, My_p222, My_p333
+
+[Figure: Workpiece rotated about 30 degrees and the square trajectory]
+
+[Figure: Application video]
+
+After rotating the workpiece about 30 degrees, teach again the 3 current landmarks that correspond to the existing reference landmark positions.
+
+As a result, the same work trajectory as before the rotation is made automatically even with the workpiece rotated. (30-degree rotation)
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/wrist_joint_1_fixation_mode
+8.8.54 Wrist joint 1 fixation mode
+
+# Wrist joint 1 fixation mode
+
+[Figure]
+
+Restricts the motion of Wrist Joint 1 when operating in L-type mode.
+
+※This function is only applicable to S-pipe robots.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/user_coordinate_configuration_based_on_point
+8.8.55 User Coordinate Configuration based on Point
+
+# User Coordinate Configuration based on Point
+
+[Figure]
+
+Configures the user coordinate system based on target point information.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/tele_operation_control
+8.8.56 Tele-operation Control
+
+# Tele-operation Control
+
+[Figure]
+
+Function for tele-operation.
+
+For detailed instructions, please refer to the [How to use Teleoperation] manual.
+
+Example 3015
+
+## 1. Try it: Move two robots together by teleoperation
+
+**Features used:** Make › Set › Tele-operation, Gravity Compensation
+
+Gravity compensation mode is used for teleoperation (Tele-operation). The robot that a worker moves by hand is the Master, and the robot that follows its motion is the Slave. When gravity compensation mode is on in the Master robot, you can move it lightly by hand.
+
+### 1.1 Tele-operation setup
+
+Before running the Tele-operation function, you must align the **Master robot and the Slave robot** to the same posture.
+
+[Figure: RB1 Master robot (left) and RB20 Slave robot (right) in exactly the same posture]
+
+WARNING
+
+If you run Tele-operation while the initial postures of the two robots differ, the Slave robot may make an abnormally sudden motion, which may cause safety hazards such as a collision.
+
+1. Connect the control boxes of the two robots with a LAN cable.
+
+[Figure: LAN cable on the floor (left) and the LAN ports of the two control boxes (center, right)]
+
+2. Set the IP addresses of the control boxes in the same network range.
+Ex) Control box 1 (Master) : 10.0.2.7 / Control box 2 (Slave) : 10.0.2.8
+
+### 1.2 Programs of the two robots
+
+[Figure: Teleoperation_ex program run on the Master robot]
+
+This is the program screen of the Master robot. The program settings are run only on the Master robot.
+
+[Figure: Joint impedance control program run on the Slave robot]
+
+This is the program screen of the Slave robot. On the Slave robot, only the joint impedance control function is enabled.
+
+### 1.3 Set up the Master robot
+
+**① Connect to the Slave control box**
+
+Connect to the **Slave** control box through socket communication to use the Tele-operation function.
+
+[Figure: Settings that connect to the IP address of the Slave control box with Socket Open]
+
+**② Switch to Real Robot mode**
+
+Switch the operation mode of the Slave robot from Simulation mode to Real Robot mode.
+
+[Figure: Settings that send pgmode real with Socket Send String]
+
+**③ Turn on the Tele-operation function**
+
+Enter the IP of the Slave robot, then enable the Tele-operation function.
+
+[Figure: Screen for setting On/Off, IP, Data Frequency and other items of Tele-operation Control]
+
+- **Data Frequency(Hz)**: Sets how many times per second position data is sent to the Slave robot.
+- **Speed Gain**: Sets the speed of position synchronization between the Master robot and the Slave robot.
+- **Filtering**: Decides how much of the signal noise that may occur during motion is removed, so that the robot moves more stably and smoothly. The smaller the Low pass Filter value, the smoother the motion.
+- **Torque Reflection**: Sets, as a parameter value, whether the reaction force is passed to the Master robot when an external force or collision occurs on the Slave robot.
+
+**④ Lower the speed of the Slave robot**
+
+Set the speed control bar of the Slave robot to a low value so that it moves slowly to the current posture of the Master robot.
+
+[Figure: Settings that send set_speed_bar(0.2) with Socket Send String]
+
+**⑤ Turn on gravity compensation mode**
+
+Enable gravity compensation mode (current control) of the Master robot.
+
+This function automatically compensates for the gravity torque caused by the robot's own weight, and keeps the robot stable so that it does not sag or fall.
+
+[Figure: Screen for setting Gravity Compensation Mode (Current Control)]
+
+- **Additional Force**: Sets whether to apply forces added from outside.
+- **Execution time**: Selects whether to run the command immediately or with the direct teaching button.
+
+### 1.4 Set up the Slave robot
+
+Enable joint impedance control on the Slave robot.
+
+This function applies an elastic element (spring characteristic) to each joint, so that the joint responds elastically when an external force is applied.
+
+[Figure: Stiffness and Torque Limitation settings for each joint in Joint Impedance Control]
+
+- **Stiffness**: If you lower the stiffness, the robot moves easily when an external force is applied. If you raise it, the external force causes almost no displacement.
+- **Torque Limitation**: The size of the torque that tries to return a joint to its original position when an external force pushes it. This parameter sets, in percent, how much external force each joint can withstand (allowable torque level).
+
+Set the stiffness and torque limitation values appropriately for the characteristics of the robot model. The values in this example are for the RB20-1900 model.
+
+### 1.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/speed_bar_operation_restriction
+8.8.57 Speed Bar Operation Restriction
+
+# Speed Bar Operation Restriction
+
+[Figure]
+
+Restricts the operation of the speed control bar located at the bottom.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/wait_function_after_movement
+8.8.58 Wait function after movement
+
+# Wait function after movement
+
+[Figure]
+
+Waits for the specified duration after moving to each point.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/d_out_based_on_movement_distance
+8.8.59 D.Out based on Movement Distance
+
+# D.Out based on Movement Distance
+
+[Figure]
+
+Generates output signals during motion execution based on movement distance.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/push_to_task_stack
+8.8.60 Push to Task-Stack
+
+# Push to Task-Stack
+
+[Figure]
+
+Please refer to the [How to use Task-Stack] manual.
+
+## 1. Details
+
+### 1.1 What is a task stack?
+
+**Features used:** Make › Set
+
+[Figure: Task stack screen]
+
+When several tasks are requested at the same time, this function assigns a priority to each task and processes them.
+
+This function shows the following items.
+
+- Push to Task-Stack
+- Pull from Task-Stack
+- Clear Task-Stack
+- Count of Task-Stack
+
+Example 3016
+
+## 2. Try it: Stack tasks and run them by priority
+
+This program receives a task number, puts it in the stack, and takes tasks out one by one in the set way to run them. All four items above are used.
+
+### 2.1 Pull from the task stack
+
+[Figure: Task stack screen]
+
+**PreProgram** : Declares the variables.
+
+st_work : Variable to work on
+
+st_cnt : Remaining task stack
+
+st_num : Task variable entered by the user
+
+**st_work_folder** : Uses the task variable to make the work for each assigned value. It uses **Pull from Task-Stack**.
+
+[Figure: Task stack screen]
+
+1. Select one of Stack 0~2.
+2. Select how tasks are taken out when the stack has several.
+3. Select the variable assigned to the task stack.
+
+In the st_work_folder program above, if 1 is entered, Task ID 1 of stack 0 runs. If 2 is entered, Task ID 2 of stack 0 runs.
+
+### 2.2 Push to the task stack
+
+[Figure: Task stack screen]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : Gets the number of remaining tasks in a thread. (Count of Task-Stack)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : Creates the task to assign to each task stack ID. (Push to Task-Stack)
+
+[Figure: Task stack screen]
+
+[Figure: Task stack screen]
+
+- You can select a task stack from 0 to 2.
+- Enter the task ID.
+- Enter the task priority.
+- If the same ID is already in the task stack, you can select one of the items below.
+· Push it in unconditionally
+· Keep only the high priority ones
+· Do nothing
+
+Ex) Pushes Task ID 1 into Stack 0 unconditionally with priority 1.
+
+Ex) Pushes Task ID 2 into Stack 0 unconditionally with priority 2.
+
+Ex) Pushes Task ID 3 into Stack 0 unconditionally with priority 3.
+
+### 2.3 Compare the pull methods
+
+[Figure: Task stack example screen]
+
+The order of execution differs depending on the Pull Method. (Ex: Task ID 1, Task-Priority 1)
+
+| Pull Method | Description | input → output |
+|---|---|---|
+| Highest Priority ID | The higher the priority number, the earlier it runs. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | The lower the priority number, the earlier it runs. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | The stack that was pushed first runs. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | The stack that was pushed most recently runs. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figure: Video]
+
+Execution screen for Highest Priority ID.
+
+[Figure: Video]
+
+Execution screen for Lowest Priority ID.
+
+[Figure: Video]
+
+Execution screen for Latest ID.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/pull_from_task_stack
+8.8.61 Pull from Task-Stack
+
+# Pull from Task-Stack
+
+[Figure]
+
+Please refer to the [How to use Task-Stack] manual.
+
+## 1. Details
+
+### 1.1 What is a task stack?
+
+**Features used:** Make › Set
+
+[Figure: Task stack screen]
+
+When several tasks are requested at the same time, this function assigns a priority to each task and processes them.
+
+This function shows the following items.
+
+- Push to Task-Stack
+- Pull from Task-Stack
+- Clear Task-Stack
+- Count of Task-Stack
+
+Example 3016
+
+## 2. Try it: Stack tasks and run them by priority
+
+This program receives a task number, puts it in the stack, and takes tasks out one by one in the set way to run them. All four items above are used.
+
+### 2.1 Pull from the task stack
+
+[Figure: Task stack screen]
+
+**PreProgram** : Declares the variables.
+
+st_work : Variable to work on
+
+st_cnt : Remaining task stack
+
+st_num : Task variable entered by the user
+
+**st_work_folder** : Uses the task variable to make the work for each assigned value. It uses **Pull from Task-Stack**.
+
+[Figure: Task stack screen]
+
+1. Select one of Stack 0~2.
+2. Select how tasks are taken out when the stack has several.
+3. Select the variable assigned to the task stack.
+
+In the st_work_folder program above, if 1 is entered, Task ID 1 of stack 0 runs. If 2 is entered, Task ID 2 of stack 0 runs.
+
+### 2.2 Push to the task stack
+
+[Figure: Task stack screen]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : Gets the number of remaining tasks in a thread. (Count of Task-Stack)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : Creates the task to assign to each task stack ID. (Push to Task-Stack)
+
+[Figure: Task stack screen]
+
+[Figure: Task stack screen]
+
+- You can select a task stack from 0 to 2.
+- Enter the task ID.
+- Enter the task priority.
+- If the same ID is already in the task stack, you can select one of the items below.
+· Push it in unconditionally
+· Keep only the high priority ones
+· Do nothing
+
+Ex) Pushes Task ID 1 into Stack 0 unconditionally with priority 1.
+
+Ex) Pushes Task ID 2 into Stack 0 unconditionally with priority 2.
+
+Ex) Pushes Task ID 3 into Stack 0 unconditionally with priority 3.
+
+### 2.3 Compare the pull methods
+
+[Figure: Task stack example screen]
+
+The order of execution differs depending on the Pull Method. (Ex: Task ID 1, Task-Priority 1)
+
+| Pull Method | Description | input → output |
+|---|---|---|
+| Highest Priority ID | The higher the priority number, the earlier it runs. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | The lower the priority number, the earlier it runs. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | The stack that was pushed first runs. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | The stack that was pushed most recently runs. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figure: Video]
+
+Execution screen for Highest Priority ID.
+
+[Figure: Video]
+
+Execution screen for Lowest Priority ID.
+
+[Figure: Video]
+
+Execution screen for Latest ID.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/clear_task_stack
+8.8.62 Clear Task-Stack
+
+# Clear Task-Stack
+
+[Figure]
+
+Please refer to the [How to use Task-Stack] manual.
+
+## 1. Details
+
+### 1.1 What is a task stack?
+
+**Features used:** Make › Set
+
+[Figure: Task stack screen]
+
+When several tasks are requested at the same time, this function assigns a priority to each task and processes them.
+
+This function shows the following items.
+
+- Push to Task-Stack
+- Pull from Task-Stack
+- Clear Task-Stack
+- Count of Task-Stack
+
+Example 3016
+
+## 2. Try it: Stack tasks and run them by priority
+
+This program receives a task number, puts it in the stack, and takes tasks out one by one in the set way to run them. All four items above are used.
+
+### 2.1 Pull from the task stack
+
+[Figure: Task stack screen]
+
+**PreProgram** : Declares the variables.
+
+st_work : Variable to work on
+
+st_cnt : Remaining task stack
+
+st_num : Task variable entered by the user
+
+**st_work_folder** : Uses the task variable to make the work for each assigned value. It uses **Pull from Task-Stack**.
+
+[Figure: Task stack screen]
+
+1. Select one of Stack 0~2.
+2. Select how tasks are taken out when the stack has several.
+3. Select the variable assigned to the task stack.
+
+In the st_work_folder program above, if 1 is entered, Task ID 1 of stack 0 runs. If 2 is entered, Task ID 2 of stack 0 runs.
+
+### 2.2 Push to the task stack
+
+[Figure: Task stack screen]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : Gets the number of remaining tasks in a thread. (Count of Task-Stack)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : Creates the task to assign to each task stack ID. (Push to Task-Stack)
+
+[Figure: Task stack screen]
+
+[Figure: Task stack screen]
+
+- You can select a task stack from 0 to 2.
+- Enter the task ID.
+- Enter the task priority.
+- If the same ID is already in the task stack, you can select one of the items below.
+· Push it in unconditionally
+· Keep only the high priority ones
+· Do nothing
+
+Ex) Pushes Task ID 1 into Stack 0 unconditionally with priority 1.
+
+Ex) Pushes Task ID 2 into Stack 0 unconditionally with priority 2.
+
+Ex) Pushes Task ID 3 into Stack 0 unconditionally with priority 3.
+
+### 2.3 Compare the pull methods
+
+[Figure: Task stack example screen]
+
+The order of execution differs depending on the Pull Method. (Ex: Task ID 1, Task-Priority 1)
+
+| Pull Method | Description | input → output |
+|---|---|---|
+| Highest Priority ID | The higher the priority number, the earlier it runs. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | The lower the priority number, the earlier it runs. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | The stack that was pushed first runs. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | The stack that was pushed most recently runs. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figure: Video]
+
+Execution screen for Highest Priority ID.
+
+[Figure: Video]
+
+Execution screen for Lowest Priority ID.
+
+[Figure: Video]
+
+Execution screen for Latest ID.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/count_of_task_stack
+8.8.63 Count of Task-Stack
+
+# Count of Task-Stack
+
+[Figure]
+
+Please refer to the [How to use Task-Stack] manual.
+
+## 1. Details
+
+### 1.1 What is a task stack?
+
+**Features used:** Make › Set
+
+[Figure: Task stack screen]
+
+When several tasks are requested at the same time, this function assigns a priority to each task and processes them.
+
+This function shows the following items.
+
+- Push to Task-Stack
+- Pull from Task-Stack
+- Clear Task-Stack
+- Count of Task-Stack
+
+Example 3016
+
+## 2. Try it: Stack tasks and run them by priority
+
+This program receives a task number, puts it in the stack, and takes tasks out one by one in the set way to run them. All four items above are used.
+
+### 2.1 Pull from the task stack
+
+[Figure: Task stack screen]
+
+**PreProgram** : Declares the variables.
+
+st_work : Variable to work on
+
+st_cnt : Remaining task stack
+
+st_num : Task variable entered by the user
+
+**st_work_folder** : Uses the task variable to make the work for each assigned value. It uses **Pull from Task-Stack**.
+
+[Figure: Task stack screen]
+
+1. Select one of Stack 0~2.
+2. Select how tasks are taken out when the stack has several.
+3. Select the variable assigned to the task stack.
+
+In the st_work_folder program above, if 1 is entered, Task ID 1 of stack 0 runs. If 2 is entered, Task ID 2 of stack 0 runs.
+
+### 2.2 Push to the task stack
+
+[Figure: Task stack screen]
+
+**Non-Stop Thread 2[Th 0] "stack_cnt"** : Gets the number of remaining tasks in a thread. (Count of Task-Stack)
+
+**Non-Stop Thread 2[Th 1] "stack_layout"** : Creates the task to assign to each task stack ID. (Push to Task-Stack)
+
+[Figure: Task stack screen]
+
+[Figure: Task stack screen]
+
+- You can select a task stack from 0 to 2.
+- Enter the task ID.
+- Enter the task priority.
+- If the same ID is already in the task stack, you can select one of the items below.
+· Push it in unconditionally
+· Keep only the high priority ones
+· Do nothing
+
+Ex) Pushes Task ID 1 into Stack 0 unconditionally with priority 1.
+
+Ex) Pushes Task ID 2 into Stack 0 unconditionally with priority 2.
+
+Ex) Pushes Task ID 3 into Stack 0 unconditionally with priority 3.
+
+### 2.3 Compare the pull methods
+
+[Figure: Task stack example screen]
+
+The order of execution differs depending on the Pull Method. (Ex: Task ID 1, Task-Priority 1)
+
+| Pull Method | Description | input → output |
+|---|---|---|
+| Highest Priority ID | The higher the priority number, the earlier it runs. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 3 > 3 > 2 > 2 > 1 |
+| Lowest Priority ID | The lower the priority number, the earlier it runs. | 1 > 2 > 3 > 3 > 2 > 1 → 1 >> 1 > 2 > 2 > 3 > 3 |
+| Oldest ID | The stack that was pushed first runs. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 2 > 3 > 1 > 2 > 3 |
+| Latest ID | The stack that was pushed most recently runs. | 1 > 2 > 3 > 1 > 2 > 3 → 1 >> 3 > 2 > 1 > 3 > 2 |
+
+[Figure: Video]
+
+Execution screen for Highest Priority ID.
+
+[Figure: Video]
+
+Execution screen for Lowest Priority ID.
+
+[Figure: Video]
+
+Execution screen for Latest ID.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/impedance_control_mode
+8.8.64 Impedance Control Mode
+
+# Impedance Control Mode
+
+[Figure]
+
+Function for controlling the robot in impedance control mode.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/joint_position_limit_range
+8.8.65 Joint Position Limit Range
+
+# Joint Position Limit Range
+
+[Figure]
+
+Allows users to set position limit ranges for each joint.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/joint_impedance_control
+8.8.66 Joint Impedance Control
+
+# Joint Impedance Control
+
+[Figure]
+
+Applies impedance control to each joint individually.
+
+Example 3015
+
+## 1. Try it: Move two robots together by teleoperation
+
+**Features used:** Make › Set › Tele-operation, Gravity Compensation
+
+Gravity compensation mode is used for teleoperation (Tele-operation). The robot that a worker moves by hand is the Master, and the robot that follows its motion is the Slave. When gravity compensation mode is on in the Master robot, you can move it lightly by hand.
+
+### 1.1 Tele-operation setup
+
+Before running the Tele-operation function, you must align the **Master robot and the Slave robot** to the same posture.
+
+[Figure: RB1 Master robot (left) and RB20 Slave robot (right) in exactly the same posture]
+
+WARNING
+
+If you run Tele-operation while the initial postures of the two robots differ, the Slave robot may make an abnormally sudden motion, which may cause safety hazards such as a collision.
+
+1. Connect the control boxes of the two robots with a LAN cable.
+
+[Figure: LAN cable on the floor (left) and the LAN ports of the two control boxes (center, right)]
+
+2. Set the IP addresses of the control boxes in the same network range.
+Ex) Control box 1 (Master) : 10.0.2.7 / Control box 2 (Slave) : 10.0.2.8
+
+### 1.2 Programs of the two robots
+
+[Figure: Teleoperation_ex program run on the Master robot]
+
+This is the program screen of the Master robot. The program settings are run only on the Master robot.
+
+[Figure: Joint impedance control program run on the Slave robot]
+
+This is the program screen of the Slave robot. On the Slave robot, only the joint impedance control function is enabled.
+
+### 1.3 Set up the Master robot
+
+**① Connect to the Slave control box**
+
+Connect to the **Slave** control box through socket communication to use the Tele-operation function.
+
+[Figure: Settings that connect to the IP address of the Slave control box with Socket Open]
+
+**② Switch to Real Robot mode**
+
+Switch the operation mode of the Slave robot from Simulation mode to Real Robot mode.
+
+[Figure: Settings that send pgmode real with Socket Send String]
+
+**③ Turn on the Tele-operation function**
+
+Enter the IP of the Slave robot, then enable the Tele-operation function.
+
+[Figure: Screen for setting On/Off, IP, Data Frequency and other items of Tele-operation Control]
+
+- **Data Frequency(Hz)**: Sets how many times per second position data is sent to the Slave robot.
+- **Speed Gain**: Sets the speed of position synchronization between the Master robot and the Slave robot.
+- **Filtering**: Decides how much of the signal noise that may occur during motion is removed, so that the robot moves more stably and smoothly. The smaller the Low pass Filter value, the smoother the motion.
+- **Torque Reflection**: Sets, as a parameter value, whether the reaction force is passed to the Master robot when an external force or collision occurs on the Slave robot.
+
+**④ Lower the speed of the Slave robot**
+
+Set the speed control bar of the Slave robot to a low value so that it moves slowly to the current posture of the Master robot.
+
+[Figure: Settings that send set_speed_bar(0.2) with Socket Send String]
+
+**⑤ Turn on gravity compensation mode**
+
+Enable gravity compensation mode (current control) of the Master robot.
+
+This function automatically compensates for the gravity torque caused by the robot's own weight, and keeps the robot stable so that it does not sag or fall.
+
+[Figure: Screen for setting Gravity Compensation Mode (Current Control)]
+
+- **Additional Force**: Sets whether to apply forces added from outside.
+- **Execution time**: Selects whether to run the command immediately or with the direct teaching button.
+
+### 1.4 Set up the Slave robot
+
+Enable joint impedance control on the Slave robot.
+
+This function applies an elastic element (spring characteristic) to each joint, so that the joint responds elastically when an external force is applied.
+
+[Figure: Stiffness and Torque Limitation settings for each joint in Joint Impedance Control]
+
+- **Stiffness**: If you lower the stiffness, the robot moves easily when an external force is applied. If you raise it, the external force causes almost no displacement.
+- **Torque Limitation**: The size of the torque that tries to return a joint to its original position when an external force pushes it. This parameter sets, in percent, how much external force each joint can withstand (allowable torque level).
+
+Set the stiffness and torque limitation values appropriately for the characteristics of the robot model. The values in this example are for the RB20-1900 model.
+
+### 1.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/disable_control_box_designated_output
+8.8.67 Disable Control Box Designated Output
+
+# Disable Control Box Designated Output
+
+[Figure]
+
+Disables the designated digital output functions configured in Setup > I/O 1.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/variables
+8.9 Variable Functions
+
+# Variable Functions

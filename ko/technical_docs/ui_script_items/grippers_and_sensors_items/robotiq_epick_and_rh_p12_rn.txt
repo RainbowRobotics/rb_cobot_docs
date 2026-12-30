@@ -1,0 +1,131 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_epick_and_rh_p12_rn
+
+# Robotiq EPick·RH-P12-RN
+
+## 12.8.10 gripper_rtq_epick_reset(v)
+
+Robotiq 사의 epick 그리퍼 리셋 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_epick_reset(1)  # 그리퍼 통신선이 컨트롤 박스에 연결되었을 경우
+```
+
+## 12.8.11 gripper_rtq_epick_suction(v)
+
+Robotiq 사의 epick 그리퍼 공압 흡입 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_epick_suction(1)  # 컨트롤 박스에 연결된 공압 그리퍼를 흡입
+```
+
+## 12.8.12 gripper_rtq_epick_release(v)
+
+Robotiq 사의 epick 그리퍼 공압 배출 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_epick_release(1)  # 컨트롤 박스에 연결된 공압 그리퍼를 배출
+```
+
+## 12.8.13 gripper_rtq_epick_hold(v)
+
+Robotiq 사의 epick 그리퍼 공압 유지 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rtq_epick_hold(1)  # 컨트롤 박스에 연결된 공압 그리퍼를 유지
+```
+
+## 12.8.14 gripper_rts_rhp12rn_init(v)
+
+ROBOTIS 사의 rhp12rn 그리퍼 초기화 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rts_rhp12rn_init(1)  # 컨트롤 박스에 연결된 그리퍼 초기화
+```
+
+## 12.8.15 gripper_rts_rhp12rn_go(v, v)
+
+ROBOTIS 사의 rhp12rn 그리퍼 이동 함수.
+
+- Input :
+
+v: 그리퍼/센서의 연결 포트입니다
+
+- 0 = 툴 플랜지의 RS485
+- 1 = 컨트롤 박스의 RS485
+
+v: 목표 위치 % 값 (범주: 0~100)
+
+- Return :
+
+없음.
+
+Example :
+
+```
+gripper_rts_rhp12rn_go(1, 100)  # 컨트롤 박스에 연결된 그리퍼를 위치 100%로 움직임.
+```

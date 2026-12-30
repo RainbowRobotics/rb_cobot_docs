@@ -1,0 +1,153 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_functions_items/speed_and_acceleration_settings
+
+# Configuración de velocidad y aceleración
+
+## 12.5.37 set_speed_multiply(v)
+
+Configura el multiplicador de la velocidad general.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: valor del multiplicador **(0 ~ 2) (predeterminado: 1)**
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+var speed_override = 1.5
+set_speed_multiply(speed_override)  # Desired-speed = 1.5 x original-speed
+```
+
+## 12.5.38 set_acc_multiply(v)
+
+Configura el multiplicador de la aceleración general.
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: valor del multiplicador **(0 ~ 2) (predeterminado: 1)**
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+var acc_override = 0.5
+set_acc_multiply(acc_override)  # Desired-acceleration = 0.5 x original-acceleration
+```
+
+## 12.5.39 set_speed_acc_j(v, v)
+
+Fija la velocidad/aceleración de las articulaciones para los movimientos de la serie J (Move J, Move JB, Move JL).
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: velocidad (unidad: 𝒅𝒆𝒈/𝒔)
+
+Con un valor negativo no se fija la velocidad.
+
+v: aceleración (unidad: 𝒅𝒆𝒈/𝒔𝟐)
+
+Con un valor negativo no se fija la aceleración.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_speed_acc_j(10, 3)  # Ignoring the speed/acceleration set for each point of Move,
+                        # set speed as 10 𝑑𝑒𝑔/𝑠, and acceleration as 3 𝑑𝑒𝑔/𝑠2.
+
+set_speed_acc_j(-1, 5)  # Ignoring the acceleration set for each point of Move,
+                        # set acceleration as 5𝑑𝑒𝑔/𝑠2.
+```
+
+## 12.5.40 set_speed_acc_l(v, v)
+
+Fija la velocidad/aceleración lineal para los movimientos de la serie L (Move L, Move PB, Move LB, Move ITPL).
+
+PRECAUCIÓN
+
+- El valor configurado con esta función vuelve al predeterminado cuando termina el programa.
+
+- Durante el flujo del programa, el valor configurado con esta función se mantiene hasta que se vuelve a llamar.
+
+- Entrada:
+
+Dos variables o números constantes
+
+v: velocidad (unidad: 𝒎𝒎/𝒔)
+
+Con un valor negativo no se fija la velocidad.
+
+v: aceleración (unidad: 𝒎𝒎/𝒔𝟐)
+
+Con un valor negativo no se fija la aceleración.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_speed_acc_l(15, 5)  # Ignoring the speed/acceleration set for each point of Move,
+                        # set speed as 15 𝑚𝑚/𝑠, and acceleration as 5 𝑚𝑚/𝑠2.
+
+set_speed_acc_l(5, -1)  # Ignoring the speed set for each point of Move,
+                        # set speed as 5𝑚𝑚/𝑠.
+```
+
+## 12.5.41 set_speed_bar(v)
+
+Configura la barra de control de velocidad general (la barra de la parte inferior de la UI).
+
+PRECAUCIÓN
+
+- Al ejecutar un programa en la página Make de la UI, esta función no actúa si está activada la opción de la barra deslizante de seguridad.
+
+- Entrada:
+
+Una variable o un número constante
+
+v: posición deseada de la barra de control de velocidad **(0 ~ 1)**
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+set_speed_bar(0.5)  # Set the speed control bar to 50%.
+```

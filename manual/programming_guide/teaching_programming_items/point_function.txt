@@ -1,0 +1,162 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/teaching_programming_items/point_function
+
+# Point Function
+
+[Figure]
+
+As explained earlier, the Point function is a sub-function of the Move function.
+
+Move specifies the properties of the motion, whereas Point is responsible for setting the target position.
+
+In the Point function, the target value will vary depending on the command type of the Move function.
+
+- Joint Movement Type(Move J, Move JB) Point:
+
+Contains the target joint angle values (in degrees) for all six joints
+
+- Linear Movement Type(Move L, Move PB (formerly Move LB), Move JL, Move ITPL, Move Pro) Point:
+
+Contains the target destination point (in Cartesian coordinates) for the TCP.
+
+When a user taps on a Point in the program tree, the Point function popup window will appear. The window contains the following fields:
+
+[Figure]
+
+Each area is described in the table below.
+
+| Section | Description |
+| ① | Sets the name of the point (not required). / After setting the name, the location information of the point can be used as a variable later. |
+| ② | Allows a user to select the setting type of the point function. / - The Joint Move has three setting options. / - The Linear Move has four setting options. / - The default type when creating a Point is ‘Absolute’. |
+| ③ | Sets the speed and acceleration of arm movements to the location. |
+| ④ | Updates the Point information with the current robot position. / - After moving the robot to the desired position/posture, press Get to store the information. / - To save the Point at the current position/posture, press the Set button (Section 8). / Depending on the Point type (Section 2), the Get button may or may not supported. |
+| ⑤ | Moves the arm to the specified Point. / - Must hold down the button to move the arm to the saved position. / - The movement is a joint movement type. When the movement is completed, a pop up message will be shown. / Depending on the Point type (Section 2), button may or may not supported. |
+| ⑥ | Moves the arm to the specified Point. / - Must hold down the button to move the arm to the saved position. / - The movement is a linear movement type. When the movement is completed, a pop up message will be shown. / Depending on the Point type (Section 2), button may or may not supported. |
+| ⑦ | Specify an escape condition (Finish At) and an escape time (Stopping Time) for the action. Not a required input. / - If the input is left blank, the operation will end normally after reaching the target point. / - Once the escape condition is satisfied, the operation stops according to the escape time and continues to the next action. / The minimum escape time is 0 seconds. |
+| ⑧ | Saves the changed settings. |
+| ⑨ | Closes the Settings window. Will not save user input without pressing the Set button (Section 8). |
+
+※ An example using the Get function (Section 4) is shown below.
+
+1. Use the jog / direct teach function to move to the desired posture / position
+
+    [Figure]
+
+2. Get current posture / location information by pressing Get button
+
+    [Figure]
+
+3. Save after confirming reflection
+
+    [Figure]
+
+※ An example using the Finish at/Stopping time option (Section 6) is shown below.
+
+1. When not using the Finish at function (If left blank)
+
+End of motion after arrival to original set target point, execute next command
+
+    [Figure]
+
+2. When using the Finish at function (When entering a specific conditional expression)
+
+Even if the target point is not reached, the operation is terminated when the Finish at condition occurs and the next command is executed.
+
+If condition does not occur during operation, execute the next command after reaching the target point normally.
+
+    [Figure]
+
+## 1. Setting options by Move type
+
+The following setting options exist for each type of move function.
+
+| Joint Move Type’s sub Point |
+| Option | Absolute | Sets the Points for Move J by using fixed, user defined joint angles. / Requires the user to set the desired posture/joint angle configuration through the Get function. |
+| Variable | Sets the Points for Move J by using one of several methods. / Allows the user to set the desired posture/joint angle configuration through the Get function. / The user can also change a joint angle by setting it to a variable or a mathematical operation. |
+| Relative | Sets the Points for Move J by changing the joint angles relative to the previous angle position. / If a joint movement is set to zero, then that joint will not move. / If all are set to zero, then the robot will not move. / The user can also change a joint angle by entering a variable or mathematical operation |
+
+| Linear Move Type’s sub Point |
+| Option | Absolute | Sets the Points for Move L by using fixed, user defined Cartesian coordinate values. / After moving the robot's TCP, Cartesian coordinate values through the Get function can be set. / The default Cartesian coordinate system for the Absolute Point Type is the base coordinate system of the robot arm (manufacturer's default coordinate system). |
+| Variable | Sets the Points for Move L by using one of several methods. target Cartesian coordinate value. / Allows the user to set the Points for Move L by using fixed, user defined Cartesian coordinate values. / The user can also change the TCP Point by setting it to a variable or a mathematical operation. |
+| Relative | Sets the Points for Move L by setting the relative distance/offset from the previous Point. / The user can also choose a user defined Reference Point from which to move. The default value is PT_LAST_TCP, which indicates the last arrival point. / In Reference Frame, the user can specify which coordinate system use for relative movement. / The default value is Frame_Base, which represents the base coordinate system of the robot arm. / The user can choose change s to the user coordinate system or the tool's local coordinate system. / In addition, the user can set a point by using a variable or a mathematical operation. |
+| User / Coordinate | Similar to Variable, but sets a target point based on a user defined coordinate system. / Allows the user to select the user coordinate system as a reference by setting the Reference Frame. / Select the desired reference coordinate system and use the Get function to automatically enter the robot's pose/position information based on the selected coordinate system. / For example, if the user’s coordinate system 0 is selected and 0 is entered in all Cartesian coordinate values, TCP moves to the origin of the user coordinate system. / In addition, the user can set a point by using a variable or a mathematical operation. |
+
+The figure below shows each different type of Point as it displays in the UI.
+
+## 2. Joint Move Type UI Configuration
+
+- Joint Type - Absolute point
+
+[Figure]
+
+① Absolute Option point.
+
+② The robot's posture/angle value is saved through Get button.
+
+- Joint Type - Variable point
+
+[Figure]
+
+① Variable Option point.
+
+② Allows the user to enter the joint angle for the target posture or enter the parameterized information as an equation.
+
+- Joint Type - Relative point
+
+[Figure]
+
+① Relative Option point.
+
+② Allows the user to enter how much each joint should move relative to the previous joint angle.
+All angles are in degrees. In addition, it allows the user to enter parameterized information or formulas.
+
+## 3. Linear Move Type UI Configuration
+
+- Linear Type - Absolute point
+
+[Figure]
+
+① Absolute Option point.
+
+② Allows the user to save a posture/position by using the Get/Save button. The reference coordinate system of the Cartesian coordinate system value is the robot base coordinate system.
+
+- Linear Type - Variable point
+
+[Figure]
+
+① Variable Option point.
+
+② Allows the user to enter the target Cartesian coordinate values. The user can also enter parameterized information as formulas. The reference coordinate system of the set Cartesian coordinate values is the base coordinate system of the robot arm.
+
+- Linear Type - Relative point
+
+[Figure]
+
+① Relative Option point.
+
+② Requires the user to enter the distance/angle offset relative to the reference point. Also allows users to enter variable information.
+
+③ Allows a user to select a user defined point from which to move. The default value is PT_LAST_TCP, which indicates the last arrival point.
+
+④ Chooses a coordinate system to specify relative movement. The default value is Frame_Base, which represents the base coordinate system of the robot arm.
+The user is also able to choose the user coordinate system or the tool's local coordinate system.
+
+- Linear Type - User coordinate point
+
+[Figure]
+
+① User Coordinate Option point.
+
+② The User Coordinate Option is similar to Variable, but it allows the user to set the target point based on a previously defined user coordinate system.
+Users can also enter variable information.
+
+③ Selection box for the user coordinate system that the user would like to use as a reference.
+
+④ The Get button will load in the robot's current posture/position information based on the selected coordinate system.
+
+CAUTION
+
+- A user coordinate system can be set through the Coordinate menu in the Setup screen or by using the Setting function in the Make screen.
+
+- Up to 3 user coordinate systems can be set and used.
+
+- The factory default user coordinate system is the same coordinate system as the robot base coordinate system.

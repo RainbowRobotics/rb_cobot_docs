@@ -1,0 +1,55 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/program_table_items/how_to_set_digital_input
+
+# How to set Digital Input
+
+[Figure]
+
+1. If the program table has been registered to slot 0, go to Set-up > I/O1, and assign one of the available functions to Din 0 as shown above.
+
+[Figure]
+
+2. The program table entry “my_project” registered in slot 0 will be executed on the falling edge of Digital Input 0 to which it has been assigned.
+
+## 1. Details
+
+### 1.1 How to set the program table
+
+The Start Program function in 'Control Box Digital In Function Definition' of 'Setup > I/O1' can use only one digital input, and it can run only the main program currently uploaded to the control box.
+
+[Figure: Comparison of the I/O1 method of Setup and the Program Table method]
+
+In 'Setup > Program Table', you can assign different programs to different digital inputs.
+
+This lets you run additionally loaded programs.
+
+Set up – I/O1 – Function to change – F : Load & Run Program Table
+
+To use the Program Table function, the digital input signal must be set as follows.
+
+[Figure: Screen for selecting the Load & Run Program Table function in I/O1]
+
+F means falling edge.
+
+Set up – Program Table
+
+[Figure: Items ①~⑤ on the Program Table setup screen]
+
+Set the program to call through each digital input.
+
+- **①**: Loads the settings created earlier.
+- **②**: Specifies which digital input port to use.
+- **③**: Selects the function to use.
+
+The functions are Load, Load + Play(Once) and Load + Play(Repeat).
+- **④**: Selects the project to use through the digital input.
+- **⑤**: Saves the settings.
+
+Example 1014
+
+## 2. Try it: Run a program with a digital input
+
+Set the program table in the order above and check that the program runs through the digital input.
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_program_table).

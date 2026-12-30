@@ -1,0 +1,132 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/communication_functions_items/mc_communication
+
+# Comunicación MC
+
+## 12.9.1 mc_comm_set_bit(v, S, v, v=1)
+
+Envía el dato Bit deseado (1 bit) a la dirección deseada del PLC. (mediante MC Protocol de Mitsubishi)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: dirección del PLC (tipo cadena)
+
+- La dirección tiene la forma D...., X...., etc.
+
+v: dato Bit deseado (0 o 1)
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: indica si se ha recibido una señal válida (Handshake) del PLC
+- 0: recepción fallida
+- 1: recepción correcta
+
+Ejemplo:
+
+```
+str target_address = “D2000”
+var target_write_value = 1
+var is_tx_success = mc_comm_set_bit(0, target_address, target_write_value)
+# Using socket 0, send value 1 to PLC address D2000.
+
+# Same meaning can be written as below.
+var is_tx_success = mc_comm_set_bit(0, “D2000”, 1)
+```
+
+## 12.9.2 mc_comm_set_word(v, S, v, v=1)
+
+Envía el dato Word deseado (16 bits) a la dirección deseada del PLC. (mediante MC Protocol de Mitsubishi)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: dirección del PLC (tipo cadena)
+
+- La dirección tiene la forma D...., X...., etc.
+
+v: dato Word deseado
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: indica si se ha recibido una señal válida (Handshake) del PLC
+- 0: recepción fallida
+- 1: recepción correcta
+
+Ejemplo:
+
+```
+str target_address = “D2000”
+var target_write_value = 150
+var is_tx_success = mc_comm_set_word(0, target_address, target_write_value)
+# Using socket 0, send value 150 to PLC address D2000.
+
+# Same meaning can be written as below.
+var is_tx_success = mc_comm_set_word(0, “D2000”, 150)
+```
+
+## 12.9.3 mc_comm_req_bit(v, S, v=1)
+
+Lee el dato Bit deseado (1 bit) de la dirección deseada del PLC. (mediante MC Protocol de Mitsubishi)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: dirección del PLC (tipo cadena)
+
+- La dirección tiene la forma D...., X...., etc.
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: valor del dato Bit recibido del PLC.
+- -1: recepción fallida
+- 0 o 1: valor de bit recibido
+
+Ejemplo:
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_bit(0, target_address)
+# Using socket 0, read bit value from the PLC address D2000.
+
+# Same meaning can be written as below.
+var rx_data = mc_comm_req_bit(0, “D2000”)
+```
+
+## 12.9.4 mc_comm_req_word(v, S, v=1)
+
+Lee el dato Word deseado (16 bits) de la dirección deseada del PLC. (mediante MC Protocol de Mitsubishi)
+
+- Entrada:
+
+v: índice del Socket-Handler. (0~4)
+
+S: dirección del PLC (tipo cadena)
+
+- La dirección tiene la forma D...., X...., etc.
+
+v: tiempo de espera de la señal Handshake **(unidad: segundos) (predeterminado: 1)**
+
+- Devuelve:
+
+v: valor del dato Word recibido del PLC.
+- -1: recepción fallida
+
+Ejemplo:
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_word(0, target_address)
+# Using socket 0, read word value from the PLC address D2000.
+
+# Same meaning can be written as below.
+var rx_data = mc_comm_req_word(0, “D2000”)
+```

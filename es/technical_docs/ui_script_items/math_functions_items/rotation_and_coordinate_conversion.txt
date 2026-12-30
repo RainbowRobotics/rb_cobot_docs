@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/math_functions_items/rotation_and_coordinate_conversion
+
+# Rotación y conversión de coordenadas
+
+## 12.2.30 a = zyzE_to_zyxE(a), a = xyzE_to_zyxE(a), a = xyxE_to_zyxE(a), a = xzxE_to_zyxE(a), a = yzyE_to_zyxE(a), a = yxyE_to_zyxE(a), a = zxzE_to_zyxE(a)
+
+Convierte ángulos de Euler en 3x1 en ángulos de Euler ZY'X'' en 3x1.
+
+- Entrada:
+
+a: matriz de ángulos de Euler de origen (la longitud debe ser 3)
+
+- Devuelve:
+
+a: matriz de ángulos de Euler convertidos (ZY’X’’) (longitud = 3)
+
+## 12.2.31 a = zyzE_to_R(a), a = xyzE_to_R(a), a = xyxE_to_R(a), a = xzxE_to_R(a), a = yzyE_to_R(a), a = yxyE_to_R(a), a = zxzE_to_R(a), a = zyxE_to_R(a)
+
+Convierte ángulos de Euler de 3x1 en una matriz de rotación.
+
+- Entrada:
+
+a: matriz de ángulos de Euler de origen (la longitud debe ser 3)
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.32 a = RxMat(v), a = RyMat(v), a = RzMat(v)
+
+Genera una matriz de rotación a partir de los ángulos introducidos. Rx, Ry y Rz representan los respectivos ejes de rotación.
+
+- Entrada:
+
+v: ángulo en grados
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.33 a = R_TCP
+
+Devuelve la matriz de rotación del TCP actual.
+
+- Entrada:
+
+Ninguno.
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.34 a = point_to_R(P, v)
+
+Extrae la matriz de rotación de la variable Point introducida.
+
+- Entrada:
+
+P: variable Point
+
+v: opción
+
+- 0 : X,Y,Z,Rx,Ry,Rz Point -> R
+- 1 : X,Y,Z,Rz,Ry,Rx Point -> R
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.35 a = Rinverse(a), a = Rtranspose(a)
+
+Calcula la inversa (transpuesta) de la matriz de rotación.
+
+- Entrada:
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.36 a = R_x_R(a, a)
+
+Multiplicación de matrices de rotación
+
+- Entrada:
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+- Devuelve:
+
+a: matriz de rotación convertida (longitud = 9)
+
+## 12.2.37 a = R_x_V(a, a)
+
+Multiplicación de una matriz de rotación por un vector (3x1)
+
+- Entrada:
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+a: vector de origen (la longitud debe ser 3)
+
+- Devuelve:
+
+a: vector multiplicado (longitud = 3)
+
+## 12.2.38 a = R_to_zyxE(a)
+
+Convierte una matriz de rotación en ángulos de Euler ZY’X’’
+
+- Entrada:
+
+a: matriz de rotación de origen (la longitud debe ser 9)
+
+- Devuelve:
+
+a: matriz de ángulos de Euler convertidos (longitud = 3)

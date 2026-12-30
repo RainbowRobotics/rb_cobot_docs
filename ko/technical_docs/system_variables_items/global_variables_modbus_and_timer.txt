@@ -1,0 +1,47 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/global_variables_modbus_and_timer
+
+# 전역 변수·모드버스·타이머
+
+## 8.11.1 GLOB_PIN_0 ~ GLOB_PIN_39
+
+시스템에 저장되는 글로벌 Point의 자세 값(위치 및 회전)을 저장하고 있는 변수입니다.
+
+(타입: Point)
+
+## 8.11.2 GLOB_PIN_0_J ~ GLOB_PIN_39_J
+
+시스템에 저장되는 글로벌 Point의 관절 각도 값 (단위: 도)을 저장하고 있는 변수입니다.
+
+(타입: Joint)
+
+## 8.11.3 _ROM_0~9
+
+시스템에 저장되는 비휘발성 데이터로써, 프로그램이 종료되거나 컨트롤러 전원이 Off 되더라도 값을 기억하는 변수입니다.
+
+## 8.11.4 _GDATA_0~19 (_GLOBAL_0~19)
+
+시스템에 설정된 기본 전역변수로써 모든 프로그램에서 사용 가능한 변수입니다.
+
+_GDATA_0~19와 _GLOBAL_0~19는 동일한 변수로써 같은 영역에 저장됩니다.
+
+## 8.11.5 SD_MOD_USER_0~127 (SD_MOD_ADDR_128~255)
+
+로봇이 ModbusTCP 서버로 역할 시 유저가 사용 가능한 영역입니다.
+
+해당 변수는 Word(16bit) 영역이며 65,536(216)까지 표현 가능합니다.
+
+SD_MOD_USER_0~127와 SD_MOD_ADDR_128~255는 동일한 변수로써 같은 영역에 저장됩니다.
+
+예를 들어 128번 주소의 값은 SD_MOD_USER_0 또는 SD_MOD_ADDR_128에 해당합니다.
+
+## 8.11.6 SD_MODBUS_CLIENT_NUM
+
+로봇이 ModbusTCP 서버로 역할 시 연결된 Client이 수를 나태나는 변수입니다.
+
+## 8.11.7 SD_TIMER_0~9
+
+시간을 나타내는 변수로, 총 9개의 별도 시간제어를 할 수 있습니다.
+
+Make창의 Set-Timer Setting을 통하여 타이머 선택 및 초기값 설정이 가능합니다.
+
+프로그램 Run시 자동으로 시간이 증가하며, 주로 타이머 기능으로 사용됩니다.

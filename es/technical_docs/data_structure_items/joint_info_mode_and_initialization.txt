@@ -1,0 +1,112 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/data_structure_items/joint_info_mode_and_initialization
+
+# Información de las articulaciones, modo e inicialización
+
+## 11.2.22 float reserved_1[6]
+
+Reservado / No se utiliza
+
+## 11.2.23 int jnt_info[6]
+
+Estado básico de cada articulación.
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+Cada int (4 bytes) se compone de una combinación de bits.
+
+```C++
+(jnt_info[#] >> 0) & 0b01 = Joint #’s FET state
+(jnt_info[#] >> 1) & 0b01 = Joint #’s RUN state
+(jnt_info[#] >> 2) & 0b01 = Joint #’s INIT state
+(jnt_info[#] >> 3) & 0b01 = Joint #’s MODE state
+(jnt_info[#] >> 4) & 0b01 = Joint #’s encoder state (Nonius err)
+(jnt_info[#] >> 5) & 0b01 = Joint #’s encoder state (LowBatt err)
+(jnt_info[#] >> 6) & 0b01 = Joint #’s encoder state (Calibration mode)
+(jnt_info[#] >> 7) & 0b01 = Joint #’s encoder state (Multi-turn err)
+
+(jnt_info[#] >> 8) & 0b01 = Joint #’s Error state (JAM err)
+(jnt_info[#] >> 9) & 0b01 = Joint #’s Error state (CUR err)
+(jnt_info[#] >> 10) & 0b01 = Joint #’s Error state (BIG err)
+(jnt_info[#] >> 11) & 0b01 = Joint #’s Error state (INP err)
+(jnt_info[#] >> 12) & 0b01 = Joint #’s Error state (FLT err)
+(jnt_info[#] >> 13) & 0b01 = Joint #’s Error state (TMP err)
+(jnt_info[#] >> 14) & 0b01 = Joint #’s Error state (PS1 err)
+(jnt_info[#] >> 15) & 0b01 = Joint #’s Error state (PS2 err)
+```
+
+**Los bits 16 ~ 31 están reservados.**
+
+Ejemplo:
+
+```
+In position control mode: RUN = 1 / MODE = 0
+In direct teaching (current control mode): RUN = 0 / MODE = 1
+```
+
+## 11.2.24 int collision_detect_onoff
+
+Estado de activación de la detección de colisiones externas
+
+> 0 = Off
+
+> 1 = On
+
+## 11.2.25 int is_free_drive_mode
+
+Estado de activación de Free-drive (compensación de la gravedad)
+
+Se compone de una combinación de bits.
+
+```C++
+(is_free_drive_mode & 0b11) = Free Drive (Direct Teaching) On/Off 1 or 0
+```
+
+## 11.2.26 int real_vs_simulation_mode
+
+Modo de funcionamiento: modo Simulation=1 / modo Real Robot=0
+
+Se compone de una combinación de bits.
+
+```C++
+(real_vs_simulation_mode & 0b1111) = Real vs Simulation : Simulation = 1, Real Robot = 0
+```
+
+## 11.2.27 int init_state_info
+
+Se compone de una combinación de bits.
+
+(Primeros 6 bits: init_state_info & 0b111111)
+
+Información de la etapa de activación (inicialización) del brazo robótico (0 -> 6)
+
+> 0: predeterminado
+
+> 1: comprobación de la alimentación
+
+> 2: comprobación de los dispositivos
+
+> 3: comprobación de la inicialización de los servos
+
+> 4: comprobación de los parámetros
+
+> 5: comprobación de la carga útil
+
+> 6: activación finalizada
+
+## 11.2.28 int init_error **(no destinado al usuario)**
+
+Código de error durante la activación del brazo (valor devuelto para la UI)
+
+Se compone de una combinación de bits.
+
+(Primeros 12 bits: init_error & 0b111111111111)

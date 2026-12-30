@@ -1,0 +1,37 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/integration_items/gripper-rs485
+
+# La pinza RS485 no funciona
+
+La pinza conectada por RS485 no funciona.
+
+## Solución
+
+Es posible que no sean correctos la asignación de pines del conector o los ajustes de comunicación.
+
+1. Compruebe la versión del brazo robótico (Non-E, E, U). El conector depende de la versión.
+
+2. Las versiones Non-E y E tienen un conector de 12 pines.
+
+[Figura: Conector de herramienta de las versiones Non-E y E (12 pines)]
+
+3. La versión U tiene un conector de 8 pines.
+
+[Figura: Conector de herramienta de la versión U (8 pines)]
+
+4. Si no conoce la generación, consulte [Cómo identificar la generación del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/compatibility_items/robot-generation).
+
+5. Compruebe que el cable de la pinza sea el adecuado para la versión del robot.
+
+6. Compruebe que el cable de comunicación esté insertado hasta el fondo en ambos conectores y que no haya pines doblados ni hilos rotos. Si realizó el cableado usted mismo, compruebe también que no estén invertidas las dos líneas de señal (A, B).
+
+7. Compruebe en Setup > Cobot que la tensión de salida de la brida de herramienta sea la adecuada para la pinza.
+
+[Figura: Ajustes de la brida de herramienta en Setup > Cobot (n.º 5). Incluyen la tensión de salida y el sensor de vibración.]
+
+8. Es normal que las señales de una pinza RS485 no aparezcan en la pantalla de I/O.
+
+Manuales relacionados: [Conexión del robot y la herramienta](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#io-signal-q1).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

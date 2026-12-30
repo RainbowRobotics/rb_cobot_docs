@@ -1,0 +1,51 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/operation_mode
+
+# Betriebsart
+
+Die kollaborativen Roboter der RB-Serie haben die folgenden Betriebsarten.
+
+Der Wechsel in den Automatikmodus muss durch ein Passwort geschützt sein.
+
+[Abbildung]
+
+[Abbildung]
+
+VORSICHT
+
+- Bei Auslieferung ist kein Passwort für den Automatikmodus eingestellt. Richten Sie ein Passwort ein, damit niemand sonst darauf zugreifen kann.
+
+- Vor dem Wechsel in den Automatikmodus muss der Benutzer Gefahrensituationen beseitigen und den Zustand des Not-Halt-Schalters und der Schutzhalteinrichtung prüfen.
+
+- Der Benutzer muss in jedem Fall den Installationszustand des Roboters genau kennen und die Einstellungen abschließen, bevor er den Roboter betreibt.
+
+- **Initialisierungsmodus (Set-up)**
+
+Vor der Bewegung des Roboters können Peripheriegeräte und Roboterzustand eingestellt werden.
+
+Hier werden allgemeine Einstellungen für die Roboterbewegung wie Arbeitsraum, TCP-Offset und Traglast vorgenommen.
+
+Der Motor wird dabei nicht mit Strom versorgt. Erst durch die Aktivierung erhält der Motor Strom.
+
+- **Automatikmodus (Play)**
+
+Der Roboter führt ohne Eingreifen des Benutzers nur vordefinierte Aufgaben aus. Der Motor wird dabei mit Strom versorgt.
+
+Die programmierte Roboterbewegung kann mit der Simulationsfunktion überprüft werden. Danach kann der Roboter mit dem geprüften Programm im Echtbetrieb gefahren werden.
+
+Dabei führt der Roboter die voreingestellten Sicherheitsfunktionen aus. Der Benutzer kann den Status von Roboter und Peripheriegeräten im Fenster Play überwachen.
+
+- **Manueller Modus (Make)**
+
+Der Roboter wird durch direkte Eingriffe des Benutzers bedient. Der Motor wird dabei mit Strom versorgt.
+
+In diesem Modus sind Handführung, das Erstellen und Ändern von Programmen sowie die manuelle Bedienung von Peripheriegeräten möglich. Der Roboter bewegt sich nur, solange der Benutzer ihn auf dem Tablet über den Sicherheitsschieberegler bedient.
+
+Sobald Sie den Sicherheitsschieberegler loslassen, hält der Roboter sofort an.
+
+VORSICHT
+
+- Im manuellen Betrieb muss die Funktion Sicherheitsschieberegler eingestellt sein.
+
+- Bei Auslieferung ist die Funktion Sicherheitsschieberegler deaktiviert.
+
+- Wird eine 3-Stufen-Zustimmeinrichtung verwendet, muss sie gemäß Abschnitt 5.8.3 der ISO 10218-1 verwendet werden.

@@ -1,0 +1,40 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/example_5001_bit_comb_program_op
+
+# Beispiel 5001. Programmbetrieb mit Bitkombination
+
+## 1. Einzelheiten
+
+### 1.1 Arbeitskonzept
+
+- Der Roboter nimmt den angegebenen von drei Bechern auf und stellt ihn an der Ausgabeposition ab.
+- Der Greifer ist an [Digitalausgang 4] angeschlossen.
+- Die Nummer des aufzunehmenden Bechers wird von der SPS über die [Bitkombination der Digitaleingänge 0~3] empfangen.
+- Gibt die SPS ein Signal an Digitaleingang 4 des Roboters, liest der Roboter die Digitaleingänge 0~3 als Bitkombination und erkennt so die Bechernummer.
+- Der Roboter sendet die empfangene Nummer dann über die Digitalausgänge 0~3 an die SPS zurück und führt die Arbeit aus.
+- Nach Abschluss der Arbeit setzt der Roboter die Digitalausgänge 0~3 auf 0 zurück, um der SPS das Ende der Arbeit zu melden.
+
+[Abbildung: Bildschirm Konzept]
+
+### 1.2 Signalreihenfolge zwischen SPS und Roboter
+
+| Reihenfolge | PLC | ROBOT |
+|---|---|---|
+| 1 | Bechernummer senden (Bitkombination) | |
+| 2 | Signal „Bechernummer bereit“ setzen (Roboter D.In 4) | |
+| 3 | | Auf das Signal D.In 4 warten |
+| 4 | | Bitkombination lesen (D.In 0~3) |
+| 5 | | Wert der Bitkombination über D.Out 0~3 zurücksenden |
+| 6 | Signal D.In 4 des Roboters zurücksetzen | |
+| 7 | Signale D.In 0~3 des Roboters zurücksetzen | Roboterbewegung |
+| 8 | | D.Out 0~3 zurücksetzen |
+| 9 | Zum Anfang zurückkehren | Zum Anfang zurückkehren |
+
+Beispiel 5001
+
+## 2. Schritt für Schritt: Becher mit der von der SPS gesendeten Nummer bewegen
+
+Wird die obige Signalreihenfolge direkt in ein Programm umgesetzt, ergibt sich Folgendes.
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/bit_comb_program_operation).

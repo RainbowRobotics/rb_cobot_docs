@@ -1,0 +1,72 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/sss-a94
+
+# Error de liberación del interruptor de seguridad (A94)
+
+Aparece el mensaje "La liberación del interruptor de seguridad (SSS) no se ha completado (A94)" y el brazo robótico no se activa.
+
+## A12, A90~A94: entradas de seguridad (EMS, PRS, HSS, SSS)
+
+[Ver la descripción de cada código]
+- **A12** Compruebe la conexión de las entradas digitales 16/17 (interruptor de parada de protección).
+- **M60** Compruebe el conector de parada de protección (puertos 16/17) de las entradas digitales de la caja de control.
+- **A90** No es posible activar el brazo robótico. El interruptor de seguridad EMS1 no se ha liberado.
+- **A91** No es posible activar el brazo robótico. El interruptor de seguridad EMS2 no se ha liberado.
+- **A92** No es posible activar el brazo robótico. El interruptor de seguridad PRS no se ha liberado.
+- **A93** No es posible activar el brazo robótico. El interruptor de seguridad HSS no se ha liberado.
+- **A94** No es posible activar el brazo robótico. El interruptor de seguridad SSS no se ha liberado.
+
+Es posible que se haya interrumpido la señal de los terminales de seguridad.
+
+PRECAUCIÓN
+
+Conecte y desconecte los cables y el cableado únicamente con la alimentación de la caja de control apagada. En instalaciones que utilicen dispositivos de seguridad, como interruptores de puerta, no los sustituya por puentes.
+
+1. [Apague la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/power_items/power-down).
+
+2. Las entradas de seguridad como SSS (Soft Safeguard Stop) son terminales para conectar dispositivos de seguridad, como interruptores de puerta. Si no están en estado normal (cerrado), el brazo robótico no puede activarse. Compruebe que el interruptor de puerta o el dispositivo de seguridad conectado esté cerrado.
+
+[Figura: Ejemplo de conexión de un interruptor de puerta]
+
+3. Compruebe que los terminales sin dispositivo de seguridad tengan colocado el puente. Las entradas de seguridad son dobles y deben estar conectados ambos canales.
+
+[Figura: Estado inicial de los terminales de seguridad. Los hilos rojos son los puentes.]
+
+4. Para A12, compruebe los terminales EMO y PRS.
+
+[Figura: Pantalla del error A12 y posición de los terminales que se deben comprobar]
+
+5. Para A93, compruebe los terminales HSS y SSS.
+
+[Figura: Pantalla del error A93 y posición de los terminales que se deben comprobar]
+
+6. Encienda el equipo y active de nuevo el robot.
+
+Manuales relacionados: [Configuración de las entradas de seguridad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/config_safety_input), [Seguridad funcional](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/functional_safety)
+
+## A156~A161: accionamiento de la parada de emergencia o de un interruptor de seguridad durante la activación
+
+[Ver la descripción de cada código]
+- **A156** El interruptor de emergencia se ha accionado durante el proceso de activación del brazo robótico.
+- **A157** El interruptor EMS1 se ha accionado durante el proceso de activación del brazo robótico.
+- **A158** El interruptor EMS2 se ha accionado durante el proceso de activación del brazo robótico.
+- **A159** El interruptor PRS se ha accionado durante el proceso de activación del brazo robótico.
+- **A160** El interruptor HSS se ha accionado durante el proceso de activación del brazo robótico.
+- **A161** El interruptor SSS se ha accionado durante el proceso de activación del brazo robótico.
+
+Es posible que se haya accionado la parada de emergencia o un interruptor de seguridad durante la activación.
+
+PRECAUCIÓN
+
+En instalaciones que utilicen dispositivos de seguridad, como interruptores de puerta, no los sustituya por puentes.
+
+1. Compruebe que el interruptor de parada de emergencia esté liberado.
+
+[Figura: Gire el interruptor de parada de emergencia en sentido horario para liberarlo.]
+
+2. Compruebe que los dispositivos de seguridad, como los interruptores de puerta, estén cerrados y que el cableado no esté flojo.
+
+3. Active de nuevo el robot.
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a94).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

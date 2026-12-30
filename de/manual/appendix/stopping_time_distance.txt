@@ -1,0 +1,23 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance
+
+# Anhaltezeit/Anhalteweg
+
+Bei den kollaborativen Robotern der RB-Serie ergeben sich Anhaltezeit und Anhalteweg aus der Sicherheitsüberwachungsfunktion.
+
+Die folgenden Tabellen zeigen Anhaltezeit und Anhalteweg der Stoppkategorie 1 für Joint 0 (Basisachse), Joint 1 (Schulterachse) und Joint 2 (Ellbogenachse). Bei den Messungen war an jedem Gelenk die Traglast angebracht.
+
+- Der **Anhalteweg** ist der Weg vom Auftreten des Stoppsignals bis zum Erreichen des Stillstands. Aufgrund der Eigenschaften des Bremssystems der RB-Serie tritt nach dem Anhalten eine Restschwingung auf. Der Roboter gilt als angehalten, wenn diese Schwingung innerhalb von 15 mm liegt.
+- Die **Anhaltezeit** ist die Zeit vom Auftreten des Stoppsignals bis zum Stillstand aller Bewegungen des Manipulators.
+- J0 (Basisgelenk) wurde während einer horizontalen Bewegung mit senkrecht zum Boden stehender Drehachse angehalten. J1 (Schultergelenk) und J2 (Ellbogengelenk) wurden angehalten, während sich der Roboter mit parallel zum Boden liegender Drehachse auf einer senkrechten Bahn nach unten bewegte.
+- Die Y-Achse der Diagramme ist der Anhalteweg, gemessen von der Position beim Auftreten des Stoppsignals bis zur Mitte der Position, an der der Stillstand erreicht wurde.
+
+[HINWEIS]
+Die Angaben zur Stoppkategorie 0 wurden zum 26. Januar 2026 ergänzt.
+
+VORSICHT
+
+- Je nach Situation kann die tatsächliche Anhaltebewegung von den folgenden Ergebnissen abweichen.
+
+- Joint 0 ist das Ergebnis der horizontalen Bewegung, Joint 1 und 2 sind das Ergebnis der senkrechten Abwärtsbewegung.
+
+- Als Armlänge wurde die maximale Länge angesetzt.

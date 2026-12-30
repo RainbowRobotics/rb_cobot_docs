@@ -1,0 +1,185 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/welding_items/arcsensing_function
+
+# ArcSensing Function
+
+[Figure]
+
+[Figure]
+
+Arc sensing is a function designed to maintain welding quality by using the current of the welding machine to compensate for issues caused by the misalignment of the workpiece or inaccuracies in teaching during welding.
+
+Arc sensing is divided into unidirectional arc sensing and multidirectional arc sensing. For use with weaving, multidirectional arc sensing should be applied.
+
+[Figure]
+
+In unidirectional arc sensing, you can set the average or target value of the input coming from the analog input over a specific time period.
+
+Based on the input values, parameters can be adjusted to determine the direction and degree of correction.
+
+[Figure]
+
+In multidirectional arc sensing, the target value is set as the average of the input from the analog input over a specific time period. You can configure how much correction is needed to follow the target value in both the robot’s movement direction and the weaving direction.
+
+For advanced functions, you can adjust the responsiveness of arc sensing and add intentional offsets by configuring the corresponding settings.
+
+## 1. Details
+
+### 1.1 How arc sensing works
+
+Arc sensing automatically corrects the height and direction of the center point of the weaving motion, based on changes in the arc signal (current/voltage) from the welding machine.
+
+[Figure: ArcSensing icon and settings window]
+
+It combines the measured current/voltage sensor values with the RB parameter values to follow the welding path automatically.
+
+### 1.2 Conditions for use
+
+[Figure: ① Trapezoidal setting of Weaving2 and ② torch set at 45 degrees to the workpiece]
+
+1. Arc sensing can be used only in the “Weaving2 → Trapezoidal” mode.
+2. This function corrects the left/right symmetry in the Weaving Direction, so the angle of the torch (TCP angle) must be set to 45 degrees to the workpiece.
+
+[Figure: Torch at the wrong angle (left) and the Advanced item used for correction (right)]
+
+If a large angle error or misalignment occurs during teaching, the arc sensing data is also corrected based on that error, so arc sensing may not be accurate. In this case, use the Advanced function to correct it.
+
+### 1.3 Basic settings and filter
+
+[Figure: ① On/Off and ② Analog Input CH, T1, T2 and Filter in the arc sensing settings window]
+
+**① On (Multi Direction)**
+
+Corrects both the wire feeding direction (Feeding Direction) and the left/right weaving direction (Weaving Direction).
+
+**② Analog Input CH, T1, T2, Filter**
+
+- **Analog Input CH**: Specifies the analog channel that receives the Arc Voltage or Arc Current signal from the welding machine.
+- **T1(sec)**: Start time of the section used to set the target value for the wire feeding direction (Feeding Direction).
+- Right after the arc starts, the current change contains a lot of noise, so we generally recommend a time about 0.5~1.0 sec later.
+- **T2(sec)**: End time of the section used to set the target value for the wire feeding direction (Feeding Direction).
+- The target value for the wire feeding direction (Feeding Direction) is set from the average current obtained from T1 to T2.
+- Arc-Sensing works from this time on.
+- You must enter a value larger than T1. It is generally set to a time one weaving cycle or more after T1. If you do not need arc sensing in the wire feeding direction (Feeding Direction), T1 and T2 can be very small values.
+- **Filter(Hz)**: Value of the filter that removes noise from the analog signal.
+- If you increase the value: The response is fast but sensitive.
+- If you decrease the value: The response is slow but stable and smooth.
+
+### 1.4 Correction in the feeding direction (Feeding Direction)
+
+These values correct the height of the wire in the feeding direction.
+
+[Figure: ③ Feeding Direction in the arc sensing settings window]
+
+- **P gain**: Corrects in proportion to the momentary error of the arc voltage (target Arc value – actual Arc value). (Generally, start from 0.1 and increase it gradually.)
+- If the value is high: The response is fast but unstable.
+- If the value is low: The response is stable but slow.
+- If you raise the P value, the bead may shake from side to side, so increase it slowly to find the right point.
+- **I gain**: Corrects the accumulated error. (After tuning the P gain, we recommend adjusting the I gain little by little and checking the performance. In general, the P gain alone is enough.)
+- **Anti Wind Rate**: Limits the effect of the correction made by the I gain.
+- **Max Deviation**: The maximum correction the robot can move in the Feeding direction within one period or one cycle.
+
+### 1.5 Correction in the left/right direction (Weaving Direction)
+
+These parameters compare the Arc values at both ends of the weaving trajectory to calculate the center position.
+
+[Figure: ④ Weaving Direction in the arc sensing settings window]
+
+- **P gain**: Same principle as in the Feeding Direction.
+- **I gain**: Same principle as in the Feeding Direction.
+- **Anti Wind Rate**: Same principle as in the Feeding Direction.
+- **Max Deviation**: The maximum correction the robot can move at one time in the left/right weaving direction.
+
+### 1.6 Advanced options (Advanced)
+
+[Figure: ⑤ Advanced in the arc sensing settings window]
+
+- **Average Window**: Selects how the Arc sensing values are averaged.
+- Full Period: Averages the full weaving period. (Recommended)
+- Half Period: Averages only half of the weaving period.
+- **Weaving Direction Rate**: Controls the amount of direction correction relative to the symmetry of the weaving period. (Try suitable values starting from 0.01)
+- This function corrects by increasing the voltage value of the symmetric section in the weaving period. For example, if the reference voltage of the symmetric section is 5A, enter a raised voltage value such as 6A depending on how much correction is needed.
+- **Weaving Direction Ref(A)**: The reference Arc value of arc sensing. (Usually not used)
+- **Weighting Mode**: Applies weights to the current values measured on the weaving path. At the ends of the weaving (where the direction changes), there is a lot of current noise, so this mode decides how much the current in these areas is reflected.
+- Curve: To minimize noise at the turning points, gives lower weights closer to the ends and gives priority to the data of the stable center section.
+- Linear: Reflects the current values linearly, so the noise at the turning points is also included equally.
+- None: Reflects all measured values equally.
+
+Example 5012
+
+## 2. Try it: Tune arc sensing values while welding
+
+**Features used:** Make › ArcSensing
+
+Apply the items explained above to actual welding. Prepare the equipment, then change the values one by one and compare the welding results.
+
+### 2.1 Prepare the equipment
+
+This manual was written in the system environment below.
+
+[Figure: All-in-one welding equipment (left), Hall sensor on the torch (center) and close-up of the Hall sensor (right)]
+
+As in the left photo of the figure above, welding equipment with the power supply and the wire feeder in one unit was used. This work is based on the MIG welding method, in which the welding torch is the positive pole (+) and the workpiece is the negative pole (–), so the Hall sensor is placed in the direction shown in the center photo.
+
+[Figure: Wiring of the Hall sensor (left, center) and the analog input terminals of the control box (right)]
+
+The analog input of the Rainbow collaborative robot control box uses the 0~10V range, so the Hall sensor converts the 0~500A DC welding current to a 0~10V DC analog voltage for the input.
+
+[Figure: High Resolution ADC Mode item on the System screen]
+
+MIG welding uses constant-voltage control, in which the voltage is kept constant and the current changes automatically with the wire feeding speed. To monitor the actual welding state accurately, the current must be measured quickly and precisely, so you must enable the high-resolution ADC mode.
+
+### 2.2 Run and check
+
+[Figure: Video]
+
+[Figure: Welding results with arc sensing OFF (left) and arc sensing ON (right)]
+
+Arc sensing On / Off comparison
+
+### 2.3 Adjust the filter and parameters
+
+**When only Filter(Hz) is changed**
+
+[Figure: Welding results with Filter(Hz) 50 (left) and 30 (right)]
+
+**Adjust the parameters**
+
+Adjust the arc sensing parameters properly for the performance and characteristics of your welding machine.
+
+[Figure: Adjusted arc sensing parameters (left) and the welding result (right)]
+
+### 2.4 Compare the Weaving Direction Rate
+
+Weaving Direction Rate: Controls the amount of direction correction relative to the weaving width. (We recommend entering suitable values starting from 0.01.)
+
+**0.1 (left photo) / -0.01 (right photo)**
+
+[Figure: Welding results with Weaving Direction Rate 0.1 and -0.01]
+
+**0.01 (left photo) / 0.02 (right photo)**
+
+[Figure: Welding results with Weaving Direction Rate 0.01 and 0.02]
+
+**Compare the welding results**
+
+Arc sensing was not applied, and only “Weaving2 → Trapezoidal” was used.
+
+[Figure: Result of welding without arc sensing]
+
+Torch position when the Weaving Direction Rate is 0 (left) and 0.02 (right).
+
+[Figure: Torch position with Weaving Direction Rate 0 (left) and 0.02 (right)]
+
+Welding result when the Weaving Direction Rate is 0.
+
+[Figure: Torch position (left) and welding result (right) with Weaving Direction Rate 0]
+
+Welding result when the Weaving Direction Rate is 0.02.
+
+[Figure: Torch position (left) and welding result (right) with Weaving Direction Rate 0.02]
+
+Photo without arc sensing / Weaving Direction Rate: 0 / Weaving Direction Rate: 0.02 (from left)
+
+[Figure: Photo with the welding results of the three conditions side by side]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/arc_sensing).

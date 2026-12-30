@@ -1,0 +1,48 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/functional_safety
+
+# Funktionale Sicherheit
+
+Der Hersteller empfiehlt, dass der Installationsort die folgenden Bedingungen erfüllt. Die Sicherheitsfunktionen der kollaborativen RB-Serie dienen dazu, das in der Risikobeurteilung ermittelte Risiko des Robotersystems zu verringern.
+
+Die Parameter der Sicherheitsfunktionen sind werkseitig eingestellt. Einige davon kann der Systemintegrator entsprechend der Risikobeurteilung ändern. Positions- und Geschwindigkeitswerte beziehen sich auf die Basis des Roboters.
+
+Die Sicherheitsfunktionen der RB-Serie haben die folgenden Kennwerte.
+
+|  | Sicherheitsfunktion | PL und Kategorie |
+| Sicherheitsfunktionen zum Stillsetzen | SF.1 STO (Safe Torque Off) | PL d, Kategorie 3 |
+| SF.2 SS1 (Safe Stop 1) | PL d, Kategorie 3 |
+| SF.3 SS2 (Safe Stop 2) | PL d, Kategorie 3 |
+| Sicherheitsfunktionen zur Überwachung | SF.4 SOS (Safe Operating Stop) | PL d, Kategorie 3 |
+| SF.5 SLP (Safely-Limited Position) | PL d, Kategorie 3 |
+| SF.6 SLS (Safely-Limited Speed) | PL d, Kategorie 3 |
+| SF.7 SLA (Safely-Limited Acceleration) | PL d, Kategorie 3 |
+| SF.8 SLI (Safely-Limited Increment) | PL d, Kategorie 3 |
+| SF.9 SLT (Safely-Limited Torque) | PL d, Kategorie 3 |
+| SF.10 RPL (Robot Position Limit) | PL d, Kategorie 3 |
+| SF.11 TSL (TCP Speed Limit) | PL d, Kategorie 3 |
+| SF.12 CBPL (Control Box Power Limit) | PL d, Kategorie 3 |
+| Not-Halt | SF.13 EMS1 (Emergency Stop1) | PL d, Kategorie 3 |
+| SF.14 EMS2 (Emergency Stop2) | PL d, Kategorie 3 |
+| Schutzhalt | SF.15 PRS (Protective Stop) | PL d, Kategorie 3 |
+| SF.16 HSS (Hard Safeguard Stop) | PL d, Kategorie 3 |
+| SF.17 SSS (Soft Safeguard Stop) | PL d, Kategorie 3 |
+
+- **STO(Safe Torque Off)**: Diese Funktion verhindert, dass dem Motor krafterzeugende Energie zugeführt wird. Der Motor erhält keine Energie, die eine Drehung verursachen kann. Diese Sicherheitsteilfunktion entspricht einem ungesteuerten Stillsetzen nach Stoppkategorie 0 der IEC 60204-1.
+- **SS1(Safe Stop 1)**: Diese Funktion ist auf eine der folgenden Arten festgelegt:
+
+a) SS1-d (Safe Stop 1, verzögerungsgesteuert) leitet die Motorverzögerung ein, steuert sie innerhalb gewählter Grenzen, um den Motor stillzusetzen, und führt die STO-Funktion aus, wenn die Motordrehzahl unter einem festgelegten Grenzwert liegt; oder b) SS1-r (Safe Stop 1, rampenüberwacht) leitet die Motorverzögerung ein, überwacht sie innerhalb gewählter Grenzen, um den Motor stillzusetzen, und führt die STO-Funktion aus, wenn die Motordrehzahl unter einem festgelegten Grenzwert liegt; oder c) SS1-t (Safe Stop 1, zeitgesteuert) leitet die Motorverzögerung ein und führt die STO-Funktion nach einer anwendungsspezifischen Verzögerungszeit aus. Diese Sicherheitsteilfunktion entspricht einem gesteuerten Stillsetzen nach Stoppkategorie 1 der IEC 60204-1. Von diesen drei Arten verwendet unser System SS1-t.
+- **SS2(Safe Stop 2)**: Diese Funktion ist auf eine der folgenden Arten festgelegt: a) SS2-d (Safe Stop 2, verzögerungsgesteuert) leitet die Motorverzögerung ein, steuert sie innerhalb gewählter Grenzen, um den Motor stillzusetzen, und führt die Funktion „sicherer Betriebshalt“ aus, wenn die Motordrehzahl unter einem festgelegten Grenzwert liegt; oder b) SS2-r (Safe Stop 2, rampenüberwacht) leitet die Motorverzögerung ein, überwacht sie innerhalb gewählter Grenzen, um den Motor stillzusetzen, und führt die Funktion „sicherer Betriebshalt“ aus, wenn die Motordrehzahl unter einem festgelegten Grenzwert liegt; oder c) SS2-t (Safe Stop 2, zeitgesteuert) leitet die Motorverzögerung ein und führt die Funktion „sicherer Betriebshalt“ nach einer anwendungsspezifischen Verzögerungszeit aus. Diese Sicherheitsteilfunktion SS2 entspricht einem gesteuerten Stillsetzen nach Stoppkategorie 2 der IEC 60204-1. Von diesen drei Arten verwendet unser System SS2-t.
+- **SOS(Safe Operating Stop)**: Diese Funktion verhindert, dass der Motor um mehr als einen festgelegten Betrag von der Halteposition abweicht. Das PDS (SR) versorgt den Motor mit Energie, damit er äußeren Kräften standhalten kann. Diese Beschreibung des Betriebshalts beruht auf der Umsetzung durch ein PDS (SR) ohne externe (zum Beispiel mechanische) Bremsen.
+- **SLP(Safely-Limited Position)**: Diese Funktion verhindert, dass die Motorwelle (bzw. der Läufer bei einem Linearmotor) die festgelegten Positionsgrenzen überschreitet.
+- **SLS(Safely-Limited Speed)**: Diese Funktion verhindert, dass der Motor die festgelegte Drehzahlgrenze überschreitet.
+- **SLA(Safely-Limited Acceleration)**: Diese Funktion verhindert, dass der Motor die festgelegte Beschleunigungs- und/oder Verzögerungsgrenze überschreitet.
+- **SLI(Safely-Limited Increment)**: Diese Funktion verhindert, dass die Motorwelle die festgelegte Grenze des Positionsinkrements innerhalb der festgelegten Zeit überschreitet.
+- **SLT(Safely-Limited Torque)**: Diese Funktion verhindert, dass der Motor die festgelegte Drehmomentgrenze (bzw. Kraftgrenze bei einem Linearmotor) überschreitet.
+- **RPL(Robot Position Limit)**: Diese Funktion verhindert, dass der TCP (Tool Center Point) oder der Körper des Roboterarms den festgelegten räumlichen Bereich überschreitet.
+- **TSL(TCP Speed Limit)**: Diese Funktion verhindert, dass die TCP-Geschwindigkeit des Roboterarms die festgelegte Geschwindigkeit überschreitet.
+- **CBPL(Control Box Power Limit)**: Diese Funktion verhindert, dass die Leistungsaufnahme der Steuerbox den festgelegten Grenzwert überschreitet.
+- **EMS1(Emergency Stop1)**: Diese Funktion löst die Stoppart aus, wenn der Not-Halt-Schalter des Teach-Pendants betätigt wird. Die Stoppart ist SF.2.
+- **EMS2(Emergency Stop2)**: Diese Funktion löst die Stoppart aus, wenn die speziellen E/A-Anschlüsse der Steuerbox aktiviert werden. An diese Anschlüsse können Benutzer eigene Schalter anschließen. Die Stoppart ist SF.2.
+- **PRS(Protective Stop)**: Diese Funktion löst die Stoppart aus, wenn die speziellen E/A-Anschlüsse der Steuerbox aktiviert werden. An diese Anschlüsse können Benutzer eigene Schutzeinrichtungen anschließen. Die Stoppart ist SF.2.
+- **HSS(Hard Safeguard Stop)**: Diese Funktion löst die Stoppart aus, wenn die speziellen E/A-Anschlüsse der Steuerbox aktiviert werden. An diese Anschlüsse können Benutzer eigene Schutzeinrichtungen anschließen. Die Stoppart ist SF.1.
+- **SSS(Soft Safeguard Stop)**: Diese Funktion löst die Stoppart aus, wenn die speziellen E/A-Anschlüsse der Steuerbox aktiviert werden. An diese Anschlüsse können Benutzer eigene Schutzeinrichtungen anschließen. Die Stoppart ist SF.3.

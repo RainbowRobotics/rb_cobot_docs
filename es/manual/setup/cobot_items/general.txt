@@ -1,0 +1,149 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/cobot_items/general
+
+# General
+
+Permite configurar el entorno básico del brazo robótico.
+
+[Figura]
+
+1. Configura la sensibilidad de colisión. Cuanto menor es el valor, más leve es el impacto que detiene el robot.
+
+La propia función de detección de colisiones puede activarse o desactivarse (on/off).
+2. Configura el área de actividad del robot. Al configurar Enable Workspace, se muestra en 3D el límite del área de actividad.
+
+Si el robot sale de ella, se interpreta como autocolisión y se detiene.
+
+Esta función puede activarse o desactivarse (on/off).
+3. - **Modo de protección tras detectar una colisión** : tras detectar una colisión, el robot se detiene de inmediato (General Stop),
+se detiene después de moverse en sentido contrario al de avance (configurable por niveles) (Evasion Stop),
+o cambia al modo de guiado manual durante un tiempo determinado (Free Drive Stop).
+
+- **Deceleración de la pausa** : al poner en pausa un programa en ejecución, este continúa durante un tiempo determinado antes de detenerse; dicho tiempo puede configurarse por niveles.
+
+- **Compensación de la flexión** : si la posición desciende al utilizar un elemento montado en la brida de herramienta, esta función compensa dicha flexión.
+
+- **Modelo de robot de la caja de control** : muestra el modelo de robot guardado actualmente en la caja de control.
+
+4. Configura el ángulo de instalación del robot. Para introducirlo directamente, indique el vector de dirección de la aceleración de la gravedad respecto al sistema de coordenadas Global.
+5. - **Tensión de salida predeterminada de la brida de herramienta** : selecciona la tensión de salida predeterminada de la brida de herramienta (0V, 12V o 24V).
+
+- **Botón de guiado manual de la brida de herramienta** : selecciona si se utiliza el botón de guiado manual de la brida de herramienta.
+
+- **Sensor de vibración de la brida de herramienta** : activa o desactiva (On/Off) la detección de vibraciones.
+
+6. Guarda los ajustes modificados.
+
+## 1. Descripción detallada
+
+### 1.1 Tres modos de parada tras una colisión
+
+Permite elegir cómo actúa el robot después de detectar una colisión externa. Hay tres opciones.
+
+1. **General Stop**: el robot se pone en pausa al detectar una colisión.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: tras detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+#### General Stop
+
+El robot se pone en pausa al detectar una colisión.
+
+[Figura: General]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+Tras detectar una colisión, el robot se mueve en la dirección que reduce la fuerza externa.
+
+[Figura: General]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+Al detectar una colisión, el brazo robótico cambia durante un tiempo determinado al modo Free drive para amortiguar el impacto.
+
+[Figura: General]
+
+[Figura: General]
+
+Es imprescindible configurar el peso; de lo contrario, es muy probable que el robot caiga en la dirección de la gravedad.
+
+### 1.2 Modo de protección de la detección de colisiones
+
+Función que configura cómo se detiene el robot al detectar una colisión.
+
+Según el entorno de uso, puede configurarse para que el robot **se detenga inmediatamente**, se aleje una distancia determinada en la **dirección contraria** a la colisión y se detenga, o **cambie al modo de guiado manual**.
+
+- **Ruta de configuración**: Set-up → Cobot → modo de protección de la detección de colisiones
+- **Tipos**: parada normal, parada con evasión, parada con guiado manual
+
+### 1.3 Guía para elegir el modo de protección
+
+| Modo | Características | Entorno recomendado |
+|---|---|---|
+| Parada normal | Parada inmediata | Tareas de automatización generales |
+| Parada con evasión | Se detiene después de moverse en la dirección contraria | Espacios no estrechos en los que deba eliminarse la interferencia tras la colisión |
+| Parada con guiado manual | Cambio a Free Drive | Cuando el operario debe ajustar la posición manualmente |
+
+Ejemplo 1017
+
+## 2. Paso a paso: cambiar el modo de parada tras una colisión
+
+Los tres modos anteriores pueden elegirse en dos lugares: en Setup y en el programa. En Setup se define el valor predeterminado; en el programa, el cambio solo se aplica durante la ejecución.
+
+### 2.1 Configuración en Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figura: General]
+
+### 2.2 Configuración en el programa
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figura: General]
+
+[CONSEJO]
+Al finalizar el programa, se restablece la configuración predeterminada.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Ejemplo 5016
+
+## 3. Paso a paso: comprobar la reacción del robot en cada modo de protección
+
+**Función utilizada:** Set-up › Cobot
+
+En la pantalla Cobot de Set-up, cambie el modo de protección de la detección de colisiones y compruebe cómo se detiene el robot en caso de colisión.
+
+### 3.1 Parada normal (General Stop)
+
+Al detectar una colisión, el robot se detiene en la posición actual.
+
+- Es el modo de protección más básico
+
+[Figura: Vídeo del movimiento]
+
+### 3.2 Parada con evasión (Evasion Stop)
+
+Al detectar una colisión, el robot se mueve una distancia determinada en la **dirección contraria** a la colisión y se detiene.
+
+- Smallest: evasión mínima
+- Small: evasión pequeña
+- Normal: evasión predeterminada
+- Big: evasión grande
+- Biggest: evasión máxima
+
+※ Cuanto mayor es la distancia de evasión, más se aleja el robot del punto de colisión antes de detenerse.
+
+[Figura: Vídeo del movimiento]
+
+### 3.3 Parada con guiado manual (Free Drive Stop)
+
+Al detectar una colisión, transcurrido un tiempo determinado, el robot cambia al modo de guiado manual.
+
+En este modo, el operario puede mover el robot con la mano para cambiar su posición.
+
+- Parada con guiado manual (0.8 sec)
+- Parada con guiado manual (1.6 sec)
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).

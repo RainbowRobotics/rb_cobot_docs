@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/grippers_and_sensors_items/dh_ag95_and_setech
+
+# DH AG95 und SETECH
+
+## 12.8.24 gripper_dh_ag95_init(v)
+
+DH Robotics – Initialisierung des Greifers AG95.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_dh_ag95_init(1)  # Wenn die Kommunikationsleitung des Greifers an die Steuerbox angeschlossen ist
+```
+
+## 12.8.25 gripper_dh_ag95_gripforce(v, v)
+
+DH Robotics – Einstellung der Greifkraft des Greifers AG95.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox.
+
+v: Greifkraft % (20 ~ 100 %)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_dh_ag95_gripforce(1, 30)
+# Stellt die Greifkraftgrenze des an die Steuerbox angeschlossenen Greifers auf 30% ein.
+```
+
+## 12.8.26 gripper_dh_ag95_openforce(v, v)
+
+DH Robotics – Einstellung der Öffnungskraft des Greifers AG95.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox oder USB
+
+v: Öffnungskraft % (20 ~ 100 %)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_dh_ag95_openforce(1, 70)
+# Stellt die Öffnungskraftgrenze des an die Steuerbox angeschlossenen Greifers auf 70% ein.
+```
+
+## 12.8.27 gripper_dh_ag95_go(v, v)
+
+DH Robotics – Bewegung des Greifers AG95.
+
+- Eingabe:
+
+v: Anschlussport des Greifers/Sensors.
+
+- 0 = RS485 der Werkzeugflansch-Platine.
+- 1 = RS485 der Steuerbox oder USB
+
+v: Zielposition % (0 ~ 100 %)
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_dh_ag95_go(1, 50)   # Bewegt den an die Steuerbox angeschlossenen Greifer auf Position 50%.
+```
+
+## 12.8.28 gripper_setech_cmd(v)
+
+Setech –NutRunner
+
+- Eingabe:
+
+v: Befehlsnummer
+
+- 0 = Stopp
+- 1 = Reset
+- 2 = Quick Start
+- 3 = Erste Stufe
+- 4 = Zweite Stufe
+- 5 = Rückwärts
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+gripper_setech_cmd(#)
+```

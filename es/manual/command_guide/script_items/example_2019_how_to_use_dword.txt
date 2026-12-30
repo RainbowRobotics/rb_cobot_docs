@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/script_items/example_2019_how_to_use_dword
+
+# Ejemplo 2019. How to Use DWORD
+
+**Funciones utilizadas:** words_to_float(), float_to_word1() / float_to_word2(), DWORD_ADDR() / DWORD_USER()
+
+## 1. Descripción detallada
+
+### 1.1 float_to_word / words_to_float (ejemplo con LS PLC XGT)
+
+[Figura: Ejemplo 2019. How to Use DWORD]
+
+Esta función se utiliza principalmente para intercambiar números de coma flotante (float) con dispositivos externos (sobre todo PLC).
+
+Por lo general, los PLC utilizan el orden de bytes Big Endian y RB utiliza Little Endian; por ello, en el ejemplo Read anterior hay que intercambiar el orden de bytes de las variables a y b.
+
+**Read** : asigna los valores de D0 y D1 a a y b y los lee como float con el script words_to_float(b,a).
+
+**Write** : divide en 2 word la variable c, cuyo valor es -88888.88, con los scripts float_to_word1(c) y float_to_word2(c), y los asigna a D4 y D5, respectivamente.
+
+### 1.2 DWORD_ADDR / DWORD_USER (solo para Modbus)
+
+[Figura: Ejemplo 2019. How to Use DWORD]
+
+Esta función se utiliza principalmente para intercambiar por Modbus números de coma flotante (float) con dispositivos externos (sobre todo PLC). (Solo puede utilizarse cuando el sistema RB es el Modbus Server.)
+
+**Script** : DWORD_ADDR(128,-12345.43)
+
+Asigna -12345.43 a la dirección DWORD_ADDR_128. (Se utilizan SD_MOD_ADDR_128~129.)
+
+**Script** : a = DWORD_USER(2)
+
+Asigna DWORD_USER(2) a la variable a. (USER_2 es la misma variable que ADDR_130, y se utilizan SD_MOD_USER_2~3.)
+
+En los scripts DWORD_ADDR / DWORD_USER, ADDR y USER utilizan 2 word de entre SD_MOD_ADDR_128~255 y SD_MOD_USER_0~127.
+
+Ej.) DWORD_ADDR_128 utiliza automáticamente SD_MOD_USER_128~129.
+
+Ejemplo 2019
+
+## 2. Paso a paso: intercambiar valores con decimales
+
+Ejecute los dos scripts anteriores y compruebe el intercambio de valores float con un dispositivo externo.
+
+### 2.1 float_to_word / words_to_float
+
+[Figura: Vídeo del movimiento]
+
+### 2.2 DWORD_ADDR / DWORD_USER
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_dword).

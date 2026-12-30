@@ -1,0 +1,136 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/setup/cobot_items/joint_limit
+
+# Límites de las articulaciones
+
+Permite limitar el ángulo de cada articulación del brazo robótico.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Qué es la limitación de par de las articulaciones
+
+**Función utilizada:** Set-up › Cobot › Joint Limitation
+
+[Figura: Límites de las articulaciones]
+
+Esta función se encuentra en Set-up › Cobot › Joint Limitation.
+
+Esta función establece un límite de par en cada articulación del brazo robótico para proteger el robot en caso de colisión inesperada.
+
+Es decir, el límite de par preconfigurado aporta seguridad y evita que el brazo robótico se dañe si se aplica una fuerza excesiva.
+
+Esta función se basa en la diferencia entre la corriente estimada y la medida en cada articulación, por lo que el peso y el centro de gravedad de la herramienta deben configurarse con la mayor precisión posible.
+
+Por ejemplo, si el peso de la herramienta se configura en 0kg en la UI pero en realidad hay montada una herramienta de 3kg, puede superarse el límite de par y el robot puede descender.
+
+[Figura: Límites de las articulaciones]
+
+Por ejemplo, si el límite se configura en unos 5A, cuando una fuerza externa equivalente (unos 5A) actúe sobre la articulación, el brazo robótico cederá con flexibilidad y podrá absorber el impacto.
+
+Por lo tanto, el uso de esta función es limitado si el propio proceso exige al brazo robótico una fuerza superior a un determinado nivel.
+
+Esta función muestra un mensaje de error si se produce un impacto que desvíe alguna articulación del brazo robótico unos 7° o más.
+
+Ejemplo 2020
+
+## 2. Paso a paso: aplicar y comprobar el límite de par de las articulaciones
+
+Configure el límite de par y compruebe cómo se mueven las articulaciones al aplicar una fuerza superior a dicho límite.
+
+### 2.1 Configuración de los límites
+
+[Figura: Límites de las articulaciones]
+
+1. Configure el límite de par de cada articulación.
+2. Una vez configuradas las 6 articulaciones, haga clic en el botón [Cambiar] de la parte inferior.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Vídeo en el que se configura un límite de par de 2A en las 3 articulaciones inferiores y se les aplica una fuerza de 2A o más.
+
+[Figura: Vídeo del movimiento]
+
+Vídeo en el que se configura un límite de par de 2A en las 3 articulaciones superiores y se les aplica una fuerza de 2A o más.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_joint_torque_bound).
+
+Ejemplo 3018
+
+## 3. Paso a paso: limitar el área de trabajo con planos de seguridad (Safety Plane)
+
+**Función utilizada:** Make › Setting › Safety Plane
+
+Además de limitar los ángulos de las articulaciones, también es posible crear un plano que el robot no pueda traspasar.
+
+### 3.1 ¿Qué es un plano de seguridad (Safety Plane)?
+
+Safety Plane es una función que limita el área de trabajo mediante un plano especificado por el usuario.
+
+Impide que el robot salga de la zona delimitada por el plano configurado, lo que permite evitar colisiones con los operarios y las instalaciones cercanas.
+
+[Figura: Límites de las articulaciones]
+
+PRECAUCIÓN
+
+El Safety Plane configurado solo se aplica después de reiniciar la caja de control.
+
+### 3.2 Elementos de la ventana de configuración
+
+[Figura: Límites de las articulaciones]
+
+| Número | Elemento | Descripción |
+|---|---|---|
+| 1 | Ver Safety Plane en 3D | Muestra en la RB UI los Safety Plane configurados. |
+| 2 | Borrar Safety Plane en 3D | Oculta los Safety Plane mostrados en la RB UI. |
+| 3 | Selección de Plane | Pueden crearse 4 Plane en total, desde Plane 0 hasta Plane 3. |
+| 4 | Cambiar la configuración de Safety Plane | Guarda con el botón [Obtener] las 3 coordenadas que definen el plano. |
+| 5 | Rango de Check | **No Check**: no realiza la comprobación de Safety Plane.
+**Check TCP**: comprueba si el TCP sale del límite del Safety Plane configurado.
+**Check Elbow**: comprueba si la articulación Elbow sale del límite del Safety Plane.
+**Check TCP + Elbow**: comprueba si el TCP y la articulación Elbow salen del límite del Safety Plane configurado. |
+| 6 | Configurar Safety Plane | Registra el plano creado con los 3 puntos especificados. |
+| 7 | Inicializar Safety Plane | Inicializa el plano creado. |
+
+### 3.3 Configuración de un Safety Plane
+
+1. **Step1**: seleccione el número del Plane que desea configurar.
+2. **Step2**: enseñe los 3 puntos (P1, P2, P3) que forman el plano. Los puntos no deben estar alineados en una misma recta.
+3. **Step3**: en cada posición, pulse el botón **[Obtener]** para guardar la posición actual.
+4. **Step4**: configure el rango de comprobación al que se aplicará el Safety Plane.
+5. **Step5**: haga clic en el botón **[Configurar Safety Plane]** para registrar el Plane.
+6. **Step6**: apague y vuelva a encender por completo la caja de control.
+7. **Step7**: haga clic en **[Ver Safety Planes en 3D]** para comprobar el Safety Plane aplicado.
+
+[Figura: Límites de las articulaciones]
+
+**Precauciones durante la configuración**
+
+- P1, P2 y P3 deben estar en **posiciones distintas**.
+- Si los tres puntos están en una misma recta, el Plane no se crea.
+- Después de modificar la configuración de un Plane, es obligatorio reiniciar la caja de control para que se aplique.
+- Antes de trabajar, se recomienda comprobar la posición del Plane creado con **[Ver Safety Planes en 3D]**.
+
+[Figura: Límites de las articulaciones]
+
+### 3.4 Ejecución y comprobación
+
+Si se mueve el brazo robótico fuera del límite del Safety Plane configurado, se genera una alarma de advertencia.
+
+[Figura: Límites de las articulaciones]
+
+En la figura anterior, la zona **O** es aquella en la que se permite el movimiento del brazo robótico, y la zona **X**, aquella en la que está restringido.
+
+Si el brazo robótico sale del límite del Safety Plane configurado, aparece la siguiente ventana de advertencia.
+
+[Figura: Límites de las articulaciones]
+
+[Figura: Límites de las articulaciones]
+
+Al pulsar **[Ver Safety Planes en 3D]**, también pueden comprobarse el punto central y el vector del plano creado.
+
+[Figura: Límites de las articulaciones]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_safety_plane).

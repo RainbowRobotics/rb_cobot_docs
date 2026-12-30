@@ -1,0 +1,150 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/repeat_function
+
+# Repeat Function
+
+[Figure]
+
+Repetition statement. Repeat the program below the specified condition or number of times. There are four modes.
+
+1. Repeat a specified number of times
+2. Do While functionality that repeats the specified condition for a true period of time, but runs the first time, even if the condition is not true
+3. Repeat while the specified condition is true
+4. End repeat if the condition is true
+
+After clicking the Repeat button, a popup menu containing the four modes will appear. Once it opens, select and use the desired function.
+
+## 1. Details
+
+The four modes are explained one by one. For each mode, see how to set it up first, then check in the video that follows how it actually repeats.
+
+### 1.1 Icon and sub-options
+
+The [Repeat] function is used to run a certain part of the program (program area) repeatedly.
+
+The [Repeat] icon is shown below.
+
+Click the icon to add the [Repeat] function to the program tree as shown below.
+
+The [Repeat] function has the following sub-options.
+
+- Time Condition
+- Do While Method
+- Holding Condition
+- Exit Condition
+
+[Figure: Repeat icon]
+
+[Figure: Repeat function added to the program tree]
+
+### 1.2 Repeat a set number of times (repeat count, Time Condition)
+
+[Figure]
+
+Ex) Repeats once.
+
+Select the 'Repeat (Time Condition)' mode.
+
+[Figure: Repeat count input box in Time Condition mode]
+
+Enter the number of repeats in the red area.
+
+Only integers can be entered.
+
+If you enter -1, it repeats endlessly (infinite loop).
+
+### 1.3 Repeat while the condition is true, at least once (Do While)
+
+[Figure]
+
+Ex) Repeats while the condition entered in Condition is true, but repeats at least once even if it is not true.
+
+Select the 'Repeat (Do While Method)' mode.
+
+[Figure: Condition input box in Do While Method mode]
+
+In this mode, it keeps repeating while the condition is True and stops repeating when it becomes False.
+
+**(The first repeat always runs, whatever the condition is.)**
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.4 Repeat while the condition is true (Holding Condition)
+
+[Figure]
+
+Ex) Keeps repeating while the condition entered in Condition is true.
+
+Select the 'Repeat (Holding Condition)' mode.
+
+[Figure: Condition input box in Holding Condition mode]
+
+In this mode, it keeps repeating while the condition is True and stops repeating when it becomes False.
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+### 1.5 Stop repeating when the condition is true (Exit Condition)
+
+[Figure]
+
+Ex) Stops repeating when the condition entered in Condition is true and runs the next command.
+
+Select the 'Repeat (Exit Condition)' mode.
+
+[Figure: Condition input box in Exit Condition mode]
+
+In this mode, it stops repeating when the condition becomes True and keeps repeating while it is False.
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+Example 1004
+
+## 2. Try it: Repeat in four modes
+
+Run the four modes explained above in turn and compare when the repeating ends.
+
+### 2.1 Repeat 3 times (Time Condition)
+
+[Figure: Repeat (Time Condition) video]
+
+Repeats [Wait] and [Alarm] 3 times in total.
+
+### 2.2 Repeat until 3 seconds (Do While Method)
+
+[Figure: Repeat (Do While Method) video]
+
+While SD_TIME is less than 3, the condition is 'True', so it keeps repeating. It stops repeating the moment SD_TIME exceeds 3.
+
+### 2.3 Repeat until 3 seconds (Holding Condition)
+
+[Figure: Repeat (Holding Condition) video]
+
+While SD_TIME is less than 3, the condition is 'True', so it keeps repeating. It stops repeating the moment SD_TIME exceeds 3.
+
+### 2.4 Stop after 2 seconds (Exit Condition)
+
+[Figure: Repeat (Exit Condition) video]
+
+While SD_TIME is less than 2, the condition is 'False', so it keeps repeating. It stops repeating the moment SD_TIME becomes greater than 2.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_repeat).

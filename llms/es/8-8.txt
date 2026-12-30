@@ -1,0 +1,429 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set
+8.8 Función Set (configuración)
+
+# Función Set (configuración)
+
+[Figura]
+
+La función Set permite configurar por separado, dentro del programa, los parámetros que se configuran en el menú Setup. Además, permite modificar algunos de ellos durante la ejecución del programa.
+
+Los parámetros que se modifican en la pantalla Setup se aplican como valores predeterminados a todos los proyectos que utilizan esa caja de control.
+
+Si un proyecto determinado requiere un parámetro distinto, puede añadirse la función Set al principio del proyecto (p. ej., dentro de Pre.P) para gestionar los parámetros de cada proyecto.
+
+La configuración de la función Set es temporal, no permanente. Si se llama a una nueva función Set para el mismo parámetro, se aplica la nueva.
+
+Al finalizar el programa, los parámetros vuelven a los valores predeterminados configurados en Setup.
+
+Las funciones subordinadas que ofrece la función Set son las siguientes.
+
+- [8.8.1 Restablecimiento del temporizador](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/time) — Ejemplo: [1010. Timer](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer)
+- [8.8.2 Ajuste de la sensibilidad de la detección de colisiones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/collision_threshold)
+- [8.8.3 Configuración de la carga del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tool_payload) — Ejemplo: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.4 Desplazamiento del movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/linear_move_offset)
+- [8.8.5 Configuración de la función Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/inbox) — Ejemplo: [1016. Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox)
+- [8.8.6 Configuración temporal de la posición del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tcp_position) — Ejemplo: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.7 Configuración del área de seguridad de la herramienta](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tool_collision_box) — Ejemplo: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.8 Configuración del área de seguridad de trabajo](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/global_workspace)
+- [8.8.9 Configuración del área de Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/inbox_size) — Ejemplo: [1016. Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox)
+- [8.8.10 On/Off de la detección de colisiones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/collision_on_off)
+- [8.8.11 Ajuste global de la velocidad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_override) — Ejemplo: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.12 Ajuste global de la aceleración](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/acceleration_override) — Ejemplo: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.13 Configuración de la comunicación serie](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/serial_configuration) — Ejemplo: [3011. RS232](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232)
+- [8.8.14 Configuración directa de la velocidad de movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/fixed_vel_acc) — Ejemplo: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.15 Configuración del movimiento circular en espiral](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/spiral_circle_mode)
+- [8.8.16 Control de la barra de velocidad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_bar_control) — Ejemplo: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting)
+- [8.8.17 Modo de parada del robot tras detectar una colisión](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/collision_stop_mode) — Ejemplo: [1017. Action after Collision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll), [5016. Action After Collision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision)
+- [8.8.18 Desplazamiento del sistema de coordenadas del usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_shift) — Ejemplo: [2018. User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift)
+- [8.8.19 Flujo del programa tras detectar una colisión](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/after_collision_detect) — Ejemplo: [1017. Action after Collision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll), [5016. Action After Collision](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision)
+- [8.8.20 Control temporal de las salidas de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_box_d_out)
+- [8.8.21 Fijación de la posición XYZ en movimientos de la familia L](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_projection)
+- [8.8.22 Fijación de la rotación en movimientos de la familia L](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/orientation_align) — Ejemplo: [3007. Orientation Aligning](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_align)
+- [8.8.23 Configuración temporal del sistema de coordenadas del usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_config)
+- [8.8.24 Desplazamiento de la posición del punto de destino](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_shift)
+- [8.8.25 Desplazamiento de la posición del punto de destino 2](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/xyz_shift2)
+- [8.8.26 On/Off de la detección del sensor de vibración](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/vibration_sensor)
+- [8.8.27 Simulación de señales de entrada digital](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/digital_input_simulation)
+- [8.8.28 Control del flujo del programa](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/program_flow_control)
+- [8.8.29 Modo de alta aceleración](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/high_acceleration_mode)
+- [8.8.30 Restricción del tiempo de movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/motion_time_constraints)
+- [8.8.31 Detección de colisiones de alta sensibilidad](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/high_sensitivity_coll_detect)
+- [8.8.32 Ajuste fino del desplazamiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/micro_offset_value)
+- [8.8.33 Desplazamiento 6D del sistema de coordenadas del usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_shift_6d) — Ejemplo: [2024. User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d)
+- [8.8.34 Alineación automática del sistema de coordenadas del usuario](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_auto_alignment) — Ejemplo: [3010. User Coord. Auto Align.](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_user_coord_auto_alignment)
+- [8.8.35 Configuración del temporizador](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/timer_setting) — Ejemplo: [1010. Timer](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer)
+- [8.8.36 Velocidad de movimiento sin arco](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/no_arc_move_speed)
+- [8.8.37 Sistema de coordenadas del usuario manual 6D](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/manual_user_coordinate_6d)
+- [8.8.38 Ajuste de la velocidad basado en el jacobiano](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/jacobian_based_speed_control)
+- [8.8.39 Señal del sensor F/T externo](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/external_f_t_sensor_signal)
+- [8.8.40 Joint => Point](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_to_point)
+- [8.8.41 Point => Joint](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/point_to_joint)
+- [8.8.42 Límite de velocidad lineal del TCP](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tcp_linear_speed_limit)
+- [8.8.43 Límite de desplazamiento del control de fuerza](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/force_control_displacement_limit)
+- [8.8.44 Finalización forzada del movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/motion_break)
+- [8.8.45 Movimiento vibratorio](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/vibrating_motion)
+- [8.8.46 Evitación de la zona muerta en Move L](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/move_l_deadzone_avoidance)
+- [8.8.47 Cálculo de la postura alineada con los ejes](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/axis_aligned_posture_calculation)
+- [8.8.48 Smoothing de la señal de control de posición](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/position_control_signal_smoothing)
+- [8.8.49 Desactivación de los input de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_control_box_designated_input)
+- [8.8.50 Autovibración del robot](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/robot_self_vibration)
+- [8.8.51 Modo PFL](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/pfl_mode)
+- [8.8.52 Modo de compensación de la gravedad (control de corriente)](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/gravity_compensation_mode_current_control) — Ejemplo: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.53 Ajuste basado en Landmark](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/landmark_based_fitting) — Ejemplo: [1029. Landmark Fitting](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_landmark_fitting)
+- [8.8.54 Modo de fijación de la articulación de muñeca 1](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/wrist_joint_1_fixation_mode)
+- [8.8.55 Configuración del sistema de coordenadas del usuario a partir de puntos](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/user_coordinate_configuration_based_on_point)
+- [8.8.56 Tele-operation Control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tele_operation_control) — ejemplo: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.57 Restricción del uso de la Speed Bar](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/speed_bar_operation_restriction)
+- [8.8.58 Función de espera tras el movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/wait_function_after_movement)
+- [8.8.59 Salida digital basada en la distancia de movimiento](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/d_out_based_on_movement_distance)
+- [8.8.60 Añadir a la pila de tareas](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/push_to_task_stack) — Ejemplo: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.61 Extraer de la pila de tareas](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/pull_from_task_stack) — Ejemplo: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.62 Vaciar la pila de tareas](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/clear_task_stack) — Ejemplo: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.63 Número de elementos de la pila de tareas](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/count_of_task_stack) — Ejemplo: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_task_stack)
+- [8.8.64 Modo de control de impedancia](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/impedance_control_mode)
+- [8.8.65 Rango límite de posición de las articulaciones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_position_limit_range)
+- [8.8.66 Control de impedancia de las articulaciones](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/joint_impedance_control) — Ejemplo: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_teleoperation)
+- [8.8.67 Desactivación de las funciones especiales de Output de la caja de control](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/disable_control_box_designated_output)
+
+PRECAUCIÓN
+
+- Los valores configurados con la función Set son temporales; al finalizar el programa, vuelven automáticamente a los valores predeterminados configurados en Setup.
+
+- Las opciones de la función Set pueden modificarse en mitad del flujo del programa.
+
+      Por ejemplo, con la función ‘Collision On/Off’ de Set puede desactivarse la detección de colisiones de forma selectiva en mitad del programa.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/time
+8.8.1 Restablecimiento del temporizador (Time)
+
+# Restablecimiento del temporizador (Time)
+
+[Figura]
+
+Inicia el temporizador y configura su valor inicial. El temporizador aumenta a partir del valor introducido.
+
+## 1. Descripción detallada
+
+### 1.1 Uso de las variables de temporizador
+
+Las variables de temporizador están predefinidas por el fabricante y su nombre tiene el formato **SD_TIMER_#**.
+
+[Figura: Restablecimiento del temporizador (Time)]
+
+Se ofrecen 10 variables de temporizador en total, de SD_TIMER_0 a SD_TIMER_9.
+
+Cada variable de temporizador aumenta automáticamente con el tiempo.
+
+El usuario puede inicializar (restablecer) cada temporizador en el valor que desee con [Timer Setting], función subordinada de [Set].
+
+Ejemplo 1010
+
+## 2. Paso a paso: mostrar una alarma transcurridos 5 segundos
+
+La variable de temporizador anterior se utiliza como condición de Wait.
+
+### 2.1 Creación del programa
+
+El siguiente ejemplo muestra una alarma cuando se recibe la señal de la entrada digital 1 o cuando Timer 3 supera los 5 segundos.
+
+[Figura: Restablecimiento del temporizador (Time)]
+
+Inicialice (restablezca) 'Timer 3' en 0 segundos.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_timer).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/collision_threshold
+8.8.2 Ajuste de la sensibilidad de la detección de colisiones (Collision Threshold)
+
+# Ajuste de la sensibilidad de la detección de colisiones (Collision Threshold)
+
+[Figura]
+
+Configura temporalmente la sensibilidad de la detección de colisiones. Cuanto más bajo es el valor, más sensible es la detección. Tiene el mismo significado físico que la configuración de Setup-Cobot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tool_payload
+8.8.3 Configuración de la carga del TCP (Tool Payload)
+
+# Configuración de la carga del TCP (Tool Payload)
+
+[Figura]
+
+Configura temporalmente el peso y el centro de gravedad de la herramienta. Tiene el mismo significado físico que la configuración de Setup-Tool.
+
+## 1. Descripción detallada
+
+La carga, la posición del TCP y la caja de autocolisión son valores que deben comprobarse juntos cada vez que se cambia la herramienta.
+
+### 1.1 Carga
+
+Introduzca la masa y la posición del centro de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración de la carga del TCP (Tool Payload)]
+
+- **Masa**: introduzca el peso real de la herramienta montada.
+- **Centro de masa**: introduzca la posición del centro de gravedad de la herramienta.
+
+Si la carga configurada de la herramienta no coincide con la real, es posible que la compensación de la gravedad del robot no sea exacta. En ese caso, durante el **guiado manual** el robot puede resultar pesado o ligero, o moverse en una dirección no deseada.
+
+| Ejemplo | Masa real de la herramienta | Masa configurada de la herramienta | Resultado |
+| EX1 | 10kg | 0kg | Al iniciar el guiado manual, no se compensa por completo el peso de la herramienta y el robot puede descender hacia abajo. |
+| EX2 | 1kg | 10kg | Al iniciar el guiado manual, la compensación excesiva de la gravedad puede hacer que el robot se eleve hacia arriba. |
+
+### 1.2 Posición del centro del extremo del robot (posición del TCP)
+
+Introduzca la posición y la orientación del TCP de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración de la carga del TCP (Tool Payload)]
+
+- **X, Y, Z**: posición del TCP respecto a la brida de herramienta
+- **RX, RY, RZ**: rotación del sistema de coordenadas del TCP
+
+El TCP (Tool Center Point) es el punto de referencia en el que se realiza realmente la tarea, como el extremo de la pinza o de la antorcha de soldadura.
+
+Al modificar el TCP, cambia el punto de referencia de trabajo que reconoce el robot. Por ello, si se ejecutan con comandos de la familia Move L los puntos ya enseñados, la posición y la trayectoria reales pueden ser distintas de las anteriores.
+
+**Para trabajar con precisión, configure primero la posición del TCP de la herramienta y realice después la enseñanza.**
+
+### 1.3 Tamaño de la caja de autocolisión
+
+Configure un área de colisión virtual con forma de ortoedro alrededor de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración de la carga del TCP (Tool Payload)]
+
+- **Posición**: posición del centro de la caja de colisión
+- **X-width, Y-width, Z-width**: tamaño de la caja en la dirección de cada eje
+
+Con la posición y el tamaño introducidos se genera una caja de colisión virtual alrededor de la herramienta. Si durante el movimiento se determina que la caja entra en contacto con el cuerpo del robot, **se detecta una autocolisión y el movimiento del robot se limita o se detiene.**
+
+[CONSEJO]
+
+- Si la caja de autocolisión se configura más pequeña que la herramienta real, es posible que no se detecten suficientemente las colisiones entre la herramienta y el cuerpo del robot.
+- Si la caja de autocolisión se configura mucho más grande que la herramienta real, pueden detectarse autocolisiones en posiciones en las que no se produce ninguna colisión.
+- Después de cambiar la herramienta, deben volver a introducirse la carga, la posición del TCP y la caja de autocolisión según las especificaciones de la nueva herramienta.
+
+Ejemplo 1030
+
+## 2. Paso a paso: aplicar y comprobar la caja de autocolisión
+
+Al introducir la posición y el tamaño descritos anteriormente, se muestra una caja de colisión alrededor de la herramienta. Si la caja toca el cuerpo del robot, se detecta una autocolisión.
+
+[Figura: Configuración de la carga del TCP (Tool Payload)]
+
+[Figura: Configuración de la carga del TCP (Tool Payload)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/linear_move_offset
+8.8.4 Desplazamiento del movimiento (Linear Move Offset)
+
+# Desplazamiento del movimiento (Linear Move Offset)
+
+[Figura]
+
+Permite aplicar un pequeño desplazamiento a la posición del TCP respecto al sistema de coordenadas base del brazo robótico. Con esta función puede configurarse temporalmente un desplazamiento de hasta 20 mm.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/inbox
+8.8.5 Configuración de la función Inbox (Inbox)
+
+# Configuración de la función Inbox (Inbox)
+
+[Figura]
+
+Esta configuración selecciona la opción de la función Inbox. La función Inbox comprueba automáticamente si una parte determinada del robot se encuentra dentro de un área determinada (función Worldzone Trap). Pueden comprobarse las siguientes partes.
+
+- Check Tool Flange Center : comprueba si el centro de la brida de herramienta, en el extremo del brazo robótico, ha entrado en el área determinada.
+- Check Tool Center Point : comprueba si el TCP configurado en el extremo del brazo robótico ha entrado en el área determinada.
+- Check Tool Box : comprueba si la Box virtual configurada en el extremo del brazo robótico ha entrado en el área determinada.
+- Check All : comprueba si se cumple al menos uno de los 3 casos anteriores.
+
+El tamaño y la posición de la Inbox que define el área se configuran en Setup-Inbox.
+
+Pueden configurarse 2 Inbox en total. Si el robot se encuentra dentro de cada área puede consultarse en los datos de tipo Shared Data, mediante SD_INBOX_TRAP_FLAG_0 o SD_INBOX_TRAP_FLAG_1, respectivamente.
+
+[Figura]
+
+## 1. Descripción detallada
+
+**Funciones utilizadas:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Posición y tamaño de la Inbox
+
+La posición y el tamaño de la Inbox pueden configurarse en dos lugares: en la pantalla Setup y con el icono Set. Ambos ofrecen la misma función.
+
+**Setup - Inbox**
+
+[Figura: Configuración de la función Inbox (Inbox)]
+
+Panel de entrada para especificar el centro y el tamaño de las cajas Inbox 0 y 1.
+
+El sistema de coordenadas es el del fabricante (sistema de coordenadas Base del robot).
+
+Guarda los cambios.
+
+**Make - Set - Inbox Size**
+
+[Figura: Configuración de la función Inbox (Inbox)]
+
+[Figura: Configuración de la función Inbox (Inbox)]
+
+Configura temporalmente la posición y el tamaño de la Inbox.
+
+Esta función es la misma que la función Inbox que se configura en Setup → Inbox.
+
+Al finalizar el programa, vuelve al valor predeterminado guardado.
+
+**Relación entre Setup y Set**
+
+[Figura: Configuración de la función Inbox (Inbox)]
+
+① y ② tienen el mismo significado: ① configura la posición y el tamaño de la Inbox en Setup, y ②, en el programa.
+
+### 1.2 Parte que se comprueba (Mode)
+
+**Make - Set - Inbox**
+
+El usuario puede **activar la función Inbox Checking**.
+
+La función Inbox Checking comprueba si una parte determinada del robot se encuentra dentro de un **área predefinida (configurada en la pantalla Setup o con la función Set)**.
+
+Pueden comprobarse las siguientes partes del robot.
+
+[Figura: Configuración de la función Inbox (Inbox)]
+
+- Si el centro de la brida de herramienta está dentro del área especificada
+- Si el TCP está dentro del área especificada
+- Si una parte de la pinza (caja de la herramienta) está dentro del área especificada
+- Todos los elementos anteriores
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Figura: Configuración de la función Inbox (Inbox)]
+
+Variables que indican el modo de Inbox configurado al utilizar la función Inbox.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Uso del resultado de la comprobación
+
+**Uso como variable**
+
+El tamaño y la posición de la caja pueden configurarse en la pantalla Inbox del modo Setup (o con la función Set).
+
+Una vez activada la función Inbox Checking, el usuario puede utilizar su valor en funciones como Script o If.
+
+Seleccione “Shared Data” en 'Type'. A continuación, en “List” podrá utilizar las variables **SD_INBOX_TRAP_FLAG_0** (Inbox 0) o **SD_INBOX_TRAP_FLAG_1** (Inbox 1).
+
+[Figura: Configuración de la función Inbox (Inbox)]
+
+**Comprobación mediante una salida digital (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Figura: Configuración de la función Inbox (Inbox)]
+
+El estado de la Inbox puede comprobarse mediante una salida digital (Digital Output).
+
+Ejemplo 1016
+
+## 2. Paso a paso: activar una salida digital al entrar en la Inbox
+
+Se utilizan todos los elementos de configuración anteriores. Mientras el robot se mueve entre dos puntos, este programa activa la salida digital 0 cuando entra en Inbox 0 y la 1 cuando entra en Inbox 1.
+
+### 2.1 Creación del programa
+
+1. Inserte Set en la sección previa al inicio del programa (PreProgram) y configure el Mode de Inbox 0 y 1 como Check Tool Flange Center.
+2. Con Inbox Size, de Set, configure la posición y el tamaño de Inbox 0 y 1.
+3. Inserte Move J dentro de Repeat y cree los 2 puntos entre los que se moverá el robot.
+4. Inserte If dentro del Repeat de General Thread y configure D.Out 0 en H si SD_INBOX_TRAP_FLAG_0 == true, y en L en caso contrario.
+5. Del mismo modo, configure D.Out 1 en H si SD_INBOX_TRAP_FLAG_1 == true, y en L en caso contrario.
+
+### 2.2 Ejecución y comprobación
+
+[Figura: Vídeo de ejemplo]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/set_items/tcp_position
+8.8.6 Configuración temporal de la posición del TCP (TCP Position)
+
+# Configuración temporal de la posición del TCP (TCP Position)
+
+[Figura]
+
+Configura temporalmente el sistema de coordenadas del TCP. Tiene el mismo significado físico que la configuración de Setup-Tool.
+
+## 1. Descripción detallada
+
+La carga, la posición del TCP y la caja de autocolisión son valores que deben comprobarse juntos cada vez que se cambia la herramienta.
+
+### 1.1 Posición del centro del extremo del robot (posición del TCP)
+
+Introduzca la posición y la orientación del TCP de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración temporal de la posición del TCP (TCP Position)]
+
+- **X, Y, Z**: posición del TCP respecto a la brida de herramienta
+- **RX, RY, RZ**: rotación del sistema de coordenadas del TCP
+
+El TCP (Tool Center Point) es el punto de referencia en el que se realiza realmente la tarea, como el extremo de la pinza o de la antorcha de soldadura.
+
+Al modificar el TCP, cambia el punto de referencia de trabajo que reconoce el robot. Por ello, si se ejecutan con comandos de la familia Move L los puntos ya enseñados, la posición y la trayectoria reales pueden ser distintas de las anteriores.
+
+**Para trabajar con precisión, configure primero la posición del TCP de la herramienta y realice después la enseñanza.**
+
+### 1.2 Carga
+
+Introduzca la masa y la posición del centro de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración temporal de la posición del TCP (TCP Position)]
+
+- **Masa**: introduzca el peso real de la herramienta montada.
+- **Centro de masa**: introduzca la posición del centro de gravedad de la herramienta.
+
+Si la carga configurada de la herramienta no coincide con la real, es posible que la compensación de la gravedad del robot no sea exacta. En ese caso, durante el **guiado manual** el robot puede resultar pesado o ligero, o moverse en una dirección no deseada.
+
+| Ejemplo | Masa real de la herramienta | Masa configurada de la herramienta | Resultado |
+| EX1 | 10kg | 0kg | Al iniciar el guiado manual, no se compensa por completo el peso de la herramienta y el robot puede descender hacia abajo. |
+| EX2 | 1kg | 10kg | Al iniciar el guiado manual, la compensación excesiva de la gravedad puede hacer que el robot se eleve hacia arriba. |
+
+### 1.3 Tamaño de la caja de autocolisión
+
+Configure un área de colisión virtual con forma de ortoedro alrededor de la herramienta montada en el extremo del robot.
+
+[Figura: Configuración temporal de la posición del TCP (TCP Position)]
+
+- **Posición**: posición del centro de la caja de colisión
+- **X-width, Y-width, Z-width**: tamaño de la caja en la dirección de cada eje
+
+Con la posición y el tamaño introducidos se genera una caja de colisión virtual alrededor de la herramienta. Si durante el movimiento se determina que la caja entra en contacto con el cuerpo del robot, **se detecta una autocolisión y el movimiento del robot se limita o se detiene.**
+
+[CONSEJO]
+
+- Si la caja de autocolisión se configura más pequeña que la herramienta real, es posible que no se detecten suficientemente las colisiones entre la herramienta y el cuerpo del robot.
+- Si la caja de autocolisión se configura mucho más grande que la herramienta real, pueden detectarse autocolisiones en posiciones en las que no se produce ninguna colisión.
+- Después de cambiar la herramienta, deben volver a introducirse la carga, la posición del TCP y la caja de autocolisión según las especificaciones de la nueva herramienta.
+
+Ejemplo 1030
+
+## 2. Paso a paso: aplicar y comprobar la caja de autocolisión
+
+Al introducir la posición y el tamaño descritos anteriormente, se muestra una caja de colisión alrededor de la herramienta. Si la caja toca el cuerpo del robot, se detecta una autocolisión.
+
+[Figura: Configuración temporal de la posición del TCP (TCP Position)]
+
+[Figura: Configuración temporal de la posición del TCP (TCP Position)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_tool_tcp_setting).

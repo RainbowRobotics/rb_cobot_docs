@@ -1,0 +1,65 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function_items/control_box_digital_input_function_definition_items/program_start_and_resume
+
+# Programmstart und Fortsetzen
+
+## 10.16.1.11 R=Point Add
+
+Fügt die aktuelle Position des Roboterarms als Punkt unter der Move-Funktion hinzu.
+
+(Steigende Flanke)
+
+## 10.16.1.12 R=Start Program (Repeat)
+
+Leerlauf: Startet das aktuell geladene Programm wiederholt.
+
+Pause: Setzt das Programm fort.
+
+(Steigende Flanke)
+
+## 10.16.1.13 R=Approach to Begin
+
+Bewegt den Roboter zur Startposition (Home-Position), die im aktuell geladenen Programm definiert ist.
+
+(Steigende Flanke)
+
+## 10.16.1.14 R=Program Resume
+
+Setzt das pausierte Programm fort.
+
+(Steigende Flanke)
+
+## 10.16.1.15 H=Quick Freedrive Change
+
+Funktion, die beim Verlassen des Direct Teaching die Servosperre hält.
+
+(High-Zustand)
+
+## 10.16.1.16 R=Pause / F=Resume Program
+
+R=Pausiert das Programm.
+
+F=Setzt das Programm fort.
+
+## 10.16.1.17 F=Pause / R=Resume Program
+
+F=Pausiert das Programm.
+
+R=Setzt das Programm fort.
+
+## 10.16.1.18 H=Speed 100% / F=0%
+
+H=Speed-Bar auf 100% stellen.
+
+F=Speed-Bar auf 0% stellen.
+
+## 10.16.1.19 R=Load Default Program
+
+Lädt das als Standardprogramm festgelegte Programm.
+
+(Steigende Flanke)
+
+## 10.16.1.20 F=Robot Arm Power Down
+
+Schaltet die DC-Versorgung des Roboterarms aus.
+
+(Fallende Flanke)

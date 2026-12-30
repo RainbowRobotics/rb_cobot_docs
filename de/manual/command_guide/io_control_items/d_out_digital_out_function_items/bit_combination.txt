@@ -1,0 +1,19 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/io_control_items/d_out_digital_out_function_items/bit_combination
+
+# Bit Combination (Bitkombination)
+
+Wählen Sie Start- und Endanschluss und geben Sie den gewünschten Wert im Zielfeld ein, um ein Digitalsignal als Bitkombination auszugeben.
+
+Start- und Endanschluss stehen hier für die Bitpositionen. Ist der Startanschluss 0 und der Endanschluss 3, entspricht das einem 4-Bit-Signal.
+
+Ein im Zielfeld eingegebener Dezimalwert wird in eine Binärzahl umgewandelt. Die entsprechenden Anschlüsse werden dann eingeschaltet.
+
+[Abbildung]
+
+Stellen Sie bei verbundener Steuerbox und verbundenem Tablet-PC das Feld Target Signal wie in der folgenden Abbildung ein und drücken Sie Preview. Die Steuerbox gibt das Digitalsignal wie gezeigt aus.
+
+[Abbildung]
+
+Wird wie in der obigen Abbildung „forward“ gewählt, ist Anschluss 0 das LSB und Anschluss 7 das MSB. Der Dezimalwert 100 ergibt binär 0110 0100, also werden die Anschlüsse 2, 5 und 6 HIGH.
+
+Bei „reverse“ ist dagegen Anschluss 0 das MSB und Anschluss 7 das LSB, sodass die Anschlüsse 1, 2 und 5 HIGH werden.

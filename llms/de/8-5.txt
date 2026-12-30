@@ -1,0 +1,764 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/socket_function
+8.5.2 Funktion Socket
+
+# Funktion Socket
+
+[Abbildung]
+
+Die Funktion Socket ermöglicht die Socket-Kommunikation. Damit können Sie Sockets öffnen und verbinden, Anfragen senden und Daten mit einem bestimmten Server austauschen.
+
+Die Socket-Kommunikation kann mit höchstens 5 verschiedenen Servern verbunden werden. Die Funktion Socket verwendet die IP-Einstellungen des Bildschirms Setup. Die IP-Einstellungen können auf dem Bildschirm Setup-Socket/Serial geändert werden.
+
+Die Funktion Socket bietet die folgenden sechs Optionen.
+
+[Abbildung]
+
+[Abbildung]
+
+- Close: Schließt den Socket.
+- Open: Öffnet den Socket und verbindet ihn mit dem Server.
+- Read ASCII Variable: Liest einen vom Server gesendeten Wert. Wählen Sie eine Variable, die mit dem empfangenen Wert überschrieben wird.
+- Read ASCII Array: Liest ein vom Server gesendetes Array und speichert es in einer Array-Variablen.
+- Read String: Liest eine Zeichenkette vom Server und speichert sie in einer String-Variablen.
+- Send String: Sendet die angegebene Zeichenkette an den Server.
+- Clear Buffer: Leert den Puffer.
+
+## 1. Einzelheiten
+
+### 1.1 Die Funktion Socket im Überblick
+
+Mit der Funktion [Socket] werden über TCP/IP-Kommunikation Daten mit einem anderen System ausgetauscht.
+
+Die Steuerbox des Roboters kann in der Socket-Kommunikation als Server oder als Client arbeiten.
+
+Das Symbol [Socket] ist unten abgebildet.
+
+[Abbildung: Symbol Socket]
+
+Klicken Sie auf das Symbol, um die Funktion [Socket] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: In den Programmbaum eingefügter Befehl Socket]
+
+Die Funktion [Socket] hat die folgenden Unteroptionen. Sie können fünf Socket-Handler (0 ~ 4) verwenden, die jeweils eine eigene Verbindung verwalten.
+
+- Open (öffnen)
+- Close (schließen)
+- Read String (Zeichenkette lesen)
+- Send String (Zeichenkette senden)
+- Read ASCII Variable (ASCII-Variable lesen)
+- Read ASCII Array (ASCII-Array lesen)
+
+### 1.2 Open (öffnen)
+
+[Abbildung]
+
+Diese Funktion aktiviert den Socket mit der gewählten Nummer und verbindet ihn mit dem anderen Server. Stellen Sie IP-Adresse und Portnummer des gewünschten Servers ein.
+
+Wie in der obigen Abbildung gezeigt, können Sie mit der Modusauswahl den Server-/Client-Modus einstellen.
+
+Öffnet den gewählten Socket-Handler (0 ~ 4) und verbindet ihn mit dem anderen Server.
+
+Für diese Option müssen IP-Adresse und Portnummer des gewünschten Servers eingestellt werden.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Open]
+
+Geben Sie als IP-Adresse 0.0.0.0 ein, arbeitet der Socket-Handler als Socket-**Server** und öffnet einen Port mit der unter Port eingegebenen Nummer.
+
+### 1.3 Close (schließen)
+
+[Abbildung]
+
+Diese Funktion schließt den Socket mit der gewählten Nummer.
+
+Beendet die Kommunikation mit dem anderen System und schließt den Socket-Handler.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Close]
+
+### 1.4 Read String (Zeichenkette lesen)
+
+[Abbildung]
+
+Diese Funktion liest die vom Server empfangene Zeichenkette und speichert sie in einer String-Variablen, die aus den zuvor z. B. mit Assign deklarierten Variablen gewählt wird.
+
+Diese Funktion speichert die über Socket-Kommunikation empfangene ASCII-Zeichenkette in der gewählten String-Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read String]
+
+### 1.5 Send String (Zeichenkette senden)
+
+[Abbildung]
+
+Diese Funktion sendet eine bestimmte Zeichenkette an den Server. Sie können die Zeichenkette direkt eingeben (Bsp.: „req_data“) oder eine zuvor deklarierte String-Variable senden.
+
+Diese Funktion sendet die gewünschte Zeichenkette über Socket-Kommunikation an das andere System.
+
+Sie können die Zeichenkette direkt in das Eingabefeld eingeben oder eine vorab definierte String-Variable senden.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Send String]
+
+### 1.6 Read ASCII Variable (ASCII-Variable lesen)
+
+[Abbildung]
+
+Diese Funktion liest eine Zahl aus der vom Server empfangenen Zeichenkette und speichert sie in einer Variablen, die aus den zuvor z. B. mit Assign deklarierten Variablen gewählt wird.
+
+Wenn Sie das fortlaufende Lesen bis zum Erfolg aktivieren, stellen Sie auch ein Zeitlimit ein. Nach Ablauf dieser Zeit wird das Lesen beendet.
+
+Hat die über den Socket empfangene Zeichenkette die Form einer Zahl, wandelt diese Funktion sie in eine Zahl um und speichert sie in der gewählten Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read ASCII Variable]
+
+### 1.7 Read ASCII Array (ASCII-Array lesen)
+
+[Abbildung]
+
+Diese Funktion liest ein Array aus der vom Server empfangenen Zeichenkette und speichert es in einer Array-Variablen, die aus den zuvor z. B. mit Assign deklarierten Variablen gewählt wird.
+
+Hat die über den Socket empfangene Zeichenkette die Form eines Zahlenarrays, wandelt diese Funktion sie in ein Zahlenarray um und speichert sie in der gewählten Array-Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read ASCII Array]
+
+### 1.8 Clear Buffer (Puffer leeren)
+
+[Abbildung]
+
+Löscht den gesamten Inhalt des Puffers der betreffenden Nummer.
+
+### 1.9 Regeln für das Datenformat und Systemvariablen
+
+Für die Optionen Read ASCII Variable, ASCII Array und String von [Socket] müssen die vom anderen System empfangenen Daten dem folgenden Format entsprechen.
+
+**Read ASCII Variable**
+
+Besteht die empfangene Zeichenkette nur aus Zahlen, kann sie mit <Read ASCII Variable> gelesen werden.
+
+Die umgewandelte Zahl wird in einer **Variablen** gespeichert.
+
+- Bsp.: „123.456“ => 123.456
+- Bsp.: „123.456s“: Diese Zeichenkette besteht nicht nur aus Zahlen und kann daher nicht umgewandelt werden.
+
+**Read ASCII Array**
+
+Hat die empfangene Zeichenkette die Form eines Zahlenarrays („{#, #, #, #}“), kann sie mit <Read ASCII Array> als Array gelesen werden. Das umgewandelte Zahlenarray wird in einer **Array**-Variablen gespeichert.
+
+- Bsp.: „{100, 200, 300}“ => {100, 200, 300}
+- Bsp.: „{100, 200, 300s}“: Dies ist kein reines Zahlenarray und kann daher nicht umgewandelt werden.
+
+**Systemvariablen**
+
+Die RB-Serie stellt standardmäßig Systemvariablen bereit, mit denen sich der Socketstatus und die über den Socket eingehenden Daten prüfen lassen. Die internen Variablen sind unten aufgeführt. Sie können in Script Function oder in Funktionen mit Variablenzugriff (Bsp.: If) verwendet werden.
+
+- **SD_SOCK_IS_OPEN_#** (# ist die Socketnummer, 0 ~ 4)
+Diese Variable speichert, ob der Socket geöffnet oder mit einem Server verbunden ist.
+Nach dem Öffnen oder Verbinden eines Sockets mit <Socket-Open> können Sie mit „If (SD_SOCK_IS_OPEN_#)“ prüfen, ob der Socket normal verbunden (gebunden) ist.
+- **SD_SOCK_LAST_READ_#** (# ist die Socketnummer, 0 ~ 4)
+Diese Variable speichert das Ergebnis der letzten Read-Funktion. So können Sie prüfen, ob die Read-Funktion normal ausgeführt wurde.
+Nach Verwendung der Option ReadAsciiVariable der Funktion Socket können Sie zum Beispiel mit „If (SD_SOCK_LAST_READ_0)“ prüfen, ob die letzte Read-Funktion normal ausgeführt wurde. Wurden keine Daten vom Server empfangen, hat diese Variable den Wert 0.
+
+VORSICHT
+
+- Vom Server einzuhaltende Syntax:
+
+        Für die vom Roboterhersteller bereitgestellten Funktionen Read ASCII Variable, Read ASCII Array und Read String müssen die vom Server zurückgegebenen Daten das folgende Format haben.
+
+        Wenn Sie eine andere als die folgende Kommunikationssyntax benötigen, wenden Sie sich an den Hersteller.
+
+- Read ASCII Variable
+
+        Sendet der Server eine Zahl, darf er nur die Zahl selbst senden. (D. h. die Zahl nicht in Anführungszeichen setzen und nicht als Zeichenkette senden.)
+
+        (e.g. 123, 4567)
+
+- Read ASCII Array
+
+        Sendet der Server ein Array, müssen die Zahlen in geschweiften Klammern {} stehen.
+
+        Trennen Sie die Zahlen durch Kommas (,). (D. h. das Array nicht in Anführungszeichen setzen und nicht als Zeichenkette senden.)
+
+        (e.g. {100,200,300})
+
+- Read String
+
+        Der Server muss Zeichenketten einschließlich der Anführungszeichen in der Form “this_is_string_from_server” senden.
+
+        Die folgenden internen Variablen zeigen unter anderem, ob der Socket verbunden ist und ob eine Antwort empfangen wurde.
+
+        Beide folgenden internen Variablen können im Typ Shared Data ausgewählt werden.
+
+          - SD_SOCK_IS_OPEN_# (# is the socket number, 0~4)
+
+            Diese Variable speichert, ob der Socket der betreffenden Nummer normal geöffnet und normal mit dem Server verbunden ist.
+
+            Nach Socket-Open können Sie zum Beispiel mit If(SD_SOCK_IS_OPEN_0) prüfen, ob der Socket normal verbunden ist.
+
+          - SD_SOCK_LAST_READ_# (# is the socket number, 0~4)
+
+            Diese Variable speichert, ob die Read-Funktion am Socket der betreffenden Nummer normal ausgeführt wurde.
+
+            Nach Socket-ReadAsciiVariable können Sie zum Beispiel mit If(SD_SOCK_LAST_READ_0) prüfen, ob die letzte Read-Funktion normal ausgeführt wurde.
+
+            Sind keine Daten vom Server eingegangen, ist diese Variable 0.
+
+Die folgende Abbildung zeigt ein Beispiel für die Socket-Kommunikation.
+
+[Abbildung]
+
+Beispiel 2001
+
+## 2. Schritt für Schritt: Daten als Client und als Server austauschen
+
+**Verwendete Funktionen:** Socket, Script
+
+Erstellen Sie mit den oben erklärten Optionen und Systemvariablen tatsächliche Programme. Verwenden Sie das RB-System zuerst als Client und dann als Server.
+
+### 2.1 RB-System als Socket-Client verwenden
+
+**Programm erstellen**
+
+[Abbildung: Client-Programm, das sich mit einem Server verbindet und Zeichenketten austauscht, mit Erklärung der einzelnen Zeilen]
+
+1. Stellt über die Portnummer 5555 die Verbindung zum Server „192.168.200.50“ her.
+2. Prüft, ob der Socket normal mit dem Server verbunden ist. (True = verbunden, False = Verbindung fehlgeschlagen)
+3. Sendet die Zeichenkette „Hello!!“ an den Server.
+4. Empfängt eine Zeichenkette vom Server und speichert sie in der String-Variablen **recv_str**.
+5. Prüft, ob der Empfang fehlerfrei war, und zeigt die empfangene Zeichenkette mit der Funktion [Debug] an.
+Die Variable SD_SOCK_LAST_READ_# gibt True zurück, wenn die Read-Funktion erfolgreich war.
+
+**Socket-Befehle einstellen**
+
+Stellen Sie die einzelnen Socket-Befehle im Programm wie unten gezeigt ein.
+
+[Abbildung: Die Befehle Open, Send String und Read String des Programms und ihre Einstellungsfenster]
+
+**Ausführen und prüfen**
+
+[Abbildung: Video]
+
+### 2.2 RB-System als Socket-Server verwenden
+
+**Programm erstellen**
+
+[Abbildung: Programm, das als Server arbeitet und die empfangene Zahl anzeigt, mit Erklärung der einzelnen Zeilen]
+
+1. Geben Sie als IP-Adresse 0.0.0.0 ein, arbeitet das RB-System im Servermodus.
+2. Im Servermodus können Sie mit der Variablen **SD_SOCK_IS_OPEN_#** prüfen, ob ein Client verbunden ist.
+3. Sendet die Zeichenkette „Hello client“ an den Client.
+4. Empfängt eine Zahl vom Client und speichert sie in der Variablen **recv_var**.
+5. Prüft, ob der Empfang fehlerfrei war, und zeigt die empfangene Variable mit der Funktion [Debug] an.
+Die Variable SD_SOCK_LAST_READ_# gibt **True** zurück, wenn die Read-Funktion erfolgreich war.
+
+**Socket-Befehle einstellen**
+
+Stellen Sie die einzelnen Socket-Befehle im Programm wie unten gezeigt ein.
+
+[Abbildung: Die Befehle Open, Send String und Read ASCII Variable des Programms und ihre Einstellungsfenster]
+
+**Ausführen und prüfen**
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_tcp_socket).
+
+Beispiel 5004
+
+## 3. Schritt für Schritt: Teile an der vom Bildverarbeitungssystem gelieferten Position greifen
+
+Verwenden Sie die über den Socket empfangenen Werte in einer tatsächlichen Anwendung. Empfangen Sie die vom Bildverarbeitungssystem gesendete Produktposition als Array und greifen Sie das Produkt an der entsprechend korrigierten Position.
+
+### 3.1 Konzept
+
+- Dieses System greift Produkte mithilfe der Bildverarbeitung.
+- Der Datenaustausch mit dem Bildverarbeitungssystem erfolgt über TCP-Kommunikation.
+- Gleichen Sie Bildverarbeitung und Roboter mit der Kalibrierplatte ab.
+
+[Abbildung: Bildschirm Konzept]
+
+### 3.2 Kalibrierung der Bildverarbeitung
+
+[Abbildung: Bildschirm der Kalibrierung der Bildverarbeitung]
+
+Gleichen Sie die Referenzpunkte der Bildverarbeitung und von User Coordinate 0 des Roboters ab.
+
+VORSICHT
+
+Der Abgleich ist für eine hohe Genauigkeit sehr wichtig. Stimmen Sie sich mit dem Hersteller des Bildverarbeitungssystems ab, um Referenzpunkt und Richtung genau abzugleichen.
+
+### 3.3 Programm erstellen
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+- PreProgram: Wird beim Programmstart einmal ausgeführt.
+- Target_Point: Der Referenz-Teach-Punkt des Produkts nach dem Abgleich von Bildverarbeitung und Roboter.
+- Connect_Socket: Verbindet das Bildverarbeitungssystem (Roboter (Server) - PC (Client)).
+- Move JL: Fährt zur Warteposition.
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+- Wait: Wartet auf das Bereitschaftssignal der Bildverarbeitung.
+- Get_Vision_Data: Empfängt die Bildverarbeitungsdaten als Array. Werden keine Daten empfangen oder liegen sie nicht in Array-Form vor, tritt ein Fehler auf.
+- Move PB: Wendet den von der Bildverarbeitung empfangenen Korrekturwert an.
+
+[Abbildung: Bildschirm Beispielprogramm]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/pick_and_place_vision).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/modbus_tcp_client_function
+8.5.3 Funktion Modbus TCP (Client)
+
+# Funktion Modbus TCP (Client)
+
+[Abbildung]
+
+Mit dieser Funktion können Daten von einer bestimmten IP/Adresse angefordert und empfangen werden. Häufigkeit und Format der Datenanforderung sind einstellbar.
+
+Die Portnummer für Modbus TCP ist fest auf 502 eingestellt (Modbus-Standard).
+
+Protokolle und Formate zu Modbus-TCP-Servern sind in Anhang I Modbus-Server aufgeführt. Die Funktion Modbus TCP Client muss ganz oben im Programm unter Pre.P. eingefügt werden.
+
+[Abbildung]
+
+① Feld für die IP-Adresse des Servers, zu dem die Verbindung als Modbus-Client hergestellt wird
+
+② Feld für eine ID zur Identifizierung
+
+③ Feld zur Auswahl des Signaltyps: Read bit (1 Bit), Read word (16 Bit), Write bit (1 Bit) oder Write word (16 Bit)
+
+④ Feld für die Adresse, auf die auf dem Server zugegriffen wird
+
+⑤ Feld zur Auswahl der Zyklusfrequenz für Lese-/Schreibvorgänge (Einheit: Hz)
+
+⑥ Feld für den Namen der Variablen, in der der gelesene Wert gespeichert wird (bei Read), oder der auszugebenden Variablen (bei Write)
+
+⑦ Anfangswert der in Schritt 5 festgelegten Variablen
+
+⑧ Schaltfläche zum Hinzufügen des zu verwendenden Signals
+
+Im Folgenden sehen Sie Beispiele für die Einstellungen der Funktion Modbus.
+
+[Abbildung]
+
+- Beispiel 1)
+
+Liest Daten vom Typ Word aus der Adresse 100 des Servers (IP: 192.168.0.100) und speichert sie in der Variablen mod_return_value. Der Lesezyklus beträgt 1 Hz.
+- Beispiel 2)
+
+Schreibt den in mod_write_bit gespeicherten Wert in die Adresse 200 des Servers (IP: 192.168.0.100). Der Wert von mod_write_bit wird mit einem Zyklus von 100 Hz an den Server gesendet.
+
+## 1. Einzelheiten
+
+### 1.1 Zwei Verfahren für den Modbus-Client
+
+MODBUS TCP/IP gehört zur MODBUS-Familie einfacher, herstellerunabhängiger industrieller Kommunikationsprotokolle, mit denen Automatisierungsgeräte überwacht und gesteuert werden.
+
+Das RB-System unterstützt sowohl den Modbus-Servermodus (= Slave-Modus) als auch den Client-Modus (= Master-Modus).
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+**Dieses Dokument behandelt den Fall, dass das RB-System als Modbus-Client arbeitet.**
+
+Das RB-System kann im Modbus-Client-Modus auf zwei Arten verwendet werden.
+
+**[Polling-Verfahren]**
+Tauscht vorab festgelegte Daten periodisch mit dem Modbus-Server aus. Die Daten werden in einem festen Intervall fortlaufend gelesen oder geschrieben, unabhängig davon, ob sie sich geändert haben.
+
+**[Interrupt-Verfahren]**
+Kommuniziert nur dann, wenn Daten gelesen oder geschrieben werden sollen. Fügen Sie im Roboterprogramm an der gewünschten Stelle einen bestimmten Befehl ein.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Beispiel 2007
+
+## 2. Schritt für Schritt: Nur bei Bedarf lesen und schreiben (Interrupt)
+
+Bei diesem Verfahren wird nur im gewünschten Moment kommuniziert. Stellen Sie mit Interface die Verbindung zum Server her und fügen Sie dort Befehle ein, wo Daten gelesen oder geschrieben werden sollen.
+
+**Verwendete Funktionen:** Interface
+
+### 2.1 Interface in das Programm einfügen
+
+**Dieses Dokument behandelt das [Interrupt-Verfahren].**
+
+Im RB-System können Sie die Kommunikation **Modbus client Interrupt** über die Unterfunktionen von [Interface] verwenden.
+
+Klicken Sie auf das Symbol [Interface], um die Funktion [Interface] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Die Funktion [Interface - Modbus] hat die folgenden Unteroptionen.
+
+- Connection Configure (Verbindung einrichten)
+- Write Single variable (einzelne Variable schreiben)
+- Read Single variable (einzelne Variable lesen)
+- Write Array (Array schreiben)
+- Read Array (Array lesen)
+
+### 2.2 Mit dem Server verbinden: Connection Configure
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion stellt für die Modbus-Kommunikation die Verbindung zum Modbus-Server her.
+
+Geben Sie IP-Adresse und Portnummer des Modbus-Servers ein. (Üblicherweise wird die Portnummer 502 verwendet.)
+
+### 2.3 Einen Wert senden und empfangen
+
+**Write Single Variable**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion sendet eine Zahl an eine bestimmte Adresse des Modbus-Servers.
+
+Sie müssen den vom Modbus-Server vorgegebenen Function Code und die vorgegebene Adresse verwenden.
+
+**Read Single Variable**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion liest die Daten einer bestimmten Adresse des Modbus-Servers und speichert sie in einer Benutzervariablen des Roboterprogramms.
+
+Sie müssen den vom Modbus-Server vorgegebenen Function Code und die vorgegebene Adresse verwenden.
+
+### 2.4 Arrays senden und empfangen
+
+**Write Array**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion sendet Zahlen an bestimmte Adressen des Modbus-Servers.
+
+Sie müssen den vom Modbus-Server vorgegebenen Function Code und die vorgegebene Adresse verwenden.
+
+**Read Array**
+
+[Abbildung: Funktionsbeschreibung: Bildschirm Interface-Modbus Client]
+
+Diese Funktion liest mehrere Datenwerte aus bestimmten Adressen des Modbus-Servers und speichert sie in einem Benutzer-Array (Array) des Roboterprogramms.
+
+Sie müssen den vom Modbus-Server vorgegebenen Function Code und die vorgegebene Adresse verwenden.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_client_interrupt).
+
+Beispiel 2006
+
+## 3. Schritt für Schritt: Periodisch lesen und schreiben (Polling)
+
+Bei diesem Verfahren wird in einem festgelegten Intervall fortlaufend kommuniziert. Fügen Sie die Funktion Modbus unter PreProgram ein und prüfen Sie sie mit einem Simulator als Server.
+
+**Verwendete Funktionen:** Modsim64 (Simulation eines Modbus-Servers)
+
+### 3.1 Modbus in das Programm einfügen
+
+**Dieses Dokument behandelt das [Polling-Verfahren].**
+
+Im RB-System können Sie die Kommunikation **Modbus client Polling** mit der Funktion [Modbus] verwenden.
+
+Das Symbol [Modbus] ist unten abgebildet. Klicken Sie auf das Symbol, um die Funktion [Modbus] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: Bildschirm mit Merkmalen]
+
+Die Funktion [Modbus] muss unter PreProgram eingefügt werden. (Platzierung/Deklaration ganz oben im Programm)
+
+### 3.2 Adresse und Intervall einstellen
+
+[Abbildung: Bildschirm der Funktionsbeschreibung]
+
+1. Geben Sie die IP-Adresse des Servers ein.
+2. Wählen Sie den Signaltyp. (Read bit (1bit), Read word (16bit), Write bit (1bit), Write word (16bit))
+3. Geben Sie die Zieladresse auf der Serverseite ein.
+4. Wählen Sie die Frequenz (Hz) der Lese-/Schreibanforderungen.
+5. Geben Sie bei Read den Namen der Variablen ein, in der der gelesene Wert gespeichert wird. Geben Sie bei Write den Namen der auszugebenden Variablen ein.
+6. Geben Sie den Anfangswert der in Schritt 5 festgelegten Variablen ein.
+7. Mit dieser Schaltfläche wird ein Signal hinzugefügt.
+
+[Abbildung: Bildschirm der Funktionsbeschreibung]
+
+Mit den Einstellungen im obigen Bild kommuniziert das Roboterprogramm während der Ausführung automatisch mit dem Modbus-Server.
+
+Der Wert der Variablen 'my_tx_val' wird mit 25Hz an die Serveradresse 456 gesendet und der Wert der Serveradresse 123 wird mit 50Hz in der Variablen 'my_rx_val' gespeichert.
+
+[Abbildung: Bildschirm der Funktionsbeschreibung]
+
+### 3.3 Simulator vorbereiten
+
+Richten Sie für den Test das Programm ModSim64 wie folgt ein. ModSim64 ist ein Simulator, der als Modbus-Server arbeiten kann.
+
+[Abbildung: Beispielbildschirm]
+
+Links sehen Sie die Einstellungen des Modbus-Servermodus, rechts oben die Einstellungen der Bitdaten und rechts unten die Einstellungen der Word-Daten.
+
+### 3.4 Lesen
+
+[Abbildung: Beispielbildschirm]
+
+- Der Bitwert der Serveradresse 1 wird mit 50Hz in der Variablen 'read_b' gespeichert.
+- Der Word-Wert der Serveradresse 20 wird mit 50Hz in der Variablen 'read_w' gespeichert.
+
+[Abbildung: Video]
+
+Links sehen Sie den Roboter (Modbus-Client), rechts den Simulator (Modbus-Server).
+
+### 3.5 Schreiben
+
+[Abbildung: Beispielbildschirm]
+
+- Sendet den Wert von 'write_b' mit 50Hz an die Serveradresse 4.
+- Sendet den Wert von 'write_w' mit 50Hz an die Serveradresse 24.
+
+[Abbildung: Video]
+
+Links sehen Sie den Roboter (Modbus-Client), rechts den Simulator (Modbus-Server).
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_client_polling).
+
+Beispiel
+
+## 4. Schritt für Schritt: Über Modbus TCP mit einer LS ELECTRIC-SPS kommunizieren
+
+Dieses Beispiel verbindet eine reale SPS. Es behandelt beide Fälle: das RB-System als Client und als Server.
+
+**Verwendete Funktionen:** Modbus (Modbus TCP), PreProgram (Pre. Program)
+
+Dieser Abschnitt erklärt zwei Möglichkeiten der Kommunikation zwischen einer LS ELECTRIC-SPS und dem RB-System über Modbus TCP. Für die SPS-Einstellungen wird die Software XG5000 verwendet.
+
+1. RB SYS als Client, LS-SPS als Server
+2. LS-SPS als Client, RB SYS als Server
+
+### 4.1 RB SYS als Client, LS-SPS als Server
+
+**1) Einstellungen der Software XG5000**
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+1. Klicken Sie auf 'New'.
+2. Geben Sie einen Projektnamen ein und wählen Sie die CPU.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+3. Klicken Sie auf 'Online > Connect'.
+4. Klicken Sie auf 'Online > Diagnosis > I/O Information'.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+5. Klicken Sie auf 'I/O Sync' und dann auf 'OK'.
+6. Klicken Sie auf 'Yes' und dann auf 'OK'.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+7. Doppelklicken Sie in der Netzwerkkonfiguration auf das angeschlossene Ethernet-Modul.
+8. Stellen Sie die IP ein.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+9. Wählen Sie Server mode → Modbus server.
+10. Stellen Sie die zu verwendenden Operanden ein. (Tatsächlich genutzt werden nur die Adressen für Bit schreiben und Word schreiben)
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+11. Erstellen Sie ein Dummy-Programm.
+12. Wählen Sie 'Online > Write'.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+13. Wählen Sie 'OK'. → Fahren Sie mit der SPS im Zustand STOP fort.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+14. Wählen Sie 'Device Monitor'.
+15. Wählen Sie 'Device D, P'.
+
+**2) Programm im RB SYS erstellen**
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+- Der Befehl Modbus muss vor dem Programmstart erstellt werden.
+- Erstes Modbus: Lesen/Schreiben wortweise, zweites Modbus: Lesen/Schreiben bitweise
+- Skript test_w=test_w+1: Erhöht die Variable zum Schreiben von Wörtern jeweils um 1.
+- If/Else-Skript: Schaltet die Variable zum Schreiben von Bits um.
+- Monitoring: Überwacht die Variablen.
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+- IP: IP-Adresse der SPS
+- Read word wählen, Adresse 0 → D1000, 25Hz, Variable test_r erstellen, Anfangswert 52
+- Write word wählen, Adresse 1 → D1001, 25Hz, Variable test_w erstellen, Anfangswert 23
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+- IP: IP-Adresse der SPS
+- Read bit wählen, Adresse 0 → P100, 25Hz, Variable test_rb erstellen, Anfangswert 0
+- Write bit wählen, Adresse 1 → P101, 25Hz, Variable test_wb erstellen, Anfangswert 0
+
+[Abbildung: Bildschirm RB SYS als Client, LS-SPS als Server]
+
+Geben Sie die Namen der in Echtzeit zu prüfenden Variablen an.
+
+**3) Beispielvideo**
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+P1000 kann unter P100 geprüft werden.
+
+### 4.2 LS-SPS als Client, RB SYS als Server
+
+**1) Einstellungen der Software XG5000**
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+1. Klicken Sie auf 'New'.
+2. Geben Sie einen Projektnamen ein und wählen Sie die CPU.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+3. Klicken Sie auf 'Online > Connect'.
+4. Klicken Sie auf 'Online > Diagnosis > I/O Information'.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+5. Klicken Sie auf 'I/O Sync' und dann auf 'OK'.
+6. Klicken Sie auf 'Yes' und dann auf 'OK'.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+7. Doppelklicken Sie in der Netzwerkkonfiguration auf das angeschlossene Ethernet-Modul.
+8. Stellen Sie die IP ein.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+9. Klicken Sie in der Netzwerkkonfiguration mit der rechten Maustaste auf das angeschlossene Ethernet-Modul → Add Item → P2P-Kommunikation wählen.
+10. Wählen Sie die P2P-Nummer und prüfen Sie, ob P2P 01 erstellt wurde.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+11. Doppelklicken Sie auf den P2P-Kanal.
+12. Geben Sie die IP-Adresse der Steuerbox ein und wählen Sie Modbus TCP client.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+13. Doppelklicken Sie auf den P2P-Block, um das unten gezeigte Fenster des Blocks P2P 01 zu erzeugen.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+- Wählen Sie den zuvor eingestellten P2P-Kanal.
+- Wählen Sie Read/Write.
+- Geben Sie die gewünschte Startbedingung ein. (In diesem Beispiel ein Takt von 1 Sekunde)
+- Wählen Sie als Verfahren Individual. (Continuous wird nicht unterstützt)
+- Wählen Sie als Datentyp WORD. (BIT wird nicht unterstützt)
+- Entfernen Sie das Häkchen bei der Gegenstation.
+- Stellen Sie in den Einstellungen Adresse und Operand zum Lesen und Schreiben ein.
+
+**Bei Read**
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+1. Klicken Sie auf die Einstellungen.
+2. Der Standardwert ist 0x30000.
+3. Geben Sie die gewünschte Adresse hexadezimal ein. (Die erste Ziffer, die Zehntausenderstelle, muss auf 4 geändert werden.) Bsp.: Adresse 128 → 0x40080
+4. Stellen Sie den Operandenbereich ein, in dem der gelesene Wert gespeichert wird.
+
+**Bei Write**
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+1. Klicken Sie auf die Einstellungen.
+2. Geben Sie den zu sendenden Operandenbereich an.
+3. Geben Sie die gewünschte Adresse hexadezimal ein. (Die erste Ziffer, die Zehntausenderstelle, bleibt fest auf 4.) Bsp.: Adresse 129 → 0x40081
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+Die Einstellungen des Modbus-TCP-Clients sind abgeschlossen.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+14. Erstellen Sie ein Dummy-Programm.
+15. Wählen Sie 'Online > Write'.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+16. Wählen Sie 'OK'. → Fahren Sie mit der SPS im Zustand STOP fort.
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+17. Wählen Sie 'Device Monitor'.
+18. Wählen Sie 'Device D'.
+
+**2) Programm im RB SYS erstellen**
+
+[Abbildung: Bildschirm LS-SPS als Client, RB SYS als Server]
+
+- Skript SD_MOD_USER_1++: Erhöht die Modbus-Benutzervariable jeweils um 1.
+- Monitoring: Überwacht die Variablen. (SD_MOD_USER_0 → Adresse 128 (0x40080), SD_MOD_USER_1 → Adresse 129 (0x40081))
+
+**3) Beispielvideo**
+
+[Abbildung: Video]
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_ls_electric).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function
+8.5.4 Funktion Interface (Schnittstelle)
+
+# Funktion Interface (Schnittstelle)
+
+[Abbildung]
+
+Die Funktion Interface verbindet externe Geräte wie SPS, HMI und PC mit der Steuerbox. Folgende externe Geräte können über Interface verwendet werden.
+
+- HMI(MemLink) - Proface, TOP
+- PLC(MC Protocol) – Mitsubishi-SPS
+- Music Player
+- PLC(XGT Protocol) – LS Electric-SPS
+- CSV-Datei
+- Pickit
+- Modbus Client(Interrupt)
+- OMRON PLC(FINS Protocol)
+- Siemens PLC(S7 Protocol)
+- OnRobot Eye
+
+Da sich die Detailfunktionen je nach externem Gerät unterscheiden, beachten Sie bitte die folgenden Informationen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/hmi_memlink
+HMI(MemLink)
+
+# HMI(MemLink)
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion stellt die Kommunikation zwischen dem HMI und dem RB-System her. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Write Single variable (einzelne Variable schreiben)
+
+[Abbildung]
+
+Schreibt einen Wert in eine Adresse des HMI. Geben Sie als Übertragungswert eine Zahl oder einen Variablennamen ein.
+
+## 3. Read Single variable (einzelne Variable lesen)
+
+[Abbildung]
+
+Liest den Wert einer Adresse des HMI. Der gelesene Wert wird in der angegebenen Variablen (Variable) gespeichert.
+
+## 4. Write Array (Array schreiben)
+
+[Abbildung]
+
+Schreibt Zahlen ab der Startadresse des HMI in die angegebene Anzahl von Adressen. Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+## 5. Read Array (Array lesen)
+
+[Abbildung]
+
+Liest Daten ab der Startadresse des HMI aus der angegebenen Anzahl von Adressen. Unter Array Name muss ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.

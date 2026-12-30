@@ -1,0 +1,131 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/grippers_and_sensors_items/robotiq_epick_and_rh_p12_rn
+
+# Robotiq EPick y RH-P12-RN
+
+## 12.8.10 gripper_rtq_epick_reset(v)
+
+Robotiq – restablecimiento de la pinza E-pick.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_epick_reset(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.11 gripper_rtq_epick_suction(v)
+
+Robotiq – succión de la pinza E-pick.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_epick_suction(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.12 gripper_rtq_epick_release(v)
+
+Robotiq – liberación de la pinza E-pick.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_epick_release(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.13 gripper_rtq_epick_hold(v)
+
+Robotiq – retención de la pinza E-pick.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rtq_epick_hold(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.14 gripper_rts_rhp12rn_init(v)
+
+Robotis – inicialización de la pinza RHP12RN.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rts_rhp12rn_init(1)  # When the gripper communication line is connected to the control box
+```
+
+## 12.8.15 gripper_rts_rhp12rn_go(v, v)
+
+Robotis – movimiento de la pinza RHP12RN.
+
+- Entrada:
+
+v: puerto de conexión de la pinza/sensor.
+
+- 0 = RS485 de la placa de la brida de herramienta.
+- 1 = RS485 de la caja de control.
+
+v: posición de destino % (rango: 0~100)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+gripper_rts_rhp12rn_go(1, 100)  # Move the gripper connected to the control box to 100% position.
+```

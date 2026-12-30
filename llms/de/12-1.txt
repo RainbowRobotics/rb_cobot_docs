@@ -1,0 +1,1417 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script
+Übersicht RB/Ui Script
+
+# RB UI Script v6.10
+
+## 1. Einzelheiten
+
+### 1.1 Was ist User Script?
+
+[Abbildung: Titelseite des Handbuchs RB UI Script]
+
+User Script kann die im Handbuch [Ui_Script] beschriebenen Funktionen verwenden oder nach der RB-Syntax geschrieben werden.
+
+Wie Sie das Handbuch [UI_Script] herunterladen, wird direkt im Folgenden erklärt.
+
+### 1.2 Handbuch Ui Script herunterladen
+
+1. Klicken Sie auf der offiziellen Website von Rainbow Robotics oben auf „Tech support“ > „Cobot Tech Resource“.
+
+[Abbildung: Auswahl von Cobot Tech Resources unter Tech support im oberen Menü der Website]
+
+2. Es öffnet sich eine neue Seite mit den technischen Unterlagen zu den kollaborativen Robotern von Rainbow Robotics. Klicken Sie dort oben auf „Downloads“, um die Seite [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download#documents) zu öffnen.
+
+[Abbildung: Menü Downloads oben auf der Seite mit den technischen Unterlagen]
+
+3. Suchen Sie unter „Handbücher & technische Dokumente“ nach „Ui Script“ und laden Sie das Handbuch herunter.
+
+### 1.3 Eingabe von User Script
+
+- Die Funktion steht unter Set-up > System > User Script Command zur Verfügung.
+- Sie kann auch in Verbindung mit Set-up > I/O 1 verwendet werden.
+
+[Abbildung: User Script Command auf dem Bildschirm System von Set-up]
+
+Beispiel 2015
+
+## 2. Schritt für Schritt: Skript mit einem Digitaleingang ausführen
+
+**Verwendete Funktionen:** User Script, Set-up › User Script Command, I/O 1
+
+Geben Sie ein Skript in den oben erklärten User Script Command ein, weisen Sie es einem Digitaleingang zu und führen Sie es aus. Die drei Beispiele behandeln nacheinander die Ausgabe eines Einzelpulses, eine Berechnung und das Ausführen eines Programms.
+
+### 2.1 Beispiel 1: Einzelpuls ausgeben
+
+[Abbildung: Notizsymbol des Programmbaums, Programmsyntax und Einstellungsfenster für den Einzelpuls von Digital Out]
+
+- Klicken Sie im Register Make auf das Notizsymbol, um die Syntax zu sehen, mit der der aktuelle RB-Programmbaum ausgeführt wird.
+- Im obigen Beispiel wird unter Digital Out das Signal 2 als Einzelpuls ausgegeben.
+- Klicken Sie oben im Fenster des Programmbaums auf das Notizzeichen (roter Rahmen links in der obigen Abbildung), um zu sehen, wie ein Einzelpuls in RB geschrieben wird.
+
+Wenn Sie Digital Out als Einzelpuls ausgeben möchten, geben Sie die über das Notizzeichen ermittelte RB-Syntax unter Set-up > System > User Script Command ein.
+
+[Abbildung: Bildschirm mit dem Befehl zur Ausgabe des Einzelpulses in User Script Command 0]
+
+Weisen Sie den in User Script Command 0 eingegebenen Digitalausgang unter Set-up > I/O 1 > D in 13 zu.
+
+[Abbildung: Bildschirm mit Run User Script 0 an Din 13 in I/O 1 (links) und Zustand der Digitalein-/-ausgänge (rechts)]
+
+Wird der Digitaleingang 13 High, wird das User Script 0 zugewiesene Signal Digital 2 als Einzelpuls High.
+
+### 2.2 Beispiel 2: Berechnungsergebnis in eine Variable übernehmen
+
+Geben Sie eine Funktion aus dem Handbuch [Ui_Script] in User Script Command 1 ein.
+
+[Abbildung: Beschreibung der Quadratwurzelfunktion sqrt (links) und Bildschirm mit der Eingabe in User Script Command 1 (rechts)]
+
+Weisen Sie das oben geschriebene User Script 1 dem Eingang Digital 14 zu.
+
+Wählen Sie dazu in der Funktionsliste User Script 1 und klicken Sie auf set.
+
+[Abbildung: Bildschirm mit Run User Script 1 an Din 14]
+
+Wird der zugewiesene Eingang Digital 14 High, wird der Inhalt von User Script Command 1 ausgeführt.
+
+[Abbildung: Bildschirm mit eingeschaltetem Din 14 (links) und Hinweisfenster mit dem Wert von my_result (rechts)]
+
+### 2.3 Beispiel 3: Gespeichertes Programm laden und ausführen
+
+Geben Sie eine Funktion aus dem Handbuch [Ui_Script] in User Script Command 2 ein.
+
+Geben Sie Zeichenketten in User Script Command mit @ statt mit “ ein.
+
+[Abbildung: Beschreibung der Funktion program_load_and_run (links) und Bildschirm mit der Eingabe in User Script Command 2 (rechts)]
+
+Weisen Sie das oben geschriebene User Script 2 dem Eingang Digital 15 zu.
+
+Wählen Sie dazu in der Funktionsliste User Script 2 und klicken Sie auf set.
+
+[Abbildung: Bildschirm mit Run User Script 2 an Din 15]
+
+Wird der zugewiesene Eingang Digital 15 High, wird das in User Script Command 2 angegebene Programm geladen und ausgeführt.
+
+[Abbildung: Bildschirm, auf dem Din 15 eingeschaltet und das Programm geladen und ausgeführt wird]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ui_script).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/variable_types_and_declaration
+12.1 Variablentypen und Deklaration
+
+# Variablentypen und Deklaration
+
+Das UI Script von Rainbow Robotics unterstützt die folgenden Datentypen.
+
+- **var** : Speichert eine einzelne Zahl.
+- **arr** : Speichert ein Array mit mehreren Zahlen. (bis Länge 20)
+- **str** : Speichert eine Zeichenkette.
+- **point, pnt** : Speichert Poseninformationen (x, y, z, Rx, Ry, Rz).
+- **joint, jnt** : Speichert Gelenkwinkel (J0, J1, J2, J3, J4, J5).
+- **vec** : Vektor zur Verwaltung von Zahlen.
+
+(Zu Zahlen-/String-Vektoren siehe gesondert **Kapitel 10**.)
+
+Ein Beispiel für die Deklaration von Variablen ist unten dargestellt.
+
+## 1. var
+
+Beispiel:
+
+```
+var my_val          # Variable ohne Anfangswert zuweisen (Anfangswert ist 0)
+var my_val = 1      # Variable mit Anfangswert zuweisen
+```
+
+## 2. arr
+
+Beispiel:
+
+```
+arr my_arr              # Array ohne Anfangswert zuweisen (Anfangswert ist {0, 0, … , 0})
+arr my_arr = {1, 2, 3}  # Array mit Anfangswert zuweisen
+```
+
+## 3. str
+
+Beispiel:
+
+```
+str my_str              # String ohne Anfangswert zuweisen (Anfangswert ist “”)
+str my_str = “Hello”    # String mit Anfangswert zuweisen
+```
+
+## 4. point, pnt
+
+Beispiel:
+
+```
+point my_point          # Point ohne Anfangswert zuweisen (Anfangswert ist {0, 0, 0, 0, 0, 0})
+point my_point = {100, 200, 300, 90, 0, 90}   # Point mit Anfangswert zuweisen
+pnt my_point = {50, 100, 100, 90, 0, 0}       # Point mit Anfangswert zuweisen
+```
+
+## 5. joint, jnt
+
+Beispiel:
+
+```
+joint my_joint          # Joint ohne Anfangswert zuweisen (Anfangswert ist {0, 0, 0, 0, 0, 0})
+joint my_joint = {0, 0, 0, 90, 0, 0}    # Joint mit Anfangswert zuweisen
+jnt my_joint = {30,0,0,90,0,0}          # Joint mit Anfangswert zuweisen
+```
+
+## 6. Abkürzungen
+
+In diesem Dokument werden die folgenden Abkürzungen verwendet.
+
+| Abkürzung |  |
+| v | Variablentyp (var) |
+| a | Array-Typ (arr) |
+| s | String-Typ (str) |
+| P | Point-Typ (pnt) |
+| J | Joint-Typ (jnt) |
+
+## 7. Point-Typ und Joint-Typ
+
+Variablen vom Typ Point und Joint können als temporäre Variablen ohne Namen verwendet werden.
+
+- Temporärer Point-Typ : pnt[x, y, z, Rx, Ry, Rz]
+- Temporärer Joint-Typ : jnt[J0, J1, J2, J3, J4, J5]
+
+Diese temporären Variablen können ohne eigene Namensdeklaration sofort
+wie folgt verwendet werden.
+
+- **Methode 1** : Beispiel, in dem eine eigene Variable deklariert und in einer Funktion verwendet wird.
+- **Methode 2** : Beispiel, in dem die temporäre Variable ohne eigene Deklaration als Argument des Funktionsaufrufs verwendet wird.
+
+Methode 1 :
+
+```
+jnt my_angle = {0,0,90,0,90,0}  # Joint-Typ mit dem Namen „my_angle“ zuweisen.
+move_j(my_angle, 60, 80)        # „my_angle“ als Eingabeargument der Funktion „move_j“ verwenden.
+
+pnt my_point = {100, 200, 300, 90, 0, 0}  # Point-Typ mit dem Namen „my_point“ zuweisen.
+move_l(my_point, 20, 5)                   # „my_point“ als Eingabeargument der Funktion „move_l“ verwenden
+```
+
+Methode 2 :
+
+```
+move_j(jnt[0,0,90,0,90,0], 60, 80)       # temporärer Joint-Typ wird als Eingabeargument der Funktion „move_j“ verwendet.
+move_l(pnt[100,200,300,90,0,0], 60, 80)  # temporärer Point-Typ wird als Eingabeargument der Funktion „move_l“ verwendet.
+```
+
+Die obigen Beispiele verwenden die Funktionen move_j(J, v, v) und move_l(P, v, v).
+
+Weitere Informationen zu diesen Funktionen finden Sie in Kapitel 7. Bewegungsfunktionen.
+
+## 8. Beispiele für UI Script
+
+Rainbow UI Script kann wie folgt verwendet werden
+
+Beispiel 1. Einfache Rechenoperation
+
+```
+var a = 1                # Variable mit dem Namen „a“ und Anfangswert 1 zuweisen
+var b = 2                # Variable mit dem Namen „b“ und Anfangswert 2 zuweisen
+var c                    # Variable mit dem Namen „c“ zuweisen
+c = a *b + 5 + sqrt(4)   # „c“ speichert den Ergebniswert 9
+```
+
+Beispiel 2. Grundbewegung
+
+```
+joint target_angle = {0, 0, 90, 0, 90, 0}   # Joint-Typ mit dem Namen „target_angle“ zuweisen
+
+move_j(target_angle, 60, 80)                # Arm mit „move_j“ bewegen, Geschwindigkeit/Beschleunigung = 60/80
+target_angle[0] = target_angle[0] + 45      # 45 Grad zum bisherigen Wert von Achse 0 addieren.
+move_j(target_angle, 60, 80)                # Arm mit „move_j“ bewegen, Geschwindigkeit/Beschleunigung = 60/80
+target_angle[0] = target_angle[0] + 45      # 45 Grad zum bisherigen Wert von Achse 0 addieren.
+move_j(target_angle, 60, 80)                # Arm mit „move_j“ bewegen, Geschwindigkeit/Beschleunigung = 60/80
+
+move_j(jnt[0, 0, 0, 0, 0, 0], 60, 80)       # Arm mit „move_j“ in die Null-/Home-Pose bewegen
+```
+
+Beispiel 3. String-Funktion
+
+```
+str my_text = “123.78”                  # String mit dem Namen „my_text“ zuweisen
+
+var result_1 = to_num_int(my_text)      # 123 wird in der Variablen „result_1“ gespeichert
+var result_2 = to_num(my_text)          # 123.78 wird in der Variablen „result_2“ gespeichert
+var result_3 = round( to_num(my_text) ) # 124 wird in der Variablen „result_3“ gespeichert
+
+str my_text2 = “abc”                    # String mit dem Namen „my_text2“ zuweisen
+str my_text3 = my_text + my_text2       # „123.78abc“ wird im String „my_text3“ gespeichert
+```
+
+## 9. Operatoren
+
+Die folgenden Vergleichsoperatoren und logischen Operatoren können verwendet werden.
+
+### 9.1 Vergleichsoperatoren
+
+1. A >= B
+- 1 (True), wenn die linke Seite größer oder gleich der rechten Seite ist, sonst 0 (False)
+2. A <= B
+- 1 (True), wenn die rechte Seite größer oder gleich der linken Seite ist, sonst 0 (False)
+3. A == B
+- 1 (True), wenn linke und rechte Seite gleich sind, sonst 0 (False)
+4. A != B
+1 (True), wenn linke und rechte Seite ungleich sind, sonst 0 (False)
+
+### 9.2 Logische Operatoren
+
+A && B
+
+A and B
+
+A AND B
+
+A And B
+
+- 1 (True) nur, wenn linke und rechte Seite beide True sind, sonst 0 (False)
+
+A || B
+
+A or B
+
+A OR B
+
+A Or B
+
+- 1 (True), wenn die linke oder die rechte Seite True ist, 0 (False), wenn beide Werte False sind
+
+### 9.3 True und False
+
+TRUE und FALSE entsprechen in Vergleichs-/Logikoperationen den folgenden Werten.
+
+True = TRUE = true = 1
+
+False = FALSE = false = 0
+
+Die folgenden zwei Beispiele sind daher **gleichbedeutend**.
+
+Beispiel 1.
+
+```
+if (SD_SOCK_IS_OPEN_0 == True){
+    // auszuführende Aktion
+}
+```
+
+Beispiel 2.
+
+```
+if (SD_SOCK_IS_OPEN_0 == 1){
+    // auszuführende Aktion
+}
+```
+
+## 10. Einheiten
+
+Die Skriptsyntax von Rainbow Robotics verwendet die folgenden Einheiten.
+
+- Winkel : Grad
+- Position : mm (0.001m)
+
+In Skriptsyntax und Schreibweise von Rainbow Robotics wird die folgende Rotationsdarstellung verwendet.
+
+- Z-Y’-X’’-Euler-Winkel (Grad)
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/math_functions
+12.2 Mathematische Funktionen
+
+# Mathematische Funktionen
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/math_functions_items/trigonometric_functions
+12.2.1~12.2.6 Trigonometrische Funktionen
+
+# Trigonometrische Funktionen
+
+## 12.2.1 v = cos(v)
+
+Trigonometrische Funktion Kosinus.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl (Einheit: Radiant)
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = cos(45*D2R)     # my_result = 0.7071
+```
+
+## 12.2.2 v = cosd(v)
+
+Trigonometrische Funktion Kosinus.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl **(Einheit: Grad)**
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = cosd(45)    # my_result= 0.7071
+```
+
+## 12.2.3 v = sin(v)
+
+Trigonometrische Funktion Sinus.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl **(Einheit: Radiant)**
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = sin(30*D2R)   # my_result= 0.5
+```
+
+## 12.2.4 v = sind(v)
+
+Trigonometrische Funktion Sinus.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl **(Einheit: Grad)**
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = sind(30)    # my_result= 0.5
+```
+
+## 12.2.5 v = tan(v)
+
+Trigonometrische Funktion Tangens.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl **(Einheit: Radiant)**
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = tan(45*D2R)   # my_result=1
+```
+
+## 12.2.6 v = tand(v)
+
+Trigonometrische Funktion Tangens.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl **(Einheit: Grad)**
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = tand(45)    # my_result=1
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/math_functions_items/inverse_trigonometric_functions
+12.2.7~12.2.14 Inverse trigonometrische Funktionen
+
+# Inverse trigonometrische Funktionen
+
+## 12.2.7 v = acos(v)
+
+Trigonometrische Funktion Arkuskosinus.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück **(Einheit: Radiant)**
+
+Beispiel:
+
+```
+var my_result = acos(-1)    # my_result= PI (3.141592)
+```
+
+## 12.2.8 v = acosd(v)
+
+Trigonometrische Funktion Arkuskosinus.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück **(Einheit: Grad)**
+
+Beispiel:
+
+```
+var my_result = acosd(-1)    # my_result=180
+```
+
+## 12.2.9 v = asin(v)
+
+Trigonometrische Funktion Arkussinus.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück **(Einheit: Radiant)**
+
+Beispiel:
+
+```
+var my_result = asin(1)    # my_result= 1.5708
+```
+
+## 12.2.10 v = asind(v)
+
+Trigonometrische Funktion Arkussinus.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück **(Einheit: Grad)**
+
+Beispiel:
+
+```
+var my_result = asind(1)    # my_result= 90
+```
+
+## 12.2.11 v = atan(v)
+
+Trigonometrische Funktion Arkustangens.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück **(Einheit: Radiant)**
+
+Beispiel:
+
+```
+var my_result = atan(1)    # my_result= 0.7854
+```
+
+## 12.2.12 v = atand(v)
+
+Trigonometrische Funktion Arkustangens.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück **(Einheit: Grad)**
+
+Beispiel:
+
+```
+var my_result = atand(1)    # my_result= 45
+```
+
+## 12.2.13 v = atan2(v, v)
+
+Inverse trigonometrische Funktion, die den Arkustangens quadrantenrichtig berechnet.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Variablentyp oder Zahl in y-Richtung
+
+v: Variablentyp oder Zahl in x-Richtung
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück **(Einheit: Radiant)**
+
+Beispiel:
+
+```
+var my_result = atan2(1, 1)    # my_result= 0.7854
+```
+
+## 12.2.14 v = atan2d(v, v)
+
+Inverse trigonometrische Funktion, die den Arkustangens quadrantenrichtig berechnet.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Variablentyp oder Zahl in y-Richtung
+
+v: Variablentyp oder Zahl in x-Richtung
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück **(Einheit: Grad)**
+
+Beispiel:
+
+```
+var my_result = atan2d(1, 1)    # my_result= 45
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/math_functions_items/constants
+12.2.15~12.2.17 Konstanten
+
+# Konstanten
+
+## 12.2.15 PI
+
+Konstante für die Kreiszahl (π).
+
+Beispiel:
+
+```
+var my_val = PI    # my_val = 3.142
+```
+
+## 12.2.16 R2D
+
+Rechenkonstante (180/PI) zur Umrechnung von Radiant in Grad.
+
+Beispiel:
+
+```
+var my_val= PI*R2D    # my_val=180
+```
+
+## 12.2.17 D2R
+
+Rechenkonstante (PI/180) zur Umrechnung von Grad in Radiant.
+
+Beispiel:
+
+```
+var my_val= 180*D2R    # my_val=3.142
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/math_functions_items/general_math_functions
+12.2.18~12.2.26 Allgemeine mathematische Funktionen
+
+# Allgemeine mathematische Funktionen
+
+## 12.2.18 v = abs(v)
+
+Berechnet den Absolutwert des Eingabearguments
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = abs(-5.2)    # my_result= 5.2
+```
+
+## 12.2.19 v = sqrt(v)
+
+Funktion zum Berechnen der Quadratwurzel.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = sqrt(4)    # my_result= 2
+```
+
+## 12.2.20 v = cell(v)
+
+Funktion zum Aufrunden.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = cell(4.2)    # my_result= 5
+```
+
+## 12.2.21 v = floor(v)
+
+Funktion zum Abrunden.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = floor(4.8)    # my_result= 4
+```
+
+## 12.2.22 v = round(v)
+
+Funktion zum Runden.
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = round(4.2)    # my_result= 4
+var my_result = round (4.8)   # my_result= 5
+```
+
+## 12.2.23 v = log(v)
+
+Funktion für den natürlichen Logarithmus (ln).
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = log(4)  # my_result= 1.3862
+```
+
+## 12.2.24 v = log10(v)
+
+Funktion für den Logarithmus (log10).
+
+- Eingabe:
+
+Einzelner Variablentyp oder konstante Zahl
+
+v: Variablentyp oder Zahl
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = log10(3)    # my_result= 0.4771
+```
+
+## 12.2.25 v = pow(v, v)
+
+Funktion zum Potenzieren.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Variable oder Konstante als Basis der Potenz
+
+v: Variable oder Konstante als Exponent der Potenz
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = pow(2,3)    # my_result= 8
+```
+
+## 12.2.26 v = rand()
+
+Zufallszahlenfunktion mit Gleichverteilung zwischen 0 und 1.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+v : gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_result = rand()    # my_result= 0.1315
+var my_result = rand()    # my_result= 0.7869
+var my_result = rand()    # my_result= 0.4277
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/math_functions_items/array_functions
+12.2.27~12.2.29 Array-Funktionen
+
+# Array-Funktionen
+
+## 12.2.27 v = arr_size(a)
+
+Gibt die Größe der Array-Variablen zurück
+
+- Eingabe:
+
+a: Ziel-Array-Variable
+
+- Rückgabewert:
+
+v: gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+var my_size
+arr my_arr = {1,2,3,4}
+my_size = arr_size(my_arr)    # my_size= 4
+```
+
+## 12.2.28 a = arr_sub(a, v)
+
+Kürzt das Quell-Array von vorne gezählt auf die angegebene Länge.
+
+- Eingabe:
+
+a: Ziel-Array-Variable
+
+v: Zielgröße
+
+- Rückgabewert:
+
+a: gekürztes Array
+
+## 12.2.29 a = arr_sub(a, v, v)
+
+Kürzt das Quell-Array ab dem angegebenen Startpunkt auf die angegebene Länge.
+
+- Eingabe:
+
+a: Ziel-Array-Variable
+
+v: Index des Startpunkts
+
+v: Zielgröße
+
+- Rückgabewert:
+
+a: gekürztes Array
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/math_functions_items/rotation_and_coordinate_conversion
+12.2.30~12.2.38 Rotation und Koordinatenumrechnung
+
+# Rotation und Koordinatenumrechnung
+
+## 12.2.30 a = zyzE_to_zyxE(a), a = xyzE_to_zyxE(a), a = xyxE_to_zyxE(a), a = xzxE_to_zyxE(a), a = yzyE_to_zyxE(a), a = yxyE_to_zyxE(a), a = zxzE_to_zyxE(a)
+
+Wandelt 3x1-Euler-Winkel in 3x1-Euler-Winkel ZY'X'' um.
+
+- Eingabe:
+
+a: Quell-Array der Euler-Winkel (Länge muss 3 sein)
+
+- Rückgabewert:
+
+a: Umgewandeltes Array der Euler-Winkel (ZY’X’’) (Länge = 3)
+
+## 12.2.31 a = zyzE_to_R(a), a = xyzE_to_R(a), a = xyxE_to_R(a), a = xzxE_to_R(a), a = yzyE_to_R(a), a = yxyE_to_R(a), a = zxzE_to_R(a), a = zyxE_to_R(a)
+
+Wandelt 3x1-Euler-Winkel in eine Rotationsmatrix um.
+
+- Eingabe:
+
+a: Quell-Array der Euler-Winkel (Länge muss 3 sein)
+
+- Rückgabewert:
+
+a: Umgewandelte Rotationsmatrix (Länge = 9)
+
+## 12.2.32 a = RxMat(v), a = RyMat(v), a = RzMat(v)
+
+Erzeugt aus den eingegebenen Winkeln eine Rotationsmatrix. Rx, Ry und Rz stehen für die jeweilige Rotationsachse.
+
+- Eingabe:
+
+v: Winkel in Grad
+
+- Rückgabewert:
+
+a: Umgewandelte Rotationsmatrix (Länge = 9)
+
+## 12.2.33 a = R_TCP
+
+Gibt die Rotationsmatrix des aktuellen TCP zurück.
+
+- Eingabe:
+
+Keiner.
+
+- Rückgabewert:
+
+a: Umgewandelte Rotationsmatrix (Länge = 9)
+
+## 12.2.34 a = point_to_R(P, v)
+
+Extrahiert die Rotationsmatrix aus der eingegebenen Point-Variablen.
+
+- Eingabe:
+
+P: Ziel-Point-Variable
+
+v: Option
+
+- 0 : X,Y,Z,Rx,Ry,Rz Point -> R
+- 1 : X,Y,Z,Rz,Ry,Rx Point -> R
+
+- Rückgabewert:
+
+a: Umgewandelte Rotationsmatrix (Länge = 9)
+
+## 12.2.35 a = Rinverse(a), a = Rtranspose(a)
+
+Bestimmt die Inverse (Transponierte) der Rotationsmatrix.
+
+- Eingabe:
+
+a: Quell-Array der Rotationsmatrix (Länge muss 9 sein)
+
+- Rückgabewert:
+
+a: Umgewandelte Rotationsmatrix (Länge = 9)
+
+## 12.2.36 a = R_x_R(a, a)
+
+Multiplikation von Rotationsmatrizen
+
+- Eingabe:
+
+a: Quell-Array der Rotationsmatrix (Länge muss 9 sein)
+
+a: Quell-Array der Rotationsmatrix (Länge muss 9 sein)
+
+- Rückgabewert:
+
+a: Umgewandelte Rotationsmatrix (Länge = 9)
+
+## 12.2.37 a = R_x_V(a, a)
+
+Multiplikation von Rotationsmatrix und Vektor (3x1)
+
+- Eingabe:
+
+a: Quell-Array der Rotationsmatrix (Länge muss 9 sein)
+
+a: Quellvektor (Länge muss 3 sein)
+
+- Rückgabewert:
+
+a: Multiplizierter Vektor (Länge = 3)
+
+## 12.2.38 a = R_to_zyxE(a)
+
+Wandelt eine Rotationsmatrix in ZY’X’’-Euler-Winkel um
+
+- Eingabe:
+
+a: Quell-Array der Rotationsmatrix (Länge muss 9 sein)
+
+- Rückgabewert:
+
+a: Umgewandeltes Array der Euler-Winkel (Länge = 3)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/string_functions
+12.3 String-Funktionen
+
+# String-Funktionen
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/string_functions_items/string_handling
+12.3.1~12.3.6 String-Verarbeitung
+
+# String-Verarbeitung
+
+## 12.3.1 v = str_empty(s)
+
+Diese Funktion gibt zurück, ob ein String Daten enthält.
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String.
+
+s: String-Variable oder konstanter String
+
+- Rückgabewert:
+
+v : gibt die Zahl 0 oder 1 zurück **(1, wenn der String leer ist, 0, wenn er nicht leer ist)**
+
+Beispiel:
+
+```
+string my_str1 = “rainbow”
+string my_str2
+
+var my_result1 = str_empty(my_str1)    # my_result1= 0
+var my_result2 = str_empty(my_str2)    # my_result2= 1
+```
+
+## 12.3.2 v = str_find(s, s)
+
+Funktion, die die Position eines Strings innerhalb eines anderen Strings als Index zurückgibt.
+
+- Eingabe:
+
+Zwei String-Variablen oder konstante Strings.
+
+s: Referenz-String
+
+s: gesuchter String (Ziel)
+
+- Rückgabewert:
+
+v: Gibt den Index als einzelne Zahl zurück.
+
+: Ist er nicht vorhanden, wird -1 zurückgegeben.
+
+Beispiel:
+
+```
+string my_str1 = “rainbow_robotics”
+string my_str2 = “robotics”
+
+var my_result = str_find(my_str1, my_str2)  # my_result= 8
+```
+
+## 12.3.3 v = str_len(s)
+
+Funktion, die die Länge eines Strings zurückgibt.
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String.
+
+s: String-Variable oder konstanter String
+
+- Rückgabewert:
+
+v: gibt eine einzelne Zahl zurück (Länge des Strings)
+
+Beispiel:
+
+```
+string my_str = “rainbow_robotics”
+var my_result = str_len(my_str)    # my_result= 16
+```
+
+## 12.3.4 s = str_sub(s, v, v)
+
+Funktion, die einen String kürzt und einen Teil davon zurückgibt.
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String und zwei Variablentypen.
+
+s: Referenz-String
+
+v: Startindex für das Kürzen (Variablentyp oder Zahl)
+
+v: Länge für das Kürzen (Variablentyp oder Zahl)
+
+- Rückgabewert:
+
+s: gibt den gekürzten String zurück
+
+Beispiel:
+
+```
+string my_str = “rainbow_robotics”
+string my_result = str_sub(my_str, 3, 7)    # my_result= “nbow_ro”
+```
+
+## 12.3.5 s = str_cat(s, s)
+
+Funktion, die Strings aneinanderfügt.
+
+- Eingabe:
+
+Zwei String-Variablen oder konstante Strings.
+
+s: Erster String
+
+s: Zweiter String
+
+- Rückgabewert:
+
+s: gibt den zusammengefügten String zurück
+
+Beispiel:
+
+```
+string my_str1 = “hi”
+string my_str2 = “rainbow”
+
+string my_res = str_cat(my_str1, my_str2)     # my_res= “hirainbow”
+string my_res2 = my_str1 + my_str2            # Der Operator „+“ liefert dasselbe Ergebnis
+string my_res3 = “My name” + “ is “ + “RB!”   # my_res3= „My name is RB!“
+```
+
+## 12.3.6 v = str_cmp(s, s)
+
+Funktion, die Strings miteinander vergleicht.
+
+- Eingabe:
+
+Zwei String-Variablen oder konstante Strings.
+
+s: einzelner String als Referenz
+
+s: einzelner String als Vergleichsziel
+
+- Rückgabewert:
+
+v: Gibt 0 zurück, wenn die Strings gleich sind, bzw. eine von 0 verschiedene Zahl, wenn sie unterschiedlich sind.
+
+Sind die Strings nicht gleich, wird das erste unterschiedliche Zeichen verglichen. Ist der Referenz-String größer
+als der Vergleichs-String, wird ein Wert größer als null zurückgegeben, ist er kleiner, ein Wert kleiner als null.
+
+Beispiel:
+
+```
+string my_str1 = “hello”
+string my_str2 = “hello”
+string my_str3 = “hgello”
+string my_str4 = “Hello”
+
+var my_result1 = str_cmp(my_str1, my_str2)  # my_result1= 0
+var my_result2 = str_cmp(my_str2, my_str3)  # my_result2= -2  … Vergleich von e(101) und g(103)
+var my_result3 = str_cmp(my_str3, my_str2)  # my_result3= 2   … Vergleich von g(103) und e(101)
+var my_result4 = str_cmp(my_str1, my_str4)  # my_result4= 32  … Vergleich von h(104) und (72)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/string_functions_items/string_conversion_and_parsing
+12.3.7~12.3.11 String-Umwandlung und Parsen
+
+# String-Umwandlung und Parsen
+
+## 12.3.7 v = to_num(s)
+
+Wandelt Zahlen in Form einer Zeichenkette in reelle Zahlen um
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String.
+
+s: String-Variable oder konstanter String
+
+- Rückgabewert:
+
+v: gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+str my_string = “123.45”
+var my_result = to_num(my_string)   # my_result= 123.45
+```
+
+## 12.3.8 s = to_str (v), s = to_str (a), s = to_str (P), s = to_str (J)
+
+## 12.3.9 s = to_str_raw (v), s = to_str_raw (a), s = to_str_raw (P), s = to_str_raw (J)
+
+Wandelt die Typen Variable/Point/Joint in einen String um
+
+- Eingabe:
+
+Einzelner Variablentyp, Array-Typ, Point-Typ oder Joint-Typ
+
+v/a/P/J: Variablentyp, Array-Typ, Zahl, Point-Typ oder Joint-Typ
+
+- Rückgabewert:
+
+s: Rückgabe-String
+
+Beispiel:
+
+```
+var my_value = 123.45
+str my_result = to_str(my_value)        # my_result= “123.45”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str(my_point)        # my_result=“{100,200,300,90,0,0}”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str(my_joint)        # my_result= “{90,0,0,90,0,0}”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str_raw(my_point)    # my_result=“100,200,300,90,0,0”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str_raw(my_joint)    # my_result= “90,0,0,90,0,0”
+```
+
+## 12.3.10 s = to_str_int(v)
+
+Wandelt eine einzelne Zahl in einen String mit Ganzzahl um.
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String.
+
+s: String-Variable oder konstanter String
+
+- Rückgabewert:
+
+s: Rückgabe-String
+
+Beispiel:
+
+```
+var my_value = 123.45
+str my_result = to_str_int(my_value)    # my_result= “123”
+```
+
+## 12.3.11 a = str_parse(s, s, s, s)
+
+Parst einen String mit Header und Tail und speichert ihn als Zahlen-Array.
+
+- Eingabe:
+
+s: Quell-String. String-Variable oder konstanter String
+
+s: Header-String. String-Variable oder konstanter String
+
+s: Tail-String. String-Variable oder konstanter String
+
+s: Trennzeichen-String. String-Variable oder konstanter String
+
+- Rückgabewert:
+
+a: Rückgabe als Array
+
+Beispiel:
+
+```
+str my_source_str = “S43,22,31,44,-5”
+var my_result = str_parse(my_source_str, “S”, “”, “,”)
+# my_result[0] = 5 // Anzahl der Elemente
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44, my_result[5] = -5
+
+str my_source_str = “S{43/22/31/44}E”
+var my_result = str_parse(my_source_str, “S{”, “}E”, “/”)
+# my_result[0] = 4 // Anzahl der Elemente
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44
+
+str my_source_str = “-100,200,-300”
+var my_result = str_parse(my_source_str, “”, “”, “,”)
+# my_result[0] = 3 // Anzahl der Elemente
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+
+str my_source_str = “STX-100$200$-300ETX”
+var my_result = str_parse(my_source_str, “STX”, “ETX”, “$”)
+# my_result[0] = 3 // Anzahl der Elemente
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/bit_functions
+12.4 Bit-Funktionen
+
+# Bit-Funktionen
+
+## 1. v = get_bit(v, v)
+
+Funktion, die das Bit an einer bestimmten Bitposition aus einer Variablen oder Konstanten ausliest.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Zielvariable oder Zahl, aus der das Bit gelesen wird.
+
+v: Bitindex (Position). Der Bitindex beginnt bei 0.
+
+- Rückgabewert:
+
+v: Bitwert (0 oder 1)
+
+Beispiel:
+
+```
+                                # 1234 = 0b10011010010
+var my_bit = get_bit(1234, 3)   # my_bit= 0
+```
+
+## 2. set_bit(v, v)
+
+Funktion, die das Bit an einer bestimmten Bitposition in der Variablen auf 1 setzt.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Zielvariable oder Zahl, in der das Bit gesetzt wird
+
+v: Bitindex (Position). Der Bitindex beginnt bei 0.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+var my_var = 1234    # 1234 = 0b10011010010
+set_bit(my_var, 3)   # my_var= 1242
+```
+
+## 3. clear_bit(v, v)
+
+Funktion, die das Bit an einer bestimmten Bitposition in der Variablen auf 0 setzt.
+
+- Eingabe:
+
+Zwei Variablentypen oder konstante Zahlen
+
+v: Zielvariable oder Zahl, in der das Bit gelöscht wird
+
+v: Bitindex (Position). Der Bitindex beginnt bei 0.
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+var my_var = 1234       # 1234 = 0b10011010010
+clear_bit(my_var, 1)    # my_var= 1232
+```
+
+## 4. <<, >>, &, |
+
+Bitverschiebungsoperatoren, Bit-Und-/-Oder-Operatoren
+
+Können für Bitverschiebungen oder bitweise Und-/Oder-Operationen verwendet werden.
+
+Beispiel:
+
+```
+Var my_num = 12             # my_num = 0b1100
+Var my_num2 = my_num << 2   # my_num2 = 48 (0b110000)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/system_functions
+12.5 Systemfunktionen
+
+# Systemfunktionen

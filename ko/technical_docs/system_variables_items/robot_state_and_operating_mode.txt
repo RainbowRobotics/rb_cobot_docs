@@ -1,0 +1,82 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/robot_state_and_operating_mode
+
+# 로봇 상태·운전 모드
+
+## 8.11.22 SD_TEMPERATURE_MC#
+
+SD_TEMPERATURE_MC0
+
+SD_TEMPERATURE_MC1
+
+SD_TEMPERATURE_MC2
+
+SD_TEMPERATURE_MC3
+
+SD_TEMPERATURE_MC4
+
+SD_TEMPERATURE_MC5
+
+현재 로봇 각 관절 온도 값을 나타내는 변수입니다.
+
+(단위: Celsius)
+
+## 8.11.23 SD_POWER_STATE
+
+컨트롤러의 전원 관리 정보를 비트 단위로 관리합니다.
+
+- SD_POWER_STATE >> 0 & 0x01 : 48V SMPS 작동여부
+- SD_POWER_STATE >> 1 & 0x01 : Power switching 회로 작동정보
+- SD_POWER_STATE >> 2 & 0x01 : 24V SMPS 작동여부
+- SD_POWER_STATE >> 3 & 0x01 : 48V switching-line 여부
+- SD_POWER_STATE >> 4 & 0x01 : PC Power switching 작동여부
+- SD_POWER_STATE >> 5 & 0x01 : E-stop switching 작동여부
+
+## 8.11.24 SD_DEFAULT_SPEED
+
+기본 속도배율을 나타내는 변수입니다. UI 속도 조절바 값이 0~1 사이로 표기됩니다.
+
+## 8.11.25 SD_ROBOT_STATE
+
+로봇 동작명령 수행여부를 나타냅니다.
+
+- 1 = Idle
+- Others = Moving
+
+## 8.11.26 SD_TASK_RUN_STATE
+
+프로그램 실행 시의 기본 상태
+
+- 1 = Program not run / Idle
+- 2 = Program is running
+- 3 = Program I running + but ‘Paused’ state
+
+## 8.11.27 SD_COLLISION_DETECT_STATE
+
+외부충돌감지기능 On / Off 설정 상태를 나타냅니다.
+
+- 0 = 외부충돌감지 Off 설정 상태
+- 1 = 외부충돌감지 On 설정 상태
+
+## 8.11.28 SD_COLL_DURING_MOVE
+
+동작 중에 충돌 발생 여부를 나타내는 변수입니다.
+
+동작 중 충돌이 발생했던 이력이 있을 경우 이 변수 값은 1이 됩니다.
+
+## 8.11.29 SD_IS_FREE_DRIVE_MODE
+
+직접 교시 사용 여부 상태를 나타냅니다.
+
+- 0 = 직접 교시 Off 설정 상태
+- 1 = 직접 교시 On 설정 상태
+
+## 8.11.30 SD_TFB_BUTTON
+
+툴 플랜지의 직접 교시 버튼 상태를 나타냅니다.
+
+## 8.11.31 SD_PG_MODE
+
+로봇 동작 모드 상태를 나타냅니다.
+
+- 0 = 리얼 모드
+- 1 = 시뮬레이션 모드

@@ -1,0 +1,139 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/pre_post_program_function
+
+# Pre/Post Program Function
+
+[Figure]
+
+You can define functions that are executed only once before starting the program (Pre-Program) and functions for wrap-up tasks after the program ends (Post-Program).
+
+When a program continuously runs, like in Play mode, the content declared under the Pre-Program function is executed only once at the beginning.
+
+One-time commands, such as variable declarations or communication connections, can be managed under the Pre-Program section.
+
+The diagram below shows the normal flow of command execution when the Pre-Program function is not used:
+
+[Figure]
+
+[ (L) Make screen / (R) Play screen ]
+
+The left side shows the program execution in the Make screen, while the right side shows it in the Play screen.
+
+In the Make screen, the program between Begin and End is executed once. In the Play screen, the program between Begin and End is repeated.
+
+The next diagram shows the flow of command execution when the Pre-Program function is used:
+
+[Figure]
+
+[ (L) Make screen / (R) Play screen ]
+
+In the Make screen, the commands between Begin and End are executed sequentially, regardless of whether the Pre-Program function is used.
+
+In the Play screen, the program between Begin and End is repeated, but the commands declared under the Pre-Program section are executed only once.
+
+Operations that need to be performed only once, such as variable declarations or communication connections, can be configured using the Pre-Program function.
+
+Below is an example of how the Pre-Program function is inserted into an actual project.
+
+Due to its nature, the Pre-Program function is only inserted below Begin and cannot be copied and pasted elsewhere.
+
+[Figure]
+
+WARNING
+
+- If a sub-program called through the Sub.P function uses the Pre-Program function, the Pre-Program commands will only be applied in the main program.
+
+- The Post-Program function allows you to define commands that will be executed after the program ends. It is intended for wrap-up tasks after the program finishes.
+
+      - The commands declared under the Post-Program section are executed sequentially after the program ends.
+
+      - The execution of the Post-Program follows the diagram below:
+
+       [Figure]
+
+- Post-Program Execution Example 1:
+
+The following example shows the use of the Post-Program function. As soon as the program starts (below Begin), a High signal is sent to port 1 using the D.Output function.
+
+Even though the D.Output for port 1 to turn off was not added before the end of the program, port 1 automatically sends a Low signal when the program ends, thanks to the use of D.Output 1=L in the Post-Program section.
+
+[Figure]
+
+As shown in the example, the Post-Program function can be used for safety features.
+
+- Post-Program Execution Example 2:
+
+This example shows how the Post-Program function is used. When the program ends normally, the beacon light (connected to D.Output 0) does not turn on. However, if the program ends abnormally, the beacon light is turned on.
+
+[Figure]
+
+In this example, the variable SD_IS_INTENDED_STOP is a system internal variable that is always initialized to 0 (false) when the program starts.
+
+When the program is stopped intentionally by the user, this variable is set to 1 (true).
+
+If the program stops abnormally for any reason, this variable remains false.
+
+Normal terminations include clicking the UI stop button, I/O stop signals, or other user-triggered stop signals (SD_IS_INTENDED_STOP = true).
+
+Abnormal terminations include stopping due to approaching a singularity or syntax errors (SD_IS_INTENDED_STOP = false).
+
+- Even if the program ends abnormally (e.g., by pressing Halt in an Alarm), the Post-Program functions will still be executed.
+- Commands related to robot arm movement, such as Move J or Move L, cannot be used under the Post-Program section.
+- The Post-Program function only works in the top-level program. If used in a subroutine, it will not be executed.
+
+## 1. Details
+
+### 1.1 Icon and features
+
+[Post.P] sets up a special section for commands that must run at the end of the program flow.
+
+In this section you can define the digital outputs, communication, gripper settings and so on that must be done when the program ends.
+
+The [Post.P] icon is shown below.
+
+Click the icon to add the [Post.P] section at the end of the main program area as shown below.
+
+[Figure: Pre/Post icon]
+
+[Figure: PostProgram section added to the program tree]
+
+In the diagram below, the red arrows show the order of the commands the robot runs.
+
+When the program ends normally or is ended on purpose, the commands defined in the [Post.P] area also run after all the functions defined in the main program.
+
+Even if the program ends abnormally partway through, the commands defined in the [Post.P] section run.
+
+[Figure: Comparison of the command order for a normal end and a stop partway (Halt)]
+
+Example 1005
+
+## 2. Try it: Run closing tasks when the program ends
+
+Put commands in the PostProgram section explained above, and check with three examples how they run when the program ends.
+
+### 2.1 Turn off the digital output
+
+If you build the program as shown below, digital output 0 always changes to Low when the program ends.
+
+[Figure: Program that changes digital output 0 to Low at the end]
+
+[Figure: Post.P example video]
+
+### 2.2 Tell a normal end from an abnormal end
+
+In the [Post.P] section, the system variable SD_IS_INTENDED_STOP tells you whether Post.P is running because the program ended on purpose/normally or because it ended unexpectedly/abnormally.
+
+[Figure: Program that tells the type of end with SD_IS_INTENDED_STOP]
+
+[Figure: Post.P example video]
+
+### 2.3 Send an end message
+
+This example uses socket communication (client mode) to send an end message to the other side (server) when the program ends.
+
+[Figure: Program that sends a message through a socket at the end]
+
+[Figure: Post.P example video 1]
+
+[Figure: Post.P example video 2]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_postp).

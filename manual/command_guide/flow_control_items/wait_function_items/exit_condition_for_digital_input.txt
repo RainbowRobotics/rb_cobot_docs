@@ -1,0 +1,15 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/exit_condition_for_digital_input
+
+# The ability to end the wait if the input conditions are true (Exit Condition(for Digital Input))
+
+[Figure]
+
+- Ex) Stops waiting and proceeds to the next command when the digital input conditions in the digital input window become true.
+
+The Time Out function is used to prevent an indefinite wait if the condition can never become true.
+
+Once the specified time has elapsed, the wait is exited.
+
+In the logical operator function, you can use both And and Or conditions.
+
+(In the situation shown in the image above, since it is an And condition, the system stops waiting and executes the next command when digital input 0 is in a High state and digital input 1 is in a Low state.)

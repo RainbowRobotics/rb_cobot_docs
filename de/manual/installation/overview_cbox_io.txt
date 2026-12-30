@@ -1,0 +1,38 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/overview_cbox_io
+
+# Übersicht der E/A der Steuerbox
+
+Um externe Geräte mit der Steuerbox zu verbinden, schließen Sie die E/A der Steuerbox an das jeweilige Gerät an.
+
+Die E/A der Steuerbox sind sehr flexibel und eignen sich für den Anschluss verschiedener Geräte wie Relais, SPS und Not-Halt-Taster.
+
+Die elektrischen Schnittstellen im Inneren der Steuerbox sind wie folgt angeordnet.
+
+[Abbildung]
+
+Die technischen Daten der Stromversorgung und der digitalen E/A der Steuerbox lauten wie folgt.
+
+Alle digitalen E/A entsprechen der Norm IEC 61131-2.
+
+- IEC 61131-2: IEC-Norm für speicherprogrammierbare Steuerungen
+
+| Klemme | Parameter | Min. | Typ | Max. | Einheit |
+| Digitalausgang |
+| [ DOx ] | Strom | 0 | - | 1 | A |
+| [ DOx ] | Spannungsabfall | 0 | - | 0.5 | V |
+| [ DOx ] | Leckstrom | 0 | - | 0.1 | mA |
+| [ DOx ] | Typ | - | PNP | - | Typ |
+| [ DOx ] | IEC 61131-2 | - | 1A | - | Typ |
+| Digitaleingang |
+| [ DIx ] | Spannung | -3 | - | 30 | V |
+| [ DIx ] | OFF-Bereich | -3 | - | 5 | V |
+| [ DIx ] | ON-Bereich | 11 | - | 30 | V |
+| [ DIx ] | Strom (11-30V) | 2 | - | 15 | mA |
+| [ DIx ] | Typ | - | PNP+ | - | Typ |
+| [ DIx ] | IEC 61131-2 | - | 1 | - | Typ |
+
+VORSICHT
+
+- Schalten Sie die Steuerbox aus, bevor Sie die E/A-Verdrahtung festziehen.
+
+- Schäden am Produkt durch Unachtsamkeit des Benutzers (Kurzschluss der 24-V-Versorgung, falsche Verdrahtung usw.) sind von der Produktgarantie ausgeschlossen.

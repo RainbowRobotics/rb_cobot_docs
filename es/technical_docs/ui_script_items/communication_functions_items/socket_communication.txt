@@ -1,0 +1,115 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/communication_functions_items/socket_communication
+
+# Comunicación por socket
+
+## 12.9.5 socket_connect(v, S, v)
+
+Abre un puerto de socket para la comunicación TCP/IP y se conecta al servidor.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: dirección IP del servidor de destino (tipo cadena)
+
+- i.e. ”192.168.0.10”
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+socket_connect(0, “192.168.0.10”, 5678)
+# Using socket 0, connect to port 5678 of the server address “192.168.0.10”
+```
+
+## 12.9.6 socket_disconnect(v)
+
+Cierra el puerto de socket de la comunicación TCP/IP y se desconecta.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+socket_disconnect(0)    # Disconnect opened communication on socket 0 and exit.
+```
+
+## 12.9.7 socket_send_str(v, S)
+
+Transmite una cadena al servidor mediante comunicación TCP/IP.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+S: cadena que se transmite.
+
+- Devuelve:
+
+Ninguno.
+
+Ejemplo:
+
+```
+socket_send_str(0, “hello world”)   # Send “hello world” to the server where socket 0 is connected.
+
+var my_var = 1234
+socket_send_str(0, to_str(my_var))  # Transmit the variable value as a string to the server connected to socket 0
+```
+
+## 12.9.8 socket_read_str(v)
+
+Devuelve la cadena recibida del servidor mediante comunicación TCP/IP.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+- Devuelve:
+
+S: cadena recibida del servidor
+
+Ejemplo:
+
+```
+str receive_str = socket_read_str(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_str”
+}
+
+# Receives a string from the server connected to socket 0, and if there is a received string, it is displayed in the alarm window.
+# When the server sends “rainbow”, “rainbow” is stored in the receivce_str string variable.
+```
+
+## 12.9.9 socket_read_var(v)
+
+Si la cadena recibida del servidor mediante comunicación TCP/IP tiene forma de número, se devuelve como número.
+
+- Entrada:
+
+v: índice del Socket-Handler. (0 ~ 4)
+
+- Devuelve:
+
+v: número recibido del servidor
+
+Ejemplo:
+
+```
+var receive_var = socket_read_var(0)
+if (SD_SOCKET_LAST_READ_0){
+    debug “receive_var”
+}
+
+# Receives a string from the server connected to socket 0, and converts the received string into a numeric variable. And if there is a reception, it is displayed in the alarm window.
+# When the server sends “123.456”, 123.456 is stored in the receivce_var.
+```

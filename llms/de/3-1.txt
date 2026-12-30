@@ -1,0 +1,349 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/introduction
+3.1 Einleitung
+
+# Einleitung
+
+Dieses Kapitel enthält wichtige Sicherheitsinformationen, die der Integrator der kollaborativen Roboter der RB-Serie lesen und verstehen muss, bevor der Roboter zum ersten Mal eingeschaltet wird.
+
+Die RB-Serie bietet verschiedene Sicherheitsfunktionen und Schnittstellen für Sicherheitsgeräte zum Schutz von Benutzern und Geräten.
+
+Die Sicherheitsfunktionen und Schnittstellen erfüllen Kategorie 3, Performance Level d (PL d) nach ISO 13849-1 sowie Hardware-Fehlertoleranz 1, Safety Integrity Level 2 (SIL 2) nach IEC 62061.
+
+VORSICHT
+
+- Je nach Installation des Roboters muss der Systemintegrator eine Risikobeurteilung durchführen und den Arbeitsraum entsprechend mit Sicherheitsüberwachungsfunktionen und Schnittstellen einrichten.
+
+- Wird ein Fehler in einer Sicherheitsfunktion oder Schnittstelle des Roboters erkannt, wird Stoppkategorie 0 ausgelöst.
+
+- Beispiele für Fehler sind gebrochene Kabel im Not-Halt-Kreis, falsche Verdrahtung zusätzlicher Sicherheitsgeräte und nicht redundante Verdrahtung zusätzlicher Sicherheitsgeräte (siehe Abschnitt 5 dieses Kapitels).
+
+- Systemintegratoren und Bediener müssen wissen, dass der Roboter intern eine Sicherheitsüberwachung ausführt. Diese überwacht nicht nur die Betätigung des Not-Halt-Schalters und der Schutzhalteinrichtungen, sondern auch die Position des Roboterarms während der Aufgabe. Auch bei Bewegungen, die physische Grenzwerte wie Geschwindigkeit oder Impuls überschreiten, kann der Roboter in der festgelegten Stoppart angehalten werden (zur Sicherheitsüberwachung siehe Abschnitt 3 dieses Kapitels).
+
+- Systemintegratoren und Bediener müssen die Zeit und den Anhalteweg berücksichtigen, die der Roboter benötigt, wenn er durch die oben beschriebenen Fehler- und Sicherheitsüberwachungsfunktionen angehalten wird. Der Systemintegrator muss Anhalteweg und Anhaltezeit in der Risikobeurteilung berücksichtigen (siehe Abschnitt 4 dieses Kapitels).
+
+- Systemintegratoren und Bediener müssen wissen, dass eine Sicherheitsüberwachung die Bewegung der Gelenke sowie des Roboters/TCP begrenzt, und den Bewegungsbereich des Roboters entsprechend wählen. Der TCP ist die Position, die sich ergibt, wenn zum Mittelpunkt des Roboterarmendes der Offset addiert wird.
+
+WARNUNG
+
+- Der Systemintegrator muss vor dem Einschalten des Roboters eine Risikobeurteilung durchführen. Wird der Roboter anders als in der Risikobeurteilung festgelegt oder mit anderen Parametern verwendet, können nicht ausreichend verringerte Risiken entstehen.
+
+- Beim Anschluss zusätzlicher Sicherheitsgeräte muss die Stromversorgung des Roboters und der Steuerbox abgeschaltet sein.
+
+- Bei der Installation eines zusätzlichen Sicherheitsgeräts muss durch geeignete Maßnahmen sichergestellt werden, dass bei der Verwendung keine mechanischen Probleme auftreten.
+      Ein Lichtvorhang muss zum Beispiel fest am Boden oder an einer Vorrichtung befestigt sein und darf sich während des Roboterbetriebs weder bewegen noch vibrieren.
+
+- Alle Schnittstellen der Sicherheitsfunktionen sind auf 24V ausgelegt. Seien Sie beim Anschluss von Geräten mit anderer Spannung vorsichtig, da dies zu Geräteschäden und Bränden führen kann.
+
+- Signale von Geräten am Werkzeugflansch gehören nicht zur Sicherheitsfunktion. Schließen Sie keine Sicherheitsgeräte an das Kabel des Werkzeugflansches an.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/stop_category
+3.2 Stoppkategorie
+
+# Stoppkategorie
+
+Die Sicherheitsfunktion kann den Roboter in den drei Stoppkategorien nach IEC 60204-1 anhalten.
+
+| Stopp- / kategorie | Beschreibung |
+| 0 / [STO] | Der Roboter wird sofort stromlos geschaltet und angehalten. / * Die Gelenkbremsen können verschleißen, was die Lebensdauer des Roboters verkürzen kann. / Verwenden Sie diese Kategorie nur, wenn es unvermeidbar ist. / ** Da die Stromversorgung des Roboters abgeschaltet wird, muss er nach Beseitigung der Gefahr vor der erneuten Verwendung neu gestartet werden. |
+| 1 / [SS1] | Alle Gelenke des Roboters werden maximal verzögert und angehalten, danach wird die Stromversorgung abgeschaltet. / * Da die Stromversorgung des Roboters abgeschaltet wird, muss er nach Beseitigung der Gefahr vor der erneuten Verwendung neu gestartet werden. |
+| 2 / [SS2] | Alle Gelenke des Roboters werden maximal verzögert und angehalten, danach geht der Roboter in den Zustand SOS über. / * SOS: Hält die aktuelle Position bei eingeschaltetem und aktiviertem Roboter / und löst Stoppkategorie 0 aus, wenn eine Positionsänderung erkannt wird. / ** Da die Stromversorgung nicht abgeschaltet wird, kann der Roboter nach Beseitigung der Gefahr sofort wieder verwendet werden. |
+
+VORSICHT
+
+- Gemäß ISO10218-1 5.5.2 und 5.5.3 muss für Not-Halt und Schutzhalt eine geeignete Stoppkategorie gewählt werden.
+
+- Für den Not-Halt muss Stoppkategorie 0 oder 1 gewählt werden.
+
+- Nach einem Not-Halt ist eine Aktivierung erforderlich.
+
+- Für den Schutzhalt muss mindestens eine der Stoppkategorien 0 und 1 gewählt werden.
+
+- Für zusätzliche Schutzhalte kann Stoppkategorie 2 verwendet werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/functional_safety
+3.3 Funktionale Sicherheit
+
+# Funktionale Sicherheit
+
+Der Hersteller empfiehlt, dass der Installationsort die folgenden Bedingungen erfüllt. Die Sicherheitsfunktionen der kollaborativen RB-Serie dienen dazu, das in der Risikobeurteilung ermittelte Risiko des Robotersystems zu verringern.
+
+Die Parameter der Sicherheitsfunktionen sind werkseitig eingestellt. Einige davon kann der Systemintegrator entsprechend der Risikobeurteilung ändern. Positions- und Geschwindigkeitswerte beziehen sich auf die Basis des Roboters.
+
+Die Sicherheitsfunktionen der RB-Serie haben die folgenden Kennwerte.
+
+|  | Sicherheitsfunktion | PL und Kategorie |
+| Sicherheitsfunktionen zum Stillsetzen | SF.1 STO (Safe Torque Off) | PL d, Kategorie 3 |
+| SF.2 SS1 (Safe Stop 1) | PL d, Kategorie 3 |
+| SF.3 SS2 (Safe Stop 2) | PL d, Kategorie 3 |
+| Sicherheitsfunktionen zur Überwachung | SF.4 SOS (Safe Operating Stop) | PL d, Kategorie 3 |
+| SF.5 SLP (Safely-Limited Position) | PL d, Kategorie 3 |
+| SF.6 SLS (Safely-Limited Speed) | PL d, Kategorie 3 |
+| SF.7 SLA (Safely-Limited Acceleration) | PL d, Kategorie 3 |
+| SF.8 SLI (Safely-Limited Increment) | PL d, Kategorie 3 |
+| SF.9 SLT (Safely-Limited Torque) | PL d, Kategorie 3 |
+| SF.10 RPL (Robot Position Limit) | PL d, Kategorie 3 |
+| SF.11 TSL (TCP Speed Limit) | PL d, Kategorie 3 |
+| SF.12 CBPL (Control Box Power Limit) | PL d, Kategorie 3 |
+| Not-Halt | SF.13 EMS1 (Emergency Stop1) | PL d, Kategorie 3 |
+| SF.14 EMS2 (Emergency Stop2) | PL d, Kategorie 3 |
+| Schutzhalt | SF.15 PRS (Protective Stop) | PL d, Kategorie 3 |
+| SF.16 HSS (Hard Safeguard Stop) | PL d, Kategorie 3 |
+| SF.17 SSS (Soft Safeguard Stop) | PL d, Kategorie 3 |
+
+- **STO(Safe Torque Off)**: Diese Funktion verhindert, dass dem Motor krafterzeugende Energie zugeführt wird. Der Motor erhält keine Energie, die eine Drehung verursachen kann. Diese Sicherheitsteilfunktion entspricht einem ungesteuerten Stillsetzen nach Stoppkategorie 0 der IEC 60204-1.
+- **SS1(Safe Stop 1)**: Diese Funktion ist auf eine der folgenden Arten festgelegt:
+
+a) SS1-d (Safe Stop 1, verzögerungsgesteuert) leitet die Motorverzögerung ein, steuert sie innerhalb gewählter Grenzen, um den Motor stillzusetzen, und führt die STO-Funktion aus, wenn die Motordrehzahl unter einem festgelegten Grenzwert liegt; oder b) SS1-r (Safe Stop 1, rampenüberwacht) leitet die Motorverzögerung ein, überwacht sie innerhalb gewählter Grenzen, um den Motor stillzusetzen, und führt die STO-Funktion aus, wenn die Motordrehzahl unter einem festgelegten Grenzwert liegt; oder c) SS1-t (Safe Stop 1, zeitgesteuert) leitet die Motorverzögerung ein und führt die STO-Funktion nach einer anwendungsspezifischen Verzögerungszeit aus. Diese Sicherheitsteilfunktion entspricht einem gesteuerten Stillsetzen nach Stoppkategorie 1 der IEC 60204-1. Von diesen drei Arten verwendet unser System SS1-t.
+- **SS2(Safe Stop 2)**: Diese Funktion ist auf eine der folgenden Arten festgelegt: a) SS2-d (Safe Stop 2, verzögerungsgesteuert) leitet die Motorverzögerung ein, steuert sie innerhalb gewählter Grenzen, um den Motor stillzusetzen, und führt die Funktion „sicherer Betriebshalt“ aus, wenn die Motordrehzahl unter einem festgelegten Grenzwert liegt; oder b) SS2-r (Safe Stop 2, rampenüberwacht) leitet die Motorverzögerung ein, überwacht sie innerhalb gewählter Grenzen, um den Motor stillzusetzen, und führt die Funktion „sicherer Betriebshalt“ aus, wenn die Motordrehzahl unter einem festgelegten Grenzwert liegt; oder c) SS2-t (Safe Stop 2, zeitgesteuert) leitet die Motorverzögerung ein und führt die Funktion „sicherer Betriebshalt“ nach einer anwendungsspezifischen Verzögerungszeit aus. Diese Sicherheitsteilfunktion SS2 entspricht einem gesteuerten Stillsetzen nach Stoppkategorie 2 der IEC 60204-1. Von diesen drei Arten verwendet unser System SS2-t.
+- **SOS(Safe Operating Stop)**: Diese Funktion verhindert, dass der Motor um mehr als einen festgelegten Betrag von der Halteposition abweicht. Das PDS (SR) versorgt den Motor mit Energie, damit er äußeren Kräften standhalten kann. Diese Beschreibung des Betriebshalts beruht auf der Umsetzung durch ein PDS (SR) ohne externe (zum Beispiel mechanische) Bremsen.
+- **SLP(Safely-Limited Position)**: Diese Funktion verhindert, dass die Motorwelle (bzw. der Läufer bei einem Linearmotor) die festgelegten Positionsgrenzen überschreitet.
+- **SLS(Safely-Limited Speed)**: Diese Funktion verhindert, dass der Motor die festgelegte Drehzahlgrenze überschreitet.
+- **SLA(Safely-Limited Acceleration)**: Diese Funktion verhindert, dass der Motor die festgelegte Beschleunigungs- und/oder Verzögerungsgrenze überschreitet.
+- **SLI(Safely-Limited Increment)**: Diese Funktion verhindert, dass die Motorwelle die festgelegte Grenze des Positionsinkrements innerhalb der festgelegten Zeit überschreitet.
+- **SLT(Safely-Limited Torque)**: Diese Funktion verhindert, dass der Motor die festgelegte Drehmomentgrenze (bzw. Kraftgrenze bei einem Linearmotor) überschreitet.
+- **RPL(Robot Position Limit)**: Diese Funktion verhindert, dass der TCP (Tool Center Point) oder der Körper des Roboterarms den festgelegten räumlichen Bereich überschreitet.
+- **TSL(TCP Speed Limit)**: Diese Funktion verhindert, dass die TCP-Geschwindigkeit des Roboterarms die festgelegte Geschwindigkeit überschreitet.
+- **CBPL(Control Box Power Limit)**: Diese Funktion verhindert, dass die Leistungsaufnahme der Steuerbox den festgelegten Grenzwert überschreitet.
+- **EMS1(Emergency Stop1)**: Diese Funktion löst die Stoppart aus, wenn der Not-Halt-Schalter des Teach-Pendants betätigt wird. Die Stoppart ist SF.2.
+- **EMS2(Emergency Stop2)**: Diese Funktion löst die Stoppart aus, wenn die speziellen E/A-Anschlüsse der Steuerbox aktiviert werden. An diese Anschlüsse können Benutzer eigene Schalter anschließen. Die Stoppart ist SF.2.
+- **PRS(Protective Stop)**: Diese Funktion löst die Stoppart aus, wenn die speziellen E/A-Anschlüsse der Steuerbox aktiviert werden. An diese Anschlüsse können Benutzer eigene Schutzeinrichtungen anschließen. Die Stoppart ist SF.2.
+- **HSS(Hard Safeguard Stop)**: Diese Funktion löst die Stoppart aus, wenn die speziellen E/A-Anschlüsse der Steuerbox aktiviert werden. An diese Anschlüsse können Benutzer eigene Schutzeinrichtungen anschließen. Die Stoppart ist SF.1.
+- **SSS(Soft Safeguard Stop)**: Diese Funktion löst die Stoppart aus, wenn die speziellen E/A-Anschlüsse der Steuerbox aktiviert werden. An diese Anschlüsse können Benutzer eigene Schutzeinrichtungen anschließen. Die Stoppart ist SF.3.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/safety_device_mounting_location
+3.4 Anschlussstelle für Sicherheitsgeräte
+
+# Anschlussstelle für Sicherheitsgeräte
+
+Zusätzlich zum serienmäßigen Not-Halt-Schalter kann die RB-Serie mit weiteren Sicherheitsgeräten ausgestattet werden, die der Systemintegrator aufgrund der Risikobeurteilung benötigt.
+
+Die Klemmen für Sicherheitskontakte bestehen aus 16 Anschlüssen. Es handelt sich um redundante, ausschließlich für Kontakte bestimmte Eingangsklemmen.
+
+[Abbildung]
+
+An die zusätzlichen Anschlüsse können 4 Geräte angeschlossen werden. Der Roboter wird mit einer Standardkonfiguration geliefert, die den Betrieb ohne zusätzliche Sicherheitseinrichtungen ermöglicht.
+
+Wenn kein externes Sicherheitsgerät angeschlossen wird, schließen Sie die Standard-Kontakteingänge wie unten gezeigt an.
+
+[Abbildung]
+
+Die technischen Daten der Anschlüsse für Sicherheitsgeräte lauten wie folgt.
+
+- **EMO**
+
+Dieser Anschluss wird verwendet, wenn laut Risikobeurteilung ein zusätzlicher Not-Halt-Schalter erforderlich ist.
+
+Der Not-Halt-Schalter muss der Norm IEC 60947-5-5 entsprechen.
+
+Ein über EMO ausgelöster Not-Halt ist der Stoppkategorie 1 zugeordnet.
+
+- **PRS**
+
+An diesen Anschluss werden eine oder mehrere laut Risikobeurteilung erforderliche Schutzhalteinrichtungen angeschlossen.
+
+Schutzhalteinrichtungen müssen gemäß Abschnitt 5.3.8.3 der ISO 10218-2 verwendet werden.
+
+Ein über PRS ausgelöster Schutzhalt ist der Stoppkategorie 1 zugeordnet.
+
+- **HSS**
+
+An diesen Anschluss werden eine oder mehrere laut Risikobeurteilung erforderliche Schutzhalteinrichtungen angeschlossen.
+
+Schutzhalteinrichtungen müssen gemäß Abschnitt 5.3.8.3 der ISO 10218-2 verwendet werden.
+
+Ein über HSS ausgelöster Schutzhalt ist der Stoppkategorie 0 zugeordnet.
+
+- **SSS**
+
+An diesen Anschluss werden eine oder mehrere laut Risikobeurteilung erforderliche Schutzhalteinrichtungen angeschlossen.
+
+Schutzhalteinrichtungen müssen gemäß Abschnitt 5.3.8.3 der ISO 10218-2 verwendet werden.
+
+Ein über SSS ausgelöster Schutzhalt ist der Stoppkategorie 2 zugeordnet.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/emc_stop_switch
+3.5 Not-Halt-Schalter
+
+# Not-Halt-Schalter
+
+Bei den kollaborativen Robotern der RB-Serie kann der Bediener den Roboter im Notfall mit dem Not-Halt-Schalter anhalten.
+
+Drücken Sie im Notfall den Not-Halt-Schalter, um den Roboter sofort anzuhalten.
+
+Durch Drücken des Not-Halt-Schalters werden die Befehle der Steuerbox gestoppt und alle Bewegungen beendet.
+
+[Abbildung]
+
+VORSICHT
+
+- Der Not-Halt-Schalter ist der Stoppkategorie 1 zugeordnet.
+
+- Sie heben den Not-Halt auf, indem Sie den Not-Halt-Schalter im Uhrzeigersinn drehen.
+
+- Wenn Sie einen zusätzlichen Not-Halt-Schalter benötigen, können Sie ihn an die Steuerbox anschließen.
+
+- Der Not-Halt darf nicht als Maßnahme zur Risikominderung verwendet werden, sondern nur als ergänzende Schutzeinrichtung.
+
+## 1. Not-Halt aufheben
+
+Drehen Sie den Not-Halt-Schalter im Uhrzeigersinn, um den Not-Halt aufzuheben, und aktivieren Sie den Roboter erneut.
+
+[Abbildung]
+
+## 2. LED-Status des Handbediengeräts
+
+1.	**Wenn von L1, L2 und L3  nur L1 grün leuchtet,**
+
+befindet sich das System im Modus Real Robot.
+
+2.	**Wenn von L1, L2 und L3  nur L2 grün leuchtet,**
+
+wird ein Programm im Modus Simulation ausgeführt.
+
+3.	**Wenn von L1, L2 und L3  L1 und L2 grün leuchten,**
+
+wird ein Programm im Modus Real Robot ausgeführt.
+
+4.	**Wenn von L1, L2 und L3  nur L3 rot leuchtet,**
+
+ist der Startvorgang der Steuerbox noch nicht abgeschlossen.
+
+5.	**Wenn von L1, L2 und L3  L1 und L2 grün und  L3 rot leuchten,** wurde eine Kollision erkannt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/operation_mode
+3.6 Betriebsart
+
+# Betriebsart
+
+Die kollaborativen Roboter der RB-Serie haben die folgenden Betriebsarten.
+
+Der Wechsel in den Automatikmodus muss durch ein Passwort geschützt sein.
+
+[Abbildung]
+
+[Abbildung]
+
+VORSICHT
+
+- Bei Auslieferung ist kein Passwort für den Automatikmodus eingestellt. Richten Sie ein Passwort ein, damit niemand sonst darauf zugreifen kann.
+
+- Vor dem Wechsel in den Automatikmodus muss der Benutzer Gefahrensituationen beseitigen und den Zustand des Not-Halt-Schalters und der Schutzhalteinrichtung prüfen.
+
+- Der Benutzer muss in jedem Fall den Installationszustand des Roboters genau kennen und die Einstellungen abschließen, bevor er den Roboter betreibt.
+
+- **Initialisierungsmodus (Set-up)**
+
+Vor der Bewegung des Roboters können Peripheriegeräte und Roboterzustand eingestellt werden.
+
+Hier werden allgemeine Einstellungen für die Roboterbewegung wie Arbeitsraum, TCP-Offset und Traglast vorgenommen.
+
+Der Motor wird dabei nicht mit Strom versorgt. Erst durch die Aktivierung erhält der Motor Strom.
+
+- **Automatikmodus (Play)**
+
+Der Roboter führt ohne Eingreifen des Benutzers nur vordefinierte Aufgaben aus. Der Motor wird dabei mit Strom versorgt.
+
+Die programmierte Roboterbewegung kann mit der Simulationsfunktion überprüft werden. Danach kann der Roboter mit dem geprüften Programm im Echtbetrieb gefahren werden.
+
+Dabei führt der Roboter die voreingestellten Sicherheitsfunktionen aus. Der Benutzer kann den Status von Roboter und Peripheriegeräten im Fenster Play überwachen.
+
+- **Manueller Modus (Make)**
+
+Der Roboter wird durch direkte Eingriffe des Benutzers bedient. Der Motor wird dabei mit Strom versorgt.
+
+In diesem Modus sind Handführung, das Erstellen und Ändern von Programmen sowie die manuelle Bedienung von Peripheriegeräten möglich. Der Roboter bewegt sich nur, solange der Benutzer ihn auf dem Tablet über den Sicherheitsschieberegler bedient.
+
+Sobald Sie den Sicherheitsschieberegler loslassen, hält der Roboter sofort an.
+
+VORSICHT
+
+- Im manuellen Betrieb muss die Funktion Sicherheitsschieberegler eingestellt sein.
+
+- Bei Auslieferung ist die Funktion Sicherheitsschieberegler deaktiviert.
+
+- Wird eine 3-Stufen-Zustimmeinrichtung verwendet, muss sie gemäß Abschnitt 5.8.3 der ISO 10218-1 verwendet werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/operating_environment
+3.7 Betriebsumgebung
+
+# Betriebsumgebung
+
+Um den Roboter dauerhaft in einem sicheren Zustand zu halten, muss er in der folgenden Umgebung verwendet werden.
+
+| Maximal zulässige Betriebstemperatur | 50˚C |
+| Maximal zulässige Lagertemperatur | 60˚C |
+| Minimal zulässige Betriebstemperatur | 0˚C |
+| Minimal zulässige Lagertemperatur | -5˚C |
+| Maximal zulässige Luftfeuchtigkeit | 80% |
+| Minimal zulässige Luftfeuchtigkeit | 20% |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/maintenance
+3.8 Wartung der Sicherheitsfunktionen
+
+# Wartung der Sicherheitsfunktionen
+
+Um den Roboter dauerhaft in einem sicheren Zustand zu halten, müssen die Sicherheitsfunktionen laufend geprüft werden.
+
+Die für die Sicherheitsprüfung verantwortliche Person muss die folgenden Punkte regelmäßig prüfen.
+
+Wenn Sie bei der Prüfung ein Problem feststellen, das Sie nicht selbst lösen können, wenden Sie sich an den Hersteller.
+
+| Prüfgegenstand | Prüfpunkte | Intervall |
+| Pendant | Sicherheitsfunktion | Prüfen, ob der Not-Halt-Schalter / am Pendant ordnungsgemäß funktioniert. | 1 Monat |
+| Kabel | Zustand des Verbindungskabels zwischen / Pendant und Steuerbox prüfen. | 1 Monat |
+| Steuerbox | Schnittstelle | Prüfen, ob der Anschluss EMO, an den das Sicherheits- / gerät angeschlossen ist, ordnungsgemäß funktioniert. | 1 Monat |
+| Prüfen, ob der Anschluss PRS, an den das Sicherheits- / gerät angeschlossen ist, ordnungsgemäß funktioniert. | 1 Monat |
+| Prüfen, ob der Anschluss HSS, an den das Sicherheits- / gerät angeschlossen ist, ordnungsgemäß funktioniert. | 1 Monat |
+| Prüfen, ob der Anschluss SSS, an den das Sicherheits- / gerät angeschlossen ist, ordnungsgemäß funktioniert. | 1 Monat |
+| Stromversorgung | Prüfen, ob die 24V-Spannung für das / Sicherheitsgerät normal ausgegeben wird. | 1 Monat |
+| Prüfen, ob die 24V-Sicherung richtig eingesetzt ist. | 1 Monat |
+| Kabel | Zustand des Verbindungskabels zwischen / Sicherheitsgerät und Steuerbox prüfen. | 1 Monat |
+
+- Technische Daten der Sicherheitsplatine
+
+In der Steuerbox ist eine Sicherheitsplatine für den Betrieb der RB-Serie eingebaut.
+
+Die LEDs zeigen den Betriebszustand der Platine wie folgt an.
+
+[Abbildung]
+
+An die Platine sind die folgenden Steckverbinder angeschlossen.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/applied_standards
+3.9 Angewandte Normen
+
+# Angewandte Normen
+
+| Norm | Titel |
+| IEC 61508-1:2010 | Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 1: Allgemeine Anforderungen |
+| IEC 61508-2:2010 | Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 2: Anforderungen an sicherheitsbezogene elektrische/elektronische/programmierbare elektronische Systeme |
+| IEC 61508-3:2010 | Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 3: Anforderungen an Software |
+| IEC 61508-4:2010 | Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 4: Begriffe und Abkürzungen |
+| IEC 61508-5:2010 | Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 5: Beispiele zur Ermittlung der Stufe der Sicherheitsintegrität (safety integrity level) |
+| IEC 61508-6:2010 | Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 6: Anwendungsrichtlinie für IEC 61508-2 und IEC 61508-3 |
+| IEC 61508-7:2010 | Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 7: Überblick über Verfahren und Maßnahmen |
+| IEC 60204-1:2016 | Sicherheit von Maschinen – Elektrische Ausrüstung von Maschinen – Teil 1: Allgemeine Anforderungen |
+| IEC 61000-6-1: 2016 | Elektromagnetische Verträglichkeit (EMV) – Teil 6-1: Fachgrundnormen – Störfestigkeit für Wohnbereich, Geschäfts- und Gewerbebereiche sowie Kleinbetriebe |
+| IEC 61000-6-2: 2016 | Elektromagnetische Verträglichkeit (EMV) – Teil 6-2: Fachgrundnormen – Störfestigkeit für Industriebereiche |
+| IEC 61000-6-7: 2014 | Elektromagnetische Verträglichkeit (EMV) – Teil 6-7: Fachgrundnormen – Störfestigkeitsanforderungen an Geräte und Einrichtungen, die zur Durchführung von Funktionen in sicherheitsbezogenen Systemen (funktionale Sicherheit) an industriellen Standorten vorgesehen sind |
+| IEC 61326-3-1: 2017 | Elektrische Mess-, Steuer-, Regel- und Laborgeräte – EMV-Anforderungen – Teil 3-1: Störfestigkeitsanforderungen für sicherheitsbezogene Systeme und für Geräte, die für sicherheitsbezogene Funktionen vorgesehen sind (funktionale Sicherheit) – Allgemeine industrielle Anwendungen |
+| IEC 61800-5-1: 2007 | Elektrische Leistungsantriebssysteme mit einstellbarer Drehzahl – Teil 5-1: Anforderungen an die Sicherheit – Elektrische, thermische und energetische Anforderungen |
+| IEC 61800-5-2: 2016 | Elektrische Leistungsantriebssysteme mit einstellbarer Drehzahl – Teil 5-2: Anforderungen an die Sicherheit – Funktionale Sicherheit |
+| IEC 62061:2005 | Sicherheit von Maschinen – Funktionale Sicherheit sicherheitsbezogener elektrischer, elektronischer und programmierbarer elektronischer Steuerungssysteme |
+| ISO/TS 15066: 2016 | Roboter und Robotikgeräte — Kollaborierende Roboter |
+| ISO 10218-1: 2011 | Roboter und Robotikgeräte — Sicherheitsanforderungen für Industrieroboter — Teil 1: Roboter |
+| ISO 10218-2: 2011 | Roboter und Robotikgeräte — Sicherheitsanforderungen für Industrieroboter — Teil 2: Robotersysteme und Integration |
+| ISO 12100:2010 | Sicherheit von Maschinen — Allgemeine Gestaltungsleitsätze — Risikobeurteilung und Risikominderung |
+| ISO 13849-1: 2015 | Sicherheit von Maschinen — Sicherheitsbezogene Teile von Steuerungen — Teil 1: Allgemeine Gestaltungsleitsätze |
+| ISO 13849-2: 2012 | Sicherheit von Maschinen — Sicherheitsbezogene Teile von Steuerungen — Teil 2: Validierung |

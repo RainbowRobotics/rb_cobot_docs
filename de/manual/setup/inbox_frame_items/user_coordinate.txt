@@ -1,0 +1,93 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/inbox_frame_items/user_coordinate
+
+# User Coordinate (Benutzerkoordinatensystem)
+
+In diesem Abschnitt stellen Sie ein benutzerdefiniertes Koordinatensystem (User-Coordinate) ein.
+
+[Abbildung]
+
+1. Zeigt die Informationen des aktuellen benutzerdefinierten Koordinatensystems an. Die Angaben beziehen sich auf das Basiskoordinatensystem des Herstellers.
+2. Das Benutzerkoordinatensystem kann auf zwei Arten eingestellt werden.
+## 1. Einzelheiten
+
+### 1.1 Method 1
+
+Ändern Sie die Einstellungen des benutzerdefinierten Koordinatensystems. Insgesamt können 3 Benutzerkoordinatensysteme eingestellt werden.
+
+Ursprung der Koordinaten ist jeweils das Referenzkoordinatensystem der Roboterarmbasis.
+
+Stellen Sie das Koordinatensystem mit 3 Punkten ein.
+
+- Punkt 1 (P1) ist der Ursprung des Benutzerkoordinatensystems.
+
+- Punkt 2 (P2) ist ein beliebiger Punkt auf der X-Achse des Benutzerkoordinatensystems. P2 sollte möglichst weit von P1 entfernt sein.
+
+- Punkt 3 (P3) ist ein beliebiger Punkt auf der XY-Ebene des Benutzerkoordinatensystems. Punkt 3 bestimmt die Richtung der Z-Achse.
+
+### 1.2 Method 2
+
+Mit dieser Funktion geben Sie die Werte eines Benutzerkoordinatensystems direkt ein.
+
+Sie können also die gewünschten Werte direkt angeben, ohne das Benutzerkoordinatensystem zu teachen.
+
+### 1.3 Was ist ein Benutzerkoordinatensystem?
+
+[Abbildung: Bildschirm zum Bewegen des TCP bezogen auf das Benutzerkoordinatensystem in User jog]
+
+Die TCP-Position kann bezogen auf ein benutzerdefiniertes Koordinatensystem (User Coordinate) bewegt werden.
+
+Das Benutzerkoordinatensystem kann an die eigenen Einstellungen angepasst werden.
+
+Standardmäßig entspricht das Benutzerkoordinatensystem dem Basiskoordinatensystem des Roboters.
+
+[Abbildung: Bildschirm Coordinate in Setup]
+
+- Das Benutzerkoordinatensystem kann über das Menü Coordinate auf dem Bildschirm Setup oder mit der Funktion Setting auf dem Bildschirm Make eingestellt werden.
+- Es können bis zu drei Benutzerkoordinatensysteme eingestellt und verwendet werden.
+
+### 1.4 Im Setup einstellen
+
+**Set up - Coordinate**
+
+[Abbildung: Bildschirm Coordinate: ① aktuelle Einstellungen und ② Einstellungen ändern]
+
+- **①**: Zeigt die aktuell eingestellten Benutzerkoordinatensysteme.
+
+Diese Koordinaten beziehen sich auf das Basiskoordinatensystem des Herstellers.
+- **②**: Stellt ein Benutzerkoordinatensystem ein.
+
+Ein Benutzerkoordinatensystem kann mit dem Drei-Punkt-Verfahren (Method 1) oder über Position und Orientierung (Method 2) definiert werden.
+
+### 1.5 In einem Programm einstellen
+
+**Make – Setting – User Coordinate**
+
+[Abbildung: Fenster User Coordinate in Setting]
+
+Liegen die drei Punkte nah beieinander, summieren sich Fehler und das Benutzerkoordinatensystem wird nicht genau eingestellt.
+
+Für ein genaues Benutzerkoordinatensystem empfehlen wir, die drei Punkte möglichst weit voneinander entfernt zu wählen.
+
+Speichern Sie jeden Punkt mit der Schaltfläche 'Get'.
+
+[Abbildung: Vergleich von nah beieinander und weit auseinander liegenden Punkten]
+
+[Abbildung: Fenster Point mit dem Typ User Coordinate]
+
+Option User Coordinate von Point
+
+Drücken Sie die Schaltfläche Get, um die aktuelle Pose und Position des Roboters bezogen auf das gewählte Koordinatensystem zu übernehmen.
+
+Wählen Sie in diesem Auswahlfeld das als Referenz zu verwendende Benutzerkoordinatensystem.
+
+Die Option User Coordinate ähnelt Variable, ermöglicht aber das Festlegen von Zielpunkten bezogen auf ein vorab definiertes Benutzerkoordinatensystem. Auch Variablen können eingegeben werden.
+
+Beispiel 1015
+
+## 2. Schritt für Schritt: Bewegungen bezogen auf ein Benutzerkoordinatensystem
+
+Speichern Sie Punkte bezogen auf das oben eingestellte Benutzerkoordinatensystem, führen Sie das Programm aus und beobachten Sie, wie sich der Roboter bewegt.
+
+[Abbildung: Beispielvideo]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_coordinate).

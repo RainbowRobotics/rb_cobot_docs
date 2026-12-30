@@ -1,0 +1,89 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/dh_parameters_items/denavit_hartenberg_dh_parameters
+
+# Parámetros Denavit-Hartenberg (DH)
+
+## 1. Parámetros D-H estándar
+
+[Figura]
+
+- Rotación 𝜃𝑖 alrededor del eje 𝑧𝑖−1
+- Traslación 𝑑𝑖 a lo largo del eje 𝑧𝑖−1
+- Traslación 𝑎𝑖 a lo largo del eje 𝑥𝑖−1
+- Rotación 𝛼𝑖 alrededor del eje 𝑥𝑖−1
+
+     [Figura]
+
+|  | d1 | d2 | d3 | d4 | d5 | d6 | a1 | a2 |
+| RB5-850 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 425.0 | 392.0 |
+| RB3-1200 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 566.9 | 522.4 |
+| RB10-1300 | 197.0 | 187.5 | 148.4 | 117.15 | 117.15 | 115.3 | 612.7 | 570.15 |
+
+     [Figura]
+
+| Standard(Spong) |
+| eslabón i | θi | di | ai | αi |
+| L1 | θ1 | d1 | 0 | -90 |
+| L2 | θ2 - 90 | -d2 | 0 | 0 |
+| L3 | 0 | 0 | a1 | 0 |
+| L4 | θ3 | d3 | 0 | 0 |
+| L5 | 0 | 0 | a2 | 0 |
+| L6 | θ4 + 90 | -d4 | 0 | 0 |
+| L7 | 0 | 0 | 0 | 90 |
+| L8 | θ5 | d5 | 0 | -90 |
+| L9 | θ6 | -d6 | 0 | 90 |
+
+## 2. Parámetros D-H modificados
+
+[Figura]
+
+- Rotación 𝛼𝑖−1 alrededor del eje 𝑥𝑖−1
+- Traslación 𝑎𝑖−1 a lo largo del eje 𝑥𝑖−1
+- Rotación 𝜃𝑖 alrededor del eje 𝑧𝑖
+- Traslación 𝑑𝑖 a lo largo del eje 𝑧𝑖
+
+     [Figura]
+
+|  | d1 | d2 | d3 | d4 | d5 | d6 | a1 | a2 |
+| RB5-850 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 425.0 | 392.0 |
+| RB3-1200 | 169.2 | 148.4 | 148.4 | 110.7 | 110.7 | 96.7 | 566.9 | 522.4 |
+| RB10-1300 | 197.0 | 187.5 | 148.4 | 117.15 | 117.15 | 115.3 | 612.7 | 570.15 |
+
+     [Figura]
+
+| Modified(Craig) |
+| eslabón i | θi | di | a(i-1) | α(i-1) |
+| L1 | θ1 | d1 | 0 | 0 |
+| L2 | 0 | 0 | 0 | -90 |
+| L3 | θ2 - 90 | -d2 | 0 | 0 |
+| L4 | 0 | 0 | a1 | 0 |
+| L5 | θ3 | d3 | 0 | 0 |
+| L6 | 0 | 0 | a2 | 0 |
+| L7 | θ4 + 90 | -d4 | 0 | 0 |
+| L8 | θ5 | d5 | 0 | 90 |
+| L9 | θ6 | -d6 | 0 | -90 |
+| L10 | 0 | 0 | 0 | 90 |
+
+## 3. Parámetros D-H estándar para el tipo S-pipe
+
+[Figura]
+
+- Rotación 𝜃𝑖 alrededor del eje 𝑧𝑖−1
+- Traslación 𝑑𝑖 a lo largo del eje 𝑧𝑖−1
+- Traslación 𝑎𝑖 a lo largo del eje 𝑥𝑖−1
+- Rotación 𝛼𝑖 alrededor del eje 𝑥𝑖−1
+
+[Figura]
+
+     [Figura]
+
+| Standard(Spong) |
+| eslabón i | θi | di | ai | αi |
+| L1 | θ1 | d1 | 0 | -90 |
+| L2 | θ2 - 90 | -d2 | 0 | 0 |
+| L3 | 0 | 0 | a1 | 0 |
+| L4 | θ3 + 90 | d3 | 0 | 0 |
+| L5 | 0 | 0 | 0 | 90 |
+| L6 | θ4 | d4 | 0 | -90 |
+| L7 | 0 | -d5 | 0 | 0 |
+| L8 | θ5 | d6 | 0 | 90 |
+| L9 | θ6 | d7 | 0 | 0 |

@@ -1,0 +1,75 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors
+
+# Fehler der Gelenkregler
+
+Der Roboter hält automatisch an, wenn in einem Gelenkregler einer der folgenden Fehler auftritt:
+
+| BIG-Fehler | Die Differenz zwischen Sollwert und Encoderwert überschreitet den werkseitig festgelegten Grenzwert. |
+| JAM-Fehler | Der Encoderwert ändert sich nicht, obwohl ein Strom über dem werkseitig festgelegten Grenzwert zugeführt wird. |
+| CUR-Fehler | Der Strom überschreitet den maximalen Grenzwert. |
+| Temperaturfehler | Die Temperatur überschreitet den maximalen Grenzwert. |
+| Modusfehler | Die Softwareversion der Hauptsteuerung weicht von der Version im Gelenkregler ab. |
+
+## 1. Einzelheiten
+
+### 1.1 Funktion Notbewegung (Emergency Move)
+
+Wenn der Roboter an einem Hindernis festsitzt oder sich wegen eines Fehlers nicht normal bewegen kann, löst diese Funktion die Bremsen kurzzeitig zwangsweise, sodass Sie den Roboter von Hand bewegen können.
+
+Je nach Umgebung und den zu bewegenden Gelenken stehen die folgenden 3 Methoden der Notbewegung zur Verfügung.
+
+- **Notbewegung der unteren Gelenke**: Löst die Bremsen der unteren 3 Gelenke, sodass Sie sie von Hand bewegen können
+- **Notbewegung der oberen Gelenke**: Löst die Bremsen der oberen 3 Gelenke, sodass Sie sie von Hand bewegen können
+- **Notfall-Handführung**: Nutzt im Notfall die Funktion Direct Teaching, um den Roboter von Hand zu bewegen
+
+### 1.2 Auswahlhilfe für die Notbewegung
+
+| Typ | Funktion | Empfohlene Situation |
+|---|---|---|
+| Untere 3 Gelenke | Löst die Bremsen der Gelenke 0~2 | Wenn die unteren Gelenke bewegt werden müssen |
+| Obere 3 Gelenke | Löst die Bremsen der Gelenke 3~5 | Wenn die oberen Gelenke bewegt werden müssen |
+| Notfall-Handführung | Löst die Bremsen aller Gelenke | Wenn alle Gelenke bewegt werden müssen |
+
+Beispiel 3019
+
+## 2. Schritt für Schritt: Festsitzenden Roboter mit Emergency Move befreien
+
+So lösen Sie die Bremsen und bewegen den Roboter von Hand, wenn er sich wegen eines Fehlers nicht bewegen kann.
+
+Einstellungspfad:  [Abbildung: Connect]  →  [Abbildung: Settings]  → Methode 1~3 auswählen
+
+### 2.1 Steuerboxen verbinden
+
+Öffnen Sie mit dem  [Abbildung: Connect]  Symbol (Connect) das Fenster für die Roboterverbindung.
+
+[Abbildung: Symbol Connect oben auf dem Bildschirm]
+
+Klicken Sie auf die Schaltfläche Connect, um Steuerbox und RB UI zu verbinden.
+
+[Abbildung: Schaltfläche Connect im Fenster für die Roboterverbindung]
+
+Prüfen Sie, ob das erste Feld [Network connected] grün leuchtet.
+
+[Abbildung: Grün leuchtendes Feld Network connected]
+
+### 2.2 Bremsen lösen und Roboter bewegen
+
+Klicken Sie auf  [Abbildung: Settings]  (Symbol rechts neben dem Roboterstatus), um das Fenster für die Notbewegung zu öffnen.
+
+[Abbildung: Einstellungssymbol rechts neben dem Roboterstatus]
+
+Wählen Sie unter [Method 1~3] die für Ihre Umgebung geeignete Methode.
+
+[Abbildung: Methoden 1~3 im Fenster für die Notbewegung]
+
+Drücken Sie im Warnfenster OK, um die Bremsen zwangsweise zu lösen.
+
+[Abbildung: Schaltfläche OK im Warnfenster, das auf das Lösen der Bremsen hinweist]
+
+### 2.3 Roboterarm ausschalten
+
+Nachdem Sie die Bremsen zwangsweise gelöst und den Roboterarm freibewegt haben, **müssen Sie die Schaltfläche [Robot arm power off] anklicken, um den Roboterarm auszuschalten.**
+
+[Abbildung: Schaltfläche Robot arm power off im Fenster für die Notbewegung]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_emergency_move).

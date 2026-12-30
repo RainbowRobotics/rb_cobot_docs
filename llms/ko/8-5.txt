@@ -1,0 +1,736 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/force_control_items/touch_sensing_touchsen_function
+8.7.2 터치 센싱(TouchSen.) 기능
+
+# 터치 센싱(TouchSen.) 기능
+
+[그림]
+
+터치 센싱 기능은 용접 어플리케이션 활용을 위한 기능입니다. 모재의 이동을 감지해서 모재의 이동 방향을 반영하여 용접 시에 활용됩니다.
+
+[그림]
+
+## 1. 세부 설명
+
+### 1.1 Touch Sensing이란
+
+**사용 기능:** Make › Script
+
+해당 기능은 모재의 위치가 달라졌을 경우에도 finish at 기능을 사용하여 달라진 위치를 추정하여 티칭 위치를 틀어진 모재의 위치에 맞게 보정하는 기능입니다. Touch Sensing의 종류는 1점, 2점, 4점 방식, 총 세 가지 방식이 존재합니다.
+
+- 1점 방식은 1개의 방향에 대한 길이 변위를 보정합니다.
+- 2점 방식은 1개의 방향에 대한 길이 변위 및 기울기 값을 보정합니다.
+- 4점 방식은 2개의 방향에 대한 길이 변위 및 기울기 값을 보정합니다.
+
+### 1.2 터치 센싱 스크립트
+
+touch_sensing_on(기준 포인트(r), 센싱 포인트(c)) : 기준 포인트와 센싱 포인트는 포인트 변수
+
+touch_sensing_off()
+
+- 1점 방식 : touch_sensing_on(r1,c1)
+- 2점 방식 : touch_sensing_on(r1,c1,r2,c2)
+- 4점 방식 : touch_sensing_on(r1,c1,r2,c2,r3,c3,r4,c4)
+
+### 1.3 스크립트 사용 순서
+
+1. touch_sensing_on(기준 포인트(r), 센싱 포인트(c))
+2. 티칭 (터치 센싱 보정 구간)
+3. touch_sensing_off()
+
+[그림: Touch Sensing 이란? 화면]
+
+예제 3014
+
+## 2. 따라 하기: 틀어진 모재 위치에 맞춰 보정하기
+
+위의 스크립트를 1점, 2점, 4점 방식으로 각각 사용해 봅니다. 센싱하는 점이 많을수록 보정할 수 있는 방향과 기울기가 늘어납니다.
+
+### 2.1 1점 Touch Sensing
+
+[그림: 1점 Touch Sensing 화면]
+
+1. 기준 포인트(ref_pnt_1)와 센싱 포인트(teach_pnt_1)를 선언합니다. (기준 포인트는 모재가 기준이 되는 위치에서의 센싱 위치입니다.)
+2. Find_p_1에서 Z 방향으로 -300mm로 이동합니다. 디지털 입력 1번이 on 되면 Finish at 조건이 만족되어 정지합니다. (용접 시스템에서는 용접 토치가 모재에 접촉하면 스파크만 발생하게 하여 특정 디지털 입력이 on 이 되는 방식으로 진행)
+3. Finish at을 통해 정지된 현재 위치를 teach_pnt_1에 저장합니다. (센싱 포인트에 저장)
+4. touch_sensing_on(ref_pnt_1, teach_pnt_1) : 터치 센싱이 시작되는 script이며, 기준 포인트와 센싱 포인트가 각각 1개씩 기입되어 1점 터치 센싱으로 동작합니다. (Z방향으로 센싱 포인트를 저장하여 Z에 대한 변위를 보정하는 touch sensing 기능)
+
+touch_sensing_off() : touch sensing 보정이 끝나는 script 입니다.
+
+[그림: 1점 Touch Sensing 화면]
+
+- 1점 방식은 1개의 방향에 대한 길이 변위를 보정합니다.
+- 위의 그림처럼 Z 방향으로의 위치가 바뀐 모재에 터치 센싱을 진행하면 기준 포인트와 센싱 포인트를 비교하여 Z에 대한 변위가 보정된 모션이 생성됩니다.
+- 센싱 포인트를 측정하는 방향에 따라 보정되는 변위의 방향이 결정됩니다.
+
+### 2.2 2점 Touch Sensing
+
+[그림: 2점 Touch Sensing 화면]
+
+1. 기준 포인트와 센싱 포인트를 선언합니다. (기준 포인트는 모재가 기준이 되는 위치에서의 센싱 위치입니다.)
+2. Find_p_1과 Find_p_2에서 Y 방향으로 -300mm로 이동합니다. 디지털 입력 1번이 on 되면 Finish at 조건이 만족되어 정지합니다. Finish at을 통해 정지된 현재 위치를 각각 teach_pnt_1과 teach_pnt_2에 저장합니다. (센싱 포인트에 저장)
+3. touch_sensing_on(ref_pnt_1, teach_pnt_1, ref_pnt_2, teach_pnt_2) : 터치 센싱이 시작되는 script이며, 기준 포인트와 센싱 포인트가 각각 2개씩 기입되어 2점 터치 센싱으로 동작합니다. 기준 포인트와 센싱 포인트를 비교하여 Y 방향에 대한 길이 변위 및 기울기 값이 보정된 모션이 생성됩니다.
+
+touch_sensing_off() : touch sensing 보정이 끝나는 script 입니다.
+
+[그림: 2점 Touch Sensing 화면]
+
+- 2점 방식은 1개의 방향에 대한 길이 변위 및 기울기 값을 보정합니다.
+- 위의 그림처럼 Y 방향으로의 위치와 기울기가 바뀐 모재에 터치 센싱을 진행하면 기준 포인트와 센싱 포인트를 비교하여 Y에 대한 변위와 기울기가 보정된 모션이 생성됩니다.
+
+### 2.3 4점 Touch Sensing
+
+[그림: 4점 Touch Sensing 화면]
+
+1. 기준 포인트와 센싱 포인트를 선언합니다. (기준 포인트는 모재가 기준이 되는 위치에서의 센싱 위치입니다.)
+2. Find_p_1과 Find_p_2에서 Z 방향으로 -300mm로 이동, Find_p_3과 Find_p_4에서 Y방향으로 -300mm로 이동합니다. 디지털 입력 1번이 on 되면 Finish at 조건이 만족되어 정지합니다. Finish at을 통해 정지된 현재 위치를 각각 temp_t_p_1 ~ temp_t_p_4에 저장합니다. (센싱 포인트에 저장)
+3. touch_sensing_on(r_p_1, temp_t_p_1, r_p_2, temp_t_p_2, r_p_3, temp_t_p_3, r_p_4, temp_t_p_4) : 터치 센싱이 시작되는 script이며, 기준 포인트와 센싱 포인트가 각각 4개씩 기입되어 4점 터치 센싱으로 동작합니다. 기준 포인트와 센싱 포인트를 비교하여 Z방향과 Y 방향에 대한 길이 변위 및 기울기 값이 보정된 모션이 생성됩니다.
+
+[그림: 4점 Touch Sensing 화면]
+
+- 4점 방식은 2개의 방향에 대한 길이 변위 및 기울기 값을 보정합니다.
+- 위의 그림처럼 X 방향과 Z 방향으로의 위치와 기울기가 바뀐 모재에 터치 센싱을 진행하면 기준 포인트와 센싱 포인트를 비교하여 X 방향과 Z 방향에 대한 변위와 기울기가 보정된 모션이 생성됩니다.
+
+### 2.4 실행해서 확인하기
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_touch_sensing)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set
+8.8 설정(Set) 기능
+
+# 설정(Set) 기능
+
+[그림]
+
+설정 기능은 Setup 메뉴에서 세팅하는 각종 설정 파라미터를 프로그램 내부에서 별도로 설정이 가능합니다. 또한 일부 설정 파라미터를 프로그램 실행 중에 변경할 수 있는 기능을 가지고 있습니다.
+
+Setup 설정 화면에서 변경하는 각종 파라미터들은 해당 컨트롤 박스를 사용하는 모든 프로젝트에 기본 값으로 적용됩니다.
+
+만약 특정 프로젝트에 특정 파라미터를 별도로 사용해야 한다면, 설정 기능을 프로젝트 상단에 추가하여(예: Pre.P 하위) 프로젝트 별로 파라미터 설정을 관리할 수 있습니다.
+
+설정 기능은 영구 세팅이 아닌 임시 세팅입니다. 같은 파라미터 설정에 대하여 새로운 설정 기능이 호출되면 새로운 설정 기능을 기준으로 파라미터가 반영됩니다.
+
+프로그램이 종료되면, Setup에서 설정한 기본 값으로 파라미터 세팅이 돌아옵니다.
+
+설정 기능에서 제공되는 하위 기능은 아래와 같습니다.
+
+- [8.8.1 타이머 리셋](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/time) — 예제: [1010. Timer](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_timer)
+- [8.8.2 충돌 감지 감도 조절](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/collision_threshold)
+- [8.8.3 TCP 하중 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tool_payload) — 예제: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.4 동작 오프셋](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/linear_move_offset)
+- [8.8.5 인박스 기능 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/inbox) — 예제: [1016. Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_inbox)
+- [8.8.6 TCP 위치 임시 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tcp_position) — 예제: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.7 툴 안전 영역 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tool_collision_box) — 예제: [1030. Tool TCP Setting](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_tool_tcp_setting)
+- [8.8.8 작업 안전 영역 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/global_workspace)
+- [8.8.9 인박스 영역 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/inbox_size) — 예제: [1016. Inbox](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_inbox)
+- [8.8.10 충돌 감지 On/Off](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/collision_on_off)
+- [8.8.11 속도 배율 일괄 조정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/speed_override) — 예제: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_speed_setting)
+- [8.8.12 가속도 배율 일괄 조정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/acceleration_override) — 예제: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_speed_setting)
+- [8.8.13 시리얼 통신 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/serial_configuration) — 예제: [3011. RS232](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_rs232)
+- [8.8.14 동작 속도 직접 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/fixed_vel_acc) — 예제: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_speed_setting)
+- [8.8.15 나선 원형 동작 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/spiral_circle_mode)
+- [8.8.16 속도 조절 바 제어](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/speed_bar_control) — 예제: [1006. Speed Settings](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_speed_setting)
+- [8.8.17 충돌 감지 후 로봇 정지 모드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/collision_stop_mode) — 예제: [1017. Action after Collision](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_action_after_coll), [5016. Action After Collision](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/action_after_collision)
+- [8.8.18 사용자 좌표계 시프팅](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_shift) — 예제: [2018. User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_set_coordinate_shift)
+- [8.8.19 충돌 감지 후 프로그램 흐름](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/after_collision_detect) — 예제: [1017. Action after Collision](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_action_after_coll), [5016. Action After Collision](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/action_after_collision)
+- [8.8.20 컨트롤 박스 출력 임시 제어](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/disable_box_d_out)
+- [8.8.21 L계열 동작 XYZ 위치 값 고정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/xyz_projection)
+- [8.8.22 L계열 동작 회전 값 고정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/orientation_align) — 예제: [3007. Orientation Aligning](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_orientation_align)
+- [8.8.23 사용자 좌표계 임시 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_config)
+- [8.8.24 목표 지점 위치 값 시프트](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/xyz_shift)
+- [8.8.25 목표 지점 위치 값 시프트2](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/xyz_shift2)
+- [8.8.26 진동 센서 감지 On/Off](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/vibration_sensor)
+- [8.8.27 디지털 입력 신호 시뮬레이션](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/digital_input_simulation)
+- [8.8.28 프로그램 흐름 제어](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/program_flow_control)
+- [8.8.29 고속 가속도 모드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/high_acceleration_mode)
+- [8.8.30 동작 시간 구속](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/motion_time_constraints)
+- [8.8.31 고 민감도 충돌감지](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/high_sensitivity_coll_detect)
+- [8.8.32 오프셋 미세 조정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/micro_offset_value)
+- [8.8.33 사용자 좌표계 시프팅 6D](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_shift_6d) — 예제: [2024. User Coordinate Shift](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_user_coordinate_shift_6d)
+- [8.8.34 사용자 좌표계 자동 정렬](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_auto_alignment) — 예제: [3010. User Coord. Auto Align.](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_user_coord_auto_alignment)
+- [8.8.35 타이머 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/timer_setting) — 예제: [1010. Timer](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_timer)
+- [8.8.36 노아크 동작 속도](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/no_arc_move_speed)
+- [8.8.37 수동 사용자 좌표계 6D](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/manual_user_coordinate_6d)
+- [8.8.38 자코비안 기반 속도 조절](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/jacobian_based_speed_control)
+- [8.8.39 외부 F/T 센서 신호](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/external_f_t_sensor_signal)
+- [8.8.40 Joint => Point](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/joint_to_point)
+- [8.8.41 Point => Joint](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/point_to_joint)
+- [8.8.42 TCP 선형 속도 제한](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tcp_linear_speed_limit)
+- [8.8.43 힘 제어 이동 변위 제한](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/force_control_displacement_limit)
+- [8.8.44 동작 강제 종료](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/motion_break)
+- [8.8.45 진동 모션](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/vibrating_motion)
+- [8.8.46 동작L 데드존 회피](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/move_l_deadzone_avoidance)
+- [8.8.47 축 정렬 자세 계산](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/axis_aligned_posture_calculation)
+- [8.8.48 위치 제어 신호 Smoothing](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/position_control_signal_smoothing)
+- [8.8.49 컨트롤 박스 input 비활성화](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/disable_control_box_designated_input)
+- [8.8.50 로봇 자가 진동](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/robot_self_vibration)
+- [8.8.51 PFL 모드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/pfl_mode)
+- [8.8.52 중력 보상 모드(전류 제어)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/gravity_compensation_mode_current_control) — 예제: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_teleoperation)
+- [8.8.53 랜드마크 기반 피팅](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/landmark_based_fitting) — 예제: [1029. Landmark Fitting](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_landmark_fitting)
+- [8.8.54 손목 관절 1 고정 모드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/wrist_joint_1_fixation_mode)
+- [8.8.55 포인트 정보를 통한 사용자 좌표계 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/user_coordinate_configuration_based_on_point)
+- [8.8.56 Tele-operation Control](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tele_operation_control) — 예제: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_teleoperation)
+- [8.8.57 Speed Bar 조작 제한](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/speed_bar_operation_restriction)
+- [8.8.58 이동 후 대기 기능](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/wait_function_after_movement)
+- [8.8.59 동작 거리 기반 디지털 출력](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/d_out_based_on_movement_distance)
+- [8.8.60 작업 스택에 넣기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/push_to_task_stack) — 예제: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_task_stack)
+- [8.8.61 작업 스택에서 가져오기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/pull_from_task_stack) — 예제: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_task_stack)
+- [8.8.62 작업 스택 비우기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/clear_task_stack) — 예제: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_task_stack)
+- [8.8.63 작업 스택의 갯수](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/count_of_task_stack) — 예제: [3016. Task-Stack](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_task_stack)
+- [8.8.64 임피던스 제어 모드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/impedance_control_mode)
+- [8.8.65 관절 위치 제한 범위](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/joint_position_limit_range)
+- [8.8.66 관절 임피던스 제어](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/joint_impedance_control) — 예제: [3015. Teleoperation](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_teleoperation)
+- [8.8.67 컨트롤 박스 Output 특수기능 비활성화](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/disable_control_box_designated_output)
+
+주의
+
+- 설정(Set) 기능에서 설정된 값은 임시 값이므로, 프로그램이 종료되면 Setup에서 설정된 기본 값으로 자동으로 돌아옵니다.
+
+- 설정(Set) 기능에서 제공되는 기능들은 프로그램 흐름 중간에서 다른 값으로 변경 가능합니다.
+
+      예를 들어 Set의 ‘Collision On/Off’기능을 사용하면, 프로그램 흐름 중간에 충돌 감지를 끄고 싶을 경우 선택적으로 끌 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/time
+8.8.1 타이머 리셋(Time)
+
+# 타이머 리셋(Time)
+
+[그림]
+
+타이머를 시작하며 초기 시작 값을 설정합니다. 또한 입력한 값부터 타이머의 값이 증가합니다.
+
+## 1. 세부 설명
+
+### 1.1 타이머 변수 사용 방법
+
+타이머 변수는 제조사에서 미리 정의되어 있으며, 변수 이름은 SD_TIMER_# 형식으로 되어 있습니다.
+
+[그림: Set의 Timer Setting 설정 창]
+
+SD_TIMER_0부터 SD_TIMER_9까지 총 10개의 타이머 변수가 제공됩니다.
+
+각 타이머 변수는 시간이 지남에 따라 자동으로 증가합니다.
+
+사용자는 [Set]의 하위 기능인 [Timer Setting]을 사용하여 각 타이머를 원하는 값으로 초기화(리셋)할 수 있습니다.
+
+예제 1010
+
+## 2. 따라 하기: 5초가 지나면 알람 띄우기
+
+위의 타이머 변수를 Wait 조건으로 사용해 봅니다.
+
+### 2.1 프로그램 만들기
+
+아래는 디지털 입력 신호 1번이 들어오거나 Timer 3번의 시간이 5초를 초과할 때 알람을 표시하는 예제입니다.
+
+[그림: 타이머 초기화와 Wait 조건을 사용하는 프로그램 및 Timer Setting 창]
+
+'Timer 3' 값을 0초로 초기화(리셋) 합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: Example 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_timer)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/collision_threshold
+8.8.2 충돌 감지 감도 조절(Collision Threshold)
+
+# 충돌 감지 감도 조절(Collision Threshold)
+
+[그림]
+
+충돌 감지 감도를 임시 설정합니다. 낮을수록 민감한 감지 기능으로 설정합니다. Setup-Cobot에서 설정하는 것과 같은 물리적 의미를 갖습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tool_payload
+8.8.3 TCP 하중 설정(Tool Payload)
+
+# TCP 하중 설정(Tool Payload)
+
+[그림]
+
+툴의 무게와 무게 중심을 임시 설정합니다. Setup-Tool에서 설정하는 것과 같은 물리적 의미를 갖습니다.
+
+## 1. 세부 설명
+
+하중, TCP 위치, 자가 충돌 박스는 툴을 바꿀 때마다 함께 확인해야 하는 값입니다.
+
+### 1.1 하중
+
+로봇 끝단에 장착된 툴의 질량과 중심 위치를 입력합니다.
+
+[그림: Tool/TCP 화면의 하중 설정 항목]
+
+- **질량**: 장착된 툴의 실제 무게를 입력합니다.
+- **질량 중심**: 툴의 무게 중심 위치를 입력합니다.
+
+툴의 하중 값이 실제 값과 다르게 설정되면 로봇의 중력 보상이 정확하게 수행되지 않을 수 있습니다. 이로 인해 **직접 교시** 시 로봇이 무겁거나 거볍게 느껴질 수 있으며, 의도하지 않은 방향으로 움직일 수 있습니다.
+
+| 예시 | 실제 툴 질량 | 설정된 툴 질량 | 결과 |
+| EX1 | 10kg | 0kg | 직접 교시를 시작하면 툴의 무게를 보상하지 못하여 로봇이 아래쪽 방향으로 처질 수 있습니다. |
+| EX2 | 1kg | 10kg | 직접 교시를 시작하면 과도한 중력 보상으로 인해 로봇이 위쪽 방향으로 상승할 수 있습니다. |
+
+### 1.2 로봇 끝단 중심 위치 (TCP 위치)
+
+로봇 끝단에 장착된 툴의 TCP 위치와 방향을 입력합니다.
+
+[그림: Tool/TCP 화면의 로봇 끝단 중심 위치 항목]
+
+- **X, Y, Z**: 툴 플랜지를 기준으로 한 TCP의 위치
+- **RX, RY, RZ**: TCP 좌표계의 회전 방향
+
+TCP(Tool Center Point)는 그리퍼 끝단이나 용접 토치 끝과 같이 실제 작업이 수행되는 기준점을 의미합니다.
+
+TCP 값을 변경하면 로봇이 인식하는 작업 기준점이 변경됩니다. 따라서 기존에 티칭한 포인트를 Move L 계열 명령으로 실행할 경우, 실제 이동 위치와 이동 경로가 기존과 달라질 수 있습니다.
+
+**정확한 작업을 위해서는 툴의 TCP 위치를 먼저 설정한 후 티칭 작업을 수행해야 합니다.**
+
+### 1.3 자가 충돌 박스 크기
+
+로봇 끝단에 장착된 툴 주변에 가상의 직육면체 충돌 영역을 설정합니다.
+
+[그림: Tool/TCP 화면의 자가 충돌 박스 크기 설정 항목]
+
+- **위치**: 충돌 박스 중심의 위치
+- **X-width, Y-width, Z-width**: 각 축 방향의 박스 크기
+
+입력한 위치와 크기를 기준으로 툴 주변에 가상의 충돌 박스가 생성됩니다. 로봇 동작 중 해당 박스가 로봇 본체와 접촉하는 것으로 판단되면 자가 충돌이 감지되어 로봇 동작이 제한되거나 정지합니다.
+
+[TIP]
+
+- 자가 충돌 박스를 실제 툴보다 작게 설정하면 툴과 로봇 본체 간 충돌을 충분히 감지하지 못할 수 있습니다.
+- 자가 충돌 박스를 실제 툴보다 과도하게 크게 설정하면 실제 충돌이 발생하지 않은 위치에서도 자가 충돌이 감지될 수 있습니다.
+- 툴 교체 후에는 하중, TCP 위치 및 자가 충돌 박스 설정을 새 툴 사양에 맞게 다시 입력해야 합니다.
+
+예제 1030
+
+## 2. 따라 하기: 자가 충돌 박스 적용하고 확인하기
+
+위에서 설명한 위치와 크기를 입력하면 툴 주변에 충돌 박스가 표시됩니다. 박스가 로봇 본체에 닿으면 자가 충돌이 감지됩니다.
+
+[그림: 자가 충돌 박스의 위치와 크기가 적용된 화면]
+
+[그림: 자가 충돌이 감지된 화면]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_tool_tcp_setting)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/linear_move_offset
+8.8.4 동작 오프셋(Linear Move Offset)
+
+# 동작 오프셋(Linear Move Offset)
+
+[그림]
+
+로봇 팔의 베이스 좌표계를 기준으로 TCP 위치에 약간의 오프셋을 줄 수 있습니다. 이 기능을 통해 최대 20 mm의 오프셋 임시 설정이 가능합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/inbox
+8.8.5 인박스 기능 설정(Inbox)
+
+# 인박스 기능 설정(Inbox)
+
+[그림]
+
+인박스 기능 설정은 Inbox 기능의 옵션을 선택합니다. Inbox 기능은 로봇의 특정 부위가 특정 영역 안에 들어와 있는지 아닌지를 자동으로 체크해주는 기능입니다(Worldzone Trap 기능). 체크할 수 있는 부위는 아래와 같습니다.
+
+- Check Tool Flange Center : 로봇 팔 말단의 툴플랜지 중심이 특정 영역에 들어왔는지 확인.
+- Check Tool Center Point : 로봇 팔 말단의 설정된 TCP가 특정 영역에 들어왔는지 확인.
+- Check Tool Box : 로봇 팔 말단에 가상으로 설정한 Box 가 특정 영역에 들어왔는지 확인.
+- Check All : 위의 3 경우 중 하나라도 특정 영역에 들어왔는지 확인.
+
+특정 영역을 설정하는 Inbox의 크기와 위치는 Setup-Inbox에서 설정할 수 있습니다.
+
+Inbox는 총 2개를 설정할 수 있으며, 위의 설정을 바탕으로 특정 영역에 들어와 있는지 여부는 Shared Data 타입의 데이터에서 각각 SD_INBOX_TRAP_FLAG_0 또는 SD_INBOX_TRAP_FLAG_1을 통해 사용할 수 있습니다.
+
+[그림]
+
+## 1. 세부 설명
+
+**사용 기능:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Inbox의 위치와 크기
+
+Inbox의 위치와 크기는 Setup 화면과 Set 아이콘, 두 곳에서 설정할 수 있습니다. 두 곳은 동일한 기능을 제공합니다.
+
+**Setup - Inbox**
+
+[그림: Setup의 Inbox 화면]
+
+Inbox 0과 1의 박스 중심점과 크기를 지정하기 위한 입력 패널입니다.
+
+좌표계는 제조사의 좌표계(로봇 Base 좌표계)와 동일합니다.
+
+변경 사항을 저장합니다.
+
+**Make - Set - Inbox Size**
+
+[그림: Set의 Inbox Size 설정 창]
+
+[그림: Set 아이콘]
+
+Inbox의 위치와 크기를 임시로 설정합니다.
+
+이 기능은 Setup → Inbox에서 설정하는 Inbox 기능과 동일한 기능을 제공합니다.
+
+프로그램이 종료되면 저장된 기본값으로 돌아갑니다.
+
+**Setup과 Set의 관계**
+
+[그림: Setup의 Inbox 설정 ①과 프로그램의 Inbox Size 설정 ②]
+
+①과 ②는 동일한 의미를 가집니다. ①은 Setup에서, ②는 프로그램에서 Inbox의 위치와 크기를 설정한 것입니다.
+
+### 1.2 확인할 부위(Mode)
+
+**Make - Set - Inbox**
+
+사용자가 **Inbox Checking 기능을 활성화**할 수 있습니다.
+
+Inbox Checking 기능은 로봇의 특정 부분이 **미리 정의된 영역(Setup 화면 또는 Set 기능을 통해 설정된 영역)** 안에 있는지를 확인하는 기능입니다.
+
+확인할 수 있는 로봇의 부분은 다음과 같습니다.
+
+[그림: Set의 Inbox Checking 모드 선택 창]
+
+- 툴 플랜지 중심이 지정된 영역 안에 있는지 여부
+- TCP가 지정된 영역 안에 있는지 여부
+- 그리퍼(툴 박스)의 일부가 지정된 영역 안에 있는지 여부
+- 위의 모든 항목
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[그림: 변수 모니터에 표시된 SD_INBOX_CHECK_MODE 값]
+
+Inbox 기능을 사용할 때, 설정된 Inbox 모드를 나타내는 변수입니다.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 확인 결과 사용하기
+
+**변수로 사용하기**
+
+박스의 크기와 위치는 Setup 모드의 Inbox 화면(또는 Set 기능)을 통해 설정할 수 있습니다.
+
+Inbox Checking 기능을 활성화한 후, 사용자는 Script, If 등과 같은 기능을 통해 해당 값을 활용할 수 있습니다.
+
+'Type' 항목에서 “Shared Data”를 선택합니다. 그 다음 “List” 항목에서 **SD_INBOX_TRAP_FLAG_0** (Inbox 0) 또는 **SD_INBOX_TRAP_FLAG_1** (Inbox 1) 변수를 사용할 수 있습니다.
+
+[그림: 로봇 툴이 Inbox 1 안에 있으면 SD_INBOX_TRAP_FLAG_1이 TRUE가 되는 그림과, Script 입력 도우미의 List에서 이 변수를 선택하는 화면]
+
+**디지털 출력으로 확인하기 (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[그림: I/O 화면에서 Inbox 상태를 디지털 출력에 할당하는 설정]
+
+Inbox의 상태는 디지털 출력(Digital Output)을 통해 확인할 수 있습니다.
+
+예제 1016
+
+## 2. 따라 하기: Inbox에 들어오면 디지털 출력 켜기
+
+위의 설정을 모두 사용해 봅니다. 로봇이 두 지점을 오가는 동안, Inbox 0에 들어오면 디지털 출력 0번이, Inbox 1에 들어오면 1번이 켜지는 프로그램입니다.
+
+### 2.1 프로그램 만들기
+
+1. 프로그램 시작 전 구간(PreProgram)에 Set을 넣고, Inbox 0과 1의 Mode를 Check Tool Flange Center로 설정합니다.
+2. Set의 Inbox Size로 Inbox 0과 1의 위치와 크기를 설정합니다.
+3. Repeat 안에 Move J를 넣고, 로봇이 오갈 포인트 2개를 만듭니다.
+4. General Thread의 Repeat 안에 If를 넣고, SD_INBOX_TRAP_FLAG_0 == true이면 D.Out 0번을 H, 아니면 L로 출력합니다.
+5. 같은 방법으로 SD_INBOX_TRAP_FLAG_1 == true이면 D.Out 1번을 H, 아니면 L로 출력합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_inbox)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tcp_position
+8.8.6 TCP 위치 임시 설정(TCP Position)
+
+# TCP 위치 임시 설정(TCP Position)
+
+[그림]
+
+TCP 좌표계를 임시로 설정합니다. Setup-Tool에서 설정하는 것과 같은 물리적 의미를 갖습니다.
+
+## 1. 세부 설명
+
+하중, TCP 위치, 자가 충돌 박스는 툴을 바꿀 때마다 함께 확인해야 하는 값입니다.
+
+### 1.1 로봇 끝단 중심 위치 (TCP 위치)
+
+로봇 끝단에 장착된 툴의 TCP 위치와 방향을 입력합니다.
+
+[그림: Tool/TCP 화면의 로봇 끝단 중심 위치 항목]
+
+- **X, Y, Z**: 툴 플랜지를 기준으로 한 TCP의 위치
+- **RX, RY, RZ**: TCP 좌표계의 회전 방향
+
+TCP(Tool Center Point)는 그리퍼 끝단이나 용접 토치 끝과 같이 실제 작업이 수행되는 기준점을 의미합니다.
+
+TCP 값을 변경하면 로봇이 인식하는 작업 기준점이 변경됩니다. 따라서 기존에 티칭한 포인트를 Move L 계열 명령으로 실행할 경우, 실제 이동 위치와 이동 경로가 기존과 달라질 수 있습니다.
+
+**정확한 작업을 위해서는 툴의 TCP 위치를 먼저 설정한 후 티칭 작업을 수행해야 합니다.**
+
+### 1.2 하중
+
+로봇 끝단에 장착된 툴의 질량과 중심 위치를 입력합니다.
+
+[그림: Tool/TCP 화면의 하중 설정 항목]
+
+- **질량**: 장착된 툴의 실제 무게를 입력합니다.
+- **질량 중심**: 툴의 무게 중심 위치를 입력합니다.
+
+툴의 하중 값이 실제 값과 다르게 설정되면 로봇의 중력 보상이 정확하게 수행되지 않을 수 있습니다. 이로 인해 **직접 교시** 시 로봇이 무겁거나 거볍게 느껴질 수 있으며, 의도하지 않은 방향으로 움직일 수 있습니다.
+
+| 예시 | 실제 툴 질량 | 설정된 툴 질량 | 결과 |
+| EX1 | 10kg | 0kg | 직접 교시를 시작하면 툴의 무게를 보상하지 못하여 로봇이 아래쪽 방향으로 처질 수 있습니다. |
+| EX2 | 1kg | 10kg | 직접 교시를 시작하면 과도한 중력 보상으로 인해 로봇이 위쪽 방향으로 상승할 수 있습니다. |
+
+### 1.3 자가 충돌 박스 크기
+
+로봇 끝단에 장착된 툴 주변에 가상의 직육면체 충돌 영역을 설정합니다.
+
+[그림: Tool/TCP 화면의 자가 충돌 박스 크기 설정 항목]
+
+- **위치**: 충돌 박스 중심의 위치
+- **X-width, Y-width, Z-width**: 각 축 방향의 박스 크기
+
+입력한 위치와 크기를 기준으로 툴 주변에 가상의 충돌 박스가 생성됩니다. 로봇 동작 중 해당 박스가 로봇 본체와 접촉하는 것으로 판단되면 자가 충돌이 감지되어 로봇 동작이 제한되거나 정지합니다.
+
+[TIP]
+
+- 자가 충돌 박스를 실제 툴보다 작게 설정하면 툴과 로봇 본체 간 충돌을 충분히 감지하지 못할 수 있습니다.
+- 자가 충돌 박스를 실제 툴보다 과도하게 크게 설정하면 실제 충돌이 발생하지 않은 위치에서도 자가 충돌이 감지될 수 있습니다.
+- 툴 교체 후에는 하중, TCP 위치 및 자가 충돌 박스 설정을 새 툴 사양에 맞게 다시 입력해야 합니다.
+
+예제 1030
+
+## 2. 따라 하기: 자가 충돌 박스 적용하고 확인하기
+
+위에서 설명한 위치와 크기를 입력하면 툴 주변에 충돌 박스가 표시됩니다. 박스가 로봇 본체에 닿으면 자가 충돌이 감지됩니다.
+
+[그림: 자가 충돌 박스의 위치와 크기가 적용된 화면]
+
+[그림: 자가 충돌이 감지된 화면]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_tool_tcp_setting)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tool_collision_box
+8.8.7 툴 안전 영역 설정(Tool Collision Box)
+
+# 툴 안전 영역 설정(Tool Collision Box)
+
+[그림]
+
+자가 충돌 방지 기능을 위한 툴 가상 박스의 크기와 위치를 임시로 설정합니다. Setup-Tool에서 설정하는 것과 같은 물리적 의미를 갖습니다.
+
+## 1. 세부 설명
+
+하중, TCP 위치, 자가 충돌 박스는 툴을 바꿀 때마다 함께 확인해야 하는 값입니다.
+
+### 1.1 자가 충돌 박스 크기
+
+로봇 끝단에 장착된 툴 주변에 가상의 직육면체 충돌 영역을 설정합니다.
+
+[그림: Tool/TCP 화면의 자가 충돌 박스 크기 설정 항목]
+
+- **위치**: 충돌 박스 중심의 위치
+- **X-width, Y-width, Z-width**: 각 축 방향의 박스 크기
+
+입력한 위치와 크기를 기준으로 툴 주변에 가상의 충돌 박스가 생성됩니다. 로봇 동작 중 해당 박스가 로봇 본체와 접촉하는 것으로 판단되면 자가 충돌이 감지되어 로봇 동작이 제한되거나 정지합니다.
+
+[TIP]
+
+- 자가 충돌 박스를 실제 툴보다 작게 설정하면 툴과 로봇 본체 간 충돌을 충분히 감지하지 못할 수 있습니다.
+- 자가 충돌 박스를 실제 툴보다 과도하게 크게 설정하면 실제 충돌이 발생하지 않은 위치에서도 자가 충돌이 감지될 수 있습니다.
+- 툴 교체 후에는 하중, TCP 위치 및 자가 충돌 박스 설정을 새 툴 사양에 맞게 다시 입력해야 합니다.
+
+### 1.2 로봇 끝단 중심 위치 (TCP 위치)
+
+로봇 끝단에 장착된 툴의 TCP 위치와 방향을 입력합니다.
+
+[그림: Tool/TCP 화면의 로봇 끝단 중심 위치 항목]
+
+- **X, Y, Z**: 툴 플랜지를 기준으로 한 TCP의 위치
+- **RX, RY, RZ**: TCP 좌표계의 회전 방향
+
+TCP(Tool Center Point)는 그리퍼 끝단이나 용접 토치 끝과 같이 실제 작업이 수행되는 기준점을 의미합니다.
+
+TCP 값을 변경하면 로봇이 인식하는 작업 기준점이 변경됩니다. 따라서 기존에 티칭한 포인트를 Move L 계열 명령으로 실행할 경우, 실제 이동 위치와 이동 경로가 기존과 달라질 수 있습니다.
+
+**정확한 작업을 위해서는 툴의 TCP 위치를 먼저 설정한 후 티칭 작업을 수행해야 합니다.**
+
+### 1.3 하중
+
+로봇 끝단에 장착된 툴의 질량과 중심 위치를 입력합니다.
+
+[그림: Tool/TCP 화면의 하중 설정 항목]
+
+- **질량**: 장착된 툴의 실제 무게를 입력합니다.
+- **질량 중심**: 툴의 무게 중심 위치를 입력합니다.
+
+툴의 하중 값이 실제 값과 다르게 설정되면 로봇의 중력 보상이 정확하게 수행되지 않을 수 있습니다. 이로 인해 **직접 교시** 시 로봇이 무겁거나 거볍게 느껴질 수 있으며, 의도하지 않은 방향으로 움직일 수 있습니다.
+
+| 예시 | 실제 툴 질량 | 설정된 툴 질량 | 결과 |
+| EX1 | 10kg | 0kg | 직접 교시를 시작하면 툴의 무게를 보상하지 못하여 로봇이 아래쪽 방향으로 처질 수 있습니다. |
+| EX2 | 1kg | 10kg | 직접 교시를 시작하면 과도한 중력 보상으로 인해 로봇이 위쪽 방향으로 상승할 수 있습니다. |
+
+예제 1030
+
+## 2. 따라 하기: 자가 충돌 박스 적용하고 확인하기
+
+위에서 설명한 위치와 크기를 입력하면 툴 주변에 충돌 박스가 표시됩니다. 박스가 로봇 본체에 닿으면 자가 충돌이 감지됩니다.
+
+[그림: 자가 충돌 박스의 위치와 크기가 적용된 화면]
+
+[그림: 자가 충돌이 감지된 화면]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_tool_tcp_setting)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/global_workspace
+8.8.8 작업 안전 영역 설정(Global Workspace)
+
+# 작업 안전 영역 설정(Global Workspace)
+
+[그림]
+
+자가 충돌 방지 기능을 위한 Workspace 공간의 범주를 임시로 설정합니다. Setup-Cobot에서 설정하는 것과 같은 물리적 의미를 갖습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/inbox_size
+8.8.9 인박스 영역 설정(Inbox Size)
+
+# 인박스 영역 설정(Inbox Size)
+
+[그림]
+
+Inbox의 위치와 크기를 임시로 설정합니다. Setup-Inbox에서 설정하는 것과 같은 물리적 의미를 갖습니다.
+
+## 1. 세부 설명
+
+**사용 기능:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Inbox의 위치와 크기
+
+Inbox의 위치와 크기는 Setup 화면과 Set 아이콘, 두 곳에서 설정할 수 있습니다. 두 곳은 동일한 기능을 제공합니다.
+
+**Setup - Inbox**
+
+[그림: Setup의 Inbox 화면]
+
+Inbox 0과 1의 박스 중심점과 크기를 지정하기 위한 입력 패널입니다.
+
+좌표계는 제조사의 좌표계(로봇 Base 좌표계)와 동일합니다.
+
+변경 사항을 저장합니다.
+
+**Make - Set - Inbox Size**
+
+[그림: Set의 Inbox Size 설정 창]
+
+[그림: Set 아이콘]
+
+Inbox의 위치와 크기를 임시로 설정합니다.
+
+이 기능은 Setup → Inbox에서 설정하는 Inbox 기능과 동일한 기능을 제공합니다.
+
+프로그램이 종료되면 저장된 기본값으로 돌아갑니다.
+
+**Setup과 Set의 관계**
+
+[그림: Setup의 Inbox 설정 ①과 프로그램의 Inbox Size 설정 ②]
+
+①과 ②는 동일한 의미를 가집니다. ①은 Setup에서, ②는 프로그램에서 Inbox의 위치와 크기를 설정한 것입니다.
+
+### 1.2 확인할 부위(Mode)
+
+**Make - Set - Inbox**
+
+사용자가 **Inbox Checking 기능을 활성화**할 수 있습니다.
+
+Inbox Checking 기능은 로봇의 특정 부분이 **미리 정의된 영역(Setup 화면 또는 Set 기능을 통해 설정된 영역)** 안에 있는지를 확인하는 기능입니다.
+
+확인할 수 있는 로봇의 부분은 다음과 같습니다.
+
+[그림: Set의 Inbox Checking 모드 선택 창]
+
+- 툴 플랜지 중심이 지정된 영역 안에 있는지 여부
+- TCP가 지정된 영역 안에 있는지 여부
+- 그리퍼(툴 박스)의 일부가 지정된 영역 안에 있는지 여부
+- 위의 모든 항목
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[그림: 변수 모니터에 표시된 SD_INBOX_CHECK_MODE 값]
+
+Inbox 기능을 사용할 때, 설정된 Inbox 모드를 나타내는 변수입니다.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 확인 결과 사용하기
+
+**변수로 사용하기**
+
+박스의 크기와 위치는 Setup 모드의 Inbox 화면(또는 Set 기능)을 통해 설정할 수 있습니다.
+
+Inbox Checking 기능을 활성화한 후, 사용자는 Script, If 등과 같은 기능을 통해 해당 값을 활용할 수 있습니다.
+
+'Type' 항목에서 “Shared Data”를 선택합니다. 그 다음 “List” 항목에서 **SD_INBOX_TRAP_FLAG_0** (Inbox 0) 또는 **SD_INBOX_TRAP_FLAG_1** (Inbox 1) 변수를 사용할 수 있습니다.
+
+[그림: 로봇 툴이 Inbox 1 안에 있으면 SD_INBOX_TRAP_FLAG_1이 TRUE가 되는 그림과, Script 입력 도우미의 List에서 이 변수를 선택하는 화면]
+
+**디지털 출력으로 확인하기 (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[그림: I/O 화면에서 Inbox 상태를 디지털 출력에 할당하는 설정]
+
+Inbox의 상태는 디지털 출력(Digital Output)을 통해 확인할 수 있습니다.
+
+예제 1016
+
+## 2. 따라 하기: Inbox에 들어오면 디지털 출력 켜기
+
+위의 설정을 모두 사용해 봅니다. 로봇이 두 지점을 오가는 동안, Inbox 0에 들어오면 디지털 출력 0번이, Inbox 1에 들어오면 1번이 켜지는 프로그램입니다.
+
+### 2.1 프로그램 만들기
+
+1. 프로그램 시작 전 구간(PreProgram)에 Set을 넣고, Inbox 0과 1의 Mode를 Check Tool Flange Center로 설정합니다.
+2. Set의 Inbox Size로 Inbox 0과 1의 위치와 크기를 설정합니다.
+3. Repeat 안에 Move J를 넣고, 로봇이 오갈 포인트 2개를 만듭니다.
+4. General Thread의 Repeat 안에 If를 넣고, SD_INBOX_TRAP_FLAG_0 == true이면 D.Out 0번을 H, 아니면 L로 출력합니다.
+5. 같은 방법으로 SD_INBOX_TRAP_FLAG_1 == true이면 D.Out 1번을 H, 아니면 L로 출력합니다.
+
+### 2.2 실행해서 확인하기
+
+[그림: 예제 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/1000/how_to_use_inbox)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/collision_on_off
+8.8.10 충돌 감지 On/Off(Collision On/Off)
+
+# 충돌 감지 On/Off(Collision On/Off)
+
+[그림]
+
+외부 충돌 감지 모드의 사용 유무를 임시로 설정합니다. Setup-Cobot에서 설정하는 것과 같은 물리적 의미를 갖습니다.

@@ -1,0 +1,1 @@
+const _="/rb_cobot_docs/example_manual/en/how_to_read_csv_file/p04-1.jpg",o="/rb_cobot_docs/example_manual/en/how_to_read_csv_file/p06-1.jpg",a="/rb_cobot_docs/example_manual/en/how_to_read_csv_file/p09-1.jpg";export{_,o as a,a as b};

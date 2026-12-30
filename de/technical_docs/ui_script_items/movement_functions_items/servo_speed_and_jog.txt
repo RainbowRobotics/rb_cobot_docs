@@ -1,0 +1,113 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog
+
+# Servo, Speed und Jog
+
+## 12.7.34 Servo J
+
+move_servo_j(jnt[j0, j1, j2, j3, j4, j5], t1, t2, gain, alpha)
+
+- j0 ~ j5 : Gewünschter Gelenkwinkel in Grad (-360 ~ 360)
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.2)
+- gain : Folgerate der Geschwindigkeit (gain > 0)
+- alpha : Verstärkung des Tiefpassfilters. Je kleiner der Wert, desto weicher die Bewegung (0 < alpha < 1)
+
+## 12.7.35 Servo L
+
+move_servo_l(pnt[x, y, z, rx, ry, rz], t1, t2, gain, alpha)
+
+- x,y,z,rx,ry,rz : Gewünschte kartesische Pose in mm, deg (ZY'X''-Euler)
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.2)
+- gain : Folgerate der Geschwindigkeit (gain > 0)
+- alpha : Verstärkung des Tiefpassfilters. Je kleiner der Wert, desto weicher die Bewegung (0 < alpha < 1)
+
+## 12.7.36 Servo T
+
+move_servo_t(jnt[jt0, jt1, jt2, jt3, jt4, jt5], t1, t2, mode)
+
+- jt0 ~ jt5 : Drehmomentwerte in Nm
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.3)
+- mode :
+
+0 = Absolutmodus : Stellmoment = Eingabemoment
+
+1 = Relativmodus 1 : Stellmoment = Eingabemoment + Gewicht des Roboterarms
+
+2 = Relativmodus 2 : Stellmoment = Eingabemoment + Reibungskompensation 30%
+
+3 = Relativmodus 3 : Stellmoment = Eingabemoment + Gewicht des Roboterarms + Reibungskompensation 30%
+
+## 12.7.37 Speed J
+
+move_speed_j(jnt[dj0, dj1, dj2, dj3, dj4, dj5], t1, t2, gain, alpha)
+
+- dj0 ~ dj5 : Gewünschte Gelenkwinkelgeschwindigkeit in Grad/s (deg/s)
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.2)
+- gain : Folgerate der Geschwindigkeit (gain = 1)
+- alpha : Verstärkung des Tiefpassfilters. Je kleiner der Wert, desto weicher die Bewegung (0 < alpha < 1)
+
+## 12.7.38 Speed L
+
+move_speed_l(pnt[dx, dy, dz, drx, dry, drz], t1, t2, gain, alpha)
+
+- dx,dy,dz,drx,dry,drz : Gewünschte kartesische Geschwindigkeit in mm/s, deg/s (ZY'X''-Euler)
+- t1 : Zeit bis zum Erreichen des Zielpunkts (t1 >= 0.002)
+- t2 : Zeit, in der die Bewegung nach dem Erreichen gehalten wird (0.02 < t2 < 0.2)
+- gain : Folgerate der Geschwindigkeit (gain > 0)
+- alpha : Verstärkung des Tiefpassfilters. Je kleiner der Wert, desto weicher die Bewegung (0 < alpha < 1)
+
+## 12.7.39 Jog-L
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed)
+
+jog_robot_l(mode, x speed, y speed, z speed, rx speed, ry speed, rz speed, acc_rate, dec_rate)
+
+- Modus
+
+0: Stopp
+
+1: Globales Koordinatensystem
+
+2: Werkzeugkoordinatensystem
+
+3 ~ 5: Benutzerkoordinatensystem 0~2
+- Geschwindigkeit x,y,z
+
+Einheit mm/s (-250 ~ 250)
+- Geschwindigkeit rx,ry,rz
+
+Einheit deg/s (-45 ~ 45)
+- Beschleunigungs-/Verzögerungsrate
+
+Standardwert 1.0
+
+Bereich: 0~10.0
+
+Ein größerer Wert bedeutet schnellere, ein kleinerer Wert langsamere Beschleunigung/Verzögerung
+
+## 12.7.40 Jog-J
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed)
+
+jog_robot_j(mode, 0 speed, 1 speed, 2 speed, 3 speed, 4 speed, 5 speed, acc_rate, dec_rate)
+
+- Modus
+
+0: Stopp
+
+1: Gelenk des Roboterarms
+
+2: Zusatzachse
+- Geschwindigkeit 0~5
+
+Einheit: deg/s (abhängig vom Geschwindigkeitsgrenzbereich der einzelnen Achsen)
+- Beschleunigungs-/Verzögerungsrate
+
+Standard 1.0
+
+Bereich: 0~10.0
+
+Bei großem Wert wird schneller, bei kleinem Wert langsamer beschleunigt/verzögert

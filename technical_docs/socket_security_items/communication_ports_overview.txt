@@ -1,0 +1,31 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/socket_security_items/communication_ports_overview
+
+# Communication Ports Overview
+
+The following network communication is provided in Rainbow Robotics' Robot-Control Box.
+
+-
+            Networks for robot control and data collection, etc.
+
+- Robot Control: Port number 5000
+
+- Robot Data/Status Acquisition: Port number 5001
+
+-
+            Network for industrial communication and general data transmission and reception
+
+- Modbus TCP: Port number 502
+
+- Mitsubishi MC Comm.: User defined port number
+
+- LS Elec. XGT Comm.: Port number 2004
+
+- OMRON FINS Comm.: User defined port number
+
+- SIEMENS S7 Comm.: Port number 102
+
+- HMI MemLink Comm.: User defined port number
+
+- General TCP/IP Comm.: User defined port number
+
+As mentioned above, ports 5000 and 5001 are _always_ open, and the rest of the data network ports are available only when the user explicitly configures/programs them.

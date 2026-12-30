@@ -1,0 +1,29 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/tool_flange_digital_output_items/precautions_when_using
+
+# Precautions when using
+
+Digital output device is NPN type but has internal 10K pullup resistor.
+
+Most devices (LEDs, solenoid valves, relays) can be used in the test environment No. 3 or with the digital signal application function on commercial grippers.
+
+However, they may not work in the environment using the same voltage distribution as Rainbow Robotics’ tool flange digital input devices.
+
+     [Figure]
+
+    When Rainbow Robotics’ digital output is connected to the digital input
+
+     [Figure]
+
+    Low Digital output
+
+Digital input is output low with 0V input.
+
+     [Figure]
+
+    Digital output High
+
+Digital input may not be recognized depending on the resistance value.
+
+For the diagram above, if the voltage applied to MCU is EVCC 24Vdc, about 2V is applied to it and is detected as Low.
+
+If users MUST operate as above diagram, digital input stage resistance ratio adjustment is necessary.

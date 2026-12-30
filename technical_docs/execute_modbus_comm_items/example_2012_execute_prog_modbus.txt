@@ -1,0 +1,74 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/execute_modbus_comm_items/example_2012_execute_prog_modbus
+
+# Example 2012. Execute Prog. (Modbus)
+
+## 1. Details
+
+### 1.1 Addresses for reading the state
+
+**Robot arm state**
+
+| Address | Function | Read | Write | Comments |
+|---|---|---|---|---|
+| 50 | Is Robot Activated | o | x | 0 or 1 |
+| 51 | Is Real-mode | o | x | 0 or 1 |
+| 52 | Is Collision Detected | o | x | 0 or 1 |
+| 53 | Is Robot arm power engaged | o | x | 0 or 1 |
+| 54 | Is Direct Teaching mode | o | x | 0 or 1 |
+| 55 | Is Robot moving | o | x | 0 or 1 |
+| 56 | Is Pause state | o | x | 0 or 1 |
+| 57 | Is Teaching pendant is connected | o | x | 0 or 1 |
+| 58 | Is Program Run | o | x | 0 or 1 |
+| 59 | Is No-Arc mode is on | o | x | 0 or 1 |
+| 60 | Is EMG button released | o | x | 0 or 1 |
+| 61 | Is First Program Run | o | x | 0 or 1 |
+
+### 1.2 Addresses for writing commands
+
+**Basic commands for operating the robot arm**
+
+| Address | Function | Read | Write | Comments |
+|---|---|---|---|---|
+| 100 | Command: Start Program Once | o | o | Rising Edge is command |
+| 101 | Command: Start Program Repeat | o | o | Rising Edge is command |
+| 102 | Command: Pause Program | o | o | Rising Edge is command |
+| 103 | Command: Stop Program | o | o | Rising Edge is command |
+| 104 | Command: Resume from pause | o | o | Rising Edge is command |
+| 105 | Command: Resume from collision | o | o | Rising Edge is command |
+| 106 | Command: Load default Program | o | o | Rising Edge is command |
+| 107 | Command: Robot Arm activation | o | o | Rising Edge is command |
+| 108 | Command: Change to Real-mode | o | o | Rising Edge is command |
+| 109 | Command: Power off the robot arm | o | o | Rising Edge is command |
+
+### 1.3 When you send a command again
+
+[WARNING]
+When you write a value to addresses 100 ~ 109, the value must be the same as the address.
+To run a command already written, first overwrite it with another value, then send the command value again.
+
+Example 2012
+
+## 2. Try it: Power on the robot and run a program over Modbus
+
+Read and write the addresses above in order, from turning on the robot arm to turning off its power.
+
+### 2.1 Order of execution
+
+1. **Activate the robot arm**
+Modbus Address 107(Robot Arm activation) Write → Modbus Address 50(Is Robot Activated) Read
+2. **Switch to Real-mode**
+Modbus Address 108(Change to Real-mode) Write → Modbus Address 51(Is Real-mode) Read
+3. **Start the program**
+Modbus Address 100(Start Program Once) Write (to run the program once)
+Modbus Address 101(Start Program Repeat) Write (to run the program repeatedly)
+→ Modbus Address 58(Is Program Run) Read
+4. **Stop the program**
+Modbus Address 103(Stop Program) Write → Modbus Address 58(Is Program Run) Read
+5. **Turn off the robot arm power**
+Modbus Address 109(Power off the robot arm) Write → Modbus Address 50(Is Robot Activated) Read
+
+### 2.2 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_execute_modbus_comm).

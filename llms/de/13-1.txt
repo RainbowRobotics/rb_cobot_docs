@@ -1,0 +1,213 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update
+13.1 Systemupdate
+
+# Softwareupdate der RB-Serie v8.0
+
+[TIPP]
+Wenn die Softwareversionen der RB UI und der Steuerbox voneinander abweichen,
+
+kann beim Verbinden der UI mit der Steuerbox wie unten gezeigt ein Hinweisfenster erscheinen.
+
+Dieser Hinweis beeinträchtigt den normalen Betrieb des Roboters nicht.
+
+Um Unannehmlichkeiten durch die Anzeige zu vermeiden, wird jedoch ein Softwareupdate empfohlen.
+
+Die Software der Steuerbox muss mit UI-Version 6.6.# oder höher kompatibel sein.
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/software_update_items/how_to_update_software
+13.1.1 Durchführen des Softwareupdates
+
+# Durchführen des Softwareupdates
+
+WARNUNG
+
+- Systemupdates müssen immer über eine USB-Verbindung durchgeführt werden.
+
+- Es wird empfohlen, vor dem Systemupdate die Programmdateien (.wsl) in der Tablet-UI zu sichern.
+
+## 1. Das Systemupdate von Rainbow Robotics besteht aus zwei Schritten.
+
+UI-Update durch APK-Installation → Update der Systemsoftware (Steuerbox)
+
+## 2. Programmdateien sichern
+
+Verbinden Sie das Tablet mit einem privaten oder geschäftlichen PC und sichern Sie die Programmdateien (.wsl) aus dem folgenden Pfad.
+
+- Es wird empfohlen, die Dateien zu sichern, bevor Sie mit dem nächsten Schritt fortfahren.
+
+Tablet > Android > data > com.rainbow.cobot > files > work > .wsl-Dateien kopieren
+
+## 3. UI-Programm aktualisieren
+
+Das Tablet-UI-Programm von Rainbow Robotics wird als APK bereitgestellt.
+
+Dies ist die gleiche Installationsdatei wie bei einer normalen Android-Anwendung. Das UI-Programm wird daher aktualisiert, indem Sie die APK-Installationsdatei auf das Tablet kopieren und installieren.
+
+[WARNUNG]
+
+- Rainbow Robotics empfiehlt, die vorhandene Anwendung vor der Installation zu löschen.
+- Beim Löschen der vorhandenen Anwendung werden auch die Programmdateien (.wsl) gelöscht. Sichern Sie daher zuerst die Programmdateien wie in Schritt 2 oben.
+- Wird ohne Löschen der vorhandenen Anwendung aktualisiert, bleiben Programmdateien (wsl) und andere Einstellungen erhalten. Dennoch wird die Sicherung in Schritt 2 empfohlen.
+:::
+
+Bereitgestellte APK-Datei auf das Tablet kopieren → APK installieren
+
+## 4. Verbindung zwischen Tablet-PC und Steuerbox
+
+Verbinden Sie das Tablet über ein USB-Kabel mit der Steuerbox und starten Sie das UI-Programm. Stellen Sie danach die Kommunikation zwischen Tablet und Steuerbox her.
+
+- Ist die Kommunikation zwischen Tablet und Steuerbox normal, leuchtet das erste Feld blau. Aus Sicherheitsgründen wird empfohlen, den Roboterarm nicht zu initialisieren
+
+    UI Home → Make oder Setup → Oben rechts auf die Schaltfläche „State“ klicken
+     [Abbildung]
+    → Connect
+
+## 5. Systemsoftware-Update öffnen und aktivieren
+
+Öffnen Sie wie unten gezeigt den Pfad zum Systemsoftware-Update.
+
+UI Home → Setup → Registerkarte System
+
+[Abbildung]
+
+Klicken Sie links im Bereich [Software Update] auf das Kontrollkästchen Activate.
+
+[Abbildung]
+
+## 6. Systemsoftware der Steuerbox aktualisieren
+
+Die Schaltfläche Update erscheint. Klicken Sie darauf, um ein Popup-Fenster zu öffnen.
+
+Klicken Sie oben auf dem Bildschirm auf **System reboot after software update.**
+
+[Abbildung]
+
+Drücken Sie die Schaltfläche „OK“, um die Software der Steuerbox zu aktualisieren.
+
+[Abbildung]
+
+Wird das Update nach dem Klick auf OK normal abgeschlossen, startet der PC der Steuerbox (Steuerung) innerhalb von 5 ~ 15 Sekunden automatisch neu.
+
+[Abbildung]
+
+- Während des Neustarts wird auf dem LCD der Steuerbox „Please Wait…“ angezeigt. Dies bedeutet, dass die Steuerbox neu startet.
+- Nach Abschluss des Neustarts wird auf dem LCD der Steuerbox „Normal Operation“ (oder eine andere Meldung wie „USB CONNECTED“) angezeigt.
+
+## 7. Softwareupdate prüfen
+
+Verbinden Sie UI-Tablet und Steuerbox erneut.
+
+    UI Home → Make → Auf die Schaltfläche „State“ klicken
+     [Abbildung]
+    → Connect
+
+Wenn Sie zum Startbildschirm der UI zurückkehren, wird die Softwareversion oben links (je nach UI-Version oben rechts oder unten links) angezeigt. Prüfen Sie, ob die richtige Version installiert wurde.
+
+„System Version“ ist die Softwareversion der Steuerbox, „UI Version“ die Softwareversion des Tablet-PCs.
+
+[Abbildung]
+
+[Abbildung]
+
+Nach normalem Abschluss dieses Updates muss
+
+System Version: 25122404 [8.0.4], Ui Version: 8.0.4 angezeigt werden
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_log
+13.2 Log-Sicherung
+
+# Sichern der Log-Daten v7.7
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_log_items/log_data_extraction
+13.2.1 Auslesen der Log-Daten
+
+# Auslesen der Log-Daten
+
+[TIPP]
+Diese Anleitung wurde auf Grundlage von Steuerbox und UI in Version 7.7.4 erstellt.
+
+Sind Steuerbox und UI über USB verbunden, stehen Log-Daten von **bis zu 10 Tagen** zur Verfügung.
+
+Bei einer Verbindung über TCP/IP stehen **nur die Log-Daten eines Tages** zur Verfügung.
+
+[Abbildung]
+
+Um die Log-Daten abzurufen, gehen Sie zu Set-up > Log/Utility > Log und klicken Sie auf die Schaltfläche Get.
+[Abbildung]
+
+Erscheint nach dem Klick auf Get ein Popup-Fenster wie unten gezeigt, wurden die Log-Daten erfolgreich abgerufen.
+[Abbildung]
+
+Mit der Schaltfläche Load unter Get können Sie die Log-Daten von bis zu 10 Tagen anzeigen, wie im Bild unten gezeigt.
+[Abbildung]
+
+Wenn Sie das gewünschte Datum auswählen, werden die Log-Daten dieses Tages angezeigt, wie im Bild unten gezeigt.
+[Abbildung]
+
+Rechts können Sie mit den Optionen All ~ User nur die gewünschten Einträge herausfiltern und anzeigen.
+[Abbildung]
+
+Klicken Sie rechts auf die Schaltfläche Mail, geben Sie den Betreff ein und klicken Sie unten auf Send, um die Log-Datei einfach an den technischen Support zu senden.
+
+※ Vergewissern Sie sich, dass das Tablet **mit dem Internet verbunden** ist.
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_log_items/location_log_data_file
+13.2.2 Speicherort der Log-Dateien
+
+# Speicherort der Log-Dateien
+
+Verbinden Sie das Tablet mit dem PC und öffnen Sie den folgenden Pfad:
+
+**Datei-Explorer > [Tablet-Name] > Android > data**
+[Abbildung]
+
+Gehen Sie in den Ordner **com.rainbow.cobot > files**.
+[Abbildung]
+
+Öffnen Sie den Ordner **Log > _SysLog**, um die gesicherten Log-Dateien einzusehen.
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_control_box_file
+13.3 Sicherung der Steuerbox-Dateien
+
+# Sichern der Steuerbox-Dateien v7.7
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_control_box_file_items/back_up_control_box_files
+13.3.1 Sicherung der Steuerbox-Dateien
+
+# Sicherung der Steuerbox-Dateien
+
+[WARNUNG]
+Vergewissern Sie sich, dass Steuerbox und RB UI über **USB** verbunden sind. Die Sicherung wird nur bei dieser Verbindung unterstützt.
+
+Gehen Sie in der UI zu **Setup > Log** und klicken Sie auf die Schaltfläche **Backup Control-Box files**. Schlägt die Sicherung fehl, prüfen Sie die USB-Verbindung.
+
+[Abbildung]
+[Abbildung]
+
+Wenn Sie auf „Backup Control-Box files“ klicken, werden die Dateien unter dem im Popup-Fenster angezeigten Pfad gespeichert. Verbinden Sie das Tablet mit einem PC und stellen Sie die USB-Konfiguration des Tablets auf **Dateiübertragung**. Danach können Sie über den angegebenen Pfad auf die gespeicherten Dateien zugreifen.
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_control_box_file_items/location_of_the_back_up_files
+13.3.2 Speicherort der Sicherungsdateien
+
+# Speicherort der Sicherungsdateien
+
+Öffnen Sie **Tablet -> Android -> data**
+[Abbildung]
+
+Die Sicherungsdateien liegen im Verzeichnis **com.rainbow.cobot -> files**. Den richtigen Ordner erkennen Sie am Datum der Sicherung.
+
+Dieser Ordner enthält Log-Dateien und wsl-Dateien.
+[Abbildung]

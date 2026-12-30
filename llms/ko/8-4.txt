@@ -1,0 +1,1321 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/plc_xgt_protocol
+PLC(XGT Protocol)
+
+# PLC(XGT Protocol)
+
+## 1. 연결설정
+
+[그림]
+
+LS Electric PLC와 RB 시스템 사이에 통신을 연결하는 기능입니다. 소켓 번호, IP 주소 및 포트를 입력해주게 됩니다.
+
+또한, 프로토콜 타입, 연결 실패, 통신 에러 발생시 알람 팝업을 띄울지 무시할지를 결정할 수 있고 통신 타임 아웃 시간을 정할 수 있습니다.
+
+## 2. 단일 변수 쓰기
+
+[그림]
+
+PLC의 1개의 주소에 값을 입력하는 기능입니다. 이때 전송 값은 숫자 또는 변수(Variable)의 이름을 입력합니다.
+
+## 3. 단일 변수 읽기
+
+[그림]
+
+PLC의 1개의 주소에서 값을 읽어오는 기능입니다. 이때 읽은 값은 지정한 변수(Variable)에 저장합니다.
+
+## 4. 다중 숫자(배열) 쓰기
+
+[그림]
+
+PLC의 시작 주소부터 지정한 개수의 주소까지 숫자를 입력하는 기능입니다. 이때 미리 선언한 배열을 Array Name에 적어줘야 하고, 길이는 배열의 최대 길이인 20을 넘지 않아야 합니다.
+
+## 5. 다중 숫자(배열) 읽기
+
+[그림]
+
+PLC의 시작 주소부터 지정한 개수의 주소까지 데이터를 읽어오는 기능입니다. 이때 미리 선언한 배열을 Array Name에 적어줘야 하고, 길이는 배열의 최대 길이인 20을 넘지 않아야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/csv_file
+CSV File
+
+# CSV File
+
+## 1. 문자열 읽기
+
+[그림]
+
+CSV File로부터 문자열을 읽어오는 기능입니다. 해당 CSV File은 지정한 경로 내에 저장되어 있어야 합니다.
+
+## 2. 단일 숫자 읽기
+
+[그림]
+
+CSV File로부터 단일 숫자를 읽어오는 기능입니다. 해당 CSV File은 지정한 경로 내에 저장되어 있어야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/pickit
+Pickit
+
+# Pickit
+
+## 1. 연결설정
+
+[그림]
+
+Pickit과 RB 시스템 사이에 통신을 연결하는 기능입니다. 소켓 번호, IP 주소를 입력해주게 됩니다.
+
+또한, 연결 실패, 통신 에러 발생시 알람 팝업을 띄울지 무시할지를 결정할 수 있습니다.
+
+## 2. 명령어 전송
+
+[그림]
+
+Pickit으로 전송할 명령, 명령에 따른 데이터를 설정합니다.
+
+예제 5006
+
+## 3. 따라 하기: Pickit으로 제품 찾아 집기
+
+위의 연결 설정과 명령어 전송을 실제 작업 순서대로 사용해 봅니다. 하드웨어를 연결하고 캘리브레이션을 마친 다음, 비전이 찾은 제품을 로봇이 집습니다.
+
+### 3.1 개념
+
+- PICK-IT(3D 비전 시스템)을 이용하여 제품을 픽업하는 시스템입니다.
+- TCP 통신 기반으로 비전과 데이터를 주고받습니다.
+- 비전은 고정되어 있으며, 캘리브레이션 플레이트를 통해 비전과 로봇 좌표계를 쉽게 동기화할 수 있습니다.
+
+[그림: 개념 화면]
+
+### 3.2 하드웨어 구성 및 연결
+
+[그림: 하드웨어 구성 및 연결 화면]
+
+[그림: 하드웨어 구성 및 연결 화면]
+
+| 구분 | 설정 |
+|---|---|
+| PC IP Address | IP : 169.254.5.182 / Subnet mask : 255.255.255.0 |
+| Robot IP Address | IP : 169.254.5.182 (Port 5001) / Subnet mask : 255.255.255.0 / Gate way : 169.254.5.1 |
+
+※ 카메라 버전 또는 사양에 따라 IP 주소가 달라질 수 있습니다. 자세한 내용은 관련 문서를 확인하거나 PICK-IT 담당자에게 문의하시기 바랍니다.
+
+### 3.3 비전 캘리브레이션
+
+[그림: Calibration with vision 화면]
+
+1. Calibration 버튼을 클릭합니다.
+2. Start calibration 버튼을 클릭합니다.
+3. 카메라 설치 방식 및 로봇 타입을 선택합니다.
+4. Next 버튼을 클릭합니다.
+
+[그림: Calibration with vision 화면]
+
+5. 캘리브레이션 플레이트 설치 및 Calib-pos 티칭
+- 각 calib-pos 티칭 시, 캘리브레이션 플레이트의 최소 3면이 비전 카메라에 인식되어야 합니다.
+6. Next 버튼을 클릭합니다.
+7. 로봇 프로그램 실행을 통한 자동 캘리브레이션
+8. Next 버튼을 클릭합니다.
+
+※ PICK-IT 시스템 버전에 따라 캘리브레이션 방법이 달라질 수 있습니다. 자세한 내용은 관련 문서를 확인하거나 PICK-IT 담당자에게 문의하시기 바랍니다.
+
+[그림: Calibration with vision 화면]
+
+- 티칭 포인트 : Calib_Pos 1~5
+- Vision-PC 연결
+- 자동 비전 캘리브레이션
+- 캘리브레이션 요청 전송
+- Vision-PC와 로봇 간 연결 상태 확인 (선택 사항, 필수 아님)
+
+**Robot Program**
+
+[그림: Calibration with vision 화면]
+
+왼쪽부터 Connect to Vision-PC, Send calibration request 설정 화면입니다.
+
+[그림: Calibration with vision 화면]
+
+### 3.4 비전 프로그램 설정
+
+**설정 : ROI 및 비전 설정**
+
+[그림: Vision Program setting 화면]
+
+1. ROI 원점 설정
+2. ROI 크기 설정
+
+**검출 : 제품 설정 및 등록**
+
+[그림: Vision Program setting 화면]
+
+3. 제품 검출 허용오차 및 매칭 점수 설정
+
+**Picking : 툴 및 제품 픽 설정**
+
+[그림: Vision Program setting 화면]
+
+[그림: Vision Program setting 화면]
+
+1. 툴 형상 및 TCP 설정
+2. Pick 포인트 설정
+- PICK-IT은 다양한 방식으로 제품을 픽업할 수 있습니다. (예: 수평 픽업, 수직 픽업 등)
+3. Pick 작업 우선순위 및 기타 설정
+
+※ 자세한 내용은 관련 문서를 확인하거나 PICK-IT 담당자에게 문의하시기 바랍니다.
+
+### 3.5 로봇 프로그램 만들기
+
+[그림: Robot Program 화면]
+
+PICK-IT 시스템은 로봇 베이스 좌표계를 기준으로 보정값을 계산하므로, TCP 방향 값은 베이스 좌표계와 동일하게 설정하는 것을 권장합니다.
+
+- TCP 방향 변경 방법
+1) 제품을 픽업하는 방향으로 베이스 좌표계를 기준으로 로봇을 수평 이동시킵니다.
+2) 설정 – TCP 방향 변경 – 프레임 Global(Base) – TCP 방향 정보 변경
+
+[그림: Robot Program 화면]
+
+- Vision-PC 연결합니다.
+- PICK-IT 모드를 확인합니다. "Enable robot mode"가 아닌 경우, 웹 인터페이스에서 변경합니다.
+- 비전 및 제품 작업 모델 전송
+- Repeat : Pick(Vision) & Place
+- 비전 검출 상태 및 데이터 수신
+- 제품 검출 실패 또는 오류 발생 시, 원점으로 이동 후 프로그램을 정지합니다.
+- Pick 동작 : 픽 대기 오프셋 위치 설정 – TCP 타겟 좌표계를 기준으로 제품의 수직 방향에서 픽 대기 위치 설정
+
+[그림: Robot Program 화면]
+
+왼쪽부터 Connect to Vision-PC, Check the PICK-IT mode, Send Vision and Product Job Model 설정 화면입니다.
+
+[그림: Robot Program 화면]
+
+왼쪽부터 Receive Vision detection status & data, Set Pick-wait offset pos 설정 화면입니다.
+
+### 3.6 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/3d_vision_pickit)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/modbus_client_interrupt
+Modbus Client(Interrupt)
+
+# Modbus Client(Interrupt)
+
+## 1. 연결설정
+
+[그림]
+
+모드버스 통신에서 RB 시스템을 클라이언트로 연결하는 기능입니다. 소켓 번호, IP 주소를 입력해주게 됩니다.
+
+또한, 연결 실패, 통신 에러 발생시 알람 팝업을 띄울지 무시할지를 결정할 수 있습니다.
+
+## 2. 단일 변수 쓰기
+
+[그림]
+
+모드버스 통신을 통해 워드 타입 데이터를 1개의 주소에 값을 입력하는 기능입니다. 이때 전송 값은 숫자 또는 변수(Variable)의 이름을 입력합니다.
+
+## 3. 단일 숫자 읽기
+
+[그림]
+
+모드버스 통신을 통해 워드 타입 데이터 1개의 값을 해당 주소에서 읽어오는 기능입니다. 이때 읽은 값은 지정한 변수(Variable)에 저장하게 됩니다.
+
+## 4. 다중 숫자(배열) 쓰기
+
+[그림]
+
+모드버스 통신을 통해 워드 타입 숫자 데이터를 시작 주소부터 지정한 개수의 주소까지 입력하는 기능입니다.
+
+이때 미리 선언한 배열을 Array Name에 적어줘야 하고, 길이는 배열의 최대 길이인 20을 넘지 않아야 합니다.
+
+## 5. 다중 숫자(배열) 읽기
+
+[그림]
+
+모드버스 통신을 통해 시작 주소부터 지정한 개수의 주소까지 데이터를 읽어오는 기능입니다.
+
+이때 미리 선언한 배열을 Array Name에 적어줘야 하고, 길이는 배열의 최대 길이인 20을 넘지 않아야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/omron_plc_fins_protocol
+OMRON PLC(FINS Protocol)
+
+# OMRON PLC(FINS Protocol)
+
+## 1. 연결설정
+
+[그림]
+
+Omron PLC와 RB 시스템 사이에 통신을 연결하는 기능입니다. 소켓 번호, IP 주소 및 포트를 입력해주게 됩니다.
+
+또한, 연결 실패, 통신 에러 발생시 알람 팝업을 띄울지 무시할지를 결정할 수 있고 통신 타임 아웃 시간을 정할 수 있습니다.
+
+## 2. 단일 변수 쓰기
+
+[그림]
+
+PLC의 1개의 주소에 값을 입력하는 기능입니다. 이때 전송 값은 숫자 또는 변수(Variable)의 이름을 입력합니다.
+
+## 3. 단일 변수 읽기
+
+[그림]
+
+PLC의 1개의 주소에서 값을 읽어오는 기능입니다. 이때 읽은 값은 지정한 변수(Variable)에 저장합니다.
+
+## 4. 다중 숫자(배열) 쓰기
+
+[그림]
+
+PLC의 시작 주소부터 지정한 개수의 주소까지 숫자를 입력하는 기능입니다.
+
+이때 미리 선언한 배열을 Array Name에 적어줘야 하고, 길이는 배열의 최대 길이인 20을 넘지 않아야 합니다.
+
+## 5. 다중 숫자(배열) 읽기
+
+[그림]
+
+PLC의 시작 주소부터 지정한 개수의 주소까지 데이터를 읽어오는 기능입니다.
+
+이때 미리 선언한 배열을 Array Name에 적어줘야 하고, 길이는 배열의 최대 길이인 20을 넘지 않아야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/siemens_plc_s7_protocol
+Siemens PLC(S7 Protocol)
+
+# Siemens PLC(S7 Protocol)
+
+## 1. 연결설정
+
+[그림]
+
+Siemens PLC와 RB 시스템 사이에 통신을 연결하는 기능입니다. 소켓 번호, IP 주소를 입력해주게 됩니다.
+
+또한, 연결 실패, 통신 에러 발생시 알람 팝업을 띄울지 무시할지를 결정할 수 있고 통신 타임 아웃 시간을 정할 수 있습니다.
+
+## 2. 단일 변수 쓰기
+
+[그림]
+
+PLC의 1개의 주소에 값을 입력하는 기능입니다. 이때 전송 값은 숫자 또는 변수(Variable)의 이름을 입력합니다.
+
+## 3. 단일 숫자 읽기
+
+[그림]
+
+PLC의 1개의 주소에서 값을 읽어오는 기능입니다. 이때 읽은 값은 지정한 변수(Variable)에 저장합니다.
+
+## 4. 다중 숫자(배열) 쓰기
+
+[그림]
+
+PLC의 시작 주소부터 지정한 개수의 주소까지 숫자를 입력하는 기능입니다.
+
+이때 미리 선언한 배열을 Array Name에 적어줘야 하고, 길이는 배열의 최대 길이인 20을 넘지 않아야 합니다.
+
+## 5. 다중 숫자(배열) 읽기
+
+[그림]
+
+PLC의 시작 주소부터 지정한 개수의 주소까지 데이터를 읽어오는 기능입니다.
+
+이때 미리 선언한 배열을 Array Name에 적어줘야 하고, 길이는 배열의 최대 길이인 20을 넘지 않아야 합니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/onrobot_eye
+OnRobot Eye
+
+# OnRobot Eye
+
+## 1. 연결설정
+
+[그림]
+
+OnRobot Eye와 통신하기 위한 기능입니다. 소켓 번호, IP 주소를 입력해주게 됩니다.
+
+또한, 연결 실패, 통신 에러 발생시 알람 팝업을 띄울지 무시할지를 결정할 수 있습니다.
+
+## 2. 명령어 전송
+
+[그림]
+
+OnRobot Eye에 정해진 명령을 보낼 수 있습니다. 명령을 보냈을 때 통신 타임 아웃을 통해 타임 아웃 시간을 설정할 수 있습니다.
+
+## 3. 물체 감지
+
+[그림]
+
+[그림]
+
+OnRobot Eye의 작업 번호는 미리 설정되어 있어야 하며 설정된 작업을 실행하기 위한 기능입니다.
+
+해당 기능을 통해 얻어진 데이터의 경우 키보드의 속성을 Devices로 선택한 후 목록에서 사용할 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/example_2013_how_to_read_csv_file
+예제 2013. How to read CSV FILE
+
+# 예제 2013. How to read CSV FILE
+
+**사용 기능:** Make › Interface › Device Type(CSV File)
+
+## 1. 세부 설명
+
+### 1.1 CSV 파일 넣는 위치
+
+CSV 파일 위치: Galaxy › Android › data › com.rainbow.cobot › files › work
+
+[그림: 설정 화면]
+
+주의
+
+CSV 파일은 반드시 work 폴더에 넣어야 합니다.
+
+### 1.2 숫자 읽기: Read Variable
+
+Make › Interface › Device Type(CSV File) › Function(Read Variable)
+
+[그림: CSV File – Read Variable 화면]
+
+- File Name에 CSV 파일 이름을 입력합니다. (예: "csv_file")
+- Row, Column으로 읽을 칸을 지정합니다. 행과 열은 0번부터 시작합니다.
+- Variable name to store에 값을 저장할 변수(var_csv)를 지정합니다.
+
+[그림: CSV File – Read Variable 화면]
+
+### 1.3 문자열 읽기: Read String
+
+Make › Interface › Device Type(CSV File) › Function(String Variable)
+
+[그림: CSV File – Read String 화면]
+
+[그림: CSV File – Read String 화면]
+
+예제 2013
+
+## 2. 따라 하기: CSV에서 읽은 값으로 로봇 움직이기
+
+위에서 읽은 문자열을 관절 값 6개로 나누어, 로봇을 움직이는 데 사용해 봅니다.
+
+[그림: 예제 화면]
+
+CSV 파일의 한 칸에 저장된 문자열을 str_csv로 읽은 뒤, str_parse(str_csv, "S", "E", ",") 스크립트로 배열 arr_csv로 나누어 Move J의 각 관절 값으로 사용합니다.
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_read_csv_file)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/example_5013_3d_vision_mech_mind
+예제 5013. 3D Vision (Mech Mind)
+
+# 예제 5013. 3D Vision (Mech Mind)
+
+**사용 기능:** Interface (MechMind 3D)
+
+## 1. 세부 설명
+
+### 1.1 시스템 개요
+
+[그림: 시스템 개요 화면]
+
+- **Mech-Mind를 이용한 제품 피킹 시스템**: 이 시스템은 로봇의 엔드 이펙터에 직접 장착된 Mech-Mind 3D 카메라를 사용하여 제품을 식별하고 피킹합니다.
+- **TCP 기반 데이터 교환**: 로봇과 비전 시스템 간의 데이터 교환은 표준 TCP 통신 프로토콜을 기반으로 이루어집니다.
+- **Eye-in-Hand 캘리브레이션**: Eye-in-Hand 구성에서는 캘리브레이션 플레이트를 사용하여 로봇의 좌표계와 카메라의 좌표계를 정렬함으로써 높은 정밀도의 Eye-in-Hand를 보장합니다.
+
+### 1.2 하드웨어 설정
+
+| 하드웨어 구성 요소 | 소프트웨어 구성 요소 |
+|---|---|
+| Calibration Board (CGB-020) | Mech-Eye-Viewer |
+| Mech-Eye (Nano-GL) | Mech-Vision |
+
+[그림: 하드웨어 설정 화면]
+
+| 장치 | IP 주소 | Subnet mask |
+|---|---|---|
+| 로봇 | 192.168.1.a | 255.255.255.0 |
+| PC (Mech-Eye-Viewer, Mech-Vision, Port: A) | 192.168.1.b | 255.255.255.0 |
+| Mech-Eye mini-GL | 192.168.1.c | 255.255.255.0 |
+
+[그림: 하드웨어 설정 화면]
+
+### 1.3 비전 프로그램 초기 설정 (Mech-Eye)
+
+[그림: 비전 프로그램 초기 설정 (Mech-Eye) 화면]
+
+1. "Mech-Eye"를 실행하여 카메라를 설정합니다.
+2. 마우스를 해당 부분에 올려놓습니다.
+3. 설정(⚙) 버튼을 클릭합니다.
+4. IP를 설정합니다.
+5. "Apply" 버튼을 클릭합니다.
+6. "Connect" 버튼을 클릭합니다.
+
+[그림: 비전 프로그램 초기 설정 (Mech-Eye) 화면]
+
+7. 카메라(📷) 버튼을 클릭합니다.
+8. 물체에 맞게 매개변수를 설정합니다.
+9. "+" 버튼을 클릭합니다.
+10. 파라미터 이름을 설정합니다.
+11. "Current" 버튼을 클릭합니다.
+12. "Create" 버튼을 클릭합니다.
+
+### 1.4 캘리브레이션 설정 (Mech-Vision)
+
+[그림: 캘리브레이션 설정 (Mech-Vision) 화면]
+
+1. "Mech-Vision"을 실행하여 캘리브레이션을 설정합니다.
+2. "Camera Calibration" 버튼을 클릭합니다.
+3. "I've finished all checks" 버튼을 클릭합니다.
+4. "New calibration" 라디오 버튼을 클릭합니다.
+5. "Next" 버튼을 클릭합니다.
+
+[그림: 캘리브레이션 설정 (Mech-Vision) 화면]
+
+6. "Hand-eye calibration for custom robot"을 선택합니다.
+7. "Z->Y'->X'' (ZYX_ROTATED)"를 선택합니다.
+8. "Right-handed" 라디오 버튼을 클릭합니다.
+9. "Next" 버튼을 클릭합니다.
+10. "6-axis robot" 라디오 버튼을 클릭합니다.
+11. "Next" 버튼을 클릭합니다.
+12. Eye to hand 방법과 Eye in hand 방법 중 하나를 선택합니다. 여기서는 "Eye in hand" 방법을 선택합니다.
+13. "Next" 버튼을 클릭합니다.
+14. "Multiple random calibration board poses (Recommended for 6-axis or 4-axis robots.)" 라디오 버튼을 클릭합니다.
+15. "Calibrate" 버튼을 클릭합니다.
+
+**캘리브레이션 진행**
+
+[그림: 캘리브레이션 설정 (Mech-Vision) 화면]
+
+1. 연결(🔗) 버튼을 클릭하여 카메라와 연결합니다.
+2. "Next" 버튼을 클릭합니다.
+3. 사용 중인 캘리브레이션 보드에 맞는 번호를 선택합니다.
+4. "Capture continually" 버튼을 클릭한 후 캘리브레이션 보드가 빨간색 테두리 안에 있으면 "Stop capturing and detect position" 버튼을 클릭합니다.
+
+[그림: 캘리브레이션 설정 (Mech-Vision) 화면]
+
+5. "Check intrinsic parameters" 버튼을 눌러 보드가 제대로 인식되었는지 확인합니다.
+6. 인식에 성공하면 메시지가 표시됩니다.
+7. "Next" 버튼을 클릭합니다.
+
+[그림: 캘리브레이션 설정 (Mech-Vision) 화면]
+
+8. "Add images and record flange poses" 버튼을 클릭하여 현재 로봇 좌표와 카메라 좌표를 보정하는 작업을 진행합니다.
+9. 현재 자세를 입력합니다.
+10. "OK" 버튼을 클릭합니다.
+
+주의
+
+회전 각도는 z->y'->z''로 선택해야 합니다.
+
+[그림: 캘리브레이션 설정 (Mech-Vision) 화면]
+
+11. 최소 조건이 충족될 때까지 회전 및 직선 이동을 반복합니다.
+12. "Next" 버튼을 클릭합니다.
+13. 캘리브레이션 작업이 정확한지 확인합니다.
+14. "Save" 버튼을 클릭합니다.
+
+### 1.5 비전 프로그램 솔루션 설정
+
+[그림: 비전 프로그램 솔루션 설정 화면]
+
+1. Mech-Vision 화면으로 돌아갑니다.
+2. "Capture Images from Camera" 단계를 클릭합니다.
+3. "Select camera" 버튼을 클릭합니다.
+4. 연결(🔗) 버튼을 클릭하여 카메라와 연결합니다.
+5. "OK" 버튼을 클릭합니다.
+6. 이전에 생성한 캘리브레이션을 선택합니다.
+7. 이전에 생성한 카메라 파라미터를 선택합니다.
+
+[그림: 비전 프로그램 솔루션 설정 화면]
+
+8. 로봇과 Mech-Mind 서버를 연결하기 위한 설정을 구성합니다. 먼저 "Robot and Communication" 버튼을 클릭합니다.
+9. "Robot Communication Configuration" 버튼을 클릭합니다.
+10. "Custom robot"을 선택합니다.
+11. "Z->Y'->X'' (ZYX_ROTATED)"를 선택합니다.
+12. "Right-handed" 라디오 버튼을 클릭합니다.
+13. "Next" 버튼을 클릭합니다.
+14. "Standard Interface"를 선택합니다.
+15. "TCP Server"와 "ASCII"를 선택합니다.
+16. Mech-Mind 서버 포트 번호를 설정합니다.
+17. "Apply" 버튼을 클릭합니다.
+
+예제 5013
+
+## 2. 따라 하기: 비전이 찾은 제품 집기
+
+비전 설정이 끝났으면 로봇 프로그램을 만듭니다. Interface로 Mech-Vision에 연결해 촬영을 요청하고, 돌려받은 위치로 이동해 제품을 집습니다.
+
+### 2.1 로봇 프로그램 만들기
+
+[그림: 로봇 프로그램 화면]
+
+1. 먼저 RB UI를 실행합니다.
+2. "아이콘 확장" 버튼을 클릭합니다.
+3. "Interface" 아이콘을 클릭합니다.
+4. 생성된 "인터페이스" 블록을 클릭합니다.
+
+[그림: 로봇 프로그램 화면]
+
+- **Mech-Vision과 연결**: Function에서 "연결 구성(Connection Configure)"을 선택하고, 설정된 Mech-Vision의 IP 주소와 포트 번호를 입력합니다.
+
+- **Mech-Vision에 명령어 보내기**: Function에서 "명령어 전송(Send Command)"을 선택합니다.
+
+- Command: Mech-Vision으로 보낼 명령을 선택합니다. (예: Detect & Get Result (100))
+
+- Communication Time out (sec): 통신 지연 시간을 추가합니다.
+
+- Project ID: 프로젝트 ID를 설정합니다.
+
+- Recipe ID: 프로젝트 레시피 ID를 변경합니다. (레시피가 없다면 기본값 0으로 설정하면 됩니다.)
+
+- MechMind 동작 결과는 MECHMIND_STATUS(변수)와 MECHMIND_POS(포인트)에 저장됩니다.
+
+[그림: 로봇 프로그램 화면]
+
+- **Interface (Connection Configure)**: Mech-Vision과 연결합니다.
+- **Interface (Send Command, Detect & Get Result (100))**: Mech-Vision에 명령을 전송합니다.
+- **If → MECHMIND_STATUS**: Mech-Vision에서 객체가 정상적으로 인식되는지 여부를 확인합니다. (Mech-Vision 상태 정보: MECHMIND_STATUS)
+- **Move L (MECHMIND_POS 기준 Point)**: 인식된 객체의 위치를 반환하여 Pick & Place 합니다. (반환된 위치 정보: MECHMIND_POS)
+
+### 2.2 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/3d_vision_mechmind)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/interface_function_items/example_5017_fanuc_focas_protocol
+예제 5017. FANUC (Focas Protocol)
+
+# 예제 5017. FANUC (Focas Protocol)
+
+본 매뉴얼은 FANUC사의 Focas Protocol과 RB 컨트롤 박스의 통신 안내를 위한 매뉴얼입니다.
+
+**사용 기능:** Make › Interface › FANUC (Focas Protocol)
+
+RBC 시스템과 FANUC Focas Protocol 통신을 설정합니다.
+
+## 1. 세부 설명
+
+### 1.1 RB Driver 설치 및 컨트롤 박스 연결
+
+[그림: Connect, Select, Download, Install 순서로 진행하는 Rainbow Robotics Driver Manager 화면]
+
+1. **RB Driver 어플 설치하기**
+[다운로드](https://rainbowrobotics.github.io/rb_cobot_docs/ko/download#software-driver) 페이지에서 [RB_Driver.apk]를 다운로드하여 설치합니다. 앱 아이콘은 아래와 같습니다.
+
+[그림: RB Driver 앱 아이콘]
+
+2. **Driver와 컨트롤 박스 연결하기**
+Step 1 [Connect]를 클릭하여 드라이버 어플과 컨트롤 박스를 연결합니다. 연결은 USB를 이용합니다.
+3. **Driver 다운로드 후 설치하기**
+Step 2 [Select]에서 Fanuc (Focas) 선택 → Step 3 [Download] → Step 4 [Install] 순으로 실행합니다. 설치 완료 알림이 뜨면 [OK] 클릭 후 컨트롤 박스를 재부팅합니다.
+
+**RB Driver 설치 영상**
+
+[그림: 동작 영상]
+
+설치 순서는 다음과 같습니다.
+
+1. **Step 1**: Connect
+2. **Step 2**: Fanuc (Focas) 선택
+3. **Step 3**: Download
+4. **Step 4**: Install 후 컨트롤 박스 재부팅
+
+### 1.2 프로그램에서 FANUC 연결하기
+
+Make → Interface → FANUC (Focas Protocol)
+
+[그림: Make 페이지의 Interface 아이콘과 FANUC (Focas Protocol) 설정 창의 1~3번 항목]
+
+1. **Make 페이지 접속하기**
+Make 페이지에서 Interface 아이콘을 클릭합니다.
+2. **FANUC (Focas Protocol)**
+Device Type에서 FANUC (Focas Protocol)을 선택합니다.
+3. **연결하기**
+Function에서 [Connection Configure]를 선택한 뒤, 컨트롤 박스와 대역대가 같은 FANUC IP 주소를 입력합니다.
+
+### 1.3 컨트롤 박스와 FANUC의 IP 대역대 확인
+
+[그림: RB UI의 Socket/Serial 화면(왼쪽)과 FANUC의 공통설정 화면(오른쪽)에서 IP 주소를 확인하는 위치]
+
+1. **Set-up 페이지 접속하기**
+Set-up → Socket/Serial에서 컨트롤 박스의 IP 주소를 확인합니다. (컨트롤 박스 IP: 10.36.15.111)
+2. **IP 대역대 일치시키기**
+FANUC의 IP 주소는 컨트롤 박스와 대역대가 동일해야 합니다. 본 매뉴얼은 아래 IP로 진행합니다.
+
+| 장치 | IP 주소 |
+|---|---|
+| 컨트롤 박스 | 10.36.15.111 |
+| FANUC | 10.36.15.200 |
+
+### 1.4 Ping Test로 연결 확인
+
+[그림: Ping Test 성공 알림이 나타난 Socket/Serial 화면]
+
+1. **Socket/Serial 접속하기**
+Set-up → Socket/Serial로 이동합니다.
+2. **Ping Test 실행하기**
+Ping Test에 FANUC IP 주소를 입력하고 [Test]를 누릅니다.
+3. **연결 확인하기**
+“Ping Test to 10.36.15.200 success” 알림이 뜨면 FANUC과 컨트롤 박스가 연결된 상태입니다.
+
+### 1.5 PMC Type 참고표
+
+| Address Area | D | 활용 예 |
+|---|---|---|
+| R — 내부 릴레이 | PMC 내부의 비트 신호 | 로봇 준비 완료, 공작기계 작업 완료, 로봇 작업 요청, 공작기계 동작 허가 등 상태와 요청 신호 교환 |
+| T — 타이머 | PMC 타이머 관련 데이터 | 요청 후 응답 대기 시간, 동작 지연 시간 등 시간 조건 처리 |
+| C — 카운터 | PMC 카운터 관련 데이터 | 가공 완료 수량, 로딩 횟수 등 누계값 관리 |
+| D — 데이터 테이블 | PMC 데이터 테이블의 값 | 품번, 작업 번호, 수량, 상태 코드 등 숫자 데이터 교환 |
+
+Address 영역에 대한 설명은 FOCAS 공식 매뉴얼을 참고하세요.
+
+예제 5017
+
+## 2. 따라 하기: FANUC과 데이터 주고받기
+
+연결을 확인했으면 데이터를 주고받는 예제 프로그램을 작성합니다. FANUC 연결 설정은 세 예제에 공통이고, 예제마다 쓰는 주소와 값이 다릅니다.
+
+### 2.1 공통: FANUC 연결 설정
+
+[그림: Connection Configure에서 FANUC IP 주소와 포트 번호를 입력하는 화면]
+
+1. **FANUC IP 주소**
+FANUC IP Addr에 FANUC의 IP 주소를 입력합니다. 컨트롤 박스와 같은 대역대로 구성했습니다. (FANUC IP: 10.36.15.200, 컨트롤 박스 IP: 10.36.15.111)
+2. **Port 번호**
+FANUC Port Num은 8193으로 고정입니다. (Port Num: 8193)
+
+### 2.2 예제 1: R 주소에 값 하나 쓰기
+
+R 주소 0번에 값 10을 넣는 예제입니다.
+
+[그림: R 주소 0번에 값 10을 쓰는 Write Single variable 설정]
+
+1. **FANUC 연결 설정**
+프로그램 시작 시 [Socket Number 0]번으로 FANUC과 연결합니다.
+2. **R 주소 0번에 값 10 쓰기**
+Write Variable로 전송 값을 FANUC의 PMC R 0번 주소에 씁니다. (전송 값: 10, 주소 값: PMC R · 0, 타입: Byte (1))
+
+**로봇 프로그램 실행 화면**
+
+[그림: 동작 영상]
+
+1. FANUC 연결: **Socket 0**
+2. R 주소 0번: **값 10 쓰기**
+
+**실제 FANUC 화면 영상**
+
+[그림: 동작 영상]
+
+화면에서 확인할 주소는 다음과 같습니다.
+
+1. PMC 주소: **R0000**
+2. 쓴 값 (DEC): **10**
+3. 표시 값 (HEX): **0A**
+
+### 2.3 예제 2: D 주소에 값 하나 쓰기
+
+D 주소 7번에 값 255를 넣는 예제입니다.
+
+[그림: D 주소 7번에 값 255를 쓰는 Write Single variable 설정]
+
+1. **FANUC 연결 설정**
+프로그램 시작 시 Socket 0번으로 FANUC과 연결합니다.
+2. **D 주소 7번에 값 255 쓰기**
+Write Variable로 전송 값을 FANUC의 PMC D 7번 주소에 씁니다. (전송 값: 255, 주소 값: PMC D · 7, 타입: Byte (1))
+
+**실제 FANUC 화면 영상**
+
+[그림: 동작 영상]
+
+화면에서 확인할 주소는 다음과 같습니다.
+
+1. PMC 주소: **D0007**
+2. 쓴 값 (DEC): **255**
+3. 표시 값 (HEX): **FF**
+
+### 2.4 예제 3: R 주소에 배열 쓰기
+
+R 주소 1번부터 2개의 주소에 배열 값 {10, 11}을 넣는 예제입니다.
+
+[그림: R 주소 1번부터 배열을 쓰는 Write Array 설정]
+
+1. **FANUC 연결 설정**
+프로그램 시작 시 [Socket Number 0]번으로 FANUC과 연결합니다.
+2. **변수 할당하기**
+배열 my_arr1에 {10, 11} 할당
+
+3. **R 주소 1번부터 배열 값 쓰기**
+[Write Array]를 선택하여 PMC R 1번 주소부터 값을 씁니다. (배열 · 길이: my_arr1 · 2, 시작 주소: PMC R · 1, 타입: Byte (1))
+
+**실제 FANUC 화면 영상**
+
+[그림: 동작 영상]
+
+화면에서 확인할 주소는 다음과 같습니다.
+
+1. PMC 주소: **R0001, R0002**
+2. R0001 값: **10 (0A)**
+3. R0002 값: **11 (0B)**
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/focas_protocol)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/end_effector
+8.6 엔드이펙터 기능
+
+# 엔드이펙터 기능
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/end_effector_items/tcp_set_function
+8.6.1 TCP 설정(TCP Set) 기능
+
+# TCP 설정(TCP Set) 기능
+
+[그림]
+
+[그림]
+
+Setup의 Tool List에 미리 저장해 놓은 TCP 값으로 프로그램 실행 중 TCP 값을 변경하는 기능입니다.
+
+총 5개의 툴을 TCP로 설정할 수 있습니다. 다시 TCP 값을 바꾸거나 프로그램이 종료되기 전까지 변경되지 않습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/end_effector_items/gripper_function
+8.6.2 그리퍼(Gripper) 기능
+
+# 그리퍼(Gripper) 기능
+
+[그림]
+
+협동 로봇 전용 그리퍼를 위한 전용 기능입니다. Robotiq사의 그리퍼 등 다양한 회사의 협동 로봇 그리퍼를 편리하게 테스트하고 사용 및 프로그램에 삽입 가능합니다.
+
+단순 I/O 방식이 아닌, RS485 등의 시리얼 통신을 사용하거나 CRC 사용 등, 사용자가 프로그래밍해서 쓰기에 번거로운 그리퍼 사용을 편리하게 도와주는 기능입니다.
+
+그리퍼 기능을 프로그램 Tree에 추가합니다. 추가된 그리퍼를 클릭해보면 아래와 같습니다.
+
+[그림]
+
+1. 선택한 제조사에서 제공되는 그리퍼 제품군을 선택합니다.
+2. 그리퍼가 연결되는 부분을 선택합니다(Control Box, Tool Flange).
+3. 그리퍼로 사용할 기능을 선택합니다.
+
+주의
+
+- 그리퍼 기능에서 제공되는 제품 목록은 사용자 피드백을 통해 업데이트 됩니다.
+
+예제 5007
+
+## 1. 따라 하기: OnRobot 그리퍼로 잡고 놓기
+
+그리퍼를 연결하고, 위에서 설명한 Gripper 기능으로 초기화와 움직임을 설정합니다. 잡았는지 여부는 변수로 확인합니다.
+
+### 1.1 개념
+
+- 로봇과 온로봇 그리퍼를 연결하는 방법은 두 가지가 있습니다.
+1) 툴 플랜지에 연결
+2) TCP/IP 통신을 통해 온로봇 박스를 RB 컨트롤러에 연결
+- 온로봇 그리퍼 제어가 용이한 툴 플랜지 연결 방식을 권장합니다.
+- 툴 플랜지를 사용할 경우 연결 케이블을 제작해야 합니다.
+- Compute Box를 사용할 경우 TCP 통신을 통해 로봇과 연결해야 하며, IP 주소와 포트를 확인해야 합니다.
+
+[그림: 개념 화면]
+
+(On-Robot 2FG7)
+
+### 1.2 하드웨어 연결 – Tool Flange
+
+[그림: 하드웨어 연결 – Tool Flange 화면]
+
+On-Robot 8Pin Connector(왼쪽)와 RB 12Pin Connector(오른쪽)의 연결입니다.
+
+주의
+
+제작 시 쇼트(단락)가 발생하지 않도록 주의하십시오.
+
+### 1.3 하드웨어 연결 – Computer Box
+
+[그림: 하드웨어 연결 – Computer Box 화면]
+
+Robot IP Address
+
+\- IP : 162.168.1.100 (Port 502)
+
+\- Subnet mask : 255.255.255.0
+
+\- Gate way : 192.168.1.1
+
+※ On-Robot의 IP 및 포트는 고정되어 있습니다.
+
+또한 computer box를 사용할 경우 RB 소프트웨어를 최신 버전으로 업데이트하는 것을 권장합니다.
+
+### 1.4 로봇 프로그램 만들기
+
+[그림: 로봇 프로그램 화면]
+
+- Gripper (Initialization): Grip 초기화
+- Gripper (Movement): Grip 움직임
+- If OR_2FG7_STATE != 2: Grip 상태 확인
+
+[그림: 로봇 프로그램 화면]
+
+Grip Initialization(왼쪽)과 Grip Movement(오른쪽) 화면입니다.
+
+**On-Robot Grip-Status**
+
+| Code | Descrip. |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Command | Descrip. |
+|---|---|
+| OR_2FG7_POS_EXT | (External grip) Current Pos |
+| OR_2FG7_POS_INT | (Internal grip) Current Pos |
+| OR_2FG7_MIN_EXT | (External grip) Minimum Pos |
+| OR_2FG7_MAX_EXT | (External grip) Maximum Pos |
+| OR_2FG7_MIN_INT | (Internal grip) Minimum Pos |
+| OR_2FG7_MAX_INT | (Internal grip) Maximum Pos |
+| OR_2FG7_FORCE | Current Force |
+
+※ Grip 방향 : 그립 방향 선택
+
+[그림: 로봇 프로그램 화면]
+
+### 1.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/onrobot_gripper)에서 볼 수 있습니다.
+
+예제 5008
+
+## 2. 따라 하기: Robotiq 그리퍼로 잡고 놓기
+
+그리퍼를 연결하고, Gripper 기능을 초기화, 리셋, 움직임 순서로 넣어 프로그램을 만듭니다.
+
+### 2.1 개념
+
+- 로봇과 그리퍼를 연결하는 방법은 두 가지가 있습니다.
+1) 툴 플랜지에 연결
+2) RB 컨트롤러에 연결
+- Robotiq 그리퍼 제어가 용이한 툴 플랜지 연결 방식을 권장합니다.
+- 툴 플랜지를 사용할 경우 연결 케이블을 제작해야 합니다.
+- RB 컨트롤러에 연결할 경우 USB 포트를 통해 로봇과 통신해야 합니다.
+
+[그림: 개념 화면]
+
+(Robotiq Hand-E)
+
+### 2.2 하드웨어 연결 – Tool Flange
+
+[그림: 하드웨어 연결 – Tool Flange 화면]
+
+Robotiq's tool changer(왼쪽)와 RB 12Pin Connector(오른쪽)의 연결입니다. 오른쪽 커넥터 그림은 로봇 쪽에 장착되는 커넥터 모습입니다.
+
+주의
+
+제작 시 쇼트(단락)가 발생하지 않도록 주의하십시오.
+
+### 2.3 하드웨어 연결 – Control box
+
+[그림: 하드웨어 연결 – Control box 화면]
+
+### 2.4 로봇 프로그램 만들기
+
+[그림: 로봇 프로그램 화면]
+
+- Gripper (Initialization): Gripper 초기화
+- Gripper (Reset): Gripper 리셋
+- Gripper (Movement): Gripper 구동
+
+[그림: 로봇 프로그램 화면]
+
+왼쪽부터 Grip 초기화, Grip 리셋, Grip 구동 화면입니다.
+
+[참고]
+듀얼 그리퍼를 사용하는 경우, 2번째 그리퍼의 ID를 10으로 변경하고 "Gripper Connection Point"를 "Tool Flange (second, ID=10)"로 설정합니다.
+
+### 2.5 실행해서 확인하기
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/robotiq_gripper)에서 볼 수 있습니다.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/force_control
+8.7 힘 제어
+
+# 힘 제어
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/force_control_items/force_function
+8.7.1 힘(Force) 기능
+
+# 힘(Force) 기능
+
+[그림]
+
+힘 제어를 위한 기능입니다. 힘 제어 기능 하위에 포함된 동작들은 설정된 힘을 주도록 궤적이 자동으로 변경됩니다.
+
+[그림]
+
+원하는 힘 제어 모드, 힘 제어에 사용할 센서, 그리고 힘 제어 대상 값을 선택 및 입력하면 됩니다.
+
+아래 그림의 좌측은 일반적인 동작만 할 경우입니다. 평면 위 공중에서 동작이 시작되어 공중에서 끝나는 동작입니다.
+
+이 동작을 그대로 힘 제어의 하위 항목으로 넣으면, 일정 힘으로 지면을 누르는 동작으로 변경됩니다(힘 제어 세팅을 지면 방향으로 할 경우).
+
+[그림]
+
+[(좌) 힘 제어 적용 전 / (우) 힘 제어를 함께 사용할 경우]
+
+## 1. 세부 설명
+
+### 1.1 힘 제어의 동작 원리
+
+[Force] 기능은 힘 제어를 위한 기능입니다.
+
+이 기능은 원하는 동작 명령을 [Force] 아래에 배치하여 사용하는 방식입니다.
+
+로봇은 기본 궤적에 힘 제어를 위한 궤적을 추가하여 동작하게 됩니다.
+
+[그림: 원래 경로(Original Path)와 원하는 힘(Desired Force)을 더해 힘 제어 경로(Force-Controlled Path)가 만들어지는 그림]
+
+아래 그림의 왼쪽은 일반 동작만을 나타냅니다.
+
+동작은 평면 위의 공중에서 시작하여 공중에서 종료됩니다.
+
+이 동작을 그대로 힘 제어의 하위 항목으로 넣으면, 특정 힘으로 바닥을 누르는 동작으로 변경됩니다.
+
+(힘 제어를 바닥 방향으로 설정한 경우)
+
+[그림: 일반 동작(왼쪽)과 Force 아래에 넣은 동작(오른쪽)]
+
+### 1.2 필요한 장비
+
+**[F/T Sensor]**
+
+[Force] 기능을 사용하려면 외부 F/T(Force/Torque) 센서가 필요합니다.
+
+Rainbow-Robotics에서 지원하는 F/T 센서를 장착해야 합니다.
+
+사용자는 [Setup page] → [Interface]에서 지원되는 F/T 센서 목록을 확인할 수 있습니다.
+
+Rainbow 로봇 팔에 내장형 F/T 센서가 있는 경우에는 외부 F/T 센서가 필요하지 않습니다.
+
+(현재 지원되는 외부 F/T 센서: Robotiq FT300, OnRobot HEX, Robotous RFT 등)
+
+[그림: 외부 F/T 센서 3종]
+
+**[Tool]**
+
+툴을 설치합니다.
+
+툴은 샌더(sander), 연마 도구(polishing tool) 등 다양한 장비가 될 수 있습니다.
+
+수행하려는 작업에 적합한 툴을 선택하여 설치합니다.
+
+[그림: 샌더와 연마 도구]
+
+[Force] 기능을 사용하기 위해서는 다양한 센서와 다양한 툴을 조합하여 사용할 수 있습니다.
+
+[그림: Robotiq FT300 센서와 그라인더(왼쪽), OnRobot HEX 센서와 샌더(오른쪽)를 조합한 예]
+
+예제 5015
+
+## 2. 따라 하기: FT 센서 연결하고 값 확인하기
+
+**사용 기능:** Set-up, FT Sensor
+
+힘 제어를 사용하려면 먼저 외부 FT 센서가 필요합니다. 센서를 연결하고, 로봇 화면에서 힘 값이 보이는지 확인합니다.
+
+### 2.1 센서 연결하고 선택하기
+
+1. 사용할 센서의 핀맵을 확인하여 배선하신 후, 아래 그림에 표시된 포트에 연결합니다.
+
+[그림: FT 센서를 연결하는 포트]
+
+2. 사용중인 센서를 선택한 후, 하단의 [저장] 버튼을 클릭합니다.
+
+[그림: System 화면의 외부 F/T 센서 목록과 저장 버튼]
+
+3. 설정이 저장되면 로봇 팔의 전원을 먼저 차단한 후, 컨트롤 박스의 전원을 차단합니다. 이후 시스템을 재부팅하여 변경된 설정을 적용합니다.
+
+### 2.2 ROBOTOUS, AIDIN 제품의 추가 설정
+
+사용 중인 FT 센서가 **ROBOTOUS** 또는 **AIDIN** 제품인 경우, 아래 경로에서 사용자 명령을 입력해야 합니다.
+
+경로: [Make] → [유틸리티] > [기능 목록: 관절 정보] → [사용자 명령 입력]
+
+[그림: 유틸리티 아이콘]
+
+[그림: 유틸리티 창의 ① 기능 목록, ② 사용자 명령 입력, ③ 전송 버튼]
+
+제품에 따라 아래 명령어를 입력한 후 전송합니다.
+
+- ROBOTOUS 제품 : **ROBOTOUS_ID_SETTING()**
+- AIDIN제품: **AIDIN_ID_SETTING()**
+
+명령어 전송이 완료되면 전체 시스템을 재부팅합니다.
+
+### 2.3 힘과 토크 값 확인하기
+
+제품 설정이 완료되면 하단에 표시되는 Fx, Fy, Fz, Mx, My, Mz 값을 확인할 수 있습니다.
+
+[그림: 화면 오른쪽 아래의 Fx, Fy, Fz, Mx, My, Mz 값]
+
+- **Fx, Fy, Fz** : 각 축 방향의 힘(Force) 값
+- **Mx, My, Mz** : 각 축 방향의 토크(Moment) 값
+
+힘의 단위는 **N**, 토크의 단위는 **Nm**입니다.
+
+### 2.4 센서 초기화하기
+
+화면 우측의 [설정]을 통해 외부 FT 센서 초기화 및 고급 설정을 수행할 수 있습니다.
+
+[그림: 설정 아이콘]
+
+[그림: 외부 F/T 센서의 현재 신호를 보여 주는 설정 창]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/5000/ft_sensor)에서 볼 수 있습니다.
+
+예제 3002
+
+## 3. 따라 하기: 일정한 힘으로 표면 샌딩하기
+
+**사용 기능:** Force-Control / Move L,PB / Interface-Modbus
+
+위에서 설명한 힘 제어로 휘어진 표면을 20N의 힘으로 샌딩하는 프로그램을 만들어 봅니다. [Force] 기능을 사용할 때는 아래 절차를 따르는 것을 권장합니다. 이는 권장 사항일 뿐이며 필수 사항은 아닙니다.
+
+- **Step 1**: 하드웨어 장비 설치
+- **Step 2**: TCP/센서 세팅 설정
+- **Step 3**: 프로그램/기본 궤적 티칭
+- **Step 4**: Sander On/Off 신호 추가
+- **Step 5**: 기본 궤적을 [Force] 기능 아래에 배치
+- **Step 6**: 원하는 제품 품질을 위한 로봇 속도와 힘 기능 파라미터 튜닝
+
+### 3.1 Step 1: 하드웨어 장비 설치
+
+**[예제 구성]**
+
+이 문서에서는 예시로 OnRobot HEX 센서와 OnRobot Sander가 장착된 경우를 살펴봅니다.
+
+[그림: OnRobot HEX 센서와 샌더를 장착한 로봇, 그리고 센서와 샌더를 컨트롤 박스에 연결하는 배선]
+
+### 3.2 Step 2: TCP/센서 세팅 설정
+
+**TCP 위치 설정**
+
+[Force] 기능은 원하는 힘이 가해지도록 TCP 위치를 변경하는 기능입니다.
+
+따라서 설치된 툴의 TCP 설정을 사전에 수행해야 합니다.
+
+설치된 툴의 치수에 맞게 TCP 위치 값을 설정합니다.
+
+TCP 위치는 [Setup page] → [Tool]에서 변경할 수 있습니다.
+
+Rainbow Robotics의 Tool 기준 좌표계에 맞도록 적절한 치수를 입력해야 합니다.
+
+[그림: Rainbow Robotics의 Tool 기준 좌표계]
+
+일반적으로 TCP는 ‘힘이 작용하는 지점(point of application of force)’ 부근에 설정합니다.
+
+[그림: 그라인더에서 힘이 작용하는 지점(빨간 점)]
+
+아래 그림의 위쪽은 툴의 길이가 180 mm인 경우로 TCP = [0, -180, 0], 아래쪽은 툴의 길이가 140 mm인 경우로 TCP = [0, -140, 0]입니다.
+
+[그림: 툴 길이에 따라 TCP 값을 입력하는 두 가지 예]
+
+툴이 옆으로 뻗어 있는 경우에는 세 방향의 길이를 모두 입력합니다. 이 경우 TCP = [-300, -180, 60]입니다.
+
+[그림: TCP가 툴 플랜지에서 300 mm, 180 mm, 60 mm 떨어진 예]
+
+**F/T 센서 선택**
+
+또한 [Setup page] → [Interface]에서 연결된 외부 F/T 센서를 선택해야 합니다.
+
+선택 후 저장을 완료하면 외부 F/T 센서의 데이터를 수신하기 위해 시스템 전체를 재부팅해야 합니다.
+
+[그림: Interface 화면에서 외부 F/T 센서를 선택하는 위치]
+
+모든 하드웨어 배선과 소프트웨어 설정이 올바르게 완료되면 [Make page]의 오른쪽 하단에서 센서 값이 변하는 것을 확인할 수 있습니다.
+
+이 영역에 표시되는 센서 값은 센서 제조사의 좌표계를 기준으로 표시됩니다.
+
+[그림: Make 화면 오른쪽 아래에 표시되는 센서 값]
+
+**OnRobot HEX F/T 센서를 사용하는 경우**
+
+시스템 IP 주소를 다음과 같이 설정해야 합니다.
+
+OnRobot 제품은 컨트롤 박스에 직접 연결되는 것이 아니라, OnRobot Compute Box를 통해 연결됩니다.
+
+[그림: 고정 IP 주소가 192.168.1.1인 Compute Box와 컨트롤 박스를 LAN 케이블로 연결한 모습]
+
+OnRobot Compute Box의 IP 주소는 기본적으로 **192.168.1.1**로 고정되어 있습니다.
+
+따라서 로봇 컨트롤 박스의 IP 주소를 변경해야 합니다.
+
+**192.168.1.10 ~ 192.168.1.100** 사이의 값을 사용하는 것을 권장합니다.
+
+- IP: 192.168.1.10
+- Netmask: 255.255.255.0
+- Gateway: 192.168.1.1
+
+로봇 컨트롤 박스의 IP 주소는 [Setup page] → [Socket/Serial]에서 설정할 수 있습니다.
+
+위 값들은 사용 중인 네트워크 환경에 따라 달라질 수 있습니다.
+
+[그림: Socket/Serial 화면의 컨트롤 박스 IP 주소 설정]
+
+### 3.3 Step 3: 프로그램 / 기본 궤적 티칭
+
+앞에서 언급했듯이 **Force 제어를 위해서는 기본 궤적(Basic Trajectory)이 필요합니다.**
+
+아래와 같이 표면을 샌딩하는 예제를 살펴보겠습니다.
+
+[그림: 표면을 따라 움직이고 Home으로 돌아오는 기본 궤적]
+
+편의를 위해 각 포인트의 이름을 다음과 같이 정의합니다.
+
+[그림: StartPoint, P1, P2, P3, Home으로 이름을 붙인 기본 궤적]
+
+**Step 3-1: 조그(Jog) 또는 직접 교시 기능을 사용하여 다음 포인트들을 티칭합니다.**
+
+[그림: Move L과 Move PB로 만든 프로그램과 포인트별 로봇 위치]
+
+Move PB(Point Blend)을 사용할 때, 툴의 회전을 반영하기 위해 회전 옵션을 [Intended]로 설정합니다.
+
+[그림: Move PB의 회전 옵션을 Intended로 선택하는 화면]
+
+목표 지점에 도달한 후 툴을 위쪽으로 50 mm 들어 올릴 예정이므로, 아래와 같이 MoveL-relative 이동 옵션을 사용합니다.
+
+[그림: 마지막 Move L의 Point를 Relative 타입으로 설정하는 화면]
+
+**Step 3-2: 궤적 속도 설정**
+
+샌딩 작업과 같은 경우에는 구간별로 속도를 조절해야 합니다.
+
+편리한 속도 제어를 위해 샌딩 구간의 앞과 뒤에 [Set-TCP Linear Speed Limit] 기능을 추가합니다.
+
+[그림: 샌딩 구간의 앞과 뒤에 TCP Linear Speed Limit을 넣은 프로그램과 설정 창]
+
+샌딩 구간 앞에 삽입된 이 기능을 통해 Speed Bar가 100%일 때 선형 속도를 100 mm/s로 설정했습니다.
+
+**Step 3-3: 충돌 감지 비활성화**
+
+가압력으로 인해 오검출(불필요한 충돌 감지)이 발생할 수 있으므로 충돌 감지 기능을 일시적으로 비활성화합니다.
+
+[그림: 충돌 감지를 끄는 Set 명령과 설정 창]
+
+Step 3-1부터 Step 3-3까지 수행하면 다음과 같은 TCP 궤적이 생성됩니다.
+
+[그림: 표면을 따라 이동한 뒤 처음 위치로 돌아오는 TCP 궤적]
+
+이때 ‘StartingPoint’, ‘p1’, ‘p2’, ‘p3’는 표면에 접촉한 상태에서 티칭되었기 때문에 로봇은 대상 표면을 긁으며(접촉하며) 이동하게 됩니다.
+
+따라서 궤적을 공중으로 이동시켜야 합니다. (중요 !!!)
+
+**Step 3-4: 목표 포인트 이동(shift)**
+
+[그림: XYZ Shift를 켜는 Set 명령과 설정 창, 그리고 Shift 기능을 끄는 Set 명령]
+
+Step 3-4에서 Shift 기능을 적용하면 TCP 궤적은 아래와 같이 변경됩니다.
+
+[그림: Shift 적용 전(왼쪽)과 적용 후(오른쪽)의 TCP 궤적]
+
+중요: 왜 공중에서 동작을 시작해야 하는가
+
+[Force] 기능은 처음 시작될 때 센서 값을 0으로 인식합니다.
+
+따라서 [Force] 기능이 시작될 때 툴에 가해지는 힘은 0이어야 합니다.
+
+즉, [Force] 기능은 반드시 공중에서 시작해야 합니다.
+
+### 3.4 Step 4: Sander On/Off 신호 추가
+
+이 구간은 **OnRobot Sander의 ON/OFF를 제어하는 명령을 추가하는 단계**입니다.
+
+다른 샌더나 폴리싱 툴을 사용하는 경우에는 이 내용이 중요하지 않을 수 있습니다.
+
+OnRobot Sander는 **F/T 센서와 마찬가지로 OnRobot Compute Box에 연결됩니다.**
+
+이때 Compute Box를 통해 Sander를 제어하기 위해 **Modbus TCP 통신**을 사용합니다.
+
+Modbus TCP 통신은 **[Interface] 기능을 통해 사용할 수 있습니다.**
+
+(Modbus TCP에 대한 자세한 내용은 [예제 2007. Modbus Client Interrupt](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/communication_items/modbus_tcp_client_function)를 참고하십시오.)
+
+1. OnRobot Compute Box를 Modbus TCP 통신으로 연결합니다. OnRobot 기술 문서에 따르면 Device ID 65를 사용해야 합니다.
+
+[그림: Interface의 Connection Configure에서 IP 주소와 Device ID 65를 입력하는 화면]
+
+2. Sander의 RPM을 9000으로 설정합니다. OnRobot 매뉴얼에 따르면 Address 1은 모터 RPM을 설정하는 영역입니다. Address 1에 1000~9000 사이의 값을 전송하면 Sander의 동작 RPM이 설정됩니다.
+
+[그림: Address 1에 9000을 보내는 설정]
+
+3. Sander를 켜고 끄는 명령을 넣습니다. OnRobot 매뉴얼에 따르면 Address 0은 모터 ON/OFF 제어 영역입니다. Address 0에 1을 전송하면 모터가 켜지고, Address 0에 0을 전송하면 모터가 꺼집니다.
+
+[그림: Address 0에 1을 보내 모터를 켜고 0을 보내 끄는 설정]
+
+4. 모터를 켠 후 RPM이 원하는 속도까지 상승할 때까지 대기하기 위해 [Wait] 기능을 추가하여 사용합니다.
+
+[그림: 모터를 켠 다음에 Wait 1초를 넣은 프로그램]
+
+### 3.5 Step 5: 기본 궤적을 [Force] 기능 아래에 배치
+
+이제 [Force] 기능을 사용하여 기본 궤적에 원하는 힘을 동시에 반영할 차례입니다.
+
+샌딩 작업 구간의 이동 명령을 [Force] 기능 아래에 배치합니다.
+
+[그림: Move PB를 Force 아래로 옮기기 전(왼쪽)과 옮긴 후(오른쪽)의 프로그램]
+
+또한 Force 제어가 시작된 후 공구가 표면으로 내려오는 데 걸리는 시간을 고려하기 위해 [Wait] 기능을 사용하였습니다. (위 그림의 노란 선)
+
+아래와 같은 설정을 통해 표면을 20N(약 2kg)의 힘으로 누르도록 Force 제어를 설정하였습니다.
+
+[그림: Force Control 창에서 Y축 목표 값을 -20N으로 입력한 화면]
+
+Step 3-4에서 설정한 원래 경로에 Step 5에서 설정한 Force 제어가 더해져, 로봇이 표면을 누르며 움직입니다.
+
+[그림: 원래 경로와 Force 제어 설정이 더해진 최종 경로]
+
+### 3.6 Step 6: 원하는 제품 품질을 위한 파라미터 값 튜닝
+
+다음 항목들은 샌딩 또는 폴리싱 작업에서 제품의 품질에 영향을 줄 수 있습니다.
+
+원하는 품질을 얻기 위해 아래 파라미터들을 미세 조정하십시오.
+
+- 로봇 이동 속도
+- 궤적 (기본 궤적의 부드러움 정도)
+- Sander/Polisher 회전 속도
+- Sandpaper의 재질 / sandpaper의 특성
+- 가압력
+
+### 3.7 실행해서 확인하기
+
+힘 제어를 여러 작업에 적용한 영상입니다.
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+[그림: 동작 영상]
+
+### 3.8 참고: Robotiq FT300을 사용하는 경우
+
+Robotiq FT300 센서는 아래와 같이 컨트롤 박스에 연결합니다.
+
+[그림: Robotiq FT300을 컨트롤 박스의 USB와 24V 전원에 연결하는 배선]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_force_control)에서 볼 수 있습니다.

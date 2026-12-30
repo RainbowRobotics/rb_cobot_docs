@@ -1,0 +1,177 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/interface_items/onrobot_box
+
+# OnRobot Box
+
+[Abbildung]
+
+1. Stellen Sie die IP-Adresse für die Einrichtung der OnRobot Box ein.
+
+Beispiel 3006
+
+## 1. Schritt für Schritt: Werkstücke und Landmarken mit OnRobot Eye finden
+
+**Verwendete Funktionen:** Interface (OnRobot Eye)
+
+In diesem Beispiel installieren Sie die Kamera OnRobot Eye, finden Werkstücke und Landmarken und bewegen den Roboter. Die Kamera muss nur einmal zu Beginn eingerichtet werden.
+
+### 1.1 OnRobot Eye einrichten
+
+1. Verbinden Sie die Eye Box mit dem PC.
+2. Öffnen Sie einen Browser und rufen Sie 192.168.1.1 auf.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+3. Geben Sie USERNAME und PASSWORD der Erstanmeldung ein. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+4. Wählen Sie Eyes.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+5. Prüfen Sie die Geräteinformationen.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+6. Prüfen Sie die Mounting Settings. Wählen Sie als Roboter-[Model] → HANWHA(NONE) (RB wird demnächst ergänzt.)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+7. Prüfen Sie die Mounting Settings.
+Wählen Sie die Montageposition der Kamera → ROBOT (wenn die Kamera mit der speziellen Halterung am Roboter montiert ist)
+Wählen Sie die Montageposition der Kamera → EXTERNAL (wenn die Kamera nicht am Roboter montiert ist)
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+8. Prüfen Sie die Mounting Settings. Wählen Sie Drehung und Neigung entsprechend der Einbaurichtung der Kamera.
+9. Speichern Sie die Montageeinstellungen.
+
+[Abbildung: Einrichtungsbildschirm OnRobot Eye]
+
+### 1.2 Inspection einrichten
+
+**Kameraansicht einrichten**
+
+1. Öffnen Sie Inspection – Camera View – ADD NEW CAMERA VIEW oder ADD NEW CLOSE-UP CAMERA VIEW. Wählen Sie je nach Sichtfeld eine der beiden Optionen. Diese Anleitung verwendet Close-up Camera View.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+2. Bringen Sie den Roboter in Position.
+3. Stellen Sie Exposure (Belichtung) ein.
+4. Stellen Sie Color White Balance (Weißabgleich) ein.
+5. Platzieren Sie die Landmark, sobald die Bildqualität ausreicht. (Dadurch wird die Schaltfläche NEXT aktiviert.)
+6. Klicken Sie auf die Schaltfläche NEXT, um die Kalibrierung der Kameraansicht abzuschließen.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+7. Entfernen Sie die Landmark. (Dadurch wird die Schaltfläche NEXT aktiviert.)
+8. Klicken Sie auf die Schaltfläche NEXT, um die Einstellung des Hintergrunds abzuschließen.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+9. Senden Sie die aktuelle Pose des Roboters über die UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (Dadurch erkennt die Eye Box die Basiskoordinaten des RB und die Schaltfläche NEXT wird aktiviert.)
+10. Klicken Sie auf die Schaltfläche NEXT.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+11. Geben Sie der Kameraansicht einen Namen und speichern Sie sie.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+**Werkstück einrichten**
+
+1. Öffnen Sie Inspection → Workpiece.
+2. Wählen Sie die zu verwendende Kameraansicht.
+3. Passen Sie die Einstellungen an das Werkstück an.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+4. Geben Sie den Werkstücknamen ein und klicken Sie auf Save.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+**Task einrichten**
+
+1. Öffnen Sie Inspection → Task.
+2. Klicken Sie auf ADD NEW TASK.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+3. Wählen Sie die zu den Merkmalen des Werkstücks passende Method.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+4. Geben Sie den Namen des Task ein.
+5. Klicken Sie auf die Schaltfläche NEXT.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+6. Wählen Sie die zu verwendende Kameraansicht.
+7. Prüfen Sie bei Bedarf die Parameter.
+
+[Abbildung: Einrichtungsbildschirm Inspection]
+
+### 1.3 Inspection-Befehle
+
+**OnRobot Eye – Verbindungseinstellungen**
+
+Die Standard-IP-Adresse von OnRobot Eye ist 192.168.1.1.
+
+[Abbildung: Bildschirm Funktion - Inspection]
+
+**OnRobot Eye – Send Command**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Abbildung: Bildschirm Funktion - Inspection]
+
+**OnRobot Eye – Detect Object**
+
+Wählen Sie den Task anhand der Task number.
+
+[Abbildung: Bildschirm Funktion - Inspection]
+[Abbildung: Bildschirm Funktion - Inspection]
+
+### 1.4 Inspection-Beispiel ausführen
+
+[Abbildung: Video]
+
+1. Connect
+2. Roboterpose senden (nicht erforderlich)
+3. Detect-Signal in der inneren Schleife wiederholt senden, bis ein Werkstück erkannt wird
+4. Zur x-, y-Position des erkannten Werkstücks fahren
+5. In die Home-Pose fahren.
+
+### 1.5 Landmark-Befehle
+
+1. Wählen Sie die Funktion Detect Object und stellen Sie **Task number auf 255**.
+2. Diese Funktion gibt die Mittelpunktkoordinaten der OnRobot Landmark zurück.
+3. **Die aktuelle Pose des Roboters muss vorab** gesendet werden. (Dadurch kann die OnRobot Box die Mittelpunktkoordinaten der Landmark bezogen auf das Basiskoordinatensystem des Roboters berechnen.)
+
+VORSICHT
+
+Für die Landmark-Erkennung muss Inspection nicht eingerichtet werden. Die aktuelle Pose des Roboters muss jedoch vorab gesendet werden.
+
+[Abbildung: Bildschirm Funktion - Landmark]
+
+### 1.6 Landmark-Beispiel ausführen
+
+[Abbildung: Video]
+
+1. Connect
+2. Aktuelle Pose des Roboters vorab senden
+3. Wird Task number von Detect Object auf 255 eingestellt, erkennt das Eye die Landmark.
+4. Wird die Landmark erkannt, endet die innere Schleife.
+5. Ein Benutzerkoordinatensystem auf Basis der Landmark erstellen.
+6. 3 Punkte bezogen auf das Benutzerkoordinatensystem anfahren.
+7. In die Home-Pose fahren.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).

@@ -1,0 +1,119 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/joint-stuck
+
+# 관절 움직임 불가 (JAM, BIG)
+
+특정 관절이 움직이지 않는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 주변 물체와의 끼임
+
+로봇 팔이 주변 물체에 끼이거나 눌려 있는지 봅니다.
+
+### 끼이거나 눌려 있는 경우
+
+외부 힘 때문에 관절이 움직이지 못할 수 있습니다.
+
+주의
+
+브레이크를 풀면 팔이 갑자기 내려올 수 있습니다. 로봇 팔과 툴을 반드시 받친 상태에서 진행하세요.
+
+1. 비상 이동 창에서 움직일 관절에 맞는 방법을 고릅니다. 여는 방법은 [비상 이동 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/emergency-move)을 봐 주세요.
+
+[그림: 움직일 관절에 맞는 방법을 고릅니다.]
+
+2. 로봇 팔을 받친 상태에서 확인을 눌러 브레이크를 풉니다.
+
+[그림: 확인을 누르면 바로 브레이크가 풀립니다.]
+
+3. 팔을 천천히 움직여 끼인 곳에서 뺍니다.
+
+4. "로봇 팔 전원 차단"을 누릅니다.
+
+[그림: 끝나면 로봇 팔 전원 차단을 누릅니다.]
+
+5. 다시 활성화합니다.
+
+[그림: 활성화(Control) 버튼]
+
+관련 매뉴얼: [비상 이동 자세히 보기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+### 끼이거나 눌린 곳이 없는 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 툴 무게와 무게중심
+
+입력한 툴 무게와 무게중심이 실제 툴과 같은지 확인합니다.
+
+Setup > Tool/TCP에서 확인할 수 있습니다.
+
+### 값이 다르거나 잘 모르겠는 경우
+
+설정과 실제 부하가 달라 과부하로 판단했을 수 있습니다.
+
+1. Setup > Tool/TCP를 열고 실제 툴의 질량과 무게중심을 입력한 뒤 저장합니다.
+
+[그림: Setup > Tool/TCP의 질량과 무게중심]
+
+2. 물체를 집을 때마다 무게가 달라지면 Tool List를 이용하거나 프로그램에 TCP 하중 설정을 추가해 무게를 바꿔 줍니다.
+
+[그림: 프로그램의 Set > TCP 하중 설정]
+
+3. 다시 활성화하거나 프로그램을 실행해 확인합니다.
+
+관련 매뉴얼: [툴 무게와 TCP 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/tool_tcp), [TCP 하중 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tool_payload)
+
+### 값이 같은 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 손으로 움직이는지 확인
+
+비상 직접교시로 그 관절을 손으로 움직여 봅니다.
+
+팔이 내려올 수 있으니 반드시 받친 상태에서 [비상 이동 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/emergency-move)의 방법 3으로 확인하고, 끝나면 로봇 팔 전원을 차단하세요.
+
+### 정상으로 움직이는 경우
+
+확인 4로 넘어갑니다.
+
+### 한쪽 방향으로만 움직이는 경우
+
+움직이지 않는 방향의 브레이크가 풀리지 않는 상태일 수 있습니다.
+
+관절 번호와 움직이지 않는 방향을 적어 주세요. 관절 커버는 직접 열지 마세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+### 양쪽 모두 움직이지 않는 경우
+
+브레이크나 관절 내부의 고장일 수 있습니다.
+
+억지로 돌리지 마세요. 관절 번호를 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+### 손으로는 움직이는데 조그로는 에러가 나는 경우
+
+모터 제어 계통의 문제일 수 있습니다.
+
+에러가 난 직후 로그를 보내 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+## 확인 4. 전원을 다시 켠 뒤의 상태
+
+전원을 껐다 켠 뒤에도 에러가 다시 뜨는지 봅니다.
+
+[전원 끄는 순서](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down)대로 끄고 다시 켜 주세요.
+
+[그림: 컨트롤 박스 아래쪽 전원 스위치를 끕니다.]
+
+### 에러가 다시 뜨지 않는 경우
+
+일시적인 과부하였을 수 있습니다.
+
+1. 부딪히거나 무거운 물체를 든 구간이 있었는지 확인하고 줄입니다.
+
+### 에러가 다시 뜨는 경우
+
+관절 점검이 필요할 수 있습니다.
+
+에러 코드, 관절 번호, 영상, 로그를 준비해 주세요. 관절 커버는 직접 열지 마세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#joint-stuck-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

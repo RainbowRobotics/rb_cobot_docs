@@ -1,0 +1,25 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/programming_guide/teaching_programming_items/difference_between_move_l_move_pb_and_move_itpl
+
+# 동작L, 동작PB, 동작ITPL의 차이
+
+[그림]
+
+동작L의 경우 시작점과 도착점 사이를 일직선으로 선형적인 경로로 이동합니다.
+
+도착점을 정확하게 도달하지만 도착점에서는 일시적으로 움직임 속도가 0이 됩니다.
+
+동작PB의 경우 도착점을 제외한 나머지 점들은 경유지로 이용하며, 지정된 왜곡률(blend rate)나 왜곡거리(blend distance)에 따라 경유지를 정확히 지나지는 않지만, 멈추지 않고 지나갑니다.
+
+동작ITPL의 경우 도착점을 제외한 나머지 점들은 경유지로 이동하며, 경유지를 정확히 통과하는 궤적을 생성합니다.
+
+생성된 궤적을 멈추지 않고 지나가며, 경유지 마다 별도의 속도 세팅이 가능합니다.
+
+주의
+
+- 동작L, 동작PB(구 동작 LB), 동작JL, 동작ITPL, 동작Pro 다섯가지 동작 모드는 역기구학 연산을 통해 로봇을 움직입니다.
+
+      따라서, 역기구학 연산이 불가능한 특이점 영역 (Singular position)에서는 움직임이 제한될 수 있습니다.
+
+- 로봇의 데드존 영역(Dead-Zone) 또는 그 근처에서는 특정 관절이 예상보다 빠르게 움직이거나 움직임이 제한될 수 있습니다.
+
+      데드존 영역에 관한 정보는 1.7장에 서술되어 있습니다.

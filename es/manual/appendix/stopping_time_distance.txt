@@ -1,0 +1,23 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/stopping_time_distance
+
+# Tiempo y distancia de parada
+
+En los robots colaborativos RB Series, el tiempo y la distancia de parada se derivan de las funciones de supervisión de seguridad.
+
+Las siguientes tablas muestran el tiempo y la distancia de parada de Stop Category 1 para Joint 0 (eje Base), Joint 1 (eje Shoulder) y Joint 2 (eje Elbow). Las mediciones se realizaron con la carga útil (Payload) montada para cada Joint.
+
+- La **distancia de parada** es la distancia recorrida desde que se genera la señal de parada hasta que se alcanza el estado de parada. Por las características del sistema de frenos de los robots colaborativos RB Series, se producen vibraciones residuales después de la parada; se considera que el robot está parado cuando dichas vibraciones no superan 15mm.
+- El **tiempo de parada** es el tiempo transcurrido desde que se genera la señal de parada hasta que todos los movimientos del manipulador alcanzan el estado de parada.
+- En cuanto a los movimientos de medición de cada articulación, J0 (Base Joint) se detuvo durante un movimiento horizontal, con el eje de rotación perpendicular al suelo. J1 (Shoulder Joint) y J2 (Elbow Joint) se movieron por una trayectoria vertical, con el eje de rotación del robot paralelo al suelo, y se detuvieron mientras el robot descendía.
+- El eje Y de los gráficos es la distancia de parada, es decir, la distancia desde la posición en la que se generó la señal de parada hasta el centro de la posición en la que se alcanzó el estado de parada.
+
+[Aviso]
+A partir del 26 de 1 de 2026 se han añadido las especificaciones de Stop Category 0.
+
+PRECAUCIÓN
+
+- Según la situación, el movimiento de parada real puede diferir de los siguientes resultados.
+
+- Los resultados de Joint 0 se midieron en movimiento horizontal, y los de Joint 1 y 2, en movimiento vertical descendente.
+
+- Para la extensión del brazo se aplicó la distancia máxima.

@@ -1,0 +1,189 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/script_items/example_3017_count_up
+
+# Ejemplo 3017. Count-Up
+
+**Funciones utilizadas:** UI Script › Assign, Script
+
+Con un contador ascendente y la función `to_str_int()` pueden llamarse sucesivamente varios puntos de enseñanza guardados con la misma regla de nombres.
+
+Como no es necesario registrar cada punto en un comando Move, los programas con muchos puntos quedan más concisos.
+
+## 1. Descripción detallada
+
+### 1.1 Principio del contador ascendente
+
+Supongamos, por ejemplo, que están guardados los siguientes puntos.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+En cada repetición aumenta el valor de la variable de conteo, y ese número se añade al final del nombre del punto.
+
+```text
+1.ª vez: ppick_1
+2.ª vez: ppick_2
+3.ª vez: ppick_3
+4.ª vez: ppick_4
+```
+
+### 1.2 Función que convierte números en cadenas
+
+Función del apartado [UI_Script] que se utiliza en este manual.
+
+Permite convertir números en cadenas.
+
+[Figura: Ejemplo 3017. Count-Up]
+
+### 1.3 Ventajas de esta función
+
+- No es necesario registrar cada punto de enseñanza en un comando Move.
+- Simplifica las estructuras repetitivas del programa.
+- Si cambia el número de puntos, basta con modificar el número de repeticiones.
+- Los nombres de los puntos pueden gestionarse de forma regular.
+
+### 1.4 Precauciones
+
+- Los nombres de los puntos de enseñanza deben seguir la misma regla.
+- El número del nombre del punto debe coincidir con el valor de la variable de conteo.
+- Todos los puntos a los que llama el programa deben haberse creado previamente.
+- Si se genera el nombre de un punto que no existe, es posible que el comando de movimiento no se ejecute correctamente.
+- La función to_str_int() convierte en cadena solo la parte entera del número.
+- Si no se vuelve a introducir la cadena base dentro de la repetición, los números anteriores pueden acumularse.
+
+Ejemplo 3017
+
+## 2. Paso a paso: moverse sucesivamente a 4 puntos
+
+Con el principio anterior se crea un programa que se mueve sucesivamente de ppick_1 a ppick_4. Primero se muestra el programa terminado y después se explica línea por línea.
+
+### 2.1 Programa terminado
+
+Este es el programa de ejemplo utilizado en este manual.
+
+En cada repetición se ejecuta sucesivamente ppick_★.
+
+[Figura: Ejemplo 3017. Count-Up]
+
+### 2.2 Preparación de la repetición
+
+**① Creación de los puntos de enseñanza**
+
+Guarde los puntos de destino con la misma regla de nombres.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Utilice la misma parte inicial en todos los nombres y aumente en orden solo el número final.
+
+**② Inicialización de la variable de conteo**
+
+```text
+my_cnt = 1
+```
+
+Como el primer punto al que se llama es `ppick_1`, configure en 1 el valor inicial de la variable de conteo `my_cnt`.
+
+**③ Configuración del número de repeticiones**
+
+```text
+Repeat → 4 times
+```
+
+Configure tantas repeticiones como puntos a los que se llame.
+
+En este ejemplo se utilizan 4 puntos, de `ppick_1` a `ppick_4`, por lo que se repite 4 veces.
+
+### 2.3 Generación del nombre del punto y movimiento
+
+**④ Introducción de la cadena base del nombre del punto**
+
+```text
+my_ppick = “ppick_”
+```
+
+Guarde en la variable de cadena `my_ppick` la parte común de los nombres de los puntos de enseñanza, `ppick_`.
+
+Este comando se ejecuta dentro de la repetición, por lo que en cada una la variable se inicializa con la cadena base para generar el nombre del punto.
+
+**⑤ Conversión del valor de conteo en cadena**
+
+```text
+my_ppick = my_ppick + to_str_int(my_cnt)
+```
+
+Convierta en cadena la variable de conteo `my_cnt` con la función `to_str_int()` y añádala detrás de la cadena base `ppick_`.
+
+En la primera repetición se procesa de la siguiente manera.
+
+```text
+my_ppick = “ppick_” + “1”
+```
+
+Resultado de la ejecución:
+
+```text
+my_ppick = “ppick_1”
+```
+
+**⑥ Aplicación de la cadena a la variable de punto**
+
+```text
+my_pnt = my_ppick
+```
+
+Aplique a la variable Point `my_pnt` el nombre del punto guardado en la variable de cadena `my_ppick`.
+
+En cada repetición, el punto de enseñanza al que hace referencia `my_pnt` cambia de la siguiente manera.
+
+```text
+1.ª vez: my_pnt → ppick_1
+2.ª vez: my_pnt → ppick_2
+3.ª vez: my_pnt → ppick_3
+4.ª vez: my_pnt → ppick_4
+```
+
+**⑦ Incremento del valor de conteo**
+
+```text
+my_cnt ++
+```
+
+Una vez generado el nombre del punto actual, incremente en 1 el valor de conteo.
+
+```text
+1→2→3→4
+```
+
+Así, en la siguiente repetición se llama al punto de enseñanza con el número siguiente.
+
+**⑧ Movimiento al punto**
+
+```text
+Move L → my_pnt
+```
+
+El robot se mueve al punto de enseñanza aplicado a la variable point `my_pnt`.
+
+Al ejecutarse la repetición 4 veces, el robot se mueve en el siguiente orden.
+
+```text
+ppick_1 → ppick_2 → ppick_3 → ppick_4
+```
+
+### 2.4 Orden completo de ejecución
+
+Inicializar la variable de conteo → Ejecutar la repetición → Introducir la cadena base “ppick_” → Convertir el valor de conteo en cadena → Generar el nombre del punto → Aplicar el nombre generado a la variable point → Moverse a ese punto → Incrementar el valor de conteo → Repetir
+
+Este ejemplo es un programa que llama mediante un contador ascendente a los puntos enseñados sucesivamente de `ppick_1` a `ppick_4`.
+
+La variable de conteo `my_cnt` se convierte en cadena con la función `to_str_int()` y se combina con el nombre común `ppick_` para generar el nombre de cada punto. El nombre generado se aplica a la variable point `my_pnt`, y en cada repetición el robot se mueve al punto con el número siguiente.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_count_up).

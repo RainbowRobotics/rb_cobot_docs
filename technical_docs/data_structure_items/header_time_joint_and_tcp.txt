@@ -1,0 +1,101 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/data_structure_items/header_time_joint_and_tcp
+
+# Header, Time, Joint and TCP
+
+## 11.2.1 char header[4]
+
+Header of this data structure
+
+```C++
+header[0] = 0x24
+header[1] = size & 0xFF
+header[2] = (size >> 8) & 0xFF
+header[3] = 0x03; // Type of this data
+```
+
+## 11.2.2 float time
+
+Basic Timer (unit: second)
+
+## 11.2.3 float jnt_ref[6]
+
+Reference angle of each joint. (unit: degree)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.4 float jnt_ang[6]
+
+Real-encoder (measured) angle of each joint. (unit: degree)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.5 float jnt_cur[6]
+
+Measured current of each joint. (unit: Ampere)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.6 float tcp_ref[6]
+
+TCP posture info based on reference-joint-angles (unit: mm & degree)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+## 11.2.7 float tcp_pos[6]
+
+TCP posture info based on encoder-joint-angles (unit: mm & degree)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+>
+> - It is being transmitted overwritten based on the current reference.

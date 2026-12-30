@@ -1,0 +1,118 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_variables_items/time_joint_and_tcp
+
+# Time, Joint and TCP
+
+## 12.6.1 SD_TIME
+
+SD_TIME
+
+SD_TIMER_0, SD_TIMER_1, …, SD_TIMER_9
+
+A variable representing time.
+
+It can be changed to the desired value in the Set function.
+
+Used as a timer function.
+
+Time automatically increments with the flow of program time.
+**(Unit: Second)**
+
+## 12.6.2 SD_J#_REF
+
+SD_J0_REF
+
+SD_J1_REF
+
+SD_J2_REF
+
+SD_J3_REF
+
+SD_J4_REF
+
+SD_J5_REF
+
+Joint reference angles. **(Unit: degree)**
+
+## 12.6.3 SD_J#_ANG
+
+SD_J0_ANG
+
+SD_J1_ANG
+
+SD_J2_ANG
+
+SD_J3_ANG
+
+SD_J4_ANG
+
+SD_J5_ANG
+
+Joint encoder angles. **(Unit: degree)**
+
+## 12.6.4 SD_J#_CUR
+
+SD_J0_CUR
+
+SD_J1_CUR
+
+SD_J2_CUR
+
+SD_J3_CUR
+
+SD_J4_CUR
+
+SD_J5_CUR
+
+Joint phase current. **(Unit: A)**
+
+## 12.6.5 SD_BEGIN_J#
+
+SD_BEGIN_J0
+
+SD_BEGIN_J1
+
+SD_BEGIN_J2
+
+SD_BEGIN_J3
+
+SD_BEGIN_J4
+
+SD_BEGIN_J5
+
+Variable representing the joint angles set in Begin. **(Unit: degree)**
+
+## 12.6.6 SD_TEMPERATURE_MC#
+
+SD_TEMPERATURE_MC0
+
+SD_TEMPERATURE_MC1
+
+SD_TEMPERATURE_MC2
+
+SD_TEMPERATURE_MC3
+
+SD_TEMPERATURE_MC4
+
+SD_TEMPERATURE_MC5
+
+Joint motor controller temperature. **(Unit: celsius)**
+
+## 12.6.7 SD_TCP_X
+
+SD_TCP_X
+
+SD_TCP_Y
+
+SD_TCP_Z
+
+SD_TCP_RX
+
+SD_TCP_RY
+
+SD_TCP_RZ
+
+TCP values (position and orientation) with respect to the base (global) coordinate.
+
+## 12.6.8 SD_DEFAULT_SPEED
+
+Representing the default speed bar. The UI speed control bar value is displayed between 0 and 1.

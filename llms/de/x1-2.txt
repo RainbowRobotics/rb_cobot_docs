@@ -1,0 +1,894 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api_items/external_control_script_api
+E.2 Skript-API für die externe Steuerung
+
+# Skript-API für die externe Steuerung
+
+Die in diesem Dokument beschriebenen Skripte ähneln den Skripten im Arbeitsdokument „.wsl“, das mit dem Tablet erstellt wird. Es handelt sich jedoch um eigene Skripte für die externe Steuerung.
+
+Arbeitsdokumente enthalten Anweisungen zur Ablaufsteuerung wie „repeat“, „if-else“ und „break“. Der Abschluss einer Anweisung führt daher nicht direkt zur Aktion; auch die übergeordnete Anweisung muss abgeschlossen sein.
+
+Angenommen, innerhalb der Befehlsfunktion Move befinden sich Point-Funktionen.
+
+1 :
+
+```
+move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+    point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+}
+```
+
+2 :
+
+```
+move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+```
+
+1 und 2 unterscheiden sich darin, ob am Ende ein „}“ steht.
+
+In beiden Fällen ist die point-Anweisung abgeschlossen. Anders als bei 1 ist bei 2 jedoch die übergeordnete move-Anweisung nicht abgeschlossen. Diese Syntax kann daher nicht ausgeführt werden und der Parser wartet auf den Abschluss der Anweisung.
+
+3 :
+
+```
+folder( ) {
+    move joint {
+    point ( ) absolute 0.4, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        point ( ) absolute 0.4, 0.1, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0
+    }
+```
+
+Nach derselben Logik wird auch hier nichts ausgeführt, da der Parser auf den Abschluss der folder-Anweisung wartet.
+
+Für die externe Steuerung ist dieses Verfahren jedoch nicht geeignet.
+Der Benutzer erwartet, dass der Befehl beim Senden über die externe Steuerung sofort ausgewertet wird und der Roboter reagiert.
+Es werden nicht wie in Beispiel 3 mehrere Befehle gesendet, um mehrere Textzeilen zu vervollständigen.
+
+Bei der externen Steuerung muss daher jeder Befehl einzeln als Zeichenkette gesendet werden.
+
+Die externe Steuerung kann nicht auf Funktionen zur Ablaufsteuerung zugreifen.
+
+Befehle des Arbeitsdokuments wie „repeat“, „if-else“, „break“ oder „wait“ stehen extern nicht zur Verfügung und müssen in der externen Steuerung durch eine gleichwertige Struktur und Logik ersetzt werden.
+
+Zunächst werden die Skripte für Initialisierung, Beenden und Wechsel des Betriebsmodus erklärt.
+
+1.  mc :
+
+| Skript | mc jall init |
+| Beschr. | Dieser Befehl startet die Initialisierung |
+| Beispiel | “mc jall init” |
+
+2.  shutdown :
+
+| Skript | shutdown |
+| Beschr. | Dieser Befehl beendet den Roboterbetrieb und schaltet die Stromversorgung aus. |
+| Beispiel | “shutdown” |
+
+3.  pgmode :
+
+| Skript | pgmode mode_type |
+| Beschr. | Dieser Befehl wechselt zwischen den Modi Real und Simulation. / Der Betriebsmodus wird mit mode_type gewählt. / Es gibt zwei Betriebsmodi: 'real' und 'simulation'. / Im Modus 'real' bewegt sich der Roboter bei einem Bewegungsbefehl tatsächlich. / Im Modus 'simulation' wird bei einem Bewegungsbefehl / nur die interne Referenz geändert. Der Roboter bewegt sich nicht. / Bei der ersten Initialisierung des Roboters ist der Modus 'simulation' voreingestellt. |
+| Beispiel | “pgmode real” / “pgmode simulation” |
+
+Zuletzt wird das Skript task erklärt.
+
+## 1. task
+
+| Skript | task load work_file_name |
+| Beschr. | Dieser Befehl lädt eine zuvor erstellte Arbeitsdatei. / Als work_file_name wird der Name der '.wsl'-Datei verwendet. / Die Erweiterung '.wsl' wird dabei weggelassen. / Es werden nur der relative Pfad und der Dateiname eingegeben. / Diese Datei ist keine Datei auf dem Pendant, / sondern eine Datei, die mindestens einmal über das Pendant in die Steuerbox geladen oder dort gespeichert wurde. / Daher kann die Datei auch ohne angeschlossenes Pendant geladen werden. |
+| Beispiel | “task load test_file” |
+
+| Skript | task play option |
+| Beschr. | Dieser Befehl führt die geladene Arbeitsdatei aus. / Als option wird nichts oder „once“ eingegeben. / Bleibt option leer, wird die Arbeitsdatei bis zur eingestellten Anzahl der Wiederholungen ausgeführt. / Bei „once“ wird die Arbeitsdatei einmal ausgeführt. |
+| Beispiel | “task play” / “task play once” |
+
+| Skript | task repeat num |
+| Beschr. | Dieser Befehl legt die Anzahl der Wiederholungen der Arbeitsdatei fest. / Als num wird die Anzahl der Wiederholungen als ganze Zahl eingegeben. / Mit -1 wird die Arbeitsdatei unbegrenzt wiederholt. / Die mit diesem Befehl eingestellte Anzahl gilt bis zum Ausschalten. / Nach einem Neustart des Roboters gilt der im Pendant eingestellte Wert. |
+| Beispiel | “task repeat 5” / “task repeat -1” |
+
+| Skript | task pause |
+| Beschr. | Dieser Befehl pausiert den laufenden Roboterbetrieb. / Er kann für alle Bewegungen durch externe Steuerbefehle und für mit „task play“ gestartete Arbeitsdateien verwendet werden. / Aus dem pausierten Zustand kann der Betrieb mit dem Befehl „task resume_a“ fortgesetzt werden. / Ein pausierter Roboter gilt nicht als beendet. / Andere Betriebsbefehle der externen Steuerung werden daher ignoriert. |
+| Beispiel | “task pause” |
+
+| Skript | task stop |
+| Beschr. | Dieser Befehl stoppt den laufenden Roboterbetrieb. / Er kann für alle Bewegungen durch externe Steuerbefehle und für mit „task play“ gestartete Arbeitsdateien verwendet werden. / Ein gestoppter Betrieb kann mit „task resume_a“ nicht fortgesetzt werden. / Der Betrieb ist vollständig beendet. / Bewegt sich der Roboter beim Stoppbefehl schnell, kann er abrupt anhalten. / Es wird empfohlen, „task stop“ nach „task pause“ auszuführen. |
+| Beispiel | “task pause” |
+
+| Skript | task resume_a |
+| Beschr. | Dieser Befehl setzt den Roboterbetrieb fort, der durch den Befehl „task pause“ oder durch einen Alarm- oder Debug-Befehl in der Arbeitsdatei pausiert wurde. |
+| Beispiel | “task resume_a” |
+
+| Skript | task resume_b |
+| Beschr. | Dieser Befehl setzt den Roboterbetrieb fort, der wegen einer erkannten externen Kollision pausiert wurde. |
+| Beispiel | “task resume_b” |
+
+Für die externe Steuerung muss der externe Computer mit der Steuerbox verbunden sein.
+
+Die Verbindung erfolgt über TCP/IP-Kommunikation. Die zugehörige IP-Adresse kann im Pendant eingestellt werden und wird auf dem LCD-Panel der Steuerbox angezeigt.
+
+Für die externe Steuerung sind die Ports 5000 und 5001 geöffnet.
+
+Port 5000 empfängt Befehle. Über Port 5001 werden Daten zum Roboterstatus angefordert und gesendet.
+
+Der Einfachheit halber heißt Port 5000 Befehlsport und Port 5001 Datenport.
+
+Die oben beschriebenen Skriptbefehle werden an den Befehlsport gesendet.
+
+Der Befehlsport filtert den ersten Befehl. Beginnt er nicht mit einem der oben beschriebenen Skriptbefehle wie „mc“ oder „pgmode“, lautet die Antwort „The command is not allowed.“ Wird ein gültiger Befehl im richtigen Format an den Parser übergeben, lautet die Antwort „The command was executed.“
+
+Weitere Skriptbefehle finden Sie unter Technische Dokumente > RB/Ui Script.
+
+Wird der Befehl „reqdata“ an den Datenport gesendet, werden über den Datenport Informationen zum aktuellen Roboterstatus zurückgegeben. Einzelheiten finden Sie unter Technische Dokumente > Datenstruktur von reqdata.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance
+G. Anhaltezeit/Anhalteweg
+
+# Anhaltezeit/Anhalteweg
+
+Bei den kollaborativen Robotern der RB-Serie ergeben sich Anhaltezeit und Anhalteweg aus der Sicherheitsüberwachungsfunktion.
+
+Die folgenden Tabellen zeigen Anhaltezeit und Anhalteweg der Stoppkategorie 1 für Joint 0 (Basisachse), Joint 1 (Schulterachse) und Joint 2 (Ellbogenachse). Bei den Messungen war an jedem Gelenk die Traglast angebracht.
+
+- Der **Anhalteweg** ist der Weg vom Auftreten des Stoppsignals bis zum Erreichen des Stillstands. Aufgrund der Eigenschaften des Bremssystems der RB-Serie tritt nach dem Anhalten eine Restschwingung auf. Der Roboter gilt als angehalten, wenn diese Schwingung innerhalb von 15 mm liegt.
+- Die **Anhaltezeit** ist die Zeit vom Auftreten des Stoppsignals bis zum Stillstand aller Bewegungen des Manipulators.
+- J0 (Basisgelenk) wurde während einer horizontalen Bewegung mit senkrecht zum Boden stehender Drehachse angehalten. J1 (Schultergelenk) und J2 (Ellbogengelenk) wurden angehalten, während sich der Roboter mit parallel zum Boden liegender Drehachse auf einer senkrechten Bahn nach unten bewegte.
+- Die Y-Achse der Diagramme ist der Anhalteweg, gemessen von der Position beim Auftreten des Stoppsignals bis zur Mitte der Position, an der der Stillstand erreicht wurde.
+
+[HINWEIS]
+Die Angaben zur Stoppkategorie 0 wurden zum 26. Januar 2026 ergänzt.
+
+VORSICHT
+
+- Je nach Situation kann die tatsächliche Anhaltebewegung von den folgenden Ergebnissen abweichen.
+
+- Joint 0 ist das Ergebnis der horizontalen Bewegung, Joint 1 und 2 sind das Ergebnis der senkrechten Abwärtsbewegung.
+
+- Als Armlänge wurde die maximale Länge angesetzt.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb5_850e_series
+G.1 Serie RB5-850E
+
+# Serie RB5-850E
+
+| Basis (Joint 0) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 150.91 | 0.3 |
+| Test 2 | 149.68 | 0.28 |
+| Test 3 | 148.5 | 0.3 |
+| Maximum | 150.91 | 0.3 |
+| Durchschnitt | 149.7 | 0.29 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / horizontale Bewegung |
+
+| Schulter (Joint 1) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 193.77 | 0.28 |
+| Test 2 | 220.46 | 0.32 |
+| Test 3 | 198.28 | 0.29 |
+| Maximum | 220.46 | 0.32 |
+| Durchschnitt | 204.17 | 0.3 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+| Ellbogen (Joint 2) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 168.52 | 0.31 |
+| Test 2 | 165.34 | 0.3 |
+| Test 3 | 141.02 | 0.23 |
+| Maximum | 168.52 | 0.31 |
+| Durchschnitt | 158.29 | 0.28 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb3_1200e_series
+G.2 Serie RB3-1200E
+
+# Serie RB3-1200E
+
+Stoppkategorie 0, 1 (100% Traglast, Geschwindigkeit, Ausladung)
+
+| Basis (Joint 0) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 9.63 | 0.01 | 253.3 | 0.33 |
+| Test 2 | 17.19 | 0.02 | 252.63 | 0.27 |
+| Test 3 | 21.59 | 0.03 | 249.27 | 0.24 |
+| Maximum | 21.59 | 0.03 | 252.63 | 0.33 |
+| Durchschnitt | 16.14 | 0.02 | 251.73 | 0.28 |
+
+| Schulter (Joint 1) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 94.64 | 0.11 | 283.08 | 0.3 |
+| Test 2 | 114.94 | 0.12 | 285.88 | 0.29 |
+| Test 3 | 105.80 | 0.11 | 303.28 | 0.34 |
+| Maximum | 114.94 | 0.12 | 303.28 | 0.34 |
+| Durchschnitt | 105.13 | 0.11 | 290.75 | 0.31 |
+
+| Ellbogen (Joint 2) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 61.77 | 0.10 | 195.68 | 0.31 |
+| Test 2 | 105.65 | 0.16 | 200.94 | 0.31 |
+| Test 3 | 44.74 | 0.06 | 190.95 | 0.3 |
+| Maximum | 105.65 | 0.16 | 200.94 | 0.31 |
+| Durchschnitt | 70.72 | 0.11 | 195.86 | 0.306 |
+
+**Diagramme zur Stoppkategorie 1**
+
+- J0 (Basisgelenk)
+
+[Abbildung: RB3-1200E J0(Base Joint) 1]
+
+[Abbildung: RB3-1200E J0(Base Joint) 2]
+
+[Abbildung: RB3-1200E J0(Base Joint) 3]
+
+- J1 (Schultergelenk)
+
+[Abbildung: RB3-1200E J1(Shoulder Joint) 4]
+
+[Abbildung: RB3-1200E J1(Shoulder Joint) 5]
+
+[Abbildung: RB3-1200E J1(Shoulder Joint) 6]
+
+- J2 (Ellbogengelenk)
+
+[Abbildung: RB3-1200E J2(Elbow Joint) 7]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb10_1300e_series
+G.3 Serie RB10-1300E
+
+# Serie RB10-1300E
+
+Stoppkategorie 0, 1 (100% Traglast, Geschwindigkeit, Ausladung)
+
+| Basis (Joint 0) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 24.39 | 0.03 | 132.97 | 0.3 |
+| Test 2 | 28.77 | 0.03 | 136.53 | 0.32 |
+| Test 3 | 21.29 | 0.02 | 142.1 | 0.34 |
+| Maximum | 28.77 | 0.03 | 142.1 | 0.34 |
+| Durchschnitt | 24.82 | 0.03 | 137.2 | 0.32 |
+
+| Schulter (Joint 1) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 140.21 | 0.11 | 260.51 | 0.36 |
+| Test 2 | 140.94 | 0.09 | 246.79 | 0.35 |
+| Test 3 | 120.44 | 0.08 | 252.54 | 0.35 |
+| Maximum | 140.94 | 0.11 | 260.51 | 0.36 |
+| Durchschnitt | 133.86 | 0.09 | 253.28 | 0.353 |
+
+| Ellbogen (Joint 2) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 24.41 | 0.03 | 267.73 | 0.32 |
+| Test 2 | 42.56 | 0.05 | 269.61 | 0.32 |
+| Test 3 | 34.24 | 0.04 | 252.86 | 0.3 |
+| Maximum | 42.56 | 0.05 | 269.61 | 0.32 |
+| Durchschnitt | 33.74 | 0.04 | 263.4 | 0.31 |
+
+**Diagramme zur Stoppkategorie 1**
+
+- J0 (Basisgelenk)
+
+[Abbildung: RB10-1300E J0(Base Joint) 1]
+
+[Abbildung: RB10-1300E J0(Base Joint) 2]
+
+[Abbildung: RB10-1300E J0(Base Joint) 3]
+
+- J1 (Schultergelenk)
+
+[Abbildung: RB10-1300E J1(Shoulder Joint) 4]
+
+[Abbildung: RB10-1300E J1(Shoulder Joint) 5]
+
+[Abbildung: RB10-1300E J1(Shoulder Joint) 6]
+
+- J2 (Ellbogengelenk)
+
+[Abbildung: RB10-1300E J2(Elbow Joint) 7]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb16_900e_series
+G.4 Serie RB16-900E
+
+# Serie RB16-900E
+
+| Basis (Joint 0) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 63.69 | 0.27 |
+| Test 2 | 67.113 | 0.29 |
+| Test 3 | 60.864 | 0.31 |
+| Maximum | 67.113 | 0.31 |
+| Durchschnitt | 63.89 | 0.29 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / horizontale Bewegung |
+
+| Schulter (Joint 1) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 140.06 | 0.33 |
+| Test 2 | 135.55 | 0.31 |
+| Test 3 | 143.88 | 0.33 |
+| Maximum | 143.88 | 0.33 |
+| Durchschnitt | 139.83 | 0.32 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+| Ellbogen (Joint 2) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 270.96 | 0.32 |
+| Test 2 | 266.4 | 0.32 |
+| Test 3 | 252.93 | 0.31 |
+| Maximum | 270.96 | 0.32 |
+| Durchschnitt | 263.43 | 0.316 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb3_730es_series
+G.5 Serie RB3-730ES
+
+# Serie RB3-730ES
+
+| Basis (Joint 0) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 162.68 | 0.27 |
+| Test 2 | 150.19 | 0.19 |
+| Test 3 | 147.43 | 0.20 |
+| Maximum | 125.99 | 0.28 |
+| Durchschnitt | 122.3 | 0.276 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / horizontale Bewegung |
+
+| Schulter (Joint 1) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 182.17 | 0.3 |
+| Test 2 | 190.41 | 0.35 |
+| Test 3 | 182.64 | 0.3 |
+| Maximum | 190.41 | 0.35 |
+| Durchschnitt | 185.07 | 0.32 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+| Ellbogen (Joint 2) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 151.06 | 0.24 |
+| Test 2 | 147.56 | 0.23 |
+| Test 3 | 156.75 | 0.28 |
+| Maximum | 156.75 | 0.28 |
+| Durchschnitt | 151.79 | 0.25 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb6_920es_series
+G.6 Serie RB6-920ES
+
+# Serie RB6-920ES
+
+| Basis (Joint 0) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 171.72 | 0.24 |
+| Test 2 | 160.14 | 0.18 |
+| Test 3 | 165.44 | 0.18 |
+| Maximum | 171.72 | 0.24 |
+| Durchschnitt | 165.77 | 0.2 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / horizontale Bewegung |
+
+| Schulter (Joint 1) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 211.4 | 0.31 |
+| Test 2 | 211.6 | 0.3 |
+| Test 3 | 196.8 | 0.25 |
+| Maximum | 211.6 | 0.31 |
+| Durchschnitt | 206.6 | 0.29 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+| Ellbogen (Joint 2) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 217.3 | 0.21 |
+| Test 2 | 211.6 | 0.21 |
+| Test 3 | 215.6 | 0.21 |
+| Maximum | 217.3 | 0.21 |
+| Durchschnitt | 214.83 | 0.21 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb20_1900es_series
+G.7 Serie RB20-1900ES
+
+# Serie RB20-1900ES
+
+| Basis (Joint 0) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 219.67 | 0.21 |
+| Test 2 | 205.5 | 0.2 |
+| Test 3 | 217.72 | 0.2 |
+| Maximum | 219.67 | 0.21 |
+| Durchschnitt | 214.3 | 0.2 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / horizontale Bewegung |
+
+| Schulter (Joint 1) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 359.34 | 0.28 |
+| Test 2 | 355.6 | 0.27 |
+| Test 3 | 363.33 | 0.29 |
+| Maximum | 363.33 | 0.29 |
+| Durchschnitt | 359.42 | 0.28 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+| Ellbogen (Joint 2) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 205.35 | 0.24 |
+| Test 2 | 150.78 | 0.2 |
+| Test 3 | 210.02 | 0.26 |
+| Maximum | 210.02 | 0.26 |
+| Durchschnitt | 188.72 | 0.23 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb1_500es_series
+G.8 Serie RB1-500ES
+
+# Serie RB1-500ES
+
+| Basis (Joint 0) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 120.36 | 0.18 |
+| Test 2 | 123.76 | 0.2 |
+| Test 3 | 120.66 | 0.28 |
+| Maximum | 123.76 | 0.28 |
+| Durchschnitt | 121.59 | 0.22 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / horizontale Bewegung |
+
+| Schulter (Joint 1) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 109.48 | 0.28 |
+| Test 2 | 106.83 | 0.22 |
+| Test 3 | 99.614 | 0.18 |
+| Maximum | 109.48 | 0.28 |
+| Durchschnitt | 105.31 | 0.23 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+| Ellbogen (Joint 2) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 185.98 | 0.28 |
+| Test 2 | 190.75 | 0.27 |
+| Test 3 | 198.36 | 0.28 |
+| Maximum | 198.36 | 0.28 |
+| Durchschnitt | 191.7 | 0.28 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb6_1700e_series
+G.9 Serie RB6-1700E
+
+# Serie RB6-1700E
+
+Stoppkategorie 0, 1 (100% Traglast, Geschwindigkeit, Ausladung)
+
+| Basis (Joint 0) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 70.12 | 0.19 | 163.0 | 0.31 |
+| Test 2 | 74.52 | 0.20 | 180.19 | 0.35 |
+| Test 3 | 81.56 | 0.22 | 169.51 | 0.32 |
+| Maximum | 81.56 | 0.22 | 180.19 | 0.35 |
+| Durchschnitt | 75.40 | 0.20 | 170.9 | 0.33 |
+
+| Schulter (Joint 1) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 240.71 | 0.14 | 232.27 | 0.37 |
+| Test 2 | 232.25 | 0.14 | 214.76 | 0.35 |
+| Test 3 | 245.70 | 0.15 | 215.55 | 0.35 |
+| Maximum | 245.70 | 0.15 | 232.27 | 0.37 |
+| Durchschnitt | 239.55 | 0.14 | 220.86 | 0.36 |
+
+| Ellbogen (Joint 2) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 62.10 | 0.06 | 104.59 | 0.31 |
+| Test 2 | 60.68 | 0.06 | 113.06 | 0.33 |
+| Test 3 | 51.84 | 0.05 | 99.236 | 0.3 |
+| Maximum | 62.10 | 0.06 | 113.06 | 0.33 |
+| Durchschnitt | 58.21 | 0.06 | 105.63 | 0.31 |
+
+**Diagramme zur Stoppkategorie 1**
+
+- J0 (Basisgelenk)
+
+[Abbildung: RB6-1700E J0(Base Joint) 1]
+
+[Abbildung: RB6-1700E J0(Base Joint) 2]
+
+[Abbildung: RB6-1700E J0(Base Joint) 3]
+
+- J1 (Schultergelenk)
+
+[Abbildung: RB6-1700E J1(Shoulder Joint) 4]
+
+[Abbildung: RB6-1700E J1(Shoulder Joint) 5]
+
+[Abbildung: RB6-1700E J1(Shoulder Joint) 6]
+
+- J2 (Ellbogengelenk)
+
+[Abbildung: RB6-1700E J2(Elbow Joint) 7]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb30_1400es_series
+G.10 Serie RB30-1400ES
+
+# Serie RB30-1400ES
+
+| Basis (Joint 0) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 121.83 | 0.3 |
+| Test 2 | 132.23 | 0.32 |
+| Test 3 | 129.79 | 0.32 |
+| Maximum | 132.23 | 0.32 |
+| Durchschnitt | 127.95 | 0.31 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / horizontale Bewegung |
+
+| Schulter (Joint 1) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 181.83 | 0.38 |
+| Test 2 | 137.1 | 0.31 |
+| Test 3 | 159.34 | 0.32 |
+| Maximum | 181.83 | 0.38 |
+| Durchschnitt | 159.42 | 0.34 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+| Ellbogen (Joint 2) |
+|  | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 187.23 | 0.42 |
+| Test 2 | 116.71 | 0.33 |
+| Test 3 | 115.03 | 0.31 |
+| Maximum | 187.23 | 0.42 |
+| Durchschnitt | 139.66 | 0.35 |
+| Bedingung | Max. Reichweite / max. Geschwindigkeit / senkrechte Abwärtsbewegung |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb20_1800e_series
+G.11 Serie RB20-1800E
+
+# Serie RB20-1800E
+
+Stoppkategorie 0, 1 (100% Traglast, Geschwindigkeit, Ausladung)
+
+| Basis (Joint 0) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 54.48 | 0.1 | 65.88 | 0.52 |
+| Test 2 | 47.28 | 0.09 | 97.37 | 0.56 |
+| Test 3 | 43.97 | 0.24 | 59.37 | 0.5 |
+| Maximum | 54.48 | 0.24 | 97.37 | 0.56 |
+| Durchschnitt | 48.58 | 0.14 | 74.21 | 0.53 |
+
+| Schulter (Joint 1) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 85.46 | 0.11 | 92.35 | 0.34 |
+| Test 2 | 70.30 | 0.27 | 100.41 | 0.35 |
+| Test 3 | 69.05 | 0.27 | 94.27 | 0.34 |
+| Maximum | 85.46 | 0.27 | 100.41 | 0.35 |
+| Durchschnitt | 74.94 | 0.22 | 95.68 | 0.34 |
+
+| Ellbogen (Joint 2) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 41.02 | 0.06 | 67.56 | 0.34 |
+| Test 2 | 39.27 | 0.06 | 65.44 | 0.34 |
+| Test 3 | 37.38 | 0.06 | 42.95 | 0.29 |
+| Maximum | 41.02 | 0.06 | 67.56 | 0.34 |
+| Durchschnitt | 39.22 | 0.06 | 42.95 | 0.32 |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/stopping_time_distance_items/rb35_2100e_series
+G.12 Serie RB35-2100E
+
+# Serie RB35-2100E
+
+Stoppkategorie 0, 1 (100% Traglast, Geschwindigkeit, Ausladung)
+
+| Basis (Joint 0) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 157.12 | 0.25 | 129.39 | 0.36 |
+| Test 2 | 148.37 | 0.23 | 127.55 | 0.34 |
+| Test 3 | 162.06 | 0.26 | 130.20 | 0.36 |
+| Maximum | 162.06 | 0.26 | 130.20 | 0.36 |
+| Durchschnitt | 155.85 | 0.25 | 129.05 | 0.35 |
+
+| Schulter (Joint 1) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 229.75 | 0.19 | 209.53 | 0.41 |
+| Test 2 | 236.00 | 0.22 | 205.90 | 0.38 |
+| Test 3 | 234.14 | 0.22 | 208.85 | 0.40 |
+| Maximum | 236.00 | 0.22 | 209.53 | 0.41 |
+| Durchschnitt | 233.30 | 0.21 | 208.09 | 0.40 |
+
+| Ellbogen (Joint 2) |
+|  | Stoppkategorie 0 | Stoppkategorie 1 |
+| Anhalteweg (mm) | Anhaltezeit (sec) | Anhalteweg (mm) | Anhaltezeit (sec) |
+| Test 1 | 142.33 | 0.16 | 128.09 | 0.33 |
+| Test 2 | 143.18 | 0.16 | 126.61 | 0.32 |
+| Test 3 | 140.88 | 0.16 | 129.42 | 0.33 |
+| Maximum | 143.18 | 0.16 | 129.42 | 0.33 |
+| Durchschnitt | 142.13 | 0.16 | 128.04 | 0.33 |
+
+**Diagramme zur Stoppkategorie 1**
+
+- J0 (Basisgelenk)
+
+[Abbildung: RB35-2100E J0(Base Joint) 1]
+
+[Abbildung: RB35-2100E J0(Base Joint) 2]
+
+[Abbildung: RB35-2100E J0(Base Joint) 3]
+
+- J1 (Schultergelenk)
+
+[Abbildung: RB35-2100E J1(Shoulder Joint) 4]
+
+[Abbildung: RB35-2100E J1(Shoulder Joint) 5]
+
+[Abbildung: RB35-2100E J1(Shoulder Joint) 6]
+
+- J2 (Ellbogengelenk)
+
+[Abbildung: RB35-2100E J2(Elbow Joint) 7]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/nameplate
+H. Typenschild
+
+# Typenschild
+
+Die Typenschilder des Roboters sind wie unten gezeigt am Roboterarm und an der Steuerbox angebracht.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/nameplate_items/robot_arm
+H.1 Roboterarm
+
+# Roboterarm
+
+## 1. Serie RB5-850E
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+## 2. Serie RB3-1200E
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+## 3. Serie RB10-1300E
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+## 4. Serie RB16-900E
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+## 5. Serie RB3-730ES
+
+[Abbildung]
+
+[Abbildung]
+
+## 6. Serie RB6-920ES
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+## 7. Serie RB20-1900ES
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+[Abbildung]
+
+## 8. Serie RB35-2100
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/nameplate_items/control_box
+H.2 Steuerbox
+
+# Steuerbox
+
+## 1. Serie RB5-850E, Serie RB3-1200E: (CB04)
+
+[Abbildung]
+
+## 2. Serie RB10-1300E: (CB05)
+
+[Abbildung]
+
+## 3. Serie RB16-900E: (CB05)
+
+[Abbildung]
+
+## 4. Serien RB5-850E, RB3-1200E, RB10-1300E, RB16-900E, RB6-920ES: Stand Control Box(CB06)
+
+[Abbildung]
+
+## 5. Serie RB20-1900ES: Stand Control Box(CB06-1)
+
+[Abbildung]
+
+## 6. Serie RB35-2100: Stand Control Box(CB06-2)
+
+[Abbildung]
+
+## 7. Serien RB3-730ES, RB6-920ES: Compact Control Box(CB07)
+
+[Abbildung]
+
+## 8. Serie RB10-1300E: DC Control Box(CB08)
+
+[Abbildung]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server
+I. Modbus-Server
+
+# Modbus-TCP-Server
+
+VORSICHT
+
+- Diese Anleitung beschreibt den Modbus-Server (Slave).
+
+- Eine Beschreibung der Modbus-Client-Funktionen finden Sie in Abschnitt 6.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server_items/overview
+I.1 Übersicht
+
+# Übersicht
+
+Der Modbus-TCP-Server (Slave) von RB verwendet fest die Portnummer 502.
+
+Die IP-Adresse hängt von den Netzwerkeinstellungen in der UI ab. (Die Anfangs-IP-Adresse ist 10.0.2.7.)
+
+Der Modbus-Server von RB erlaubt die Verbindung mehrerer Clients und führt die folgenden Befehle aus.
+
+|  | Function Code | Funktionsname |
+| Bit-Adresse | 2 | Read Discrete Inputs |
+| 1 | Read Coils |
+| 5 | Write Single Coil |
+| 15 | Write Multiple Coils |
+| 16-Bit-Adresse (Word) | 4 | Read Input Registers |
+| 3 | Read Multiple Holding Registers |
+| 6 | Write Single Holding Register |
+| 16 | Write Multiple Holding Registers |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server_items/exception_code
+I.2 Exception Code
+
+# Exception Code
+
+Bei Zugriff auf eine falsche Adresse, einem Wert außerhalb des gültigen Bereichs oder einem ungültigen Befehl wird die folgende Fehlermeldung zurückgegeben.
+
+| Exception Code | Bezeichnung der Ausnahme |
+| 1 | Illegal Function |
+| 2 | Illegal Data Address |
+| 3 | Illegal Value |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server_items/bit_address_map
+I.3 Bit-Adressbelegung
+
+# Bit-Adressbelegung
+
+| Bit-Adresse |
+| Adresse | Funktion | Lesen | Schreiben |
+| 0 | Box Digitaleingang 0 | O | X |
+| 1 | Box Digitaleingang 1 | O | X |
+| 2 | Box Digitaleingang 2 | O | X |
+| 3 | Box Digitaleingang 3 | O | X |
+| 4 | Box Digitaleingang 4 | O | X |
+| 5 | Box Digitaleingang 5 | O | X |
+| 6 | Box Digitaleingang 6 | O | X |
+| 7 | Box Digitaleingang 7 | O | X |
+| 8 | Box Digitaleingang 8 | O | X |
+| 9 | Box Digitaleingang 9 | O | X |
+| 10 | Box Digitaleingang 10 | O | X |
+| 11 | Box Digitaleingang 11 | O | X |
+| 12 | Box Digitaleingang 12 | O | X |
+| 13 | Box Digitaleingang 13 | O | X |
+| 14 | Box Digitaleingang 14 | O | X |
+| 15 | Box Digitaleingang 15 | O | X |
+| 16 | Box Digitalausgang 0 | O | O |
+| 17 | Box Digitalausgang 1 | O | O |
+| 18 | Box Digitalausgang 2 | O | O |
+| 19 | Box Digitalausgang 3 | O | O |
+| 20 | Box Digitalausgang 4 | O | O |
+| 21 | Box Digitalausgang 5 | O | O |
+| 22 | Box Digitalausgang 6 | O | O |
+| 23 | Box Digitalausgang 7 | O | O |
+| 24 | Box Digitalausgang 8 | O | O |
+| 25 | Box Digitalausgang 9 | O | O |
+| 26 | Box Digitalausgang 10 | O | O |
+| 27 | Box Digitalausgang 11 | O | O |
+| 28 | Box Digitalausgang 12 | O | O |
+| 29 | Box Digitalausgang 13 | O | O |
+| 30 | Box Digitalausgang 14 | O | O |
+| 31 | Box Digitalausgang 15 | O | O |
+| 32 | Tool Digitaleingang 0 | O | X |
+| 33 | Tool Digitaleingang 1 | O | X |
+| 34 | Tool Digitalausgang 0 | O | O |
+| 35 | Tool Digitalausgang 1 | O | O |
+| 36 | E/A-Erweiterung Digitaleingang 0 | O | X |
+| 37 | E/A-Erweiterung Digitaleingang 1 | O | X |
+| 38 | E/A-Erweiterung Digitaleingang 2 | O | X |
+| 39 | E/A-Erweiterung Digitaleingang 3 | O | X |
+| 40 | E/A-Erweiterung Digitaleingang 4 | O | X |
+| 41 | E/A-Erweiterung Digitaleingang 5 | O | X |
+| 42 | E/A-Erweiterung Digitaleingang 6 | O | X |
+| 43 | E/A-Erweiterung Digitaleingang 7 | O | X |
+| 44 | E/A-Erweiterung Digitaleingang 8 | O | X |
+| 45 | E/A-Erweiterung Digitaleingang 9 | O | X |
+| 46 | E/A-Erweiterung Digitaleingang 10 | O | X |
+| 47 | E/A-Erweiterung Digitaleingang 11 | O | X |
+| 48 | E/A-Erweiterung Digitaleingang 12 | O | X |
+| 49 | E/A-Erweiterung Digitaleingang 13 | O | X |
+| 50 | E/A-Erweiterung Digitaleingang 14 | O | X |
+| 51 | E/A-Erweiterung Digitaleingang 15 | O | X |
+| 52 | E/A-Erweiterung Digitalausgang 0 | O | O |
+| 53 | E/A-Erweiterung Digitalausgang 1 | O | O |
+| 54 | E/A-Erweiterung Digitalausgang 2 | O | O |
+| 55 | E/A-Erweiterung Digitalausgang 3 | O | O |
+| 56 | E/A-Erweiterung Digitalausgang 4 | O | O |
+| 57 | E/A-Erweiterung Digitalausgang 5 | O | O |
+| 58 | E/A-Erweiterung Digitalausgang 6 | O | O |
+| 59 | E/A-Erweiterung Digitalausgang 7 | O | O |
+| 60 | E/A-Erweiterung Digitalausgang 8 | O | O |
+| 61 | E/A-Erweiterung Digitalausgang 9 | O | O |
+| 62 | E/A-Erweiterung Digitalausgang 10 | O | O |
+| 63 | E/A-Erweiterung Digitalausgang 11 | O | O |
+| 64 | E/A-Erweiterung Digitalausgang 12 | O | O |
+| 65 | E/A-Erweiterung Digitalausgang 13 | O | O |
+| 66 | E/A-Erweiterung Digitalausgang 14 | O | O |
+| 67 | E/A-Erweiterung Digitalausgang 15 | O | O |
+| 68 | Tool Digitaleingang 2 | O | X |
+| 69 | Tool Digitaleingang 3 | O | X |
+| 70 | Tool Digitaleingang 4 | O | X |
+| 71 | Tool Digitaleingang 5 | O | X |

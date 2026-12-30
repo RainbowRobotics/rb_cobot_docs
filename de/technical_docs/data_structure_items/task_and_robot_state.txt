@@ -1,0 +1,87 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/data_structure_items/task_and_robot_state
+
+# Task- und Roboterstatus
+
+## 11.2.13 int task_pc **(Nicht für Benutzer)**
+
+Zielposition des Programmzählers bei der Funktion STEP.
+
+## 11.2.14 int task_repeat **(Nicht für Benutzer)**
+
+Sollanzahl der Programmausführungen auf der Seite PLAY.
+
+## 11.2.15 int task_run_id **(Nicht für Benutzer)**
+
+Position des laufenden Programmzählers.
+
+## 11.2.16 int task_run_num **(Nicht für Benutzer)**
+
+Aktuelle Anzahl der Programmausführungen auf der Seite PLAY.
+
+## 11.2.17 int task_run_time **(Nicht für Benutzer)**
+
+Zeit seit Programmstart (Einheit: Sekunde)
+
+## 11.2.18 int task_state
+
+Grundstatus der „Programmausführung“
+
+> 1 = Programm läuft nicht / Leerlauf
+
+> 3 = Programm läuft
+
+> 2 = Programm läuft, ist aber „pausiert“
+
+## 11.2.19 float default_speed
+
+Standard-Geschwindigkeitsfaktor der Roboterbewegung (= Speed-Bar in der UI) (Wert: 0 ~ 1)
+
+## 11.2.20 int robot_state
+
+Bewegungsstatus
+
+```C++
+if (robot_state == 1) {
+  // kein Bewegungsbefehl, Leerlauf
+} else {
+  // Bewegungsbefehl wird ausgeführt
+}
+
+1 = No motion command / Idle
+3 = Executing motion command(s)
+5 = No motion (Move) command + but executing Conveyor or Force control mode
+60 + index = Under Move PB/ITPL/Pro command / index is passing waypoint number
+560 + index = Under MoveXB command / index is passing waypoint number
+```
+
+## 11.2.21 int information_chunk_1
+
+Informationsblock zur Übermittlung verschiedener Statusinformationen (Stromversorgung und andere)
+
+Er besteht aus einer Kombination von Bits.
+
+```C++
+(information_chunk_1 >> 0) & 0b01 = Control Box’s 48V input state
+(information_chunk_1 >> 1) & 0b01 = Control Box’s 48V output state
+(information_chunk_1 >> 2) & 0b01 = Control Box’s 24V input state
+(information_chunk_1 >> 3) & 0b01 = Control Box’s E-Stop state 1
+(information_chunk_1 >> 4) & 0b01 = Control Box’s User Switch state
+(information_chunk_1 >> 5) & 0b01 = Control Box’s E-Stop state 2
+(information_chunk_1 >> 6) & 0b01 = Whether DC power is applied to the robot arm
+(information_chunk_1 >> 7) & 0b01 = TFB’s Direct teaching button is pressed
+(information_chunk_1 >> 8) & 0b01 = Hand Controller Button A
+(information_chunk_1 >> 9) & 0b01 = Hand Controller Button B
+(information_chunk_1 >> 10) & 0b01 = Hand Controller Button C
+(information_chunk_1 >> 11) & 0b01 = Hand Controller Button D
+(information_chunk_1 >> 12) & 0b01 = Is SOS State
+(information_chunk_1 >> 13) & 0b01 = Is Lan2Can Connected
+(information_chunk_1 >> 14) & 0b01 = GP A Port
+(information_chunk_1 >> 15) & 0b01 = GP B Port
+(information_chunk_1 >> 16) & 0b111111 = Control Box CPU temperature x 0.5
+(information_chunk_1 >> 22) & 0b111111 = Control Box MotherBoard temperature x 0.5
+(information_chunk_1 >> 28) & 0b01 = Is ProfiNet Talking
+(information_chunk_1 >> 29) & 0b01 = Is EtherNet/IP Talking
+(information_chunk_1 >> 30) & 0b01 = Program Load state
+                                    (Whenever the Program load process is successful, 1 and 0 are continuously converted.)
+(information_chunk_1 >> 31) & 0b01 = Program Transmit state (via TCP/IP Tablet UI, not for user)
+```

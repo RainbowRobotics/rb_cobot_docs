@@ -1,0 +1,1519 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script
+RB/Ui Script Overview
+
+# RB UI Script v6.10
+
+## 1. Details
+
+### 1.1 What is User Script?
+
+[Figure: Cover of the RB UI Script manual]
+
+User Script can use the functions provided in the [Ui_Script] manual, or it can be written following the RB syntax.
+
+How to download the [UI_Script] manual is explained right below.
+
+### 1.2 Download the Ui Script manual
+
+1. On the official Rainbow Robotics website, click “Tech support” > “Cobot Tech Resource” at the top.
+
+[Figure: Selecting Cobot Tech Resources from Tech support in the top menu of the website]
+
+2. A new page with the technical resources for Rainbow Robotics collaborative robots opens. On that page, click “Download” at the top to go to the [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download#documents) page.
+
+[Figure: Download menu at the top of the technical resources page]
+
+3. Find ‘Ui Script’ in ‘Manuals & technical docs’ and download it.
+
+### 1.3 Where to enter User Script
+
+- You can use it in Set-up > System > User Script Command.
+- You can also use it in combination with Set-up > I/O 1.
+
+[Figure: User Script Command on the System screen of Set-up]
+
+Example 2015
+
+## 2. Try it: Run a script with a digital input
+
+**Features used:** User Script, Set-up › User Script Command, I/O 1
+
+Put a script in the User Script Command explained above, assign it to a digital input and run it. Follow three examples in turn: unit pulse output, calculation and running a program.
+
+### 2.1 Example 1: Output a unit pulse
+
+[Figure: Note icon of the program tree, the program syntax, and the unit pulse settings window of Digital Out]
+
+- Click the note icon in the Make tab to see the syntax with which the current RB program tree runs.
+- The example above outputs signal 2 as a unit pulse in Digital Out.
+- Click the note mark at the top of the program tree window (red box on the left of the figure above) to check how a unit pulse is written in RB.
+
+If you want to output Digital Out as a unit pulse, enter the RB syntax you checked with the note mark in Set-up > System > User Script Command.
+
+[Figure: Screen with the unit pulse output command entered in User Script Command 0]
+
+Assign the digital output entered in User Script Command 0 to Set-up > I/O 1 > D in 13.
+
+[Figure: Screen with Run User Script 0 assigned to Din 13 in I/O 1 (left) and the digital input/output state (right)]
+
+As a result, when Digital Input 13 becomes High, the Digital 2 signal assigned to User Script 0 becomes High as a unit pulse.
+
+### 2.2 Example 2: Put a calculation result in a variable
+
+Use a function from the [Ui_Script] manual and enter it in User Script Command 1.
+
+[Figure: Description of the square root function sqrt (left) and the screen with it entered in User Script Command 1 (right)]
+
+Assign User Script 1, written above, to Digital 14.
+
+To assign it, select User Script 1 in the function list and click set.
+
+[Figure: Screen with Run User Script 1 assigned to Din 14]
+
+When the assigned Digital 14 becomes High, the value entered in User Script Command 1 runs.
+
+[Figure: Screen with Din 14 turned on (left) and the notice window showing the value of my_result (right)]
+
+### 2.3 Example 3: Load and run a saved program
+
+Use a function from the [Ui_Script] manual and enter it in User Script Command 2.
+
+In User Script Command, enter strings with @, not “.
+
+[Figure: Description of the program_load_and_run function (left) and the screen with it entered in User Script Command 2 (right)]
+
+Assign User Script 2, written above, to Digital 15.
+
+To assign it, select User Script 2 in the function list and click set.
+
+[Figure: Screen with Run User Script 2 assigned to Din 15]
+
+When the assigned Digital 15 becomes High, the program named in User Script Command 2 is loaded and runs.
+
+[Figure: Screen in which Din 15 turns on and the program is loaded and runs]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ui_script).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/variable_types_and_declaration
+12.1 Variable Types and Declaration
+
+# Variable Types and Declaration
+
+The UI Script of Rainbow Robotics supports the following data types.
+
+- **var** : Stores a single number.
+- **arr** : Stores the multiple number array. (up to 20 lengths)
+- **str** : Stores string element.
+- **point, pnt** : Stores posture (x, y, z, Rx, Ry, Rz) information.
+- **joint, jnt** : Stores joint angles (J0, J1, J2, J3, J4, J5).
+- **vec** : A vector that manages numbers.
+
+(Please refer to **Chapter 10** separately for number / string vectors.)
+
+An example of a variable declaration is shown below.
+
+## 1. var
+
+Example :
+
+```
+var my_val          # Assign variable without initial value (initial value is 0)
+var my_val = 1      # Assign variable with initial value
+```
+
+## 2. arr
+
+Example :
+
+```
+arr my_arr              # Assign array without initial value (initial value is {0, 0, … , 0})
+arr my_arr = {1, 2, 3}  # Assign array with initial value
+```
+
+## 3. str
+
+Example :
+
+```
+str my_str              # Assign string without initial value (initial value is “”)
+str my_str = “Hello”    # Assign string with initial value
+```
+
+## 4. point, pnt
+
+Example :
+
+```
+point my_point          # Assign point without initial value (initial value is {0, 0, 0, 0, 0, 0})
+point my_point = {100, 200, 300, 90, 0, 90}   # Assign point with initial value
+pnt my_point = {50, 100, 100, 90, 0, 0}       # Assign point with initial value
+```
+
+## 5. joint, jnt
+
+Example :
+
+```
+joint my_joint          # Assign joint without initial value (initial value is {0, 0, 0, 0, 0, 0})
+joint my_joint = {0, 0, 0, 90, 0, 0}    # Assign joint with initial value
+jnt my_joint = {30,0,0,90,0,0}          # Assign joint with initial value
+```
+
+## 6. Abbreviations
+
+Abbreviations used in this document are as follows.
+
+| Abbreviation |  |
+| v | variable type (var) |
+| a | Array type (arr) |
+| s | String type (str) |
+| P | Point type (pnt) |
+| J | Joint type (jnt) |
+
+## 7. Point type and Joint type
+
+Point type and Joint type variables can be used as temporary variables without names.
+
+- Temporary Point type : pnt[x, y, z, Rx, Ry, Rz]
+- Temporary Joint type : jnt[J0, J1, J2, J3, J4, J5]
+
+These temporary variables can be used immediately without a separate name declaration, and can be
+utilized as follows.
+
+- **Method 1** : This is an example of declaring a separate variable and using it in a function.
+- **Method 2** : This is an example of using the temporary variable as a function call argument without declaring a variable separately.
+
+Method 1 :
+
+```
+jnt my_angle = {0,0,90,0,90,0}  # Assign joint type with name ‘my_angle’.
+move_j(my_angle, 60, 80)        # Use ‘my_angle’ as an input argument of function ‘move_j’.
+
+pnt my_point = {100, 200, 300, 90, 0, 0}  # Assign point type with name ‘my_point’.
+move_l(my_point, 20, 5)                   # Use ‘my_point’ as an input argument of function ‘move_l’
+```
+
+Method 2 :
+
+```
+move_j(jnt[0,0,90,0,90,0], 60, 80)       # temporary joint type is used as an input argument of function ‘move_j’.
+move_l(pnt[100,200,300,90,0,0], 60, 80)  # temporary point type is used as an input argument of function ‘move_l’.
+```
+
+The above examples are examples using move_j(J, v, v) and move_l(P, v, v) functions.
+
+For more information about these functions, see Chapter 7. Motion Functions.
+
+## 8. UI Script examples
+
+Rainbow UI Script can be used as follows
+
+Example 1. Simple math operation
+
+```
+var a = 1                # Assign variable, name is ‘a’ and init-value 1
+var b = 2                # Assign variable, name is ‘b’ and init-value 2
+var c                    # Assign variable, name is ‘c’
+c = a *b + 5 + sqrt(4)   # ‘c’ stores the result value of 9
+```
+
+Example 2. Basic movement
+
+```
+joint target_angle = {0, 0, 90, 0, 90, 0}   # Assign joint type, name is ‘target_angle’
+
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+target_angle[0] = target_angle[0] + 45      # Add 45 degrees to the axis-0 value from the previous value.
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+target_angle[0] = target_angle[0] + 45      # Add 45 degrees to the axis-0 value from the previous value.
+move_j(target_angle, 60, 80)                # move arm with ‘move_j’, speed/acceleration = 60/80
+
+move_j(jnt[0, 0, 0, 0, 0, 0], 60, 80)       # move arm with ‘move_j’ to zero-home posture
+```
+
+Example 3. String function
+
+```
+str my_text = “123.78”                  # Assign string with name ‘my_text’
+
+var result_1 = to_num_int(my_text)      # 123 is stored in variable ‘result_1’
+var result_2 = to_num(my_text)          # 123.78 is stored in variable ‘result_2’
+var result_3 = round( to_num(my_text) ) # 124 is stored in variable ‘result_3’
+
+str my_text2 = “abc”                    # Assign string with name ‘my_text2’
+str my_text3 = my_text + my_text2       # “123.78abc” is stored in string ‘my_text3’
+```
+
+## 9. Operators
+
+The following comparison operators and logical operators can be used.
+
+### 9.1 Comparison operators
+
+1. A >= B
+- 1 (True) if the left side is greater than or equal to the right side, otherwise 0 (False)
+2. A <= B
+- 1 (True) if the right side is greater than or equal to the left side, otherwise 0 (False)
+3. A == B
+- 1 (True) if the left and right sides are equal, otherwise 0 (False)
+4. A != B
+-1 (True) if the left and right sides are not-equal, otherwise 0 (False)
+
+### 9.2 Logical operators
+
+A && B
+
+A and B
+
+A AND B
+
+A And B
+
+- 1 (True) only if both the left and right sides are True, otherwise 0 (False)
+
+A || B
+
+A or B
+
+A OR B
+
+A Or B
+
+- 1 (True) if either of the left and right sides is True, 0 (False) if both values are False
+
+### 9.3 True and False
+
+TRUE and FALSE used in comparison/logical operation are matched with the following values.
+
+True = TRUE = true = 1
+
+False = FALSE = false = 0
+
+Therefore, the following two examples become the **same expression**.
+
+Example 1.
+
+```
+if (SD_SOCK_IS_OPEN_0 == True){
+    // something to do
+}
+```
+
+Example 2.
+
+```
+if (SD_SOCK_IS_OPEN_0 == 1){
+    // something to do
+}
+```
+
+## 10. Units
+
+The Script grammar of Rainbow Robotics uses the following units.
+
+- Angle : Degree
+- Position : mm (0.001m)
+
+The following rotation notation is used in the script grammar and notation of Rainbow Robotics.
+
+- Z-Y’-X’’ Euler angle (Degree)
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions
+12.2 Math Functions
+
+# Math Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions_items/trigonometric_functions
+12.2.1~12.2.6 Trigonometric Functions
+
+# Trigonometric Functions
+
+## 12.2.1 v = cos(v)
+
+Trigonometric function Cosine operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number (Unit: radian)
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = cos(45*D2R)     # my_result = 0.7071
+```
+
+## 12.2.2 v = cosd(v)
+
+Trigonometric function Cosine operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number **(Unit: degree)**
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = cosd(45)    # my_result= 0.7071
+```
+
+## 12.2.3 v = sin(v)
+
+Trigonometric function Sine operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number **(Unit: radian)**
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = sin(30*D2R)   # my_result= 0.5
+```
+
+## 12.2.4 v = sind(v)
+
+Trigonometric function Sine operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number **(Unit: degree)**
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = sind(30)    # my_result= 0.5
+```
+
+## 12.2.5 v = tan(v)
+
+Trigonometric function Tangent operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number **(Unit: radian)**
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = tan(45*D2R)   # my_result=1
+```
+
+## 12.2.6 v = tand(v)
+
+Trigonometric function Tangent operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number **(Unit: degree)**
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = tand(45)    # my_result=1
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions_items/inverse_trigonometric_functions
+12.2.7~12.2.14 Inverse Trigonometric Functions
+
+# Inverse Trigonometric Functions
+
+## 12.2.7 v = acos(v)
+
+Trigonometric function Inverse-Cosine operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number **(Unit: radian)**
+
+Example :
+
+```
+var my_result = acos(-1)    # my_result= PI (3.141592)
+```
+
+## 12.2.8 v = acosd(v)
+
+Trigonometric function Inverse-Cosine operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number **(Unit: degree)**
+
+Example :
+
+```
+var my_result = acosd(-1)    # my_result=180
+```
+
+## 12.2.9 v = asin(v)
+
+Trigonometric function Inverse-Sine operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number **(Unit: radian)**
+
+Example :
+
+```
+var my_result = asin(1)    # my_result= 1.5708
+```
+
+## 12.2.10 v = asind(v)
+
+Trigonometric function Inverse-Sine operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number **(Unit: degree)**
+
+Example :
+
+```
+var my_result = asind(1)    # my_result= 90
+```
+
+## 12.2.11 v = atan(v)
+
+Trigonometric function Inverse-Tangent operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number **(Unit: radian)**
+
+Example :
+
+```
+var my_result = atan(1)    # my_result= 0.7854
+```
+
+## 12.2.12 v = atand(v)
+
+Trigonometric function Inverse-Tangent operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number **(Unit: degree)**
+
+Example :
+
+```
+var my_result = atand(1)    # my_result= 45
+```
+
+## 12.2.13 v = atan2(v, v)
+
+Inverse trigonometric function that calculates the quadrant arc tangent.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: y direction variable type or number
+
+v: x direction variable type or number
+
+- Return :
+
+v : return single number **(Unit: radian)**
+
+Example :
+
+```
+var my_result = atan2(1, 1)    # my_result= 0.7854
+```
+
+## 12.2.14 v = atan2d(v, v)
+
+Inverse trigonometric function that calculates the quadrant arc tangent.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: y direction variable type or number
+
+v: x direction variable type or number
+
+- Return :
+
+v : return single number **(Unit: degree)**
+
+Example :
+
+```
+var my_result = atan2d(1, 1)    # my_result= 45
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions_items/constants
+12.2.15~12.2.17 Constants
+
+# Constants
+
+## 12.2.15 PI
+
+It is a constant representing the circumference (π).
+
+Example :
+
+```
+var my_val = PI    # my_val = 3.142
+```
+
+## 12.2.16 R2D
+
+Operation constant (180/PI) to convert from radian to degree.
+
+Example :
+
+```
+var my_val= PI*R2D    # my_val=180
+```
+
+## 12.2.17 D2R
+
+Operation constant (PI/180) for converting degree to radian.
+
+Example :
+
+```
+var my_val= 180*D2R    # my_val=3.142
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions_items/general_math_functions
+12.2.18~12.2.26 General Math Functions
+
+# General Math Functions
+
+## 12.2.18 v = abs(v)
+
+Calculate absolute value of input argument
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = abs(-5.2)    # my_result= 5.2
+```
+
+## 12.2.19 v = sqrt(v)
+
+Square root operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = sqrt(4)    # my_result= 2
+```
+
+## 12.2.20 v = cell(v)
+
+Rounding-up operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = cell(4.2)    # my_result= 5
+```
+
+## 12.2.21 v = floor(v)
+
+Rounding-down operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = floor(4.8)    # my_result= 4
+```
+
+## 12.2.22 v = round(v)
+
+Rounding operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = round(4.2)    # my_result= 4
+var my_result = round (4.8)   # my_result= 5
+```
+
+## 12.2.23 v = log(v)
+
+Natural logarithm (ln) operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = log(4)  # my_result= 1.3862
+```
+
+## 12.2.24 v = log10(v)
+
+Logarithm (log10) operation function.
+
+- Input :
+
+Single variable type or constant number
+
+v: variable type or number
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = log10(3)    # my_result= 0.4771
+```
+
+## 12.2.25 v = pow(v, v)
+
+Power operation function.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: variable or constant that is a base of a power
+
+v: variable or constant that is an exponent of a power
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = pow(2,3)    # my_result= 8
+```
+
+## 12.2.26 v = rand()
+
+Random number generator function with a uniform distribution between 0 and 1.
+
+- Input :
+
+None.
+
+- Return :
+
+v : return single number
+
+Example :
+
+```
+var my_result = rand()    # my_result= 0.1315
+var my_result = rand()    # my_result= 0.7869
+var my_result = rand()    # my_result= 0.4277
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions_items/array_functions
+12.2.27~12.2.29 Array Functions
+
+# Array Functions
+
+## 12.2.27 v = arr_size(a)
+
+Return size of array variable
+
+- Input :
+
+a: target array variable
+
+- Return :
+
+v: return single number
+
+Example :
+
+```
+var my_size
+arr my_arr = {1,2,3,4}
+my_size = arr_size(my_arr)    # my_size= 4
+```
+
+## 12.2.28 a = arr_sub(a, v)
+
+Trims the source array to a given length, counting from the front.
+
+- Input :
+
+a: target array variable
+
+v: target size
+
+- Return :
+
+a: trimmed array
+
+## 12.2.29 a = arr_sub(a, v, v)
+
+Trims the source array to a given length, counting from given starting point.
+
+- Input :
+
+a: target array variable
+
+v: starting point index
+
+v: target size
+
+- Return :
+
+a: trimmed array
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/math_functions_items/rotation_and_coordinate_conversion
+12.2.30~12.2.38 Rotation and Coordinate Conversion
+
+# Rotation and Coordinate Conversion
+
+## 12.2.30 a = zyzE_to_zyxE(a), a = xyzE_to_zyxE(a), a = xyxE_to_zyxE(a), a = xzxE_to_zyxE(a), a = yzyE_to_zyxE(a), a = yxyE_to_zyxE(a), a = zxzE_to_zyxE(a)
+
+Convert Euler angles in 3by1 to Euler angles in 3by1 ZY'X''.
+
+- Input :
+
+a: Source Euler angle array (length should be 3)
+
+- Return :
+
+a: Converted Euler angle array (ZY’X’’) (length = 3)
+
+## 12.2.31 a = zyzE_to_R(a), a = xyzE_to_R(a), a = xyxE_to_R(a), a = xzxE_to_R(a), a = yzyE_to_R(a), a = yxyE_to_R(a), a = zxzE_to_R(a), a = zyxE_to_R(a)
+
+Convert Euler angles of 3by1 to Rotation Matrix.
+
+- Input :
+
+a: Source Euler angle array (length should be 3)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.32 a = RxMat(v), a = RyMat(v), a = RzMat(v)
+
+Generates a Rotation Matrix based on the input angles. Rx, Ry, and Rz represent the respective rotation axes.
+
+- Input :
+
+v: angle in degree unit
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.33 a = R_TCP
+
+Returns the current TCP's Rotation Matrix.
+
+- Input :
+
+None.
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.34 a = point_to_R(P, v)
+
+Extracts the Rotation Matrix from the input Point variable.
+
+- Input :
+
+P: target Point variable
+
+v: Option
+
+- 0 : X,Y,Z,Rx,Ry,Rz Point -> R
+- 1 : X,Y,Z,Rz,Ry,Rx Point -> R
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.35 a = Rinverse(a), a = Rtranspose(a)
+
+Finds the Inverse (Transpose) of the Rotation Matrix.
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.36 a = R_x_R(a, a)
+
+Rotation Matrix Multiplication
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Rotation Matrix (length = 9)
+
+## 12.2.37 a = R_x_V(a, a)
+
+Rotation Matrix and Vector (3by1) Multiplication
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+a: Source Vector (length should be 3)
+
+- Return :
+
+a: Multiplied Vector (length = 3)
+
+## 12.2.38 a = R_to_zyxE(a)
+
+Convert Rotation Matrix into ZY’X’’ Euler angle
+
+- Input :
+
+a: Source Rotation Matrix Array (length should be 9)
+
+- Return :
+
+a: Converted Euler angle array (length = 3)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/string_functions
+12.3 String Functions
+
+# String Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/string_functions_items/string_handling
+12.3.1~12.3.6 String Handling
+
+# String Handling
+
+## 12.3.1 v = str_empty(s)
+
+This function returns the presence or absence of data in a string.
+
+- Input :
+
+Single string type variable or constant string.
+
+s: string type variable or constant string
+
+- Return :
+
+v : return single number 0 or 1 **(if string is empty 1, if it is not empty 0)**
+
+Example :
+
+```
+string my_str1 = “rainbow”
+string my_str2
+
+var my_result1 = str_empty(my_str1)    # my_result1= 0
+var my_result2 = str_empty(my_str2)    # my_result2= 1
+```
+
+## 12.3.2 v = str_find(s, s)
+
+A function that returns the index of a string's position within another string.
+
+- Input :
+
+Two string type variables or constant strings.
+
+s: reference string
+
+s: string to find (target)
+
+- Return :
+
+v: Returns a single number corresponding to the index.
+
+: If it does not exist, it returns -1.
+
+Example :
+
+```
+string my_str1 = “rainbow_robotics”
+string my_str2 = “robotics”
+
+var my_result = str_find(my_str1, my_str2)  # my_result= 8
+```
+
+## 12.3.3 v = str_len(s)
+
+A function that returns the length of a string.
+
+- Input :
+
+Single string type variable or constant string.
+
+s: string type variable or constant string
+
+- Return :
+
+v: return single number (length of the string)
+
+Example :
+
+```
+string my_str = “rainbow_robotics”
+var my_result = str_len(my_str)    # my_result= 16
+```
+
+## 12.3.4 s = str_sub(s, v, v)
+
+A function that truncates a string and returns part of it.
+
+- Input :
+
+Single string type variable or constant string, and two variable types.
+
+s: reference string
+
+v: starting index for truncation (variable type or number)
+
+v: length for truncation (variable type or number)
+
+- Return :
+
+s: return truncated string
+
+Example :
+
+```
+string my_str = “rainbow_robotics”
+string my_result = str_sub(my_str, 3, 7)    # my_result= “nbow_ro”
+```
+
+## 12.3.5 s = str_cat(s, s)
+
+A function that concatenates strings together.
+
+- Input :
+
+Two string type variables or constant strings.
+
+s: First string
+
+s: Second string
+
+- Return :
+
+s: return added string
+
+Example :
+
+```
+string my_str1 = “hi”
+string my_str2 = “rainbow”
+
+string my_res = str_cat(my_str1, my_str2)     # my_res= “hirainbow”
+string my_res2 = my_str1 + my_str2            # ’+’ operator returns same result
+string my_res3 = “My name” + “ is “ + “RB!”   # my_res3= “My name is RB!”
+```
+
+## 12.3.6 v = str_cmp(s, s)
+
+A function that compares strings with each other.
+
+- Input :
+
+Two string type variables or constant strings.
+
+s: single string for reference
+
+s: single string for comparing target
+
+- Return :
+
+v: Returns 0 if the strings are equal, or a single non-zero number if they are different.
+
+If the strings are not equal, compares the first unequal character and returns a single number with a value greater
+than zero if the base string is greater than the comparison string and less than zero if the string is less than.
+
+Example :
+
+```
+string my_str1 = “hello”
+string my_str2 = “hello”
+string my_str3 = “hgello”
+string my_str4 = “Hello”
+
+var my_result1 = str_cmp(my_str1, my_str2)  # my_result1= 0
+var my_result2 = str_cmp(my_str2, my_str3)  # my_result2= -2  … compare e(101) and g(103)
+var my_result3 = str_cmp(my_str3, my_str2)  # my_result3= 2   … compare g(103) and e(101)
+var my_result4 = str_cmp(my_str1, my_str4)  # my_result4= 32  … compare h(104) and (72)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/string_functions_items/string_conversion_and_parsing
+12.3.7~12.3.11 String Conversion and Parsing
+
+# String Conversion and Parsing
+
+## 12.3.7 v = to_num(s)
+
+Convert character (string) numbers to real-number
+
+- Input :
+
+Single string type variable or constant string.
+
+s: string type variable or constant string
+
+- Return :
+
+v: return single number
+
+Example :
+
+```
+str my_string = “123.45”
+var my_result = to_num(my_string)   # my_result= 123.45
+```
+
+## 12.3.8 s = to_str (v), s = to_str (a), s = to_str (P), s = to_str (J)
+
+## 12.3.9 s = to_str_raw (v), s = to_str_raw (a), s = to_str_raw (P), s = to_str_raw (J)
+
+Convert variable/point/joint types to string type expression
+
+- Input :
+
+Single variable type or array type or point type or joint type
+
+v/a/P/J: variable type or array type or number or point type or joint type
+
+- Return :
+
+s: return string
+
+Example :
+
+```
+var my_value = 123.45
+str my_result = to_str(my_value)        # my_result= “123.45”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str(my_point)        # my_result=“{100,200,300,90,0,0}”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str(my_joint)        # my_result= “{90,0,0,90,0,0}”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str_raw(my_point)    # my_result=“100,200,300,90,0,0”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str_raw(my_joint)    # my_result= “90,0,0,90,0,0”
+```
+
+## 12.3.10 s = to_str_int(v)
+
+Converts a single number to a string of integers.
+
+- Input :
+
+Single string type variable or constant string.
+
+s: string type variable or constant string
+
+- Return :
+
+s: return string
+
+Example :
+
+```
+var my_value = 123.45
+str my_result = to_str_int(my_value)    # my_result= “123”
+```
+
+## 12.3.11 a = str_parse(s, s, s, s)
+
+Parses a string containing header and tail and stores it in the form of a numeric array.
+
+- Input :
+
+s: Source string. string type variable or constant string
+
+s: Header string. string type variable or constant string
+
+s: Tail string. string type variable or constant string
+
+s: Separator string. string type variable or constant string
+
+- Return :
+
+a: return array type
+
+Example :
+
+```
+str my_source_str = “S43,22,31,44,-5”
+var my_result = str_parse(my_source_str, “S”, “”, “,”)
+# my_result[0] = 5 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44, my_result[5] = -5
+
+str my_source_str = “S{43/22/31/44}E”
+var my_result = str_parse(my_source_str, “S{”, “}E”, “/”)
+# my_result[0] = 4 // number of elements
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44
+
+str my_source_str = “-100,200,-300”
+var my_result = str_parse(my_source_str, “”, “”, “,”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+
+str my_source_str = “STX-100$200$-300ETX”
+var my_result = str_parse(my_source_str, “STX”, “ETX”, “$”)
+# my_result[0] = 3 // number of elements
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/bit_functions
+12.4 Bit Functions
+
+# Bit Functions
+
+## 1. v = get_bit(v, v)
+
+A function that obtains the bit of a specific bit position from a variable or constant.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Target variable or number for the bit acquisition.
+
+v: Target bit index (position). Bit index is starting from 0.
+
+- Return :
+
+v: Bit value (0 or 1)
+
+Example :
+
+```
+                                # 1234 = 0b10011010010
+var my_bit = get_bit(1234, 3)   # my_bit= 0
+```
+
+## 2. set_bit(v, v)
+
+This is a function that changes the bit at a specific bit position in variable to 1.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Target variable or number for the bit set
+
+v: Target bit index (position). Bit index is starting from 0.
+
+- Return :
+
+None.
+
+Example :
+
+```
+var my_var = 1234    # 1234 = 0b10011010010
+set_bit(my_var, 3)   # my_var= 1242
+```
+
+## 3. clear_bit(v, v)
+
+This is a function that changes the bit at a specific bit position in variable to 0.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Target variable or number for the bit clear
+
+v: Target bit index (position). Bit index is starting from 0.
+
+- Return :
+
+None.
+
+Example :
+
+```
+var my_var = 1234       # 1234 = 0b10011010010
+clear_bit(my_var, 1)    # my_var= 1232
+```
+
+## 4. <<, >>, &, |
+
+Bit shift operators, Bit and / or operators
+
+Can use when bit-shifting or bit and/or operation.
+
+Example :
+
+```
+Var my_num = 12             # my_num = 0b1100
+Var my_num2 = my_num << 2   # my_num2 = 48 (0b110000)
+```
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions
+12.5 System Functions
+
+# System Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions_items/halt_initialization_and_mode_change
+12.5.1~12.5.5 Halt, Initialization and Mode Change
+
+# Halt, Initialization and Mode Change
+
+## 12.5.1 halt
+
+Stop any program flow or action/movement.
+
+Example :
+
+```
+halt
+```
+
+## 12.5.2 task stop
+
+Stop any program flow or action/movement.
+
+Example :
+
+```
+task stop
+```
+
+## 12.5.3 mc jall init
+
+Apply DC power to the robot arm and turn the servo-on to activate it. (Activation)
+
+## 12.5.4 pgmode real
+
+Switch the robot's operating mode to 'Real-Robot'.
+
+## 12.5.5 pgmode simulation
+
+Switch the robot's operating mode to Simulation'.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions_items/program_load_and_run
+12.5.6~12.5.12 Program Load and Run
+
+# Program Load and Run
+
+## 12.5.6 program_load_and_run(s)
+
+Load and Run the target project/program
+
+- Input :
+
+s: Name of the target project in string type.
+
+- Return :
+
+None.
+
+Example :
+
+```
+program_load_and_run(“my_project”)
+program_load_and_run(“hello_world_v90”)
+```
+
+## 12.5.7 task load your_project_name
+
+Load saved project file
+
+- Input :
+
+Name of project/program wsl name
+
+- Return :
+
+None.
+
+Example :
+
+```
+task load hello_world
+task load my_project_123
+```
+
+## 12.5.8 task play once
+
+Run/execute the loaded-program.
+
+## 12.5.9 task stop
+
+Stop any program flow or action/movement.
+
+## 12.5.10 task pause
+
+Pause the program/motion running.
+
+## 12.5.11 task resume_a
+
+Resume from “general pause condition”
+
+## 12.5.12 task resume_b
+
+Resume from “collision detection situation”

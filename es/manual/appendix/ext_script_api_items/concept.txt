@@ -1,0 +1,17 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/ext_script_api_items/concept
+
+# Concepto
+
+Los robots colaborativos RB Series pueden utilizarse en diversos entornos y para distintos fines. Pueden funcionar junto con varios RB Series o con otros sistemas.
+
+También pueden integrarse con un sistema de visión para modificar las coordenadas de movimiento en tiempo real, o utilizarse como parte de un sistema ya existente del usuario.
+
+Aunque el robot puede controlarse con la UI de la tablet suministrada, también se ofrece un método para controlarlo desde cualquier controlador externo, para mayor comodidad del usuario o ventajas operativas.
+
+De forma básica, la RB Series recibe comandos de script y los ejecuta.
+
+El método habitual consiste en crear los movimientos de la tarea con la UI de la tablet y ejecutar en orden los scripts de ese archivo. El método que se describe en este documento consiste en recibir scripts de comandos desde otro dispositivo externo, interpretarlos y mover el robot.
+
+El usuario implementa directamente en el dispositivo de control externo las sentencias de control que ofrece la UI de la tablet, como IF o REPEAT, y acciona el robot enviando los comandos de movimiento y de control de E/S según la situación.
+
+En este documento se describe un ejemplo de accionamiento del robot con este concepto.

@@ -1,0 +1,59 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/program_items/program-stop
+
+# Programm stoppt während der Ausführung
+
+Ein Programm stoppt mittendrin oder führt immer nur eine Zeile aus.
+
+## Zuerst prüfen: Art des Stopps
+
+Sehen Sie nach, wie das Programm stoppt, und folgen Sie den passenden Schritten.
+
+### Wenn es eine Zeile ausführt und dann stoppt
+
+Möglicherweise ist Advanced program run mode eingeschaltet.
+
+1. Stellen Sie unter Setup > System den Advanced program run mode auf Off und speichern Sie.
+
+[Abbildung: Advanced program run mode unter Setup > System]
+
+2. Führen Sie das Programm erneut aus.
+
+Zugehörige Handbuchseiten: [Systemeinstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/system_items/general)
+
+### Wenn der Roboter bei jeder Ausführung zuerst in die Home-Position fährt
+
+In Begin ist möglicherweise die Fahrt in die Home-Position eingestellt.
+
+VORSICHT
+
+Nach dieser Änderung fährt der Roboter von der aktuellen Position direkt zum ersten Punkt. Prüfen Sie zuerst, dass er nirgends anstoßen kann.
+
+1. Öffnen Sie Begin am Anfang des Programms.
+
+[Abbildung: Fenster Begin am Anfang des Programms]
+
+2. Stellen Sie die Funktion zur Fahrt in die Home-Position auf „Disable“ und drücken Sie Set.
+
+### Wenn er zwischen den Punkten kurz anhält
+
+Der Roboter bremst möglicherweise bei jedem Bewegungsbefehl ab.
+
+1. Verwenden Sie Bewegungsbefehle desselben Typs nacheinander.
+2. Stellen Sie für die Punkte ein Überschleifen (Blend) ein.
+3. Zwischen Bewegungsbefehlen unterschiedlichen Typs hält der Roboter an.
+
+### Wenn es unregelmäßig stoppt
+
+Die Logs werden benötigt, um Wartezeiten auf Signale und den Kommunikationsstatus zu prüfen.
+
+Senden Sie die Logs direkt nach dem Stopp und halten Sie auch die Programmdatei bereit. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+### Wenn es gar nicht startet
+
+Programm und Logs müssen gemeinsam überprüft werden.
+
+Nehmen Sie ein Video des RB-UI-Bildschirms beim Drücken der Startschaltfläche auf. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#program-not-running-q4).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

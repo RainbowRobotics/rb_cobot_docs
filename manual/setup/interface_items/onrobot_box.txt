@@ -1,0 +1,177 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface_items/onrobot_box
+
+# OnRobot Box
+
+[Figure]
+
+1. Set the IP address for configuring the On-Robot Box.
+
+Example 3006
+
+## 1. Try it: Find workpieces and landmarks with OnRobot Eye
+
+**Features used:** Interface (OnRobot Eye)
+
+In this example, you install the OnRobot Eye camera, find workpieces and landmarks, and move the robot. The camera needs to be set up only once at first.
+
+### 1.1 Set up OnRobot Eye
+
+1. Connect the Eye Box and the PC.
+2. Open a browser and go to 192.168.1.1.
+
+[Figure: OnRobot Eye setup screen]
+
+3. Enter the initial USERNAME and PASSWORD. (USERNAME : admin / PASSWORD : OnRobot)
+
+[Figure: OnRobot Eye setup screen]
+
+4. Select Eyes.
+
+[Figure: OnRobot Eye setup screen]
+
+5. Check the device information.
+
+[Figure: OnRobot Eye setup screen]
+
+6. Check the Mounting Settings. Select the robot [Model] → HANWHA(NONE) (RB will be added soon.)
+
+[Figure: OnRobot Eye setup screen]
+
+7. Check the Mounting Settings.
+Select the camera mounting position → ROBOT (when the camera is mounted on the robot with the dedicated mount)
+Select the camera mounting position → EXTERNAL (when the camera is not mounted on the robot)
+
+[Figure: OnRobot Eye setup screen]
+
+8. Check the Mounting Settings. Select the rotation and tilt for the direction in which the camera is installed.
+9. Save the mounting settings.
+
+[Figure: OnRobot Eye setup screen]
+
+### 1.2 Set up Inspection
+
+**Set the camera view**
+
+1. Go to Inspection – Camera View – ADD NEW CAMERA VIEW or ADD NEW CLOSE-UP CAMERA VIEW. Select one of the two options depending on the field of view. This manual is based on Close-up Camera View.
+
+[Figure: Inspection setup screen]
+
+2. Position the robot.
+3. Set the Exposure.
+4. Set the Color White Balance.
+5. When the image looks good enough, place the Landmark. (This enables the NEXT button.)
+6. Click the NEXT button to complete the camera view calibration.
+
+[Figure: Inspection setup screen]
+
+7. Remove the Landmark. (This enables the NEXT button.)
+8. Click the NEXT button to complete the background setting.
+
+[Figure: Inspection setup screen]
+
+9. Send the current pose of the robot through the UI. UI → Interface → OnRobot Eye → Send Command → Send Robot Pose → Set → **Play Program Once**. (This lets the Eye Box recognize the base coordinates of the RB, and the NEXT button is enabled.)
+10. Click the NEXT button.
+
+[Figure: Inspection setup screen]
+
+11. Name the camera view, then save it.
+
+[Figure: Inspection setup screen]
+
+**Set the workpiece**
+
+1. Go to Inspection → Workpiece.
+2. Select the camera view to use.
+3. Change the settings to suit the workpiece.
+
+[Figure: Inspection setup screen]
+
+4. Enter the workpiece name, then click Save.
+
+[Figure: Inspection setup screen]
+
+**Set the task**
+
+1. Go to Inspection → Task.
+2. Click ADD NEW TASK.
+
+[Figure: Inspection setup screen]
+
+3. Select the Method that suits the features of the workpiece.
+
+[Figure: Inspection setup screen]
+
+4. Enter the Task name.
+5. Click the NEXT button.
+
+[Figure: Inspection setup screen]
+
+6. Select the camera view to use.
+7. Check the parameters if necessary.
+
+[Figure: Inspection setup screen]
+
+### 1.3 Inspection commands
+
+**OnRobot Eye – Connection settings**
+
+The default IP address of OnRobot Eye is 192.168.1.1.
+
+[Figure: Function - Inspection screen]
+
+**OnRobot Eye – Send Command**
+
+1. CMD Clear
+2. CMD Run Program
+3. CMD Calibrate
+4. CMD Get Workpiece
+5. CMD Set Robot Pose
+6. CMD Get Robot Pose
+7. Send Robot Pose
+8. Read Status
+9. Read Result
+
+[Figure: Function - Inspection screen]
+
+**OnRobot Eye – Detect Object**
+
+Select the Task by its Task number.
+
+[Figure: Function - Inspection screen]
+[Figure: Function - Inspection screen]
+
+### 1.4 Run the Inspection example
+
+[Figure: Video]
+
+1. Connect
+2. Send the robot pose (not required)
+3. Keep sending the Detect signal in the inner loop until a workpiece is detected
+4. Move to the x, y position of the detected workpiece
+5. Move to the Home pose.
+
+### 1.5 Landmark commands
+
+1. Select the Detect Object function and set the **Task number to 255**.
+2. This function returns the center coordinates of the OnRobot Landmark.
+3. You must send **the current pose of the robot beforehand**. (This lets the OnRobot Box calculate the center coordinates of the Landmark based on the robot base coordinate system.)
+
+CAUTION
+
+Landmark detection does not need the Inspection setup, but you must send the current pose of the robot beforehand.
+
+[Figure: Function - Landmark screen]
+
+### 1.6 Run the Landmark example
+
+[Figure: Video]
+
+1. Connect
+2. Send the current pose of the robot beforehand
+3. If you set the Task number of Detect Object to 255, the Eye detects the Landmark.
+4. When the Landmark is detected, the inner loop ends.
+5. Create a user coordinate system based on the Landmark.
+6. Move to 3 points based on the user coordinate system.
+7. Move to the Home pose.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_onrobot_eye).

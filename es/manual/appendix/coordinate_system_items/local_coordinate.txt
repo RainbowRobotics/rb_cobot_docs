@@ -1,0 +1,188 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/coordinate_system_items/local_coordinate
+
+# Sistema de coordenadas Local
+
+Es el sistema de coordenadas fijo en el TCP (Tool Center Point) del robot; la dirección de los ejes cambia en tiempo real al configurar o mover el offset del TCP.
+
+Su origen es el TCP. Desde el origen, la dirección hacia el robot es +Y y la dirección hacia el botón de guiado manual es +Z.
+
+## 1. Descripción detallada
+
+### 1.1 Qué es el sistema de coordenadas del usuario
+
+[Figura: Sistema de coordenadas Local]
+
+Permite mover la posición del TCP respecto a un sistema de coordenadas definido por el usuario (User Coordinate).
+
+El sistema de coordenadas del usuario (User Coordinate) puede modificarse según la configuración del usuario.
+
+De forma predeterminada, el sistema de coordenadas del usuario es el mismo que el sistema de coordenadas Base del robot.
+
+[Figura: Sistema de coordenadas Local]
+
+- El sistema de coordenadas del usuario (User Coordinate) puede configurarse en el menú Coordinate de la pantalla Setup o con la función Setting de la pantalla Make.
+- Pueden configurarse hasta 3 sistemas de coordenadas del usuario.
+
+### 1.2 Configuración en Setup
+
+**Set up - Coordinate**
+
+[Figura: Sistema de coordenadas Local]
+
+- **①**: muestra el sistema de coordenadas del usuario configurado actualmente.
+
+Estas coordenadas se definen respecto al sistema de coordenadas Base del fabricante.
+- **②**: configura el sistema de coordenadas del usuario.
+
+Puede definirse con el método de 3 puntos (Method 1) o con el método de posición y orientación (Method 2).
+
+### 1.3 Configuración en el programa
+
+**Make – Setting – User Coordinate**
+
+[Figura: Sistema de coordenadas Local]
+
+Si la distancia entre los tres puntos es corta, el error se acumula y el sistema de coordenadas del usuario no se define con precisión.
+
+Para definir con precisión el sistema de coordenadas del usuario, se recomienda que la distancia entre los tres puntos sea lo mayor posible.
+
+Guarde los puntos con el botón 'Get'.
+
+[Figura: Sistema de coordenadas Local]
+
+[Figura: Sistema de coordenadas Local]
+
+Punto con la opción de coordenadas del usuario
+
+Al pulsar el botón Get, se carga la información actual de postura/posición del robot respecto al sistema de coordenadas seleccionado.
+
+Cuadro de selección del sistema de coordenadas del usuario que se utilizará como referencia.
+
+User Coordinate Option es similar a Variable, pero permite definir el punto de destino respecto a un sistema de coordenadas del usuario predefinido. También es posible introducir información de variables.
+
+### 1.4 Características del desplazamiento 6D
+
+- La función **User Coordinate 6D** permite **modificar temporalmente**, durante la ejecución del programa, la posición y la orientación de un sistema de coordenadas del usuario ya configurado.
+- El usuario puede modificar los valores X, Y, Z y las rotaciones Rx, Ry, Rz del sistema de coordenadas del usuario respecto al sistema de coordenadas de referencia seleccionado.
+- El desplazamiento configurado solo se aplica mientras se ejecuta el programa correspondiente; cuando este finaliza, se **restauran** los valores guardados del sistema de coordenadas del usuario.
+
+[Figura: Sistema de coordenadas Local]
+
+Ejemplo) El sistema de coordenadas del usuario n.º 0 se desplaza **50mm en la dirección del eje Z** del sistema de coordenadas Base.
+
+### 1.5 Cómo configurar el desplazamiento 6D
+
+**Función utilizada:** set-User Coordinate Shift 6D
+
+[Figura: Sistema de coordenadas Local]
+
+Haga clic en el icono [set] en la página [Make].
+
+En las propiedades, seleccione [User Coordinate Shift 6D].
+
+[Figura: Sistema de coordenadas Local]
+
+1. Seleccione el sistema de coordenadas del usuario al que se aplicará el desplazamiento durante la ejecución del programa.
+2. Seleccione el sistema de coordenadas de referencia del desplazamiento.
+3. Introduzca el desplazamiento deseado y pulse el botón [Aplicar].
+
+### 1.6 Cómo configurar la alineación automática
+
+[Figura: Sistema de coordenadas Local]
+
+1. Vaya a Make › Setting.
+2. Seleccione User Coordinate Auto Alignment.
+3. Seleccione el sistema de coordenadas que desea configurar.
+4. Haga clic en Activate.
+
+[Figura: Sistema de coordenadas Local]
+
+5. Haga clic en el botón inferior. El sistema de coordenadas del usuario seleccionado cambia para coincidir con el marco actual del TCP.
+
+Ejemplo 1015
+
+## 2. Paso a paso: moverse respecto al sistema de coordenadas del usuario
+
+Guarde puntos respecto al sistema de coordenadas del usuario configurado anteriormente y ejecute el programa para comprobar cómo se mueve el robot.
+
+[Figura: Vídeo Example]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_coordinate).
+
+Ejemplo 2018
+
+## 3. Paso a paso: mover el origen del sistema de coordenadas del usuario
+
+Hay dos formas de mover el sistema de coordenadas del usuario: temporalmente, solo mientras se ejecuta el programa, o de forma permanente, introduciendo los valores directamente en Setup. Practicaremos ambas en ese orden.
+
+**Función utilizada:** Make › Set, Set-up › Inbox/Frame › User Coordinate
+
+### 3.1 Desplazamiento temporal: User Coordinate Shift
+
+[Figura: Sistema de coordenadas Local]
+
+Esta función mueve temporalmente el origen del sistema de coordenadas del usuario.
+
+1. Seleccione el número del sistema de coordenadas del usuario que desea mover.
+2. Seleccione el sistema de coordenadas de referencia para la distancia de desplazamiento.
+3. Configure la distancia de desplazamiento.
+
+[Figura: Sistema de coordenadas Local]
+
+En el programa de la izquierda de la figura anterior, "my_project_250917", el Move L n.º 1 y el Move L n.º 2 tienen el mismo punto. Sin embargo, al pasar por el recuadro rojo (User Coordinate Shift), el sistema de coordenadas del usuario n.º 0 del Move L n.º 2 se desplaza +100 en el eje Z respecto al sistema de coordenadas base.
+
+[Figura: Vídeo del movimiento]
+
+### 3.2 Desplazamiento permanente: introducción directa de las coordenadas
+
+[Figura: Sistema de coordenadas Local]
+
+Esta función permite introducir directamente los valores del sistema de coordenadas del usuario.
+
+Es decir, se pueden especificar y aplicar los valores deseados sin enseñar el sistema de coordenadas del usuario.
+
+Por ejemplo, si desea mover el sistema de coordenadas del usuario n.º 0, ya configurado, solo en la dirección del eje Y, basta con introducir el offset Y deseado.
+
+Esta función se encuentra en Set-up › Inbox/Frame › User Coordinate.
+
+[Figura: Sistema de coordenadas Local]
+
+1. Seleccione el método 2.
+2. Seleccione el sistema de coordenadas del usuario que desea modificar.
+3. Introduzca los valores que desea establecer para el sistema de coordenadas del usuario.
+
+Con este procedimiento, pueden introducirse directamente los valores del sistema de coordenadas del usuario sin enseñarlo.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_set_coordinate_shift).
+
+Ejemplo 2024
+
+## 4. Paso a paso: dibujar el mismo cuadrado desplazado -100mm en el eje Z
+
+Al mover el sistema de coordenadas del usuario con la configuración anterior, puede repetirse el mismo movimiento en otra posición sin volver a enseñar los puntos. Lo comprobaremos con una trayectoria cuadrada.
+
+### 4.1 Creación del programa
+
+Cree una trayectoria cuadrada respecto al sistema de coordenadas del usuario n.º 0.
+
+Después, copie y pegue los mismos comandos Move L y aplique **User Coordinate Shift 6D**: se dibujará un cuadrado del mismo tamaño en la **posición desplazada -100mm en la dirección del eje Z** respecto al sistema de coordenadas del usuario.
+
+[Figura: Sistema de coordenadas Local]
+
+### 4.2 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_user_coordinate_shift_6d).
+
+Ejemplo 3010
+
+## 5. Paso a paso: adaptar el sistema de coordenadas del usuario al TCP actual
+
+Ejecute el programa configurado con los pasos anteriores y compruebe cómo el sistema de coordenadas del usuario seleccionado cambia según el TCP actual.
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_user_coord_auto_alignment).

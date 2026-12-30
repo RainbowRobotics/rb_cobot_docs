@@ -1,0 +1,338 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet
+New tablet and program backup
+
+# New tablet and program backup
+
+This is how to move and back up your programs when a tablet breaks or you change to a new one.
+
+## Check 1. What you want to do
+
+Go to the part that matches what you want to do.
+
+### To change to another tablet
+
+Go to Check 2.
+
+### To back up programs and logs
+
+Go to [Backing up programs and logs](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet#backup-logs) below.
+
+### To use a PC instead of a tablet
+
+Go to [Using the RB UI on a Windows PC](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet#use-pc) below.
+
+## Check 2. State of the old tablet
+
+Look at whether the tablet you have been using turns on.
+
+### If it turns on
+
+Go to [Copying programs from the old tablet](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet#copy-programs) below.
+
+### If it is broken and does not turn on
+
+Go to Check 3.
+
+## Check 3. Backed-up program files (.wsl)
+
+Check whether there are .wsl files or a backup folder copied to a PC.
+
+### If you have a backup
+
+Go to [Setting up the new tablet](https://rainbowrobotics.github.io/rb_cobot_docs/faq/software_items/backup-tablet#new-tablet) below.
+
+### If you do not have a backup
+
+Programs that were not backed up cannot be recovered.
+
+1. Program files (.wsl) are stored on the tablet. Without a backup, programs on a broken tablet cannot be moved to a new tablet.
+2. Set up the new tablet, then create the programs again.
+3. For next time, back up to a PC whenever you create or change a program.
+
+## Copying programs from the old tablet
+
+1. Connect the tablet to a PC, change the USB configuration to file transfer, and open Android > data.
+
+[Figure: On the PC, open Tablet > Internal storage > Android > data.]
+
+2. Open the com.rainbow.cobot > files > work folder.
+
+[Figure: Open the com.rainbow.cobot > files folder.]
+
+3. Copy all .wsl files to the PC.
+
+Related manuals: [How to Update Software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software)
+
+## Setting up the new tablet
+
+1. Prepare an Android tablet, then download the RB UI installation file (.apk) from the Download menu and install it.
+
+2. In About tablet > Software information, tap "Build number" at least 7 times to turn on Developer options.
+
+[Figure: "Build number" in Software information]
+
+3. Turn on USB debugging in Developer options.
+
+[Figure: "USB debugging" in Developer options]
+
+4. Change "Default USB configuration" to MIDI.
+
+[Figure: Select MIDI.]
+
+5. If you have backed-up .wsl files, put them in the same folder on the new tablet (com.rainbow.cobot > files > work).
+
+6. Connect it to the control box and select "Always allow" when the dialog appears.
+
+[Figure: Check "Always allow from this computer" and tap Allow.]
+
+Related manuals: [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download), [Android Tablet Setting](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/android_tablet_setting)
+
+If it does not connect, see [Tablet USB connection fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/usb-connection).
+
+## Backing up programs and logs
+
+1. Connect the tablet to the control box over USB. You cannot back up over a wireless or LAN connection.
+
+[Figure: Connect the tablet to the USB port inside the control box.]
+
+2. In Setup > Log, press "Backup Control-Box files".
+
+[Figure: "Backup Control-Box files" in Setup > Log. When you press it, the save location is shown.]
+
+3. Connect the tablet to a PC, change the USB configuration to file transfer, and open Android > data.
+
+4. In com.rainbow.cobot > files, copy the folder with the backup date to the PC. It contains the logs and .wsl files.
+
+Related manuals: [Control-Box files Back-up](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_control_box_file), [Log Back-up](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_log)
+
+If the backup fails, see [Tablet USB connection fails](https://rainbowrobotics.github.io/rb_cobot_docs/faq/connection_items/usb-connection).
+
+## Using the RB UI on a Windows PC
+
+1. Download the RB UI for Windows from the Download menu and install it.
+
+2. A PC cannot be connected over USB, so connect it over LAN through a router.
+
+[Figure: Connect the LAN port on the router directly to the LAN port on the control box.]
+
+3. Change the connection mode in the RB UI to "TCP/IP connection" and enter the control box IP.
+
+[Figure: Enter the control box IP and press Connect.]
+
+Related manuals: [Download](https://rainbowrobotics.github.io/rb_cobot_docs/download), [Ui Connection (Wi-Fi)](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_connection_wifi)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#tablet-backup-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility
+Robot Versions and Compatibility
+
+# Robot Versions and Compatibility
+
+Select the item you want to check below.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation
+Checking the robot generation (N, E, U)
+
+# Checking the robot generation (N, E, U)
+
+The generation (N, E, U) of your robot depends on when it was made.
+
+## How to check
+
+1. Compare the manufacturing date of the robot arm with the production periods in the picture. You can find the manufacturing date from the serial number on the nameplate.
+
+[Figure: Robot generations by production period]
+
+2. Check the serial number on the robot arm nameplate.
+
+[Figure: Robot arm nameplate. It shows the model name and serial number.]
+
+3. Two generations overlap in November 2021 and in December 2023. If your robot was made then, or you cannot tell, request service from your distributor with the serial number.
+
+Related manuals: [Nameplate](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/nameplate)
+
+To check cable compatibility, see [Robot cable compatibility](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/cable-compatibility).
+
+To check the tool flange output, see [Tool flange output type and current](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/tool-flange-output).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#robot-version-gen).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/cable-compatibility
+Robot cable compatibility
+
+# Robot cable compatibility
+
+The cables between the robot arm and the control box are compatible only within the same generation.
+
+## Cables by generation
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. N (Non-E) has 10 pins, E has 12 pins, and U has 10 pins.
+
+[Figure: Main cable connectors by generation. N and U have the same number of pins but different wiring.]
+
+2. N and U have the same number of pins but different wiring, so they are not compatible. Do not connect one to the other.
+
+3. Different models can use the same cable if they are the same generation. Check with the serial number before you buy one.
+
+To check the robot generation, see [Checking the robot generation (N, E, U)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#robot-version-cable).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/tool-flange-output
+Tool flange output type and current
+
+# Tool flange output type and current
+
+The digital output type of the tool flange depends on the robot generation.
+
+## Output type and available current
+
+1. N (Non-E) is NPN type. E and U are PNP type.
+
+2. The maximum current is 2A.
+
+3. Normally, use about 1A.
+
+4. Choose a supply voltage of 0V, 12V, or 24V.
+
+[Figure: Tool flange settings in Setup > Cobot (No. 5), including the output voltage and vibration sensor.]
+
+Related manuals: [Tool Connection](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/tool_connection)
+
+To check the robot generation, see [Checking the robot generation (N, E, U)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation).
+
+If the device does not work, see [Digital I/O signals do not work](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/io-signal).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#robot-version-flange).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/support
+Errors and Support
+
+# Errors and Support
+
+Select the item you want to check below.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/error-code-log
+Error codes and sending logs
+
+# Error codes and sending logs
+
+This is how to find what an error code in the RB UI means and how to send logs to technical support.
+
+## Items to check by error code
+
+A codes are shown while the robot arm is being activated, and M codes are shown during operation. For a description of each code, see the [System Code Table](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table).
+
+[Figure: A2 error screen]
+
+- **A2** Emergency stop switch or cable: [Emergency stop and power check errors (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-power)
+- **A1, A3, A4** Power check failed: [Emergency stop and power check errors (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-power)
+- **A7** Tool weight setting: [Tool weight and tool flange errors (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-tool)
+- **A8, A186** Tool flange communication: [Tool weight and tool flange errors (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-tool)
+- **A9** Installation angle: [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A10, A32~A37** Joint angle check required (MT/PVL): [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A11** Joint sensor signal (NONI): [How to handle a NONI error (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/noni-a11)
+- **A12, A90~A94** Safety input (EMS, PRS, HSS, SSS): [Safety switch release error (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/sss-a94)
+- **A14** Direct teaching button during activation: [Direct teaching error during activation (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-touch)
+- **A15, A154** Robot model mismatch: [Robot model mismatch (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Joint angle out of range: [Joint angle out of range (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Robot arm communication: [Robot arm communication errors (A5, A130, etc.)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** A joint does not move normally: [Joint does not move (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-stuck)
+- **A50, A51** Control box internal communication: [Control box internal communication error (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/inner-comm)
+- **A52~A55, A132** Control box internal power or fuse: [24V fuse check (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/fuse-a132)
+- **A72~A77** Joint angle check (MUL): [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A97, A127~A129** Power supply (SMPS) fault history: [Power supply error (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/smps-error)
+- **HCT** Control box overheating: [Control box overheating (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/hct-error)
+- **A131** History of shutdown from joint overload: [Joint overload history (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/overload-a131)
+- **A156~A161** Emergency stop or safety switch triggered during activation: [Safety switch release error (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/sss-a94)
+- **M0** Robot arm power off: [Power turns off during use](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-off)
+- **M3** Out collision: [Frequent collision alarms](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/collision-alarm)
+- **M106~M108** Work area, singularity: [Work area and singularity alarms](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/singularity)
+- **M279** Joint sensor signal (NONI): [How to handle a NONI error (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/noni-a11)
+- **M350~M355** External control input: [External control input error (M350~M355)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/integration_items/input-error)
+- **M362~M367** Joint overcurrent (CUR): [Joint overcurrent error (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/cur-error)
+
+## How to send logs
+
+1. In Setup > Log/Utility > Log, press Get.
+
+[Figure: In Setup > Log/Utility > Log, press Get.]
+
+2. Press Load and open the log for the date the problem occurred.
+
+[Figure: Press Load and open the log for the date the problem occurred.]
+
+3. Press Mail, enter a title, and press Send to send it to the technical support team. The tablet must be connected to the internet.
+
+[Figure: Press Mail, enter a title, and press Send.]
+
+You can view up to about 10 days of logs over USB, or one day over TCP/IP. Send them as soon as possible.
+
+Related manuals: [Log Back-up](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_log)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#error-code-q1).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact
+What to prepare before contacting us
+
+# What to prepare before contacting us
+
+When you contact support or request a repair, adding the information below helps us find the cause.
+
+## What to prepare
+
+1. Check the model name and serial number on the robot arm nameplate.
+
+[Figure: Robot arm nameplate. It shows the model name and serial number.]
+
+2. Check the serial number on the control box nameplate.
+
+[Figure: Control box nameplate. It shows the model name and serial number.]
+
+3. Check System Version and UI Version on the RB UI main screen.
+
+[Figure: Versions on the main screen. System is the control box version, and UI is the app version.]
+
+4. Take photos of the error code shown in the RB UI and the message on the LCD panel.
+
+5. Take a video that shows the problem.
+
+6. Prepare the logs. For the steps, see [How to send logs](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/error-code-log).
+
+[Figure: Press Mail, enter a title, and press Send.]
+
+7. Write down when it started, during which motion it happens, and whether there was a collision or a recent change.
+
+When you are ready, request service from your distributor. You can look up distributors on the [Find a distributor](https://rainbow-robotics.com/%ea%b3%a0%ea%b0%9d%ec%a7%80%ec%9b%90/%eb%8c%80%eb%a6%ac%ec%a0%90-%ec%b0%be%ea%b8%b0/) page.
+
+Related manuals: [Nameplate](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/nameplate), [Log Back-up](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/back_up_log)
+
+## Check the serial numbers and versions
+
+1. Check the model name and serial number on the robot arm nameplate.
+2. Check the model name and serial number on the control box nameplate.
+3. Check System Version and UI Version on the RB UI main screen.
+
+Related manuals: [Nameplate](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/nameplate)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#before-ticket-q1).

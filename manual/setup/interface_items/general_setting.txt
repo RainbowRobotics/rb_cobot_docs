@@ -1,0 +1,100 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface_items/general_setting
+
+# General Setting
+
+[Figure]
+
+1. Enter the number of repetitions on the Play screen.
+2. Select whether to use the safety slider function on the Make screen.
+
+When the safety slider function is enabled, if the user removes their hand from the screen, the speed adjustment bar will return to 0.
+
+When the safety slider function is disabled, the user can set the speed adjustment bar to the desired level, and even after removing their hand from the screen, the speed setting will remain as it is.
+3. Set the speed to use when the Smooth option is enabled in the Jog function on the Make screen.
+4. Choose whether to visualize the auto-rotation alignment button at the bottom of the Jog function on the Make screen.
+5. Set the movement amount when the Tick option is enabled in the Jog function on the Make screen.
+6. Limit the upper value of the speed adjustment bar in the UI.
+7. Set the direct teaching sensitivity for each joint. The higher the sensitivity, the less force is needed to operate the robot manually.
+8. Define the role of the play button on the dedicated jog/emergency stop interface device provided by the manufacturer.
+9. Set the default settings for operations on the Make screen.
+10. Choose whether to visualize the auto-rotation alignment button at the bottom of the Jog function on the Make screen.
+11. Enable or disable the No Arc button on the Make screen.
+12. Save the modified settings.
+
+Example 2017
+
+## 1. Try it: Align the tool with the Auto Orientation button
+
+Use this button when it is hard to set the tool angle exactly with the jog. Turn on the button on the Interface screen and check how the angle changes.
+
+**Features used:** Set-up › Interface
+
+### 1.1 Turn on the button
+
+[Figure: Auto orientation alignment button screen]
+
+This button automatically aligns the robot arm to the nearest multiple of 45° (0°, 45°, 90°, 135° ..) in the global coordinate system.
+
+[Figure: Auto orientation alignment button screen]
+
+When you enable the auto orientation alignment button in Set-up › Interface, the button is enabled on the Make page.
+
+### 1.2 Compare before and after pressing the button
+
+The orientation is automatically aligned to the nearest multiple of 45°, such as 0°, 45°, 90° and 135°. Each example shows the screen before (left) and after (right) pressing the button.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RX = 85.37° and RZ = 89.81° are within the 10° error range from 90°, so they were aligned to 90°. RY = 12.15° is outside the 10° error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RY = -7.20° and RZ = 82.39° are within the 10° error range from 0° and 90°, so they were aligned. RX = 56.48° is outside the error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RX = 83.30° and RZ = 133.87° are within the 10° error range from 90° and 135°, so they were aligned. RY = 11.79° is outside the error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RX = 80.02° and RZ = 92.07° are within the 10° error range from 90°, so they were aligned. RY = 15.52° is outside the error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RY = -5.41° and RZ = 86.91° are within the 10° error range from 0° and 90°, so they were aligned. RX = 114.37° is outside the error range, so it was not aligned.
+
+[Figure: Auto orientation alignment button example screen]
+
+In this example, RX = 50.69° is within the 10° error range from 45°, so it was aligned. RY = -12.50° and RZ = 74.24° are outside the error range, so they were not aligned.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_auto_orientation_alignment_button).
+
+Example 3008
+
+## 2. Try it: Lock the orientation jog (Orientation Jog Lock)
+
+This keeps the tool orientation from changing when you only want to move the position. Turn it on in the Interface screen, then lock it on the jog screen.
+
+[Figure: Features screen]
+
+When Orientation Jog Lock is enabled, the Orientation Jog is locked.
+
+To use Orientation Jog Lock:
+
+1. Go to Setup › Interface.
+2. Enable the Orientation Jog Lock button.
+3. Click the Save button.
+
+This function limits orientation changes in Global, Local and User Jog.
+
+[Figure: Features screen]
+
+When it is enabled, a lock icon appears on the left of the orientation jog.
+
+[Figure: Features screen]
+
+Click the lock icon to lock the rotation jog.
+
+The right side of the figure above is the screen when it is locked.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_orientation_jog_lock).

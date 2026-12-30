@@ -1,0 +1,729 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/inbox_size
+8.8.9 Inbox Size
+
+# Inbox Size
+
+[Figure]
+
+Temporarily set the position and size of the Inbox. It has the same functionality as the Inbox settings in Setup-Inbox.
+
+## 1. Details
+
+**Features used:** SD_INBOX_TRAP_FLAG_0~1, SD_INBOX_CHECK_MODE_0~1
+
+### 1.1 Position and size of the Inbox
+
+You can set the position and size of the Inbox in two places, the Setup screen and the Set icon. Both provide the same function.
+
+**Setup - Inbox**
+
+[Figure: Inbox screen of Setup]
+
+Input panel for specifying the center point and size of the boxes of Inbox 0 and 1.
+
+The coordinate system is the same as the manufacturer's coordinate system (robot Base coordinate system).
+
+Saves the changes.
+
+**Make - Set - Inbox Size**
+
+[Figure: Inbox Size settings window of Set]
+
+[Figure: Set icon]
+
+Sets the position and size of the Inbox temporarily.
+
+This function is the same as the Inbox function set in Setup → Inbox.
+
+When the program ends, it returns to the saved default values.
+
+**Relationship between Setup and Set**
+
+[Figure: Inbox setting ① in Setup and Inbox Size setting ② in the program]
+
+① and ② have the same meaning. ① sets the position and size of the Inbox in Setup, and ② sets them in the program.
+
+### 1.2 Part to check (Mode)
+
+**Make - Set - Inbox**
+
+You can **enable the Inbox Checking function**.
+
+The Inbox Checking function checks whether a specific part of the robot is inside a **predefined area (the area set on the Setup screen or with the Set function)**.
+
+The parts of the robot that can be checked are as follows.
+
+[Figure: Inbox Checking mode selection window of Set]
+
+- Whether the center of the tool flange is inside the specified area
+- Whether the TCP is inside the specified area
+- Whether part of the gripper (tool box) is inside the specified area
+- All of the above
+
+**SD_INBOX_CHECK_MODE_0~1**
+
+[Figure: SD_INBOX_CHECK_MODE value shown in the variable monitor]
+
+This variable shows the Inbox mode that is set when you use the Inbox function.
+
+- 0: No checking
+- 1: Check Tool Flange Center
+- 2: Check Tool Center Point
+- 3: Check Tool Box
+- 4: Check All
+
+### 1.3 Use the check result
+
+**Use it as a variable**
+
+You can set the size and position of the box on the Inbox screen of Setup mode (or with the Set function).
+
+After enabling the Inbox Checking function, you can use the value in functions such as Script and If.
+
+Select “Shared Data” in 'Type'. Then, in “List”, you can use the variable **SD_INBOX_TRAP_FLAG_0** (Inbox 0) or **SD_INBOX_TRAP_FLAG_1** (Inbox 1).
+
+[Figure: Figure in which SD_INBOX_TRAP_FLAG_1 becomes TRUE when the robot tool is inside Inbox 1, and the screen for selecting this variable from List in the Script input helper]
+
+**Check it with a digital output (Setup - I/O - Control Box Digital Out Function Definition)**
+
+[Figure: Settings that assign the Inbox state to a digital output on the I/O screen]
+
+You can check the state of the Inbox through a digital output.
+
+Example 1016
+
+## 2. Try it: Turn on a digital output inside the Inbox
+
+Use all the settings above. In this program, the robot moves back and forth between two points. Digital output 0 turns on when it enters Inbox 0, and digital output 1 turns on when it enters Inbox 1.
+
+### 2.1 Create the program
+
+1. Put Set in the section before the program starts (PreProgram), and set the Mode of Inbox 0 and 1 to Check Tool Flange Center.
+2. Set the position and size of Inbox 0 and 1 with Inbox Size of Set.
+3. Put Move J in Repeat and create the 2 points between which the robot moves.
+4. Put If in the Repeat of a General Thread. If SD_INBOX_TRAP_FLAG_0 == true, output H to D.Out 0, otherwise L.
+5. In the same way, if SD_INBOX_TRAP_FLAG_1 == true, output H to D.Out 1, otherwise L.
+
+### 2.2 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_inbox).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/collision_on_off
+8.8.10 Collision On/Off
+
+# Collision On/Off
+
+[Figure]
+
+Temporarily sets the use of external collision detection mode. It has the same functionality as the Enable Collision box in Setup-Cobot.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/speed_override
+8.8.11 Speed Override
+
+# Speed Override
+
+[Figure]
+
+Allows the user to temporarily to change the base scaled speed used by the Move and Point functions. Users can either enter a value between 0 and 2.0, or a predefined variable.
+
+[Figure]
+
+In the example above, Set-Speed ​​Override 1.5 is set in front of Move J.
+
+Therefore, the Move J operation has the same effect as if a speed of 1.5 times the set speed was set.
+
+Set-Speed ​​Override 0.70 was used between Move J and Move L. Therefore, Move L operates with the same effect as if a speed of 0.70 times the set speed is set.
+
+## 1. Details
+
+### 1.1 Meaning of the speed and acceleration values
+
+The speed and acceleration set in each [Point] of Move are ratios of the maximum speed/maximum acceleration at which the robot can move.
+
+[Figure: Speed and acceleration items in the Point settings window]
+
+If you set the speed/acceleration to 40%/10% as in the figure above, it means 40% of the maximum speed and 10% of the maximum acceleration of the robot.
+
+At the bottom of the UI program there is a Speed-control Bar as in the figure, called the Speed-Bar for short.
+
+[Figure: Speed-Bar at the bottom of the UI]
+
+The Speed-Bar manages the overall motion/execution speed ratio.
+
+It is a ratio multiplied by the motion speed set in the program.
+
+The example below shows the relationship between the speed set in [Point] and the Speed-Bar setting, and the result.
+
+In both cases below, the speed is set to 73% and the acceleration to 10% in [Point].
+
+The final motion speed depends on the position of the Speed-Bar. Two cases, 50% and 100%, are shown here as examples.
+
+[Figure: Comparison of the final motion speed with the Speed-Bar at 50% and 100%]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Speed and acceleration ratio (Override)
+
+With <Speed-Override> and <Acceleration-Override>, sub-functions of the [Set] function, you can set the speed and acceleration ratio at once for each section of the program.
+
+[Figure: Speed Override window]
+
+[Figure: Acceleration Override window]
+
+[Figure: Change of the speed and acceleration at each Point with the Override settings]
+
+### 1.3 Fixed speed and acceleration (Fixed Vel/Acc)
+
+You can apply (force) the speed/acceleration you want at once, regardless of the values set in each [Point]. Enter the values in physical units, not in percent (%).
+
+The speed/acceleration specified with this function is forced, regardless of the speed/acceleration ratios set in each [Point].
+
+[Figure: Joint type settings window of Fixed Vel/Acc]
+[Figure: Linear type settings window of Fixed Vel/Acc]
+
+The initial 'Speed' and 'Acc.' values are set to 45% and 30%. In each step, the Speed-Bar value can be changed to 10%, 50% and so on. However, the joint speed is set separately, so changing the Speed-Bar value does not affect the joint speed. With this option, you can control the joint speed/acceleration precisely with numbers. In other words, the joint/linear speed and acceleration work independently of the Speed-Bar, which is applied at the last stage of the program.
+
+[Figure: Joint speed at each Point with a fixed joint speed and different Speed-Bar values]
+
+### 1.4 Speed Bar Control
+
+[Figure: Speed Bar Control window]
+
+You can control the Speed-Bar of the UI program by clicking it directly. You can also control it with <Speed Bar Control>, a sub-function of [Set].
+
+[Figure: Program that includes the Speed bar setting]
+
+Example 1006
+
+## 2. Try it: Compare speeds by changing the Speed Bar
+
+Run the same program with only the Speed-Bar value changed, and check how the final speed differs.
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 1]
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 2]
+
+The speed setting in [Point] is the same in both videos, but the final speed differs depending on the Speed-Bar value.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/acceleration_override
+8.8.12 Acceleration Override
+
+# Acceleration Override
+
+[Figure]
+
+Allows the user to temporarily to change the base scaled acceleration used by the Move and Point functions. Users can either enter a value between 0 and 2.0, or a predefined variable.
+
+[Figure]
+
+Through the code below, you can see how the speed and acceleration change when Speed Override and Acceleration Override are used.
+
+The initial speed and acceleration are set to 45% and 30%, respectively, and change depending on the setting scale.
+
+## 1. Details
+
+### 1.1 Meaning of the speed and acceleration values
+
+The speed and acceleration set in each [Point] of Move are ratios of the maximum speed/maximum acceleration at which the robot can move.
+
+[Figure: Speed and acceleration items in the Point settings window]
+
+If you set the speed/acceleration to 40%/10% as in the figure above, it means 40% of the maximum speed and 10% of the maximum acceleration of the robot.
+
+At the bottom of the UI program there is a Speed-control Bar as in the figure, called the Speed-Bar for short.
+
+[Figure: Speed-Bar at the bottom of the UI]
+
+The Speed-Bar manages the overall motion/execution speed ratio.
+
+It is a ratio multiplied by the motion speed set in the program.
+
+The example below shows the relationship between the speed set in [Point] and the Speed-Bar setting, and the result.
+
+In both cases below, the speed is set to 73% and the acceleration to 10% in [Point].
+
+The final motion speed depends on the position of the Speed-Bar. Two cases, 50% and 100%, are shown here as examples.
+
+[Figure: Comparison of the final motion speed with the Speed-Bar at 50% and 100%]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Speed and acceleration ratio (Override)
+
+With <Speed-Override> and <Acceleration-Override>, sub-functions of the [Set] function, you can set the speed and acceleration ratio at once for each section of the program.
+
+[Figure: Speed Override window]
+
+[Figure: Acceleration Override window]
+
+[Figure: Change of the speed and acceleration at each Point with the Override settings]
+
+### 1.3 Fixed speed and acceleration (Fixed Vel/Acc)
+
+You can apply (force) the speed/acceleration you want at once, regardless of the values set in each [Point]. Enter the values in physical units, not in percent (%).
+
+The speed/acceleration specified with this function is forced, regardless of the speed/acceleration ratios set in each [Point].
+
+[Figure: Joint type settings window of Fixed Vel/Acc]
+[Figure: Linear type settings window of Fixed Vel/Acc]
+
+The initial 'Speed' and 'Acc.' values are set to 45% and 30%. In each step, the Speed-Bar value can be changed to 10%, 50% and so on. However, the joint speed is set separately, so changing the Speed-Bar value does not affect the joint speed. With this option, you can control the joint speed/acceleration precisely with numbers. In other words, the joint/linear speed and acceleration work independently of the Speed-Bar, which is applied at the last stage of the program.
+
+[Figure: Joint speed at each Point with a fixed joint speed and different Speed-Bar values]
+
+### 1.4 Speed Bar Control
+
+[Figure: Speed Bar Control window]
+
+You can control the Speed-Bar of the UI program by clicking it directly. You can also control it with <Speed Bar Control>, a sub-function of [Set].
+
+[Figure: Program that includes the Speed bar setting]
+
+Example 1006
+
+## 2. Try it: Compare speeds by changing the Speed Bar
+
+Run the same program with only the Speed-Bar value changed, and check how the final speed differs.
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 1]
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 2]
+
+The speed setting in [Point] is the same in both videos, but the final speed differs depending on the Speed-Bar value.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/serial_configuration
+8.8.13 Serial Configuration
+
+# Serial Configuration
+
+[Figure]
+
+The baud rate and stop bit / parity of the serial communication are temporarily set. It has the same meaning as set in Setup-Serial.
+
+## 1. Details
+
+**Features used:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Functions that send and receive data
+
+[Figure: Program that receives a string and sends a number]
+
+You can send and receive data using UI Script.
+
+The "get_box_serial_str()" function receives ASCII data through the serial port on the box side.
+
+The ASCII data must follow the format below.
+
+:RBS(**data**)@
+
+Ex) When the data is "**1234**"
+
+ASCII data to send : ":RBS**1234**@"
+
+ASCII data received : "**1234**"
+
+The "box_serial_write()" function sends ASCII data through the serial port on the box side.
+
+### 1.2 Check the serial settings
+
+[Figure: Serial settings on the Socket/Serial screen of Setup]
+
+You can check and change the serial settings in Setup › Socket/Serial › Control Box.
+
+Example 3011
+
+## 2. Try it: Exchange strings over a serial connection
+
+Follow two examples that use the two functions above.
+
+### 2.1 Example 1: Receive a string and send a number
+
+In this program, the control box receives a string sent by an external device and sends a number that increases by one every second.
+
+[Figure: Example program that receives a string and sends a number]
+
+1. Use Assign to create the variable received_data for the received string and the number to send, cnt (initial value 0).
+2. Put a 1-second Wait in Repeat.
+3. Use Script to put the value received by get_box_serial_str() in received_data.
+4. Use Script with box_serial_write() to send cnt. The number is changed to a string with to_str().
+5. Use Script to increase cnt by 1.
+
+[Figure: Video]
+
+### 2.2 Example 2: Move the robot with received values
+
+[Figure: Data send/receive program explained in Example 2]
+
+You can send and receive data using UI Script.
+
+The "get_box_serial_str()" function receives ASCII data through the serial port on the box side.
+
+The ASCII data must follow the format below.
+
+:RBS(**data**)@
+
+Ex) When the data is "**1234**"
+
+ASCII data to send : ":RBS**1234**@"
+
+ASCII data received : "**1234**"
+
+The "box_serial_write()" function sends ASCII data through the serial port on the box side.
+
+The video below shows a program that receives six joint values with the same function and moves with Move J. If the number of values received is not six, an alarm appears.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/fixed_vel_acc
+8.8.14 Fixed Velocity/Acceleration
+
+# Fixed Velocity/Acceleration
+
+[Figure]
+
+This function is used when you want to use a fixed value, ignoring the set speed / acceleration for each Move point. There are two sub options: Joint Movement and Linear Movement.
+
+The velocity (deg/s) and acceleration (deg/s^2) set in the Joint Movement affect the movement speed and acceleration of the Joint movement types Move J and Move JB.
+
+The velocity (mm/s) and acceleration (mm/s^2) set in Linear Movement affect the movement speed and acceleration of the linear movement types Move L, Move PB (Formerly Move LB), Move JL, Move ITPL, Move Pro and Circle.
+
+If you do not want to force speed/acceleration through this function, clear the check box. In this case, it follows the speed/acceleration value set for each point during operation.
+
+Ex) If you need to keep a certain speed and acceleration during operation, you can use this Set function as in the code below.
+
+[Figure]
+
+## 1. Details
+
+### 1.1 Meaning of the speed and acceleration values
+
+The speed and acceleration set in each [Point] of Move are ratios of the maximum speed/maximum acceleration at which the robot can move.
+
+[Figure: Speed and acceleration items in the Point settings window]
+
+If you set the speed/acceleration to 40%/10% as in the figure above, it means 40% of the maximum speed and 10% of the maximum acceleration of the robot.
+
+At the bottom of the UI program there is a Speed-control Bar as in the figure, called the Speed-Bar for short.
+
+[Figure: Speed-Bar at the bottom of the UI]
+
+The Speed-Bar manages the overall motion/execution speed ratio.
+
+It is a ratio multiplied by the motion speed set in the program.
+
+The example below shows the relationship between the speed set in [Point] and the Speed-Bar setting, and the result.
+
+In both cases below, the speed is set to 73% and the acceleration to 10% in [Point].
+
+The final motion speed depends on the position of the Speed-Bar. Two cases, 50% and 100%, are shown here as examples.
+
+[Figure: Comparison of the final motion speed with the Speed-Bar at 50% and 100%]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Fixed speed and acceleration (Fixed Vel/Acc)
+
+You can apply (force) the speed/acceleration you want at once, regardless of the values set in each [Point]. Enter the values in physical units, not in percent (%).
+
+The speed/acceleration specified with this function is forced, regardless of the speed/acceleration ratios set in each [Point].
+
+[Figure: Joint type settings window of Fixed Vel/Acc]
+[Figure: Linear type settings window of Fixed Vel/Acc]
+
+The initial 'Speed' and 'Acc.' values are set to 45% and 30%. In each step, the Speed-Bar value can be changed to 10%, 50% and so on. However, the joint speed is set separately, so changing the Speed-Bar value does not affect the joint speed. With this option, you can control the joint speed/acceleration precisely with numbers. In other words, the joint/linear speed and acceleration work independently of the Speed-Bar, which is applied at the last stage of the program.
+
+[Figure: Joint speed at each Point with a fixed joint speed and different Speed-Bar values]
+
+### 1.3 Speed and acceleration ratio (Override)
+
+With <Speed-Override> and <Acceleration-Override>, sub-functions of the [Set] function, you can set the speed and acceleration ratio at once for each section of the program.
+
+[Figure: Speed Override window]
+
+[Figure: Acceleration Override window]
+
+[Figure: Change of the speed and acceleration at each Point with the Override settings]
+
+### 1.4 Speed Bar Control
+
+[Figure: Speed Bar Control window]
+
+You can control the Speed-Bar of the UI program by clicking it directly. You can also control it with <Speed Bar Control>, a sub-function of [Set].
+
+[Figure: Program that includes the Speed bar setting]
+
+Example 1006
+
+## 2. Try it: Compare speeds by changing the Speed Bar
+
+Run the same program with only the Speed-Bar value changed, and check how the final speed differs.
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 1]
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 2]
+
+The speed setting in [Point] is the same in both videos, but the final speed differs depending on the Speed-Bar value.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/spiral_circle_mode
+8.8.15 Spiral Circle Mode
+
+# Spiral Circle Mode
+
+[Figure]
+
+This function is used to change the circular motion into spiral motion. Draw a circle / arc when using the Circle function.
+
+If Set-Spiral mode is used over the Circle function, the existing circle / arc will be changed to spiral motion. Therefore, to implement spiral motion, this function should be inserted above the Circle function.
+
+In the property, Distance sets how much a helix moves relative to the starting point when implementing a spiral circular motion, and Rate moves by applying a ratio to the radius of the circle or arc. Therefore, 1 is 100% when using Rate.
+
+Ex 1) Only Circle is used: Create a general circle / arc trajectory
+
+[Figure]
+
+[Figure]
+
+Ex 2) Set-Spiral Mode + Circle: Spiral trajectory
+
+[Figure]
+
+[Figure]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/speed_bar_control
+8.8.16 Speed Bar Control
+
+# Speed Bar Control
+
+[Figure]
+
+The speed control bar (bottom right) of the UI can be adjusted with the program. You can change the UI speed control bar by using this function in the desired section.
+
+## 1. Details
+
+### 1.1 Meaning of the speed and acceleration values
+
+The speed and acceleration set in each [Point] of Move are ratios of the maximum speed/maximum acceleration at which the robot can move.
+
+[Figure: Speed and acceleration items in the Point settings window]
+
+If you set the speed/acceleration to 40%/10% as in the figure above, it means 40% of the maximum speed and 10% of the maximum acceleration of the robot.
+
+At the bottom of the UI program there is a Speed-control Bar as in the figure, called the Speed-Bar for short.
+
+[Figure: Speed-Bar at the bottom of the UI]
+
+The Speed-Bar manages the overall motion/execution speed ratio.
+
+It is a ratio multiplied by the motion speed set in the program.
+
+The example below shows the relationship between the speed set in [Point] and the Speed-Bar setting, and the result.
+
+In both cases below, the speed is set to 73% and the acceleration to 10% in [Point].
+
+The final motion speed depends on the position of the Speed-Bar. Two cases, 50% and 100%, are shown here as examples.
+
+[Figure: Comparison of the final motion speed with the Speed-Bar at 50% and 100%]
+
+| Speed bar | Final movement speed | Final movement acc. |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Speed Bar Control
+
+[Figure: Speed Bar Control window]
+
+You can control the Speed-Bar of the UI program by clicking it directly. You can also control it with <Speed Bar Control>, a sub-function of [Set].
+
+[Figure: Program that includes the Speed bar setting]
+
+### 1.3 Speed and acceleration ratio (Override)
+
+With <Speed-Override> and <Acceleration-Override>, sub-functions of the [Set] function, you can set the speed and acceleration ratio at once for each section of the program.
+
+[Figure: Speed Override window]
+
+[Figure: Acceleration Override window]
+
+[Figure: Change of the speed and acceleration at each Point with the Override settings]
+
+### 1.4 Fixed speed and acceleration (Fixed Vel/Acc)
+
+You can apply (force) the speed/acceleration you want at once, regardless of the values set in each [Point]. Enter the values in physical units, not in percent (%).
+
+The speed/acceleration specified with this function is forced, regardless of the speed/acceleration ratios set in each [Point].
+
+[Figure: Joint type settings window of Fixed Vel/Acc]
+[Figure: Linear type settings window of Fixed Vel/Acc]
+
+The initial 'Speed' and 'Acc.' values are set to 45% and 30%. In each step, the Speed-Bar value can be changed to 10%, 50% and so on. However, the joint speed is set separately, so changing the Speed-Bar value does not affect the joint speed. With this option, you can control the joint speed/acceleration precisely with numbers. In other words, the joint/linear speed and acceleration work independently of the Speed-Bar, which is applied at the last stage of the program.
+
+[Figure: Joint speed at each Point with a fixed joint speed and different Speed-Bar values]
+
+Example 1006
+
+## 2. Try it: Compare speeds by changing the Speed Bar
+
+Run the same program with only the Speed-Bar value changed, and check how the final speed differs.
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 1]
+
+[Figure: Meaning of the speed/acceleration settings in [Point], video 2]
+
+The speed setting in [Point] is the same in both videos, but the final speed differs depending on the Speed-Bar value.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/set_items/collision_stop_mode
+8.8.17 Collision Stop Mode
+
+# Collision Stop Mode
+
+[Figure]
+
+Select the robot's motion type when after detecting an external collision. There are three options.
+
+- General Stop: After the collision is detected, the trajectory movement is paused on the spot.
+- Evasion Stop: After the collision is detected, the robot moves a small amount away from the external force, then pauses the trajectory movement.
+The degree of Evasion Stop is divided into Normal, Smallest, Small, Big, and Biggest.
+- Free Drive Stop : After detecting the collision, the robot arm switches directly to the teaching state for a certain period of time. The time to stop the direct teaching is divided into 0.8 seconds and 1.6 seconds, respectively.
+It has the same meaning as Setup-Cobot's "Action after Collision".
+
+## 1. Details
+
+### 1.1 Three ways to stop after a collision
+
+Select how the robot behaves after it detects an external collision. There are three options.
+
+1. **General Stop**: The robot pauses when a collision is detected.
+2. **Evasion Stop (Normal, Smallest, Small, Big, Biggest)**: After detecting a collision, the robot moves in the direction that reduces the external force.
+3. **Free Drive Stop (0.8sec, 1.6sec)**: After detecting a collision, the robot arm switches to Free drive mode for a certain time to soften the impact.
+
+#### General Stop
+
+The robot pauses when a collision is detected.
+
+[Figure: Stop position and setting of General Stop]
+
+#### Evasion Stop (Normal, Smallest, Small, Big, Biggest)
+
+After detecting a collision, the robot moves in the direction that reduces the external force.
+
+[Figure: Stop point and settings of Evasion Stop]
+
+#### Free Drive Stop (0.8sec, 1.6sec)
+
+When a collision is detected, the robot arm switches to Free drive mode for a certain time to soften the impact.
+
+[Figure: Motion of Free Drive Stop]
+
+[Figure: Settings of Free Drive Stop]
+
+If the weight is not set, the robot is likely to drop in the direction of gravity, so be sure to set the weight.
+
+### 1.2 Collision detection protection mode (Action after Collision)
+
+This function sets how the robot stops when a collision is detected.
+
+Depending on the environment, you can set the robot to **stop immediately** when a collision occurs, to move a certain distance in the **opposite direction** of the collision and then stop, or to **switch to direct teaching mode**.
+
+- **Settings path**: Set-up → Cobot → Action after Collision
+- **Types**: General Stop, Evasion Stop, Free Drive Stop
+
+### 1.3 Guide to selecting the protection mode
+
+| Mode | Feature | Recommended environment |
+|---|---|---|
+| General Stop | Stops immediately | General automation work |
+| Evasion Stop | Moves in the opposite direction, then stops | When the space is not narrow and the interference must be cleared after a collision |
+| Free Drive Stop | Switches to Free Drive | When a worker must adjust the position directly |
+
+Example 1017
+
+## 2. Try it: Change how the robot stops after a collision
+
+You can select one of the three methods above in two places, Setup and the program. Setup sets the default, and the program changes it only while the program is running.
+
+### 2.1 Set it in Setup
+
+**Set-up –> Cobot –> Action after Collision**
+
+[Figure: Action after Collision setting in Setup]
+
+### 2.2 Set it in a program
+
+**Make –> Set –> Collision Stop Mode**
+
+[Figure: Collision Stop Mode settings window of Set]
+
+[TIP]
+When the program ends, the default setting is restored.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_action_after_coll).
+
+Example 5016
+
+## 3. Try it: Check the robot's reaction in each protection mode
+
+**Features used:** Set-up › Cobot
+
+Change Action after Collision on the Cobot screen of Set-up and check how the robot stops when it collides.
+
+### 3.1 General Stop
+
+When a collision is detected, the robot stops at its current position.
+
+- The most basic protection method
+
+[Figure: Video]
+
+### 3.2 Evasion Stop
+
+When a collision is detected, the robot moves a certain distance in the direction **opposite** to the collision, then stops.
+
+- Smallest: Evades the least
+- Small: Evades a little
+- Normal: Default evasion
+- Big: Evades a lot
+- Biggest: Evades the most
+
+※ The larger the evasion distance, the farther the robot moves from the collision point before it stops.
+
+[Figure: Video]
+
+### 3.3 Free Drive Stop
+
+When a collision is detected, the robot switches to direct teaching mode after a certain time.
+
+In direct teaching mode, a worker can move the robot by hand to change its position.
+
+- Free Drive Stop (0.8 sec)
+- Free Drive Stop (1.6 sec)
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/action_after_collision).

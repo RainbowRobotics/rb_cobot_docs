@@ -1,0 +1,342 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/script_items/example_2015_how_to_use_ui_script
+8.12.2 Beispiel 2015. Ui Script verwenden
+
+# Beispiel 2015. Ui Script verwenden
+
+**Verwendete Funktionen:** User Script, Set-up › User Script Command, I/O 1
+
+## 1. Einzelheiten
+
+### 1.1 Was ist User Script?
+
+[Abbildung: Titelseite des Handbuchs RB UI Script]
+
+User Script kann die im Handbuch [Ui_Script] beschriebenen Funktionen verwenden oder nach der RB-Syntax geschrieben werden.
+
+Wie Sie das Handbuch [UI_Script] herunterladen, wird direkt im Folgenden erklärt.
+
+### 1.2 Handbuch Ui Script herunterladen
+
+1. Klicken Sie auf der offiziellen Website von Rainbow Robotics oben auf „Tech support“ > „Cobot Tech Resource“.
+
+[Abbildung: Auswahl von Cobot Tech Resources unter Tech support im oberen Menü der Website]
+
+2. Es öffnet sich eine neue Seite mit den technischen Unterlagen zu den kollaborativen Robotern von Rainbow Robotics. Klicken Sie dort oben auf „Downloads“, um die Seite [Downloads](https://rainbowrobotics.github.io/rb_cobot_docs/de/download#documents) zu öffnen.
+
+[Abbildung: Menü Downloads oben auf der Seite mit den technischen Unterlagen]
+
+3. Suchen Sie unter „Handbücher & technische Dokumente“ nach „Ui Script“ und laden Sie das Handbuch herunter.
+
+### 1.3 Eingabe von User Script
+
+- Die Funktion steht unter Set-up > System > User Script Command zur Verfügung.
+- Sie kann auch in Verbindung mit Set-up > I/O 1 verwendet werden.
+
+[Abbildung: User Script Command auf dem Bildschirm System von Set-up]
+
+Beispiel 2015
+
+## 2. Schritt für Schritt: Skript mit einem Digitaleingang ausführen
+
+Geben Sie ein Skript in den oben erklärten User Script Command ein, weisen Sie es einem Digitaleingang zu und führen Sie es aus. Die drei Beispiele behandeln nacheinander die Ausgabe eines Einzelpulses, eine Berechnung und das Ausführen eines Programms.
+
+### 2.1 Beispiel 1: Einzelpuls ausgeben
+
+[Abbildung: Notizsymbol des Programmbaums, Programmsyntax und Einstellungsfenster für den Einzelpuls von Digital Out]
+
+- Klicken Sie im Register Make auf das Notizsymbol, um die Syntax zu sehen, mit der der aktuelle RB-Programmbaum ausgeführt wird.
+- Im obigen Beispiel wird unter Digital Out das Signal 2 als Einzelpuls ausgegeben.
+- Klicken Sie oben im Fenster des Programmbaums auf das Notizzeichen (roter Rahmen links in der obigen Abbildung), um zu sehen, wie ein Einzelpuls in RB geschrieben wird.
+
+Wenn Sie Digital Out als Einzelpuls ausgeben möchten, geben Sie die über das Notizzeichen ermittelte RB-Syntax unter Set-up > System > User Script Command ein.
+
+[Abbildung: Bildschirm mit dem Befehl zur Ausgabe des Einzelpulses in User Script Command 0]
+
+Weisen Sie den in User Script Command 0 eingegebenen Digitalausgang unter Set-up > I/O 1 > D in 13 zu.
+
+[Abbildung: Bildschirm mit Run User Script 0 an Din 13 in I/O 1 (links) und Zustand der Digitalein-/-ausgänge (rechts)]
+
+Wird der Digitaleingang 13 High, wird das User Script 0 zugewiesene Signal Digital 2 als Einzelpuls High.
+
+### 2.2 Beispiel 2: Berechnungsergebnis in eine Variable übernehmen
+
+Geben Sie eine Funktion aus dem Handbuch [Ui_Script] in User Script Command 1 ein.
+
+[Abbildung: Beschreibung der Quadratwurzelfunktion sqrt (links) und Bildschirm mit der Eingabe in User Script Command 1 (rechts)]
+
+Weisen Sie das oben geschriebene User Script 1 dem Eingang Digital 14 zu.
+
+Wählen Sie dazu in der Funktionsliste User Script 1 und klicken Sie auf set.
+
+[Abbildung: Bildschirm mit Run User Script 1 an Din 14]
+
+Wird der zugewiesene Eingang Digital 14 High, wird der Inhalt von User Script Command 1 ausgeführt.
+
+[Abbildung: Bildschirm mit eingeschaltetem Din 14 (links) und Hinweisfenster mit dem Wert von my_result (rechts)]
+
+### 2.3 Beispiel 3: Gespeichertes Programm laden und ausführen
+
+Geben Sie eine Funktion aus dem Handbuch [Ui_Script] in User Script Command 2 ein.
+
+Geben Sie Zeichenketten in User Script Command mit @ statt mit “ ein.
+
+[Abbildung: Beschreibung der Funktion program_load_and_run (links) und Bildschirm mit der Eingabe in User Script Command 2 (rechts)]
+
+Weisen Sie das oben geschriebene User Script 2 dem Eingang Digital 15 zu.
+
+Wählen Sie dazu in der Funktionsliste User Script 2 und klicken Sie auf set.
+
+[Abbildung: Bildschirm mit Run User Script 2 an Din 15]
+
+Wird der zugewiesene Eingang Digital 15 High, wird das in User Script Command 2 angegebene Programm geladen und ausgeführt.
+
+[Abbildung: Bildschirm, auf dem Din 15 eingeschaltet und das Programm geladen und ausgeführt wird]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ui_script).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/script_items/example_2021_input_data
+8.12.3 Beispiel 2021. Input Data (Eingabedaten)
+
+# Beispiel 2021. Input Data (Eingabedaten)
+
+**Verwendete Funktionen:** Make › Variable, Script
+
+## 1. Einzelheiten
+
+### 1.1 Funktion program_parameter()
+
+[Abbildung: Bildschirm program_parameter()]
+[Abbildung: Bildschirm program_parameter()]
+
+Wird ein Programm von außen über eine Kommunikationsschnittstelle gestartet, empfängt die Funktion program_parameter die übergebenen Argumentwerte. (In program_parameter können nur Zahlen und keine Zeichen eingegeben werden.)
+
+Beispiel 2021
+
+## 2. Schritt für Schritt: Roboter mit extern gesendeten Werten bewegen
+
+Empfangen Sie die beim Programmstart gesendeten sechs Werte als Array und verwenden Sie sie als Gelenkwinkel des Roboters.
+
+### 2.1 Kommunikation herstellen
+
+[Abbildung: Beispielbildschirm program_parameter()]
+
+Stellen Sie mit Hercules die Socket-Verbindung zur Steuerbox her.
+
+Arbeitet die RB-Steuerbox als Server, ist der Port 5000 immer geöffnet.
+
+### 2.2 Programm erstellen
+
+[Abbildung: Beispielbildschirm program_parameter()]
+
+1. Deklarieren Sie die Variablen.
+2. Empfangen Sie die Argumente in den deklarierten Variablen.
+3. Prüfen Sie die empfangenen Argumentwerte.
+4. Verwenden Sie die Argumentwerte als Variablen und weisen Sie sie dem Befehl Move zu.
+
+[Abbildung: Beispielbildschirm program_parameter()]
+
+Geben Sie die in Schritt 2 empfangenen Argumentwerte als Variable ein, indem Sie Point › Type: Variable einstellen.
+
+### 2.3 Ausführen und prüfen
+
+[Abbildung: Video]
+
+Die Argumentwerte (10,20,30,40,50,60) werden der Reihe nach input_data[0] bis input_data[5] zugewiesen und der Roboterarm bewegt sich entsprechend.
+
+→ program_run("Name des auszuführenden Programms", Argumentwerte)
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_input_data).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/script_items/example_3017_count_up
+8.12.4 Beispiel 3017. Count-Up (Hochzählen)
+
+# Beispiel 3017. Count-Up (Hochzählen)
+
+**Verwendete Funktionen:** UI Script › Assign, Script
+
+Mit Hochzählen und der Funktion `to_str_int()` können Sie mehrere nach derselben Benennungsregel gespeicherte Teach-Punkte der Reihe nach aufrufen.
+
+Die Teach-Punkte müssen nicht einzeln in Move-Befehlen registriert werden. So bleiben auch Programme mit vielen Punkten übersichtlich.
+
+## 1. Einzelheiten
+
+### 1.1 Funktionsweise des Hochzählens
+
+Angenommen, folgende Punkte sind gespeichert.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Bei jedem Schleifendurchlauf erhöht sich der Wert der Zählvariablen und diese Zahl wird an das Ende des Punktnamens angehängt.
+
+```text
+1st time: ppick_1
+2nd time: ppick_2
+3rd time: ppick_3
+4th time: ppick_4
+```
+
+### 1.2 Funktion zum Umwandeln einer Zahl in eine Zeichenkette
+
+Diese Funktion aus [UI_Script] wird in dieser Anleitung verwendet.
+
+Sie wandelt eine Zahl in eine Zeichenkette um, damit sie verwendet werden kann.
+
+[Abbildung: Beschreibung der Funktion to_str_int, die eine Zahl in eine Ganzzahl-Zeichenkette umwandelt]
+
+### 1.3 Vorteile dieser Funktion
+
+- Viele Teach-Punkte müssen nicht einzeln in Move-Befehlen registriert werden.
+- Eine sich wiederholende Programmstruktur kann vereinfacht werden.
+- Ändert sich die Anzahl der Punkte, muss nur die Anzahl der Wiederholungen angepasst werden.
+- Punktnamen lassen sich nach einer Regel verwalten.
+
+### 1.4 Vorsichtsmaßnahmen
+
+- Die Namen der Teach-Punkte müssen nach derselben Regel vergeben werden.
+- Die Zahl im Punktnamen muss mit dem Wert der Zählvariablen übereinstimmen.
+- Alle im Programm aufgerufenen Punkte müssen vorab erstellt sein.
+- Entsteht ein nicht vorhandener Punktname, wird der Bewegungsbefehl möglicherweise nicht normal ausgeführt.
+- Die Funktion to_str_int() wandelt nur den ganzzahligen Teil einer Zahl in eine Zeichenkette um.
+- Wird die Basis-Zeichenkette in der Schleife nicht erneut eingegeben, können sich die vorherigen Zahlen aneinanderreihen.
+
+Beispiel 3017
+
+## 2. Schritt für Schritt: Vier Punkte nacheinander anfahren
+
+Erstellen Sie mit dem obigen Verfahren ein Programm, das der Reihe nach von ppick_1 bis ppick_4 fährt. Sehen Sie sich zuerst das fertige Programm und dann die einzelnen Zeilen an.
+
+### 2.1 Fertiges Programm
+
+Dies ist das in dieser Anleitung verwendete Beispielprogramm.
+
+Bei jedem Schleifendurchlauf wird ppick_★ der Reihe nach ausgeführt.
+
+[Abbildung: Programm, das der Reihe nach von ppick_1 bis ppick_4 fährt]
+
+### 2.2 Schleife vorbereiten
+
+**① Teach-Punkte erstellen**
+
+Speichern Sie die anzufahrenden Punkte nach derselben Benennungsregel.
+
+```text
+ppick_1
+ppick_2
+ppick_3
+ppick_4
+```
+
+Verwenden Sie für alle Punktnamen denselben vorderen Teil und erhöhen Sie nur die letzte Zahl der Reihe nach.
+
+**② Zählvariable initialisieren**
+
+```text
+my_cnt = 1
+```
+
+Der erste aufzurufende Punkt ist `ppick_1`. Setzen Sie daher den Anfangswert der Zählvariablen `my_cnt` auf 1.
+
+**③ Anzahl der Wiederholungen einstellen**
+
+```text
+Repeat → 4 times
+```
+
+Stellen Sie als Anzahl der Wiederholungen die Anzahl der aufzurufenden Punkte ein.
+
+Dieses Beispiel verwendet insgesamt 4 Punkte von `ppick_1` bis `ppick_4` und wird daher 4 Mal wiederholt.
+
+### 2.3 Punktnamen bilden und verfahren
+
+**④ Basis-Zeichenkette des Punktnamens eingeben**
+
+```text
+my_ppick = “ppick_”
+```
+
+Speichern Sie `ppick_`, den gemeinsamen Teil der Teach-Punkt-Namen, in der String-Variablen `my_ppick`.
+
+Da dieser Befehl innerhalb der Schleife ausgeführt wird, wird die Variable bei jeder Wiederholung auf die Basis-Zeichenkette zum Bilden des Punktnamens zurückgesetzt.
+
+**⑤ Zählwert in eine Zeichenkette umwandeln**
+
+```text
+my_ppick = my_ppick + to_str_int(my_cnt)
+```
+
+Wandeln Sie die Zählvariable `my_cnt` mit der Funktion `to_str_int()` in eine Zeichenkette um und hängen Sie sie an die Basis-Zeichenkette `ppick_` an.
+
+Die erste Wiederholung wird wie folgt verarbeitet.
+
+```text
+my_ppick = “ppick_” + “1”
+```
+
+Ergebnis:
+
+```text
+my_ppick = “ppick_1”
+```
+
+**⑥ Zeichenkette auf die Punktvariable anwenden**
+
+```text
+my_pnt = my_ppick
+```
+
+Wenden Sie den in der String-Variablen `my_ppick` gespeicherten Punktnamen auf die Point-Variable `my_pnt` an.
+
+Bei jeder Wiederholung ändert sich der Teach-Punkt, auf den `my_pnt` verweist, wie folgt.
+
+```text
+1st time: my_pnt → ppick_1
+2nd time: my_pnt → ppick_2
+3rd time: my_pnt → ppick_3
+4th time: my_pnt → ppick_4
+```
+
+**⑦ Zählwert erhöhen**
+
+```text
+my_cnt ++
+```
+
+Erhöhen Sie den Zählwert um 1, nachdem der aktuelle Punktname gebildet wurde.
+
+```text
+1→2→3→4
+```
+
+So wird bei der nächsten Wiederholung der Teach-Punkt mit der nächsten Nummer aufgerufen.
+
+**⑧ Punkt anfahren**
+
+```text
+Move L → my_pnt
+```
+
+Der Roboter fährt zu dem Teach-Punkt, der auf die Punktvariable `my_pnt` angewendet wurde.
+
+Nach 4 Schleifendurchläufen ist der Roboter in folgender Reihenfolge verfahren.
+
+```text
+ppick_1 → ppick_2 → ppick_3 → ppick_4
+```
+
+### 2.4 Gesamter Ablauf
+
+Zählvariable initialisieren → Schleife ausführen → Basis-Zeichenkette „ppick_“ eingeben → Zählwert in eine Zeichenkette umwandeln → Punktnamen bilden → Namen auf die Punktvariable anwenden → Punkt anfahren → Zählwert erhöhen → Wiederholen
+
+Dieses Beispielprogramm ruft die der Reihe nach geteachten Punkte `ppick_1` bis `ppick_4` durch Hochzählen auf.
+
+Die Zählvariable `my_cnt` wird mit der Funktion `to_str_int()` in eine Zeichenkette umgewandelt und mit dem gemeinsamen Punktnamen `ppick_` zum Namen des jeweiligen Punkts zusammengesetzt. Der Punktname wird auf die Punktvariable `my_pnt` angewendet und bei jedem Schleifendurchlauf fährt der Roboter zum Punkt mit der nächsten Nummer.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_count_up).

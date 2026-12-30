@@ -1,0 +1,347 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/check_list_and_period
+14.1 Check List & Period
+
+# Check List and Period
+
+The robot requires regular maintenance to perform in the best condition.
+
+As such, a regular maintenance schedule is highly recommended. During maintenance, the following check list has to be done.
+
+If you encounter an issue during the inspection that you cannot resolve on your own, please contact the manufacturer.
+
+This chapter is written so that all users of the Rainbow Robotics RB series collaborative robots can safely perform every task for maintaining the robot and solve problems in its operation.
+
+If the robot is repaired or modified without the permission of the head office, Rainbow Robotics cannot guarantee its function or safety. When such work is needed, we recommend contacting the head office to confirm the procedure before proceeding.
+
+For the meaning of the DANGER, WARNING, and CAUTION signs used in this chapter, see [Safety Indications](https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_and_precautions/safety_indications).
+
+CAUTION
+
+- During maintenance, cut off the power to the system (Control Box and Robot Arm) and perform work.
+
+- For pneumatic/electric line passing models, remove the connected energy source (pneumatic/electric power) and perform the work.
+
+## 1. Contact
+
+- Rainbow Robotics Inc. head office and factory: 8, Jiphyeonjungang 3-ro, Sejong-si, 30141, Republic of Korea
+- Phone: +82-44-860-9600
+- FAX: +82-44-864-9602
+- E-mail: [rainbow@rainbow-robotics.com](mailto:rainbow@rainbow-robotics.com)
+- Sales: [sales@rainbow-robotics.com](mailto:sales@rainbow-robotics.com)
+- Website: [www.rainbow-robotics.com](https://www.rainbow-robotics.com)
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/check_list_and_period_items/collaborative_robot_inspection_items_and
+14.1.1 Collaborative Robot Inspection Items and Intervals
+
+# Collaborative Robot Inspection Items and Intervals
+
+| Component | Inspection Category | Inspection Item | Inspection Details and Criteria | Inspection Interval |
+| Robot Arm | Appearance and Hardware | Appearance and Damage | Check the robot arm exterior for cracks, structural deformation, and deep scratches. | Every 6 months |
+| Bolt Tightness | Check the tightness of the bolts on the robot base and base mounting bracket. (Apply alignment marks during installation.) |
+| Check the tightness of the bolts connecting the robot tool flange to the end effector (gripper, etc.). |
+| Cleaning | Check that dust, organic solvents, oil mist, and other contaminants have been removed from the robot arm surface. | Every month |
+| Cables and Wiring | Cables and Connectors | Check the cable connecting the robot arm and control box for wear and damaged insulation, and check that the connectors are securely fastened. | Every 6 months |
+| Zero Position Check and Accuracy Calibration | Move the robot to its zero position, check the alignment of the joint reference holes, and adjust the encoders. | Every 12 months |
+| Control Box | Cooling and Environmental Management | Fan Operation | Check that the control box fan operates normally. | Every 12 months |
+| Fan Filter Inspection | Check the control box fan filter for dust buildup. (Clean or replace as necessary.) |
+| Safety and System | System Data Backup | Back up robot programs, SET-UP settings, and safety configuration data. | Every 6 months |
+| Software Update | Review and install manufacturer-recommended security patches and the latest firmware version. | Every 12 months |
+| Installation Environment | Check whether the control box is installed in an enclosed space. (Installation in enclosed spaces is prohibited.) | Once after installation |
+| Check whether the intake fan on the left side, when viewed from the front door, faces a wall, and ensure sufficient clearance for unobstructed airflow. |
+| Input Voltage Check | Verify that the input power supply is single-phase 110 or 220 V AC. | Once after installation |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/robot_arm_maintenance
+14.2 Robot Arm maintenance
+
+# Robot Arm Maintenance
+
+- Maintenance Period
+
+The robot arm requires an inspection at least per 1 year. Depending on the wear and tear, the maintenance period may differ.
+
+- Maintenance Instruction
+
+1. Move the robot to the ‘Home’ position.
+2. Turn off the control box.
+3. Check the following list.
+
+     ① Robot-Control Box Cable: Is it cut or stabbed?
+
+     ② Screws: Are any loose?
+
+     ③ Mechanical Parts (Motor, Brake, Reduction Gear): Are any louder than normal?
+4. Remove stains, dust, and any other contamination.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/robot_arm_maintenance_items/appearance_check
+14.2.1 Robot Arm Appearance Check
+
+# Robot Arm Appearance Check
+
+## 1. Purpose
+
+- Keep the robot arm clean and check that its environment allows normal operation.
+
+## 2. Inspection Method
+
+- Check the exterior of the robot arm for foreign matter.
+- If the robot arm has plastic covers, check them for cracks.
+- Check that the robot arm is properly fixed and fastened to the structure. ([Mounting the robot](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/mounting_the_robot))
+
+[Figure: Robot arm base fixing bolt marked with a red circle]
+
+- Check that the other accessories are clean.
+
+## 3. Inspection Interval
+
+- Appearance and bolt fastening: 6 months
+- Cleanliness (cleaning): 1 month
+
+## 4. Troubleshooting and Action
+
+- If there is foreign matter, remove it with a dry towel or cloth.
+- If a plastic cover is cracked, seal it with silicone or a similar material, or contact the head office.
+- If the robot arm is not fixed properly, tighten the bolts to secure it.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/robot_arm_maintenance_items/encoder_origin_check
+14.2.2 Robot Arm Encoder Origin Check
+
+# Robot Arm Encoder Origin Check
+
+## 1. Purpose
+
+- Check for a shifted robot arm origin so that it can be returned to its original position.
+
+## 2. Inspection Method
+
+- Move the robot to the origin as shown in the pictures below, then check whether any axis is out of alignment.
+
+[Figure: UI screen in the origin pose with all joints at 0 degrees]
+[Figure: Origin alignment mark of a joint, marked with a red circle]
+
+## 3. Inspection Interval
+
+- 12 months / when a problem occurs
+
+## 4. Troubleshooting and Action
+
+- Activate “Set-up – Utility – Joint Maintenance/Recovery”, release the brake of the misaligned axis, and align it to the origin. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/log_utility_items/utility))
+
+[Figure: Joint Maintenance/Recovery area in the Utility menu of Setup]
+
+- After aligning the origin, initialize the encoder with the reset function. Perform the initialization twice for each axis, then reboot the control box.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/robot_arm_maintenance_items/motor_brake_and_manual_motion_check
+14.2.3 Robot Arm Motor Brake and Manual Motion Check
+
+# Robot Arm Motor Brake and Manual Motion Check
+
+## 1. Purpose
+
+- Check that the brake of each axis releases properly.
+- Move each axis by hand and check for abnormal motion.
+
+## 2. Inspection Method
+
+- Activate “Set-up – Utility – Joint Maintenance/Recovery”, release each axis in order, and check the brake operation. ([Utility](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/log_utility_items/utility))
+
+[Figure: Items 1 (select joint) and 2 (release brake) of Joint Maintenance/Recovery in the Utility menu]
+
+- After releasing the brake of each axis, move it by hand and check for abnormal motion. (Test the largest range possible.)
+
+[Figure: Moving an axis by hand with its brake released, picture 1]
+[Figure: Moving an axis by hand with its brake released, picture 2]
+[Figure: Moving an axis by hand with its brake released, picture 3]
+
+CAUTION
+
+Item 3 of “Joint Maintenance/Recovery” is the joint origin reset button, so take special care.
+
+## 3. Inspection Interval
+
+- Monthly (1/Month)
+
+## 4. Troubleshooting and Action
+
+- If the brake of an axis does not release normally, contact the RB service team.
+- If an axis feels abnormal when moved with its brake released, contact the RB service team.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/robot_arm_maintenance_items/internal_pneumatic_line_check
+14.2.4 Internal Pneumatic Line Check
+
+# Internal Pneumatic Line Check
+
+## 1. Purpose
+
+- Check the internal pneumatic lines of the robot arm for foreign matter and secure connection.
+
+## 2. Inspection Method
+
+- Check the pneumatic nipples at the top and bottom of the robot arm for foreign matter and defects.
+- Apply air pressure to a bottom nipple, then check the top nipple of the same color with a measuring instrument. (If you have no instrument, check by hand.)
+
+[Figure: Pneumatic nipples at the top of the robot arm]
+[Figure: Pneumatic nipples at the bottom of the robot arm]
+
+## 3. Inspection Interval
+
+- Monthly (1/Month)
+
+## 4. Troubleshooting and Action
+
+- If there is foreign matter in a pneumatic nipple, remove it.
+- If a pneumatic nipple is defective, contact the RB service team or RB sales team.
+- If the output is weak compared with the input, contact the RB service team or RB sales team.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/control_box_maintenance
+14.3 Control Box maintenance
+
+# Control Box Maintenance
+
+Dust in the control box may cause it to over-heat or generate electrostatic.
+
+These can potentially damage the control box. It is required to regularly clean up dust in the control box.
+
+- Maintenance Period
+
+The control box requires an inspection and clean-up at least once per 6 months. Depending on the environmental condition around the robot, the period may differ.
+
+- Maintenance Instructions
+
+1. Turn off the control box.
+
+2. Remove the cover of the control box.
+
+3. Check if there is any dust accumulated inside the robot control box.
+
+4. If dust is present, carefully remove it using a vacuum cleaner or similar tool.
+
+5. Check that all wires are connected properly.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/control_box_maintenance_items/appearance_check
+14.3.1 Control Box Appearance Check
+
+# Control Box Appearance Check
+
+## 1. Purpose
+
+- Keep the control box clean and check that its environment allows normal operation.
+
+## 2. Inspection Method
+
+- Check that the left and right vents (ducts) of the control box are not blocked by surrounding objects.
+- Check that the left and right vents (ducts) of the control box are not clogged with dust or foreign matter and that the fan rotates normally.
+- Check that the control box is properly fixed and fastened to the structure.
+- Check that the other accessories are clean.
+
+## 3. Inspection Interval
+
+- 12 months
+
+## 4. Troubleshooting and Action
+
+- If a vent (duct) is blocked by equipment or another object, clear it.
+- If dust or foreign matter has built up in a vent (duct), clean it.
+
+[Figure: Cooling fan layout: blue arrow = intake fan, green arrow = natural exhaust]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/control_box_maintenance_items/input_power_check
+14.3.2 Input Power Electrical Check
+
+# Input Power Electrical Check
+
+## 1. Purpose
+
+- Check that power matching the control box specification (110V or 220V AC, single phase) is supplied for normal operation.
+
+## 2. Inspection Method
+
+- Measure the AC voltage of the outlet with a digital multimeter.
+- As shown in the picture below, the AC voltage between the two outlet contacts should be close to the supply voltage (110V or 220V). (The pictures show a 220V supply.)
+
+[Figure: Multimeter showing 231.0V between the two outlet contacts]
+
+- As shown in the pictures below, the AC voltage between one outlet contact and ground should be close to the supply voltage (110V or 220V), and between the other contact and ground it should be close to 0 (0–10 V AC).
+
+[Figure: Multimeter showing about 231V between one contact and ground]
+[Figure: Multimeter showing a value close to 0 between the other contact and ground]
+
+## 3. Inspection Interval
+
+- Once after installation
+- Not periodic: when additional equipment is installed in the area or the power facilities have changed
+
+## 4. Troubleshooting and Action
+
+- If the power is not 110V or 220V AC single phase, stop supplying power to the control box and supply 110V or 220V AC single-phase power that meets the specification.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/control_box_maintenance_items/software_version_management
+14.3.3 Control Box Software Version Management
+
+# Control Box Software Version Management
+
+## 1. Purpose
+
+- Update the software regularly to use the latest features and improve stability.
+
+## 2. Inspection Method
+
+- Check the current control box software version at the top left of the “Home” screen of the tablet UI.
+- System Version: control box software version (Ex) 22051203: 2022/05/12 - version 03
+- UI Version: tablet UI version
+
+[Figure: System Version and UI Version at the top left of the Home screen, marked with a red box]
+
+## 3. Inspection Interval
+
+- 12 months
+
+## 4. Troubleshooting and Action
+
+- Check the RB software sharing site ([Download](https://rainbowrobotics.github.io/rb_cobot_docs/download)) for a newly uploaded software version, then update. ([How to update the software](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/software_update_items/how_to_update_software))
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/maintenance/fastening_and_wiring_check
+14.4 Other Fastening and Wiring Check
+
+# Other Fastening and Wiring Check
+
+## 1. Purpose
+
+- Check each cable for damage and check the cable connector connections.
+- Check the peripheral device cables and the installation of the control box connectors (Safety, I/O, etc.).
+- Check the output signal LEDs and operation of the control box and tool flange.
+
+## 2. Inspection Method
+
+- Check the cable connectors for damage and proper connection.
+- Check the control box connectors for damage and proper installation.
+- Check the LEDs and operation with “Make – Utility – Box (Tool) Output Test”. ([Utility sub-functions](https://rainbowrobotics.github.io/rb_cobot_docs/manual/programming_guide/operation_utilities_items/utility_sub_functions))
+
+## 3. Inspection Interval
+
+- 6 months
+
+## 4. Troubleshooting and Action
+
+- If a cable or connector is poorly connected, check its condition and reinstall it.
+- If a cable or cable connector is damaged, replace it.
+- If an output signal LED is abnormal, contact the RB service team.
+
+[Figure: Control box connectors and LEDs]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table
+14.5 System Code Table
+
+# RB System Code Table v7.3

@@ -1,0 +1,86 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_variables_items/initialization_stop_state_and_inbox
+
+# Initialization, Stop State and Inbox
+
+## 8.11.32 SD_INIT_STATE_INFO
+
+This system variable indicates the activation stage information of the robot.
+
+- 0 = default
+- 1 = Power check
+- 2 = Device check
+- 3 = Servo Initialization check
+- 4 = Parameter check
+- 5 = Payload check
+- 6 = Activation done
+
+## 8.11.33 SD_INIT_ERR
+
+This system variable displays the activation error information of the robot.
+
+## 8.11.34 SD_OP_STAT_COLLISION_OCCUR
+
+This variable indicates whether a collision has occurred with the robot.
+
+- 0 = Idle
+- 1 = External collision occurred
+
+## 8.11.35 SD_OP_STAT_SOS_FLAG
+
+This variable indicates whether there is an issue with the controller power, robot joint controller, or other problems.
+
+- 0 = None
+- 1 = Encoder err (PVL)
+- 2 = CPU err
+- 3 = Big err
+- 4 = Input err
+- 5 = Jam eerr
+- 6 = Over current err
+- 7 = Position bound err
+- 8 = Mode err
+- 9 = Match err
+- 10 = Over current/Low Voltage err
+- 11 = Temperature err
+- 12 = Speed over err
+
+## 8.11.36 SD_OP_STAT_SELF_COLLISION
+
+This variable represents whether the robot has entered the self-collision range during operation.
+
+- 0 = Idle
+- 1 = Entered self-collision range
+
+## 8.11.37 SD_OP_STAT_SOFT_ESTOP_OCCUR
+
+This variable indicates whether the robot (program) is in a pause state.
+
+- 0 = Idle
+- 1 = Paused state
+
+## 8.11.38 SD_OP_STAT_EMS_FLAG
+
+This variable indicates when there is no answer from the robot position calculation algorithm or when the joint limit range has been reached.
+
+- 0 = None
+- 1 = Arm Stretch
+- 2 = Cartesian Limit
+- 3 = Joint Limit
+- 4 = Un-solvable
+
+## 8.11.39 SD_DIGITAL_IN_CONFIG_0, SD_DIGITAL_IN_CONFIG_1
+
+These two variables represent the information of the two safety stop terminals (Din 16 & 17).
+
+## 8.11.40 SD_INBOX_TRAP_FLAG_0~1
+
+This variable indicates whether an event set in Inbox mode has occurred.
+
+## 8.11.41 SD_INBOX_CHECK_MODE_0~1
+
+This variable represents the Inbox mode set when using the Inbox feature.
+
+- 0: No checking
+- 1: Check Tool Flange Center (Monitors whether the center of the tool flange enters a specific area)
+- 2: Check Tool Center Point (Monitors whether the set TCP enters a specific area)
+- 3: Check Tool Box (Monitors whether a virtually set box enters a specific area)
+- 4: Check All (Monitors whether the robot’s settings for the above three conditions enter a specific area)

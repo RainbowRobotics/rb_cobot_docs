@@ -1,0 +1,88 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/set_items/acceleration_override
+
+# Acceleration Override (Beschleunigung überschreiben)
+
+[Abbildung]
+
+Ändert vorübergehend den Skalierungsfaktor der Beschleunigung für die Funktionen Move und Point. Sie können einen Wert zwischen 0 und 2.0 oder eine vorab definierte Variable eingeben.
+
+[Abbildung]
+
+Der folgende Code zeigt, wie sich Geschwindigkeit und Beschleunigung mit Speed Override und Acceleration Override ändern.
+
+Geschwindigkeit und Beschleunigung sind anfangs auf 45% bzw. 30% eingestellt und ändern sich je nach Skalierung.
+
+## 1. Einzelheiten
+
+### 1.1 Bedeutung der Geschwindigkeits- und Beschleunigungswerte
+
+Geschwindigkeit und Beschleunigung in jedem [Point] von Move sind Anteile der maximalen Geschwindigkeit bzw. Beschleunigung, mit der sich der Roboter bewegen kann.
+
+[Abbildung: Felder für Geschwindigkeit und Beschleunigung im Einstellungsfenster Point]
+
+Eine Einstellung von 40%/10% wie in der obigen Abbildung bedeutet 40% der maximalen Geschwindigkeit und 10% der maximalen Beschleunigung des Roboters.
+
+Unten im UI-Programm befindet sich wie in der Abbildung eine Speed-control Bar, kurz Speed-Bar genannt.
+
+[Abbildung: Speed-Bar unten in der UI]
+
+Die Speed-Bar regelt das Verhältnis der gesamten Bewegungs-/Ausführungsgeschwindigkeit.
+
+Es ist ein Faktor, mit dem die im Programm eingestellte Bewegungsgeschwindigkeit multipliziert wird.
+
+Das folgende Beispiel zeigt den Zusammenhang zwischen der in [Point] eingestellten Geschwindigkeit und der Speed-Bar sowie das Ergebnis.
+
+In beiden Fällen sind in [Point] die Geschwindigkeit auf 73% und die Beschleunigung auf 10% eingestellt.
+
+Die endgültige Bewegungsgeschwindigkeit hängt von der Stellung der Speed-Bar ab. Als Beispiele sind hier die beiden Fälle 50% und 100% dargestellt.
+
+[Abbildung: Vergleich der endgültigen Bewegungsgeschwindigkeit bei einer Speed-Bar von 50% und 100%]
+
+| Speed bar | Endgültige Bewegungsgeschwindigkeit | Endgültige Bewegungsbeschleunigung |
+| 50% | 36.5% | 5% |
+| 100% | 73% | 10% |
+
+### 1.2 Verhältnis von Geschwindigkeit und Beschleunigung (Override)
+
+Mit <Speed-Override> und <Acceleration-Override>, Unterfunktionen der Funktion [Set], können Sie das Verhältnis von Geschwindigkeit und Beschleunigung für jeden Programmabschnitt auf einmal einstellen.
+
+[Abbildung: Fenster Speed Override]
+
+[Abbildung: Fenster Acceleration Override]
+
+[Abbildung: Änderung von Geschwindigkeit und Beschleunigung an jedem Point durch die Override-Einstellungen]
+
+### 1.3 Feste Geschwindigkeit und Beschleunigung (Fixed Vel/Acc)
+
+Sie können die gewünschte Geschwindigkeit/Beschleunigung unabhängig von den in jedem [Point] eingestellten Werten auf einmal anwenden (erzwingen). Geben Sie die Werte in physikalischen Einheiten und nicht in Prozent (%) ein.
+
+Die mit dieser Funktion angegebene Geschwindigkeit/Beschleunigung wird unabhängig von den in jedem [Point] eingestellten Verhältnissen erzwungen.
+
+[Abbildung: Einstellungsfenster des Joint-Typs von Fixed Vel/Acc]
+[Abbildung: Einstellungsfenster des Linear-Typs von Fixed Vel/Acc]
+
+Die Anfangswerte von 'Speed' und 'Acc.' sind auf 45% und 30% eingestellt. Der Wert der Speed-Bar kann in jedem Schritt auf 10%, 50% usw. geändert werden. Da die Gelenkgeschwindigkeit jedoch separat eingestellt ist, wirkt sich eine Änderung der Speed-Bar nicht auf sie aus. Mit dieser Option lassen sich Gelenkgeschwindigkeit und -beschleunigung präzise über Zahlenwerte steuern. Die Gelenk-/Lineargeschwindigkeit und -beschleunigung sind also unabhängig von der Speed-Bar, die in der letzten Stufe des Programms angewendet wird.
+
+[Abbildung: Gelenkgeschwindigkeit an jedem Point bei fester Gelenkgeschwindigkeit und unterschiedlichen Werten der Speed-Bar]
+
+### 1.4 Speed Bar Control (Steuerung der Speed Bar)
+
+[Abbildung: Fenster Speed Bar Control]
+
+Sie können die Speed-Bar des UI-Programms direkt anklicken und so steuern. Alternativ steuern Sie sie mit <Speed Bar Control>, einer Unterfunktion von [Set].
+
+[Abbildung: Programm mit Einstellung der Speed bar]
+
+Beispiel 1006
+
+## 2. Schritt für Schritt: Geschwindigkeiten bei geänderter Speed Bar vergleichen
+
+Führen Sie dasselbe Programm nur mit geändertem Wert der Speed-Bar aus und prüfen Sie, wie sich die endgültige Geschwindigkeit unterscheidet.
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 1]
+
+[Abbildung: Bedeutung der Geschwindigkeits- und Beschleunigungseinstellungen in [Point], Video 2]
+
+Die Geschwindigkeitseinstellung in [Point] ist in beiden Videos gleich. Die endgültige Geschwindigkeit unterscheidet sich jedoch je nach Wert der Speed-Bar.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_speed_setting).

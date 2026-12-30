@@ -1,0 +1,1255 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/plc_connectivity_items/communication_with_plc_hmi
+
+# Communication with PLC/HMI
+
+When connecting Rainbow Robotics products and PLC/HMI products, the following communication methods can be used.
+
+Supported communications may increase with system updates.
+
+| Manufacturer | Communication | Feature |
+| SIEMENS | S7 Protocol | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| OMRON | FINS | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| MITSUBISHI | MC Protocol 1E-Binary | Server = PLC, Client = Robot |
+| MC Protocol 3E-Binary | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| LS ELEC. | XGT Protocol | Server = PLC, Client = Robot |
+| Modbus TCP Master | Client(Master) = Robot, Server(Slave) = PLC |
+| Modbus TCP Slave | Client(Master) = PLC, Server(Slave) = Robot |
+| RS232/485 | General Serial communication |
+| TCP/IP | General TCP/IP communication |
+| PROFACE | Memory Link | Server = HMI, Client = Robot |
+| M2I-TOP | Memory Link | Server = HMI, Client = Robot |
+
+Example 2004
+
+## 1. Try it: Exchange data with an HMI (Memory Link)
+
+Connect the robot to an HMI, a touch screen device. Set up the HMI first, then read and write values in a robot program.
+
+**Features used:** Interface
+
+### 1.1 HMI and Memory Link
+
+HMI stands for **Human-Machine Interface**. It is a touch screen device on which users can design screens and write programs. Products are available from various companies such as Proface and M2I-TOP.
+
+Most HMI devices support a communication method called '**Memory Link**'. The RB system can work directly with HMI devices over Memory Link communication. The HMI device operates as the Server, and the robot operates as the Client.
+
+[Figure: Icon and features screen]
+
+### 1.2 Set up the HMI (Proface)
+
+1. Create a new project.
+2. Select Create New Project, then click OK.
+
+[Figure: Configure Proface HMI screen]
+
+3. Select the device model.
+4. Set the options as shown below. (Manufacturer: Digital Electronics Corporation / Series: Memory-Link / Port: Ethernet (TCP))
+
+[Figure: Configure Proface HMI screen]
+
+5. Click the Project tab.
+6. Go to 'Connection Device Setting'.
+
+[Figure: Configure Proface HMI screen]
+
+7. Enter the port number you want and disable 'User Demand Polling'.
+8. Click Option.
+
+[Figure: Configure Proface HMI screen]
+
+9. You can use one of the three settings below.
+
+[Figure: Configure Proface HMI screen]
+
+10. Set the IP address of the HMI device.
+
+[Figure: Configure Proface HMI screen]
+
+### 1.3 Set up the HMI (M2I-TOP)
+
+Enter the project name, select the target device model, then double-click 'Ethernet'.
+
+[Figure: Configure M2I-TOP HMI screen]
+
+Select the following. Digital Electronics Corporation > Memory Link Slave
+
+Set Ethernet Protocol to 'TCP' and enter the port number you want. Then click 'OK'.
+
+[Figure: Configure M2I-TOP HMI screen]
+
+Set the IP address of the HMI device.
+
+[Figure: Configure M2I-TOP HMI screen]
+
+### 1.4 Interface – HMI (Memory Link)
+
+In the RB system, you can use Memory-Link communication through a sub-function of [Interface]. Click the [Interface] icon to insert the [Interface] function in the program tree as shown below.
+
+[Figure: Interface – HMI (Memory Link) screen]
+
+The [Interface] function has the following sub-options.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+**Connection Configure**
+
+[Figure: Interface – HMI (Memory Link) screen]
+
+This function connects to the HMI server for Memory Link communication. Enter the IP address and port number of the HMI.
+
+**Write Single Variable**
+
+[Figure: Interface – HMI (Memory Link) screen]
+
+This function sends the number you want to a specific address of the HMI. You can send values from 0 to 65535 to the HMI device.
+
+**Read Single Variable**
+
+[Figure: Interface – HMI (Memory Link) screen]
+
+This function reads the data saved at a specific address of the HMI and saves it in a user variable of the robot program.
+
+**Write Array**
+
+[Figure: Interface – HMI (Memory Link) screen]
+
+This function sends the numbers you want to specific addresses of the HMI. You can send values from 0 to 65535 to the HMI device.
+
+**Read Array**
+
+[Figure: Interface – HMI (Memory Link) screen]
+
+This function reads several data values saved at specific addresses of the HMI and saves them in a user array (Array) of the robot program.
+
+### 1.5 Create the Proface example program
+
+The example uses a Proface HMI. Design the HMI screen as shown below.
+
+- Lamp for initializing the data
+- 20 data displays (addresses : 6000 ~ 6019)
+- Scripts for initializing the data (DS_0000, DS_0001)
+
+[Figure: Example with Proface screen]
+
+For the test, write the following scripts.
+
+- DS_0000 : When the switch turns ON, the following values are entered at each address.
+- DS_0001 : When the switch turns OFF, the following values are entered at each address.
+
+[Figure: Example with Proface screen]
+
+[Figure: Example with Proface screen]
+
+- Declares the array 'myarr'.
+- Makes a dummy program.
+- Sets a Non-stop Thread.
+- Connects to the HMI device.
+- Declares the variable 'ii'.
+- Read Array: Reads values from the HMI and saves them in 'myarr'.
+- Write Array: Sends the values of 'myarr' to the HMI.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_hmi).
+
+Example 2010
+
+## 2. Try it: Run a program with an LS HMI button
+
+Connect an LS HMI over Modbus, then start and stop the robot program with buttons on its screen.
+
+**Features used:** Assign, Script
+
+### 2.1 Set up the HMI
+
+1. **PROJECT – New Project**
+
+[Figure: Settings screen]
+
+2. **Vendor : MODBUS STANDARD, Product : MODBUS STANDARD TCP/IP Master**
+3. **Click Communication Settings**
+
+[Figure: Settings screen]
+
+4. **Click Detail Settings**
+
+[Figure: Settings screen]
+
+5. **Set Ethernet Settings(IP address) → OK**
+
+[Figure: Settings screen]
+
+### 2.2 Create the buttons and check them
+
+1. **Device Select 4(Holding Register Device) – OK**
+Word : (400001~465536), 400129 = RB ADDRESS128
+
+[Figure: Example screen]
+
+2. **400101 = RB ADDRESS100 = Start Program Once**
+
+[Figure: Example screen]
+
+3. **400104 = RB ADDRESS103 = Stop Program**
+
+[Figure: Example screen]
+
+4. **COMMUNICATION – Send**
+
+[Figure: Example screen]
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ls_hmi).
+
+Example 2003
+
+## 3. Try it: Communicate with an LS PLC (XGT Server)
+
+**Features used:** Interface
+
+This example exchanges one number and several numbers with an LS-electric PLC. Set up the PLC first, then connect from the robot with the Interface command.
+
+### 3.1 What is XGT Server?
+
+XGT Server is a communication method provided by LS-electric PLCs.
+
+The LS-electric PLC acts as the server, and the RB system acts as the client.
+
+In the RB system, you can use XGT Server communication through a sub-function of [Interface].
+
+The [Interface] icon is shown below.
+
+[Figure: Interface icon]
+
+Click the icon to insert the [Interface] function in the program tree as shown below.
+
+[Figure: Interface command inserted in the program tree]
+
+### 3.2 Set up the LS PLC
+
+1. Create a new project that matches the CPU.
+
+[Figure: Window for selecting the CPU and creating a new project (left) and the created project (right)]
+
+2. Access the PLC. (Online > Access)
+
+[Figure: Selecting Access in the Online menu]
+
+3. Check the slot connection. (Online > Diagnostics > I/O Information)
+
+[Figure: Selecting I/O Information in the Online menu]
+
+4. Click Synchronize I/O.
+
+[Figure: Synchronize I/O button in the I/O Information window]
+
+5. Double-click Default Network > XGL-EFMT.
+
+[Figure: Selecting XGL-EFMT in the project list]
+
+6. Set IP Band to Use and set the Timeout. (255 seconds recommended)
+
+[Figure: XGL-EFMT window]
+
+7. Write your ladder program.
+
+[Figure: Area for writing the ladder program]
+
+8. Write the program to the PLC. (Online > Write)
+
+[Figure: Selecting Write in the Online menu]
+
+9. Check all the checkboxes, then press OK.
+
+[Figure: Window with all the write items selected]
+
+### 3.3 Sub-options of Interface
+
+The [Interface] function has the following sub-options.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+**Connection Configure**
+
+This function connects to the PLC server for XGT Server communication.
+
+Enter the IP address and port number of the PLC.
+
+Select the CPU model (XGK, XBC, XGI, XEC).
+
+[Figure: Window for setting the IP address, port and CPU model of the PLC]
+
+**Write Single Variable**
+
+This function sends the number you want to a specific address of the PLC.
+
+Among the PLC addresses, the M and P areas are bit data areas, so you must send only 0 or 1. The D area is a word data area, so you can send values from 0 to 65535.
+
+[Figure: Settings window that writes one value to a PLC address]
+
+**Read Single Variable**
+
+This function reads the data saved at a specific address of the PLC and saves it in a variable of the robot system.
+
+[Figure: Settings window that reads one value of a PLC address into a variable]
+
+**Write Array**
+
+This function sends the numbers you want to specific addresses of the PLC.
+
+Among the PLC addresses, the M and P areas are bit data areas, so you must send only 0 or 1. The D area is a word data area, so you can send values from 0 to 65535.
+
+[Figure: Settings window that writes an array to PLC addresses]
+
+**Read Array**
+
+This function reads several data values saved at specific addresses of the PLC and saves them in an array (Array) of the robot system.
+
+[Figure: Settings window that reads several values of PLC addresses into an array]
+
+### 3.4 Create the example program
+
+[Figure: Program that writes values to the PLC and reads them back]
+
+- **Assign**: Declares the variables and arrays for sending and receiving.
+- **Connection Configure**: Connects to the PLC.
+- **Write Variable**: Sends the value saved in ‘write_single’ to D0 of the PLC.
+- **Write Array**: Sends the values saved in ‘write_array’ to D10 ~ D14 of the PLC.
+- **Script**: Changes the data.
+- **Read Variable**: Reads the value of D0 of the PLC and saves it in ‘read_single’.
+- **Read Array**: Reads the values of D10 ~ D14 of the PLC and saves them in ‘read_array’.
+
+### 3.5 Run and check
+
+[Figure: Video]
+
+You can see that the values read from D0 and D10 ~ D14 are saved in ‘read_single’ and ‘read_array’.
+
+[Figure: Video]
+
+You can see that the value of ‘write_single’ was sent to D0, and the values of ‘write_array’ were sent to D10 ~ D14.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_ls_xgt_server).
+
+Example 2002
+
+## 4. Try it: Communicate with a Mitsubishi PLC (MC Protocol)
+
+Set up the communication for your PLC series, then read and write bit and word data.
+
+**Features used:** Interface (PLC – MC Protocol)
+
+### 4.1 MC Protocol and supported PLCs
+
+MC Protocol is a communication method provided by Mitsubishi PLCs. The Mitsubishi PLC is the server and the RB system is the client. In the RB system, you can use MC Protocol communication through a sub-function of [Interface].
+
+Click the [Interface] icon to insert the [Interface] function in the program tree as shown below.
+
+[Figure: Icon and features screen]
+
+The [Interface – MC Protocol] function has the following sub-options.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+MC Protocol has various sub-protocols, and the supported ones differ depending on the Mitsubishi PLC model. For details, see the technical documents of Mitsubishi.
+
+| PLC series | Supported protocol |
+|---|---|
+| FX3U Series | 1E Protocol |
+| Q Series | 1E Protocol, 3E Protocol |
+| FX5U Series | 3E Protocol |
+
+### 4.2 Set up the PLC (FX3U series)
+
+[Figure: MC Protocol settings for the FX3U series screen]
+
+In this example, Module 2 is selected because it is the third module connected from the CPU. (First module = Module 0)
+
+[Figure: Communication settings window opened with Operational Settings (FX3U series)]
+
+Select Operational Settings. You can set any IP address you want. Set the other items as in the window on the right of the figure above.
+
+[Figure: MC Protocol settings for the FX3U series screen]
+
+Select Open Settings. MC Protocol can be used through Connection 3 or 4. Set TCP > Unpassive(MC), then enter the port number you want. (We recommend a number of 6000 or higher.)
+
+### 4.3 Set up the PLC (Q series)
+
+[Figure: MC Protocol settings for the Q series screen]
+
+Go to Project > Parameter > PLC Parameter > Built-in Ethernet Port Setting. You can set any IP address you want. Set the other items as in the figure.
+
+[Figure: MC Protocol settings for the Q series screen]
+
+Go to Project > Parameter > PLC Parameter > Built-in Ethernet Port Setting > Open Setting. Set TCP > MC Protocol, then enter the port number you want. (We recommend a number of 6000 or higher.)
+
+### 4.4 Set up the PLC (FX5U series)
+
+[Figure: MC Protocol settings for the FX5U series screen]
+
+Go to Navigation > Parameter > FX5UCPU > Module Parameter > Ethernet Port. You can set any IP address you want. Set the other items as in the figure.
+
+[Figure: MC Protocol settings for the FX5U series screen]
+
+Go to Navigation > Parameter > FX5UCPU > Module Parameter > Ethernet Port > External Device Configuration. In the Module List on the right, select Ethernet Device (General) > SLMP connection module. Select TCP as the Protocol and enter the value you want in Port. (We recommend a number of 6000 or higher.)
+
+### 4.5 Interface – MC Protocol
+
+**Connection Configure**
+
+[Figure: Interface – MC Protocol screen]
+
+This function connects to the PLC server for MC Protocol communication. Enter the IP address and port number of the PLC, and select the protocol for the PLC model. (FX3U : 1E, Q : 1E or 3E, FX5U : 3E)
+
+**Write Single Variable**
+
+[Figure: Interface – MC Protocol screen]
+
+This function sends the number you want to a specific address of the PLC. Among the PLC addresses, the X, Y and M areas are bit data areas, so you must send only 0 or 1. The D area is a word data area, so you can send values from 0 to 65535.
+
+**Read Single Variable**
+
+[Figure: Interface – MC Protocol screen]
+
+This function reads the data saved at a specific address of the PLC and saves it in a variable of the robot system.
+
+**Write Array**
+
+[Figure: Interface – MC Protocol screen]
+
+This function sends several numbers to specific addresses of the PLC. Among the PLC addresses, the X, Y and M areas are bit data areas, so you must send only 0 or 1. The D area is a word data area, so you can send values from 0 to 65535.
+
+**Read Array**
+
+[Figure: Interface – MC Protocol screen]
+
+This function reads several data values saved at specific addresses of the PLC and saves them in an array (Array) of the robot system.
+
+### 4.6 Example 1: Read/write single bit data
+
+[Figure: Example 1: Read/write single bit data screen]
+
+1. Connects to the PLC.
+2. Declares the variable 'myvar'.
+3. Reads the value of Y0 of the PLC and saves it in the variable 'myvar'.
+4. Sends the value saved in 'myvar' to Y0 of the PLC.
+
+[Figure: Video]
+
+### 4.7 Example 2: Read/write single word data
+
+[Figure: Example 2: Read/write single word data screen]
+
+1. Connects to the PLC.
+2. Declares the variables 'readvar' and 'writevar'.
+3. Reads the value of D0 of the PLC and saves it in the variable 'readvar'.
+4. Sends the value saved in 'writevar' to D0 of the PLC.
+
+[Figure: Video]
+
+### 4.8 Example 3: Read/write multiple bit data
+
+[Figure: Example 3: Read/write multiple bit data screen]
+
+1. Connects to the PLC.
+2. Declares the array 'myarr'.
+3. Sends the array 'myarr' to Y3 ~ Y6 of the PLC.
+4. Reads the values of Y3 ~ Y6 of the PLC and saves them in the array 'myarr'.
+5. Sends the array 'myarr' to Y3 ~ Y6 of the PLC.
+
+[Figure: Video]
+
+### 4.9 Example 4: Read/write multiple word data
+
+[Figure: Example 4: Read/write multiple word data screen]
+
+1. Connects to the PLC.
+2. Declares the arrays 'readarr' and 'writearr'.
+3. Reads the values of D3 ~ D6 of the PLC and saves them in the array 'readarr'.
+4. Sends the values saved in 'writearr' to D3 ~ D6 of the PLC.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_mitsubishi).
+
+Example 2008
+
+## 5. Try it: Communicate with an OMRON PLC (FINS Protocol)
+
+Connect to an OMRON PLC with the FINS function of Interface, then read and write one value or an array.
+
+**Features used:** Interface
+
+### 5.1 FINS Protocol and Interface
+
+In the RB system, you can use **FINS Protocol** communication through a sub-function of [Interface].
+
+**FINS Protocol** is a protocol developed by **OMRON** for communication with OMRON PLCs.
+
+Click the [Interface] icon to insert the [Interface] function in the program tree as shown below.
+
+[Figure: Features screen]
+
+The [Interface – FINS] function has the following sub-options.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+### 5.2 Connect to the server: Connection Configure
+
+[Figure: Function description : Interface-FINS screen]
+
+This function connects to an OMRON PLC for FINS communication.
+
+Enter the IP address and port number of the OMRON PLC.
+
+### 5.3 Send and receive one value
+
+**Write Single Variable**
+
+[Figure: Function description : Interface-FINS screen]
+
+This function sends the number you want to a specific address of the OMRON PLC.
+
+You must enter the address type (Ex: DM, CIO, etc.) and the address value.
+
+**Read Single Variable**
+
+[Figure: Function description : Interface-FINS screen]
+
+This function reads the data saved at a specific address of the OMRON PLC and saves it in a user variable of the robot program.
+
+You must enter the address type you want (Ex: DM, CIO, etc.) and the address value.
+
+### 5.4 Send and receive arrays
+
+**Write Array**
+
+[Figure: Function description : Interface-FINS screen]
+
+This function sends the numbers you want to specific addresses of the OMRON PLC.
+
+You must enter the address type you want (Ex: DM, CIO, etc.) and the address value.
+
+**Read Array**
+
+[Figure: Function description : Interface-FINS screen]
+
+This function reads several data values saved at specific addresses of the OMRON PLC and saves them in a user array (Array) of the robot program.
+
+You must enter the address type you want (Ex: DM, CIO, etc.) and the address value.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_omron_fins).
+
+Example 2011
+
+## 6. Try it: Communicate with a Siemens PLC (PROFINET)
+
+Set up the PLC and the robot controller, then exchange data while referring to the address map.
+
+**Features used:** Interface (PROFINET)
+
+### 6.1 What is PROFINET?
+
+PROFINET is a communication method for interfacing with peripheral devices. It defines the communication with peripheral devices connected in the field and is based on a layered real-time concept. It defines the whole data exchange between PROFINET controllers ("IO-Controllers") and devices ("IO-Devices"), as well as parameter setting and diagnosis.
+
+An IO-Controller is generally a PLC, DCS or IPC, and an IO-Device can be any of various devices such as I/O blocks, drives, sensors and actuators.
+
+The PROFINET protocol is designed for fast data exchange between Ethernet-based field devices and follows the Provider-Consumer model.
+
+[Figure: Icon and features screen]
+
+### 6.2 Set up the PLC (SIMATIC S7-1200 series)
+
+**Create a new project**
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+**Add a new device**
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+This manual is based on the Siemens CPU1212C DC/DC/DC (6ES7-212-1AE40-0XB0) model.
+
+**Add the GSD file**
+
+Manage the General Station Description files. (Add the GSD file provided by Rainbow Robotics.)
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+1. Specify the path of the file downloaded from the Rainbow Robotics link site.
+2. Select the file and install it.
+
+**Connect the robot device**
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+1. Click "Topology view".
+2. Add "RB PNET GSDML".
+→ Hardware catalog – Other field device – PROFINET IO – I/O – RB-PNET – P-Net Samples – Head module – RB PNET GSDML
+3. Connect PLC1 to rb-pnet-XXXX.
+→ Click "Network view" – Right-click "rb-pnet-XXXX" – Click "Assign to new IO controller"
+4. Select interface_1.
+5. The connection between PLC1 and rb-pnet-1234 is complete.
+
+[TIP]
+If you use several robots, you can change the "rb-pnet-XXXX" value to tell the robots apart. The System ID of the controller (Setup → System) must be the same as the "rb-pnet-XXXX" value.
+
+**Add the RB Input / RB Output data**
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+1. Click "Device View".
+
+2. Select "rb-pnet-1234".
+
+3. Add the RB Input data and RB Output data.
+
+4. Check the Lead Address.
+
+- Input : %I68.0
+
+- Output : %Q1.0
+
+※ The Input and Output addresses are assigned automatically.
+
+**IP protocol settings – PLC_1 / Main PLC**
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+1. Click "Device View".
+2. Select "PLC_1 [CPU 1212C]".
+3. Double-click the port icon.
+4. Set the IP protocol.
+
+**IP protocol settings – rb-pnet-1234 [RB PNET GSDML] / Robot controller**
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+1. Click "Device View".
+2. Select "rb-pnet-1234".
+3. Double-click the port icon.
+4. Set the IP protocol.
+5. Set the Update time. (Recommended time: 32 ms)
+
+CAUTION
+
+The IP of rb-pnet-XXXX must be the same as the IP of the RB controller.
+
+**Compile and download the device – PLC_1 and rb-pnet-1234**
+
+Compile the Device, then download it to the device.
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+**Add the External source file**
+
+Add the External source file (RB_datastructure.udt).
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+1. Right-click RB_datastructure.udt.
+2. Click "Generate blocks from source".
+
+**Add to the Default tag table**
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+1. Select "RB_R2P" for tag_1.
+2. Select "RB_P2R" for tag_2.
+
+※ The Input and Output addresses are assigned automatically. You can check them in Device View (rb-pnet-1234 [RB-PNET-GSDML]).
+
+**Compile and download PLC_1**
+
+Compile PLC_1, then download it to the device.
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+[Figure: PROFINET settings for the SIMATIC S7-1200 series screen]
+
+### 6.3 Set up the RB controller
+
+**Turn ON the PROFINET device**
+
+On the Setup – Interface screen, press ProfiNet On to turn the PROFINET device ON.
+
+[Figure: RB controller settings screen]
+
+**Set the IP of the RB controller**
+
+On the Setup – Socket/Serial screen, set the Control-Box IP Address and save it.
+
+[Figure: RB controller settings screen]
+
+**Set the System ID of the RB controller**
+
+On the Setup – System screen, set the system ID (0~3000).
+
+[Figure: RB controller settings screen]
+
+[TIP]
+If you use several robots, you can change the "rb-pnet-XXXX" value to tell the robots apart. The System ID of the controller (Setup → System) must be the same as the "rb-pnet-XXXX" value.
+
+[WARNING]
+After completing all the settings, you must fully reboot the RB controller. PROFINET communication is enabled after the reboot.
+
+### 6.4 PROFINET Address Map
+
+**Input Data**
+
+| Function | Data size | Comments |
+|---|---|---|
+| state_is_robot_activated | Byte (8bit) | 0 or 1 |
+| state_is_real_mode | Byte (8bit) | 0 or 1 |
+| state_is_coll_detected | Byte (8bit) | 0 or 1 |
+| state_is_arm_power_engaged | Byte (8bit) | 0 or 1 |
+| state_is_direct_teach_mode | Byte (8bit) | 0 or 1 |
+| state_is_robot_moving | Byte (8bit) | 0 or 1 |
+| state_is_pause_state | Byte (8bit) | 0 or 1 |
+| state_is_tp_connected | Byte (8bit) | 0 or 1 |
+| state_is_program_run | Byte (8bit) | 0 or 1 |
+| state_is_no_arc_on | Byte (8bit) | 0 or 1 |
+| state_is_emg_btn_pressed | Byte (8bit) | 0 or 1 |
+| state_is_first_program | Byte (8bit) | 0 or 1 |
+| state_speed_bar_percentage | Byte (8bit) | 0 or 1 |
+| tool_voltage | Byte (8bit) | 0, 12, 24 V |
+| tool_digital_in_comb | Byte (8bit) | [TTxx xxxx xxxx xxxx] |
+| tool_digital_out_combi | Byte (8bit) | [TTxx xxxx xxxx xxxx] |
+| box_digital_in_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_digital_out_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_analog_in[4] | Word (16bit) | 1mV unit |
+| box_analog_out[4] | Word (16bit) | 1mV unit |
+| ex_digital_in_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_digital_out_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_analog_in[4] | Word (16bit) | 1mV unit |
+| ex_analog_out[4] | Word (16bit) | 1mV unit |
+| robot_joint_current[6] | Word (16bit) | 10mA unit / Signed |
+| robot_joint_temperature[6] | Word (16bit) | Celsius unit |
+| user_sint_area[20] | Word (16bit) | User Define Area (Only Int) |
+| box_software_version | Double word (32bit) | |
+| box_robot_type_number | Double word (32bit) | |
+| robot_tcp_ref[6] | Double word (32bit) | 1mm unit / Signed |
+| robot_joint_ref[6] | Double word (32bit) | 1deg unit / Signed |
+| robot_tcp_vel | Double word (32bit) | 1mm/s unit / Signed |
+| user_real_area[20] | Double word (32bit) | User Define Area (Float) |
+
+**Output Data**
+
+| Function | Data size | Comments |
+|---|---|---|
+| ctrl_start_prog_once | Byte (8bit) | 100 Rising Edge is command |
+| ctrl_start_prog_repeat | Byte (8bit) | 101 Rising Edge is command |
+| ctrl_pause_prog | Byte (8bit) | 102 Rising Edge is command |
+| ctrl_stop_prog | Byte (8bit) | 103 Rising Edge is command |
+| ctrl_resume_pause | Byte (8bit) | 104 Rising Edge is command |
+| ctrl_resume_collision | Byte (8bit) | 105 Rising Edge is command |
+| ctrl_load_default_prog | Byte (8bit) | 106 Rising Edge is command |
+| ctrl_arm_activation | Byte (8bit) | 107 Rising Edge is command |
+| ctrl_change_to_real | Byte (8bit) | 108 Rising Edge is command |
+| ctrl_arm_power_off | Byte (8bit) | 109 Rising Edge is command |
+| ctrl_dummy_1 | Byte (8bit) | 0 or 1 |
+| ctrl_dummy_2 | Byte (8bit) | 0 or 1 |
+| box_digital_out_mask_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_digital_out_select_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| box_analog_out_mask[4] | Word (16bit) | 1mV unit |
+| box_analog_out_value[4] | Word (16bit) | 1mV unit |
+| ex_digital_out_mask_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_digital_out_select_combi | Word (16bit) | [BBBB BBBB BBBB BBBB] |
+| ex_analog_out_mask[4] | Word (16bit) | 1mV unit |
+| ex_analog_out_value[4] | Word (16bit) | 1mV unit |
+| user_sint_area[20] | Word (16bit) | User Define Area (Only Int) |
+| user_real_area[20] | Double word (32bit) | User Define Area (Float) |
+
+### 6.5 Run and check
+
+**Read the RB TCP data on the PLC**
+
+[Figure: Video]
+
+**Read the PLC data on the RB**
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_profinet).
+
+Example 2009
+
+## 7. Try it: Communicate with a Siemens PLC (S7 Protocol)
+
+Set up the PLC in TIA Portal, then read and write one value and an array.
+
+**Features used:** Interface (Siemens PLC – S7 Protocol)
+
+### 7.1 S7 Protocol and Interface
+
+S7 Protocol is a communication method provided by Siemens PLCs. The Siemens PLC acts as the server, and the RB system acts as the client. In the RB system, you can use S7 Protocol communication through a sub-function of [Interface].
+
+Click the [Interface] icon to insert the [Interface] function in the program tree as shown below.
+
+[Figure: Icon and features screen]
+
+The [Interface – Siemens PLC(S7 Protocol)] function has the following sub-options.
+
+- Connection Configure
+- Write Single variable
+- Read Single variable
+- Write Array
+- Read Array
+
+### 7.2 Set up the PLC (TIA Portal)
+
+※ This example uses CPU 1212C DC/DC/DC and TIA Portal V16.
+
+[Figure: S7 Protocol settings in TIA Portal screen]
+
+To change the IP address, you must first edit this item. In the example, the IP address of the PLC is set to 192.168.0.100.
+
+[Figure: S7 Protocol settings in TIA Portal screen]
+
+To communicate with the robot controller, select the "Permit access with PUT/GET communication from remote partner" checkbox.
+
+[Figure: S7 Protocol settings in TIA Portal screen]
+
+Add a new table (Add new watch table) in 'Watch and force tables' to check how the addresses change.
+
+[Figure: S7 Protocol settings in TIA Portal screen]
+
+Enter the addresses you want to check.
+
+[Figure: S7 Protocol settings in TIA Portal screen]
+
+CAUTION
+
+When you use a DB, do not use bytes and words together in one DB. Use a separate DB for each.
+
+[Figure: S7 Protocol settings in TIA Portal screen]
+
+Select 'Extended download to device...'.
+
+[Figure: S7 Protocol settings in TIA Portal screen]
+
+Press the Start search button to search for the PLCs that can be connected. Select the PLC to use, then press the Load button at the bottom. It does not matter if the current IP address of the PLC differs from the IP address used for communication.
+
+[Figure: S7 Protocol settings in TIA Portal screen]
+
+You can change the contents. Proceed in the direction of downloading the program.
+
+### 7.3 Interface – S7 Protocol
+
+**Connection Configure**
+
+[Figure: Interface – S7 Protocol screen]
+
+This function connects to the PLC server for S7 Protocol communication. Enter the IP address of the PLC.
+
+**Write Single Variable**
+
+[Figure: Interface – S7 Protocol screen]
+
+This function sends the number you want to a specific address of the PLC. You can use M.B, M.W, D.B and D.W among the PLC addresses.
+
+**Read Single Variable**
+
+[Figure: Interface – S7 Protocol screen]
+
+This function reads the data saved at a specific address of the PLC and saves it in a variable of the robot system. It can read the data at a set interval until the value you want comes in (Continue reading to target), or read it only once (Simple read).
+
+**Write Array**
+
+[Figure: Interface – S7 Protocol screen]
+
+This function sends the numbers you want to specific addresses of the PLC. You can use M.B, M.W, D.B and D.W among the PLC addresses. When you use DB data, you must follow this rule. (DB #'s address N : Address = # x 1000 + N)
+
+**Read Array**
+
+[Figure: Interface – S7 Protocol screen]
+
+This function reads several data values saved at specific addresses of the PLC and saves them in an array (Array) of the robot system.
+
+### 7.4 Example 1: Read/write single data
+
+[Figure: Example 1: Read/write single data screen]
+
+1. Connects to the PLC.
+2. Declares the variables for reading/writing.
+3. Writes the value of 'mw_send' to MW0 of the PLC.
+4. Writes the value of 'dbw_send' to DB2 offset 0 of the PLC.
+5. Reads the value of MW2 of the PLC and saves it in the variable 'mw_read'.
+6. Reads the value of DB2 offset 2 of the PLC and saves it in the variable 'dbw_read'.
+7. Changes the data values written to the PLC.
+
+[Figure: Example 1: Read/write single data screen]
+
+Write the value of 'dbw_send' to DB2 offset 0 of the PLC. Select the Word data type (DB_W). The Offset is 0, so the address is 2000 + 0 = 2000. Because it is DB2, the address 2 × 1000 = 2000 is used.
+
+[Figure: Video]
+
+[Figure: Video]
+
+### 7.5 Example 2: Read/write array data
+
+[Figure: Example 2: Read/write array data screen]
+
+1. Connects to the PLC.
+2. Declares the arrays for reading/writing.
+3. Writes the values of 'mw_send' to MW0 and MW2 of the PLC.
+4. Writes the values of 'dbw_send' to DB2 offset 0 ~ 2 of the PLC.
+5. Reads the values of MW4 and MW6 of the PLC and saves them in the array 'mw_read'.
+6. Reads the values of DB2 offset 4 ~ 6 of the PLC and saves them in the array 'dbw_read'.
+7. Changes the data values written to the PLC.
+
+[Figure: Video]
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_siemens_s7).
+
+Example 2014
+
+## 8. Try it: Build logic without an external PLC (Software PLC)
+
+**Features used:** Set-up › Software PLC
+
+You can make simple PLC logic inside the robot without connecting an external PLC. See how to set it up first, then check that the values and outputs change with the inputs.
+
+### 8.1 Set up the Software PLC
+
+- With this function, you can easily make a PLC in the UI even without an external PLC.
+- It is in Set-up > System > Software PLC.
+
+[Figure: Set-up menu (left) and the Software PLC tab on the System screen (right)]
+
+1. Register the state you want to use.
+- On (Always): Always works, whether or not a program is running.
+- On (Idle): Works when no program is running.
+- On (Non-Idle): Works while a program is running.
+
+[Figure: Screen for selecting a state from On (Always), On (Idle) and On (Non-Idle)]
+
+2. Put the logic you want in Input1, Operator and Input2.
+3. When Input1 and Input2 meet the Operator condition, the Output runs.
+
+[Figure: List of Input 1 (left) and list of Operator (right)]
+
+4. For example, when Digital input 0 becomes High (True), Digital output 0 becomes High, whether or not a program is running.
+
+[Figure: Settings that make DIGITAL_OUT_0 High when DIGITAL_IN_0 is High]
+
+### 8.2 Run and check
+
+This example changes the value of a user variable (MOD_USER) when a digital input comes in.
+
+[Figure: Video]
+
+[Figure: Video]
+
+### 8.3 Combine two inputs with a Dummy
+
+A Dummy is a signal that holds an intermediate result for a moment.
+
+[Figure: Settings that output DO 12 when Dummy 0 or Dummy 1 turns on]
+
+- DI 13 = High → Dummy 0
+- DI 14 = High → Dummy 1
+- Dummy 0 or Dummy 1 → DO 12
+
+When Dummy0 or Dummy1 becomes high, output 12 turns on.
+
+[Figure: Video]
+
+### 8.4 Send several outputs with a Dummy
+
+[Figure: Settings that turn on Dummy 0 with DI 15 to output DO 12 and DO 13 together]
+
+With Dummy 0, Digital_Out_12 and Digital_Out_13 become High when Digital_In_15 becomes High.
+
+In other words, with a Dummy you can get several output signals from one input signal.
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_sw_plc).
+
+Example 3012
+
+## 9. Try it: Communicate with an Allen-Bradley PLC (EtherNet/IP)
+
+Set up the PLC in Studio5000 and add the EDS file of the RB. Then read the robot state and send commands.
+
+**Features used:** Set-up › Interface › EtherNet/IP
+
+### 9.1 Connect Studio5000 (PC – PLC, USB connection)
+
+1. Communications → Who Active
+2. Select the port to use, then click Go online.
+
+[Figure: Connect Studio5000 (PC – PLC, USB connection) screen]
+
+3. Download → Download → Downloading (Online Mode)
+
+[Figure: Connect Studio5000 (PC – PLC, USB connection) screen]
+
+### 9.2 Set the PLC IP
+
+1. Ethernet → module properties
+2. Enter the IP address, then click Apply.
+
+[Figure: Set the PLC IP screen]
+
+### 9.3 Add the EDS (RB)
+
+1. Run the EDS Hardware Installation Tool → Click Add → Browse... (add the RainbowRobotics_EDS file)
+
+[Figure: Add the EDS (RB) screen]
+
+2. Next → Next → Next → Finish
+
+[Figure: Add the EDS (RB) screen]
+
+3. Ethernet → New Module
+4. Rainbow-Robotics click → Create
+
+[Figure: Add the EDS (RB) screen]
+
+5. IP Set → OK
+
+[Figure: Add the EDS (RB) screen]
+
+### 9.4 Check the Tags Data
+
+1. Logic → Monitor Tags
+2. Tag – Expand All "Data" Members
+
+[Figure: Tags Data screen]
+
+3. Monitor Tags
+
+[Figure: Tags Data screen]
+
+### 9.5 Set up the RB Ethernet IP
+
+1. Set up → Socket/Serial → Control-Box Address
+
+[Figure: Set up the RB Ethernet IP screen]
+
+2. Set up → Interface → EtherNet/IP, ProfiNet, OPC-UA → EtherNet/IP On
+
+[Figure: Set up the RB Ethernet IP screen]
+
+### 9.6 Run and check
+
+**Robot → PLC, I.Data** (2~3 : BOX_DIGITAL_OUT_0~15)
+
+[Figure: Video]
+
+**Robot → PLC, I.Data** (50 : STATE_IS_TP_CONNECTED, 51 : STATE_IS_PROGRAM_RUN)
+
+[Figure: Video]
+
+**PLC → Robot, O.Data** (1 : BOX_DIGITAL_OUT_MASK_0~15, 2 : BOX_DIGITAL_OUT_0~15)
+
+[Figure: Video]
+
+**PLC → Robot, O.Data** (40 : CTRL_START_PROG_ONCE, 41 : CTRL_START_PROG_REPEAT, 42 : CTRL_PAUSE_PROG, 43 : CTRL_STOP_PROG)
+
+[Figure: Video]
+
+CAUTION
+
+You must enter 100~109 in the values of Data 40~49.
+
+### 9.7 RB EDS Tags Map
+
+**I.Data**
+
+[Figure: RB EDS Tags Map screen]
+
+[Figure: RB EDS Tags Map screen]
+
+**O.Data**
+
+[Figure: RB EDS Tags Map screen]
+
+[Figure: RB EDS Tags Map screen]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_allen_bradley).
+
+Example 3013
+
+## 10. Try it: Communicate with a KEYENCE PLC (MC Protocol)
+
+Set up the PLC in KV STUDIO, then create a program that reads and writes the values of the DM area.
+
+**Features used:** Interface (Mitsubishi PLC (MC Protocol))
+
+### 10.1 Set up the KEYENCE PLC (KV STUDIO)
+
+1. Create a new project. (Create New Project)
+2. Create New Project → OK. Enter the project name and select the target device model.
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+3. setting → Yes
+4. Confirm unit setting information → Read unit setting(U)
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+5. Unit editor
+6. Leading DM No. set
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+7. IP address, MC protocol(Enable, Binary, port) set
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+8. Online edit mode
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+9. Online edit mode : Device default – Set, Set – Setup device – OK
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+10. Device value window set : Monitor/Simulator – Device value batch edit/read window, Add device – Batch insert
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+11. Device value window set : Batch insert Set(Select device : DM) – OK
+
+[Figure: Set up the KEYENCE PLC (KV STUDIO) screen]
+
+### 10.2 Set up the RB
+
+[Figure: Set up the RB screen]
+
+- Set up – Socket/Serial
+- Control box IP address : Set it to match the IP of the PLC
+
+### 10.3 Read DM values (Read)
+
+**DM Read Program**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+- Assign – Variable, Array
+- Interface – Function : Connection Configure
+- Interface – Function : Read Single variable (D305 -> var1)
+- Interface – Function : Read Array (D300 ~ D319 -> arr1)
+- Debug : var1, arr1
+
+**Interface – Function : Connection Configure**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+- Device Type : Mitsubishi PLC(MC Protocol)
+- Function : Connection Configure
+This function connects to the PLC server for MC Protocol communication.
+- Enter the IP address and port number of the PLC.
+- Protocol Type : MC3-E Binary
+
+**Interface – Function : Read Single variable**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+- Function : Read Single variable
+This function reads the data saved at a specific address of the PLC and saves it in a variable of the robot system.
+- RB Variable Name : var1
+- PLC D Address : D305
+- D305 → var1
+
+**Interface – Function : Read Array**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+- Function : Read Array
+This function reads the data saved at specific addresses of the PLC and saves it in an array variable of the robot system.
+- RB Array Name : arr1
+- PLC Start Address(DM) : D300, Length : 20
+- D300 ~ D319 → arr1
+
+**DM Read value**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Read screen]
+
+### 10.4 Write DM values (Write)
+
+**DM Write Program**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+- Assign – Variable : var1 = 317
+- Assign – Array : arr1 = {0,1,2,3,4,5,6,7,8,9}
+- Interface – Function : Connection Configure
+- Interface – Function : Write Single variable (var1 : 317 -> D317)
+- Interface – Function : Write Array (arr1 = {0,1,2,3,4,5,6,7,8,9} -> D300 ~ D309)
+
+**Interface – Function : Connection Configure**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+- Device Type : Mitsubishi PLC(MC Protocol)
+- Function : Connection Configure
+This function connects to the PLC server for MC Protocol communication.
+- Enter the IP address and port number of the PLC.
+- Protocol Type : MC3-E Binary
+
+**Interface – Function : Write Single variable**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+- Function : Write Single variable
+This function sends the number you want to a specific address of the PLC.
+- RB Trans. Value Name : var1
+- PLC D Address : D317
+- var1 → D317
+
+**Interface – Function : Write Array**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+- Function : Write Array
+This function sends the array of numbers you want to specific addresses of the PLC.
+- RB Array Name : arr1, Length : 10
+- PLC Start Address : D300
+- arr1 = {0,1,2,3,4,5,6,7,8,9} → D300 ~ D309
+
+**DM Read value**
+
+[Figure: KEYENCE PLC MC Protocol Test – DM Write screen]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_keyence_mc_protocol).

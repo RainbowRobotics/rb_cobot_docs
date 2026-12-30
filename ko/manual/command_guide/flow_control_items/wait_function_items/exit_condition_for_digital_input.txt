@@ -1,0 +1,15 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/exit_condition_for_digital_input
+
+# 입력조건이 참이면 기다림을 종료하는 기능(Exit Condition(for Digital Input))
+
+[그림]
+
+- 예) 디지털 입력 창의 디지털 입력 조건들이 참일 때 기다림을 멈추고 다음 명령어 수행.
+
+Time Out 기능은 조건문이 참이 될 수 없는 상황에서 참이 될 때까지 계속 기다리는 것을 방지 하기 위한 기능입니다.
+
+작성한 시간이 지나면 대기를 탈출합니다.
+
+논리 연산자 기능에서 And 조건과 Or 조건을 사용할 수 있습니다.
+
+(위의 그림 상황에서는 And 조건이므로, 디지털 입력 0번이 High 상태 이면서 디지털 입력 1번이 Low 상태 일 때 기다림을 멈추고 다음 명령어를 수행합니다.)

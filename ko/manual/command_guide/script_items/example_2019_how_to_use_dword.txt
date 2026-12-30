@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/script_items/example_2019_how_to_use_dword
+
+# 예제 2019. How to Use DWORD
+
+**사용 기능:** words_to_float(), float_to_word1() / float_to_word2(), DWORD_ADDR() / DWORD_USER()
+
+## 1. 세부 설명
+
+### 1.1 float_to_word / words_to_float (LS PLC XGT 예시)
+
+[그림: float_to_word / words_to_float (LS PLC XGT 예시) 화면]
+
+본 기능은 주로 외부 장비(주로 PLC)와 float 형태의 부동소수점을 주고 받을 때 사용합니다.
+
+일반적으로 PLC는 바이트 순서를 Big Endian으로 사용하고, RB는 Little Endian을 사용하기 때문에, 위의 Read 예시에서 변수 a와 b의 바이트 순서를 서로 맞바꿔야 합니다.
+
+**Read** : D0와 D1의 값을 a와 b에 대입하고, words_to_float(b,a) 스크립트를 통해 float 형태로 읽습니다.
+
+**Write** : -88888.88의 값을 가진 변수 c를 float_to_word1(c)와 float_to_word2(c) 스크립트를 통해 2개의 word로 나누어 D4와 D5에 각각 대입합니다.
+
+### 1.2 DWORD_ADDR / DWORD_USER (Modbus 전용)
+
+[그림: DWORD_ADDR / DWORD_USER (Modbus 전용) 화면]
+
+본 기능은 주로 외부 장비(주로 PLC)와 float 형태의 부동소수점을 Modbus로 주고 받을 때 사용합니다. (RB 시스템이 Modbus Server에서만 사용 가능합니다.)
+
+**Script** : DWORD_ADDR(128,-12345.43)
+
+DWORD_ADDR_128번 주소에 -12345.43를 대입합니다. (SD_MOD_ADDR_128~129가 사용됩니다.)
+
+**Script** : a = DWORD_USER(2)
+
+변수 a에 DWORD_USER(2)를 대입합니다. (USER_2는 ADDR_130과 같은 변수이며, SD_MOD_USER_2~3이 사용됩니다.)
+
+DWORD_ADDR / DWORD_USER 스크립트에서 ADDR과 USER는 SD_MOD_ADDR_128~255과 SD_MOD_USER_0~127 중 2개의 word가 사용됩니다.
+
+예) DWORD_ADDR_128은 자동으로 SD_MOD_USER_128~129가 사용됩니다.
+
+예제 2019
+
+## 2. 따라 하기: 소수점 있는 값 주고받기
+
+위의 두 가지 스크립트를 실행해, 외부 장비와 float 값을 주고받는 모습을 확인합니다.
+
+### 2.1 float_to_word / words_to_float
+
+[그림: 동작 영상]
+
+### 2.2 DWORD_ADDR / DWORD_USER
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/2000/how_to_use_dword)에서 볼 수 있습니다.

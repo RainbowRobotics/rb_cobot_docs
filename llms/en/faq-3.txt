@@ -1,0 +1,648 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error
+Installation angle, MT/PVL, MUL errors
+
+# Installation angle, MT/PVL, MUL errors
+
+An installation angle, MT/PVL, or NONI error appears while activating the robot.
+
+## A9: Installation angle
+
+- **A9** Please check the Robot mounting settings in the 'Cobot' setup menu.
+
+The installation angle setting may differ from the actual mounting.
+
+1. In Setup > Cobot, set "Rotate Mount" to match the actual mounting direction (floor, wall, ceiling, etc.) and save.
+
+[Figure: Installation angle in Setup > Cobot (No. 4)]
+
+2. Activate the robot again.
+
+[Figure: Activation (Control) button]
+
+3. If the angle is correct but the error keeps appearing on an [N (Non-E) generation](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation) robot made before November 2021, the battery inside the robot arm may be empty. Request service from your distributor with the serial number.
+
+Related manuals: [Cobot settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/cobot)
+
+## A10, A32~A37: Joint angle check required (MT/PVL)
+
+[See the description of each code]
+- **A10** The joint angles need to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A32** The angle of Joint 0 (Base) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A33** The angle of Joint 1 (Shoulder) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A34** The angle of Joint 2 (Elbow) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A35** The angle of Joint 3 (Wrist 1) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A36** The angle of Joint 4 (Wrist 2) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+- **A37** The angle of Joint 5 (Wrist 3) needs to be checked (MT/PVL error). Setting the joint reference point again must be done together with the technical support team.
+
+The joint reference point may need to be set again.
+
+This work changes the reference position of the robot, so it is done together with the technical support team. On N (Non-E) robots made before November 2021, the internal battery may be empty. Include the serial number, and tell us if there was a strong collision or the robot was not used for a long time. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+## A72~A77: Joint angle check (MUL)
+
+[See the description of each code]
+- **A72** Error occurred during the MUL inspection of joint 0.
+- **A73** Error occurred during the MUL inspection of joint 1.
+- **A74** Error occurred during the MUL inspection of joint 2.
+- **A75** Error occurred during the MUL inspection of joint 3.
+- **A76** Error occurred during the MUL inspection of joint 4.
+- **A77** Error occurred during the MUL inspection of joint 5.
+
+A joint may have turned a lot while the power was off.
+
+Tell us whether the robot was moved or reinstalled. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a9).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/noni-a11
+How to handle a NONI error (A11)
+
+# How to handle a NONI error (A11)
+
+This is what you can try first when a NONI error (A11) appears.
+
+## A11: Joint sensor signal (NONI)
+
+- **A11** Contact the manufacturer.
+
+The joint sensor (encoder) signal may be unstable.
+
+CAUTION
+
+The arm can drop suddenly when the brake is released. Always support the robot arm and tool while you do this. If there was a strong collision, do not use this method. Request service from your distributor instead.
+
+1. Check the number of the joint with the error. It is the number after NONI in the error or the logs (0 base, 1 shoulder, 2 elbow, 3 wrist 1, 4 wrist 2, 5 wrist 3). If you cannot find the number, [send the logs](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/error-code-log) and request service from your distributor.
+
+2. In the Emergency Move window, choose Method 1 for joints 0 to 2 and Method 2 for joints 3 to 5. To open it, see [How to use Emergency Move](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/emergency-move).
+
+[Figure: Choose the method for the joint you need to move.]
+
+3. While supporting the robot arm, press OK to release the brake.
+
+[Figure: The brake is released as soon as you press OK.]
+
+4. Move the joint slowly, by only 1 to 2 degrees.
+
+5. Press "Robot Arm Power Off".
+
+[Figure: When you finish, press Robot Arm Power Off.]
+
+6. Activate the robot again.
+
+[Figure: Activation (Control) button]
+
+Related manuals: [Emergency Move in detail](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a11).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/sss-a94
+Safety switch release error (A94)
+
+# Safety switch release error (A94)
+
+The message "Safety switch (SSS) release is not complete (A94)" appears and the robot arm does not activate.
+
+## A12, A90~A94: Safety input (EMS, PRS, HSS, SSS)
+
+[See the description of each code]
+- **A12** Please check DIN 16/17 (Protective Stop Switch) connection.
+- **M60** Control Box GP Switch Error Check Protective stop connector (Din 16/17).
+- **A90** Unable to activate robot-arm. EMS1 switch is not released yet.
+- **A91** Unable to activate robot-arm. EMS2 switch is not released yet.
+- **A92** Unable to activate robot-arm. PRS switch is not released yet.
+- **A93** Unable to activate robot-arm. HSS switch is not released yet.
+- **A94** Unable to activate robot-arm. SSS switch is not released yet.
+
+The signal at a safety terminal may be open.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off. If your equipment uses a safety device such as a door switch, do not replace it with a shorting bar.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Safety inputs such as SSS (Soft Safeguard Stop) are terminals for safety devices like door switches. If an input is not in its normal (closed) state, the robot arm cannot be activated. Check that the connected door switch or safety device is closed.
+
+[Figure: Example of a connected door switch]
+
+3. Check that a shorting bar is in place on each terminal without a safety device. The safety inputs are redundant, so both channels must be connected.
+
+[Figure: Safety terminals as shipped. The red lines are the shorting bars.]
+
+4. For A12, check the EMO and PRS terminals.
+
+[Figure: A12 error screen and the terminals to check]
+
+5. For A93, check the HSS and SSS terminals.
+
+[Figure: A93 error screen and the terminals to check]
+
+6. Turn on the power and activate the robot again.
+
+Related manuals: [Safety Input Configuration](https://rainbowrobotics.github.io/rb_cobot_docs/manual/installation/config_safety_input), [Functional Safety](https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/functional_safety)
+
+## A156~A161: Emergency stop or safety switch triggered during activation
+
+[See the description of each code]
+- **A156** During the robot arm activation process, the emergency switch was activated.
+- **A157** During the robot arm activation process, EMS1 switch was activated.
+- **A158** During the robot arm activation process, EMS2 switch was activated.
+- **A159** During the robot arm activation process, PRS switch was activated.
+- **A160** During the robot arm activation process, HSS switch was activated.
+- **A161** During the robot arm activation process, SSS switch was activated.
+
+The emergency stop or a safety switch may have been triggered during activation.
+
+CAUTION
+
+If your equipment uses a safety device such as a door switch, do not replace it with a shorting bar.
+
+1. Check that the emergency stop switch is released.
+
+[Figure: Turn the emergency stop switch clockwise to release it.]
+
+2. Check that safety devices such as door switches are closed and that no wiring is loose.
+
+3. Activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a94).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-touch
+Direct teaching error during activation (A14)
+
+# Direct teaching error during activation (A14)
+
+An A14 error appears in the RB UI.
+
+## A14: Direct teaching button during activation
+
+- **A14** Don't touch robot during initialization process Do not press direct-teaching button during initialization.
+
+The robot may have been touched during activation.
+
+1. Release the direct teaching button and do not touch the robot.
+
+2. Activate the robot again.
+
+[Figure: Activation (Control) button]
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a14).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/model-mismatch
+Robot model mismatch (A15, A154)
+
+# Robot model mismatch (A15, A154)
+
+An A15 or A154 error appears in the RB UI.
+
+## A15, A154: Robot model mismatch
+
+- **A15** Perform the robot arm activation process again. The connected robot arm and the robot model information set in the control box do not match. If the problem persists, contact the manufacturer.
+- **A154** The model unique numbers stored in the control box and the robot arm do not match.
+
+The model information of the robot arm and the control box may differ.
+
+This can happen after the robot arm or control box is replaced. Tell us the serial numbers of both products. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a15).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-range
+Joint angle out of range (A17, A20~A31)
+
+# Joint angle out of range (A17, A20~A31)
+
+An error says a joint angle is out of its allowed range.
+
+## A17, A20~A31: Joint angle out of range
+
+[See the description of each code]
+- **A17** Joint encoder angle is not in the boundary. Check the joint angle status.
+- **A20** Joint 0 (Base) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log.
+- **A21** Joint 1 (Shoulder) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log.
+- **A22** Joint 2 (Elbow) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log.
+- **A23** Joint 3 (Wrist 1) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log.
+- **A24** Joint 4 (Wrist 2) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log.
+- **A25** Joint 5 (Wrist 3) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log.
+- **A26** Joint 0 (Base) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log.
+- **A27** Joint 1 (Shoulder) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log.
+- **A28** Joint 2 (Elbow) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log.
+- **A29** Joint 3 (Wrist 1) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log.
+- **A30** Joint 4 (Wrist 2) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log.
+- **A31** Joint 5 (Wrist 3) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log.
+
+A joint may have turned past its allowed angle.
+
+CAUTION
+
+The arm can drop suddenly when the brake is released. Always support the robot arm and tool while you do this.
+
+1. Check the code description above to see which joint to turn and in which direction.
+
+2. In the Emergency Move window, choose the method for the joint you need to move. To open it, see [How to use Emergency Move](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/emergency-move).
+
+[Figure: Choose the method for the joint you need to move.]
+
+3. While supporting the robot arm, press OK to release the brake.
+
+[Figure: The brake is released as soon as you press OK.]
+
+4. Turn the joint slowly: in the negative (-) direction for A20 to A25, and in the positive (+) direction for A26 to A31.
+
+5. Press "Robot Arm Power Off", then activate the robot again.
+
+[Figure: When you finish, press Robot Arm Power Off.]
+
+Related manuals: [Emergency Move in detail](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a17).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/arm-comm
+Robot arm communication errors (A5, A130, etc.)
+
+# Robot arm communication errors (A5, A130, etc.)
+
+An error says the control box and the robot arm cannot communicate.
+
+## A5, A38~A43, A130, A134, A135: Robot arm communication
+
+[See the description of each code]
+- **A5** Motor Controller check fail. Please check the Robot Connection.
+- **A130** Check Cable-connection (between Robot and ControlBox) status.
+- **A134** Information reception of joint 0 1 2 was not performed normally. There is a problem with the bottom communication channel. Check the connection status of the main cable of the robot arm.
+- **A135** Information reception of joint 3 4 5 was not performed normally. There is a problem with the top communication channel. Check the connection status of the main cable of the robot arm.
+- **M64** Check Cable-connection (between Robot and ControlBox) status.
+- **M65** Robot Motor Controller connection check Fail.
+- **A38** Motor Controller check fail. Fail to check Joint 0 (Base) status. Please check the Robot Connection.
+- **A39** Motor Controller check fail. Fail to check Joint 1 (Shoulder) status. Please check the Robot Connection.
+- **A40** Motor Controller check fail. Fail to check Joint 2 (Elbow) status. Please check the Robot Connection.
+- **A41** Motor Controller check fail. Fail to check Joint 3 (Wrist 1) status. Please check the Robot Connection.
+- **A42** Motor Controller check fail. Fail to check Joint 4 (Wrist 2) status. Please check the Robot Connection.
+- **A43** Motor Controller check fail. Fail to check Joint 5 (Wrist 3) status. Please check the Robot Connection.
+
+The control box and the robot arm may not be able to communicate.
+
+CAUTION
+
+Plug and unplug cables and wiring only while the control box is off.
+
+1. [Turn off the control box](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down).
+
+2. Unplug the main cable at the control box side and plug it all the way back in. Also check that no pin is bent.
+
+[Figure: Control box side of the main cable. This connector has pins.]
+
+3. Replug the robot arm side in the same way.
+
+[Figure: Robot arm side of the main cable. This connector has holes.]
+
+4. If you changed the cable or use one from another robot, check that it is for the same [robot generation](https://rainbowrobotics.github.io/rb_cobot_docs/faq/compatibility_items/robot-generation). N and U are not compatible even though both have 10 pins.
+
+[Figure: Main cable connectors by generation. N and U have the same number of pins but different wiring.]
+
+5. Turn on the power and activate the robot again.
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a5).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/arm-sag
+Arm sags at power-off
+
+# Arm sags at power-off
+
+The robot arm (a joint) sags when the power is turned off. Go through the checks below in order.
+
+## Check 1. How the power was turned off
+
+Check how the power was turned off.
+
+Each joint has a mechanical brake that holds the axis when the power is cut.
+
+### If you turned off the control box directly or pressed the emergency stop
+
+The arm can move slightly before the brakes lock.
+
+1. Press the connection icon at the top right of the RB UI.
+
+[Figure: Press the connection icon at the top right.]
+
+2. Press Powerdown to turn off the robot arm power first. You will hear the brakes lock one after another.
+
+[Figure: Pressing Powerdown locks the joint brakes.]
+
+3. Press and hold the power button on the top of the control box for at least 3 seconds.
+
+[Figure: Press and hold the power button on the top of the control box for at least 3 seconds.]
+
+4. Turn off the power switch at the bottom of the control box.
+
+[Figure: Turn off the power switch at the bottom of the control box.]
+
+Related manuals: [Operating the Robot](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/start_user_guide_items/operating_the_robot), [Brake System](https://rainbowrobotics.github.io/rb_cobot_docs/manual/appendix/brake_system)
+
+### If you turned it off with a command from an external program
+
+The order in which the power is turned off may be the cause.
+
+1. Turn it off with Powerdown in the RB UI.
+2. If the arm does not sag when turned off from the UI, check the order in which the external program turns off the power.
+
+### If you turned off the robot arm power in the RB UI first
+
+Go to Check 2.
+
+## Check 2. Movement after the arm sags
+
+Look at whether the arm stays where it stopped after it sags.
+
+### If it moves a little and stops right away
+
+This may be the movement while the brakes are locking.
+
+1. You can keep using the robot if the positions do not shift.
+2. If the arm sags more and more, request service from your distributor.
+
+### If it drops a lot or keeps sliding
+
+The brakes may need to be inspected.
+
+Stop using the robot and keep people out from under the arm. Take a video from a safe distance that captures both the sagging and the sound. Tell us if taught positions have shifted, and include the serial numbers. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#arm-drop-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/vibration
+Vibration and strange noise
+
+# Vibration and strange noise
+
+The robot vibrates or makes a strange noise. Go through the checks below in order.
+
+## Check 1. Arm stretched far out
+
+Check whether it vibrates only when the arm is stretched far out.
+
+### If it vibrates only when stretched out
+
+This may be resonance, where vibration grows in long poses.
+
+1. Change to a pose with the arm less extended.
+
+2. Lower the speed and acceleration.
+
+3. Check that the weight of the tool and object is within the payload.
+
+[Figure: Payload by model. The farther the center of gravity, the less weight the robot can carry.]
+
+Related manuals: [Robot Arm Max Payload](https://rainbowrobotics.github.io/rb_cobot_docs/manual/product_introduction/robot_arm_max_payload)
+
+### If it also vibrates in other poses
+
+Go to Check 2.
+
+## Check 2. Control by an external program
+
+Check whether it vibrates only when controlled by an external program.
+
+### If it vibrates only under external control
+
+The interval or values of the commands sent from outside may be uneven.
+
+1. Run the same motion in the RB UI and compare.
+2. If it is fine in the UI, adjust the command interval and servo command settings of the external program.
+
+### If it also vibrates when moved from the RB UI
+
+Go to Check 3.
+
+## Check 3. Without the tool or jig
+
+Check whether there is still noise or vibration after you take off the tool or jig.
+
+### If it is fine without them
+
+The tool, jig, or a cable may be interfering or loose.
+
+1. Tighten the mounting bolts of the tool and jig again.
+2. Arrange the cables so that they do not catch on or pull the arm.
+
+### If nothing changes without them
+
+The inside of a joint may need to be inspected.
+
+Move the joints one at a time to find the one making the noise, and take a video with the sound. Tell us if there was a strong collision. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#vibration-noise-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/emergency-move
+How to use Emergency Move
+
+# How to use Emergency Move
+
+This is how to move the robot arm by hand when it cannot be activated.
+
+## Steps
+
+CAUTION
+
+The arm can drop suddenly when the brake is released. Always support the robot arm and tool while you do this.
+
+1. Press the connection icon at the top right of the RB UI to open the robot status window.
+
+[Figure: Connection icon at the top right]
+
+2. Check that the Network box is green, and press the icon at the top right of the window.
+
+[Figure: The icon marked with a red box at the top right of the robot status window]
+
+3. Choose the method for the joint you need to move. Method 1 is for the three lower joints, Method 2 for the three upper joints, and Method 3 for all joints.
+
+[Figure: Choose the method for the joint you need to move.]
+
+4. While supporting the robot arm, press OK to release the brake, and move the arm slowly by hand.
+
+[Figure: The brake is released as soon as you press OK.]
+
+5. When you finish, press "Robot Arm Power Off".
+
+[Figure: When you finish, press Robot Arm Power Off.]
+
+Related manuals: [Emergency Move in detail](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#joint-stuck).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/program
+Programs and Positions
+
+# Programs and Positions
+
+Select the item you want to check below.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-start
+Program does not run
+
+# Program does not run
+
+A program does not run. Go through the checks below in order.
+
+## Check 1. Parsing Error message
+
+Look at whether a "Parsing Error" message appears in the RB UI.
+
+### If the message appears
+
+There may be a problem in the program file or its syntax.
+
+1. Check that no sub-program file called by the program is missing.
+2. In commands that read a file, check that the file name is in double quotation marks.
+3. Check that no variable name starts with a number.
+4. If the file was made on another tablet, check that the UI versions are the same.
+
+### If the message does not appear
+
+Go to Check 2.
+
+## Check 2. LEDs on the robot arm
+
+Look at whether all three LEDs on the robot arm are lit or blinking.
+
+### If only two are lit
+
+The robot may be in simulation mode, so the real robot does not move.
+
+1. Make sure no one is near the robot.
+
+2. Press Real Robot at the top of the RB UI screen and confirm.
+
+[Figure: Switch between Simulation and Real Robot at the top of the screen.]
+
+3. Check that all three LEDs are lit.
+
+[Figure: Three LEDs on the robot arm]
+
+Related manuals: [Robot Arm LED Status](https://rainbowrobotics.github.io/rb_cobot_docs/manual/product_introduction/robot_arm_items/robot_arm_led_status)
+
+### If only one is lit, or none
+
+See [Robot arm does not activate (A codes)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/no-activation).
+
+### If all three are lit or blinking
+
+Go to Check 3.
+
+## Check 3. Speed bar
+
+Look at whether the speed bar at the bottom of the RB UI screen is at 0.
+
+### If it is at 0
+
+The robot does not move because the speed is 0.
+
+1. Raise the speed bar slowly.
+
+[Figure: Make screen. The speed bar is at the bottom right.]
+
+2. If it goes back to 0 when you lift your finger, turn off "Activate Safety Slider" in Setup > Interface.
+
+[Figure: Safety slider in Setup > Interface (No. 2)]
+
+Related manuals: [Interface settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface_items/general_setting)
+
+### If it is not at 0
+
+See [Program stops while running](https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-stop).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#program-not-running-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-stop
+Program stops while running
+
+# Program stops while running
+
+A program stops partway or runs only one line at a time.
+
+## Check first: how it stops
+
+See how the program stops and follow the matching steps.
+
+### If it runs one line at a time and stops
+
+Advanced program run mode may be on.
+
+1. In Setup > System, set Advanced program run mode to Off and save.
+
+[Figure: Advanced program run mode in Setup > System]
+
+2. Run the program again.
+
+Related manuals: [System settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/system_items/general)
+
+### If it goes to the home position first every time it runs
+
+Begin may be set to move to the home position.
+
+CAUTION
+
+After this change, the robot moves straight from its current position to the first point. First check that there is nothing to hit.
+
+1. Open Begin at the top of the program.
+
+[Figure: Begin window at the top of the program]
+
+2. Set the home position move function to "Disable" and press Set.
+
+### If it pauses briefly between points
+
+The robot may be slowing down at each move command.
+
+1. Use move commands of the same type one after another.
+2. Set a blend on the points.
+3. The robot stops between move commands of different types.
+
+### If it stops at irregular times
+
+The logs are needed to check signal waits and the communication state.
+
+Send the logs right after it stops, and prepare the program file as well. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+### If it does not start at all
+
+The program and the logs need to be checked together.
+
+Record a video of the RB UI screen when you press the run button. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#program-not-running-q4).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

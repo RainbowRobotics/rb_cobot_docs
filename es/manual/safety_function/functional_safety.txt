@@ -1,0 +1,49 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/functional_safety
+
+# Seguridad funcional
+
+El fabricante recomienda que el lugar de instalación cumpla las siguientes condiciones. Las funciones de seguridad de los robots colaborativos RB Series se utilizan para reducir los riesgos del sistema robótico determinados en la evaluación de riesgos.
+
+Los parámetros de las funciones de seguridad vienen configurados de fábrica, y el integrador del sistema puede modificar algunos de ellos según la evaluación de riesgos. Los parámetros de posición y velocidad toman como referencia la Base del robot.
+
+A continuación se indican las especificaciones de las funciones de seguridad de la RB Series.
+
+|  | Función de seguridad | PL & Category |
+| Funciones de parada de seguridad | SF.1 STO (Safe Torque Off) | PL d, Category 3 |
+| SF.2 SS1 (Safe Stop 1) | PL d, Category 3 |
+| SF.3 SS2 (Safe Stop 2) | PL d, Category 3 |
+| Funciones de supervisión de seguridad | SF.4 SOS (Safe Operating Stop) | PL d, Category 3 |
+| SF.5 SLP (Safely-Limited Position) | PL d, Category 3 |
+| SF.6 SLS (Safely-Limited Speed) | PL d, Category 3 |
+| SF.7 SLA (Safely-Limited Acceleration) | PL d, Category 3 |
+| SF.8 SLI (Safely-Limited Increment) | PL d, Category 3 |
+| SF.9 SLT (Safely-Limited Torque) | PL d, Category 3 |
+| SF.10 RPL (Robot Position Limit) | PL d, Category 3 |
+| SF.11 TSL (TCP Speed Limit) | PL d, Category 3 |
+| SF.12 CBPL (Control Box Power Limit) | PL d, Category 3 |
+| Parada de emergencia | SF.13 EMS1 (Emergency Stop1) | PL d, Category 3 |
+| SF.14 EMS2 (Emergency Stop2) | PL d, Category 3 |
+| Parada de protección | SF.15 PRS (Protective Stop) | PL d, Category 3 |
+| SF.16 HSS (Hard Safeguard Stop) | PL d, Category 3 |
+| SF.17 SSS (Soft Safeguard Stop) | PL d, Category 3 |
+
+- **STO(Safe Torque Off)**: esta función evita que se suministre al motor la energía que genera fuerza. No se suministra al motor ninguna energía que pueda provocar su rotación. Esta subfunción de seguridad corresponde a una parada no controlada según la categoría de parada 0 de la norma IEC 60204-1.
+- **SS1(Safe Stop 1)**: esta función se define de una de las siguientes formas.
+
+a) SS1-d (parada segura 1 con control de deceleración): inicia y controla la deceleración del motor dentro de los límites seleccionados para detenerlo, y ejecuta la función STO cuando la velocidad del motor es inferior al límite especificado; o b) SS1-r (parada segura 1 con supervisión de rampa): inicia y supervisa la deceleración del motor dentro de los límites seleccionados para detenerlo, y ejecuta la función STO cuando la velocidad del motor es inferior al límite especificado; o
+c) SS1-t (parada segura 1 con control de tiempo): inicia la deceleración del motor y ejecuta la función STO tras un retardo específico de la aplicación. Esta subfunción de seguridad corresponde a una parada controlada según la categoría de parada 1 de la norma IEC 60204-1. Nuestro sistema utiliza SS1-t.
+- **SS2(Safe Stop 2)**: esta función se define de una de las siguientes formas. a) SS2-d (parada segura 2 con control de deceleración): inicia y controla la deceleración del motor dentro de los límites seleccionados para detenerlo, y ejecuta la función de parada operativa segura cuando la velocidad del motor es inferior al límite especificado. b) SS2-r (parada segura 2 con supervisión de rampa): inicia y supervisa la deceleración del motor dentro de los límites seleccionados para detenerlo, y ejecuta la función de parada operativa segura cuando la velocidad del motor es inferior al límite especificado. c) SS2-t (parada segura 2 con control de tiempo): inicia la deceleración del motor y ejecuta la función de parada operativa segura tras un retardo específico de la aplicación. La subfunción de seguridad SS2 corresponde a una parada controlada según la categoría de parada 2 de la norma IEC 60204-1. Nuestro sistema utiliza SS2-t.
+- **SOS(Safe Operating Stop)**: esta función evita que el motor se desvíe de la posición de parada más de una cantidad definida. El PDS (SR) suministra energía al motor para que pueda resistir las fuerzas externas. Esta descripción de la función de parada operativa se basa en una implementación mediante PDS (SR), sin frenos externos (p. ej., mecánicos).
+- **SLP(Safely-Limited Position)**: esta función evita que el shaft del motor (o la parte móvil, si se utiliza un motor lineal) supere el límite de posición especificado.
+- **SLS(Safely-Limited Speed)**: esta función evita que el motor supere el límite de velocidad especificado.
+- **SLA(Safely-Limited Acceleration)**: esta función evita que el motor supere el límite de aceleración o deceleración especificado.
+- **SLI(Safely-Limited Increment)**: esta función evita que el eje del motor supere el límite de incremento de posición especificado en el tiempo especificado.
+- **SLT(Safely-Limited Torque)**: esta función evita que el motor supere el límite de par especificado (o de fuerza, si se utiliza un motor lineal).
+- **RPL(Robot Position Limit)**: esta función evita que el TCP (punto central de la herramienta) o la estructura del brazo robótico salgan de la región del espacio especificada.
+- **TSL(TCP Speed Limit)**: esta función evita que la velocidad del TCP del brazo robótico supere la velocidad especificada.
+- **CBPL(Control Box Power Limit)**: esta función evita que el consumo de energía de la caja de control supere el límite especificado.
+- **EMS1(Emergency Stop1)**: esta función activa el modo de parada cuando se acciona el interruptor de parada de emergencia de la consola de enseñanza. El modo de parada es SF.2.
+- **EMS2(Emergency Stop2)**: esta función activa el modo de parada cuando se activan los puertos de E/S especiales de la caja de control. Estos puertos permiten al usuario conectar sus propios interruptores. El modo de parada es SF.2.
+- **PRS(Protective Stop)**: esta función activa el modo de parada cuando se activan los puertos de E/S especiales de la caja de control. Estos puertos permiten al usuario conectar sus propios dispositivos de protección. El modo de parada es SF.2.
+- **HSS(Hard Safeguard Stop)**: esta función activa el modo de parada cuando se activan los puertos de E/S especiales de la caja de control. Estos puertos permiten al usuario conectar sus propios dispositivos de protección. El modo de parada es SF.1.
+- **SSS(Soft Safeguard Stop)**: esta función activa el modo de parada cuando se activan los puertos de E/S especiales de la caja de control. Estos puertos permiten al usuario conectar sus propios dispositivos de protección. El modo de parada es SF.3.

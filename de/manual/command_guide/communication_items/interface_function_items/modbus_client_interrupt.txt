@@ -1,0 +1,39 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/communication_items/interface_function_items/modbus_client_interrupt
+
+# Modbus Client(Interrupt)
+
+## 1. Connection Configure (Verbindung einrichten)
+
+[Abbildung]
+
+Diese Funktion verbindet das RB-System als Client in der Modbus-Kommunikation. Geben Sie Socketnummer, IP-Adresse und Port ein.
+
+Außerdem können Sie festlegen, ob bei einem Verbindungs- oder Kommunikationsfehler ein Alarm-Popup angezeigt oder der Fehler ignoriert wird, und das Zeitlimit für die Kommunikation einstellen.
+
+## 2. Write Single variable (einzelne Variable schreiben)
+
+[Abbildung]
+
+Diese Funktion schreibt über Modbus-Kommunikation Daten vom Typ Word in eine Adresse. Geben Sie als Übertragungswert eine Zahl oder einen Variablennamen ein.
+
+## 3. Read Single variable (einzelne Variable lesen)
+
+[Abbildung]
+
+Diese Funktion liest über Modbus-Kommunikation einen Wert vom Typ Word aus einer Adresse. Der gelesene Wert wird in der zugewiesenen Variablen gespeichert.
+
+## 4. Write Array (Array schreiben)
+
+[Abbildung]
+
+Diese Funktion schreibt über Modbus-Kommunikation Word-Daten ab der Startadresse in die angegebene Anzahl von Adressen.
+
+Unter „Array Name“ muss dabei ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.
+
+## 5. Read Array (Array lesen)
+
+[Abbildung]
+
+Diese Funktion liest über Modbus-Kommunikation Daten ab der Startadresse aus der angegebenen Anzahl von Adressen.
+
+Unter „Array Name“ muss dabei ein zuvor deklariertes Array eingetragen werden. Die Länge darf die maximale Arraylänge von 20 nicht überschreiten.

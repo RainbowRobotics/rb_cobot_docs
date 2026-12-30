@@ -1,0 +1,101 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/header_time_joint_and_tcp
+
+# 헤더·시간·관절·TCP
+
+## 11.2.1 char header[4]
+
+이 데이터 구조의 헤더
+
+```C++
+header[0] = 0x24
+header[1] = size & 0xFF
+header[2] = (size >> 8) & 0xFF
+header[3] = 0x03; // Type of this data
+```
+
+## 11.2.2 float time
+
+기본 타이머 (단위: 초)
+
+## 11.2.3 float jnt_ref[6]
+
+각 관절의 기준 각도 (단위: 도)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.4 float jnt_ang[6]
+
+각 관절의 실측 엔코더 각도 (단위: 도)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.5 float jnt_cur[6]
+
+각 관절의 실측 전류 (단위: 암페어)
+
+> 0 = Base
+
+> 1 = Shoulder
+
+> 2 = Elbow
+
+> 3 = Wrist 1
+
+> 4 = Wrist 2
+
+> 5 = Wrist 3
+
+## 11.2.6 float tcp_ref[6]
+
+기준 관절 각도 기반의 TCP 자세 정보 (단위: mm 및 도)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+## 11.2.7 float tcp_pos[6]
+
+엔코더 관절 각도 기반의 TCP 자세 정보 (단위: mm 및 도)
+
+> 0 = X
+
+> 1 = Y
+
+> 2 = Z
+
+> 3 = Rx
+
+> 4 = Ry
+
+> 5 = Rz
+
+>
+> - 현재 기준값을 기반으로 덮어쓰는 방식으로 전송되고 있습니다.

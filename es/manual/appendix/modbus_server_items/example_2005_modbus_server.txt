@@ -1,0 +1,120 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server_items/example_2005_modbus_server
+
+# Ejemplo 2005. Modbus Server
+
+**Función utilizada:** Kimons-M (Modbus Client simulation)
+
+MODBUS TCP/IP es una variante de MODBUS, una familia de protocolos industriales sencilla e independiente del proveedor, destinada a la supervisión y el control de equipos de automatización.
+
+El sistema RB admite tanto el modo servidor Modbus (=slave mode) como el modo cliente (=master mode).
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+**Este documento trata el caso en que el sistema RB funciona como servidor Modbus.** Corresponde al recuadro de línea discontinua de la figura anterior.
+
+## 1. Descripción detallada
+
+### 1.1 Códigos de función y de error del servidor
+
+El servidor Modbus de RB está siempre activo mientras el sistema funciona y utiliza el puerto estándar de Modbus, el 502. Admite la conexión de varios clientes y ejecuta los siguientes comandos.
+
+|  | Function Code | Function Name |
+|---|---|---|
+| Bit
+Address | 2 | Read Discrete Inputs |
+|  | 1 | Read Coils |
+|  | 5 | Write Single Coil |
+|  | 15 | Write Multiple Coils |
+| 16-bit (Word)
+Address | 4 | Read Input Registers |
+|  | 3 | Read Multiple Holding Registers |
+|  | 6 | Write Single Holding Register |
+|  | 16 | Write Multiple Holding Registers |
+
+Si se accede a una dirección incorrecta, si el rango de valores no es correcto o si se envía un comando no válido, se devuelve uno de los siguientes mensajes de error.
+
+| Exception Code | Exception Name |
+|---|---|
+| 1 | Illegal Function |
+| 2 | Illegal Data Address |
+| 3 | Illegal Value |
+
+### 1.2 Mapa de direcciones
+
+El mapa de direcciones del modo servidor Modbus de RB se encuentra en el [apéndice I](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/appendix/modbus_server) del manual del producto.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+El usuario puede leer o escribir datos del sistema RB con los códigos de función Modbus adecuados.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+Ejemplo 2005
+
+## 2. Paso a paso: leer y escribir datos con un simulador
+
+Utilizaremos en la práctica los códigos de función y las direcciones descritos anteriormente. En este ejemplo se utiliza un simulador de cliente Modbus llamado Kimons-M. Tras conectar el PC a la caja de control, se leen y escriben datos de bit y de palabra.
+
+### 2.1 Conexión a la caja de control
+
+Para conectarse al servidor Modbus de RB, introduzca la dirección IP de la caja de control del robot.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+### 2.2 Funciones de escritura y lectura
+
+Con la función ‘write’ del programa de ejemplo, el usuario puede escribir datos por bits o por palabras.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+Con la función ‘Read definition’ del programa de ejemplo, el usuario puede leer datos por bits o por palabras.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+### 2.3 Lectura del estado de las salidas digitales
+
+Por ejemplo, para leer las salidas digitales de la caja de control (datos de bit), configure la dirección adecuada como se muestra a continuación.
+
+Ex) La dirección de ‘salida digital 0’ es 16.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+[Figura: Vídeo del movimiento]
+
+Como se ve en el vídeo anterior, el programa cliente puede leer el estado de las salidas digitales de la caja de control.
+
+### 2.4 Cambio de las salidas digitales
+
+Otro ejemplo: para cambiar las salidas digitales de la caja de control, puede utilizarse la función write del cliente, como se muestra a continuación.
+
+Ex) La dirección de ‘salida digital 0’ es 16.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+[Figura: Vídeo del movimiento]
+
+Como se ve en el vídeo anterior, el estado de las salidas digitales de la caja de control cambia según lo que envía el cliente Modbus.
+
+### 2.5 Lectura de la posición del TCP
+
+Otro ejemplo: para leer la posición del TCP, que son datos de palabra, utilice la siguiente configuración.
+
+La dirección de ‘valor X del TCP’ es 330.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+[Figura: Vídeo del movimiento]
+
+Como se ve en el vídeo anterior, el programa cliente puede leer los valores de postura del TCP (datos de palabra).
+
+### 2.6 Escritura en el área de variables del usuario
+
+En el siguiente ejemplo se escriben datos de palabra en el área de variables del usuario (128~255) del mapa de direcciones Modbus.
+
+[Figura: Ejemplo 2005. Modbus Server]
+
+[Figura: Vídeo del movimiento]
+
+El usuario puede utilizar esta área para escribir en el sistema robótico los datos de palabra que desee; estos datos pueden utilizarse para diversos fines en el programa del robot.
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_server).

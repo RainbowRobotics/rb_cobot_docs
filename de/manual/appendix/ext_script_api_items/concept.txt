@@ -1,0 +1,17 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api_items/concept
+
+# Konzept
+
+Die kollaborativen Roboter der RB-Serie können in unterschiedlichen Umgebungen und für verschiedene Zwecke eingesetzt werden. Sie lassen sich mit weiteren Robotern der RB-Serie oder mit anderen Systemen verbinden.
+
+In Verbindung mit einem Bildverarbeitungssystem können Bewegungskoordinaten in Echtzeit geändert werden. Ebenso lässt sich der Roboter in ein bestehendes System des Benutzers einbinden.
+
+Der Roboter kann mit dem Teach-Pendant (Tablet-UI) gesteuert werden. Zusätzlich gibt es eine Möglichkeit, ihn von einer beliebigen externen Steuerung aus zu steuern.
+
+Die RB-Serie empfängt grundsätzlich Skriptbefehle und führt sie aus.
+
+Üblicherweise wird eine Bewegung mit dem Teach-Pendant (Tablet-UI) erstellt und das Skript der Datei der Reihe nach ausgeführt. Das in diesem Dokument beschriebene Verfahren ist eine Alternative, bei der Befehlsskripte von einem anderen externen Gerät empfangen werden, um einen Roboter der RB-Serie zu steuern.
+
+Die im Teach-Pendant/Tablet-UI bereitgestellte Steuersyntax kann der Benutzer direkt auf dem externen Steuergerät umsetzen. Roboterbewegungs- und E/A-Steuerbefehle werden entsprechend dem Anwendungsfall gesendet.
+
+Im Folgenden wird anhand eines Beispiels beschrieben, wie ein Roboter nach diesem Konzept betrieben wird.

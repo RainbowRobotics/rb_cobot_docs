@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/flow_control_items/break_function
+
+# Funktion Break
+
+[Abbildung]
+
+Diese Funktion beendet Repeat zwangsweise (break) oder springt an den Anfang von Repeat (continue).
+
+Auch wenn die Repeat-Bedingung weitere Wiederholungen vorsieht, kann Repeat mit Break verlassen werden.
+
+Continue wird innerhalb von Repeat verwendet und springt an den Anfang von Repeat, ohne die folgenden Befehle auszuführen.
+
+Neben Break gibt es weitere Funktionen zur Ablaufsteuerung: Continue springt an den Anfang der Schleife, Program Logic Jump To springt an eine mit Program Logic Jump Here markierte Stelle und Program Logic Jump to Folder springt zu einem Ordner im Programm.
+
+Break kann nur als Unterelement von Repeat verwendet werden und wirkt sich nicht auf andere Teile des Programms aus.
+
+[Abbildung]
+
+[Abbildung]
+
+Break und Continue in Repeat verhalten sich wie in der obigen Abbildung gezeigt.
+
+- Beispiel für Break
+
+Im folgenden Beispiel gibt es eine Endlosschleife. Break wird abhängig von einer If-Bedingung ausgeführt.
+
+Solange die Bedingung nicht erfüllt ist, läuft die Schleife endlos weiter. Sobald sie erfüllt ist, wird die Schleife verlassen und der nächste Befehl ausgeführt.
+
+[Abbildung]
+
+- Beispiel für Continue
+
+Im folgenden Beispiel gibt es eine Endlosschleife. Continue wird abhängig von einer If-Bedingung ausgeführt.
+
+Solange die Bedingung nicht erfüllt ist, wird der gesamte Inhalt der Schleife wiederholt. Sobald sie erfüllt ist, werden die Anweisungen unterhalb von Continue übersprungen und das Programm springt wieder nach oben.
+
+[Abbildung]
+
+- Beispiel für Program Logic Jump To und Here
+
+Im folgenden Beispiel gibt es eine Endlosschleife. Program Logic Jump To wird abhängig von einer If-Bedingung ausgeführt.
+
+Solange die Bedingung nicht erfüllt ist, wird der gesamte Inhalt der Schleife wiederholt. Sobald sie erfüllt ist, werden die Anweisungen unterhalb von Program Logic Jump To übersprungen und die Befehle nach Program Logic Jump Here ausgeführt.
+
+[Abbildung]
+
+- Beispiel für Program Logic Jump To Folder
+
+Im folgenden Beispiel gibt es eine Endlosschleife. Program Logic Jump To Folder wird abhängig von einer If-Bedingung ausgeführt.
+
+Solange die Bedingung nicht erfüllt ist, wird der gesamte Inhalt der Schleife wiederholt. Sobald sie erfüllt ist, werden die Anweisungen unterhalb von Program Logic Jump To Folder übersprungen und die Befehle im Ordner ausgeführt.
+
+[Abbildung]

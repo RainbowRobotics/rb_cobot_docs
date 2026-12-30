@@ -1,0 +1,50 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/joint-range
+
+# Ángulo de articulación fuera de rango (A17, A20~A31)
+
+Aparece un error que indica que el ángulo de una articulación está fuera del rango admisible.
+
+## A17, A20~A31: ángulo de articulación fuera del rango admisible
+
+[Ver la descripción de cada código]
+- **A17** El ángulo actual del encoder de una articulación está fuera del rango utilizable. Compruebe el estado de los ángulos de las articulaciones.
+- **A20** El ángulo actual del encoder de la articulación 0 (base) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A21** El ángulo actual del encoder de la articulación 1 (hombro) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A22** El ángulo actual del encoder de la articulación 2 (codo) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A23** El ángulo actual del encoder de la articulación 3 (muñeca 1) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A24** El ángulo actual del encoder de la articulación 4 (muñeca 2) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A25** El ángulo actual del encoder de la articulación 5 (muñeca 3) está fuera del rango utilizable. El valor del ángulo es mayor que el límite positivo (+). Libere el freno de la articulación y gírela en sentido negativo (-). El ángulo actual de la articulación puede consultarse en el registro.
+- **A26** El ángulo actual del encoder de la articulación 0 (base) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A27** El ángulo actual del encoder de la articulación 1 (hombro) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A28** El ángulo actual del encoder de la articulación 2 (codo) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A29** El ángulo actual del encoder de la articulación 3 (muñeca 1) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A30** El ángulo actual del encoder de la articulación 4 (muñeca 2) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+- **A31** El ángulo actual del encoder de la articulación 5 (muñeca 3) está fuera del rango utilizable. El valor del ángulo es menor que el límite negativo (-). Libere el freno de la articulación y gírela en sentido positivo (+). El ángulo actual de la articulación puede consultarse en el registro.
+
+Es posible que la articulación haya girado más allá del ángulo admisible.
+
+PRECAUCIÓN
+
+Al liberar los frenos, el brazo puede descender de repente. Sujete siempre el brazo robótico y la herramienta durante la operación.
+
+1. Compruebe en la descripción del código qué articulación debe girar y en qué sentido.
+
+2. En la ventana de movimiento de emergencia, elija el método adecuado para la articulación que va a mover. Para abrirla, consulte [Cómo realizar el movimiento de emergencia](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/operation_items/emergency-move).
+
+[Figura: Elija el método adecuado para la articulación que va a mover.]
+
+3. Sujetando el brazo robótico, pulse el botón de confirmación para liberar los frenos.
+
+[Figura: Al pulsar el botón de confirmación, los frenos se liberan de inmediato.]
+
+4. Gire despacio la articulación correspondiente. A20~A25: sentido negativo (-); A26~A31: sentido positivo (+).
+
+5. Pulse "Robot Arm Power Off" y active de nuevo el robot.
+
+[Figura: Al terminar, pulse Robot Arm Power Off.]
+
+Manuales relacionados: [Movimiento de emergencia en detalle](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Para comprobarlo eligiendo las respuestas una a una, utilice [Buscar por síntoma](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/troubleshooting#code-a17).
+
+Si esta página no resuelve el problema, consulte [Qué preparar antes de contactar](https://rainbowrobotics.github.io/rb_cobot_docs/es/faq/support_items/before-contact) y póngase en contacto con el distribuidor donde adquirió el producto.

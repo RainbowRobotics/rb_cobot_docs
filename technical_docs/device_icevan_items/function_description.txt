@@ -1,0 +1,131 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/device_icevan_items/function_description
+
+# Function Description
+
+## 1. icevan_update_start(#)
+
+- icevan_update_start(#)
+
+Start requesting status/setting information from the ice machine
+
+Input :
+
+> 1: Data request Start
+
+> 0: Data request End
+
+Example :
+
+  ```
+  icevan_update_start(1)
+  ```
+
+## 2. icevan_set_mode(#, #)
+
+- icevan_set_mode(#, #)
+
+Select the operation mode of the ice machine (Ref. Icevan Manual Chap.1)
+
+Input :
+
+> First value:
+
+> 1: Communication Mode (via RS232)
+
+> 0: Normal Mode
+
+> Second value:
+
+> 1: Ignore cup-depart (Ice will be out even if the cup is departed)
+
+> 0: Stop the ice-out when the cup is departed
+
+Example :
+
+  ```
+  icevan_set_mode(1, 1) # Set the operation mode of the ice machine to communication mode
+  ```
+
+## 3. icevan_set_timeout(#)
+
+- icevan_set_timeout(#)
+
+Ice dispensing timeout setting (timeout when ice is not removed) (Ref. Icevan Manual Chap.6)
+
+Input :
+
+> Time (Unit: second)
+
+Example :
+
+  ```
+  icevan_set_timeout(600)
+  ```
+
+## 4. icevan_set_airtemp(#, #)
+
+- icevan_set_airtemp(#, #)
+
+Set for the ambient temperature limit (lower/upper settings) (Ref. Icevan Manual Chap.8)
+
+Input :
+
+> First value : Lower temperature setting : (0~10)
+
+> Second value : Upper temperature setting : (40~70)
+
+Example :
+
+  ```
+  icevan_set_airtemp(5, 65)
+  ```
+
+## 5. icevan_out(#, #)
+
+- icevan_out(#, #)
+
+Most core function. Ice/Water output function (Ref. Icevan Manual Chap.2)
+
+Input :
+
+> First value : Time for ice-out (Unit: second)
+
+> Second value : Time for water-out (Unit: second)
+
+Example :
+
+  ```
+  icevan_out(5.7, 0) # Make Ice during 5.7 second and water during 0 second
+  ```
+
+## 6. icevan_reset()
+
+- icevan_reset()
+
+Reset machine (Ref. Icevan Manual Chap.7)
+
+Input :
+
+> None
+
+Example :
+
+  ```
+  icevan_reset()
+  ```
+
+## 7. icevan_clear()
+
+- icevan_clear()
+
+Clear all information (As explained by Ice Van manual, this function exists but doesn't work.)
+
+Input :
+
+> None
+
+Example :
+
+  ```
+  icevan_clear()
+  ```

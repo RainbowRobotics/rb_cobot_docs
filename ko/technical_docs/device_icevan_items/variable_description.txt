@@ -1,0 +1,37 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/device_icevan_items/variable_description
+
+# 변수 설명
+
+[경고]
+- 아래 표에서 노란색 영역의 정보는 Icevan (제빙기)가 전송하는 정보입니다.
+- 노란색 영역 변수에 저장된 값들은 제빙기가 통신을 통해 레인보우로 전송하는 정보를 변수에 담아두는 것이며, 레인보우 시스템에서는 별도의 조작을 하지 않는 변수들 입니다.
+:::
+
+| 변수 명 | 설명 | Icevan 매뉴얼 참조 |
+| ICE_INFO_CONNECTED | 제빙기와 통신 중인지 여부 |  |
+| ICE_INFO_REQUESTING | *RB 개발자용 |  |
+| ICE_INFO_USING | *RB 개발자용 |  |
+| ICE_INFO_VECSIZE | *RB 개발자용 |  |
+| ICE_INFO_MODE_COMM | 1:통신모드 / 0:일반모드 | 1장 |
+| ICE_INFO_MODE_CUP | 1:컵 이탈 무시 / 0:컵 이탈시 출빙 중지 | 1장 |
+| ICE_INFO_TIME_ICE | 마지막 출빙 시간 |  |
+| ICE_INFO_TIME_WATER | 마지막 출수 시간 |  |
+| ICE_INFO_AMBI_LOW | 주변온도 설정 값 하단 | 4장 |
+| ICE_INFO_AMBI_HIGH | 주변온도 설정 값 상단 | 4장 |
+| ICE_INFO_TEMP_AMBI | 온도 정보 : 주변 | 5장 |
+| ICE_INFO_TEMP_EVAPO | 온도 정보 : Evaporator | 5-1장 |
+| ICE_INFO_TEMP_CONDEN | 온도 정보 : Condensor | 5-1 장 |
+| ICE_STATE_LAST_ICE_NO | 직전출빙에서 얼음 미감지된 경우 | 무시하라 되어 있음 |
+| ICE_STATE_LAST_ICE_YES | 직전출빙에서 얼음 감지된 경우 | 무시하라 되어 있음 |
+| ICE_STATE_COMP_WORK | 콤프레서 작동 여부 (작동 중이면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_MOTOR_WORK | 기어모터 작동 여부 (작동 중이면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_OUT_SOL | 출빙 SOL 감지 (감지되면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_CUP_LEVEL | 컵 레버 감지 (감지되면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_COMM_MODE | 통신 모드 면 1 | 페이지 3 위쪽 표 |
+| ICE_STATE_FULL_ICE | 얼음이 만빙 (가득이면 1) | 페이지 3 위쪽 표 |
+| ICE_STATE_ERR_1 | *RB 개발자용 |  |
+| ICE_STATE_ERR_2 | *RB 개발자용 |  |
+| ICE_STATE_ERR_3 | *RB 개발자용 |  |
+| ICE_STATE_ERR_4 | *RB 개발자용 |  |
+| ICE_STATE_ERR_CODE | 에러코드 (0 이 정상) | 페이지 3 아래 표 |
+| ICE_STATE_RD | "1" 출빙명령대기 / "0" 출빙완료 or 타임아웃 | 페이지 3 중간 표 |

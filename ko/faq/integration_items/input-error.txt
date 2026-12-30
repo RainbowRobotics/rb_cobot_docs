@@ -1,0 +1,25 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/input-error
+
+# 외부 제어 입력 에러 (M350~M355)
+
+외부 프로그램으로 제어하는 중에 관절 보호 에러인 Input Error(M350~M355)가 뜨는 증상입니다.
+
+## 조치 방법
+
+외부 프로그램에서 보낸 명령 값이 급격하게 변했을 수 있습니다.
+
+1. Servo J, L, T로 보낸 값이 직전 값과 크게 차이 나지 않는지 확인합니다.
+
+2. 명령을 보내는 주기가 일정한지 확인합니다.
+
+3. 컨트롤 박스를 끄고 LAN 케이블을 양쪽 모두 다시 꽂습니다.
+
+[그림: 공유기의 LAN 포트와 컨트롤 박스의 LAN 포트를 직접 연결합니다.]
+
+4. 속도를 낮춘 상태로 다시 실행해 확인합니다.
+
+관련 매뉴얼: [Servo 명령](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/ui_script_items/movement_functions_items/servo_speed_and_jog)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#stops-running-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

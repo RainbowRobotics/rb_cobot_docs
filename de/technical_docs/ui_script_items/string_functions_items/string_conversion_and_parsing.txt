@@ -1,0 +1,122 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/string_functions_items/string_conversion_and_parsing
+
+# String-Umwandlung und Parsen
+
+## 12.3.7 v = to_num(s)
+
+Wandelt Zahlen in Form einer Zeichenkette in reelle Zahlen um
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String.
+
+s: String-Variable oder konstanter String
+
+- Rückgabewert:
+
+v: gibt eine einzelne Zahl zurück
+
+Beispiel:
+
+```
+str my_string = “123.45”
+var my_result = to_num(my_string)   # my_result= 123.45
+```
+
+## 12.3.8 s = to_str (v), s = to_str (a), s = to_str (P), s = to_str (J)
+
+## 12.3.9 s = to_str_raw (v), s = to_str_raw (a), s = to_str_raw (P), s = to_str_raw (J)
+
+Wandelt die Typen Variable/Point/Joint in einen String um
+
+- Eingabe:
+
+Einzelner Variablentyp, Array-Typ, Point-Typ oder Joint-Typ
+
+v/a/P/J: Variablentyp, Array-Typ, Zahl, Point-Typ oder Joint-Typ
+
+- Rückgabewert:
+
+s: Rückgabe-String
+
+Beispiel:
+
+```
+var my_value = 123.45
+str my_result = to_str(my_value)        # my_result= “123.45”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str(my_point)        # my_result=“{100,200,300,90,0,0}”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str(my_joint)        # my_result= “{90,0,0,90,0,0}”
+
+point my_point = {100,200,300,90,0,0}
+str my_result = to_str_raw(my_point)    # my_result=“100,200,300,90,0,0”
+
+joint my_joint = {90,0,0,90,0,0}
+str my_result = to_str_raw(my_joint)    # my_result= “90,0,0,90,0,0”
+```
+
+## 12.3.10 s = to_str_int(v)
+
+Wandelt eine einzelne Zahl in einen String mit Ganzzahl um.
+
+- Eingabe:
+
+Einzelne String-Variable oder konstanter String.
+
+s: String-Variable oder konstanter String
+
+- Rückgabewert:
+
+s: Rückgabe-String
+
+Beispiel:
+
+```
+var my_value = 123.45
+str my_result = to_str_int(my_value)    # my_result= “123”
+```
+
+## 12.3.11 a = str_parse(s, s, s, s)
+
+Parst einen String mit Header und Tail und speichert ihn als Zahlen-Array.
+
+- Eingabe:
+
+s: Quell-String. String-Variable oder konstanter String
+
+s: Header-String. String-Variable oder konstanter String
+
+s: Tail-String. String-Variable oder konstanter String
+
+s: Trennzeichen-String. String-Variable oder konstanter String
+
+- Rückgabewert:
+
+a: Rückgabe als Array
+
+Beispiel:
+
+```
+str my_source_str = “S43,22,31,44,-5”
+var my_result = str_parse(my_source_str, “S”, “”, “,”)
+# my_result[0] = 5 // Anzahl der Elemente
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44, my_result[5] = -5
+
+str my_source_str = “S{43/22/31/44}E”
+var my_result = str_parse(my_source_str, “S{”, “}E”, “/”)
+# my_result[0] = 4 // Anzahl der Elemente
+# my_result[1] = 43, my_result[2] = 22, my_result[3] = 31, my_result[4] = 44
+
+str my_source_str = “-100,200,-300”
+var my_result = str_parse(my_source_str, “”, “”, “,”)
+# my_result[0] = 3 // Anzahl der Elemente
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+
+str my_source_str = “STX-100$200$-300ETX”
+var my_result = str_parse(my_source_str, “STX”, “ETX”, “$”)
+# my_result[0] = 3 // Anzahl der Elemente
+# my_result[1] = -100, my_result[2] = 200, my_result[3] = -300
+```

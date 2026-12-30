@@ -1,0 +1,87 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/data_structure_items/task_and_robot_state
+
+# 작업·로봇 상태
+
+## 11.2.13 int task_pc (Not for user)
+
+STEP 기능 수행 중의 목표 프로그램 카운터 위치
+
+## 11.2.14 int task_repeat (Not for user)
+
+PLAY 페이지에서의 대상 프로그램 실행 번호
+
+## 11.2.15 int task_run_id (Not for user)
+
+현재 실행 중인 프로그램의 카운터 위치
+
+## 11.2.16 int task_run_num (Not for user)
+
+PLAY 페이지에서 현재 실행 중인 프로그램 번호
+
+## 11.2.17 int task_run_time (Not for user)
+
+프로그램 시작 이후 경과 시간 (단위: 초)
+
+## 11.2.18 int task_state
+
+‘프로그램 실행’의 기본 상태
+
+> 1 = Program not run / Idle
+
+> 3 = Program is running
+
+> 2 = Program is running + but ‘Paused’ state
+
+## 11.2.19 float default_speed
+
+로봇 동작의 기본 속도 배율 값 (= UI의 속도 바) (값 범위: 0 ~ 1)
+
+## 11.2.20 int robot_state
+
+이동(모션) 상태
+
+```C++
+if (robot_state == 1) {
+  // no motion command, idle
+} else {
+  // robot motion command is executing
+}
+
+1 = No motion command / Idle
+3 = Executing motion command(s)
+5 = No motion (Move) command + but executing Conveyor or Force control mode
+60 + index = Under Move PB/ITPL/Pro command / index is passing waypoint number
+560 + index = Under MoveXB command / index is passing waypoint number
+```
+
+## 11.2.21 int information_chunk_1
+
+전원 등 다양한 상태 정보를 전달하는 정보 청크입니다.
+
+비트 조합으로 구성되어 있습니다.
+
+```C++
+(information_chunk_1 >> 0) & 0b01 = Control Box’s 48V input state
+(information_chunk_1 >> 1) & 0b01 = Control Box’s 48V output state
+(information_chunk_1 >> 2) & 0b01 = Control Box’s 24V input state
+(information_chunk_1 >> 3) & 0b01 = Control Box’s E-Stop state 1
+(information_chunk_1 >> 4) & 0b01 = Control Box’s User Switch state
+(information_chunk_1 >> 5) & 0b01 = Control Box’s E-Stop state 2
+(information_chunk_1 >> 6) & 0b01 = Whether DC power is applied to the robot arm
+(information_chunk_1 >> 7) & 0b01 = TFB’s Direct teaching button is pressed
+(information_chunk_1 >> 8) & 0b01 = Hand Controller Button A
+(information_chunk_1 >> 9) & 0b01 = Hand Controller Button B
+(information_chunk_1 >> 10) & 0b01 = Hand Controller Button C
+(information_chunk_1 >> 11) & 0b01 = Hand Controller Button D
+(information_chunk_1 >> 12) & 0b01 = Is SOS State
+(information_chunk_1 >> 13) & 0b01 = Is Lan2Can Connected
+(information_chunk_1 >> 14) & 0b01 = GP A Port
+(information_chunk_1 >> 15) & 0b01 = GP B Port
+(information_chunk_1 >> 16) & 0b111111 = Control Box CPU temperature x 0.5
+(information_chunk_1 >> 22) & 0b111111 = Control Box MotherBoard temperature x 0.5
+(information_chunk_1 >> 28) & 0b01 = Is ProfiNet Talking
+(information_chunk_1 >> 29) & 0b01 = Is EtherNet/IP Talking
+(information_chunk_1 >> 30) & 0b01 = Program Load state
+                                    (Whenever the Program load process is successful, 1 and 0 are continuously converted.)
+(information_chunk_1 >> 31) & 0b01 = Program Transmit state (via TCP/IP Tablet UI, not for user)
+```

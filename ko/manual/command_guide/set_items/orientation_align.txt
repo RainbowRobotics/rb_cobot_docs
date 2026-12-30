@@ -1,0 +1,33 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/orientation_align
+
+# L계열 동작 회전 값 고정(Orientation Align)
+
+[그림]
+
+동작L 계열 동작 (예 : 동작L, 동작PB, 원 동작 등)의 목표 회전 좌표 값(RX, RY, RZ)을 고정시키는 기능입니다. 선택한 포인트의 회전 값으로 동작L 계열 회전을 고정시킵니다.
+
+설정(Set)기능의 하위 기능으로써 프로그램 구간에 따라 이 기능을 켜거나 끌 수 있으며, TCP의 회전을 일정하게 한 번에 통일시키고 싶을 때 사용할 수 있는 기능입니다.
+
+## 1. 세부 설명
+
+### 1.1 설정 방법
+
+[그림: 특징 화면]
+
+1. Make › Setting으로 이동합니다.
+2. Orientation Alignment를 선택합니다.
+3. TCP의 축(X, Y, Z)을 선택합니다.
+4. 좌표계(Global, User 0~2, User Input)를 선택합니다.
+5. 목표 축(±X, ±Y, ±Z)을 선택합니다.
+6. Alignment 버튼을 클릭합니다.
+선택한 TCP 축이 목표 축에 맞춰 정렬됩니다. 이 과정은 로봇이 실제로 이동하면서 수행되며, **프로그램은 Real Robot Mode 상태여야 합니다.**
+
+예제 3007
+
+## 2. 따라 하기: 툴 방향을 목표 축에 맞추기
+
+위의 순서대로 설정하고 Alignment 버튼을 눌러, 로봇이 움직이며 툴 방향을 맞추는 모습을 확인합니다.
+
+[그림: 동작 영상]
+
+이 예제의 원본 슬라이드는 [여기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/example_manual/3000/how_to_use_orientation_align)에서 볼 수 있습니다.

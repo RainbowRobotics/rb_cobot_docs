@@ -1,0 +1,31 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/socket_security_items/communication_ports_overview
+
+# Descripción general de los puertos de comunicación
+
+La caja de control del robot de Rainbow Robotics ofrece las siguientes comunicaciones de red.
+
+-
+            Redes para el control del robot, la recogida de datos, etc.
+
+- Control del robot: puerto 5000
+
+- Obtención de datos/estado del robot: puerto 5001
+
+-
+            Redes para la comunicación industrial y la transmisión y recepción general de datos
+
+- Modbus TCP: puerto 502
+
+- Comunicación MC de Mitsubishi: número de puerto definido por el usuario
+
+- Comunicación XGT de LS Elec.: puerto 2004
+
+- Comunicación FINS de OMRON: número de puerto definido por el usuario
+
+- Comunicación S7 de SIEMENS: puerto 102
+
+- Comunicación HMI MemLink: número de puerto definido por el usuario
+
+- Comunicación TCP/IP general: número de puerto definido por el usuario
+
+Como se ha indicado, los puertos 5000 y 5001 están _siempre_ abiertos; los demás puertos de red de datos solo están disponibles cuando el usuario los configura o programa explícitamente.

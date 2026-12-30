@@ -1,0 +1,83 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-control
+
+# Steuerung durch eine SPS oder ein anderes Gerät
+
+So steuern Sie den Roboter oder laden Programme von einem externen Gerät wie einer SPS aus.
+
+## Steuerungsart auswählen
+
+Über TCP/IP-Socket-Kommunikation oder Modbus TCP können Sie von außen Programme laden und ausführen sowie den Roboterstatus prüfen.
+
+### Wenn Sie über eine SPS Programme ausführen und den Status prüfen möchten
+
+Programme lassen sich über Modbus TCP ausführen.
+
+VORSICHT
+
+Schreiben Sie bei den Adressen 100 bis 109 denselben Wert wie die Adresse. Um denselben Befehl erneut zu senden, schreiben Sie zuerst einen anderen Wert. Der Roboter kann sich bewegen; stellen Sie daher vorher sicher, dass der Bereich sicher ist.
+
+1. Stellen Sie die SPS als Client (Master) ein. Der Roboter ist der Server (Slave).
+
+[Abbildung: Wie in der unteren Abbildung ist der Roboter der Server (Slave) und die SPS der Client (Master).]
+
+2. Stellen Sie als IP die IP der Steuerbox und als Port 502 ein.
+
+[Abbildung: Beispiel für die Einstellungen eines Client-Programms. Geben Sie die IP der Steuerbox und Port 502 ein.]
+
+3. Schreiben Sie auf Adresse 107, um den Roboterarm zu aktivieren, und auf Adresse 108, um in den Realmodus zu wechseln.
+
+4. Adresse 106 lädt das Standardprogramm, 100 führt es einmal aus, 101 führt es wiederholt aus und 103 stoppt es.
+
+5. Lesen Sie die Adressen 50 (Aktivierung), 51 (Realmodus) und 58 (Programm läuft), um den Status zu prüfen.
+
+Zugehörige Handbuchseiten: [Programmausführung über Modbus](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/execute_modbus_comm), [Modbus-Server](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server)
+
+Funktioniert die Kommunikation nicht, siehe [Kommunikation mit externen Geräten schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm).
+
+### Wenn Sie Daten mit einem Roboterprogramm austauschen möchten
+
+Der Datenaustausch ist über einen TCP/IP-Socket möglich.
+
+1. Der Roboter kann Server oder Client sein. Wählen Sie die Rolle passend zum anderen Gerät.
+
+[Abbildung: So tauscht ein Roboterprogramm Daten mit einem anderen Gerät aus]
+
+2. Fügen Sie dem Roboterprogramm die Funktion Socket hinzu und stellen Sie IP und Port ein. Ports unter 1000 sowie die Ports 2000, 2001, 5000 und 5001 können nicht verwendet werden.
+
+3. Schreiben Sie das Programm so, dass der empfangene Text oder die empfangenen Zahlen die nächste Bewegung bestimmen.
+
+Zugehörige Handbuchseiten: [Grundlagen der Socket-Kommunikation](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_communication)
+
+Funktioniert die Kommunikation nicht, siehe [Kommunikation mit externen Geräten schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm).
+
+### Wenn Sie den Roboter mit einem eigenen Programm bewegen möchten
+
+Befehle lassen sich mit externen Skripten senden.
+
+1. Ihr Programm sendet Befehle an Port 5000 der Steuerbox und empfängt den Roboterstatus über Port 5001.
+
+[Abbildung: So sendet Ihr Programm Befehle an den Roboter]
+
+2. Sie können jede Sprache verwenden, zum Beispiel C++, C# oder Python. Es muss lediglich Text im richtigen Format gesendet werden.
+
+3. Wenn Sie Bewegungsbefehle nacheinander senden, vergewissern Sie sich, dass die vorherige Bewegung beendet ist, bevor Sie den nächsten Befehl senden. Bei zu frühem Senden kann ein Fehler auftreten oder der Roboter kann stoppen.
+
+Zugehörige Handbuchseiten: [API für externe Skriptsteuerung](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/ext_script_api), [Grundlagen der Socket-Kommunikation](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/socket_communication)
+
+Funktioniert die Kommunikation nicht, siehe [Kommunikation mit externen Geräten schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm).
+
+### Wenn Sie ein Herstellerprotokoll verwenden möchten (S7, FINS, MC, XGT)
+
+Bei Herstellerprotokollen ist die SPS der Server.
+
+1. Verwenden können Sie das S7-Protokoll für Siemens, FINS für Omron, MC (1E, 3E Binary) für Mitsubishi und XGT für LS ELECTRIC.
+2. Dabei ist die SPS der Server und der Roboter der Client.
+3. Die Einstellungen der einzelnen Modelle finden Sie in der Anleitung zur SPS-Kommunikation. Auch das Menü „Beispiele“ enthält Kommunikationsbeispiele (2000er-Reihe).
+
+Zugehörige Handbuchseiten: [Kommunikation mit SPS/HMI](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/plc_connectivity)
+
+Funktioniert die Kommunikation nicht, siehe [Kommunikation mit externen Geräten schlägt fehl](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/external-comm).
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#plc-howto-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

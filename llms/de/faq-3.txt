@@ -1,0 +1,478 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/no-activation
+Roboterarm lässt sich nicht aktivieren (A-Codes)
+
+# Roboterarm lässt sich nicht aktivieren (A-Codes)
+
+Der Roboterarm lässt sich nicht aktivieren. Führen Sie die folgenden Prüfungen der Reihe nach durch.
+
+## Prüfung 1. Not-Halt-Schalter
+
+Sehen Sie nach, ob der Not-Halt-Schalter gedrückt ist.
+
+[Abbildung: Position des Not-Halt-Schalters]
+
+### Wenn er gedrückt ist
+
+Der Roboter befindet sich im Not-Halt.
+
+1. Stellen Sie sicher, dass der Bereich um den Roboter sicher ist.
+
+2. Drehen Sie den Schalter im Uhrzeigersinn, um ihn zu entriegeln.
+
+[Abbildung: Drehen Sie den Not-Halt-Schalter im Uhrzeigersinn, um ihn zu entriegeln.]
+
+3. Aktivieren Sie den Roboter erneut in der RB UI.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+Zugehörige Handbuchseiten: [Not-Halt-Schalter](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/emc_stop_switch)
+
+### Wenn er nicht gedrückt ist
+
+Gehen Sie zu Prüfung 2.
+
+## Prüfung 2. Code in der RB UI
+
+Suchen Sie den in der RB UI angezeigten A-Code in der folgenden Liste und öffnen Sie das verlinkte Thema. Finden Sie den Code nicht, gehen Sie zu Prüfung 3.
+
+Er wird links im Fehlerfenster angezeigt, zum Beispiel [A2]. Eine Beschreibung der einzelnen Codes finden Sie in der [Systemcodetabelle](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table).
+
+[Abbildung: Fehlerbildschirm A2]
+
+- **A2** Not-Halt-Schalter oder Kabel: [Fehler bei Not-Halt und Spannungsprüfung (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-power)
+- **A1, A3, A4** Spannungsprüfung fehlgeschlagen: [Fehler bei Not-Halt und Spannungsprüfung (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-power)
+- **A7** Einstellung des Werkzeuggewichts: [Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-tool)
+- **A8, A186** Kommunikation des Werkzeugflansches: [Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-tool)
+- **A9** Montagewinkel: [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A10, A32~A37** Prüfung der Gelenkwinkel erforderlich (MT/PVL): [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A11** Signal des Gelenksensors (NONI): [NONI-Fehler (A11) beheben](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/noni-a11)
+- **A12, A90~A94** Sicherheitseingang (EMS, PRS, HSS, SSS): [Fehler beim Entriegeln des Sicherheitsschalters (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/sss-a94)
+- **A14** Direct-Teaching-Taste während der Aktivierung: [Direct-Teaching-Fehler bei der Aktivierung (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-touch)
+- **A15, A154** Robotermodell stimmt nicht überein: [Robotermodell stimmt nicht überein (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Gelenkwinkel außerhalb des Bereichs: [Gelenkwinkel außerhalb des Bereichs (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Kommunikation des Roboterarms: [Kommunikationsfehler des Roboterarms (A5, A130 usw.)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** Ein Gelenk bewegt sich nicht normal: [Gelenk bewegt sich nicht (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/joint-stuck)
+- **A50, A51** Interne Kommunikation der Steuerbox: [Interner Kommunikationsfehler der Steuerbox (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/inner-comm)
+- **A52~A55, A132** Interne Stromversorgung oder Sicherung der Steuerbox: [Prüfung der 24V-Sicherung (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/fuse-a132)
+- **A72~A77** Prüfung der Gelenkwinkel (MUL): [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A97, A127~A129** Fehlerverlauf des Netzteils (SMPS): [Netzteilfehler (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/smps-error)
+- **HCT** Überhitzung der Steuerbox: [Überhitzung der Steuerbox (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/hct-error)
+- **A131** Gespeicherte Abschaltung wegen Gelenküberlast: [Gespeicherte Gelenküberlast (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/overload-a131)
+- **A156~A161** Not-Halt oder Sicherheitsschalter während der Aktivierung ausgelöst: [Fehler beim Entriegeln des Sicherheitsschalters (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/sss-a94)
+
+## Prüfung 3. Nach dem Wiedereinschalten
+
+Prüfen Sie, ob nach vollständigem Aus- und Wiedereinschalten derselbe Code erscheint.
+
+Schalten Sie in der [richtigen Reihenfolge](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down) aus und dann wieder ein.
+
+[Abbildung: Schalten Sie den Netzschalter an der Unterseite der Steuerbox aus.]
+
+### Wenn sich der Roboterarm aktivieren lässt
+
+Möglicherweise war es ein vorübergehender Fehler.
+
+1. Sie können den Roboter weiter verwenden.
+2. Tritt der Fehler häufig auf, [senden Sie die Logs](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/error-code-log) und beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+### Wenn ein anderer Code erscheint
+
+Gehen Sie zurück zu Prüfung 2 und suchen Sie den neuen Code.
+
+### Wenn derselbe Code erscheint
+
+Möglicherweise muss ein Teil überprüft werden.
+
+Halten Sie ein Foto des RB-UI-Bildschirms mit dem Code und die Logs bereit. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#no-activation-q1).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-power
+Fehler bei Not-Halt und Spannungsprüfung (A1~A4)
+
+# Fehler bei Not-Halt und Spannungsprüfung (A1~A4)
+
+In der RB UI erscheint der Fehler A1, A2, A3 oder A4.
+
+## A2: Not-Halt-Schalter oder Kabel
+
+- **A2** Prüfen Sie den Not-Halt-Schalter. Oder prüfen Sie den Zustand der Reset-Taste. Oder prüfen Sie die Kabelverbindung zwischen Roboter und Steuerbox.
+- **M63** Prüfen Sie den Zustand des EMG-(EMO-)Schalters oder des Reset-Schalters.
+
+Der Not-Halt-Schalter oder das Hauptkabel müssen überprüft werden.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. Drehen Sie den Not-Halt-Schalter im Uhrzeigersinn, um ihn zu entriegeln, und aktivieren Sie den Roboter erneut.
+
+[Abbildung: Drehen Sie den Not-Halt-Schalter im Uhrzeigersinn, um ihn zu entriegeln.]
+
+2. Ändert sich nichts, [schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+3. Ziehen Sie das Hauptkabel an der Steuerboxseite ab und stecken Sie es wieder vollständig ein. Prüfen Sie auch, dass kein Pin verbogen ist.
+
+[Abbildung: Steuerboxseite des Hauptkabels. Dieser Stecker hat Stifte.]
+
+4. Stecken Sie die Roboterarmseite auf dieselbe Weise neu ein.
+
+[Abbildung: Roboterarmseite des Hauptkabels. Dieser Stecker hat Buchsen.]
+
+## A1, A3, A4: Spannungsprüfung fehlgeschlagen
+
+- **A1** Prüfen Sie die Steuerbox.
+- **A3** Prüfen Sie die Steuerbox.
+- **A4** Prüfen Sie die Steuerbox.
+
+Steuerbox und Kabel müssen überprüft werden.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+2. Ziehen Sie das Hauptkabel an der Steuerboxseite ab und stecken Sie es wieder vollständig ein. Prüfen Sie auch, dass kein Pin verbogen ist.
+3. Stecken Sie die Roboterarmseite auf dieselbe Weise neu ein.
+4. Schalten Sie die Stromversorgung ein und aktivieren Sie den Roboter erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a2).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-tool
+Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)
+
+# Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)
+
+In der RB UI erscheint der Fehler A7 oder A8.
+
+## A7: Einstellung des Werkzeuggewichts
+
+- **A7** Bei der Prüfung der auf die Gelenke des Roboterarms wirkenden Last ist ein Fehler aufgetreten. Prüfen Sie im Menü Tool der Seite Setup, ob die Lasteinstellung der tatsächlichen Situation entspricht. Prüfen Sie außerdem, ob der Roboterarm in der Umgebung eingeklemmt ist. Ist er eingeklemmt, muss dies durch manuelles Lösen der Gelenkbremse behoben werden.
+
+Möglicherweise ist die Einstellung des Werkzeuggewichts falsch oder der Arm hängt irgendwo fest.
+
+1. Geben Sie unter Setup > Tool/TCP Masse und Schwerpunkt des tatsächlichen Werkzeugs ein und speichern Sie.
+
+[Abbildung: Masse und Schwerpunkt unter Setup > Tool/TCP]
+
+2. Prüfen Sie, ob der Arm in der Umgebung festhängt. Falls ja, befreien Sie ihn wie unter [Emergency Move verwenden](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/emergency-move) beschrieben.
+
+3. Aktivieren Sie den Roboter erneut.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+Zugehörige Handbuchseiten: [Tool/TCP](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/tool_tcp)
+
+## A8, A186: Kommunikation des Werkzeugflansches
+
+- **A8** Prüfung des Werkzeugflansches fehlgeschlagen! Prüfen Sie die Verbindung zum Roboter.
+- **A186** Während der Aktivierung des Roboterarms ist die Kommunikation mit dem Werkzeugflansch instabil.
+- **M66** Prüfung der Verbindung zur Werkzeugflansch-Platine (TFB) des Roboters fehlgeschlagen.
+- **M67** DAQ-Zeitüberschreitung am Werkzeugflansch des Roboters.
+
+Der Werkzeugflansch kommuniziert möglicherweise nicht.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Ziehen Sie das Hauptkabel an der Steuerboxseite ab und stecken Sie es wieder vollständig ein. Prüfen Sie auch, dass kein Pin verbogen ist.
+
+[Abbildung: Steuerboxseite des Hauptkabels. Dieser Stecker hat Stifte.]
+
+3. Stecken Sie die Roboterarmseite auf dieselbe Weise neu ein.
+
+[Abbildung: Roboterarmseite des Hauptkabels. Dieser Stecker hat Buchsen.]
+
+4. Trennen Sie das am Werkzeugflansch angeschlossene Gerät.
+
+5. Schalten Sie die Stromversorgung ein und aktivieren Sie den Roboter erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a7).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error
+Fehler zu Montagewinkel, MT/PVL und MUL
+
+# Fehler zu Montagewinkel, MT/PVL und MUL
+
+Beim Aktivieren des Roboters erscheint ein Fehler zu Montagewinkel, MT/PVL oder NONI.
+
+## A9: Montagewinkel
+
+- **A9** Prüfen Sie die Montageeinstellungen des Roboters im Setup-Menü „Cobot“.
+
+Die Einstellung des Montagewinkels weicht möglicherweise von der tatsächlichen Montage ab.
+
+1. Stellen Sie unter Setup > Cobot „Rotate Mount“ passend zur tatsächlichen Montagerichtung (Boden, Wand, Decke usw.) ein und speichern Sie.
+
+[Abbildung: Montagewinkel unter Setup > Cobot (Nr. 4)]
+
+2. Aktivieren Sie den Roboter erneut.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+3. Stimmt der Winkel, der Fehler tritt aber bei einem vor November 2021 hergestellten Roboter der [Generation N (Non-E)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/compatibility_items/robot-generation) weiterhin auf, ist möglicherweise die Batterie im Roboterarm leer. Beantragen Sie mit der Seriennummer den Service bei Ihrem Vertriebspartner.
+
+Zugehörige Handbuchseiten: [Cobot-Einstellungen](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/cobot)
+
+## A10, A32~A37: Prüfung der Gelenkwinkel erforderlich (MT/PVL)
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A10** Die Gelenkwinkel müssen geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A32** Der Winkel von Joint 0 (Base) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A33** Der Winkel von Joint 1 (Shoulder) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A34** Der Winkel von Joint 2 (Elbow) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A35** Der Winkel von Joint 3 (Wrist 1) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A36** Der Winkel von Joint 4 (Wrist 2) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+- **A37** Der Winkel von Joint 5 (Wrist 3) muss geprüft werden (MT/PVL-Fehler). Das Neueinstellen des Gelenk-Referenzpunkts muss zusammen mit dem technischen Support erfolgen.
+
+Der Gelenk-Referenzpunkt muss möglicherweise neu eingestellt werden.
+
+Da sich hierbei die Referenzposition des Roboters ändert, erfolgt diese Arbeit zusammen mit dem technischen Support. Bei Robotern N (Non-E), die vor November 2021 hergestellt wurden, ist möglicherweise die interne Batterie leer. Geben Sie die Seriennummer an und teilen Sie uns mit, ob es eine starke Kollision gab oder der Roboter lange nicht verwendet wurde. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+## A72~A77: Prüfung der Gelenkwinkel (MUL)
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A72** Bei der MUL-Prüfung von Gelenk 0 ist ein Fehler aufgetreten.
+- **A73** Bei der MUL-Prüfung von Gelenk 1 ist ein Fehler aufgetreten.
+- **A74** Bei der MUL-Prüfung von Gelenk 2 ist ein Fehler aufgetreten.
+- **A75** Bei der MUL-Prüfung von Gelenk 3 ist ein Fehler aufgetreten.
+- **A76** Bei der MUL-Prüfung von Gelenk 4 ist ein Fehler aufgetreten.
+- **A77** Bei der MUL-Prüfung von Gelenk 5 ist ein Fehler aufgetreten.
+
+Möglicherweise hat sich ein Gelenk bei ausgeschalteter Stromversorgung stark gedreht.
+
+Teilen Sie uns mit, ob der Roboter bewegt oder neu installiert wurde. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a9).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/noni-a11
+NONI-Fehler (A11) beheben
+
+# NONI-Fehler (A11) beheben
+
+Das können Sie zuerst versuchen, wenn ein NONI-Fehler (A11) erscheint.
+
+## A11: Signal des Gelenksensors (NONI)
+
+- **A11** Wenden Sie sich an den Hersteller.
+
+Das Signal des Gelenksensors (Encoder) ist möglicherweise instabil.
+
+VORSICHT
+
+Beim Lösen der Bremse kann der Arm plötzlich absinken. Stützen Sie dabei immer Roboterarm und Werkzeug ab. Nach einer starken Kollision dürfen Sie diese Methode nicht anwenden. Beantragen Sie stattdessen den Service bei Ihrem Vertriebspartner.
+
+1. Prüfen Sie die Nummer des fehlerhaften Gelenks. Sie steht im Fehler oder in den Logs hinter NONI (0 Base, 1 Shoulder, 2 Elbow, 3 Wrist 1, 4 Wrist 2, 5 Wrist 3). Finden Sie die Nummer nicht, [senden Sie die Logs](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/error-code-log) und beantragen Sie den Service bei Ihrem Vertriebspartner.
+
+2. Wählen Sie im Fenster Emergency Move Method 1 für die Gelenke 0 bis 2 und Method 2 für die Gelenke 3 bis 5. Wie Sie es öffnen, erfahren Sie unter [Emergency Move verwenden](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/emergency-move).
+
+[Abbildung: Wählen Sie die Methode für das Gelenk, das bewegt werden soll.]
+
+3. Stützen Sie den Roboterarm ab und drücken Sie OK, um die Bremse zu lösen.
+
+[Abbildung: Die Bremse wird gelöst, sobald Sie OK drücken.]
+
+4. Bewegen Sie das Gelenk langsam und nur um 1 bis 2 Grad.
+
+5. Drücken Sie „Robot Arm Power Off“.
+
+[Abbildung: Drücken Sie zum Abschluss Robot Arm Power Off.]
+
+6. Aktivieren Sie den Roboter erneut.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+Zugehörige Handbuchseiten: [Emergency Move im Detail](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a11).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/sss-a94
+Fehler beim Entriegeln des Sicherheitsschalters (A94)
+
+# Fehler beim Entriegeln des Sicherheitsschalters (A94)
+
+Die Meldung „Safety switch (SSS) release is not complete (A94)“ erscheint und der Roboterarm lässt sich nicht aktivieren.
+
+## A12, A90~A94: Sicherheitseingang (EMS, PRS, HSS, SSS)
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A12** Prüfen Sie den Anschluss von DIN 16/17 (Protective Stop Switch).
+- **M60** Fehler des GP-Schalters der Steuerbox. Prüfen Sie den Schutzhalt-Anschluss (Din 16/17)
+- **A90** Der Roboterarm kann nicht aktiviert werden. Der Schalter EMS1 ist noch nicht entriegelt.
+- **A91** Der Roboterarm kann nicht aktiviert werden. Der Schalter EMS2 ist noch nicht entriegelt.
+- **A92** Der Roboterarm kann nicht aktiviert werden. Der Schalter PRS ist noch nicht entriegelt.
+- **A93** Der Roboterarm kann nicht aktiviert werden. Der Schalter HSS ist noch nicht entriegelt.
+- **A94** Der Roboterarm kann nicht aktiviert werden. Der Schalter SSS ist noch nicht entriegelt.
+
+Das Signal an einer Sicherheitsklemme ist möglicherweise unterbrochen.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist. Verwendet Ihre Anlage eine Sicherheitseinrichtung wie einen Türschalter, ersetzen Sie diese nicht durch eine Kurzschlussbrücke.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Sicherheitseingänge wie SSS (Soft Safeguard Stop) sind Klemmen für Sicherheitseinrichtungen wie Türschalter. Befindet sich ein Eingang nicht im normalen (geschlossenen) Zustand, kann der Roboterarm nicht aktiviert werden. Prüfen Sie, ob der angeschlossene Türschalter bzw. die Sicherheitseinrichtung geschlossen ist.
+
+[Abbildung: Beispiel für einen angeschlossenen Türschalter]
+
+3. Prüfen Sie, ob an jeder Klemme ohne Sicherheitseinrichtung eine Kurzschlussbrücke eingesetzt ist. Die Sicherheitseingänge sind redundant ausgeführt, daher müssen beide Kanäle verbunden sein.
+
+[Abbildung: Sicherheitsklemmen im Auslieferungszustand. Die roten Linien sind die Kurzschlussbrücken.]
+
+4. Prüfen Sie bei A12 die Klemmen EMO und PRS.
+
+[Abbildung: Fehlerbildschirm A12 und die zu prüfenden Klemmen]
+
+5. Prüfen Sie bei A93 die Klemmen HSS und SSS.
+
+[Abbildung: Fehlerbildschirm A93 und die zu prüfenden Klemmen]
+
+6. Schalten Sie die Stromversorgung ein und aktivieren Sie den Roboter erneut.
+
+Zugehörige Handbuchseiten: [Konfiguration der Sicherheitseingänge](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_safety_input), [Funktionale Sicherheit](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/functional_safety)
+
+## A156~A161: Not-Halt oder Sicherheitsschalter während der Aktivierung ausgelöst
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A156** Während der Aktivierung des Roboterarms wurde der Not-Halt-Schalter betätigt.
+- **A157** Während der Aktivierung des Roboterarms wurde der Schalter EMS1 betätigt.
+- **A158** Während der Aktivierung des Roboterarms wurde der Schalter EMS2 betätigt.
+- **A159** Während der Aktivierung des Roboterarms wurde der Schalter PRS betätigt.
+- **A160** Während der Aktivierung des Roboterarms wurde der Schalter HSS betätigt.
+- **A161** Während der Aktivierung des Roboterarms wurde der Schalter SSS betätigt.
+
+Möglicherweise wurde während der Aktivierung der Not-Halt oder ein Sicherheitsschalter ausgelöst.
+
+VORSICHT
+
+Verwendet Ihre Anlage eine Sicherheitseinrichtung wie einen Türschalter, ersetzen Sie diese nicht durch eine Kurzschlussbrücke.
+
+1. Prüfen Sie, ob der Not-Halt-Schalter entriegelt ist.
+
+[Abbildung: Drehen Sie den Not-Halt-Schalter im Uhrzeigersinn, um ihn zu entriegeln.]
+
+2. Prüfen Sie, ob Sicherheitseinrichtungen wie Türschalter geschlossen sind und keine Verdrahtung locker ist.
+
+3. Aktivieren Sie den Roboter erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a94).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-touch
+Direct-Teaching-Fehler bei der Aktivierung (A14)
+
+# Direct-Teaching-Fehler bei der Aktivierung (A14)
+
+In der RB UI erscheint der Fehler A14.
+
+## A14: Direct-Teaching-Taste während der Aktivierung
+
+- **A14** Berühren Sie den Roboter während der Initialisierung nicht. Drücken Sie während der Initialisierung nicht die Direct-Teaching-Taste.
+
+Der Roboter wurde möglicherweise während der Aktivierung berührt.
+
+1. Lassen Sie die Direct-Teaching-Taste los und berühren Sie den Roboter nicht.
+
+2. Aktivieren Sie den Roboter erneut.
+
+[Abbildung: Schaltfläche zur Aktivierung (Control)]
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a14).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/model-mismatch
+Robotermodell stimmt nicht überein (A15, A154)
+
+# Robotermodell stimmt nicht überein (A15, A154)
+
+In der RB UI erscheint der Fehler A15 oder A154.
+
+## A15, A154: Robotermodell stimmt nicht überein
+
+- **A15** Führen Sie die Aktivierung des Roboterarms erneut durch. Der angeschlossene Roboterarm stimmt nicht mit den in der Steuerbox eingestellten Robotermodell-Informationen überein. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller.
+- **A154** Die in der Steuerbox und im Roboterarm gespeicherten eindeutigen Modellnummern stimmen nicht überein.
+
+Die Modellinformationen von Roboterarm und Steuerbox weichen möglicherweise voneinander ab.
+
+Dies kann nach dem Austausch von Roboterarm oder Steuerbox vorkommen. Teilen Sie uns die Seriennummern beider Produkte mit. Wenn Sie so weit sind, beantragen Sie den Service bei Ihrem Vertriebspartner. ([Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact))
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a15).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/joint-range
+Gelenkwinkel außerhalb des Bereichs (A17, A20~A31)
+
+# Gelenkwinkel außerhalb des Bereichs (A17, A20~A31)
+
+Ein Fehler meldet, dass ein Gelenkwinkel außerhalb des zulässigen Bereichs liegt.
+
+## A17, A20~A31: Gelenkwinkel außerhalb des Bereichs
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A17** Der Encoder-Winkel eines Gelenks liegt außerhalb des Bereichs. Prüfen Sie den Zustand der Gelenkwinkel.
+- **A20** Der Encoder-Winkel von Joint 0 (Base) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A21** Der Encoder-Winkel von Joint 1 (Shoulder) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A22** Der Encoder-Winkel von Joint 2 (Elbow) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A23** Der Encoder-Winkel von Joint 3 (Wrist 1) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A24** Der Encoder-Winkel von Joint 4 (Wrist 2) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A25** Der Encoder-Winkel von Joint 5 (Wrist 3) liegt außerhalb des Bereichs. Der Winkel überschreitet die positive Grenze (+). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in negative Richtung (-)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A26** Der Encoder-Winkel von Joint 0 (Base) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A27** Der Encoder-Winkel von Joint 1 (Shoulder) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A28** Der Encoder-Winkel von Joint 2 (Elbow) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A29** Der Encoder-Winkel von Joint 3 (Wrist 1) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A30** Der Encoder-Winkel von Joint 4 (Wrist 2) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+- **A31** Der Encoder-Winkel von Joint 5 (Wrist 3) liegt außerhalb des Bereichs. Der Winkel unterschreitet die negative Grenze (-). Lösen Sie die Gelenkbremse und drehen Sie das Gelenk in positive Richtung (+)! Den aktuellen Winkelwert können Sie im Log prüfen.
+
+Ein Gelenk hat sich möglicherweise über den zulässigen Winkel hinaus gedreht.
+
+VORSICHT
+
+Beim Lösen der Bremse kann der Arm plötzlich absinken. Stützen Sie dabei immer Roboterarm und Werkzeug ab.
+
+1. Prüfen Sie anhand der obigen Codebeschreibung, welches Gelenk in welche Richtung gedreht werden muss.
+
+2. Wählen Sie im Fenster Emergency Move die Methode für das Gelenk, das bewegt werden soll. Wie Sie es öffnen, erfahren Sie unter [Emergency Move verwenden](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/emergency-move).
+
+[Abbildung: Wählen Sie die Methode für das Gelenk, das bewegt werden soll.]
+
+3. Stützen Sie den Roboterarm ab und drücken Sie OK, um die Bremse zu lösen.
+
+[Abbildung: Die Bremse wird gelöst, sobald Sie OK drücken.]
+
+4. Drehen Sie das Gelenk langsam: bei A20 bis A25 in negative Richtung (-), bei A26 bis A31 in positive Richtung (+).
+
+5. Drücken Sie „Robot Arm Power Off“ und aktivieren Sie den Roboter dann erneut.
+
+[Abbildung: Drücken Sie zum Abschluss Robot Arm Power Off.]
+
+Zugehörige Handbuchseiten: [Emergency Move im Detail](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a17).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

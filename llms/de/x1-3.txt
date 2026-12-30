@@ -1,0 +1,589 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server_items/word_16_bit_address_map
+I.4 Word-Adressbelegung (16 Bit)
+
+# Word-Adressbelegung (16 Bit)
+
+| Word-Adresse |
+| Adresse | Funktion | Lesen | Schreiben | Bemerkungen |
+| 0 | Box Digitaleingang 0 ~ 15 | O | X | [BBBB BBBB BBBB BBBB] |
+| 1 | Box Digitalausgang 0 ~ 15 | O | O | [BBBB BBBB BBBB BBBB] |
+| 2 | Box Analogeingang 0 | O | X | Einheit 1mV |
+| 3 | Box Analogeingang 1 | O | X | Einheit 1mV |
+| 4 | Box Analogeingang 2 | O | X | Einheit 1mV |
+| 5 | Box Analogeingang 3 | O | X | Einheit 1mV |
+| 6 | Box Analogausgang 0 | O | O | Einheit 1mV |
+| 7 | Box Analogausgang 1 | O | O | Einheit 1mV |
+| 8 | Box Analogausgang 2 | O | O | Einheit 1mV |
+| 9 | Box Analogausgang 3 | O | O | Einheit 1mV |
+| 10 | Erweiterung Digitaleingang 0 ~ 15 | O | X | [BBBB BBBB BBBB BBBB] |
+| 11 | Erweiterung Digitalausgang 0 ~ 15 | O | O | [BBBB BBBB BBBB BBBB] |
+| 12 | Erweiterung Analogeingang 0 | O | X | Einheit 1mV |
+| 13 | Erweiterung Analogeingang 1 | O | X | Einheit 1mV |
+| 14 | Erweiterung Analogeingang 2 | O | X | Einheit 1mV |
+| 15 | Erweiterung Analogeingang 3 | O | X | Einheit 1mV |
+| 16 | Erweiterung Analogausgang 0 | O | O | Einheit 1mV |
+| 17 | Erweiterung Analogausgang 1 | O | O | Einheit 1mV |
+| 18 | Erweiterung Analogausgang 2 | O | O | Einheit 1mV |
+| 19 | Erweiterung Analogausgang 3 | O | O | Einheit 1mV |
+| 20 | Reserviert (Box-E/A) | X | X |  |
+| 21 | Reserviert (Box-E/A) | X | X |  |
+| 22 | Reserviert (Box-E/A) | X | X |  |
+| 23 | Reserviert (Box-E/A) | X | X |  |
+| 24 | Reserviert (Box-E/A) | X | X |  |
+| 25 | Reserviert (Box-E/A) | X | X |  |
+| 26 | Reserviert (Box-E/A) | X | X |  |
+| 27 | Reserviert (Box-E/A) | X | X |  |
+| 28 | Reserviert (Box-E/A) | X | X |  |
+| 29 | Reserviert (Box-E/A) | X | X |  |
+| 30 | Tool Ausgangsspannung | O | O | 0, 12, 24 |
+| 31 | Tool Digitaleingang 0~1 (oder 0~5) | O | X | [TTEE EExx xxxx xxxx] |
+| 32 | Tool Digitalausgang 0~1 | O | O | [TTxx xxxx xxxx xxxx] |
+| 33 | Tool Analogeingang 0 | O | X | Einheit 1mV |
+| 34 | Tool Analogeingang 1 | O | X | Einheit 1mV |
+| 35 | Reserviert (Tool-E/A) | X | X |  |
+| 36 | Reserviert (Tool-E/A) | X | X |  |
+| 37 | Reserviert (Tool-E/A) | X | X |  |
+| 38 | Reserviert (Tool-E/A) | X | X |  |
+| 39 | Reserviert (Tool-E/A) | X | X |  |
+| 40 | Reserviert (Tool-E/A) | X | X |  |
+| 41 | Reserviert (Tool-E/A) | X | X |  |
+| 42 | Reserviert (Tool-E/A) | X | X |  |
+| 43 | Reserviert (Tool-E/A) | X | X |  |
+| 44 | Reserviert (Tool-E/A) | X | X |  |
+| 45 | Reserviert (Tool-E/A) | X | X |  |
+| 46 | Reserviert (Tool-E/A) | X | X |  |
+| 47 | Reserviert (Tool-E/A) | X | X |  |
+| 48 | Reserviert (Tool-E/A) | X | X |  |
+| 49 | Reserviert (Tool-E/A) | X | X |  |
+| 50 | Roboter aktiviert | O | X | 0 oder 1 |
+| 51 | Real-Modus aktiv | O | X | 0 oder 1 |
+| 52 | Kollision erkannt | O | X | 0 oder 1 |
+| 53 | Stromversorgung des Roboterarms eingeschaltet | O | X | 0 oder 1 |
+| 54 | Handführung (Direct Teaching) aktiv | O | X | 0 oder 1 |
+| 55 | Roboter in Bewegung | O | X | 0 oder 1 |
+| 56 | Pausenzustand | O | X | 0 oder 1 |
+| 57 | Teach-Pendant verbunden | O | X | 0 oder 1 |
+| 58 | Programm läuft | O | X | 0 oder 1 |
+| 59 | No-Arc-Modus aktiv | O | X | 0 oder 1 |
+| 60 | Not-Halt-Taster (EMG) entriegelt | O | X | 0 oder 1 |
+| 61 | Erster Programmlauf | O | X | 0 oder 1 |
+| 62 | Letztes Laden des Programms abgeschlossen | O | X | 0 oder 1 |
+| 63 | Strom der Steuerbox (Ampere) | O | X | Einheit 0.02A |
+| 64 | Aktivierung läuft | O | X | 0 oder 1 |
+| 65 | Zustand der Kollisionserkennung Ein/Aus | O | X | 0 oder 1 |
+| 66 | Collision Threshold (Schwellenwert der Kollisionserkennung) | O | X | Einheit % |
+| 67 | TCP Px | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 68 | TCP Py | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 69 | TCP Pz | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 70 | TCP Rx | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 71 | TCP Ry | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 72 | TCP Rz | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 73 | Masse m | O | X | Einheit 0.1kg / vorzeichenbehaftet |
+| 74 | System-SOS | O | X | SOS-Flag des Arms |
+| 75 | Home-Position ist Startposition | O | X | 0 oder 1 |
+| 76 | Heartbeat der Steuerbox (0 oder 1) | O | X | 0 oder 1 (jede Sekunde) |
+| 77 | Wert der Speed Bar | O | X | Einheit % |
+| 78 | N/A | O | X |  |
+| 79 | N/A | O | X |  |
+| 80 | RB->MBUS Schweißgerät: Befehl Schweißstart | O | X | 0 oder 1 |
+| 81 | RB->MBUS Schweißgerät: Gas ein/aus | O | X | 0 oder 1 |
+| 82 | RB->MBUS Schweißgerät: Drahtvorlauf (Inching) | O | X | 0 oder 1 |
+| 83 | RB->MBUS Schweißgerät: Drahtrücklauf (Re Inching) | O | X | 0 oder 1 |
+| 84 | RB->MBUS Schweißgerät: Befehl Touch-Start | O | X | 0 oder 1 |
+| 85 | RB->MBUS Schweißgerät: Steuerparameter 1 | O | X | - |
+| 86 | RB->MBUS Schweißgerät: Steuerparameter 2 | O | X | - |
+| 87 | RB->MBUS Schweißgerät: Steuerparameter 3 | O | X | - |
+| 88 | RB->MBUS Schweißgerät: Steuerparameter 4 | O | X | - |
+| 89 | RB->MBUS Schweißgerät: Steuerparameter 5 | O | X | - |
+| 90 | Reserviert (zukünftiges System) | X | X |  |
+| 91 | Reserviert (zukünftiges System) | X | X |  |
+| 92 | Reserviert (zukünftiges System) | X | X |  |
+| 93 | Reserviert (zukünftiges System) | X | X |  |
+| 94 | Reserviert (zukünftiges System) | X | X |  |
+| 95 | Reserviert (zukünftiges System) | X | X |  |
+| 96 | Reserviert (zukünftiges System) | X | X |  |
+| 97 | Reserviert (zukünftiges System) | X | X |  |
+| 98 | Reserviert (zukünftiges System) | X | X |  |
+| 99 | Reserviert (zukünftiges System) | X | X |  |
+| 100 | Befehl: Programm einmal starten | O | O | Steigende Flanke löst den Befehl aus |
+| 101 | Befehl: Programm wiederholt starten | O | O | Steigende Flanke löst den Befehl aus |
+| 102 | Befehl: Programm pausieren | O | O | Steigende Flanke löst den Befehl aus |
+| 103 | Befehl: Programm stoppen | O | O | Steigende Flanke löst den Befehl aus |
+| 104 | Befehl: Aus der Pause fortsetzen | O | O | Steigende Flanke löst den Befehl aus |
+| 105 | Befehl: Nach einer Kollision fortsetzen | O | O | Steigende Flanke löst den Befehl aus |
+| 106 | Befehl: Standardprogramm laden | O | O | Steigende Flanke löst den Befehl aus |
+| 107 | Befehl: Roboterarm aktivieren | O | O | Steigende Flanke löst den Befehl aus |
+| 108 | Befehl: In den Real-Modus wechseln | O | O | Steigende Flanke löst den Befehl aus |
+| 109 | Befehl: Stromversorgung des Roboterarms ausschalten | O | O | Steigende Flanke löst den Befehl aus |
+| 110 | Befehl: Programmtabelle laden | O | O | # |
+| 111 | Befehl: SOS-Flag zurücksetzen | O | O |  |
+| 112 | Befehl: Speed Bar ändern | O | O | Einheit % |
+| 113 | N/A | O | O |  |
+| 114 | N/A | O | O |  |
+| 115 | N/A | O | O |  |
+| 116 | N/A | O | O |  |
+| 117 | N/A | O | O |  |
+| 118 | MBUS Schweißgerät->RB Info Lichtbogen EIN | O | O | 0 oder 1 |
+| 119 | MBUS Schweißgerät->RB Fehler des Schweißgeräts | O | O | 0 oder 1 |
+| 120 | MBUS Schweißgerät->RB Berührung erkannt | O | O | 0 oder 1 |
+| 121 | MBUS Schweißgerät->RB INFO-Parameter 1 | O | O | - |
+| 122 | MBUS Schweißgerät->RB INFO-Parameter 2 | O | O | - |
+| 123 | MBUS Schweißgerät->RB INFO-Parameter 3 | O | O | - |
+| 124 | MBUS Schweißgerät->RB INFO-Parameter 4 | O | O | - |
+| 125 | MBUS Schweißgerät->RB INFO-Parameter 5 | O | O | - |
+| 126 | N/A | O | O |  |
+| 127 | N/A | O | O |  |
+| 128 ~ 255 | User General Purpose Register / (Der Benutzer kann diesen Bereich im Programm lesen/schreiben) / SD_MOD_USER_# | O | O | Benutzerdefinierter Bereich |
+| 256 | Gelenk-Sollwert 0 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 257 | Gelenk-Sollwert 1 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 258 | Gelenk-Sollwert 2 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 259 | Gelenk-Sollwert 3 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 260 | Gelenk-Sollwert 4 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 261 | Gelenk-Sollwert 5 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 262 | Gelenkwinkel 0 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 263 | Gelenkwinkel 1 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 264 | Gelenkwinkel 2 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 265 | Gelenkwinkel 3 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 266 | Gelenkwinkel 4 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 267 | Gelenkwinkel 5 | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 268 | Gelenkstrom 0 | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 269 | Gelenkstrom 1 | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 270 | Gelenkstrom 2 | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 271 | Gelenkstrom 3 | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 272 | Gelenkstrom 4 | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 273 | Gelenkstrom 5 | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 274 | Gelenkinformation 0 | O | X |  |
+| 275 | Gelenkinformation 1 | O | X |  |
+| 276 | Gelenkinformation 2 | O | X |  |
+| 277 | Gelenkinformation 3 | O | X |  |
+| 278 | Gelenkinformation 4 | O | X |  |
+| 279 | Gelenkinformation 5 | O | X |  |
+| 280 | Gelenktemperatur 0 | O | X | Einheit Celsius |
+| 281 | Gelenktemperatur 1 | O | X | Einheit Celsius |
+| 282 | Gelenktemperatur 2 | O | X | Einheit Celsius |
+| 283 | Gelenktemperatur 3 | O | X | Einheit Celsius |
+| 284 | Gelenktemperatur 4 | O | X | Einheit Celsius |
+| 285 | Gelenktemperatur 5 | O | X | Einheit Celsius |
+| 286 | Gelenk 0 geschätzter Strom | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 287 | Gelenk 1 geschätzter Strom | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 288 | Gelenk 2 geschätzter Strom | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 289 | Gelenk 3 geschätzter Strom | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 290 | Gelenk 4 geschätzter Strom | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 291 | Gelenk 5 geschätzter Strom | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 292 | Gelenk 0 Stromdifferenz (geschätzt-gemessen) | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 293 | Gelenk 1 Stromdifferenz (geschätzt-gemessen) | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 294 | Gelenk 2 Stromdifferenz (geschätzt-gemessen) | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 295 | Gelenk 3 Stromdifferenz (geschätzt-gemessen) | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 296 | Gelenk 4 Stromdifferenz (geschätzt-gemessen) | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 297 | Gelenk 5 Stromdifferenz (geschätzt-gemessen) | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 298 | Gelenk 0 Stromdifferenz (geschätzt-gemessen)+LPF | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 299 | Gelenk 1 Stromdifferenz (geschätzt-gemessen)+LPF | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 300 | Gelenk 2 Stromdifferenz (geschätzt-gemessen)+LPF | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 301 | Gelenk 3 Stromdifferenz (geschätzt-gemessen)+LPF | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 302 | Gelenk 4 Stromdifferenz (geschätzt-gemessen)+LPF | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 303 | Gelenk 5 Stromdifferenz (geschätzt-gemessen)+LPF | O | X | Einheit 10mA / vorzeichenbehaftet |
+| 304 | Daten des externen FT-Sensors FX | O | X | 0.02 Einheit / vorzeichenbehaftet |
+| 305 | Daten des externen FT-Sensors FY | O | X | 0.02 Einheit / vorzeichenbehaftet |
+| 306 | Daten des externen FT-Sensors FZ | O | X | 0.02 Einheit / vorzeichenbehaftet |
+| 307 | Daten des externen FT-Sensors MX | O | X | 0.02 Einheit / vorzeichenbehaftet |
+| 308 | Daten des externen FT-Sensors MY | O | X | 0.02 Einheit / vorzeichenbehaftet |
+| 309 | Daten des externen FT-Sensors MZ | O | X | 0.02 Einheit / vorzeichenbehaftet |
+| 310 | Externe Achse Sollwert 0 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 311 | Externe Achse Sollwert 1 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 312 | Externe Achse Sollwert 2 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 313 | Externe Achse Sollwert 3 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 314 | Externe Achse Sollwert 4 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 315 | Externe Achse Sollwert 5 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 316 | Externe Achse Encoder 0 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 317 | Externe Achse Encoder 1 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 318 | Externe Achse Encoder 2 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 319 | Externe Achse Encoder 3 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 320 | Externe Achse Encoder 4 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 321 | Externe Achse Encoder 5 | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 322 | Reserviert (zukünftiges System) | X | X |  |
+| 323 | Reserviert (zukünftiges System) | X | X |  |
+| 324 | Reserviert (zukünftiges System) | X | X |  |
+| 325 | Reserviert (zukünftiges System) | X | X |  |
+| 326 | Reserviert (zukünftiges System) | X | X |  |
+| 327 | Reserviert (zukünftiges System) | X | X |  |
+| 328 | Reserviert (zukünftiges System) | X | X |  |
+| 329 | Reserviert (zukünftiges System) | X | X |  |
+| 330 | TCP reference X (Sollwert) | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 331 | TCP reference Y (Sollwert) | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 332 | TCP reference Z (Sollwert) | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 333 | TCP reference RX (Sollwert) | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 334 | TCP reference RY (Sollwert) | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 335 | TCP reference RZ (Sollwert) | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 336 | TCP-Position X | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 337 | TCP-Position Y | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 338 | TCP-Position Z | O | X | Einheit 0.1mm / vorzeichenbehaftet |
+| 339 | TCP-Position RX | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 340 | TCP-Position RY | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 341 | TCP-Position RZ | O | X | Einheit 0.02deg / vorzeichenbehaftet |
+| 342 | TCP-Geschwindigkeit X | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 343 | TCP-Geschwindigkeit Y | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 344 | TCP-Geschwindigkeit Z | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 345 | TCP-Geschwindigkeit (Betrag) | O | X | 0.5 Einheit / vorzeichenbehaftet |
+| 346 | Reserviert (zukünftiges System) | X | X |  |
+| 347 | Reserviert (zukünftiges System) | X | X |  |
+| 348 | Reserviert (zukünftiges System) | X | X |  |
+| 349 | Reserviert (zukünftiges System) | X | X |  |
+| 350 | Reserviert (zukünftiges System) | X | X |  |
+| 351 | Reserviert (zukünftiges System) | X | X |  |
+| 352 | Reserviert (zukünftiges System) | X | X |  |
+| 353 | Reserviert (zukünftiges System) | X | X |  |
+| 354 | Reserviert (zukünftiges System) | X | X |  |
+| 355 | Reserviert (zukünftiges System) | X | X |  |
+| 356 | Reserviert (zukünftiges System) | X | X |  |
+| 357 | Reserviert (zukünftiges System) | X | X |  |
+| 358 | Reserviert (zukünftiges System) | X | X |  |
+| 359 | Reserviert (zukünftiges System) | X | X |  |
+| 360 | Reserviert (zukünftiges System) | X | X |  |
+| 361 | Reserviert (zukünftiges System) | X | X |  |
+| 362 | Reserviert (zukünftiges System) | X | X |  |
+| 363 | Reserviert (zukünftiges System) | X | X |  |
+| 364 | Reserviert (zukünftiges System) | X | X |  |
+| 365 | Reserviert (zukünftiges System) | X | X |  |
+| 366 | Reserviert (zukünftiges System) | X | X |  |
+| 367 | Reserviert (zukünftiges System) | X | X |  |
+| 368 | Reserviert (zukünftiges System) | X | X |  |
+| 369 | Reserviert (zukünftiges System) | X | X |  |
+| 370 | Reserviert (zukünftiges System) | X | X |  |
+| 371 | Reserviert (zukünftiges System) | X | X |  |
+| 372 | Reserviert (zukünftiges System) | X | X |  |
+| 373 | Reserviert (zukünftiges System) | X | X |  |
+| 374 | Reserviert (zukünftiges System) | X | X |  |
+| 375 | Motion Generator: Parameter 0 | O | O |  |
+| 376 | Motion Generator: Parameter 1 | O | O |  |
+| 377 | Motion Generator: Parameter 2 | O | O |  |
+| 378 | Motion Generator: Parameter 3 | O | O |  |
+| 379 | Motion Generator: Parameter 4 | O | O |  |
+| 380 | Motion Generator: Parameter 5 | O | O |  |
+| 381 | Motion Generator: Parameter Geschwindigkeit | O | O |  |
+| 382 | Motion Generator: Parameter Beschleunigung | O | O |  |
+| 383 | Motion Generator: - | O | O |  |
+| 384 | Motion Generator: - | O | O |  |
+| 385 | Motion Generator: - | O | O |  |
+| 386 | Motion Generator: - | O | O |  |
+| 387 | Motion Generator: - | O | O |  |
+| 388 | Motion Generator: Bewegungsbefehl | O | O |  |
+| 389 | Motion Generator: Fehlermeldung | O | O |  |
+| EOT |
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server_items/example_2005_modbus_server
+I.5 Beispiel 2005. Modbus-Server
+
+# Beispiel 2005. Modbus-Server
+
+**Verwendete Funktionen:** Kimons-M (Simulation eines Modbus-Clients)
+
+MODBUS TCP/IP ist eine Variante von MODBUS, einer Familie einfacher, herstellerunabhängiger Industrieprotokolle, und dient zum Überwachen und Steuern von Automatisierungsgeräten.
+
+Das RB-System unterstützt sowohl den Modbus-Servermodus (= Slave-Modus) als auch den Client-Modus (= Master-Modus).
+
+[Abbildung: RB-System als Client (oben) und als Server (unten, gestrichelter Rahmen)]
+
+**Dieses Dokument behandelt den Fall, dass das RB-System als Modbus-Server arbeitet.** Dies ist der gestrichelte Rahmen im obigen Bild.
+
+## 1. Einzelheiten
+
+### 1.1 Function Codes und Fehlercodes des Servers
+
+Der Modbus-Server von RB ist bei laufendem System immer aktiv und verwendet den Modbus-Standardport 502. Er erlaubt Verbindungen mehrerer Clients und führt die folgenden Befehle aus.
+
+|  | Function Code | Funktionsname |
+|---|---|---|
+| Bit
+Adresse | 2 | Read Discrete Inputs |
+|  | 1 | Read Coils |
+|  | 5 | Write Single Coil |
+|  | 15 | Write Multiple Coils |
+| 16 Bit (Word)
+Adresse | 4 | Read Input Registers |
+|  | 3 | Read Multiple Holding Registers |
+|  | 6 | Write Single Holding Register |
+|  | 16 | Write Multiple Holding Registers |
+
+Greift ein Client auf eine falsche Adresse zu, verwendet er einen Wert außerhalb des gültigen Bereichs oder sendet er einen ungültigen Befehl, werden die folgenden Fehlermeldungen zurückgegeben.
+
+| Exception Code | Bezeichnung der Ausnahme |
+|---|---|
+| 1 | Illegal Function |
+| 2 | Illegal Data Address |
+| 3 | Illegal Value |
+
+### 1.2 Adressbelegung
+
+Die Adressbelegung des Modbus-Servermodus von RB finden Sie in [Anhang I](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server) des Produkthandbuchs.
+
+[Abbildung: Vorschau der Modbus-Adressbelegung]
+
+Mit dem passenden Modbus Function Code können Sie Daten im RB-System lesen oder schreiben.
+
+[Abbildung: Datenaustausch zwischen dem RB-System als Server (= Slave) und SPS / PC / MES als Client (= Master)]
+
+Beispiel 2005
+
+## 2. Schritt für Schritt: Daten mit einem Simulator lesen und schreiben
+
+Verwenden Sie nun die oben beschriebenen Function Codes und Adressen. Dieses Beispiel nutzt Kimons-M, ein Simulationsprogramm für Modbus-Clients. Verbinden Sie den PC mit der Steuerbox und lesen und schreiben Sie zuerst Bitdaten und dann Word-Daten.
+
+### 2.1 Mit der Steuerbox verbinden
+
+Geben Sie für die Verbindung zum Modbus-Server von RB die IP-Adresse der Steuerbox des Roboters ein.
+
+[Abbildung: Eingabe der IP-Adresse im Fenster der Kommunikationsinformationen]
+
+### 2.2 Schreib- und Lesefunktionen im Überblick
+
+Mit der Funktion „write“ des Beispielprogramms können Sie Daten bit- oder wortweise schreiben.
+
+[Abbildung: Fenster Write Bit Data (links) und Fenster Write Word data (rechts)]
+
+Mit der Funktion „Read definition“ des Beispielprogramms können Sie Daten bit- oder wortweise lesen.
+
+[Abbildung: Fenster Read Definition]
+
+### 2.3 Zustand der Digitalausgänge lesen
+
+Um zum Beispiel die Digitalausgänge (Bitdaten) der Steuerbox zu lesen, stellen Sie wie unten gezeigt die passende Adresse ein.
+
+Bsp.: Die Adresse von „Digitalausgang 0“ ist 16.
+
+[Abbildung: Suchen der Adresse von Digitalausgang 0 in der Adressbelegung und Eingabe von 16 im Fenster Read Definition]
+
+[Abbildung: Video]
+
+Wie das obige Video zeigt, kann das Client-Programm den Zustand der Digitalausgänge der Steuerbox lesen.
+
+### 2.4 Digitalausgang ändern
+
+Um als weiteres Beispiel einen Digitalausgang der Steuerbox zu ändern, können Sie die Schreibfunktion des Clients wie unten gezeigt verwenden.
+
+Bsp.: Die Adresse von „Digitalausgang 0“ ist 16.
+
+[Abbildung: Fenster Write Single/Multiple Coil, das einen Wert in die Adresse 16 schreibt]
+
+[Abbildung: Video]
+
+Wie das obige Video zeigt, ändert sich der Zustand der Digitalausgänge der Steuerbox entsprechend den vom Modbus-Client gesendeten Werten.
+
+### 2.5 TCP-Position lesen
+
+Um als weiteres Beispiel die TCP-Position (Word-Daten) zu lesen, nehmen Sie folgende Einstellung vor.
+
+Die Adresse des „TCP-X-Werts“ ist 330.
+
+[Abbildung: Suchen der Adresse des TCP-X-Werts in der Adressbelegung und Eingabe von 330 im Fenster Read Definition]
+
+[Abbildung: Video]
+
+Wie das obige Video zeigt, kann das Client-Programm die Werte der TCP-Pose (Word-Daten) lesen.
+
+### 2.6 In den Benutzervariablenbereich schreiben
+
+Im folgenden Beispiel werden Word-Daten in den Benutzervariablenbereich (128 bis 255) der Modbus-Adressbelegung geschrieben.
+
+[Abbildung: Fenster Write Single/Multiple Register, das einen Wert in die Adresse 128 schreibt]
+
+[Abbildung: Video]
+
+Über diesen Bereich können beliebige Word-Daten in das Robotersystem geschrieben und im Roboterprogramm für verschiedene Zwecke verwendet werden.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_modbus_server).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/modbus_server_items/example_modbus_tcp_using_q_series
+I.6 Beispiel: Modbus TCP mit der Q-Serie
+
+# Beispiel: Modbus TCP mit der Q-Serie
+
+**Verwendete Funktionen:** Modbus TCP (CPU der Mitsubishi-Q-Serie mit integriertem Ethernet-Anschluss – Q03UDVCPU)
+
+Diese Seite erklärt, wie Sie über die Funktion Predefined Protocol einer CPU mit integriertem Ethernet-Anschluss (Q03UDVCPU) per MODBUS/TCP mit dem RB-System kommunizieren. Für SPS-Einstellungen und Kontaktplan wird GX Works2 verwendet.
+
+Beispiel
+
+## 1. Schritt für Schritt: Über Modbus TCP mit einer SPS der Q-Serie kommunizieren
+
+Stellen Sie in der SPS Kommunikationsprotokoll und Ethernet-Anschluss ein, erstellen Sie den Kontaktplan und lesen und schreiben Sie dann Daten im RB-System.
+
+### 1.1 Predefined Protocol erstellen (GX Works2)
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+1. Klicken Sie auf 'Tool'.
+2. Klicken Sie auf 'Predefined Protocol Support Function' > 'Built-in Ethernet'.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+3. Klicken Sie auf 'New'.
+4. Klicken Sie auf 'Add'.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+5. Wählen Sie unter Model 'MODBUS/TCP'.
+6. Wählen Sie unter Protocol Name die gewünschte Function.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+7. Fügen Sie so viele Functions wie benötigt hinzu und klicken Sie dann auf 'Variable Unset'.
+8. Klicken Sie auf 'Variable Unset error'.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+9. Geben Sie den zu verwendenden Operanden ein.
+10. Wiederholen Sie die obige Einstellung für jedes Variable Unset.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+11. Klicken Sie auf Tool > Setting Device List, um die eingestellten Operanden wie unten gezeigt zu prüfen.
+
+[Abbildung: Bildschirm Predefined Protocol erstellen (GX Works2)]
+
+12. Klicken Sie auf 'Write to Module'.
+13. Klicken Sie auf 'Execute'.
+
+### 1.2 Integrierten Ethernet-Anschluss einstellen (GX Works2)
+
+[Abbildung: Bildschirm Integrierten Ethernet-Anschluss einstellen (GX Works2)]
+
+1. Doppelklicken Sie auf Project > Parameter > PLC Parameter.
+2. Stellen Sie die zu verwendende IP-Adresse ein. (Die ersten drei Zahlen müssen mit denen des RB-Systems übereinstimmen.)
+3. Klicken Sie auf 'Open Setting'.
+
+[Abbildung: Bildschirm Integrierten Ethernet-Anschluss einstellen (GX Works2)]
+
+4. Stellen Sie Protocol auf TCP, Open System auf Predefined Protocol und TCP Connection auf Active.
+5. Geben Sie den gewünschten Port, die IP des RB-Systems, den Port 502 (MODBUS/TCP-Standard) und die zu verwendende Adresse ein.
+
+### 1.3 Kontaktplan erstellen (GX Works2)
+
+**1) Socket öffnen**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Startschalter M0 zum Öffnen
+- M1, das über M0 ein High-Pulssignal ausgibt
+- M2 → High, wenn der Socket geöffnet ist, M3 → High bei einem Problem
+- Nach dem Öffnen: M2 High und M3 Low bedeutet normalen Abschluss, M2 und M3 beide High bedeutet fehlerhaften Abschluss
+
+**2) Befehl zum Lesen und Schreiben von Daten**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Befehlsschalter M6 zum Senden/Empfangen des Protokolls, SM412 (1-Sekunden-Takt)
+- Speichern Sie die in Predefined Protocol erstellten Protokollnummern in D2990 bis D2992. Ist s der Operand des Sende-/Empfangsbefehlsblocks, müssen die Protokollnummern in den Operanden s+2 bis s+9 gespeichert werden.
+- Operandenwerte der Function zum Lesen von Coil-Daten. Geben Sie in D160 die erste zu lesende Adresse und in D161 die Anzahl der zu lesenden Bits ein. (→ Liest 32 Bit ab Adresse 0.)
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Operandenwerte der Function zum Lesen von Registerdaten. Geben Sie in D180 die erste zu lesende Adresse und in D181 die Anzahl der zu lesenden Wörter (je 2 Byte) ein. (→ Liest 2 Wörter ab Adresse 0, also 32 Bit.)
+- Operandenwerte der Function zum Schreiben von Daten in ein einzelnes Register. Geben Sie in D190 die eine Zieladresse und in D191 die zu schreibenden Daten innerhalb eines Worts (2 Byte) ein. (→ Da es sich um ein Wort handelt, wird der Wert 5 in die Adressen 16 bis 31 eingetragen.)
+- Sendet und empfängt Daten auf Basis der in den Request-Operanden eingetragenen Werte. M8 → High bei Abschluss, M9 → High bei einem Problem
+- Speichert den Fehlerwert in D167.
+
+**3) Gelesene und geschriebene Daten bestätigen**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Nach dem Senden und Empfangen: M8 High und M9 Low bedeutet normalen Abschluss, M8 und M9 beide High bedeutet fehlerhaften Abschluss
+
+**4) Schließen bei Verbindungsverlust vorbereiten**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Wechselt M18 von High auf Low, wird M19 → High.
+- Ist M19 High und M4 wegen des normal geöffneten Sockets High, wird M20 → High.
+
+**5) Socket schließen**
+
+[Abbildung: Bildschirm Kontaktplan erstellen (GX Works2)]
+
+- Wird der Schalter M12 zum Schließen des Sockets auf High gesetzt, gibt M13 ein High-Pulssignal aus.
+- Wird M12 auf High gesetzt, wird der Schließbefehl ausgeführt. M14 → High bei Abschluss, M15 → High bei fehlerhaftem Abschluss
+- Wird M20 High, wird der Schließbefehl ausgeführt. M14 → High bei Abschluss, M15 → High bei fehlerhaftem Abschluss
+- Nach dem Schließen: M14 High und M15 Low bedeutet normalen Abschluss, M14 und M15 beide High bedeutet fehlerhaften Abschluss
+- Wird M14 High und ist der Schließbefehl beendet, wird M21 zurückgesetzt.
+
+### 1.4 Über MODBUS/TCP mit dem RB-System kommunizieren
+
+- Read: Liest Daten aus dem RB-System.
+- Write: Ändert Daten im RB-System auf den gewünschten Wert.
+
+Bei Bit- und Word-Werten sind die Funktionen den folgenden Adressen zugeordnet.
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+**Read Coils**
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+Liest die Bits an den Adressen 0 bis 32. (D160 = K0, D161 = K32)
+
+**TCP reference lesen**
+
+[Abbildung: Adressen von TCP reference X, Y und Z und der Kontaktplan zum Lesen]
+
+Prüfen Sie die Adressen von TCP reference X, Y und Z (330 bis 332) und lesen Sie sie mit D180 = K330 und D181 = K3.
+
+**In das User General Purpose Register schreiben**
+
+[Abbildung: Adressen des User General Purpose Register, die Variablen SD_MOD_USER_ und der Kontaktplan zum Schreiben von Werten]
+
+In die Adressen 128 bis 255 (User General Purpose Register) können Sie beliebige Werte eintragen. Wählen Sie Script > Global Variable > SD_MOD_USER_ und geben Sie eine Zahl von 0 bis 127 ein.
+
+### 1.5 Ausführen und prüfen
+
+[Abbildung: Video]
+
+**Warum D1000 und D2000 geprüft werden**
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+- Einstellung der normalen Antwort von RD Coils: Operandendaten → D2000 (D2001 bis D3000)
+- Einstellung der normalen Antwort von RD Holding Registers: Operandendaten → D1000 (D1001 bis D1125)
+
+[Abbildung: Video]
+
+**Zuordnung der Digitalausgänge zu den Operandenbits**
+
+Wenn die Digitalausgänge 12 und 15 des RB-Systems High sind
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+Wie oben gezeigt werden die Bits 4 und 7 High. Digitalausgang 15 des RB-Systems ist D2002.7 zugeordnet und 12 ist D2002.4 zugeordnet.
+
+Wenn die Digitalausgänge 4 und 7 des RB-Systems High sind
+
+[Abbildung: Bildschirm Über MODBUS/TCP mit dem RB-System kommunizieren]
+
+Wie oben gezeigt werden die Bits E und C High. Digitalausgang 4 des RB-Systems ist D2002.C zugeordnet und 7 ist D2002.F zugeordnet.
+
+Dies gilt bei Verwendung von RD Coils. Bei Verwendung von RD Holding Register ist Digitalausgang 15 des RB-Systems address.0 und 0 address.F zugeordnet.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/others/modbus_tcp_q_series).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/brake_system
+L. Bremssystem
+
+# Bremssystem
+
+Das Bremssystem an jeder Achse des Roboterarms besteht aus Tragrahmen, Magnetspule, Bremsring, Bremswelle, Bremsfeder und Bremsflügel, die wie unten gezeigt am Robotergelenk montiert sind.
+
+[Abbildung]
+
+Ist die Magnetspule eingeschaltet, wird der mechanische Eingriff zwischen dem Drehradius des Bremsrings und dem Bremsflügel aufgehoben. Ist die Magnetspule ausgeschaltet, greifen das Ende des Bremsrings und der Bremsflügel ineinander und die Drehung der Antriebswelle wird gestoppt.
+
+Wenn sich der Bremsring dreht und den Bremsflügel verdrängt, kehrt der Flügel durch die Federkraft zurück. Durch den mechanischen Eingriff wirkt die Bremse dann in beide Richtungen und hält die Antriebswelle in beiden Drehrichtungen fest.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/appendix/rules
+M. Vorschriften über Arbeitsschutznormen und Bekanntmachung über Sicherheitsinspektionen (Korea)
+
+# Vorschriften über Arbeitsschutznormen und Bekanntmachung über Sicherheitsinspektionen (Korea)

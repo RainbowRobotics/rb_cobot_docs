@@ -1,0 +1,40 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/io_control_items/d_out_digital_out_function_items/example_5001_bit_comb_program_op
+
+# Example 5001. Bit Comb. Program Op.
+
+## 1. Details
+
+### 1.1 Work concept
+
+- The robot picks up the specified cup out of three cups and puts it down at the discharge position.
+- The gripper is connected to [Digital output 4].
+- The number of the cup to pick up is received from the PLC through the [bit combination of digital inputs 0~3].
+- When the PLC gives a signal to digital input 4 of the robot, the robot reads digital inputs 0~3 as a bit combination and recognizes the cup number.
+- The robot then sends the received number back to the PLC through digital outputs 0~3 and performs the work.
+- When the work is complete, the robot sets digital outputs 0~3 back to 0 to tell the PLC that the work is complete.
+
+[Figure: Concept screen]
+
+### 1.2 Signal order between the PLC and the robot
+
+| Order | PLC | ROBOT |
+|---|---|---|
+| 1 | Send the cup number (bit combination) | |
+| 2 | Set the cup number ready signal (robot D.In 4) | |
+| 3 | | Wait for the D.In 4 signal |
+| 4 | | Read the bit combination (D.In 0~3) |
+| 5 | | Return the bit combination value through D.Out 0~3 |
+| 6 | Reset the D.In 4 signal of the robot | |
+| 7 | Reset the D.In 0~3 signals of the robot | Robot motion |
+| 8 | | Reset D.Out 0~3 |
+| 9 | Return to the beginning | Return to the beginning |
+
+Example 5001
+
+## 2. Try it: Move the cup whose number the PLC sends
+
+If you turn the signal order above into a program as it is, you get the following.
+
+[Figure: Example program screen]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/bit_comb_program_operation).

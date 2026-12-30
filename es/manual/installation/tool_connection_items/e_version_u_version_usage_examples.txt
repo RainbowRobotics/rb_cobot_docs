@@ -1,0 +1,39 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/installation/tool_connection_items/e_version_u_version_usage_examples
+
+# Ejemplos de uso de E Version y U Version
+
+- Para utilizar la salida digital de la herramienta, la siguiente figura muestra cómo activar una carga con una alimentación de 12V o 24V.
+
+La tensión de salida puede definirse en el bloque Tool Out.
+
+[Figura]
+
+[CONSEJO]
+Se recomienda encarecidamente utilizar un diodo de protección para las cargas inductivas, como se muestra en la siguiente figura.
+
+[Figura]
+
+- La entrada digital de la herramienta es de tipo PNP. Por lo tanto, si el terminal de entrada no está conectado (floating), el puerto de entrada se lee como nivel bajo (Low, 0). Las especificaciones eléctricas son las siguientes.
+
+| - | Mínimo | Típico | Máximo | Unidad |
+| Tensión de entrada | 0 | - | 24 | V |
+| Tensión lógica baja | - | - | 3 | V |
+| Tensión lógica alta | 4 | - | - | V |
+
+- La siguiente figura muestra cómo conectar un botón sencillo para utilizar la entrada digital de la herramienta.
+
+[Figura]
+
+- E Version y U Version no admiten entradas analógicas de herramienta.
+
+PRECAUCIÓN
+
+- Las especificaciones técnicas detalladas y los ejemplos de cableado se incluyen en el apéndice D.
+
+- Para consultar la sección transversal de la brida de herramienta, véase el apéndice C.
+
+La brida de herramienta admite la comunicación serie RS485, con las siguientes especificaciones.
+
+| Velocidad de transmisión | 9600, 19200, 38400, 57600, 115200, 1M |
+| Bits de parada | 1,2 |
+| Paridad | Ninguna, impar, par |

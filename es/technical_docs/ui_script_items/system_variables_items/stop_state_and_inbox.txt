@@ -1,0 +1,66 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/ui_script_items/system_variables_items/stop_state_and_inbox
+
+# Estado de parada e Inbox
+
+## 12.6.20 SD_OP_STAT_COLLISION_OCCUR
+
+Variable que indica si se ha detectado una colisión externa.
+
+- 0 = En reposo
+- 1 = Se ha detectado una colisión externa
+
+## 12.6.21 SD_OP_STAT_SOS_FLAG
+
+Variable que indica si se ha producido un problema en la alimentación de la caja de control, en el controlador de las articulaciones del robot u otro.
+
+- 0 = En reposo
+
+## 12.6.22 SD_OP_STAT_SELF_COLLISION
+
+Variable que indica que el robot está a punto de sufrir una autocolisión durante el movimiento.
+
+- 0 = En reposo
+- 1 = Entrada en el rango de autocolisión
+
+## 12.6.23 SD_OP_STAT_ESTOP_OCCUR
+
+Variable que indica si el programa/robot está en pausa.
+
+- 0 = En reposo
+- 1 = Estado de pausa
+
+## 12.6.24 SD_OP_STAT_EMS_FLAG
+
+Variable que indica al usuario si hay una singularidad (= el algoritmo de control del robot no tiene solución).
+
+- 0 = En reposo
+
+## 12.6.25 SD_DIGITAL_IN_CONFIG_\#
+
+SD_DIGITAL_IN_CONFIG_0
+
+SD_DIGITAL_IN_CONFIG_1
+
+Indica la información de los dos terminales de parada de protección. (Din 16/17)
+
+## 12.6.26 SD_INBOX_TRAP_FLAG_\#
+
+SD_INBOX_TRAP_FLAG_0
+
+SD_INBOX_TRAP_FLAG_1
+
+Variable que indica si una parte determinada del robot ha entrado en un área determinada (Inbox).
+
+## 12.6.27 SD_INBOX_CHECK_MODE_\#
+
+SD_INBOX_CHECK_MODE_0
+
+SD_INBOX_CHECK_MODE_1
+
+Modo de comprobación de Inbox.
+
+- 0: Sin comprobación
+- 1: Check Tool Flange Center (comprueba si el TFC está en el área de Inbox)
+- 2: Check Tool Center Point (comprueba si el TCP está en el área de Inbox)
+- 3: Check Tool Box (comprueba si la caja virtual configurada en el extremo del brazo robótico ha entrado en el área de Inbox)
+- 4: Check All (1,2,3)

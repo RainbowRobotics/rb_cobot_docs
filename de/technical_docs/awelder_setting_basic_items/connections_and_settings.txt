@@ -1,0 +1,61 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/awelder_setting_basic_items/connections_and_settings
+
+# Anschlüsse und Einstellungen
+
+Wenn Sie einen Roboter von Rainbow Robotics mit einem analogen Schweißgerät verbinden, müssen Sie zuerst im Bereich [Devices] der Seite [Setup] die folgenden Punkte einstellen.
+
+[Abbildung]
+
+## 1. ① Startsignal für das Lichtbogenschweißen
+
+- Einstellung des Ausgangssignals zum Ein-/Ausschalten des Schweißens. Legen Sie den Digitalausgang fest, über den die Steuerbox das Start-/Endsignal an das Schweißgerät sendet.
+
+## 2. ② Rückmeldesignal der Lichtbogenerzeugung
+
+- Legen Sie den Eingang fest, über den das Schweißgerät meldet, ob das Schweißen begonnen hat und der Lichtbogen normal gezündet wurde.
+- Anhand des Signals am eingestellten Eingang kann der Roboter prüfen, ob das Schweißen begonnen hat und der Lichtbogen normal erzeugt wird.
+- Je nach Schweißgerät ist dieses Signal möglicherweise nicht vorhanden. Wählen Sie in diesem Fall die Option None.
+
+## 3. ③ Signal Drahtvorschub vorwärts (Inching)
+
+- Einstellung zum Vorschieben des Schweißdrahts beim Teachen und Einrichten. Ist sie vorgenommen, kann der Draht beim Teachen über die Roboter-UI vorgeschoben werden.
+- Je nach Schweißgerät ist dieses Signal möglicherweise nicht vorhanden. Wählen Sie in diesem Fall die Option None.
+
+## 4. ④ Signal Drahtrückzug (Back/Re-Inching)
+
+- Einstellung zum Zurückziehen des Schweißdrahts beim Teachen und Einrichten. Ist sie vorgenommen, kann der Draht beim Teachen über die Roboter-UI zurückgezogen werden.
+- Je nach Schweißgerät ist dieses Signal möglicherweise nicht vorhanden. Wählen Sie in diesem Fall die Option None.
+
+## 5. ⑤ Analogport zum Einstellen des Schweißstroms
+
+- Die Steuerbox hat 4 Analogausgänge (A.Out 0 ~ A.Out 3). Wählen Sie, welcher davon zum Einstellen des Schweißstroms verwendet wird.
+- Werden die Schweißbedingungen (Strom usw.) manuell am Schweißgerät (z. B. mit einem Drehknopf) eingestellt, ist diese Einstellung nicht erforderlich.
+
+## 6. ⑥ Analogport zum Einstellen der Schweißspannung
+
+- Die Steuerbox hat 4 Analogausgänge (A.Out 0 ~ A.Out 3). Wählen Sie, welcher davon zum Einstellen der Schweißspannung verwendet wird.
+- Werden die Schweißbedingungen (Stromstärke usw.) manuell am Schweißgerät eingestellt, ist diese Einstellung nicht erforderlich.
+
+## 7. ⑦ Einstellung der Kennlinie des Schweißstroms
+
+- Der Analogausgang der Steuerbox arbeitet mit 0~10V. Hier wird zugeordnet, wie viel Volt am Analogausgang ausgegeben werden, wenn der Benutzer den gewünschten Schweißstrom eingibt.
+- Der hier einzugebende Wert hängt von den Eigenschaften und Spezifikationen des Schweißgeräts ab.
+- Werden die Schweißbedingungen (Stromstärke usw.) manuell am Schweißgerät eingestellt, ist diese Einstellung nicht erforderlich.
+
+## 8. ⑧ Einstellung der Kennlinie der Schweißspannung
+
+- Der Analogausgang der Steuerbox arbeitet mit 0~10V. Hier wird zugeordnet, wie viel Volt am Analogausgang ausgegeben werden, wenn der Benutzer die gewünschte Schweißspannung eingibt.
+- Der hier einzugebende Wert hängt von den Eigenschaften und Spezifikationen des Schweißgeräts ab.
+- Werden die Schweißbedingungen (Stromstärke usw.) manuell am Schweißgerät eingestellt, ist diese Einstellung nicht erforderlich.
+
+## 9. ⑨ Eingabehilfe für den Benutzer
+
+- Einstellung, mit der beim Teachen Standardwerte in die UI der Schweißfunktion eingetragen werden.
+
+Sind Roboter und Schweißgerät zum Beispiel wie unten gezeigt verbunden, ergeben sich die folgenden Einstellungen.
+
+[Abbildung]
+[Abbildung]
+
+- Im obigen Beispiel ist eingestellt, dass bei einem Schweißstrom von 350A 10V ausgegeben werden.
+- Stellt der Benutzer den Schweißstrom zum Beispiel auf 200A ein, gibt der Analogausgang des Roboters etwa 5.7V aus. (10V x 200 / 350 = 5.7V)

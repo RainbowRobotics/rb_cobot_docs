@@ -1,0 +1,750 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/variables_items/assign_function
+8.9.1 Assign Function
+
+# Assign Function
+
+[Figure]
+
+Declare and designate the value of a variable. Variables can be changed through the program to allow for greater flexibility with conditionals.
+
+A variable can be one of the 5 following types:
+
+- Variable Type: Saves a single numerical (float) variable.
+- Array Type: Saves multiple values in a list. The maximum length of the array is 10.
+- Point Type: Saves position information (saves x, y, z, Rx, Ry, Rz).
+- Joint Type: Saves joint angle information(saves J0, J1, J2, J3, J4, J5).
+- String Type: Saves a string (alphabetic and numerical characters – e.g. “ASDF1234”)
+
+When the Assign function is added to the program tree, it will look as shown below.
+
+[Figure]
+
+To assign a variable, click on Assign and a popup will appear. Then, the variable can then be assigned within the popup.
+
+Multiple variables can be declared by clicking the Add button. To save the variable, click on the Set button.
+
+If multiple declarations are made, the program tree will show how many variables of each type were declared.
+
+If a declaration is made, the variable name and initial value will be displayed on the tree as shown below.
+
+[Figure]
+
+An example popup window of the Assign function is shown below.
+
+[Figure]
+
+① Declares the type of variable(Variable, Array, Point, Joint, String).
+
+② Sets the name of the variable.
+
+③ Sets the initial value during the declaration.
+
+- For the Variable Type, the initial value is set as a single number (e.g. 1).
+- For the Array type, place initial values within curly braces (e.g., {100, 200, 300}).
+- For the Point, Joint type, use curly braces around the initial values, which will be in the form of an array of six lengths, (e.g., {300, 300, 300, 0, 90, 0}).
+- For the String type, put use quotations around the string for the initial value (e.g., “hello_rb5”).
+
+④ Button for the Point/Joint type.
+
+The six coordinates (Point : x,y,z,Rx,Ry,Rz / Joint : J0, J1, J2, J3, J4, J5) of the current robot configuration are imported as initial values.
+
+## 1. Details
+
+### 1.1 Icon and variable types
+
+The [Assign] function is used to create (declare) variables or assign values to them.
+
+The [Assign] icon is shown below.
+
+Click the icon to add the [Assign] function to the program tree as shown below.
+
+With the [Assign] function you can create a new variable or assign a value. The variable can be declared as one of the following types.
+
+- Variable
+- Array
+- Point
+- Joint
+- String
+
+[Figure: Assign icon]
+
+[Figure: Assign function added to the program tree]
+
+Each variable type is defined as follows.
+
+**Variable**
+
+Single numeric element (ex. my_var = 8.15)
+
+**Array**
+
+Multiple numeric elements (ex. my_arr = {0, 1, 2, 3})
+
+**Point**
+
+These elements consist of 6 numbers.
+
+An object for saving TCP posture information. (ex. my_pnt = {100,200,300,0,90,0})
+
+**Joint**
+
+These elements consist of 6 numbers.
+
+An object for saving joint angle posture information. (ex. my_jnt = {10,20,30,40,0,90})
+
+**String**
+
+A string of ASCII characters (ex. my_str = “hello RB”)
+
+[Figure: Variable type, name, initial value and add button in the Assign settings window]
+
+1. Select the type of variable to create/declare/assign.
+2. Enter the variable name.
+3. Enter the initial value. (Not required)
+4. You can create several variables in one Assign command.
+
+[Figure: Assign settings window with variables of several types declared]
+
+Variables created with [Assign] can be used in the [Script] command and others.
+
+The [Script] command icon is shown below. In the Script window you can call expressions or functions for many purposes.
+
+[Figure: Script icon]
+
+To enter a variable name in the Script input window, you can type it on the keyboard or use the input helper on the left of the keyboard.
+
+[Figure: Script input window and the input helper on the left of the keyboard]
+
+### 1.2 Kinds of variables
+
+Variables are divided into Local Variables, Global Variables, ROM variables and System Variables.
+
+**Local variable**
+
+Variables used only in the program (project) in which they are declared.
+
+**Global variable**
+
+Common variables that can be used not only in the program in which they are declared but also in the subprograms it calls.
+
+You can declare them yourself, or use the global variables declared beforehand by the manufacturer.
+
+**ROM variable**
+
+Variables that keep their values even when the program ends or the control box reboots.
+
+The manufacturer has declared 10 ROM variables beforehand.
+
+**System variable**
+
+Variables that show the state or information of the system.
+
+They cover many items such as joint information, motion information and system state, and are declared beforehand by the manufacturer.
+
+### 1.3 ROM variables
+
+**General variable:**
+
+When the program ends or the system power is turned off, the data saved in normal variables is deleted.
+
+**ROM variable:**
+
+The data in these variables stays saved in the system even when the program ends or the system power is turned off.
+
+The names of ROM variables are predefined in the form _ROM_#.
+
+[Figure: Script window for selecting a global variable in the input helper]
+
+### 1.4 Naming rules for global variables
+
+- Like other variables, global variables have the following 5 types.
+
+Variable, Array, Point, Point, String.
+- The variable name must be declared in the set format.
+
+“_V_” + “Variable name”
+
+```text
+_V_Global_Variable
+_A_Global_Array
+_P_Global_Point
+_J_Global_Joint
+_S_Global_String
+```
+
+- Global variables are volatile, so all their data is deleted when the program stops.
+- With a subprogram, you can keep using the data without losing it.
+
+[Figure: Assign settings window that declares global variables]
+
+### 1.5 DB variables
+
+[Figure: Assign icon]
+
+[Figure: Script icon]
+
+- With this function, variable values are kept even when the control box is restarted. Variables declared in the main program can also be accessed in subprograms, so data can be shared consistently across the whole program structure.
+
+[Figure: Script example using db_write and db_read]
+
+Example 1002
+
+## 2. Try it: Create a variable and change its value
+
+Start by creating a variable, then use a local variable and a global variable.
+
+### 2.1 Create and use a variable
+
+[Figure: Icon and features video]
+
+Example of creating and using a variable
+
+### 2.2 Calculate with local variables
+
+[Figure: Program that uses the local variables a, b and c]
+
+1. Declares a, b and c with the initial values 3, 7 and 0.
+2. `c = 0`
+3. `c = a + b = 3 + 7`
+4. `c = 10`
+5. `b = a – c = 3 – 10`
+6. `b = -7`
+
+[TIP]
+The [Debug] function is used to check what value is saved in the variable name you enter.
+
+[Figure: Local variable video]
+
+### 2.3 Increase by 1 in each repeat
+
+[Figure: Program in which cnt increases by 1 in each repeat]
+
+Declares 'cnt' with the initial value 0.
+
+The value of 'cnt' increases by 1 each time the Repeat runs.
+
+[TIP]
+The [Debug] function is used to check the value saved in the variable name you enter.
+
+[Figure: Local variable video]
+
+### 2.4 Use a predefined global variable
+
+This example uses a global variable predefined in the system.
+
+The predefined variable names have the form **_GDATA_#**.
+
+[Figure: Main program and sub program that use _GDATA_0]
+
+- **Main Program**: Uses **_GDATA_0** directly without declaring a variable. (It is already declared.)
+- **Sub Program**: Uses the global variable whose value was changed in the main program.
+
+[Figure: Global variable video]
+
+### 2.5 Declare your own global variable
+
+You can declare your own global variables as follows.
+
+When you assign a variable, if you enter the variable name following a certain rule, the variable is declared as a global variable.
+
+- **Variable**: If you add _V_ in front of the variable name, it is declared as a global variable.
+- **Array**: If you add _A_ in front of the variable name, it is declared as a global array.
+- **Point**: If you add _P_ in front of the variable name, it is declared as a global point variable.
+- **Joint**: If you add _J_ in front of the variable name, it is declared as a global joint variable.
+- **String**: If you add _S_ in front of the variable name, it is declared as a global string.
+
+[Figure: Example of telling local and global variables apart by the naming rule]
+
+This example uses a global variable declared by the user.
+
+[Figure: Main program and sub program that use _V_mydata]
+
+- **Main Program**: Declares the global variable '_V_mydata'.
+- **Sub Program**: Global variables declared or used in the main program can also be used in the subprogram.
+
+[Figure: Global variable video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_assign).
+
+Example 1012
+
+## 3. Try it: Share variables with a subprogram
+
+Use the global variables declared with the naming rules above in both the main program and the sub program.
+
+### 3.1 Data variables (Variable, Array, String)
+
+[Figure: Example 1 : Data variables (Variable, Array, String) video]
+
+[Figure: Main program and sub program that use global variables]
+
+### 3.2 Point variables (Point & Joint)
+
+[Figure: Example 2 : Point variables (Point & Joint) video]
+
+[Figure: Main program and sub program that use global point variables]
+
+[Figure: Point settings window with the Relative type and Not in List selected]
+
+- **Type**: Relative
+- **Reference Point**: Not In List
+
+Global variables are not shown in the reference points of the sub program. Therefore, you must type the name directly.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/global_variable).
+
+Example 1026
+
+## 4. Try it: Keep a variable after power off
+
+The number and names of ROM variables are fixed, but a DB variable can be saved with any name you want. Save a value in the DB and load it again.
+
+### 4.1 DB commands
+
+**About the DB commands**
+
+db_write: Saves the value of a variable in the database (DB).
+
+db_read: Reads the value of a variable saved earlier in the DB.
+
+[Figure: Script example using db_write and db_read]
+
+### 4.2 Create the program
+
+1. Declare the variables to use.
+2. Save the declared variables in the DB with the db_write command.
+3. Load the saved variables with the db_read command.
+4. Check the loaded variables with the debug function.
+
+(Only the Variable and String types are supported when using the DB.)
+
+[Figure: Assign settings window that declares the variables in step 1]
+
+[Figure: Script window for entering db_write in step 2]
+
+1. Declare the variables with the [Assign] function.
+2. Save the variable values in the DB with the db_write command in the [Script] function.
+
+[ ex: db_write(“user-defined name”, user-defined value) ]
+
+[Figure: Script window for entering db_read in step 3]
+
+[Figure: Debug settings window for checking the variables in step 4]
+
+3. With the db_read command in the [Script] function, assign the values saved in the DB to the variables declared in step 1.
+4. Check with the [Debug] function that the variable values were updated normally.
+
+[Figure: Variable values shown in the Debug alarm]
+
+[Figure: Example of using a DB variable in the main program and a subprogram]
+
+As the example shows, the variable values can also be accessed in a subprogram.
+
+### 4.3 Run and check
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_db_variable).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/variables_items/user_input_function
+8.9.2 User Input Function
+
+# User Input Function
+
+[Figure]
+
+User input is used to change the value of a declared variable during program execution.
+
+As shown in the figure below, a variable is declared above the user input, and when user input is executed, a value is entered in the "Applied Value" field.
+
+At this point, if "Skip" is selected, the program continues without entering a value. If "Apply and Continue" is selected, the value entered in the "Applied Value" field is reflected in the variable, and the program proceeds.
+
+[Figure]
+
+## 1. Details
+
+### 1.1 Icon and options
+
+[Figure: Location of the User Input icon]
+[Figure: User Input window]
+
+- This function lets you select a button easily inside the Rainbow UI, without a separate external button.
+- The icon of this function is shown in the red box at the top.
+
+[Figure: User Input window]
+
+[Figure: Option list]
+
+[Figure: Variable Form list]
+
+- The options you can select are User Input and User Select.
+- Various variable forms are available, from Variable to the ROM form.
+
+Example 1027
+
+## 2. Try it: Act on the value the operator selects
+
+Create a program for choosing a fruit with the two options above. A different notice window appears depending on the number entered.
+
+### 2.1 Get a number typed in: User Input
+
+[Figure: Assign settings window that declares the variable fruit]
+
+1. First, declare the variable to use in User Input.
+
+[Figure: User Input icon]
+
+[Figure: User Input window with Variable Form and Variable Selection set]
+
+2. Set the option to User Input, then select the form and name of the variable declared above.
+
+[Figure: If condition settings window]
+[Figure: Alarm window]
+
+3. Use conditional statements to build the program so that the action for the number entered by the user runs.
+4. Ex) The program is written so that, for the declared variable fruit, entering 0 gives apple, 1 gives banana, 2 -> orange, 3 -> strawberry, 4 -> tomato and 5 -> watermelon.
+
+[Figure: Notice window for entering a number]
+
+5. When you run the program, a notice window appears in which the user can enter a number.
+6. When the user enters a number, the matching conditional statement runs.
+
+[Figure: orange notice window for the input value 2]
+
+7. If the user enters 2, the orange notice window for that value appears.
+
+### 2.2 Let the user choose from a list: User Select
+
+[Figure: Assign settings window that declares the variable fruit]
+
+1. First, declare the variable to use in User Select.
+
+[Figure: User Input icon]
+
+[Figure: Title, variable name and Comment settings window of User Select]
+
+2. Set the option to User Select, then enter the title of the notice window and select the name of the variable declared above.
+
+Then enter the Comment you want for each Select Number.
+
+[Figure: If condition settings window]
+[Figure: Alarm window]
+
+3. Use conditional statements to build the program so that the action for the number entered by the user runs.
+4. Ex) The program is written so that, for the declared variable fruit, entering 0 gives apple, 1 gives banana, 2 -> orange, 3 -> strawberry, 4 -> tomato and 5 -> watermelon.
+
+[Figure: Notice window for selecting an item]
+
+5. When you run the program, a notice window appears in which the user can choose.
+6. When the user enters a number, the matching conditional statement runs.
+
+[Figure: orange notice window for the selected value 2]
+
+7. When 2 is entered, the orange notice window for 2 appears.
+
+### 2.3 Run and check (User Input)
+
+[Figure: Example video]
+
+### 2.4 Run and check (User Select)
+
+[Figure: Example video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_user_input).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/variables_items/monitor_function
+8.9.3 Monitor Function
+
+# Monitor Function
+
+[Figure]
+
+This function is used to select variables (single variables, arrays, point variables, etc.) that the user wants to observe in real time while the program is running.
+
+Variables declared in the Monitor function can be viewed by clicking the monitor icon on the right side of the Make / Play page.
+
+[Figure]
+
+In the program example above, a variable named ‘my_count’ is declared. The Repeat function increments ‘my_count’ by 1 every second.
+
+By using the Monitor function, the user can select the ‘my_count’ variable as the object to observe. As shown in the above image, in the Monitoring window, the user can enter the name of the variable to be observed.
+
+If the user wants to observe the value of the monitored variable, they can click the Monitor icon on the right side of the screen.
+
+[Figure]
+
+After that, if the user presses the play (▷) button, they can observe the value of ‘my_count’ increasing every second.
+
+[Figure]
+
+Example 1028
+
+## 1. Try it: Watch variables and signals
+
+Put Monitor, explained above, in a program and check the values on the screen.
+
+[Figure: Monitor icon]
+
+[Figure: Location of the monitoring button]
+[Figure: Monitoring screen when active]
+
+- This function monitors digital signals and variables.
+- Click the “Monitoring” button at the lower right to show this screen.
+
+[Figure: Monitoring window for entering a variable name]
+[Figure: Monitoring window with several variables registered with the add button]
+
+- To use variable monitoring, click the [Monitor] icon. Load the variable to monitor.
+- Only one variable can be added per line. To add several variables, use the “Add” button at the top.
+
+[Figure: Variable values shown in the variable monitor]
+
+[Figure: Digital input/output signal state]
+
+- Monitors the variables registered in the [Monitor] icon.
+- You can also monitor the state of the digital input/output signals.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_monitor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/welding
+8.10 Welding Functions
+
+# Welding Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/welding_items/arcsensing_function
+8.10.1 ArcSensing Function
+
+# ArcSensing Function
+
+[Figure]
+
+[Figure]
+
+Arc sensing is a function designed to maintain welding quality by using the current of the welding machine to compensate for issues caused by the misalignment of the workpiece or inaccuracies in teaching during welding.
+
+Arc sensing is divided into unidirectional arc sensing and multidirectional arc sensing. For use with weaving, multidirectional arc sensing should be applied.
+
+[Figure]
+
+In unidirectional arc sensing, you can set the average or target value of the input coming from the analog input over a specific time period.
+
+Based on the input values, parameters can be adjusted to determine the direction and degree of correction.
+
+[Figure]
+
+In multidirectional arc sensing, the target value is set as the average of the input from the analog input over a specific time period. You can configure how much correction is needed to follow the target value in both the robot’s movement direction and the weaving direction.
+
+For advanced functions, you can adjust the responsiveness of arc sensing and add intentional offsets by configuring the corresponding settings.
+
+## 1. Details
+
+### 1.1 How arc sensing works
+
+Arc sensing automatically corrects the height and direction of the center point of the weaving motion, based on changes in the arc signal (current/voltage) from the welding machine.
+
+[Figure: ArcSensing icon and settings window]
+
+It combines the measured current/voltage sensor values with the RB parameter values to follow the welding path automatically.
+
+### 1.2 Conditions for use
+
+[Figure: ① Trapezoidal setting of Weaving2 and ② torch set at 45 degrees to the workpiece]
+
+1. Arc sensing can be used only in the “Weaving2 → Trapezoidal” mode.
+2. This function corrects the left/right symmetry in the Weaving Direction, so the angle of the torch (TCP angle) must be set to 45 degrees to the workpiece.
+
+[Figure: Torch at the wrong angle (left) and the Advanced item used for correction (right)]
+
+If a large angle error or misalignment occurs during teaching, the arc sensing data is also corrected based on that error, so arc sensing may not be accurate. In this case, use the Advanced function to correct it.
+
+### 1.3 Basic settings and filter
+
+[Figure: ① On/Off and ② Analog Input CH, T1, T2 and Filter in the arc sensing settings window]
+
+**① On (Multi Direction)**
+
+Corrects both the wire feeding direction (Feeding Direction) and the left/right weaving direction (Weaving Direction).
+
+**② Analog Input CH, T1, T2, Filter**
+
+- **Analog Input CH**: Specifies the analog channel that receives the Arc Voltage or Arc Current signal from the welding machine.
+- **T1(sec)**: Start time of the section used to set the target value for the wire feeding direction (Feeding Direction).
+- Right after the arc starts, the current change contains a lot of noise, so we generally recommend a time about 0.5~1.0 sec later.
+- **T2(sec)**: End time of the section used to set the target value for the wire feeding direction (Feeding Direction).
+- The target value for the wire feeding direction (Feeding Direction) is set from the average current obtained from T1 to T2.
+- Arc-Sensing works from this time on.
+- You must enter a value larger than T1. It is generally set to a time one weaving cycle or more after T1. If you do not need arc sensing in the wire feeding direction (Feeding Direction), T1 and T2 can be very small values.
+- **Filter(Hz)**: Value of the filter that removes noise from the analog signal.
+- If you increase the value: The response is fast but sensitive.
+- If you decrease the value: The response is slow but stable and smooth.
+
+### 1.4 Correction in the feeding direction (Feeding Direction)
+
+These values correct the height of the wire in the feeding direction.
+
+[Figure: ③ Feeding Direction in the arc sensing settings window]
+
+- **P gain**: Corrects in proportion to the momentary error of the arc voltage (target Arc value – actual Arc value). (Generally, start from 0.1 and increase it gradually.)
+- If the value is high: The response is fast but unstable.
+- If the value is low: The response is stable but slow.
+- If you raise the P value, the bead may shake from side to side, so increase it slowly to find the right point.
+- **I gain**: Corrects the accumulated error. (After tuning the P gain, we recommend adjusting the I gain little by little and checking the performance. In general, the P gain alone is enough.)
+- **Anti Wind Rate**: Limits the effect of the correction made by the I gain.
+- **Max Deviation**: The maximum correction the robot can move in the Feeding direction within one period or one cycle.
+
+### 1.5 Correction in the left/right direction (Weaving Direction)
+
+These parameters compare the Arc values at both ends of the weaving trajectory to calculate the center position.
+
+[Figure: ④ Weaving Direction in the arc sensing settings window]
+
+- **P gain**: Same principle as in the Feeding Direction.
+- **I gain**: Same principle as in the Feeding Direction.
+- **Anti Wind Rate**: Same principle as in the Feeding Direction.
+- **Max Deviation**: The maximum correction the robot can move at one time in the left/right weaving direction.
+
+### 1.6 Advanced options (Advanced)
+
+[Figure: ⑤ Advanced in the arc sensing settings window]
+
+- **Average Window**: Selects how the Arc sensing values are averaged.
+- Full Period: Averages the full weaving period. (Recommended)
+- Half Period: Averages only half of the weaving period.
+- **Weaving Direction Rate**: Controls the amount of direction correction relative to the symmetry of the weaving period. (Try suitable values starting from 0.01)
+- This function corrects by increasing the voltage value of the symmetric section in the weaving period. For example, if the reference voltage of the symmetric section is 5A, enter a raised voltage value such as 6A depending on how much correction is needed.
+- **Weaving Direction Ref(A)**: The reference Arc value of arc sensing. (Usually not used)
+- **Weighting Mode**: Applies weights to the current values measured on the weaving path. At the ends of the weaving (where the direction changes), there is a lot of current noise, so this mode decides how much the current in these areas is reflected.
+- Curve: To minimize noise at the turning points, gives lower weights closer to the ends and gives priority to the data of the stable center section.
+- Linear: Reflects the current values linearly, so the noise at the turning points is also included equally.
+- None: Reflects all measured values equally.
+
+Example 5012
+
+## 2. Try it: Tune arc sensing values while welding
+
+**Features used:** Make › ArcSensing
+
+Apply the items explained above to actual welding. Prepare the equipment, then change the values one by one and compare the welding results.
+
+### 2.1 Prepare the equipment
+
+This manual was written in the system environment below.
+
+[Figure: All-in-one welding equipment (left), Hall sensor on the torch (center) and close-up of the Hall sensor (right)]
+
+As in the left photo of the figure above, welding equipment with the power supply and the wire feeder in one unit was used. This work is based on the MIG welding method, in which the welding torch is the positive pole (+) and the workpiece is the negative pole (–), so the Hall sensor is placed in the direction shown in the center photo.
+
+[Figure: Wiring of the Hall sensor (left, center) and the analog input terminals of the control box (right)]
+
+The analog input of the Rainbow collaborative robot control box uses the 0~10V range, so the Hall sensor converts the 0~500A DC welding current to a 0~10V DC analog voltage for the input.
+
+[Figure: High Resolution ADC Mode item on the System screen]
+
+MIG welding uses constant-voltage control, in which the voltage is kept constant and the current changes automatically with the wire feeding speed. To monitor the actual welding state accurately, the current must be measured quickly and precisely, so you must enable the high-resolution ADC mode.
+
+### 2.2 Run and check
+
+[Figure: Video]
+
+[Figure: Welding results with arc sensing OFF (left) and arc sensing ON (right)]
+
+Arc sensing On / Off comparison
+
+### 2.3 Adjust the filter and parameters
+
+**When only Filter(Hz) is changed**
+
+[Figure: Welding results with Filter(Hz) 50 (left) and 30 (right)]
+
+**Adjust the parameters**
+
+Adjust the arc sensing parameters properly for the performance and characteristics of your welding machine.
+
+[Figure: Adjusted arc sensing parameters (left) and the welding result (right)]
+
+### 2.4 Compare the Weaving Direction Rate
+
+Weaving Direction Rate: Controls the amount of direction correction relative to the weaving width. (We recommend entering suitable values starting from 0.01.)
+
+**0.1 (left photo) / -0.01 (right photo)**
+
+[Figure: Welding results with Weaving Direction Rate 0.1 and -0.01]
+
+**0.01 (left photo) / 0.02 (right photo)**
+
+[Figure: Welding results with Weaving Direction Rate 0.01 and 0.02]
+
+**Compare the welding results**
+
+Arc sensing was not applied, and only “Weaving2 → Trapezoidal” was used.
+
+[Figure: Result of welding without arc sensing]
+
+Torch position when the Weaving Direction Rate is 0 (left) and 0.02 (right).
+
+[Figure: Torch position with Weaving Direction Rate 0 (left) and 0.02 (right)]
+
+Welding result when the Weaving Direction Rate is 0.
+
+[Figure: Torch position (left) and welding result (right) with Weaving Direction Rate 0]
+
+Welding result when the Weaving Direction Rate is 0.02.
+
+[Figure: Torch position (left) and welding result (right) with Weaving Direction Rate 0.02]
+
+Photo without arc sensing / Weaving Direction Rate: 0 / Weaving Direction Rate: 0.02 (from left)
+
+[Figure: Photo with the welding results of the three conditions side by side]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/arc_sensing).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/welding_items/arcweld_function
+8.10.2 ArcWeld Function
+
+# ArcWeld Function
+
+[Figure]
+
+[Figure]
+
+This is a special function for arc welding. A special macro function designed to quickly enable implementable functions, such as Wait/D.out.
+
+To use this function, the Device field on the Setup page must precede setting the parameters and connection information for the welder.
+
+As illustrated above, this feature allows quick and easy insertion of weld speed/weld current / voltage settings / safety signal processing options into the program to be used for welding.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/welding_items/d_weld_function
+8.10.3 D.Weld Function
+
+# D.Weld Function
+
+[Figure]
+
+[Figure]
+
+It is a function that can use the digital weld machine. After selecting the weld machine to be used, user can proceed with ‘Weld Start’, ‘Weld Off’, and ‘Weld Setting’.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/welding_items/weaving_function
+8.10.4 Weaving Function
+
+# Weaving Function
+
+[Figure]
+
+It is a special function for welding weaving. TCP trajectories are automatically changed to set the weaving actions included under the weaving function.
+
+Simply select and enter the desired weaving shape and weaving options.
+
+[Figure]
+
+The left side of the figure below is for normal operation only. If this motion is put as a sub-item of weaving, TCP trajectory reflecting the weaving trajectory is drawn (in the example on the right, in the case of triangle wave weaving).
+
+[Figure]

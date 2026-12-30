@@ -1,0 +1,18 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/flow_control_items/wait_function_items/sync_with_speed_bar
+
+# Sync with Speed-bar
+
+'Wait (Time Condition)' 모드를 선택합니다.
+
+[그림: Time Condition 모드의 Sync 설정]
+
+두 번째 빨간 박스에 대기할 시간을 입력합니다.
+
+시간 값(단위: 초)은 0.01초 단위로도 설정할 수 있습니다.
+
+Sync 모드를 사용할 경우, 대기 시간은 속도 조절 바(speed bar) 와 동기화됩니다.
+
+```text
+Wait time 3 sec + Speed bar 100% => Wait 3 seconds
+Wait time 1.5 sec + Speed bar 30% => Wait 4.5 seconds
+```

@@ -1,0 +1,176 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/interface_function_items/example_5013_3d_vision_mech_mind
+
+# Example 5013. 3D Vision (Mech Mind)
+
+**Features used:** Interface (MechMind 3D)
+
+## 1. Details
+
+### 1.1 System overview
+
+[Figure: System overview screen]
+
+- **Product picking system with Mech-Mind**: This system identifies and picks products with a Mech-Mind 3D camera mounted directly on the robot's end effector.
+- **TCP-based data exchange**: Data exchange between the robot and the vision system is based on the standard TCP communication protocol.
+- **Eye-in-Hand calibration**: In the Eye-in-Hand configuration, a calibration plate is used to align the robot coordinate system with the camera coordinate system, which ensures high precision.
+
+### 1.2 Hardware settings
+
+| Hardware components | Software components |
+|---|---|
+| Calibration Board (CGB-020) | Mech-Eye-Viewer |
+| Mech-Eye (Nano-GL) | Mech-Vision |
+
+[Figure: Hardware settings screen]
+
+| Device | IP address | Subnet mask |
+|---|---|---|
+| Robot | 192.168.1.a | 255.255.255.0 |
+| PC (Mech-Eye-Viewer, Mech-Vision, Port: A) | 192.168.1.b | 255.255.255.0 |
+| Mech-Eye mini-GL | 192.168.1.c | 255.255.255.0 |
+
+[Figure: Hardware settings screen]
+
+### 1.3 Initial settings of the vision program (Mech-Eye)
+
+[Figure: Initial settings of the vision program (Mech-Eye) screen]
+
+1. Run "Mech-Eye" and set up the camera.
+2. Move the mouse over this area.
+3. Click the settings (⚙) button.
+4. Set the IP.
+5. Click the "Apply" button.
+6. Click the "Connect" button.
+
+[Figure: Initial settings of the vision program (Mech-Eye) screen]
+
+7. Click the camera (📷) button.
+8. Set the parameters to suit the object.
+9. Click the "+" button.
+10. Set the parameter name.
+11. Click the "Current" button.
+12. Click the "Create" button.
+
+### 1.4 Calibration settings (Mech-Vision)
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+1. Run "Mech-Vision" and set up the calibration.
+2. Click the "Camera Calibration" button.
+3. Click the "I've finished all checks" button.
+4. Click the "New calibration" radio button.
+5. Click the "Next" button.
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+6. Select "Hand-eye calibration for custom robot".
+7. Select "Z->Y'->X'' (ZYX_ROTATED)".
+8. Click the "Right-handed" radio button.
+9. Click the "Next" button.
+10. Click the "6-axis robot" radio button.
+11. Click the "Next" button.
+12. Select either the Eye to hand method or the Eye in hand method. Here, select "Eye in hand".
+13. Click the "Next" button.
+14. Click the "Multiple random calibration board poses (Recommended for 6-axis or 4-axis robots.)" radio button.
+15. Click the "Calibrate" button.
+
+**Run the calibration**
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+1. Click the connect (🔗) button to connect to the camera.
+2. Click the "Next" button.
+3. Select the number that matches the calibration board you are using.
+4. Click the "Capture continually" button. When the calibration board is inside the red border, click the "Stop capturing and detect position" button.
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+5. Press the "Check intrinsic parameters" button to check that the board is recognized correctly.
+6. A message appears if the recognition succeeds.
+7. Click the "Next" button.
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+8. Click the "Add images and record flange poses" button to calibrate the current robot coordinates against the camera coordinates.
+9. Enter the current posture.
+10. Click the "OK" button.
+
+CAUTION
+
+The rotation angle must be set to z->y'->z''.
+
+[Figure: Calibration settings (Mech-Vision) screen]
+
+11. Repeat rotations and linear moves until the minimum conditions are met.
+12. Click the "Next" button.
+13. Check that the calibration is accurate.
+14. Click the "Save" button.
+
+### 1.5 Vision program solution settings
+
+[Figure: Vision program solution settings screen]
+
+1. Go back to the Mech-Vision screen.
+2. Click the "Capture Images from Camera" step.
+3. Click the "Select camera" button.
+4. Click the connect (🔗) button to connect to the camera.
+5. Click the "OK" button.
+6. Select the calibration you created earlier.
+7. Select the camera parameters you created earlier.
+
+[Figure: Vision program solution settings screen]
+
+8. Set up the connection between the robot and the Mech-Mind server. First, click the "Robot and Communication" button.
+9. Click the "Robot Communication Configuration" button.
+10. Select "Custom robot".
+11. Select "Z->Y'->X'' (ZYX_ROTATED)".
+12. Click the "Right-handed" radio button.
+13. Click the "Next" button.
+14. Select "Standard Interface".
+15. Select "TCP Server" and "ASCII".
+16. Set the port number of the Mech-Mind server.
+17. Click the "Apply" button.
+
+Example 5013
+
+## 2. Try it: Pick the part that the vision system finds
+
+When the vision settings are done, create the robot program. Connect to Mech-Vision with Interface, request an image capture, then move to the returned position and pick up the product.
+
+### 2.1 Create the robot program
+
+[Figure: Robot program screen]
+
+1. First, run RB UI.
+2. Click the "expand icons" button.
+3. Click the "Interface" icon.
+4. Click the "Interface" block that was created.
+
+[Figure: Robot program screen]
+
+- **Connect to Mech-Vision**: Select "Connection Configure" in Function, then enter the IP address and port number set in Mech-Vision.
+
+- **Send commands to Mech-Vision**: Select "Send Command" in Function.
+
+- Command: Select the command to send to Mech-Vision. (Ex: Detect & Get Result (100))
+
+- Communication Time out (sec): Adds a communication delay time.
+
+- Project ID: Sets the project ID.
+
+- Recipe ID: Changes the project recipe ID. (If there is no recipe, leave it at the default value 0.)
+
+- The MechMind results are saved in MECHMIND_STATUS (variable) and MECHMIND_POS (point).
+
+[Figure: Robot program screen]
+
+- **Interface (Connection Configure)**: Connects to Mech-Vision.
+- **Interface (Send Command, Detect & Get Result (100))**: Sends a command to Mech-Vision.
+- **If → MECHMIND_STATUS**: Checks whether Mech-Vision recognizes the object normally. (Mech-Vision status information: MECHMIND_STATUS)
+- **Move L (Point based on MECHMIND_POS)**: Gets the position of the recognized object and performs Pick & Place. (Returned position information: MECHMIND_POS)
+
+### 2.2 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/3d_vision_mechmind).

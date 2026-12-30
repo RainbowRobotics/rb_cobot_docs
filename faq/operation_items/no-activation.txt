@@ -1,0 +1,89 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/no-activation
+
+# Robot arm does not activate (A codes)
+
+The robot arm does not activate. Go through the checks below in order.
+
+## Check 1. Emergency stop switch
+
+Look at whether the emergency stop switch is pressed.
+
+[Figure: Location of the emergency stop switch]
+
+### If it is pressed
+
+The robot is in emergency stop.
+
+1. Make sure the area around the robot is safe.
+
+2. Turn the switch clockwise to release it.
+
+[Figure: Turn the emergency stop switch clockwise to release it.]
+
+3. Activate the robot again in the RB UI.
+
+[Figure: Activation (Control) button]
+
+Related manuals: [Emergency Stop Switch](https://rainbowrobotics.github.io/rb_cobot_docs/manual/safety_function/emc_stop_switch)
+
+### If it is not pressed
+
+Go to Check 2.
+
+## Check 2. A code in the RB UI
+
+Find the A code shown in the RB UI in the list below and see the linked item. If you cannot find the code, go to Check 3.
+
+It is shown on the left side of the error window, like [A2]. For a description of each code, see the [System Code Table](https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table).
+
+[Figure: A2 error screen]
+
+- **A2** Emergency stop switch or cable: [Emergency stop and power check errors (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-power)
+- **A1, A3, A4** Power check failed: [Emergency stop and power check errors (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-power)
+- **A7** Tool weight setting: [Tool weight and tool flange errors (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-tool)
+- **A8, A186** Tool flange communication: [Tool weight and tool flange errors (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-tool)
+- **A9** Installation angle: [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A10, A32~A37** Joint angle check required (MT/PVL): [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A11** Joint sensor signal (NONI): [How to handle a NONI error (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/noni-a11)
+- **A12, A90~A94** Safety input (EMS, PRS, HSS, SSS): [Safety switch release error (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/sss-a94)
+- **A14** Direct teaching button during activation: [Direct teaching error during activation (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-touch)
+- **A15, A154** Robot model mismatch: [Robot model mismatch (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Joint angle out of range: [Joint angle out of range (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Robot arm communication: [Robot arm communication errors (A5, A130, etc.)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** A joint does not move normally: [Joint does not move (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/joint-stuck)
+- **A50, A51** Control box internal communication: [Control box internal communication error (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/inner-comm)
+- **A52~A55, A132** Control box internal power or fuse: [24V fuse check (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/fuse-a132)
+- **A72~A77** Joint angle check (MUL): [Installation angle, MT/PVL, MUL errors](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/activation-error)
+- **A97, A127~A129** Power supply (SMPS) fault history: [Power supply error (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/smps-error)
+- **HCT** Control box overheating: [Control box overheating (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/hct-error)
+- **A131** History of shutdown from joint overload: [Joint overload history (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/overload-a131)
+- **A156~A161** Emergency stop or safety switch triggered during activation: [Safety switch release error (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/sss-a94)
+
+## Check 3. After turning the power back on
+
+See whether the same code appears after you turn the power completely off and on.
+
+Turn it off in the [power-off order](https://rainbowrobotics.github.io/rb_cobot_docs/faq/power_items/power-down), then turn it on again.
+
+[Figure: Turn off the power switch at the bottom of the control box.]
+
+### If the robot arm activates
+
+It may have been a temporary error.
+
+1. You can keep using the robot.
+2. If it happens often, [send the logs](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/error-code-log) and request service from your distributor.
+
+### If a different code appears
+
+Go back to Check 2 and find the new code.
+
+### If the same code appears
+
+A part may need to be inspected.
+
+Prepare a photo of the RB UI screen showing the code, and the logs. When you are ready, request service from your distributor. ([What to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact))
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#no-activation-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

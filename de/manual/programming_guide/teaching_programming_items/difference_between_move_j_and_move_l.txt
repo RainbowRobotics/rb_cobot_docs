@@ -1,0 +1,15 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/programming_guide/teaching_programming_items/difference_between_move_j_and_move_l
+
+# Unterschied zwischen Move J und Move L
+
+[Abbildung]
+
+Move J berücksichtigt die Bewegungsbahn des Roboterendes (TCP) nicht.
+
+Es werden nur die Gelenkwinkel des Startpunkts und des Zielpunkts verwendet.
+
+Die Geschwindigkeit der übrigen Gelenke wird an das Gelenk angepasst, das am längsten braucht.
+
+Move L verwendet inverse Kinematik, um das Roboterende (TCP) geradlinig vom Startpunkt zum Zielpunkt zu bewegen.
+
+Als Zielwert werden 6 kartesische Koordinaten (x, y, z, Rx, Ry, Rz) eingegeben.

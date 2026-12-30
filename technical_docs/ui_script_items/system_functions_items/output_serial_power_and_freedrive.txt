@@ -1,0 +1,179 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/ui_script_items/system_functions_items/output_serial_power_and_freedrive
+
+# Output, Serial, Power and Freedrive
+
+## 12.5.42 set_box_dout(v, v)
+
+Set the digital output of the control box.
+
+- Input :
+
+Two variable types or constant numbers.
+
+v: Port number for the digital-output **(0 ~ 15)**
+
+v: Output mode selection **(-1 = Bypass, 0 = Low, 1 = High)**
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_box_dout(0, 0)     # Low output from port 0
+set_box_dout(0, -1)    # Keep low on port 0
+set_box_dout(0, 1)     # High output from port 0
+set_box_dout(0, -1)    # Keep high on port 0
+```
+
+## 12.5.43 set_box_aout(v, v)
+
+Set the analog output of the control box.
+
+- Input :
+
+Two variable types or constant numbers
+
+v: Port number for the analog output **(0 ~ 3)**
+
+v: Desired output voltage **(0 ~ 10V)**
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_box_aout(3, 7)  # set 7V for the analog output port 3.
+```
+
+## 12.5.44 set_box_dout_toggle(v)
+
+Toggles the current digital output of the control box.
+
+- Input :
+
+Single variable type or constant number
+
+v: Port number for the digital-output **(0 ~ 15)**
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_box_dout (1, 1)         # High output from port 1
+set_box_dout_toggle (1)     # Toggle the output port 1 ( Low signal will be out)
+repeat (1 times){           # Port 3 blinks every second
+    set_box_dout_toggle(3)
+    wait (1 sec)
+}
+```
+
+## 12.5.45 set_serial_tool(v, v, v)
+
+Set the serial communication (RS232/485) provided by the Tool Flange of the robot arm.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- If this function is not called in program-flow, the value set in the Setup page is used.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Three variable types or constant numbers.
+
+v: Communication speed(Baud rate)
+
+v: Stop bit, (0 or 1, **Default 1**)
+
+v: Parity bit, (0 : none, 1 : odd, 2 : even, **Default 0**)
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_serial_tool(115200, 1, 0)
+# Set tool-flange serial comm. : baud rate = 115200 / stop bit = 1 / parity = none
+```
+
+## 12.5.46 set_serial_box(v, v, v)
+
+Set the serial communication (RS232/485) provided by the control box.
+
+CAUTION
+
+- The value set in this function returns to the default value after the program ends.
+
+- If this function is not called in program-flow, the value set in the Setup page is used.
+
+- During program flow, the value set in this function is maintained until this function is called again.
+
+- Input :
+
+Three variable types or constant numbers.
+
+v: Communication speed(Baud rate)
+
+v: Stop bit, (0 or 1, **Default 1**)
+
+v: Parity bit, (0 : none, 1 : odd, 2 : even, **Default 0**)
+
+- Return :
+
+None.
+
+Example :
+
+```
+set_serial_box(9600, 1, 0)
+# Set control-box serial comm. : baud rate = 9600 / stop bit = 1 / parity = none
+```
+
+## 12.5.47 arm_powerdown()
+
+Turn off the power supply for the robot arm.
+
+CAUTION
+
+- The robot arm powers down. Be careful with use. The control box does not turn off.
+
+- Input :
+
+None.
+
+- Return :
+
+None.
+
+Example :
+
+```
+arm_powerdown()
+```
+
+## 12.5.48 freedrive_teach_on()
+
+Turn on direct teaching mode (Free drive mode).
+
+CAUTION
+
+- When this function is executed, the control mode of the robot arm is changed. Use with caution.
+
+## 12.5.49 freedrive_teach_off()
+
+Turn off direct teaching mode (Free drive mode).
+
+CAUTION
+
+- When this function is executed, the control mode of the robot arm is changed. Use with caution.

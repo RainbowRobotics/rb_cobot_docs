@@ -1,0 +1,58 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/error-code-log
+
+# Fehlercodes und Senden von Logs
+
+So finden Sie heraus, was ein Fehlercode in der RB UI bedeutet, und senden Logs an den technischen Support.
+
+## Zu prüfende Themen nach Fehlercode
+
+A-Codes werden während der Aktivierung des Roboterarms angezeigt, M-Codes während des Betriebs. Eine Beschreibung der einzelnen Codes finden Sie in der [Systemcodetabelle](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table).
+
+[Abbildung: Fehlerbildschirm A2]
+
+- **A2** Not-Halt-Schalter oder Kabel: [Fehler bei Not-Halt und Spannungsprüfung (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-power)
+- **A1, A3, A4** Spannungsprüfung fehlgeschlagen: [Fehler bei Not-Halt und Spannungsprüfung (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-power)
+- **A7** Einstellung des Werkzeuggewichts: [Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-tool)
+- **A8, A186** Kommunikation des Werkzeugflansches: [Fehler zu Werkzeuggewicht und Werkzeugflansch (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-tool)
+- **A9** Montagewinkel: [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A10, A32~A37** Prüfung der Gelenkwinkel erforderlich (MT/PVL): [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A11** Signal des Gelenksensors (NONI): [NONI-Fehler (A11) beheben](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/noni-a11)
+- **A12, A90~A94** Sicherheitseingang (EMS, PRS, HSS, SSS): [Fehler beim Entriegeln des Sicherheitsschalters (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/sss-a94)
+- **A14** Direct-Teaching-Taste während der Aktivierung: [Direct-Teaching-Fehler bei der Aktivierung (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-touch)
+- **A15, A154** Robotermodell stimmt nicht überein: [Robotermodell stimmt nicht überein (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/model-mismatch)
+- **A17, A20~A31** Gelenkwinkel außerhalb des Bereichs: [Gelenkwinkel außerhalb des Bereichs (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** Kommunikation des Roboterarms: [Kommunikationsfehler des Roboterarms (A5, A130 usw.)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** Ein Gelenk bewegt sich nicht normal: [Gelenk bewegt sich nicht (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/joint-stuck)
+- **A50, A51** Interne Kommunikation der Steuerbox: [Interner Kommunikationsfehler der Steuerbox (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/inner-comm)
+- **A52~A55, A132** Interne Stromversorgung oder Sicherung der Steuerbox: [Prüfung der 24V-Sicherung (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/fuse-a132)
+- **A72~A77** Prüfung der Gelenkwinkel (MUL): [Fehler zu Montagewinkel, MT/PVL und MUL](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/activation-error)
+- **A97, A127~A129** Fehlerverlauf des Netzteils (SMPS): [Netzteilfehler (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/smps-error)
+- **HCT** Überhitzung der Steuerbox: [Überhitzung der Steuerbox (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/hct-error)
+- **A131** Gespeicherte Abschaltung wegen Gelenküberlast: [Gespeicherte Gelenküberlast (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/overload-a131)
+- **A156~A161** Not-Halt oder Sicherheitsschalter während der Aktivierung ausgelöst: [Fehler beim Entriegeln des Sicherheitsschalters (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/sss-a94)
+- **M0** Stromversorgung des Roboterarms aus: [Stromversorgung schaltet sich während der Nutzung aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-off)
+- **M3** Externe Kollision: [Häufige Kollisionsalarme](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/collision-alarm)
+- **M106~M108** Arbeitsbereich, Singularität: [Alarme zu Arbeitsbereich und Singularität](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/singularity)
+- **M279** Signal des Gelenksensors (NONI): [NONI-Fehler (A11) beheben](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/noni-a11)
+- **M350~M355** Eingabe der externen Steuerung: [Eingabefehler der externen Steuerung (M350~M355)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/integration_items/input-error)
+- **M362~M367** Überstrom eines Gelenks (CUR): [Überstromfehler eines Gelenks (CUR)](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/cur-error)
+
+## Logs senden
+
+1. Drücken Sie unter Setup > Log/Utility > Log auf Get.
+
+[Abbildung: Drücken Sie unter Setup > Log/Utility > Log auf Get.]
+
+2. Drücken Sie Load und öffnen Sie das Log des Tages, an dem das Problem aufgetreten ist.
+
+[Abbildung: Drücken Sie Load und öffnen Sie das Log des Tages, an dem das Problem aufgetreten ist.]
+
+3. Drücken Sie Mail, geben Sie einen Titel ein und drücken Sie Send, um es an den technischen Support zu senden. Das Tablet muss mit dem Internet verbunden sein.
+
+[Abbildung: Drücken Sie Mail, geben Sie einen Titel ein und drücken Sie Send.]
+
+Über USB können Sie Logs von bis zu etwa 10 Tagen ansehen, über TCP/IP nur einen Tag. Senden Sie sie so bald wie möglich.
+
+Zugehörige Handbuchseiten: [Log-Sicherung](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/back_up_log)
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#error-code-q1).

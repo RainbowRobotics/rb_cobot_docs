@@ -1,0 +1,362 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/force_control_items/force_function
+
+# Force Function
+
+[Figure]
+
+This is a function for force control. The movements below the force control function automatically change the trajectory to give the set force.
+
+[Figure]
+
+Select and input the desired force control mode, the sensor to be used for force control, and the force control target value.
+
+The left side of the figure below is for normal operation only. The motion starts in the air above the plane and ends in the air.
+
+If you put this action as a sub-item of force control as it is, it will change to the action of pressing the ground with a certain force (when setting the force control to the ground).
+
+[Figure]
+
+[(L) Before applying force control / (R) After applying force control]
+
+## 1. Details
+
+### 1.1 How force control works
+
+The [Force] function is a function for force control.
+
+To use it, put the motion commands you want under [Force].
+
+The robot moves by adding a trajectory for force control to the basic trajectory.
+
+[Figure: Figure in which the Original Path and the Desired Force are added to make the Force-Controlled Path]
+
+The left side of the figure below shows normal motion only.
+
+The motion starts in the air above the plane and ends in the air.
+
+If you put this motion under force control as it is, it changes to a motion that presses the floor with a certain force.
+
+(When force control is set toward the floor)
+
+[Figure: Normal motion (left) and motion placed under Force (right)]
+
+### 1.2 Required equipment
+
+**[F/T Sensor]**
+
+To use the [Force] function, you need an external F/T (Force/Torque) sensor.
+
+You must mount an F/T sensor supported by Rainbow-Robotics.
+
+You can check the list of supported F/T sensors in [Setup page] → [Interface].
+
+If the Rainbow robot arm has a built-in F/T sensor, you do not need an external F/T sensor.
+
+(Currently supported external F/T sensors: Robotiq FT300, OnRobot HEX, Robotous RFT, etc.)
+
+[Figure: Three external F/T sensors]
+
+**[Tool]**
+
+Install the tool.
+
+The tool can be any of various devices such as a sander or a polishing tool.
+
+Select and install a tool suitable for the work you want to do.
+
+[Figure: Sander and polishing tool]
+
+You can combine various sensors and tools to use the [Force] function.
+
+[Figure: Examples combining a Robotiq FT300 sensor with a grinder (left) and an OnRobot HEX sensor with a sander (right)]
+
+Example 5015
+
+## 2. Try it: Connect an FT sensor and check its values
+
+**Features used:** Set-up, FT Sensor
+
+To use force control, you first need an external FT sensor. Connect the sensor and check that the force values appear on the robot screen.
+
+### 2.1 Connect and select the sensor
+
+1. Check the pin map of your sensor and wire it, then connect it to the port shown in the figure below.
+
+[Figure: Port for connecting the FT sensor]
+
+2. Select the sensor you are using, then click the [Save] button at the bottom.
+
+[Figure: External F/T sensor list and Save button on the System screen]
+
+3. When the settings are saved, turn off the power of the robot arm first, then turn off the power of the control box. After that, reboot the system to apply the changed settings.
+
+### 2.2 Additional settings for ROBOTOUS and AIDIN products
+
+If your FT sensor is a **ROBOTOUS** or **AIDIN** product, you must enter a user command in the path below.
+
+Path: [Make] → [Utility] > [Function list: Status] → [User Manual Command]
+
+[Figure: Utility icon]
+
+[Figure: ① Function list, ② User Manual Command and ③ Send button in the Utility window]
+
+Enter the command below for your product, then send it.
+
+- ROBOTOUS products: **ROBOTOUS_ID_SETTING()**
+- AIDIN products: **AIDIN_ID_SETTING()**
+
+When the command has been sent, reboot the whole system.
+
+### 2.3 Check the force and torque values
+
+When the product settings are complete, you can check the Fx, Fy, Fz, Mx, My and Mz values shown at the bottom.
+
+[Figure: Fx, Fy, Fz, Mx, My and Mz values at the lower right of the screen]
+
+- **Fx, Fy, Fz** : Force in each axis direction
+- **Mx, My, Mz** : Torque (moment) in each axis direction
+
+The unit of force is **N**, and the unit of torque is **Nm**.
+
+### 2.4 Initialize the sensor
+
+You can initialize the external FT sensor and make advanced settings through [Setting] on the right of the screen.
+
+[Figure: Setting icon]
+
+[Figure: Settings window showing the current signal of the external F/T sensor]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).
+
+Example 3002
+
+## 3. Try it: Sand a surface with constant force
+
+**Features used:** Force-Control / Move L,PB / Interface-Modbus
+
+Create a program that sands a curved surface with a force of 20N using the force control explained above. When you use the [Force] function, we recommend the procedure below. It is only a recommendation, not a requirement.
+
+- **Step 1**: Install the hardware
+- **Step 2**: Set the TCP and the sensor
+- **Step 3**: Teach the program/basic trajectory
+- **Step 4**: Add the Sander On/Off signals
+- **Step 5**: Put the basic trajectory under the [Force] function
+- **Step 6**: Tune the robot speed and the force function parameters for the product quality you want
+
+### 3.1 Step 1: Install the hardware
+
+**[Example setup]**
+
+As an example, this document looks at a robot with an OnRobot HEX sensor and an OnRobot Sander mounted.
+
+[Figure: Robot with an OnRobot HEX sensor and a sander mounted, and the wiring that connects the sensor and the sander to the control box]
+
+### 3.2 Step 2: Set the TCP and the sensor
+
+**Set the TCP position**
+
+The [Force] function changes the TCP position so that the force you want is applied.
+
+Therefore, you must set the TCP of the installed tool beforehand.
+
+Set the TCP position values to match the dimensions of the installed tool.
+
+You can change the TCP position in [Setup page] → [Tool].
+
+Enter the proper dimensions based on the tool reference coordinate system of Rainbow Robotics.
+
+[Figure: Tool reference coordinate system of Rainbow Robotics]
+
+In general, the TCP is set near the ‘point of application of force’.
+
+[Figure: Point of a grinder where the force is applied (red point)]
+
+In the figure below, the upper one has a tool length of 180 mm, so TCP = [0, -180, 0], and the lower one has a tool length of 140 mm, so TCP = [0, -140, 0].
+
+[Figure: Two examples of entering the TCP values according to the tool length]
+
+If the tool extends sideways, enter the lengths in all three directions. In this case, TCP = [-300, -180, 60].
+
+[Figure: Example in which the TCP is 300 mm, 180 mm and 60 mm away from the tool flange]
+
+**Select the F/T sensor**
+
+You must also select the connected external F/T sensor in [Setup page] → [Interface].
+
+After selecting and saving, you must reboot the whole system to receive data from the external F/T sensor.
+
+[Figure: Where to select the external F/T sensor on the Interface screen]
+
+When all the hardware wiring and software settings are correct, you can see the sensor values change at the lower right of the [Make page].
+
+The sensor values in this area are shown based on the coordinate system of the sensor manufacturer.
+
+[Figure: Sensor values shown at the lower right of the Make screen]
+
+**If you use the OnRobot HEX F/T sensor**
+
+You must set the system IP address as follows.
+
+OnRobot products are not connected directly to the control box. They are connected through the OnRobot Compute Box.
+
+[Figure: The Compute Box, with the fixed IP address 192.168.1.1, connected to the control box with a LAN cable]
+
+The IP address of the OnRobot Compute Box is fixed at **192.168.1.1** by default.
+
+Therefore, you must change the IP address of the robot control box.
+
+We recommend a value between **192.168.1.10 and 192.168.1.100**.
+
+- IP: 192.168.1.10
+- Netmask: 255.255.255.0
+- Gateway: 192.168.1.1
+
+You can set the IP address of the robot control box in [Setup page] → [Socket/Serial].
+
+These values may differ depending on your network environment.
+
+[Figure: Control box IP address settings on the Socket/Serial screen]
+
+### 3.3 Step 3: Teach the program / basic trajectory
+
+As mentioned earlier, **Force control needs a basic trajectory.**
+
+Let's look at an example that sands a surface as shown below.
+
+[Figure: Basic trajectory that moves along the surface and returns to Home]
+
+For convenience, name each point as follows.
+
+[Figure: Basic trajectory with points named StartPoint, P1, P2, P3 and Home]
+
+**Step 3-1: Teach the following points using the Jog or direct teaching function.**
+
+[Figure: Program made with Move L and Move PB, and the robot position at each point]
+
+When you use Move PB (Point Blend), set the rotation option to [Intended] so that the rotation of the tool is reflected.
+
+[Figure: Screen for selecting Intended as the rotation option of Move PB]
+
+After reaching the target point, the tool will be lifted 50 mm, so use the MoveL-relative option as shown below.
+
+[Figure: Screen for setting the Point of the last Move L to the Relative type]
+
+**Step 3-2: Set the trajectory speed**
+
+In work such as sanding, you must adjust the speed for each section.
+
+For easy speed control, add the [Set-TCP Linear Speed Limit] function before and after the sanding section.
+
+[Figure: Program with TCP Linear Speed Limit before and after the sanding section, and its settings window]
+
+With this function inserted before the sanding section, the linear speed is set to 100 mm/s when the Speed Bar is at 100%.
+
+**Step 3-3: Disable collision detection**
+
+The pressing force may cause false detection (unnecessary collision detection), so disable the collision detection function temporarily.
+
+[Figure: Set command that turns off collision detection, and its settings window]
+
+After Step 3-1 to Step 3-3, the following TCP trajectory is made.
+
+[Figure: TCP trajectory that moves along the surface and returns to the first position]
+
+Because ‘StartingPoint’, ‘p1’, ‘p2’ and ‘p3’ were taught while touching the surface, the robot moves while scratching (touching) the target surface.
+
+Therefore, you must move the trajectory into the air. (Important !!!)
+
+**Step 3-4: Shift the target points**
+
+[Figure: Set command that turns on XYZ Shift and its settings window, and the Set command that turns off the Shift function]
+
+When the Shift function is applied in Step 3-4, the TCP trajectory changes as shown below.
+
+[Figure: TCP trajectory before (left) and after (right) applying Shift]
+
+Important: Why the motion must start in the air
+
+When the [Force] function starts, it takes the sensor value at that moment as 0.
+
+Therefore, the force applied to the tool must be 0 when the [Force] function starts.
+
+In other words, the [Force] function must always start in the air.
+
+### 3.4 Step 4: Add the Sander On/Off signals
+
+This step **adds commands that control the ON/OFF of the OnRobot Sander**.
+
+If you use another sander or polishing tool, this may not matter to you.
+
+The OnRobot Sander is **connected to the OnRobot Compute Box, like the F/T sensor.**
+
+**Modbus TCP communication** is used to control the Sander through the Compute Box.
+
+You can use Modbus TCP communication **through the [Interface] function.**
+
+(For details on Modbus TCP, see [Example 2007. Modbus Client Interrupt](https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/communication_items/modbus_tcp_client_function).)
+
+1. Connect the OnRobot Compute Box over Modbus TCP communication. According to the OnRobot technical documents, you must use Device ID 65.
+
+[Figure: Screen for entering the IP address and Device ID 65 in Connection Configure of Interface]
+
+2. Set the RPM of the Sander to 9000. According to the OnRobot manual, Address 1 sets the motor RPM. If you send a value between 1000 and 9000 to Address 1, the operating RPM of the Sander is set.
+
+[Figure: Settings that send 9000 to Address 1]
+
+3. Insert the commands that turn the Sander on and off. According to the OnRobot manual, Address 0 controls the motor ON/OFF. If you send 1 to Address 0, the motor turns on. If you send 0 to Address 0, the motor turns off.
+
+[Figure: Settings that send 1 to Address 0 to turn on the motor and 0 to turn it off]
+
+4. After turning on the motor, add the [Wait] function to wait until the RPM rises to the speed you want.
+
+[Figure: Program with a 1-second Wait after turning on the motor]
+
+### 3.5 Step 5: Put the basic trajectory under the [Force] function
+
+Now use the [Force] function to add the force you want to the basic trajectory.
+
+Put the move commands of the sanding section under the [Force] function.
+
+[Figure: Program before (left) and after (right) moving Move PB under Force]
+
+The [Wait] function is also used to allow for the time the tool takes to come down to the surface after Force control starts. (Yellow line in the figure above)
+
+With the settings below, Force control is set to press the surface with a force of 20N (about 2kg).
+
+[Figure: Force Control window with a Y-axis target value of -20N entered]
+
+The Force control set in Step 5 is added to the original path set in Step 3-4, so the robot moves while pressing the surface.
+
+[Figure: Final path made by adding the Force control settings to the original path]
+
+### 3.6 Step 6: Tune the parameters for the product quality you want
+
+The following items can affect the product quality in sanding or polishing work.
+
+Fine-tune the parameters below to get the quality you want.
+
+- Moving speed of the robot
+- Trajectory (smoothness of the basic trajectory)
+- Rotation speed of the Sander/Polisher
+- Material / characteristics of the sandpaper
+- Pressing force
+
+### 3.7 Run and check
+
+These videos show force control applied to various kinds of work.
+
+[Figure: Video]
+
+[Figure: Video]
+
+[Figure: Video]
+
+[Figure: Video]
+
+### 3.8 Note: If you use the Robotiq FT300
+
+Connect the Robotiq FT300 sensor to the control box as shown below.
+
+[Figure: Wiring that connects the Robotiq FT300 to the USB and 24V power of the control box]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_force_control).

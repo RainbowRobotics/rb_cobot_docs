@@ -1,0 +1,997 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/overload-a131
+관절 과부하 이력 에러 (A131)
+
+# 관절 과부하 이력 에러 (A131)
+
+RB UI에 A131 에러가 뜨는 증상입니다.
+
+## A131: 관절 과부하로 꺼진 이력
+
+- **A131** 로봇 팔이 과부하로 인하여 꺼진 이력이 남아 있습니다. 상황을 파악하고 컨트롤 박스를 재부팅하세요.
+
+로봇 팔이 과부하로 꺼진 이력이 있을 수 있습니다.
+
+1. 충돌이나 무거운 툴처럼 과부하가 된 원인을 없앱니다.
+
+2. Setup > Tool/TCP의 무게가 실제와 같은지 확인합니다.
+
+[그림: Setup > Tool/TCP의 질량과 무게중심]
+
+3. [컨트롤 박스를 끄고](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down) 다시 켠 뒤 활성화합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a131)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/no-activation
+로봇 팔 활성화 불가 (A 코드)
+
+# 로봇 팔 활성화 불가 (A 코드)
+
+로봇 팔이 활성화되지 않는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 비상정지 스위치
+
+비상정지 스위치가 눌려 있는지 봅니다.
+
+[그림: 비상정지 스위치 위치]
+
+### 눌려 있는 경우
+
+비상정지 상태입니다.
+
+1. 로봇 주변이 안전한지 확인합니다.
+
+2. 스위치를 시계 방향으로 돌려 해제합니다.
+
+[그림: 비상정지 스위치는 시계 방향으로 돌려 해제합니다.]
+
+3. RB UI에서 다시 활성화합니다.
+
+[그림: 활성화(Control) 버튼]
+
+관련 매뉴얼: [비상정지 스위치](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/safety_function/emc_stop_switch)
+
+### 눌려 있지 않은 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. RB UI에 표시된 A 코드
+
+RB UI에 표시된 A 코드를 아래 목록에서 찾아 연결된 항목을 확인합니다. 코드를 찾을 수 없으면 확인 3으로 넘어갑니다.
+
+에러 창 왼쪽에 [A2]처럼 표시됩니다. 코드마다의 자세한 설명은 [시스템 코드 테이블](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_code_table)에서 볼 수 있습니다.
+
+[그림: A2 에러 화면]
+
+- **A2** 비상정지 스위치 또는 케이블: [비상정지 및 전원 확인 에러 (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-power)
+- **A1, A3, A4** 전원 확인 실패: [비상정지 및 전원 확인 에러 (A1~A4)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-power)
+- **A7** 툴 무게 설정: [툴 무게 및 툴 플랜지 통신 에러 (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-tool)
+- **A8, A186** 툴 플랜지 통신: [툴 무게 및 툴 플랜지 통신 에러 (A7, A8)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-tool)
+- **A9** 설치 각도: [설치 각도, MT/PVL, MUL 에러](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-error)
+- **A10, A32~A37** 관절 각도 확인 필요 (MT/PVL): [설치 각도, MT/PVL, MUL 에러](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-error)
+- **A11** 관절 센서 신호 (NONI): [NONI 에러 조치 방법 (A11)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/noni-a11)
+- **A12, A90~A94** 안전 입력 (EMS, PRS, HSS, SSS): [안전 스위치 해제 에러 (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/sss-a94)
+- **A14** 활성화 중 직접 교시 버튼: [활성화 중 직접 교시 에러 (A14)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-touch)
+- **A15, A154** 로봇 모델 정보 불일치: [로봇 모델 정보 불일치 (A15, A154)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/model-mismatch)
+- **A17, A20~A31** 관절 각도가 허용 범위를 벗어남: [관절 각도 범위 초과 (A17, A20~A31)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/joint-range)
+- **A5, A38~A43, A130, A134, A135** 로봇 팔 통신: [로봇 팔 통신 에러 (A5, A130 등)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/arm-comm)
+- **A44~A49, A98~A103, A188~A193, A220~A233** 관절이 정상으로 움직이지 않음: [관절 움직임 불가 (JAM, BIG)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/joint-stuck)
+- **A50, A51** 컨트롤 박스 내부 통신: [컨트롤 박스 내부 통신 에러 (A50, A51)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/inner-comm)
+- **A52~A55, A132** 컨트롤 박스 내부 전원 또는 퓨즈: [24V 퓨즈 점검 (A132)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/fuse-a132)
+- **A72~A77** 관절 각도 검사 (MUL): [설치 각도, MT/PVL, MUL 에러](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-error)
+- **A97, A127~A129** 전원 장치(SMPS) 이상 이력: [전원 장치 이상 에러 (A97, M58)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/smps-error)
+- **HCT** 컨트롤 박스 과열: [컨트롤 박스 과열 에러 (HCT)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/hct-error)
+- **A131** 관절 과부하로 꺼진 이력: [관절 과부하 이력 에러 (A131)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/overload-a131)
+- **A156~A161** 활성화 중 비상정지나 안전 스위치 작동: [안전 스위치 해제 에러 (A94)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/sss-a94)
+
+## 확인 3. 전원을 다시 켠 뒤의 상태
+
+전원을 완전히 껐다 켠 뒤에도 같은 코드가 뜨는지 봅니다.
+
+[전원 끄는 순서](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down)대로 끄고 다시 켜 주세요.
+
+[그림: 컨트롤 박스 아래쪽 전원 스위치를 끕니다.]
+
+### 활성화되는 경우
+
+일시적인 오류였을 수 있습니다.
+
+1. 그대로 사용합니다.
+2. 자주 반복되면 [로그를 보내고](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/error-code-log) 구매하신 대리점에 AS를 접수해 주세요.
+
+### 다른 코드로 바뀐 경우
+
+확인 2로 돌아가 바뀐 코드를 찾습니다.
+
+### 같은 코드가 뜨는 경우
+
+부품 점검이 필요할 수 있습니다.
+
+코드가 보이는 RB UI 화면 사진과 로그를 준비해 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#no-activation-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-power
+비상정지 및 전원 확인 에러 (A1~A4)
+
+# 비상정지 및 전원 확인 에러 (A1~A4)
+
+RB UI에 A1, A2, A3, A4 에러가 뜨는 증상입니다.
+
+## A2: 비상정지 스위치 또는 케이블
+
+- **A2** EMG 스위치 (비상 스위치)를 확인하세요. 또는 리셋 버튼이 해제되지 않았을 수 있습니다. 또는 로봇 케이블 연결 상태를 확인하세요.
+- **M63** 비상 스위치 (EMO/EMG switch) 및 리셋 스위치를 확인하세요.
+
+비상정지 스위치나 메인 케이블을 확인해야 합니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. 비상정지 스위치를 시계 방향으로 돌려 해제하고 다시 활성화합니다.
+
+[그림: 비상정지 스위치는 시계 방향으로 돌려 해제합니다.]
+
+2. 그대로라면 [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+3. 메인 케이블의 컨트롤 박스 쪽을 뺐다가 다시 끝까지 꽂습니다. 핀이 휘지 않았는지도 확인합니다.
+
+[그림: 메인 케이블의 컨트롤 박스 쪽. 핀이 있는 커넥터입니다.]
+
+4. 로봇 팔 쪽도 같은 방법으로 다시 꽂습니다.
+
+[그림: 메인 케이블의 로봇 팔 쪽. 구멍이 있는 커넥터입니다.]
+
+## A1, A3, A4: 전원 확인 실패
+
+- **A1** 컨트롤 박스을 확인하세요.
+- **A3** 컨트롤 박스을 확인하세요.
+- **A4** 컨트롤 박스을 확인하세요.
+
+컨트롤 박스와 케이블을 확인해야 합니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+2. 메인 케이블의 컨트롤 박스 쪽을 뺐다가 다시 끝까지 꽂습니다. 핀이 휘지 않았는지도 확인합니다.
+3. 로봇 팔 쪽도 같은 방법으로 다시 꽂습니다.
+4. 전원을 켜고 다시 활성화합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a2)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-tool
+툴 무게 및 툴 플랜지 통신 에러 (A7, A8)
+
+# 툴 무게 및 툴 플랜지 통신 에러 (A7, A8)
+
+RB UI에 A7이나 A8 에러가 뜨는 증상입니다.
+
+## A7: 툴 무게 설정
+
+- **A7** 로봇 팔 관절에 인가되는 부하를 검사하는 과정에서 실패하였습니다. Setup 페이지의 Tool 메뉴에서 부하 설정이 실제 상황과 비슷하게 세팅되어 있는지 확인하세요. 로봇 팔이 외부 환경과 낑김 상황이 발생하였는지 검사하세요. 낑김 상황 발생 시, 관절 브레이크 수동 해제를 통하여 해당 상황을 해소해줘야 합니다.
+
+툴 무게 설정이 맞지 않거나 팔이 끼어 있을 수 있습니다.
+
+1. Setup > Tool/TCP에 실제 툴의 질량과 무게중심을 입력하고 저장합니다.
+
+[그림: Setup > Tool/TCP의 질량과 무게중심]
+
+2. 팔이 주변 물체에 끼어 있지 않은지 확인합니다. 끼어 있다면 [비상 이동 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/emergency-move)으로 뺍니다.
+
+3. 다시 활성화합니다.
+
+[그림: 활성화(Control) 버튼]
+
+관련 매뉴얼: [툴 무게와 TCP 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/tool_tcp)
+
+## A8, A186: 툴 플랜지 통신
+
+- **A8** 툴 플랜지 장치 확인 실패! 로봇 연결을 확인하세요.
+- **A186** 로봇 팔 활성화 과정 진행 중, 툴 플랜지와의 통신이 불안정 합니다.
+- **M66** 로봇 툴 플랜지 보드 연결 검사 오류
+- **M67** 로봇 툴 플랜지 데이터 연결 시간 초과
+
+툴 플랜지와 통신이 되지 않는 상태일 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. 메인 케이블의 컨트롤 박스 쪽을 뺐다가 다시 끝까지 꽂습니다. 핀이 휘지 않았는지도 확인합니다.
+
+[그림: 메인 케이블의 컨트롤 박스 쪽. 핀이 있는 커넥터입니다.]
+
+3. 로봇 팔 쪽도 같은 방법으로 다시 꽂습니다.
+
+[그림: 메인 케이블의 로봇 팔 쪽. 구멍이 있는 커넥터입니다.]
+
+4. 툴 플랜지에 연결한 장치를 뺍니다.
+
+5. 전원을 켜고 다시 활성화합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a7)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-error
+설치 각도, MT/PVL, MUL 에러
+
+# 설치 각도, MT/PVL, MUL 에러
+
+로봇을 활성화하는 중에 설치 각도 에러나 MT/PVL, NONI 에러가 뜨는 증상입니다.
+
+## A9: 설치 각도
+
+- **A9** 설정의 'Cobot' 메뉴에서 '로봇 설치 각도’를 확인하세요.
+
+설치 각도 설정이 실제와 다를 수 있습니다.
+
+1. Setup > Cobot의 설치 각도를 실제 설치 방향(바닥, 벽, 천장 등)과 맞추고 저장합니다.
+
+[그림: Setup > Cobot의 설치 각도(4번)]
+
+2. 다시 활성화합니다.
+
+[그림: 활성화(Control) 버튼]
+
+3. 설치 각도가 맞는데도 계속 뜨고 2021년 11월 이전에 생산된 [N(Non-E) 세대](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation) 로봇이라면 로봇 팔 내부의 배터리가 방전됐을 수 있습니다. 시리얼 번호를 적어 구매하신 대리점에 AS를 접수해 주세요.
+
+관련 매뉴얼: [Cobot 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/cobot)
+
+## A10, A32~A37: 관절 각도 확인 필요 (MT/PVL)
+
+[코드별 설명 보기]
+- **A10** 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A32** 관절 0번 (베이스)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A33** 관절 1번 (숄더)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A34** 관절 2번 (엘보)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A35** 관절 3번 (손목 1)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A36** 관절 4번 (손목 2)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+- **A37** 관절 5번 (손목 3)에서 관절 각도 확인이 요구됩니다 (MT/PVL 에러). 관절 기준점을 다시 맞추는 작업은 기술지원팀과 함께 진행해 주세요.
+
+관절 기준점을 다시 맞춰야 할 수 있습니다.
+
+이 작업은 로봇의 기준 위치를 바꾸므로 기술지원팀과 함께 진행합니다. 2021년 11월 이전에 생산된 N(Non-E) 로봇은 내부 배터리가 방전됐을 수 있습니다. 시리얼 번호를 함께 적어 주세요. 강한 충돌이 있었거나 오래 쓰지 않았다면 함께 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+## A72~A77: 관절 각도 검사 (MUL)
+
+[코드별 설명 보기]
+- **A72** 관절 0번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A73** 관절 1번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A74** 관절 2번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A75** 관절 3번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A76** 관절 4번의 MUL 검사 과정에서 오류가 발생하였습니다.
+- **A77** 관절 5번의 MUL 검사 과정에서 오류가 발생하였습니다.
+
+전원이 꺼진 동안 관절이 크게 돌아갔을 수 있습니다.
+
+운반이나 재설치를 했는지 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a9)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/noni-a11
+NONI 에러 조치 방법 (A11)
+
+# NONI 에러 조치 방법 (A11)
+
+NONI 에러(A11)가 떴을 때 먼저 해 볼 수 있는 조치입니다.
+
+## A11: 관절 센서 신호 (NONI)
+
+- **A11** 제조사에 연락하세요.
+
+관절 센서(엔코더)의 신호가 불안정할 수 있습니다.
+
+주의
+
+브레이크를 풀면 팔이 갑자기 내려올 수 있습니다. 로봇 팔과 툴을 반드시 받친 상태에서 진행하세요. 강한 충돌이 있었다면 이 방법을 진행하지 말고 구매하신 대리점에 AS를 접수해 주세요.
+
+1. 에러가 발생한 관절 번호를 확인합니다. 에러나 로그의 NONI 뒤에 있는 숫자가 관절 번호입니다(0 베이스, 1 숄더, 2 엘보, 3 손목 1, 4 손목 2, 5 손목 3). 번호가 보이지 않으면 [로그를 보내고](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/error-code-log) 구매하신 대리점에 AS를 접수해 주세요.
+
+2. 비상 이동 창에서 0~2번 관절은 방법 1, 3~5번 관절은 방법 2를 고릅니다. 여는 방법은 [비상 이동 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/emergency-move)을 봐 주세요.
+
+[그림: 움직일 관절에 맞는 방법을 고릅니다.]
+
+3. 로봇 팔을 받친 상태에서 확인을 눌러 브레이크를 풉니다.
+
+[그림: 확인을 누르면 바로 브레이크가 풀립니다.]
+
+4. 해당 관절을 1~2도만 천천히 움직입니다.
+
+5. "로봇 팔 전원 차단"을 누릅니다.
+
+[그림: 끝나면 로봇 팔 전원 차단을 누릅니다.]
+
+6. 다시 활성화합니다.
+
+[그림: 활성화(Control) 버튼]
+
+관련 매뉴얼: [비상 이동 자세히 보기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a11)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/sss-a94
+안전 스위치 해제 에러 (A94)
+
+# 안전 스위치 해제 에러 (A94)
+
+"안전 스위치(SSS) 해제가 완료되지 않았습니다(A94)"라는 메시지가 뜨고 로봇 팔이 활성화되지 않는 증상입니다.
+
+## A12, A90~A94: 안전 입력 (EMS, PRS, HSS, SSS)
+
+[코드별 설명 보기]
+- **A12** 디지털 입력 16/17 (보호정지 스위치) 연결을 확인하세요.
+- **M60** 컨트롤 박스 디지털 인풋의 보호 정지 커넥터 (16/17 포트)를 확인하세요.
+- **A90** 로봇 팔 활성화 불가능. EMS1 안전 스위치가 해제되지 않았습니다.
+- **A91** 로봇 팔 활성화 불가능. EMS2 안전 스위치가 해제되지 않았습니다.
+- **A92** 로봇 팔 활성화 불가능. PRS 안전 스위치가 해제되지 않았습니다.
+- **A93** 로봇 팔 활성화 불가능. HSS 안전 스위치가 해제되지 않았습니다.
+- **A94** 로봇 팔 활성화 불가능. SSS 안전 스위치가 해제되지 않았습니다.
+
+안전 단자의 신호가 끊겨 있을 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요. 도어 스위치 같은 안전 장치를 쓰는 설비에서는 쇼트바로 안전 장치를 대신하지 마세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. SSS(Soft Safeguard Stop) 같은 안전 입력은 도어 스위치 등의 안전 장치를 연결하는 단자입니다. 정상(닫힘) 상태가 아니면 로봇 팔을 활성화할 수 없습니다. 연결한 도어 스위치나 안전 장치가 닫혀 있는지 확인합니다.
+
+[그림: 도어 스위치를 연결한 예]
+
+3. 안전 장치를 쓰지 않는 단자에 쇼트바가 꽂혀 있는지 확인합니다. 안전 입력은 이중으로 되어 있어 두 채널이 모두 연결되어야 합니다.
+
+[그림: 안전 단자의 처음 상태. 빨간 선이 쇼트바입니다.]
+
+4. A12는 EMO, PRS 단자를 확인합니다.
+
+[그림: A12 에러 화면과 확인할 단자 위치]
+
+5. A93은 HSS, SSS 단자를 확인합니다.
+
+[그림: A93 에러 화면과 확인할 단자 위치]
+
+6. 전원을 켜고 다시 활성화합니다.
+
+관련 매뉴얼: [안전 입력 구성](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/config_safety_input), [기능 안전](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/safety_function/functional_safety)
+
+## A156~A161: 활성화 중 비상정지나 안전 스위치 작동
+
+[코드별 설명 보기]
+- **A156** 로봇 팔 활성화 과정 진행 중, 비상스위치가 작동하였습니다.
+- **A157** 로봇 팔 활성화 과정 진행 중, EMS1 스위치가 작동하였습니다.
+- **A158** 로봇 팔 활성화 과정 진행 중, EMS2 스위치가 작동하였습니다.
+- **A159** 로봇 팔 활성화 과정 진행 중, PRS 스위치가 작동하였습니다.
+- **A160** 로봇 팔 활성화 과정 진행 중, HSS 스위치가 작동하였습니다.
+- **A161** 로봇 팔 활성화 과정 진행 중, SSS 스위치가 작동하였습니다.
+
+활성화하는 동안 비상정지나 안전 스위치가 작동했을 수 있습니다.
+
+주의
+
+도어 스위치 같은 안전 장치를 쓰는 설비에서는 쇼트바로 안전 장치를 대신하지 마세요.
+
+1. 비상정지 스위치가 해제되어 있는지 확인합니다.
+
+[그림: 비상정지 스위치는 시계 방향으로 돌려 해제합니다.]
+
+2. 도어 스위치 같은 안전 장치가 닫혀 있는지, 배선이 헐겁지 않은지 확인합니다.
+
+3. 다시 활성화합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a94)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/activation-touch
+활성화 중 직접 교시 에러 (A14)
+
+# 활성화 중 직접 교시 에러 (A14)
+
+RB UI에 A14 에러가 뜨는 증상입니다.
+
+## A14: 활성화 중 직접 교시 버튼
+
+- **A14** 로봇 초기화 과정 중에는 로봇을 건드리지 마세요. 활성화 중 직접 교시 버튼을 누르고 있으면 안 됩니다.
+
+활성화하는 동안 로봇을 건드렸을 수 있습니다.
+
+1. 직접 교시 버튼에서 손을 떼고 로봇을 건드리지 않습니다.
+
+2. 다시 활성화합니다.
+
+[그림: 활성화(Control) 버튼]
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a14)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/model-mismatch
+로봇 모델 정보 불일치 (A15, A154)
+
+# 로봇 모델 정보 불일치 (A15, A154)
+
+RB UI에 A15나 A154 에러가 뜨는 증상입니다.
+
+## A15, A154: 로봇 모델 정보 불일치
+
+- **A15** 로봇 팔 활성화 과정을 다시 수행하세요. 연결된 로봇 팔과 컨트롤 박스에 설정된 로봇 모델 정보가 일치하지 않습니다. 문제가 지속되면 제조사에 연락하세요.
+- **A154** 컨트롤 박스와 로봇팔에 저장된 모델 고유 번호가 일치하지 않습니다.
+
+로봇 팔과 컨트롤 박스의 모델 정보가 다를 수 있습니다.
+
+로봇 팔이나 컨트롤 박스를 교체한 뒤에 생길 수 있습니다. 두 제품의 시리얼 번호를 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a15)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/joint-range
+관절 각도 범위 초과 (A17, A20~A31)
+
+# 관절 각도 범위 초과 (A17, A20~A31)
+
+관절 각도가 허용 범위를 벗어났다는 에러가 뜨는 증상입니다.
+
+## A17, A20~A31: 관절 각도가 허용 범위를 벗어남
+
+[코드별 설명 보기]
+- **A17** 현재 관절 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 상태를 확인하세요.
+- **A20** 현재 관절 0번 (베이스) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 양의 (+) 범주 보다 큰 값입니다. 관절 브레이크를 해제하고 해당 관절을 음의 방향 (-)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A21** 현재 관절 1번 (숄더) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 양의 (+) 범주 보다 큰 값입니다. 관절 브레이크를 해제하고 해당 관절을 음의 방향 (-)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A22** 현재 관절 2번 (엘보) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 양의 (+) 범주 보다 큰 값입니다. 관절 브레이크를 해제하고 해당 관절을 음의 방향 (-)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A23** 현재 관절 3번 (손목 1) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 양의 (+) 범주 보다 큰 값입니다. 관절 브레이크를 해제하고 해당 관절을 음의 방향 (-)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A24** 현재 관절 4번 (손목 2) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 양의 (+) 범주 보다 큰 값입니다. 관절 브레이크를 해제하고 해당 관절을 음의 방향 (-)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A25** 현재 관절 5번 (손목 3) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 양의 (+) 범주 보다 큰 값입니다. 관절 브레이크를 해제하고 해당 관절을 음의 방향 (-)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A26** 현재 관절 0번 (베이스) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 음의 (-) 범주 보다 작은 값입니다. 관절 브레이크를 해제하고 해당 관절을 양의 방향 (+)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A27** 현재 관절 1번 (숄더) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 음의 (-) 범주 보다 작은 값입니다. 관절 브레이크를 해제하고 해당 관절을 양의 방향 (+)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A28** 현재 관절 2번 (엘보) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 음의 (-) 범주 보다 작은 값입니다. 관절 브레이크를 해제하고 해당 관절을 양의 방향 (+)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A29** 현재 관절 3번 (손목 1) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 음의 (-) 범주 보다 작은 값입니다. 관절 브레이크를 해제하고 해당 관절을 양의 방향 (+)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A30** 현재 관절 4번 (손목 2) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 음의 (-) 범주 보다 작은 값입니다. 관절 브레이크를 해제하고 해당 관절을 양의 방향 (+)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+- **A31** 현재 관절 5번 (손목 3) 엔코더 각도가 사용 가능한 범주를 벗어납니다. 관절 각도 값이 음의 (-) 범주 보다 작은 값입니다. 관절 브레이크를 해제하고 해당 관절을 양의 방향 (+)으로 돌리세요. 현재 관절 각도는 로그에서 확인 가능합니다.
+
+관절이 허용 각도보다 많이 돌아가 있을 수 있습니다.
+
+주의
+
+브레이크를 풀면 팔이 갑자기 내려올 수 있습니다. 로봇 팔과 툴을 반드시 받친 상태에서 진행하세요.
+
+1. 위의 코드 설명에서 몇 번 관절을 어느 방향으로 돌릴지 확인합니다.
+
+2. 비상 이동 창에서 움직일 관절에 맞는 방법을 고릅니다. 여는 방법은 [비상 이동 방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/emergency-move)을 봐 주세요.
+
+[그림: 움직일 관절에 맞는 방법을 고릅니다.]
+
+3. 로봇 팔을 받친 상태에서 확인을 눌러 브레이크를 풉니다.
+
+[그림: 확인을 누르면 바로 브레이크가 풀립니다.]
+
+4. 해당 관절을 천천히 돌립니다. A20~A25는 음(-)의 방향, A26~A31은 양(+)의 방향입니다.
+
+5. "로봇 팔 전원 차단"을 누른 뒤 다시 활성화합니다.
+
+[그림: 끝나면 로봇 팔 전원 차단을 누릅니다.]
+
+관련 매뉴얼: [비상 이동 자세히 보기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a17)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/arm-comm
+로봇 팔 통신 에러 (A5, A130 등)
+
+# 로봇 팔 통신 에러 (A5, A130 등)
+
+컨트롤 박스와 로봇 팔이 통신하지 못한다는 에러가 뜨는 증상입니다.
+
+## A5, A38~A43, A130, A134, A135: 로봇 팔 통신
+
+[코드별 설명 보기]
+- **A5** 모터제어기 확인 실패. 로봇 연결을 확인하세요.
+- **A130** 컨트롤 박스와 로봇의 케이블 연결 여부를 다시 확인하세요.
+- **A134** 관절 0 1 2의 정보 수신이 정상적을 수행되지 않았습니다. 하단 통신 채널에 문제가 있습니다. 로봇 팔 메인 케이블 연결 상태를 확인하세요.
+- **A135** 관절 3 4 5의 정보 수신이 정상적을 수행되지 않았습니다. 상단 통신 채널에 문제가 있습니다. 로봇 팔 메인 케이블 연결 상태를 확인하세요.
+- **M64** 컨트롤 박스와 로봇의 케이블 연결 여부를 다시 확인하세요.
+- **M65** 로봇 모터 제어기 연결 검사 오류
+- **A38** 모터제어기 확인 실패. 관절 0번 (베이스) 장치 확인에 실패하였습니다. 로봇 연결을 확인하세요.
+- **A39** 모터제어기 확인 실패. 관절 1번 (숄더) 장치 확인에 실패하였습니다. 로봇 연결을 확인하세요.
+- **A40** 모터제어기 확인 실패. 관절 2번 (엘보우) 장치 확인에 실패하였습니다. 로봇 연결을 확인하세요.
+- **A41** 모터제어기 확인 실패. 관절 3번 (손목 1) 장치 확인에 실패하였습니다. 로봇 연결을 확인하세요.
+- **A42** 모터제어기 확인 실패. 관절 4번 (손목 2) 장치 확인에 실패하였습니다. 로봇 연결을 확인하세요.
+- **A43** 모터제어기 확인 실패. 관절 5번 (손목 3) 장치 확인에 실패하였습니다. 로봇 연결을 확인하세요.
+
+컨트롤 박스와 로봇 팔이 통신하지 못하는 상태일 수 있습니다.
+
+주의
+
+케이블과 배선은 컨트롤 박스 전원을 끈 상태에서만 빼고 꽂으세요.
+
+1. [컨트롤 박스 전원을 끕니다](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-down).
+
+2. 메인 케이블의 컨트롤 박스 쪽을 뺐다가 다시 끝까지 꽂습니다. 핀이 휘지 않았는지도 확인합니다.
+
+[그림: 메인 케이블의 컨트롤 박스 쪽. 핀이 있는 커넥터입니다.]
+
+3. 로봇 팔 쪽도 같은 방법으로 다시 꽂습니다.
+
+[그림: 메인 케이블의 로봇 팔 쪽. 구멍이 있는 커넥터입니다.]
+
+4. 케이블을 바꿨거나 다른 로봇의 케이블을 쓰고 있다면 [로봇 세대](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/compatibility_items/robot-generation)가 같은 케이블인지 확인합니다. N과 U는 같은 10핀이어도 호환되지 않습니다.
+
+[그림: 세대별 메인 케이블 커넥터. N과 U는 핀 수가 같아도 배선이 다릅니다.]
+
+5. 전원을 켜고 다시 활성화합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#code-a5)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/arm-sag
+전원 차단 시 로봇 팔 처짐
+
+# 전원 차단 시 로봇 팔 처짐
+
+전원을 끄면 로봇 팔(관절)이 아래로 처지는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 전원을 끈 방법
+
+전원을 어떤 방법으로 껐는지 확인합니다.
+
+각 관절에는 전원이 차단되면 축을 잡아 주는 기계식 브레이크가 있습니다.
+
+### 컨트롤 박스를 바로 끄거나 비상정지를 누른 경우
+
+브레이크가 잠기기 전까지 팔이 조금 움직일 수 있습니다.
+
+1. RB UI 오른쪽 위의 연결 아이콘을 누릅니다.
+
+[그림: 오른쪽 위 연결 아이콘을 누릅니다.]
+
+2. Powerdown을 눌러 로봇 팔 전원을 먼저 끕니다. 브레이크가 잠기는 소리가 차례로 납니다.
+
+[그림: Powerdown을 누르면 관절 브레이크가 잠깁니다.]
+
+3. 컨트롤 박스 위쪽 전원 버튼을 3초 이상 길게 누릅니다.
+
+[그림: 컨트롤 박스 위쪽 전원 버튼을 3초 이상 누릅니다.]
+
+4. 컨트롤 박스 아래쪽 전원 스위치를 끕니다.
+
+[그림: 컨트롤 박스 아래쪽 전원 스위치를 끕니다.]
+
+관련 매뉴얼: [로봇 운용하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/start_user_guide_items/operating_the_robot), [기계식 브레이크](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/brake_system)
+
+### 외부 프로그램의 명령으로 끈 경우
+
+전원을 끄는 순서가 원인일 수 있습니다.
+
+1. RB UI에서 Powerdown으로 꺼 봅니다.
+2. UI로 껐을 때 처지지 않으면 외부 프로그램이 전원을 끄는 순서를 확인합니다.
+
+### RB UI에서 로봇 팔 전원을 먼저 끈 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 팔이 처진 뒤의 움직임
+
+팔이 처진 뒤 그 자리에 멈춰 있는지 봅니다.
+
+### 조금 움직이고 바로 멈추는 경우
+
+브레이크가 잠기는 동안의 움직임일 수 있습니다.
+
+1. 위치가 틀어지지 않는다면 그대로 사용할 수 있습니다.
+2. 처지는 폭이 점점 커지면 구매하신 대리점에 AS를 접수해 주세요.
+
+### 크게 내려가거나 계속 밀리는 경우
+
+브레이크 점검이 필요할 수 있습니다.
+
+사용을 멈추고 팔 아래에 사람이 들어가지 않게 해 주세요. 영상은 팔에서 떨어져서, 처지는 모습과 소리가 함께 담기도록 찍어 주세요. 티칭한 위치가 틀어졌다면 함께 알려 주세요. 시리얼 번호도 함께 적어 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#arm-drop-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/vibration
+떨림 및 이상 소음
+
+# 떨림 및 이상 소음
+
+로봇이 떨리거나 이상한 소리가 나는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 팔을 길게 뻗은 자세
+
+팔을 길게 뻗은 자세에서만 떨리는지 확인합니다.
+
+### 긴 자세에서만 떨리는 경우
+
+긴 자세에서 진동이 커지는 공진 현상일 수 있습니다.
+
+1. 팔을 덜 뻗는 자세로 바꿉니다.
+
+2. 속도와 가속도를 낮춥니다.
+
+3. 툴과 물체의 무게가 가반 하중 안인지 확인합니다.
+
+[그림: 모델별 가반 하중. 무게중심이 멀수록 들 수 있는 무게가 줄어듭니다.]
+
+관련 매뉴얼: [최대 가반 하중](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/product_introduction/robot_arm_max_payload)
+
+### 다른 자세에서도 떨리는 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 외부 프로그램 제어
+
+외부 프로그램으로 제어할 때만 떨리는지 확인합니다.
+
+### 외부 프로그램으로 제어할 때만 떨리는 경우
+
+외부에서 보내는 명령의 주기나 값이 고르지 않을 수 있습니다.
+
+1. RB UI로 같은 동작을 실행해 비교합니다.
+2. UI에서 괜찮다면 외부 프로그램의 명령 주기와 서보 명령 설정값을 조정합니다.
+
+### RB UI로 움직일 때도 떨리는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 툴과 지그를 뗀 상태
+
+툴이나 지그를 떼어 내도 소리나 떨림이 있는지 확인합니다.
+
+### 떼면 괜찮은 경우
+
+툴, 지그, 케이블이 간섭하거나 헐거워진 상태일 수 있습니다.
+
+1. 툴과 지그의 고정 볼트를 다시 조입니다.
+2. 케이블이 팔에 걸리거나 당겨지지 않게 정리합니다.
+
+### 떼어 내도 그대로인 경우
+
+관절 내부 점검이 필요할 수 있습니다.
+
+관절을 하나씩 움직여 소리가 나는 관절을 찾고, 소리가 들리는 영상을 찍어 주세요. 강한 충돌이 있었다면 함께 알려 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#vibration-noise-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/emergency-move
+비상 이동 방법
+
+# 비상 이동 방법
+
+로봇을 활성화하지 못할 때 로봇 팔을 손으로 움직이는 방법입니다.
+
+## 조치 순서
+
+주의
+
+브레이크를 풀면 팔이 갑자기 내려올 수 있습니다. 로봇 팔과 툴을 반드시 받친 상태에서 진행하세요.
+
+1. RB UI 오른쪽 위의 연결 아이콘을 눌러 로봇 상태 창을 엽니다.
+
+[그림: 오른쪽 위 연결 아이콘]
+
+2. 네트워크 칸이 초록색인지 확인하고, 창 오른쪽 위의 아이콘을 누릅니다.
+
+[그림: 로봇 상태 창 오른쪽 위의 빨간 네모로 표시한 아이콘]
+
+3. 움직일 관절에 맞는 방법을 고릅니다. 방법 1은 아래쪽 관절 3개, 방법 2는 위쪽 관절 3개, 방법 3은 전체 관절입니다.
+
+[그림: 움직일 관절에 맞는 방법을 고릅니다.]
+
+4. 로봇 팔을 받친 상태에서 확인을 눌러 브레이크를 풀고, 손으로 천천히 움직입니다.
+
+[그림: 확인을 누르면 바로 브레이크가 풀립니다.]
+
+5. 끝나면 "로봇 팔 전원 차단"을 누릅니다.
+
+[그림: 끝나면 로봇 팔 전원 차단을 누릅니다.]
+
+관련 매뉴얼: [비상 이동 자세히 보기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#joint-stuck)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program
+프로그램 및 위치
+
+# 프로그램 및 위치
+
+아래에서 확인할 항목을 선택해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/program-start
+프로그램 실행 불가
+
+# 프로그램 실행 불가
+
+프로그램이 실행되지 않는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 파싱 에러 메시지
+
+RB UI에 파싱 에러(Parsing Error) 메시지가 뜨는지 봅니다.
+
+### 메시지가 뜨는 경우
+
+프로그램 파일이나 문법에 문제가 있을 수 있습니다.
+
+1. 호출하는 서브 프로그램 파일이 빠지지 않았는지 확인합니다.
+2. 파일을 읽는 명령에서 파일 이름을 큰따옴표로 묶었는지 확인합니다.
+3. 변수 이름이 숫자로 시작하지 않는지 확인합니다.
+4. 다른 태블릿에서 만든 파일이라면 UI 버전이 같은지 확인합니다.
+
+### 메시지가 뜨지 않는 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. 로봇 팔의 LED
+
+로봇 팔의 LED 3개가 모두 켜져 있거나 깜빡이는지 봅니다.
+
+### 2개만 켜져 있는 경우
+
+시뮬레이션 모드라서 실제 로봇이 움직이지 않는 상태일 수 있습니다.
+
+1. 로봇 주변에 사람이 없는지 확인합니다.
+
+2. RB UI 화면 위쪽의 Real Robot을 누르고 확인합니다.
+
+[그림: 화면 위쪽에서 Simulation과 Real Robot을 바꿉니다.]
+
+3. LED 3개가 모두 켜졌는지 확인합니다.
+
+[그림: 로봇 팔의 LED 3개]
+
+관련 매뉴얼: [로봇 팔 LED 상태](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/product_introduction/robot_arm_items/robot_arm_led_status)
+
+### 1개만 켜져 있거나 꺼져 있는 경우
+
+[로봇 팔 활성화 불가 (A 코드)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/no-activation) 항목을 확인합니다.
+
+### 3개가 모두 켜져 있거나 깜빡이는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 속도 조절 바
+
+RB UI 화면 아래의 속도 조절 바가 0에 있는지 봅니다.
+
+### 0에 있는 경우
+
+속도가 0이라 움직이지 않습니다.
+
+1. 속도 조절 바를 천천히 올립니다.
+
+[그림: Make 화면. 오른쪽 아래에 속도 조절 바가 있습니다.]
+
+2. 손을 떼면 0으로 돌아간다면 Setup > Interface에서 안전 슬라이더를 끕니다.
+
+[그림: Setup > Interface의 안전 슬라이더(2번)]
+
+관련 매뉴얼: [Interface 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/interface_items/general_setting)
+
+### 0이 아닌 경우
+
+[프로그램 실행 중 멈춤](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/program-stop) 항목을 확인합니다.
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#program-not-running-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/program-stop
+프로그램 실행 중 멈춤
+
+# 프로그램 실행 중 멈춤
+
+프로그램이 중간에 멈추거나 한 줄씩만 실행되는 증상입니다.
+
+## 먼저 확인할 것: 멈추는 모습
+
+프로그램이 어떻게 멈추는지 보고 맞는 조치를 진행합니다.
+
+### 한 줄씩 실행하고 멈추는 경우
+
+고급 프로그램 운영 모드가 켜져 있을 수 있습니다.
+
+1. Setup > System에서 고급 프로그램 운영 모드를 Off로 바꾸고 저장합니다.
+
+[그림: Setup > System의 고급 프로그램 운영 모드]
+
+2. 프로그램을 다시 실행합니다.
+
+관련 매뉴얼: [System 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/system_items/general)
+
+### 실행할 때마다 홈 위치로 먼저 가는 경우
+
+시작(Begin)에 홈 위치 이동이 설정되어 있을 수 있습니다.
+
+주의
+
+바꾼 뒤에는 현재 위치에서 첫 포인트로 바로 이동합니다. 부딪힐 것이 없는지 먼저 확인하세요.
+
+1. 프로그램 맨 위의 시작(Begin)을 엽니다.
+
+[그림: 프로그램 맨 위의 시작(Begin) 설정 창]
+
+2. "홈 위치 이동 기능"을 "사용 안함"으로 바꾸고 적용을 누릅니다.
+
+### 포인트 사이에서 잠깐씩 멈추는 경우
+
+이동 명령마다 감속하기 때문일 수 있습니다.
+
+1. 같은 종류의 이동 명령을 이어서 씁니다.
+2. 포인트에 블렌드를 설정합니다.
+3. 종류가 다른 이동 명령 사이에서는 멈춤이 생깁니다.
+
+### 불규칙하게 멈추는 경우
+
+신호 대기나 통신 상태를 로그로 확인해야 합니다.
+
+멈춘 직후 로그를 보내고 프로그램 파일을 함께 준비해 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+### 아예 시작하지 않는 경우
+
+프로그램과 로그를 함께 확인해야 합니다.
+
+실행 버튼을 눌렀을 때의 RB UI 화면을 영상으로 찍어 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#program-not-running-q4)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/position-shift
+티칭 위치 틀어짐
+
+# 티칭 위치 틀어짐
+
+티칭한 위치와 로봇이 실제로 가는 위치가 달라진 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. 프로그램 시작 위치
+
+프로그램을 시작할 때만 엉뚱한 위치로 가는지 확인합니다.
+
+### 시작할 때만 엉뚱한 위치로 가는 경우
+
+시작(Begin) 위치가 예전 값으로 저장되어 있을 수 있습니다.
+
+1. 로봇을 원하는 시작 위치로 옮깁니다.
+
+2. 시작(Begin)을 열고 "가져오기"를 누른 뒤 적용합니다.
+
+[그림: 프로그램 맨 위의 시작(Begin) 설정 창]
+
+3. 속도를 낮추고 다시 실행해 확인합니다.
+
+### 시작한 뒤에도 틀어지는 경우
+
+확인 2로 넘어갑니다.
+
+## 확인 2. Move J와 Move L 비교
+
+Move J는 정상인데 Move L에서만 틀어지는지 확인합니다.
+
+### Move L에서만 틀어지는 경우
+
+TCP 설정값이 티칭할 때와 달라졌을 수 있습니다.
+
+1. Setup > Tool/TCP에서 TCP 위치를 티칭할 때 쓰던 값으로 되돌립니다.
+
+[그림: Setup > Tool/TCP의 TCP 위치]
+
+2. TCP가 바뀌면 같은 포인트라도 Move L의 도착 위치가 달라집니다.
+
+3. 속도를 낮추고 다시 실행해 확인합니다.
+
+관련 매뉴얼: [툴 무게와 TCP 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/tool_tcp)
+
+### Move J에서도 틀어지는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 최근의 수리, 교체, 재설치
+
+최근에 로봇을 수리하거나 교체하거나 다시 설치했는지 확인합니다.
+
+### 수리, 교체, 재설치를 한 경우
+
+로봇의 기준 위치나 설치 위치가 달라졌을 수 있습니다.
+
+1. 프로그램의 포인트를 다시 티칭합니다.
+
+### 하지 않은 경우
+
+확인 4로 넘어갑니다.
+
+## 확인 4. 관절의 원점 표시
+
+모든 관절을 원점으로 보냈을 때 각 관절의 표시가 서로 맞는지 봅니다.
+
+주변에 부딪힐 것이 없는지 확인한 뒤, 유틸리티의 "관절을 원점으로 이동"으로 확인할 수 있습니다.
+
+[그림: 유틸리티 > 관절을 원점으로 이동. 그림의 화살표가 원점 표시 위치입니다.]
+
+### 어긋난 관절이 있는 경우
+
+관절 기준점(원점)이 틀어졌을 수 있습니다.
+
+강한 충돌이나 배터리 방전 뒤에 생길 수 있습니다. 어긋난 관절을 사진으로 찍어 주세요. 기준점은 기술지원팀과 함께 다시 맞춥니다. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+### 모두 맞는 경우
+
+확인 5로 넘어갑니다.
+
+## 확인 5. 로봇 팔의 헐거움
+
+로봇 팔 전원을 끄고 팔을 잡아 살짝 흔들어 헐거운 느낌이 있는지 확인합니다.
+
+툴이 아니라 로봇 팔을 잡아 주세요.
+
+### 헐거운 느낌이 있는 경우
+
+감속기 등 관절 내부의 마모나 손상일 수 있습니다.
+
+흔들리는 모습을 영상으로 찍어 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+### 헐거운 느낌이 없는 경우
+
+로봇, 툴, 작업물의 고정 상태가 바뀌었을 수 있습니다.
+
+1. 로봇 베이스 볼트가 풀리지 않았는지 확인합니다.
+
+[그림: 로봇 베이스 고정 볼트 위치]
+
+2. 툴 고정 볼트와 작업물의 위치를 확인합니다.
+
+3. 필요한 포인트만 다시 티칭합니다.
+
+관련 매뉴얼: [로봇 고정하기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/installation/mounting_the_robot)
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#position-shift-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration
+외부 연동
+
+# 외부 연동
+
+아래에서 확인할 항목을 선택해 주세요.

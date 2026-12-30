@@ -1,0 +1,60 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/technical_docs/system_variables_items/onrobot_sd_1
+
+# OnRobot SD (1)
+
+## 8.11.109 OR_SD_STATUS
+
+(OnRobot사의 Sander모델) Sander의 상태를 나타내는 변수입니다.
+
+## 8.11.110 OR_SD_WARNING
+
+(OnRobot사의 Sander모델) Warning flag의 상태를 나타내는 변수입니다.
+
+비트 조합으로 구성되어 있으며, 아래 번호는 비트조합 오프셋을 의미합니다.
+
+- 0: RPM deviation
+- 1: Motor voltage
+- 2: Motor current
+- 3: Temperature
+- 4: Vibration
+- 5: 30V level
+- 6: 24V level
+- 7: 12V level
+- 8: 5V level
+- 9: Motor ramp error
+- 10: Motor RPM range error
+- 11: Motor missed zero crossing error
+- 12: Motor RPM change error
+- 13: Motor stopped due to communication error
+
+## 8.11.111 OR_SD_RPM
+
+(OnRobot사의 Sander모델) 현재 회전 속도를 부호 없는 RPM으로 나타내는 변수입니다.
+
+## 8.11.112 OR_SD_RPM_DEV
+
+(OnRobot사의 Sander모델) 작동 구간 중 RPM 변화 량을 표시하는 변수입니다.
+
+## 8.11.113 OR_SD_VIBRATION
+
+(OnRobot사의 Sander모델) G 단위로 진동의 크기를 표시하는 변수입니다.
+
+## 8.11.114 OR_SD_ERROR
+
+(OnRobot사의 Sander모델) 모터가 마지막으로 정지한 원인을 나타내는 에러 변수입니다.
+
+새 기동 명령에 의해 초기화 됩니다. 비트 조합으로 구성되어 있으며, 아래 순서는 비트 조합 오프셋 입니다.
+
+- 0: 30V error
+- 1: 24V error
+- 2: 12V error
+- 3: 5V error
+- 4: Current error
+- 5: Vibration error
+- 6: Temperature error
+- 7: Modbus timeout error
+- 8: Motor ramp error
+- 9: Motor RPM range error
+- 10: Motor missed zero cross error
+- 11: Motor RPM change error
+- 12: Firmware update started during motor run

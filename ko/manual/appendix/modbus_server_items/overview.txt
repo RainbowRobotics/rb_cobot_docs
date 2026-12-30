@@ -1,0 +1,19 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/appendix/modbus_server_items/overview
+
+# 개요
+
+RB Series의 모드버스 TCP 서버(slave)는 포트번호 502로 고정되어 있습니다.
+
+IP 주소는 UI를 통한 네트워크 설정에 따라 변경됩니다. (초기 IP 주소: 10.0.2.7)
+
+RB Series의 모드버스 서버는 다중 client의 접속을 허용하고, 아래와 같은 동작 명령에 대해 수행합니다.
+
+|  | Function Code | Function Name |
+| Bit Address | 2 | Read Discrete Inputs |
+| 1 | Read Coils |
+| 5 | Write Single Coil |
+| 15 | Write Multiple Coils |
+| 16-bit (Word) Address | 4 | Read Input Registers |
+| 3 | Read Multiple Holding Registers |
+| 6 | Write Single Holding Register |
+| 16 | Write Multiple Holding Registers |

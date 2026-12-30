@@ -1,0 +1,637 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/end_effector_items/gripper_function
+8.6.2 Función Gripper (pinza)
+
+# Función Gripper (pinza)
+
+[Figura]
+
+Función específica para pinzas de robots colaborativos. Permite probar y utilizar cómodamente pinzas de diversos fabricantes, como Robotiq, e insertarlas en el programa.
+
+Facilita el uso de pinzas que resultan complejas de programar porque no emplean E/S simples, sino comunicación serie, como RS485, o CRC.
+
+Añada la función Gripper al Tree del programa. Al hacer clic en ella, se muestra lo siguiente.
+
+[Figura]
+
+1. Seleccione la familia de pinzas del fabricante elegido.
+2. Seleccione el lugar al que se conecta la pinza (Control Box, Tool Flange).
+3. Seleccione la función de la pinza que desea utilizar.
+
+PRECAUCIÓN
+
+- La lista de productos disponibles en la función Gripper se actualiza según los comentarios de los usuarios.
+
+Ejemplo 5007
+
+## 1. Paso a paso: agarrar y soltar con una pinza OnRobot
+
+Tras conectar la pinza, se configuran la inicialización y el movimiento con la función Gripper descrita anteriormente. Una variable permite comprobar si se ha agarrado el objeto.
+
+### 1.1 Concepto
+
+- Hay dos formas de conectar una pinza OnRobot al robot.
+1) Conexión a la brida de herramienta
+2) Conexión de la OnRobot Box a la caja de control RB mediante comunicación TCP/IP
+- Se recomienda la conexión a la brida de herramienta, que facilita el control de la pinza OnRobot.
+- Si se utiliza la brida de herramienta, es necesario fabricar el cable de conexión.
+- Si se utiliza la Compute Box, debe conectarse al robot mediante comunicación TCP; compruebe la dirección IP y el puerto.
+
+[Figura: Función Gripper (pinza)]
+
+(On-Robot 2FG7)
+
+### 1.2 Conexión del hardware – Tool Flange
+
+[Figura: Función Gripper (pinza)]
+
+Conexión entre el On-Robot 8Pin Connector (izquierda) y el RB 12Pin Connector (derecha).
+
+PRECAUCIÓN
+
+Al fabricar el cable, tenga cuidado de que no se produzcan cortocircuitos.
+
+### 1.3 Conexión del hardware – Computer Box
+
+[Figura: Función Gripper (pinza)]
+
+Robot IP Address
+
+- IP : 162.168.1.100 (Port 502)
+
+- Subnet mask : 255.255.255.0
+
+- Gate way : 192.168.1.1
+
+※ La IP y el puerto de On-Robot son fijos.
+
+Además, si se utiliza la computer box, se recomienda actualizar el software RB a la última versión.
+
+### 1.4 Creación del programa del robot
+
+[Figura: Función Gripper (pinza)]
+
+- Gripper (Initialization): inicialización del Grip
+- Gripper (Movement): movimiento del Grip
+- If OR_2FG7_STATE != 2: comprobación del estado del Grip
+
+[Figura: Función Gripper (pinza)]
+
+Pantallas de Grip Initialization (izquierda) y Grip Movement (derecha).
+
+**On-Robot Grip-Status**
+
+| Code | Descrip. |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Command | Descrip. |
+|---|---|
+| OR_2FG7_POS_EXT | (External grip) Current Pos |
+| OR_2FG7_POS_INT | (Internal grip) Current Pos |
+| OR_2FG7_MIN_EXT | (External grip) Minimum Pos |
+| OR_2FG7_MAX_EXT | (External grip) Maximum Pos |
+| OR_2FG7_MIN_INT | (Internal grip) Minimum Pos |
+| OR_2FG7_MAX_INT | (Internal grip) Maximum Pos |
+| OR_2FG7_FORCE | Current Force |
+
+※ Dirección de Grip : selección de la dirección de agarre
+
+[Figura: Función Gripper (pinza)]
+
+### 1.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Ejemplo 5008
+
+## 2. Paso a paso: agarrar y soltar con una pinza Robotiq
+
+Tras conectar la pinza, se crea un programa en el que se insertan funciones Gripper en este orden: inicialización, restablecimiento y movimiento.
+
+### 2.1 Concepto
+
+- Hay dos formas de conectar la pinza al robot.
+1) Conexión a la brida de herramienta
+2) Conexión a la caja de control RB
+- Se recomienda la conexión a la brida de herramienta, que facilita el control de la pinza Robotiq.
+- Si se utiliza la brida de herramienta, es necesario fabricar el cable de conexión.
+- Si se conecta a la caja de control RB, la comunicación con el robot debe realizarse por el puerto USB.
+
+[Figura: Función Gripper (pinza)]
+
+(Robotiq Hand-E)
+
+### 2.2 Conexión del hardware – Tool Flange
+
+[Figura: Función Gripper (pinza)]
+
+Conexión entre el Robotiq's tool changer (izquierda) y el RB 12Pin Connector (derecha). La figura de la derecha muestra el conector que se monta en el lado del robot.
+
+PRECAUCIÓN
+
+Al fabricar el cable, tenga cuidado de que no se produzcan cortocircuitos.
+
+### 2.3 Conexión del hardware – Control box
+
+[Figura: Función Gripper (pinza)]
+
+### 2.4 Creación del programa del robot
+
+[Figura: Función Gripper (pinza)]
+
+- Gripper (Initialization): inicialización de Gripper
+- Gripper (Reset): restablecimiento de Gripper
+- Gripper (Movement): accionamiento de Gripper
+
+[Figura: Función Gripper (pinza)]
+
+De izquierda a derecha, pantallas de inicialización, restablecimiento y accionamiento del Grip.
+
+[NOTA]
+Si se utiliza una pinza doble, cambie a 10 el ID de la 2.ª pinza y configure "Gripper Connection Point" como "Tool Flange (second, ID=10)".
+
+### 2.5 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/force_control
+8.7 Control de fuerza
+
+# Control de fuerza
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/force_control_items/force_function
+8.7.1 Función Force (fuerza)
+
+# Función Force (fuerza)
+
+[Figura]
+
+Función para el control de fuerza. La trayectoria de los movimientos incluidos en ella se modifica automáticamente para aplicar la fuerza configurada.
+
+[Figura]
+
+Seleccione el modo de control de fuerza y el sensor que se utilizará, e introduzca el valor de fuerza de destino.
+
+La parte izquierda de la siguiente figura muestra un movimiento normal, que empieza y termina en el aire, por encima de un plano.
+
+Si este mismo movimiento se incluye en el control de fuerza, pasa a presionar la superficie con una fuerza determinada (si el control de fuerza se configura en dirección a la superficie).
+
+[Figura]
+
+[(Izq.) Antes de aplicar el control de fuerza / (Der.) Con el control de fuerza]
+
+## 1. Descripción detallada
+
+### 1.1 Principio de funcionamiento del control de fuerza
+
+La función [Force] sirve para el control de fuerza.
+
+Se utiliza colocando los comandos de movimiento deseados dentro de [Force].
+
+El robot añade a la trayectoria básica una trayectoria para el control de fuerza.
+
+[Figura: Función Force (fuerza)]
+
+La parte izquierda de la siguiente figura muestra solo el movimiento normal.
+
+El movimiento empieza y termina en el aire, por encima del plano.
+
+Si este mismo movimiento se incluye en el control de fuerza, pasa a presionar el suelo con una fuerza determinada.
+
+(Si el control de fuerza se configura en dirección al suelo)
+
+[Figura: Función Force (fuerza)]
+
+### 1.2 Equipo necesario
+
+**[F/T Sensor]**
+
+Para utilizar la función [Force] se necesita un sensor F/T (Force/Torque) externo.
+
+Debe montarse un sensor F/T compatible con Rainbow-Robotics.
+
+El usuario puede consultar la lista de sensores F/T compatibles en [Setup page] → [Interface].
+
+Si el brazo robótico Rainbow dispone de un sensor F/T integrado, no se necesita uno externo.
+
+(Sensores F/T externos compatibles actualmente: Robotiq FT300, OnRobot HEX, Robotous RFT, etc.)
+
+[Figura: Función Force (fuerza)]
+
+**[Tool]**
+
+Instale la herramienta.
+
+La herramienta puede ser de diversos tipos, como una lijadora (sander) o una herramienta de pulido (polishing tool).
+
+Seleccione e instale la adecuada para la tarea que desea realizar.
+
+[Figura: Función Force (fuerza)]
+
+La función [Force] puede utilizarse con distintas combinaciones de sensores y herramientas.
+
+[Figura: Función Force (fuerza)]
+
+Ejemplo 5015
+
+## 2. Paso a paso: conectar un sensor FT y comprobar sus valores
+
+**Función utilizada:** Set-up, FT Sensor
+
+Para utilizar el control de fuerza se necesita primero un sensor FT externo. Conecte el sensor y compruebe que los valores de fuerza se muestren en la pantalla del robot.
+
+### 2.1 Conexión y selección del sensor
+
+1. Consulte el mapa de pines del sensor, realice el cableado y conéctelo al puerto indicado en la siguiente figura.
+
+[Figura: Función Force (fuerza)]
+
+2. Seleccione el sensor utilizado y haga clic en el botón [Guardar] de la parte inferior.
+
+[Figura: Función Force (fuerza)]
+
+3. Una vez guardada la configuración, corte primero la alimentación del brazo robótico y después la de la caja de control. A continuación, reinicie el sistema para aplicar los cambios.
+
+### 2.2 Configuración adicional de los productos ROBOTOUS y AIDIN
+
+Si el sensor FT utilizado es un producto de **ROBOTOUS** o **AIDIN**, debe introducirse un comando del usuario en la siguiente ruta.
+
+Ruta: [Make] → [Utility] > [Lista de funciones: información de las articulaciones] → [Introducción de comandos del usuario]
+
+[Figura: Función Force (fuerza)]
+
+[Figura: Función Force (fuerza)]
+
+Introduzca y envíe el comando correspondiente al producto.
+
+- Productos ROBOTOUS : **ROBOTOUS_ID_SETTING()**
+- Productos AIDIN: **AIDIN_ID_SETTING()**
+
+Una vez enviado el comando, reinicie todo el sistema.
+
+### 2.3 Comprobación de los valores de fuerza y par
+
+Una vez configurado el producto, pueden consultarse los valores Fx, Fy, Fz, Mx, My, Mz que se muestran en la parte inferior.
+
+[Figura: Función Force (fuerza)]
+
+- **Fx, Fy, Fz** : fuerza (Force) en la dirección de cada eje
+- **Mx, My, Mz** : par (Moment) en la dirección de cada eje
+
+La unidad de la fuerza es **N**, y la del par, **Nm**.
+
+### 2.4 Inicialización del sensor
+
+En [Configuración], a la derecha de la pantalla, pueden realizarse la inicialización y la configuración avanzada del sensor FT externo.
+
+[Figura: Función Force (fuerza)]
+
+[Figura: Función Force (fuerza)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/ft_sensor).
+
+Ejemplo 3002
+
+## 3. Paso a paso: lijar una superficie con una fuerza constante
+
+**Funciones utilizadas:** Force-Control / Move L,PB / Interface-Modbus
+
+Con el control de fuerza descrito anteriormente se crea un programa que lija una superficie curva con una fuerza de 20N. Al utilizar la función [Force], se recomienda seguir el siguiente procedimiento. Es una recomendación, no un requisito.
+
+- **Step 1**: instalación del equipo de hardware
+- **Step 2**: configuración del TCP y del sensor
+- **Step 3**: programa y enseñanza de la trayectoria básica
+- **Step 4**: adición de las señales Sander On/Off
+- **Step 5**: colocación de la trayectoria básica dentro de la función [Force]
+- **Step 6**: ajuste de la velocidad del robot y de los parámetros de fuerza para obtener la calidad deseada
+
+### 3.1 Step 1: instalación del equipo de hardware
+
+**[Configuración del ejemplo]**
+
+En este documento se utiliza como ejemplo un equipo con el sensor OnRobot HEX y la lijadora OnRobot Sander.
+
+[Figura: Función Force (fuerza)]
+
+### 3.2 Step 2: configuración del TCP y del sensor
+
+**Configuración de la posición del TCP**
+
+La función [Force] modifica la posición del TCP para que se aplique la fuerza deseada.
+
+Por ello, debe configurarse previamente el TCP de la herramienta instalada.
+
+Configure la posición del TCP según las dimensiones de la herramienta instalada.
+
+La posición del TCP puede modificarse en [Setup page] → [Tool].
+
+Las dimensiones deben introducirse según el sistema de coordenadas de referencia de la Tool de Rainbow Robotics.
+
+[Figura: Función Force (fuerza)]
+
+Normalmente, el TCP se configura cerca del ‘punto de aplicación de la fuerza (point of application of force)’.
+
+[Figura: Función Force (fuerza)]
+
+En la siguiente figura, arriba se muestra una herramienta de 180 mm de longitud, con TCP = [0, -180, 0], y abajo, una de 140 mm, con TCP = [0, -140, 0].
+
+[Figura: Función Force (fuerza)]
+
+Si la herramienta se extiende lateralmente, introduzca las longitudes en las tres direcciones. En este caso, TCP = [-300, -180, 60].
+
+[Figura: Función Force (fuerza)]
+
+**Selección del sensor F/T**
+
+También debe seleccionarse el sensor F/T externo conectado en [Setup page] → [Interface].
+
+Después de seleccionarlo y guardar, es necesario **reiniciar todo el sistema** para recibir los datos del sensor F/T externo.
+
+[Figura: Función Force (fuerza)]
+
+Si el cableado del hardware y la configuración del software son correctos, puede verse cómo cambian los valores del sensor en la parte inferior derecha de [Make page].
+
+Los valores que se muestran en esta zona se refieren al sistema de coordenadas del fabricante del sensor.
+
+[Figura: Función Force (fuerza)]
+
+**Si se utiliza el sensor F/T OnRobot HEX**
+
+La dirección IP del sistema debe configurarse de la siguiente manera.
+
+Los productos OnRobot no se conectan directamente a la caja de control, sino a través de la OnRobot Compute Box.
+
+[Figura: Función Force (fuerza)]
+
+La dirección IP de la OnRobot Compute Box está fijada de forma predeterminada en **192.168.1.1**.
+
+Por ello, debe cambiarse la dirección IP de la caja de control del robot.
+
+Se recomienda utilizar un valor entre **192.168.1.10 ~ 192.168.1.100**.
+
+- IP: 192.168.1.10
+- Netmask: 255.255.255.0
+- Gateway: 192.168.1.1
+
+La dirección IP de la caja de control del robot puede configurarse en [Setup page] → [Socket/Serial].
+
+Los valores anteriores pueden variar según el entorno de red.
+
+[Figura: Función Force (fuerza)]
+
+### 3.3 Step 3: programa / enseñanza de la trayectoria básica
+
+Como se ha indicado, **el control Force requiere una trayectoria básica (Basic Trajectory).**
+
+Veamos un ejemplo de lijado de una superficie.
+
+[Figura: Función Force (fuerza)]
+
+Para mayor comodidad, los puntos se denominan de la siguiente manera.
+
+[Figura: Función Force (fuerza)]
+
+**Step 3-1: enseñe los siguientes puntos con el jog (Jog) o el guiado manual.**
+
+[Figura: Función Force (fuerza)]
+
+Al utilizar Move PB (Point Blend), configure la opción de rotación como [Intended] para que se aplique la rotación de la herramienta.
+
+[Figura: Función Force (fuerza)]
+
+Como después de llegar al punto de destino la herramienta se elevará 50 mm, se utiliza la opción MoveL-relative, como se muestra a continuación.
+
+[Figura: Función Force (fuerza)]
+
+**Step 3-2: configuración de la velocidad de la trayectoria**
+
+En tareas como el lijado, la velocidad debe ajustarse por tramos.
+
+Para controlarla con comodidad, se añade la función [Set-TCP Linear Speed Limit] antes y después del tramo de lijado.
+
+[Figura: Función Force (fuerza)]
+
+Con esta función, insertada antes del tramo de lijado, la velocidad lineal se ha configurado en 100 mm/s con la Speed Bar al 100%.
+
+**Step 3-3: desactivación de la detección de colisiones**
+
+Como la fuerza de presión puede provocar detecciones erróneas (detección de colisiones innecesaria), la detección de colisiones se desactiva temporalmente.
+
+[Figura: Función Force (fuerza)]
+
+Al realizar los pasos Step 3-1 a Step 3-3, se genera la siguiente trayectoria del TCP.
+
+[Figura: Función Force (fuerza)]
+
+Como ‘StartingPoint’, ‘p1’, ‘p2’ y ‘p3’ se han enseñado en contacto con la superficie, el robot se mueve rozándola.
+
+**Por lo tanto, la trayectoria debe desplazarse al aire. (¡¡¡Importante!!!)**
+
+**Step 3-4: desplazamiento (shift) de los puntos de destino**
+
+[Figura: Función Force (fuerza)]
+
+Al aplicar la función Shift en Step 3-4, la trayectoria del TCP cambia de la siguiente manera.
+
+[Figura: Función Force (fuerza)]
+
+Importante: por qué el movimiento debe empezar en el aire
+
+Al iniciarse, la función [Force] interpreta como 0 el valor del sensor.
+
+Por ello, la fuerza ejercida sobre la herramienta debe ser 0 cuando se inicia la función [Force].
+
+Es decir, la función [Force] debe iniciarse siempre en el aire.
+
+### 3.4 Step 4: adición de las señales Sander On/Off
+
+En esta sección **se añaden los comandos que controlan el encendido y apagado (ON/OFF) de la OnRobot Sander**.
+
+Si se utiliza otra lijadora o herramienta de pulido, este contenido puede no ser relevante.
+
+La OnRobot Sander **se conecta a la OnRobot Compute Box, al igual que el sensor F/T.**
+
+Para controlar la Sander a través de la Compute Box se utiliza la **comunicación Modbus TCP**.
+
+La comunicación Modbus TCP **está disponible mediante la función [Interface].**
+
+(Para más información sobre Modbus TCP, consulte el [Ejemplo 2007. Modbus Client Interrupt](https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/communication_items/modbus_tcp_client_function).)
+
+1. Conéctese a la OnRobot Compute Box mediante Modbus TCP. Según la documentación técnica de OnRobot, debe utilizarse el Device ID 65.
+
+[Figura: Función Force (fuerza)]
+
+2. Configure las RPM de la Sander en 9000. Según el manual de OnRobot, Address 1 es el área de configuración de las RPM del motor. Al enviar a Address 1 un valor entre 1000~9000, se configuran las RPM de la Sander.
+
+[Figura: Función Force (fuerza)]
+
+3. Inserte los comandos para encender y apagar la Sander. Según el manual de OnRobot, Address 0 es el área de control ON/OFF del motor. Al enviar 1 a Address 0, el motor se enciende; al enviar 0 a Address 0, se apaga.
+
+[Figura: Función Force (fuerza)]
+
+4. Añada la función [Wait] para esperar, después de encender el motor, a que las RPM alcancen la velocidad deseada.
+
+[Figura: Función Force (fuerza)]
+
+### 3.5 Step 5: colocación de la trayectoria básica dentro de la función [Force]
+
+Ahora se aplica la fuerza deseada a la trayectoria básica con la función [Force].
+
+Coloque los comandos de movimiento del tramo de lijado dentro de la función [Force].
+
+[Figura: Función Force (fuerza)]
+
+Además, se ha utilizado la función [Wait] para tener en cuenta el tiempo que tarda la herramienta en descender hasta la superficie una vez iniciado el control Force. (Línea amarilla de la figura anterior)
+
+Con la siguiente configuración, el control Force presiona la superficie con una fuerza de 20N (aprox. 2kg).
+
+[Figura: Función Force (fuerza)]
+
+A la trayectoria original configurada en Step 3-4 se añade el control Force configurado en Step 5, y el robot se mueve presionando la superficie.
+
+[Figura: Función Force (fuerza)]
+
+### 3.6 Step 6: ajuste de los parámetros para obtener la calidad deseada
+
+Los siguientes elementos pueden influir en la calidad del producto en las tareas de lijado o pulido.
+
+Ajuste estos parámetros con precisión para obtener la calidad deseada.
+
+- Velocidad de desplazamiento del robot
+- Trayectoria (suavidad de la trayectoria básica)
+- Velocidad de rotación de la Sander/Polisher
+- Material y características del Sandpaper (papel de lija)
+- Fuerza de presión
+
+### 3.7 Ejecución y comprobación
+
+Estos vídeos muestran el control de fuerza aplicado a diversas tareas.
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+### 3.8 Referencia: uso de Robotiq FT300
+
+El sensor Robotiq FT300 se conecta a la caja de control de la siguiente manera.
+
+[Figura: Función Force (fuerza)]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_force_control).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/command_guide/force_control_items/touch_sensing_touchsen_function
+8.7.2 Función TouchSen. (detección táctil)
+
+# Función TouchSen. (detección táctil)
+
+[Figura]
+
+Función para aplicaciones de soldadura. Detecta el desplazamiento del material base y se utiliza para soldar teniendo en cuenta la dirección de dicho desplazamiento.
+
+[Figura]
+
+## 1. Descripción detallada
+
+### 1.1 Qué es Touch Sensing
+
+**Función utilizada:** Make › Script
+
+Cuando cambia la posición del material base, esta función estima la nueva posición mediante la función finish at y corrige las posiciones enseñadas según la posición desviada del material. Existen tres métodos de Touch Sensing: de 1 punto, de 2 puntos y de 4 puntos.
+
+- El método de 1 punto corrige el desplazamiento en 1 dirección.
+- El método de 2 puntos corrige el desplazamiento y la inclinación en 1 dirección.
+- El método de 4 puntos corrige el desplazamiento y la inclinación en 2 direcciones.
+
+### 1.2 Scripts de detección táctil
+
+touch_sensing_on(punto de referencia (r), punto de detección (c)) : el punto de referencia y el de detección son variables de punto
+
+touch_sensing_off()
+
+- Método de 1 punto : touch_sensing_on(r1,c1)
+- Método de 2 puntos : touch_sensing_on(r1,c1,r2,c2)
+- Método de 4 puntos : touch_sensing_on(r1,c1,r2,c2,r3,c3,r4,c4)
+
+### 1.3 Orden de uso de los scripts
+
+1. touch_sensing_on(punto de referencia (r), punto de detección (c))
+2. Enseñanza (tramo de corrección por detección táctil)
+3. touch_sensing_off()
+
+[Figura: Función TouchSen. (detección táctil)]
+
+Ejemplo 3014
+
+## 2. Paso a paso: corregir según la posición desviada del material base
+
+Se utilizan los scripts anteriores con los métodos de 1, 2 y 4 puntos. Cuantos más puntos se detecten, más direcciones e inclinaciones pueden corregirse.
+
+### 2.1 Touch Sensing de 1 punto
+
+[Figura: Función TouchSen. (detección táctil)]
+
+1. Declare el punto de referencia (ref_pnt_1) y el punto de detección (teach_pnt_1). (El punto de referencia es la posición de detección cuando el material base está en su posición de referencia.)
+2. Desde Find_p_1, el robot se mueve -300mm en la dirección Z. Cuando la entrada digital 1 pasa a on, se cumple la condición de Finish at y el robot se detiene. (En un sistema de soldadura, cuando la antorcha toca el material base solo se genera una chispa, que pone en on una entrada digital determinada)
+3. La posición actual en la que se ha detenido el robot mediante Finish at se guarda en teach_pnt_1. (Se guarda como punto de detección)
+4. touch_sensing_on(ref_pnt_1, teach_pnt_1) : script que inicia la detección táctil; contiene 1 punto de referencia y 1 punto de detección, por lo que funciona como detección táctil de 1 punto. (Función touch sensing que guarda el punto de detección en la dirección Z para corregir el desplazamiento en Z)
+
+touch_sensing_off() : script que finaliza la corrección de touch sensing.
+
+[Figura: Función TouchSen. (detección táctil)]
+
+- El método de 1 punto corrige el desplazamiento en 1 dirección.
+- Al realizar la detección táctil en un material base cuya posición ha cambiado en la dirección Z, como en la figura anterior, se comparan el punto de referencia y el de detección y se genera un movimiento con el desplazamiento en Z corregido.
+- La dirección del desplazamiento que se corrige depende de la dirección en la que se mide el punto de detección.
+
+### 2.2 Touch Sensing de 2 puntos
+
+[Figura: Función TouchSen. (detección táctil)]
+
+1. Declare los puntos de referencia y de detección. (Los puntos de referencia son las posiciones de detección cuando el material base está en su posición de referencia.)
+2. Desde Find_p_1 y Find_p_2, el robot se mueve -300mm en la dirección Y. Cuando la entrada digital 1 pasa a on, se cumple la condición de Finish at y el robot se detiene. Las posiciones en las que se ha detenido mediante Finish at se guardan en teach_pnt_1 y teach_pnt_2, respectivamente. (Se guardan como puntos de detección)
+3. touch_sensing_on(ref_pnt_1, teach_pnt_1, ref_pnt_2, teach_pnt_2) : script que inicia la detección táctil; contiene 2 puntos de referencia y 2 puntos de detección, por lo que funciona como detección táctil de 2 puntos. Se comparan los puntos de referencia y de detección y se genera un movimiento con el desplazamiento y la inclinación en la dirección Y corregidos.
+
+touch_sensing_off() : script que finaliza la corrección de touch sensing.
+
+[Figura: Función TouchSen. (detección táctil)]
+
+- El método de 2 puntos corrige el desplazamiento y la inclinación en 1 dirección.
+- Al realizar la detección táctil en un material base cuya posición e inclinación han cambiado en la dirección Y, como en la figura anterior, se comparan los puntos de referencia y de detección y se genera un movimiento con el desplazamiento y la inclinación en Y corregidos.
+
+### 2.3 Touch Sensing de 4 puntos
+
+[Figura: Función TouchSen. (detección táctil)]
+
+1. Declare los puntos de referencia y de detección. (Los puntos de referencia son las posiciones de detección cuando el material base está en su posición de referencia.)
+2. Desde Find_p_1 y Find_p_2, el robot se mueve -300mm en la dirección Z, y desde Find_p_3 y Find_p_4, -300mm en la dirección Y. Cuando la entrada digital 1 pasa a on, se cumple la condición de Finish at y el robot se detiene. Las posiciones en las que se ha detenido mediante Finish at se guardan en temp_t_p_1 ~ temp_t_p_4, respectivamente. (Se guardan como puntos de detección)
+3. touch_sensing_on(r_p_1, temp_t_p_1, r_p_2, temp_t_p_2, r_p_3, temp_t_p_3, r_p_4, temp_t_p_4) : script que inicia la detección táctil; contiene 4 puntos de referencia y 4 puntos de detección, por lo que funciona como detección táctil de 4 puntos. Se comparan los puntos de referencia y de detección y se genera un movimiento con el desplazamiento y la inclinación en las direcciones Z e Y corregidos.
+
+[Figura: Función TouchSen. (detección táctil)]
+
+- El método de 4 puntos corrige el desplazamiento y la inclinación en 2 direcciones.
+- Al realizar la detección táctil en un material base cuya posición e inclinación han cambiado en las direcciones X y Z, como en la figura anterior, se comparan los puntos de referencia y de detección y se genera un movimiento con el desplazamiento y la inclinación en las direcciones X y Z corregidos.
+
+### 2.4 Ejecución y comprobación
+
+[Figura: Vídeo del movimiento]
+
+[Figura: Vídeo del movimiento]
+
+Las diapositivas originales de este ejemplo pueden consultarse [aquí](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_touch_sensing).

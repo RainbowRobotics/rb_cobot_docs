@@ -1,0 +1,132 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/communication_functions_items/mc_communication
+
+# MC-Kommunikation
+
+## 12.9.1 mc_comm_set_bit(v, S, v, v=1)
+
+Sendet die gewünschten Bit-Daten (1 Bit) an die gewünschte Adresse der SPS. (über MC Protocol von Mitsubishi)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: Adresse der SPS (Typ String)
+
+- Der Adresswert hat die Form D...., X.... usw.
+
+v: Gewünschte Bit-Daten (0 oder 1)
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Ob von der SPS ein gültiges (Handshake-)Signal empfangen wurde
+- 0: Empfang fehlgeschlagen
+- 1: Empfang erfolgreich
+
+Beispiel:
+
+```
+str target_address = “D2000”
+var target_write_value = 1
+var is_tx_success = mc_comm_set_bit(0, target_address, target_write_value)
+# Sendet über Socket 0 den Wert 1 an die SPS-Adresse D2000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var is_tx_success = mc_comm_set_bit(0, “D2000”, 1)
+```
+
+## 12.9.2 mc_comm_set_word(v, S, v, v=1)
+
+Sendet die gewünschten Wortdaten (16 Bit) an die gewünschte Adresse der SPS. (über MC Protocol von Mitsubishi)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: Adresse der SPS (Typ String)
+
+- Der Adresswert hat die Form D...., X.... usw.
+
+v: Gewünschte Wortdaten
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Ob von der SPS ein gültiges (Handshake-)Signal empfangen wurde
+- 0: Empfang fehlgeschlagen
+- 1: Empfang erfolgreich
+
+Beispiel:
+
+```
+str target_address = “D2000”
+var target_write_value = 150
+var is_tx_success = mc_comm_set_word(0, target_address, target_write_value)
+# Sendet über Socket 0 den Wert 150 an die SPS-Adresse D2000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var is_tx_success = mc_comm_set_word(0, “D2000”, 150)
+```
+
+## 12.9.3 mc_comm_req_bit(v, S, v=1)
+
+Liest die gewünschten Bit-Daten (1 Bit) von der gewünschten Adresse der SPS. (über MC Protocol von Mitsubishi)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0 ~ 4)
+
+S: Adresse der SPS (Typ String)
+
+- Der Adresswert hat die Form D...., X.... usw.
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Von der SPS empfangener Bit-Datenwert.
+- -1: Empfang fehlgeschlagen
+- 0 oder 1: Empfangener Bitwert
+
+Beispiel:
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_bit(0, target_address)
+# Liest über Socket 0 den Bitwert der SPS-Adresse D2000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var rx_data = mc_comm_req_bit(0, “D2000”)
+```
+
+## 12.9.4 mc_comm_req_word(v, S, v=1)
+
+Liest die gewünschten Wortdaten (16 Bit) von der gewünschten Adresse der SPS. (über MC Protocol von Mitsubishi)
+
+- Eingabe:
+
+v: Index des Socket-Handlers. (0~4)
+
+S: Adresse der SPS (Typ String)
+
+- Der Adresswert hat die Form D...., X.... usw.
+
+v: Zeitlimit des Handshake-Signals **(Einheit: Sekunde) (Standard: 1)**
+
+- Rückgabewert:
+
+v: Von der SPS empfangener Wortdatenwert.
+- -1: Empfang fehlgeschlagen
+
+Beispiel:
+
+```
+str target_address = “D2000”
+var rx_data = mc_comm_req_word(0, target_address)
+# Liest über Socket 0 den Wortwert der SPS-Adresse D2000.
+
+# Gleichbedeutend ist auch die folgende Schreibweise möglich.
+var rx_data = mc_comm_req_word(0, “D2000”)
+```

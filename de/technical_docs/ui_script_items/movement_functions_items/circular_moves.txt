@@ -1,0 +1,89 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/ui_script_items/movement_functions_items/circular_moves
+
+# Kreisbewegungen
+
+## 12.7.26 move_c_points(P, P, v, v, v, v=1)
+
+Diese Funktion führt eine Bewegung auf einem Kreisbogen durch Zwischen- und Zielpunkt aus.
+
+- Eingabe:
+
+P: TCP-Pose des Zwischenpunkts
+
+P: TCP-Pose des Zielpunkts
+
+v: Geschwindigkeit (Einheit: 𝒎𝒎/𝒔)
+
+v: Beschleunigung (Einheit: 𝒎𝒎/𝒔𝟐)
+
+v: Orientierungsoptionen
+
+- 0 = Intended (folgt dem vom Benutzer geteachten Rotationswert)
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+- 2 = Radial (dreht den TCP entsprechend der Drehung des Kreises)
+- 3 = Smooth (ähnlich wie Intended, aber mit gleichmäßiger Änderung der Rotation)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point1 = {100,100,300,0,90,0}
+point my_point2 = {200,200,200,0,90,45}
+
+move_c_points(my_point, my_point2, 50, 10, 2)
+# Bewegt sich mit „my_point1“ als Zwischenpunkt auf einem Kreisbogen zu „my_point2“.
+# Bezogen auf den Drehmittelpunkt ändert sich auch die Orientierung des TCP.
+```
+
+## 12.7.27 move_c_axis(P, v, v, v, v, v, v, v, v=1)
+
+Diese Funktion führt eine Kreisbogenbewegung anhand von Drehmittelpunkt und Drehachse aus.
+
+- Eingabe:
+
+P: Drehmittelpunkt **(Einheit: mm)**
+
+v: x-Komponente des Drehachsenvektors
+
+v: y-Komponente des Drehachsenvektors
+
+v: z-Komponente des Drehachsenvektors
+
+v: Drehwinkel **(Einheit: deg)**
+
+v: Geschwindigkeit **(Einheit: 𝒎𝒎/𝒔)**
+
+v: Beschleunigung **(Einheit: 𝒎𝒎/𝒔𝟐)**
+
+v: Rotationsoptionen
+
+- 0 = Intended **(dreht genauso wie Constant unten.)**
+- 1 = Constant (behält den Rotationswert der Startposition bei)
+- 2 = Radial (dreht den TCP entsprechend der Drehung des Kreises)
+
+v: Warte-Flag **(Standard: 1)**
+
+- 0 = Nicht warten (Non-Block).
+- 1 = Warten, bis die Bewegung abgeschlossen ist (Block).
+
+- Rückgabewert:
+
+Keiner.
+
+Beispiel:
+
+```
+point my_point = {200,200,200,0,0,0}
+
+move_c_axis(my_point, 1, 0, 0, 180, 50, 10, 2)
+# Dreht um 180 Grad um die x-Achse. Drehmittelpunkt ist „my_point“.
+# Bezogen auf den Drehmittelpunkt ändert sich auch die Orientierung des TCP.
+```

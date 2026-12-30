@@ -1,0 +1,72 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/operation_items/sss-a94
+
+# Fehler beim Entriegeln des Sicherheitsschalters (A94)
+
+Die Meldung „Safety switch (SSS) release is not complete (A94)“ erscheint und der Roboterarm lässt sich nicht aktivieren.
+
+## A12, A90~A94: Sicherheitseingang (EMS, PRS, HSS, SSS)
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A12** Prüfen Sie den Anschluss von DIN 16/17 (Protective Stop Switch).
+- **M60** Fehler des GP-Schalters der Steuerbox. Prüfen Sie den Schutzhalt-Anschluss (Din 16/17)
+- **A90** Der Roboterarm kann nicht aktiviert werden. Der Schalter EMS1 ist noch nicht entriegelt.
+- **A91** Der Roboterarm kann nicht aktiviert werden. Der Schalter EMS2 ist noch nicht entriegelt.
+- **A92** Der Roboterarm kann nicht aktiviert werden. Der Schalter PRS ist noch nicht entriegelt.
+- **A93** Der Roboterarm kann nicht aktiviert werden. Der Schalter HSS ist noch nicht entriegelt.
+- **A94** Der Roboterarm kann nicht aktiviert werden. Der Schalter SSS ist noch nicht entriegelt.
+
+Das Signal an einer Sicherheitsklemme ist möglicherweise unterbrochen.
+
+VORSICHT
+
+Stecken und ziehen Sie Kabel und Leitungen nur, wenn die Steuerbox ausgeschaltet ist. Verwendet Ihre Anlage eine Sicherheitseinrichtung wie einen Türschalter, ersetzen Sie diese nicht durch eine Kurzschlussbrücke.
+
+1. [Schalten Sie die Steuerbox aus](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/power_items/power-down).
+
+2. Sicherheitseingänge wie SSS (Soft Safeguard Stop) sind Klemmen für Sicherheitseinrichtungen wie Türschalter. Befindet sich ein Eingang nicht im normalen (geschlossenen) Zustand, kann der Roboterarm nicht aktiviert werden. Prüfen Sie, ob der angeschlossene Türschalter bzw. die Sicherheitseinrichtung geschlossen ist.
+
+[Abbildung: Beispiel für einen angeschlossenen Türschalter]
+
+3. Prüfen Sie, ob an jeder Klemme ohne Sicherheitseinrichtung eine Kurzschlussbrücke eingesetzt ist. Die Sicherheitseingänge sind redundant ausgeführt, daher müssen beide Kanäle verbunden sein.
+
+[Abbildung: Sicherheitsklemmen im Auslieferungszustand. Die roten Linien sind die Kurzschlussbrücken.]
+
+4. Prüfen Sie bei A12 die Klemmen EMO und PRS.
+
+[Abbildung: Fehlerbildschirm A12 und die zu prüfenden Klemmen]
+
+5. Prüfen Sie bei A93 die Klemmen HSS und SSS.
+
+[Abbildung: Fehlerbildschirm A93 und die zu prüfenden Klemmen]
+
+6. Schalten Sie die Stromversorgung ein und aktivieren Sie den Roboter erneut.
+
+Zugehörige Handbuchseiten: [Konfiguration der Sicherheitseingänge](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/installation/config_safety_input), [Funktionale Sicherheit](https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/safety_function/functional_safety)
+
+## A156~A161: Not-Halt oder Sicherheitsschalter während der Aktivierung ausgelöst
+
+[Beschreibung der einzelnen Codes anzeigen]
+- **A156** Während der Aktivierung des Roboterarms wurde der Not-Halt-Schalter betätigt.
+- **A157** Während der Aktivierung des Roboterarms wurde der Schalter EMS1 betätigt.
+- **A158** Während der Aktivierung des Roboterarms wurde der Schalter EMS2 betätigt.
+- **A159** Während der Aktivierung des Roboterarms wurde der Schalter PRS betätigt.
+- **A160** Während der Aktivierung des Roboterarms wurde der Schalter HSS betätigt.
+- **A161** Während der Aktivierung des Roboterarms wurde der Schalter SSS betätigt.
+
+Möglicherweise wurde während der Aktivierung der Not-Halt oder ein Sicherheitsschalter ausgelöst.
+
+VORSICHT
+
+Verwendet Ihre Anlage eine Sicherheitseinrichtung wie einen Türschalter, ersetzen Sie diese nicht durch eine Kurzschlussbrücke.
+
+1. Prüfen Sie, ob der Not-Halt-Schalter entriegelt ist.
+
+[Abbildung: Drehen Sie den Not-Halt-Schalter im Uhrzeigersinn, um ihn zu entriegeln.]
+
+2. Prüfen Sie, ob Sicherheitseinrichtungen wie Türschalter geschlossen sind und keine Verdrahtung locker ist.
+
+3. Aktivieren Sie den Roboter erneut.
+
+Wenn Sie Schritt für Schritt über Antworten prüfen möchten, verwenden Sie [Nach Symptom suchen](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/troubleshooting#code-a94).
+
+Löst diese Seite das Problem nicht, lesen Sie [Was Sie vor der Kontaktaufnahme vorbereiten](https://rainbowrobotics.github.io/rb_cobot_docs/de/faq/support_items/before-contact) und wenden Sie sich an Ihren Vertriebspartner.

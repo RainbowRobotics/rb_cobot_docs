@@ -1,0 +1,41 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/noni-a11
+
+# How to handle a NONI error (A11)
+
+This is what you can try first when a NONI error (A11) appears.
+
+## A11: Joint sensor signal (NONI)
+
+- **A11** Contact the manufacturer.
+
+The joint sensor (encoder) signal may be unstable.
+
+CAUTION
+
+The arm can drop suddenly when the brake is released. Always support the robot arm and tool while you do this. If there was a strong collision, do not use this method. Request service from your distributor instead.
+
+1. Check the number of the joint with the error. It is the number after NONI in the error or the logs (0 base, 1 shoulder, 2 elbow, 3 wrist 1, 4 wrist 2, 5 wrist 3). If you cannot find the number, [send the logs](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/error-code-log) and request service from your distributor.
+
+2. In the Emergency Move window, choose Method 1 for joints 0 to 2 and Method 2 for joints 3 to 5. To open it, see [How to use Emergency Move](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/emergency-move).
+
+[Figure: Choose the method for the joint you need to move.]
+
+3. While supporting the robot arm, press OK to release the brake.
+
+[Figure: The brake is released as soon as you press OK.]
+
+4. Move the joint slowly, by only 1 to 2 degrees.
+
+5. Press "Robot Arm Power Off".
+
+[Figure: When you finish, press Robot Arm Power Off.]
+
+6. Activate the robot again.
+
+[Figure: Activation (Control) button]
+
+Related manuals: [Emergency Move in detail](https://rainbowrobotics.github.io/rb_cobot_docs/manual/starting_the_robot/troubleshooting_while_operating_items/joint_controller_errors)
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#code-a11).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

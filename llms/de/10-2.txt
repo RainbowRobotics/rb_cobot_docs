@@ -1,0 +1,616 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/log_utility_items/log
+10.4.1 Log (Protokoll)
+
+# Log (Protokoll)
+
+Hier können Sie das Systemprotokoll des Roboterarms prüfen.
+
+[Abbildung]
+
+1. - Get: Importiert die LOG-Datei von der Steuerbox auf den Tablet-PC.
+
+- Load: Lädt die von der Steuerbox auf den Tablet-PC importierte LOG-Datei zur Anzeige.
+
+2. - All: Zeigt alle Protokolle an.
+
+- Information: Zeigt nur Informationsprotokolle an.
+
+- Warning: Zeigt nur Warnungsprotokolle an.
+
+- Error: Zeigt nur Fehlerprotokolle an.
+
+- System: Zeigt nur systembezogene Protokolle an.
+
+- Fatal: Zeigt nur Protokolle zu Fehlern an, die direkt mit einem Ausfall des Roboters zusammenhängen.
+
+- User: Zeigt nur Protokolle zu den vom Benutzer festgelegten Logs an.
+
+- Mail: Sendet die Protokolle an das E-Mail-Konto des Kundendienstes von Rainbow Robotics. Dazu muss eine WLAN-Verbindung bestehen.
+
+3. - Interne Dateien der Steuerbox sichern: Sichert die in der Steuerbox gespeicherten Dateien auf dem Tablet-PC.
+
+- Betriebszeit des Roboterarms: Zeigt die bisherige Betriebszeit des Roboterarms an.
+
+- Einstellungen der Steuerbox kopieren: Kopiert die Einstellungen der Steuerbox.
+
+- Einstellungen der Steuerbox wiederherstellen: Stellt die früheren Einstellungen der Steuerbox wieder her.
+4. - Zeitzone der Steuerbox: Zeigt die aktuell von der Steuerbox erkannte Zeitzone an.
+
+- System Ver.: Zeigt die aktuell von der Steuerbox verwendete UI-Version an.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/log_utility_items/utility
+10.4.2 Utility
+
+# Utility
+
+Stellt Funktionen für das Verpacken und die Notfallwiederherstellung des Roboters bereit.
+
+VORSICHT
+
+- Machen Sie sich vor der Verwendung von Emergency Joint Recovery genau mit den Eigenschaften und der Bedienung dieser Funktion vertraut.
+
+- Beim Transport oder Versand muss der Roboter in der vorgegebenen Lage in die vom Hersteller gelieferte Verpackung gelegt werden.
+
+[Abbildung]
+
+1. Mit dieser Funktion können Sie die Position zum Verpacken des Roboters einnehmen.
+
+Vergewissern Sie sich vor der Verwendung, dass der Roboterarm aktiviert ist.
+
+Entfernen Sie vor der Verwendung alle Anbauteile vom Roboterarm.
+
+Solange die Schaltfläche gedrückt wird, fährt der Roboterarm in die Verpackungsposition.
+
+Ist die Verpackungsposition erreicht, wird dies durch einen Alarm angezeigt.
+2. Der Referenzpunkt der Achse kann auf den Auslieferungszustand zurückgesetzt werden.
+
+Diese Funktion dient der Wiederherstellung bei fehlerhaftem Betrieb. Verwenden Sie sie daher mit Vorsicht.
+
+Schritt 1. Wählen Sie die zurückzusetzende Achse.
+
+Schritt 2. Drücken Sie die Schaltfläche Release, um die Bremse zu lösen und die Achse freizugeben.
+
+Schritt 3. Richten Sie die Markierungsnuten der Achse aus und drücken Sie die Schaltfläche Reset, um die Achse zu initialisieren.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/socket_serial
+10.5 Socket/Serial
+
+# Set-up (Socket/Serial)
+
+In diesem Abschnitt konfigurieren Sie die serielle Kommunikation des Roboterwerkzeugs und der Steuerbox.
+
+[Abbildung]
+
+1. Der Steuerbox kann eine eigene IP-Adresse zugewiesen werden.
+
+Die Standard-IP-Adresse der Steuerbox ist 10.0.2.7.
+
+Achten Sie bei der drahtlosen Verbindung des Tablet-PCs mit der Steuerbox oder bei der Verbindung eines PCs mit der Steuerbox über LAN-Kabel darauf, dass die IP-Adressen im selben Bereich liegen.
+
+Geben Sie für den Ping-Test die IP-Adresse des mit der Steuerbox verbundenen Geräts ein und drücken Sie die Schaltfläche Test, um die Verbindung zu prüfen.
+2. - **High-speed External Script Mode**: Der übliche Steuerzyklus der externen Skriptsteuerung beträgt 10ms. Der schnelle externe Skriptmodus unterstützt 1.8ms.
+
+- **Command Port(5000)**: Über diesen Port sendet ein externes Gerät bei der externen Skriptsteuerung Befehle an die Steuerbox (Einzelheiten siehe Anhang E API für externe Skriptsteuerung).
+
+- **Data Port(5001)**: Über diesen Port empfängt ein externes Gerät Daten von der Steuerbox (Einzelheiten siehe Datenstruktur).
+
+- **Modbus Server Port(502)**: Dieser Port wird für die Modbus-Kommunikation verwendet.
+
+3. - **Tool Flange**: Stellt Kommunikationsgeschwindigkeit, Paritätsbit und weitere Einstellungen der RS485-Schnittstelle am Werkzeugflansch ein.
+
+- **Control Box**: Stellt Kommunikationsgeschwindigkeit, Paritätsbit und weitere Einstellungen der RS485-Schnittstelle der Steuerbox ein.
+
+4. Speichert die geänderten Einstellungen.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/socket_serial_items/example_2023_friend_cobot_ip
+10.5.1 Beispiel 2023. Friend Cobot IP
+
+# Beispiel 2023. Friend Cobot IP
+
+**Verwendete Funktionen:** Set-up › Socket/Serial › Friend Cobot IP
+
+Beispiel 2023
+
+## 1. Schritt für Schritt: Daten zwischen zwei Steuerboxen gemeinsam nutzen
+
+Verbinden Sie zwei Steuerboxen direkt mit einem Kabel und lesen Sie auf der einen Seite einen auf der anderen Seite geänderten Wert.
+
+### 1.1 Steuerboxen verbinden
+
+Verbinden Sie die beiden Steuerboxen direkt mit einem LAN-Kabel (LAN – LAN).
+
+[Abbildung: Mit einem Kabel verbundene LAN-Anschlüsse der beiden Steuerboxen]
+
+### 1.2 IP-Adressen einstellen
+
+**Set-up → Socket/Serial → General**
+
+Stellen Sie für die Socket-Kommunikation beide Steuerboxen auf denselben IP-Bereich ein.
+
+[Abbildung: IP-Adresseinstellungen der Steuerboxen Client (links) und Server (rechts)]
+
+**Set-up → Socket/Serial → Advanced**
+
+Geben Sie im Element **Friend Cobot IP** der **Client**-Steuerbox die **IP-Adresse** der **Server**-Steuerbox ein.
+
+[Abbildung: Einstellungen für Friend Cobot Link an den Steuerboxen Client (links) und Server (rechts)]
+
+### 1.3 Client-Wert auf dem Server lesen
+
+[Abbildung: Programme, in denen der Client (links) RB_1_DATA_8 erhöht und der Server (rechts) den Wert prüft]
+
+**RB_1_DATA_**(0~9) sind Variablen zum Speichern der Daten der **Client**-Seite.
+
+In diesem Beispiel werden die Daten der **Client**-Steuerbox in der Variablen **RB_1_DATA**_8 gespeichert und die als **Server** arbeitende Steuerbox liest den Wert.
+
+Bsp.: Erhöht die Client-Steuerbox den Wert von RB_1_DATA_8 jeweils um 10, kann der erhöhte Wert auf der Server-Steuerbox geprüft werden.
+
+[Abbildung: Video]
+
+### 1.4 Server-Wert auf dem Client lesen
+
+[Abbildung: Programme, in denen der Client (links) den Wert prüft und der Server (rechts) RB_0_DATA_9 erhöht]
+
+**RB_0_DATA_**(0~9) sind Variablen zum Speichern der Daten der **Server**-Seite.
+
+In diesem Beispiel werden die Daten der **Server**-Steuerbox in der Variablen **RB_0_DATA**_9 gespeichert und die als **Client** arbeitende Steuerbox liest den Wert.
+
+Bsp.: Erhöht die Server-Steuerbox den Wert von RB_0_DATA_9 jeweils um 100, kann der erhöhte Wert auf der Client-Steuerbox geprüft werden.
+
+[Abbildung: Video]
+
+Linkes Video: RB-Steuerbox **Client** / rechtes Video: RB-Steuerbox **Server** (auf dem Server wird jeweils 100 addiert und an den Client gesendet)
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_friend_cobot_ip).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/socket_serial_items/example_2001_tcp_socket
+10.5.2 Beispiel 2001. TCP Socket
+
+# Beispiel 2001. TCP Socket
+
+**Verwendete Funktionen:** Socket, Script
+
+## 1. Einzelheiten
+
+### 1.1 Die Funktion Socket im Überblick
+
+Mit der Funktion [Socket] werden über TCP/IP-Kommunikation Daten mit einem anderen System ausgetauscht.
+
+Die Steuerbox des Roboters kann in der Socket-Kommunikation als Server oder als Client arbeiten.
+
+Das Symbol [Socket] ist unten abgebildet.
+
+[Abbildung: Symbol Socket]
+
+Klicken Sie auf das Symbol, um die Funktion [Socket] wie unten gezeigt in den Programmbaum einzufügen.
+
+[Abbildung: In den Programmbaum eingefügter Befehl Socket]
+
+Die Funktion [Socket] hat die folgenden Unteroptionen. Sie können fünf Socket-Handler (0 ~ 4) verwenden, die jeweils eine eigene Verbindung verwalten.
+
+- Open (öffnen)
+- Close (schließen)
+- Read String (Zeichenkette lesen)
+- Send String (Zeichenkette senden)
+- Read ASCII Variable (ASCII-Variable lesen)
+- Read ASCII Array (ASCII-Array lesen)
+
+### 1.2 Unteroptionen von Socket
+
+**Open** (öffnen)
+
+Öffnet den gewählten Socket-Handler (0 ~ 4) und verbindet ihn mit dem anderen Server.
+
+Für diese Option müssen IP-Adresse und Portnummer des gewünschten Servers eingestellt werden.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Open]
+
+Geben Sie als IP-Adresse 0.0.0.0 ein, arbeitet der Socket-Handler als Socket-**Server** und öffnet einen Port mit der unter Port eingegebenen Nummer.
+
+**Close** (schließen)
+
+Beendet die Kommunikation mit dem anderen System und schließt den Socket-Handler.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Close]
+
+**Read String** (Zeichenkette lesen)
+
+Diese Funktion speichert die über Socket-Kommunikation empfangene ASCII-Zeichenkette in der gewählten String-Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read String]
+
+**Send String** (Zeichenkette senden)
+
+Diese Funktion sendet die gewünschte Zeichenkette über Socket-Kommunikation an das andere System.
+
+Sie können die Zeichenkette direkt in das Eingabefeld eingeben oder eine vorab definierte String-Variable senden.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Send String]
+
+**Read ASCII Variable**
+
+Hat die über den Socket empfangene Zeichenkette die Form einer Zahl, wandelt diese Funktion sie in eine Zahl um und speichert sie in der gewählten Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read ASCII Variable]
+
+**Read ASCII Array**
+
+Hat die über den Socket empfangene Zeichenkette die Form eines Zahlenarrays, wandelt diese Funktion sie in ein Zahlenarray um und speichert sie in der gewählten Array-Variablen.
+
+[Abbildung: Einstellungsfenster Socket mit Type auf Read ASCII Array]
+
+### 1.3 Regeln für das Datenformat und Systemvariablen
+
+Für die Optionen Read ASCII Variable, ASCII Array und String von [Socket] müssen die vom anderen System empfangenen Daten dem folgenden Format entsprechen.
+
+**Read ASCII Variable**
+
+Besteht die empfangene Zeichenkette nur aus Zahlen, kann sie mit <Read ASCII Variable> gelesen werden.
+
+Die umgewandelte Zahl wird in einer **Variablen** gespeichert.
+
+- Bsp.: „123.456“ => 123.456
+- Bsp.: „123.456s“: Diese Zeichenkette besteht nicht nur aus Zahlen und kann daher nicht umgewandelt werden.
+
+**Read ASCII Array**
+
+Hat die empfangene Zeichenkette die Form eines Zahlenarrays („{#, #, #, #}“), kann sie mit <Read ASCII Array> als Array gelesen werden. Das umgewandelte Zahlenarray wird in einer **Array**-Variablen gespeichert.
+
+- Bsp.: „{100, 200, 300}“ => {100, 200, 300}
+- Bsp.: „{100, 200, 300s}“: Dies ist kein reines Zahlenarray und kann daher nicht umgewandelt werden.
+
+**Systemvariablen**
+
+Die RB-Serie stellt standardmäßig Systemvariablen bereit, mit denen sich der Socketstatus und die über den Socket eingehenden Daten prüfen lassen. Die internen Variablen sind unten aufgeführt. Sie können in Script Function oder in Funktionen mit Variablenzugriff (Bsp.: If) verwendet werden.
+
+- **SD_SOCK_IS_OPEN_#** (# ist die Socketnummer, 0 ~ 4)
+Diese Variable speichert, ob der Socket geöffnet oder mit einem Server verbunden ist.
+Nach dem Öffnen oder Verbinden eines Sockets mit <Socket-Open> können Sie mit „If (SD_SOCK_IS_OPEN_#)“ prüfen, ob der Socket normal verbunden (gebunden) ist.
+- **SD_SOCK_LAST_READ_#** (# ist die Socketnummer, 0 ~ 4)
+Diese Variable speichert das Ergebnis der letzten Read-Funktion. So können Sie prüfen, ob die Read-Funktion normal ausgeführt wurde.
+Nach Verwendung der Option ReadAsciiVariable der Funktion Socket können Sie zum Beispiel mit „If (SD_SOCK_LAST_READ_0)“ prüfen, ob die letzte Read-Funktion normal ausgeführt wurde. Wurden keine Daten vom Server empfangen, hat diese Variable den Wert 0.
+
+Beispiel 2001
+
+## 2. Schritt für Schritt: Daten als Client und als Server austauschen
+
+Erstellen Sie mit den oben erklärten Optionen und Systemvariablen tatsächliche Programme. Verwenden Sie das RB-System zuerst als Client und dann als Server.
+
+### 2.1 RB-System als Socket-Client verwenden
+
+**Programm erstellen**
+
+[Abbildung: Client-Programm, das sich mit einem Server verbindet und Zeichenketten austauscht, mit Erklärung der einzelnen Zeilen]
+
+1. Stellt über die Portnummer 5555 die Verbindung zum Server „192.168.200.50“ her.
+2. Prüft, ob der Socket normal mit dem Server verbunden ist. (True = verbunden, False = Verbindung fehlgeschlagen)
+3. Sendet die Zeichenkette „Hello!!“ an den Server.
+4. Empfängt eine Zeichenkette vom Server und speichert sie in der String-Variablen **recv_str**.
+5. Prüft, ob der Empfang fehlerfrei war, und zeigt die empfangene Zeichenkette mit der Funktion [Debug] an.
+Die Variable SD_SOCK_LAST_READ_# gibt True zurück, wenn die Read-Funktion erfolgreich war.
+
+**Socket-Befehle einstellen**
+
+Stellen Sie die einzelnen Socket-Befehle im Programm wie unten gezeigt ein.
+
+[Abbildung: Die Befehle Open, Send String und Read String des Programms und ihre Einstellungsfenster]
+
+**Ausführen und prüfen**
+
+[Abbildung: Video]
+
+### 2.2 RB-System als Socket-Server verwenden
+
+**Programm erstellen**
+
+[Abbildung: Programm, das als Server arbeitet und die empfangene Zahl anzeigt, mit Erklärung der einzelnen Zeilen]
+
+1. Geben Sie als IP-Adresse 0.0.0.0 ein, arbeitet das RB-System im Servermodus.
+2. Im Servermodus können Sie mit der Variablen **SD_SOCK_IS_OPEN_#** prüfen, ob ein Client verbunden ist.
+3. Sendet die Zeichenkette „Hello client“ an den Client.
+4. Empfängt eine Zahl vom Client und speichert sie in der Variablen **recv_var**.
+5. Prüft, ob der Empfang fehlerfrei war, und zeigt die empfangene Variable mit der Funktion [Debug] an.
+Die Variable SD_SOCK_LAST_READ_# gibt **True** zurück, wenn die Read-Funktion erfolgreich war.
+
+**Socket-Befehle einstellen**
+
+Stellen Sie die einzelnen Socket-Befehle im Programm wie unten gezeigt ein.
+
+[Abbildung: Die Befehle Open, Send String und Read ASCII Variable des Programms und ihre Einstellungsfenster]
+
+**Ausführen und prüfen**
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_tcp_socket).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/socket_serial_items/example_3011_rs232
+10.5.3 Beispiel 3011. RS232
+
+# Beispiel 3011. RS232
+
+**Verwendete Funktionen:** get_box_serial_str(), box_serial_write(), to_str()
+
+## 1. Einzelheiten
+
+**Verwendete Funktionen:** get_box_serial_str(), box_serial_write(), to_str()
+
+### 1.1 Funktionen zum Senden und Empfangen von Daten
+
+[Abbildung: Programm, das eine Zeichenkette empfängt und eine Zahl sendet]
+
+Mit UI Script können Sie Daten senden und empfangen.
+
+Die Funktion „get_box_serial_str()“ empfängt ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Die ASCII-Daten müssen dem folgenden Format entsprechen.
+
+:RBS(**Daten**)@
+
+Bsp.: Bei den Daten „**1234**“
+
+Zu sendende ASCII-Daten: „:RBS**1234**@“
+
+Empfangene ASCII-Daten: „**1234**“
+
+Die Funktion „box_serial_write()“ sendet ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+### 1.2 Serielle Einstellungen prüfen
+
+[Abbildung: Serielle Einstellungen auf dem Bildschirm Socket/Serial von Setup]
+
+Unter Setup › Socket/Serial › Control Box können Sie die seriellen Einstellungen prüfen und ändern.
+
+Beispiel 3011
+
+## 2. Schritt für Schritt: Zeichenketten über eine serielle Verbindung austauschen
+
+Führen Sie zwei Beispiele mit den beiden oben genannten Funktionen durch.
+
+### 2.1 Beispiel 1: Zeichenkette empfangen und Zahl senden
+
+In diesem Programm empfängt die Steuerbox eine von einem externen Gerät gesendete Zeichenkette und sendet eine Zahl, die sich jede Sekunde um eins erhöht.
+
+[Abbildung: Beispielprogramm, das eine Zeichenkette empfängt und eine Zahl sendet]
+
+1. Erstellen Sie mit Assign die Variable received_data für die empfangene Zeichenkette und die zu sendende Zahl cnt (Anfangswert 0).
+2. Fügen Sie in Repeat ein Wait von 1 Sekunde ein.
+3. Übernehmen Sie mit Script den von get_box_serial_str() empfangenen Wert in received_data.
+4. Senden Sie cnt mit Script und box_serial_write(). Die Zahl wird mit to_str() in eine Zeichenkette umgewandelt.
+5. Erhöhen Sie cnt mit Script um 1.
+
+[Abbildung: Video]
+
+### 2.2 Beispiel 2: Roboter mit empfangenen Werten bewegen
+
+[Abbildung: In Beispiel 2 erklärtes Programm zum Senden/Empfangen von Daten]
+
+Mit UI Script können Sie Daten senden und empfangen.
+
+Die Funktion „get_box_serial_str()“ empfängt ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Die ASCII-Daten müssen dem folgenden Format entsprechen.
+
+:RBS(**Daten**)@
+
+Bsp.: Bei den Daten „**1234**“
+
+Zu sendende ASCII-Daten: „:RBS**1234**@“
+
+Empfangene ASCII-Daten: „**1234**“
+
+Die Funktion „box_serial_write()“ sendet ASCII-Daten über den seriellen Anschluss der Steuerbox.
+
+Das folgende Video zeigt ein Programm, das mit derselben Funktion sechs Gelenkwerte empfängt und mit Move J verfährt. Sind es nicht sechs empfangene Werte, erscheint ein Alarm.
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_rs232).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_1
+10.6 I/O 1
+
+# Set-up (I/O 1)
+
+Hier konfigurieren Sie die Funktionen der GPIO-Anschlüsse der Steuerbox.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_1_items/control_box_digital_input_function_definition
+10.6.1 Control Box Digital Input Function Definition (Funktionen der Digitaleingänge)
+
+# Control Box Digital Input Function Definition (Funktionen der Digitaleingänge)
+
+[Abbildung]
+
+1. Wählen Sie den Eingang, dessen Funktion geändert werden soll.
+2. - **R**: Die dem gewählten Digitaleingang zugewiesene Funktion wird bei steigender Flanke (Rising Edge) des Eingangspulses ausgelöst.
+
+- **H**: Die dem gewählten Digitaleingang zugewiesene Funktion ist aktiv, solange der Eingang High ist.
+
+- **F**: Die dem gewählten Digitaleingang zugewiesene Funktion wird bei fallender Flanke (Falling Edge) des Eingangspulses ausgelöst.
+
+- **L**: Die dem gewählten Digitaleingang zugewiesene Funktion ist aktiv, solange der Eingang Low ist.
+3. Zeigt die den 16 Digitaleingängen zugewiesenen Funktionen an.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_1_items/control_box_digital_output_function_definition
+10.6.2 Control Box Digital Output Function Definition (Funktionen der Digitalausgänge)
+
+# Control Box Digital Output Function Definition (Funktionen der Digitalausgänge)
+
+[Abbildung]
+
+1. Wählen Sie den Ausgang, dessen Funktion geändert werden soll.
+2. - **R**: Die dem gewählten Digitalausgang zugewiesene Funktion wird bei steigender Flanke (Rising Edge) des Ausgangspulses ausgelöst.
+
+- **H**: Die dem gewählten Digitalausgang zugewiesene Funktion ist aktiv, solange der Ausgang High ist.
+
+- **F**: Die dem gewählten Digitalausgang zugewiesene Funktion wird bei fallender Flanke (Falling Edge) des Ausgangspulses ausgelöst.
+
+- **L**: Die dem gewählten Digitalausgang zugewiesene Funktion ist aktiv, solange der Ausgang Low ist.
+3. Zeigt die den 16 Digitalausgängen zugewiesenen Funktionen an.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_1_items/control_box_input_labels
+10.6.3 Control Box Input Labels (Bezeichnungen der Eingänge)
+
+# Control Box Input Labels (Bezeichnungen der Eingänge)
+
+[Abbildung]
+
+1. Geben Sie den gewünschten Namen ein.
+2. Wählen Sie den Eingang, für den ein Name festgelegt werden soll.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_1_items/control_box_output_labels
+10.6.4 Control Box Output Labels (Bezeichnungen der Ausgänge)
+
+# Control Box Output Labels (Bezeichnungen der Ausgänge)
+
+[Abbildung]
+
+1. Geben Sie den gewünschten Namen ein.
+2. Wählen Sie den Ausgang, für den ein Name festgelegt werden soll.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_1_items/control_box_i_o_port_special_functions
+10.6.5 Sonderfunktionen der E/A-Anschlüsse der Steuerbox
+
+# Sonderfunktionen der E/A-Anschlüsse der Steuerbox
+
+Die vollständige Liste mit Beschreibung der Sonderfunktionen, die an den Eingängen (Din 0 bis Din 15) und Ausgängen (Dout 0 bis Dout 15) eingestellt werden können, finden Sie unter [10.16 Digital-E/A-Funktionen der Steuerbox](https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/digital_io_function).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_1_items/example_5011_sick_sensor
+10.6.6 Beispiel 5011. SICK-Sensor
+
+# Beispiel 5011. SICK-Sensor
+
+**Verwendete Funktionen:** Set-up › I/O1
+
+## 1. Einzelheiten
+
+### 1.1 Sensorverdrahtung (Pinbelegung)
+
+17-adriges Anschlusskabel mit offenen Enden (Spannungsversorgung und lokale Ein-/Ausgänge, offene Enden, 17 Adern)
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+### 1.2 Einstellungen in Safety Designer
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+1. Installieren und starten Sie Safety Designer.
+2. Wählen Sie New project.
+3. Doppelklicken Sie unten im roten Rahmen auf Configuration.
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+Um den Sensor zu suchen oder zu verbinden, müssen Sie DC-Strom anlegen und das LAN-Kabel des Sensors mit dem PC verbinden.
+
+1. Wählen Sie „Search“.
+2. Doppelklicken Sie auf das Suchsymbol, um die am PC angeschlossenen SICK-Geräte zu finden.
+3. Doppelklicken Sie in Device management auf die Informationen des gefundenen Geräts.
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+1. Doppelklicken Sie in Device overview auf den Sensor.
+2. Es öffnet sich ein Fenster, in dem Sie den Sensor einrichten, seinen Zustand prüfen und ihn testen können.
+3. Für weitere Arbeiten müssen Sie sich anmelden.
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+1. Klicken Sie auf das Anmeldesymbol.
+2. Geben Sie das Password ein und klicken Sie auf Login.
+3. Die IP können Sie unter Navigation → Network settings → Ethernet einstellen.
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+1. Wenn Sie in Configuration auf Application klicken, können Sie wählen, ob der Sensor an einem feststehenden Objekt oder an einem bewegten Objekt wie einem mobilen Gerät montiert ist.
+2. Klicken Sie nach dem Ändern der Einstellungen auf Transfer to Device, um die geänderten Werte an das Gerät zu senden. Klicken Sie auf Read from Device, um die im Gerät gespeicherten Einstellungen zu laden.
+
+### 1.3 Field-Einstellungen
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+1. Klicken Sie auf Configuration → Fields, um zu prüfen, was der Sensor erkennt.
+2. Sie können Field sets und Fields hinzufügen, um Bereiche festzulegen, und für jeden Bereich den Field type einstellen.
+3. Form und Größe eines Field können Sie mit den vorhandenen Symbolen einstellen.
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+1. Stellen Sie wie im obigen Beispiel Typ, Form und Größe des gewünschten Field ein und klicken Sie auf Transfer to device, um die Einstellungen im Sensor zu speichern.
+2. Bis die Einstellungen übertragen sind, arbeitet der Sensor mit den zuvor gespeicherten Daten.
+
+### 1.4 Einstellungen der Ein-/Ausgänge
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+1. Klicken Sie auf Configuration → Input and outputs, local.
+2. Um die Detaileinstellungen der den OSSD- und anderen Pins zugewiesenen Funktionen zu prüfen, klicken Sie auf das Symbol der Funktion und sehen Sie sich das Einstellungsfenster rechts an. Für die Verdrahtung anderer Signale als OSSD muss Uni-I/O verwendet werden.
+3. Um die Funktion eines Pins zu verwenden, ziehen Sie das Symbol aus dem Element Outputs mit der Maus in den leeren Bereich des Pins.
+
+[Abbildung: Bildschirm Sensorset (nanoScan3-Pro)]
+
+1. Klicken Sie auf Configuration → Monitoring cases.
+2. Wenn Sie Field sets mit der Maus verschieben, werden sie automatisch an Position 3 platziert.
+3. Weisen Sie den eingestellten Field-Bereichen die benötigten Ausgangsfunktionen wie OSSD und Uni I/O zu.
+
+In diesem Beispiel ist für das 0.25m-Field das redundante OSSD1 und für das 0.5m-Field das redundante OSSD2 (Uni-I/O 02, 03) eingestellt. Den Fields 0.75m und 1.0m sind die Uni-Ausgänge 1 und 4 zugewiesen.
+
+Beispiel 5011
+
+## 2. Schritt für Schritt: Roboter mit einem Sensorsignal stoppen
+
+Verbinden Sie nach dem Einrichten des Sensors seine Signale mit dem Roboter. Stellen Sie den Roboter so ein, dass er stoppt oder langsamer wird, wenn der Sensor eine Person oder ein Objekt erkennt.
+
+[Abbildung: Bildschirm der RB-Einstellungen]
+
+1. Verbinden Sie die im SICK-Sensor konfigurierten OSSD- oder Uni-Signale mit den gewünschten Digitaleingangsklemmen und stellen Sie die Funktion im Menü I/O1 ein. (Set up – I/O1 – Control Box Digital In Function Definition)
+2. Eingangsfunktionen mit einem Sicherheitssensor werden üblicherweise Funktionen wie Stop Program, Pause Program und Geschwindigkeitsänderung zugewiesen. Damit wird die Roboterbewegung bei Auslösen des Sensors durch Anhalten oder Anpassen der Geschwindigkeit begrenzt.
+3. Mit der Funktion Thread können Sie den Erkennungszustand des Sensors auch in einem festen Intervall prüfen. (Thread-Beispiel)
+
+[Abbildung: Bildschirm der RB-Einstellungen]
+
+1. Öffnen Sie das Menü I/O2 → Advanced Digital Input → Input Signal Debouncing.
+2. Diese Funktion erkennt ein Digitaleingangssignal nur dann als Eingabe, wenn es mindestens für die eingestellte Zeit stabil bleibt. Diese Haltezeit ist einstellbar.
+3. OSSD-Signale enthalten zur Fehlererkennung bzw. Integritätsprüfung Pulse, die das Signal periodisch für sehr kurze Zeit (einige ms oder weniger) auf OFF schalten. Wir empfehlen daher, diesen Wert auf etwa 5 ms einzustellen.
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/sick_sensor).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_2
+10.7 I/O 2
+
+# Set-up (I/O 2)
+
+Einstellung von E/A-Werten, die vor/nach dem Programmstart immer ausgegeben werden.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/setup/io_2_items/pre_post_program_i_o
+10.7.1 Pre/Post Program I/O (E/A vor/nach dem Programm)
+
+# Pre/Post Program I/O (E/A vor/nach dem Programm)
+
+[Abbildung]
+
+1. E/A-Ausgänge vor/nach dem Programmstart (Wiedergabe) einstellen
+
+- Die hier eingestellten Anschlüsse geben die angegebenen Werte aus, sobald das Programm startet.
+- Die hier eingestellten Anschlüsse geben die angegebenen Werte aus, sobald das Programm endet.
+2. **Control Box Side An.out**: Stellt die Spannung der Analogausgänge 0 bis 3 ein. Möglich sind 0V bis 10V.
+3. **Tool Flange Side Voltage / D.out**: Konfiguriert die Digitalausgänge am Werkzeugflansch.
+
+Jeder Anschluss kann auf Bypass/0V/12V/24V eingestellt werden.
+4. Speichert die Einstellungen.

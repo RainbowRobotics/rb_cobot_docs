@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/break_function
+
+# Break Function
+
+[Figure]
+
+This is a function to forcibly terminate the Repeat (break) or move to the top of the Repeat (continue).
+
+Even if the Repeat condition determines that the subprogram should continue, the Break function can be used to escape the Repeat.
+
+The Continue function is used into the Repeat function, and when used, it moves to the top of the Repeat without executing the subprogram.
+
+In addition to the break function, there are other features for controlling program flow, such as the Continue function, which moves the program flow back to the top of a loop; the Program Logic Jump To function, which allows you to jump to a specific point marked by Program Logic Jump Here; and the Program Logic Jump to Folder function, which allows you to jump to a folder in the program.
+
+It can only be used as a subitem of the Repeat function – it cannot affect any other part of the program.
+
+[Figure]
+
+[Figure]
+
+If a repeat break and continue are used, it will behave as shown in the figure above.
+
+- Example of break function
+
+In the example below, there is an infinite loop, and the program is set to execute the break function based on an If condition.
+
+If the condition is not met, the loop will continue indefinitely. However, once the condition is met, the loop will exit, and the next command will be executed.
+
+[Figure]
+
+- Example of continue function
+
+In the example below, there is an infinite loop, and the program is set to execute the continue function based on an If condition.
+
+If the condition is not met, the loop will repeat all its contents. However, once the condition is met, the program will skip the instructions below the continue function and jump to the instructions above it.
+
+[Figure]
+
+- Example of Program Logic Jump To and Here
+
+In the example below, there is an infinite loop, and the program is set to execute the Program Logic Jump To function based on an If condition.
+
+If the condition is not met, the loop will repeat all its contents. However, once the condition is met, the program will skip the instructions below the Program Logic Jump To function and execute the commands after the Program Logic Jump Here function.
+
+[Figure]
+
+- Example of Program Logic Jump To Folder
+
+In the example below, there is an infinite loop, and the program is set to execute the Program Logic Jump To Folder function based on an If condition.
+
+If the condition is not met, the loop will repeat all its contents. However, once the condition is met, the program will skip the instructions below the Program Logic Jump To Folder function and execute the commands inside the folder.
+
+[Figure]

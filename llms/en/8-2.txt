@@ -1,0 +1,895 @@
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/motion_macro_m_macro_function
+8.2.2 Motion Macro (M.Macro) Function
+
+# Motion Macro (M.Macro) Function
+
+[Figure]
+
+[Figure]
+
+The system automatically generates actions based on the type of macro. (Flat plane, Rounded Plane(R), Rounded Plane(H), Triangle Plane, 3D Round Plane, Expanding Spiral(M), Expanding Spiral(P), Shrinking Spiral)
+
+At this time, teaching must be performed according to each macro, and once the user sets the parameters to match the desired shape, the desired actions can be automatically generated without needing to teach individual points.
+
+## 1. Details
+
+### 1.1 Icon and features
+
+[M.Macro] stands for Motion Macro.
+
+To use M.Macro, first assign the points needed for each function in the list and apply the detailed settings. The robot then moves according to the settings.
+
+The robot arm can move in various shapes such as triangles, squares, circles and slopes.
+
+[Figure: M.Macro icon]
+
+[Figure: Motion Macro added to the program tree]
+
+### 1.2 Flat Plane
+
+[Figure: Flat Plane window]
+
+[Figure: Points and path of Flat Plane]
+
+Assign the corner points P1, P2, P3, P4 on the plane. These points define a rectangle. 'Rotation options' has three options: Constant, Intended and Smooth.
+
+Constant keeps the posture of the first point, and Intended follows the posture of each point. With Smooth, the robot arm slows down as it gets closer to the start and end points.
+
+The 'Margin' value sets a certain distance from the rectangle.
+
+Refer to the picture above when setting each option.
+
+You can set the number of lines in 'Number of intervals' and adjust the speed of the corner lines in 'Speed Mag.'
+
+[Figure: Flat Plane video]
+
+### 1.3 Rounded Plane (R)
+
+[Figure: Rounded Plane (R) window]
+
+[Figure: Points and path of Rounded Plane (R)]
+
+[Rounded Plane (R)] uses 6 points on a curved surface.
+
+Two points at different heights are added, and these points form the curvature of the surface. Margin, Number of Interval, Speed and Acceleration are set in the same way as for Flat Plane.
+
+[Figure: Rounded Plane (R) video]
+
+### 1.4 Rounded Plane (H)
+
+[Figure: Rounded Plane (H) window]
+
+[Figure: Points and path of Rounded Plane (H)]
+
+[Rounded Plane (H)] has 6 points.
+
+It has a curved surface like the previous one, but the biggest difference is that it is concave.
+
+[Figure: Rounded Plane (H) video]
+
+[TIP]
+For how the points are arranged, see '1.3 Rounded Plane (R)'.
+
+### 1.5 Triangle Plane
+
+[Figure: Triangle Plane window]
+
+[Figure: Points and path of Triangle Plane]
+
+[Triangle Plane] needs 3 points.
+
+The start point is the same as the Begin point of the program. 'C.Margin' sets a curvature at the corners as shown in the picture above.
+
+[Figure: Triangle Plane video]
+
+### 1.6 3D Round Plane
+
+[Figure: 3D Round Plane window]
+
+[Figure: Points and path of 3D Round Plane]
+
+[3D Round Plane] needs 9 points on the plane.
+
+The points form a spherical surface.
+
+Number of intervals, Margin and the other options have the same meaning as before.
+
+The initial position must be the same as P1.
+
+[Figure: 3D Round Plane video]
+
+### 1.7 Expanding Spiral (M)
+
+[Figure: Expanding Spiral (M) window]
+
+[Figure: Points and path of Expanding Spiral (M)]
+
+[Expanding Spiral (M)] does not need any points.
+
+It only needs a start point that serves as the reference for the spiral motion. 'Number of pinning wheels (N)' is the number of spiral layers.
+
+[Figure: Expanding Spiral (M) video]
+
+### 1.8 Expanding Spiral (P)
+
+[Figure: Expanding Spiral (P) window]
+
+[Figure: Points and path of Expanding Spiral (P)]
+
+[Expanding Spiral (P)] needs one point, [TP].
+
+This point is the last position of the motion.
+
+This option has no height setting and no posture change.
+
+'Number of pinning wheels(N)' is the number of spiral layers.
+
+[Figure: Expanding Spiral (P) video]
+
+### 1.9 Shrinking Spiral (P)
+
+[Figure: Shrinking Spiral (P) window]
+
+[Figure: Points and path of Shrinking Spiral (P)]
+
+[Shrinking Spiral (P)] needs one point, [TP].
+
+This point is the last point, located at the center of the spiral.
+
+This option has no height setting and no posture change.
+
+'Number of pinning wheels(N)' is the number of spiral layers.
+
+[Figure: Shrinking Spiral (P) video]
+
+Example 1023
+
+## 2. Try it: Stop a macro motion on a condition (Finish at)
+
+All the macros above move along the set path to the end. With Finish at, you can stop the motion when a condition is met.
+
+[Figure: Motion Macro window with Finish at and Stopping Time entered]
+
+[M.Macro] supports the Finish at function.
+
+You can enter various logical conditions in Finish at.
+
+When the condition becomes True, the robot arm stops within the Stopping Time you set.
+
+[Figure: Finish at with M.Macro video]
+
+[Figure: Finish at and Stopping Time values used in the video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_motion_macro).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/external_axis_ext_axis_function
+8.2.3 External Axis (Ext.Axis) Function
+
+# External Axis (Ext.Axis) Function
+
+[Figure]
+
+[Figure]
+
+You can control up to 6 external axes, and the axes can be moved based on the settings configured in the Device section of the Setup.
+
+Target values can be set for each axis, and speed and acceleration values should be input between 0 and 1.
+
+- For the option "Multi-Axis Operation," you can decide whether to finish all the external axis movements simultaneously or to complete each axis individually when multiple axes are operating.
+- For the option "Command Completion Condition," you can choose whether to wait for the command to finish executing before continuing or to proceed without waiting for the motion to complete.
+
+## 1. Details
+
+To use an external axis, connect the hardware, then set up the servo drive and the robot in that order.
+
+**Features used:** RS Automation, RSware, Ext.Axis, M.Point
+
+CAUTION
+
+This manual is based on the CSD7 servo drive and CSMT motor from RS Automation. If you use another servo drive or motor, the settings may differ from this manual.
+
+[Figure: RS Automation CSD7 servo drive and CSMT motor]
+
+### 1.1 Hardware connection
+
+This manual is based on the **CSD7** servo drive from RS-Automation.
+
+[Figure: Hardware connection screen]
+
+- Servo drive main power (220 VAC, single-phase or three-phase)
+- USB (mini 5-pin) : RSware configuration (external computer)
+- 3-phase motor power cable, encoder cable, ground
+- RS–RB communication cable : Pulse train control (Max pulse : 90,000 pulse/sec)
+- RB external axis board : 24V, CAN communication
+
+[Figure: Hardware connection screen]
+
+### 1.2 Servo drive settings (RSware)
+
+1. Install and run "RSware".
+2. Check "Create new file", then click OK.
+
+[Figure: Software connection: RS-ware settings screen]
+
+3. Check main power : single-phase or 3-phase
+4. Check motor model : CSMT-04BQ
+
+[Figure: Software connection: RS-ware settings screen]
+
+5. Select rotation direction : Step/Direction Negative Logic
+6. Set the gear ratio
+- Sets the pulse ratio for one motor rotation (360 degrees)
+- Set to 4000 (RB UI) : 131,072 (motor encoder) (The motor encoder value is fixed, but the pulse value in RB UI can be adjusted.)
+
+[Figure: Software connection: RS-ware settings screen]
+
+CAUTION
+
+The Encoder Pulse value in RB UI and the Pulse value in RS-ware must always be the same. Otherwise, an error may occur or the axis may not move to the correct position.
+
+Because **the encoder resolution differs** by motor model, always check the motor manual and **apply the matching resolution** when setting the gear ratio.
+
+Ex) CSMA motor ▶ 23-bit ▶ 8,388,608 / CSMT motor ▶ 17-bit ▶ 131,072
+
+7. Set the gear ratio (same as No. 6.)
+8. Check whether a backup battery is installed : Installed (set to Installed or Not Installed accordingly)
+9. Encoder Reset : Resets the current encoder position to zero
+
+[Figure: Software connection: RS-ware settings screen]
+
+### 1.3 Robot settings
+
+**Type : Rotation**
+
+[Figure: Robot settings screen]
+
+1. Set whether to use the external axis
+2. Select type : Rotation
+3. Max speed & acceleration (deg/sec)
+Ex) Reducer ratio : 101, RB Encoder : 4000 pulse
+(1) 90,000 pulse/sec × 360 deg / 4,000 pulse = 8,100 deg/sec
+(2) 8,100 pulse/sec × 1 rotation / 360 deg = 22.5 rotation/sec
+(3) 101 (reducer ratio) × 1 rotation / 22.5 rotation/sec = 4.49 sec
+(4) 360 deg / 4.49 sec = 80.19 (max speed)
+**Caution) Entering a value above this maximum causes an error.**
+4. Enter the maximum range of movement (deg)
+5. Enter the reducer ratio of the installed motor
+6. Set the jog speed and acceleration (0.0 to 1.0)
+7. Enter the encoder value of the RB external axis control board
+- The encoder pulse count of the RB external axis control board is the same as the RSware setting
+- RB default : 4,000 (recommended)
+8. Activate the external axis jogging button in the "Make" menu
+9. Load the saved data
+
+**Type : Linear**
+
+[Figure: Robot settings screen]
+
+1. Set whether to use the external axis
+2. Select type : Linear
+3. Max speed & acceleration (mm/sec)
+Ex) Distance moved per motor rotation : 35 mm
+① Reduction ratio : 360 (deg) / 35 (mm) = 10.285
+② 90,000 pulse/sec (RB external axis control board, fixed value) × 35mm / 1,000 pulse (RB encoder) = 3150 mm/sec
+**An error alarm occurs if the maximum value is exceeded.**
+4. Enter the maximum range of movement (mm)
+5. Enter the reduction ratio (Enter 10.285)
+6. Set the jog speed and acceleration (0.00 to 1.00)
+7. Enter the encoder value of the RB external axis control board
+- The encoder pulse count of the RB external axis control board must be the same as the RSware setting.
+- 1,000 (enter a value calculated with speed and precision in mind)
+8. Activate the external axis jogging button in the "Make" menu
+9. Load the saved data
+
+### 1.4 External axis calibration
+
+[Figure: Robot settings screen]
+
+1. Setting – Ext. Axis Calibration
+2. Select the external axis number
+3. Start calibration
+4. Add calibration points : Add at least 4 points.
+5. Finish calibration
+
+CAUTION
+
+The TCP must be set to calibrate the external axis (Ext. Axis) accurately.
+
+**External axis calibration - Rotation**
+
+[Figure: Robot settings screen]
+
+- Step1) Set the Tool Center Point
+- Step2) Put a mark on the rotating object so that the same point can be taught each time.
+- Step3) Click "Calibration Start"
+- Step4) Rotate the external axis at regular intervals. Each time, teach the robot so that the TCP exactly matches the teaching mark, then press "Calibration Add+". (Add at least 4 points)
+- Step5) Click "Calibration Finish"
+
+[Figure: Robot settings screen]
+
+**External axis calibration - Linear (Track)**
+
+[Figure: Robot settings screen]
+
+- Step1) Set the Tool Center Point
+- Step2) Create a reference teaching point.
+- Step3) Click "Calibration Start"
+- Step4) Move the track at regular intervals. Each time, teach the robot so that the TCP exactly matches the reference teaching point, then press "Calibration Add+". (Add at least 4 points)
+- Step5) Click "Calibration Finish"
+
+### 1.5 Move the external axis
+
+**Jogging**
+
+[Figure: Move the external axis screen]
+
+1. Activate "External Axis Jogging Button"
+2. Activate "Ext. Axis"
+
+**Move command : Ext.Axis**
+
+[Figure: Move the external axis screen]
+
+1. Mode : Absolute & Relative
+2. Target (deg / sec)
+3. Speed (deg (mm) / s)
+4. Acceleration (degree (mm) / s²)
+5. Function : Get (save the current point) & Move
+6. Option : Movement
+- Time Sync : Moves based on time
+- Moves separately from the robot arm
+7. Option : Command termination
+- Blocking
+- Sync with next move
+- Non-Block
+
+**Move command : M.Point**
+
+[Figure: Move the external axis screen]
+
+- Move : Starting point : Pro Clear + Add / Middle point : Pro Add / Last point : Pro Add + Run
+- Type : Linear movement : Normal Pnt. / Round movement : Corner Pnt.
+- Reflecting speed : Robot speed priority / Time-based speed : Time sync
+- Get : Saves the current external axis position
+- Move : Moves to the saved position
+
+Example 3004
+
+## 2. Try it: Move the external axis together with the robot
+
+Use the external axis you set up above in a program. First move the external axis alone, then move it in sync with the robot.
+
+### 2.1 Screen while running
+
+[Figure: Video]
+
+### 2.2 Robot program
+
+[Figure: Example program screen]
+
+- Ext. Axis move (separate from the robot)
+- Speed setting : Fixes all linear moves at 8 mm/s
+- Ext. Axis & robot move (synchronized with the robot)
+
+[Figure: Example program screen]
+
+- Procedure : Pro Clear(Clear points) → Pro Add(Add positions) → Pro Run (Move start)
+- The data in Pro Clear and Pro Run is not important.
+- Use Normal Pnt. and Corner Pnt. in Type as appropriate for the path.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_ext_axis).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/moving_point_m_point_function
+8.2.4 Moving Point (M.Point) Function
+
+# Moving Point (M.Point) Function
+
+[Figure]
+
+[Figure]
+
+The M.Point function is designed for synchronized control between the robot arm and external axes. If you want synchronized control, you can click the checkbox to the right of the target point for the external axis.
+
+If you prefer standard control instead of synchronized control, you can uncheck the box and use the controls in the top-left to operate only the robot arm independently.
+
+If a script command is entered in the script field below, the specified script will be executed when the robot reaches that position.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/g_code_function
+8.2.5 G Code Function
+
+# G Code Function
+
+[Figure]
+
+[Figure]
+
+This function allows the robot to move to the path stored in the G code.
+
+The G code file must be stored in a folder at the specified path (\Tablet\Android\data\com.rainbow.cobot\files\work) in advance to be available.
+
+Enter the name of the G code file that user saved in File Name. The plane in which the robot moves can then specify the xy, yz, and zx planes of the user-specified coordinate system as the starting planes.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/conveyor_function
+8.2.6 Conveyor Function
+
+# Conveyor Function
+
+[Figure]
+
+Allows the user to use the robot as a conveyor by generating movement at a consistent speed in a specified direction. The user can also place their own desired movement into the conveyor flow by using the Move L, Move PB, or Circle functions.
+
+Joint movement (Move J, Move JB, etc.) cannot be used as a subitem of Conveyor. Move L, Move PB(Formerly Move LB), Move JL, Move ITPL, Circle are supported.
+
+Add the conveyor function to the program tree and click the function to see the options.
+
+[Figure]
+
+① Set the move type and speed of the conveyor.
+
+② Set the direction for the conveyor movement (x, y, z value is based on robot arm base coordinate system).
+
+An example program tree using the Conveyor Function will look as follows:
+
+[Figure]
+
+## 1. Details
+
+### 1.1 Icon and wiring
+
+[Conveyor] is a function commonly used on industrial sites. It synchronizes the robot arm with the movement of a conveyor belt.
+
+This manual explains the basic way to synchronize positions when using the conveyor function.
+
+[Figure: Conveyor icon]
+
+[Figure: Conveyor added to the program tree]
+
+[Figure: Wiring positions of the power supply, encoder and pull-up resistors]
+
+- Input voltage : 24V
+- Encoder voltage : 5V
+- EA, EB(TTL) : If the encoder is an open-collector type, add pull-up resistors of about 4.7kΩ (5V-EA, 5V-EB).
+
+### 1.2 Check the travel distance and encoder value
+
+[Figure: Conveyor with a position marked at each end]
+
+The picture above shows the initial setup for using the conveyor. Mark any position.
+
+[Figure: Length of the conveyor belt measured with a ruler]
+
+The conveyor belt used here is about 480 mm long, as shown in the picture.
+
+[Figure: SD_CONV_POS_TICK values before and after the conveyor moves]
+
+When you align the position of the conveyor belt (about 480 mm) as on the left of the picture above, you can check the encoder pulse value that corresponds to the distance moved in the 'SD_CONV_POS_TICK' variable.
+
+When the conveyor belt is moved by 480 mm, about 162284.0 pulses are measured.
+
+### 1.3 Conveyor window
+
+[Figure: Type, Resolution and Direction in the Conveyor window]
+
+- Set 'Type' to Linear and 'Tracking Type' to Encoder Pos.
+
+For 'Resolution', 480 mm / 162284 ticks gives 0.00295777777 mm/tick.
+- Enter this value. Finally, set 'Direction' relative to the robot Base coordinate system.
+- If you enter 1 in X as in the picture, the robot arm moves along the X axis when the conveyor moves.
+- If you enter 1 in both X and Y, the robot moves diagonally.
+- 'Resolution' is the distance moved per pulse generated while the conveyor belt moves.
+
+Example 1022
+
+## 2. Try it: Move along with the conveyor
+
+Enter the Resolution and Direction values you found above and create a program in which the robot moves together with the conveyor.
+
+### 2.1 Create the program
+
+[Figure: Program with Conveyor inside Repeat and monitoring added]
+
+Insert Conveyor inside an infinite 'Repeat' and set 'Wait' to 10 seconds.
+
+Enter 'SD_CONV_POS_TICK' in the monitoring function to check the encoder value in real time.
+
+[NOTE]
+Only MoveL may be used in Conveyor.
+
+### 2.2 Run and check
+
+[Figure: How to use Conveyor, video 1]
+
+[Figure: How to use Conveyor, video 2]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/conveyor).
+
+Example 3001
+
+## 3. Try it: Correct the TCP in real time while welding (Imaginary Conveyor)
+
+Even without a real conveyor, you can add a displacement to the robot motion as if there were one. Start with a simple move, then add arc welding and real-time correction one by one.
+
+**Features used:** Socket Communication / Script / Move L
+
+### 3.1 Example 1: Simple move
+
+The example program below consists of three motions.
+
+From the Home position, the robot moves to {500, 100, 0} with MoveJ, then to {500, 400, 0} with MoveL.
+
+Finally, it moves back to the Home position with MoveJ.
+
+Running this program creates the path shown in the second picture below.
+
+[Figure: Example 1: Simple move screen]
+
+[Figure: Example 1: Simple move screen]
+
+### 3.2 Example 2: Move + arc welding
+
+Assume that the straight section (MoveL) of Example 1 is the welding section.
+
+Place the [Arc Welding] commands before and after the [MoveL] command as follows.
+
+Welding is performed in this section, and the robot moves from {500,100,0} to {500,400,0} at 10 mm/s.
+
+[Figure: Example 2: Move + arc welding screen]
+
+[Figure: Example 2: Move + arc welding screen]
+
+### 3.3 Example 3: Move + arc welding + Imaginary Conveyor
+
+Suppose that the robot TCP position is corrected in real time with an external vision sensor or current sensor, as in the diagram below.
+
+For example, the TCP position may be corrected with a laser measurement system or with arc sensing.
+
+[Figure: Example 3: Move + arc welding + Imaginary Conveyor screen]
+
+The following three script commands are needed for this function.
+
+- **icv_on()** : Starts the Imaginary Conveyor mode.
+- **icv_off()** : Stops and ends the Imaginary Conveyor mode.
+- **icv_set(#0, #1, #2, #3, #4)** : Sets the displacement relative to the current TCP position.
+#0 = Time taken to apply the target displacement (unit: sec, 0 to 20)
+#1 = Frame (0 to 4, 0=Global Frame, 1=Tool Frame, 2 to 4: User Coordinate)
+#2 = X value (mm)
+#3 = Y value (mm)
+#4 = Z value (mm)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7)** : #5 to #7 : RxRyRz Euler angles (deg)
+- **icv_set(#0, #1, #2, #3, #4, #5, #6, #7, #8)** : #8 : Relative Mode or Absolute Mode
+
+The Imaginary Conveyor mode is active from the moment icv_on() is called until icv_off() is called.
+
+During this section, you can change the TCP position in real time with the icv_set(~) function.
+
+[Figure: Example 3: Move + arc welding + Imaginary Conveyor screen]
+
+Adding the Imaginary Conveyor functions to Example 2 gives the following.
+
+[Figure: Example 3: Move + arc welding + Imaginary Conveyor screen]
+
+Seen on the YZ plane, the motion in the [MoveL] section is as follows.
+
+[Figure: Example 3: Move + arc welding + Imaginary Conveyor screen]
+
+The icv_set (1.5, 0, 0, 0, 5) command shifts the TCP path from the original path by (0, 0, 5) mm in X, Y and Z relative to the Global Frame. The time used for the change is set to 1.5 seconds.
+
+If icv_set(~) is not called again in the Imaginary Conveyor section, the motion ends at the original target position (Original Target Z = 0mm).
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/3000/how_to_use_imaginary_conveyor).
+
+Example 5005
+
+## 4. Try it: Pick parts from a moving conveyor
+
+Apply the conveyor tracking you checked above to a real task. In this program, a sensor detects the product and the robot picks it up without stopping the conveyor.
+
+### 4.1 System configuration
+
+- This system picks up products using a conveyor tracking system.
+- A mechanical guide is needed to pick up products consistently without vision.
+- Continuous operation is possible without stopping the conveyor and mechanical stopper.
+
+[Figure: Layout of the robot, conveyor, sensor and the guide that aligns products]
+
+[Figure: Entering the conveyor speed and direction in the Conveyor window]
+
+- **Tracking Type**: Select Constant Vel, Encoder Pos or Encoder Vel. This example uses Encoder Pos.
+- **Resolution**: Conveyor speed setting
+- **Direction**: Synchronizes the conveyor direction with the direction of the robot coordinate system.
+
+### 4.2 Example program
+
+[Figure: Program that picks and moves products with conveyor tracking]
+
+- **Wait → Exit (And) 0=H**: Waits until the sensor detects a product.
+- **Wait → 2.0 sec**: Waits until the product reaches the workable area.
+- **Conveyor → linear EncPos**: Turns on the conveyor tracking system.
+- **Move L**: Goes down to pick up the product.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/conveyor_tracking).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/replay_function
+8.2.7 Replay Function
+
+# Replay Function
+
+[Figure]
+
+[Figure]
+
+This function is to play the recorded teaching motion. Motion recording is performed in the settings of the Make page.
+
+If you select the name and motion speed/property of the recorded motion, the recorded motion is played again.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/advanced_motion_items/manual_direct_teaching_manual_d_function
+8.2.8 Manual Direct Teaching (Manual.D) Function
+
+# Manual Direct Teaching (Manual.D) Function
+
+[Figure]
+
+[Figure]
+
+A feature that enables direct teaching during program execution.
+
+When mode On, the program pauses when the manual direct teaching command is executed and a pop-up window as shown below appears on the screen.
+
+[Figure]
+
+You can select four features in the pop-up window.
+
+1. Use the direct teaching feature while the program is paused.
+2. If you used the direct teaching feature in ①, turn off the direct contact function and resume the program.
+3. Ignore the manual operation and resume the program.
+4. Exit the program.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control
+8.3 Flow Control Functions
+
+# Flow Control Functions
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/folder_function
+8.3.1 Folder Function
+
+# Folder Function
+
+[Figure]
+
+The Folder function helps to organize commands and manage them as modules.
+
+Each Folder can contain commands as sub-items, helping with the flow of the program. Each folder can then be renamed to help provide details to the flow of the program.
+
+By clicking the Folder icon, it will be added to the program tree. Commands can then be added, as shown below.
+
+[Figure]
+
+To rename the folder, click on the new Folder in the program tree.
+
+[Figure]
+
+The program tree will now show the folder with its new name.
+
+[Figure]
+
+The Finish at function is available for use. It is not a mandatory input, and if you choose not to use the Finish at function, it will not affect the functionality of the program, similar to the Text function.
+
+It serves as a tool to help manage modules and groupings of functions during teaching.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/debug_function
+8.3.2 Debug Function
+
+# Debug Function
+
+[Figure]
+
+Function for debugging internal values. Users can make a pop-up display the value of a variable or internal parameter, similar to an Alarm.
+
+Debugging is for observing internal variables. It is mainly used to check the value of variables used in the program during program teaching / development.
+
+[Figure]
+
+After adding the debug function to the program tree, click Debug to see the popup window as above.
+
+Enter the variable name in the Name field to view how variables change. To observe several variables within the same popup, press the (Add) button to add another variable.
+
+The follow is an example on using Debug.
+
+Declare one variable type variable (my_var = 3.14) and one array type variable (my_arr = {100,200,300}) using the Assign function as shown below.
+
+[Figure]
+
+Add a Debug Function below it.
+
+Set the variables in the Debug window to observe the two previously declared variables as shown below.
+
+[Figure]
+
+Once the setting is complete, run the program (the tablet PC and the control box must be connected before execution),
+
+and the following pop-up window will appear when the Debug command is executed. The pop-up will allow the user to observe the specified variable values.
+
+[Figure]
+
+- Resume: Continues to the next command.
+- Halt: Terminates the program.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/if_function
+8.3.3 If Function
+
+# If Function
+
+[Figure]
+
+The If Function allows the users to insert a conditional ‘if’ statement.
+
+Depending on the conditions, branches can be set up so that the robot can perform different commands. Users can set the If / else if / else statement.
+
+After adding the If function to the program tree and clicking the added If function, the following popup window appears.
+Users can enter the conditional statement they would like to use in the If statement.
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/if_else_if_else
+8.3.4 If / else if / else
+
+# If / else if / else
+
+In 'Condition', enter the condition that [If] checks.
+
+Examples of condition statements are as follows.
+
+[Figure: Condition input box and the else if and else add buttons in the If settings window]
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+If you need more conditions and branches, add [else if] or [else].
+
+[Figure: Program tree with If, Else If and Else added]
+
+Example 1003
+
+## 1. Try it: Act differently depending on a variable
+
+This program runs an alarm, a debug message or a digital output depending on the value of the variable cnt. It uses If, Else if and Else explained above.
+
+[Figure: If / else if / else video]
+
+When cnt is 3, [Alarm] runs, and when cnt is 8, [Debug] runs.
+
+Otherwise, a digital output signal is sent.
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/1000/how_to_use_if).
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function
+8.3.5 Wait Function
+
+# Wait Function
+
+[Figure]
+
+Waits for either a specified condition or a specific amount of time.
+
+There are five modes:
+
+1. Wait for a specified amount of time
+2. Wait while a condition is true
+3. Wait until the condition evaluates to true
+4. Ability to wait while input conditions are true
+5. The ability to end the wait if the input conditions are true
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/icon_and_features
+Icon and Features
+
+# Icon and Features
+
+The [Wait] function is used to pause the program flow for a certain time or until a specific condition is met.
+
+The [Wait] icon is shown below.
+
+Click the icon to add the [Wait] function to the program tree as shown below.
+
+The [Wait] function has the following sub-options.
+
+- Time Condition
+- Holding Condition
+- Exit Condition
+- Holding Condition(for Digital Input)
+- Exit Condition(for Digital Input)
+
+[Figure: Wait icon]
+
+[Figure: Wait function added to the program tree]
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/example_time_condition
+Wait (Time Condition)
+
+# Wait (Time Condition)
+
+Select the 'Wait (Time Condition)' mode.
+
+[Figure: Waiting time input box in Time Condition mode]
+
+Enter the time to wait in the second red box.
+
+The time (unit: seconds) can also be set in steps of 0.01 seconds.
+
+## Video
+
+[Figure: Wait (Time Condition) video]
+
+The program waits for 10 seconds at [Wait].
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/example_holding_condition
+Wait (Holding Condition)
+
+# Wait (Holding Condition)
+
+Select the 'Wait (Holding Condition)' mode.
+
+[Figure: Condition input box in Holding Condition mode]
+
+In this mode, it keeps waiting while the condition is True and stops waiting when it becomes False.
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## Video
+
+[Figure: Wait (Holding Condition) video]
+
+While the variable SD_TIME is less than 5, the condition is “True”.
+
+The program waits for 5 seconds at [Wait].
+
+=====
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/flow_control_items/wait_function_items/example_exit_condition
+Wait (Exit Condition)
+
+# Wait (Exit Condition)
+
+Select the 'Wait (Exit Condition)' mode.
+
+[Figure: Condition input box in Exit Condition mode]
+
+In this mode, it stops waiting when the condition becomes True and keeps waiting while it is False.
+
+Enter the condition in the second red box.
+
+You can set conditions that use digital inputs/outputs, variables and other elements.
+
+```text
+SD_DIGITAL_IN_0 == TRUE
+(SD_DIGTAL_IN_3 == True) && (SD_ANALOG_IN_0 < 3)
+```
+
+## Video
+
+[Figure: Wait (Exit Condition) video]
+
+While the variable SD_TIME is less than 2, the condition is 'False', so it keeps waiting.
+
+The moment SD_TIME becomes greater than 2 (= the condition becomes True), the waiting ends.

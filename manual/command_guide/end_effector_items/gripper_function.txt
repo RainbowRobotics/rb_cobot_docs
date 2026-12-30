@@ -1,0 +1,165 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/manual/command_guide/end_effector_items/gripper_function
+
+# Gripper Function
+
+[Figure]
+
+This is a dedicated function for the gripper dedicated to cooperative robots. It is possible to conveniently test and insert into the program and use of cooperative robot grippers from various companies such as Robotiq's grippers.
+
+It is not a simple I/O method, but it is a function that helps users to use a gripper that is cumbersome to write by using serial communication such as RS485 or using CRC.
+
+Add the gripper function to the program tree and click the added Gripper as below.
+
+[Figure]
+
+① Select the gripper product.
+
+② Select gripper connection point(Control Box, Tool Flange).
+
+③ Select the function to be used as the gripper.
+
+CAUTION
+
+- The product list provided in the gripper function will be updated through user request.
+
+Example 5007
+
+## 1. Try it: Pick and place with an OnRobot gripper
+
+Connect the gripper, then set up initialization and movement with the Gripper function explained above. Use a variable to check whether the product is gripped.
+
+### 1.1 Concept
+
+- There are two ways to connect the robot and the OnRobot gripper.
+1) Connect to the tool flange
+2) Connect the OnRobot box to the RB controller over TCP/IP communication
+- We recommend the tool flange connection because it makes the OnRobot gripper easy to control.
+- If you use the tool flange, you must make a connection cable.
+- If you use the Compute Box, you must connect it to the robot over TCP communication and check the IP address and port.
+
+[Figure: Concept screen]
+
+(On-Robot 2FG7)
+
+### 1.2 Hardware connection – Tool Flange
+
+[Figure: Hardware connection – Tool Flange screen]
+
+Connection between the On-Robot 8Pin Connector (left) and the RB 12Pin Connector (right).
+
+CAUTION
+
+Be careful not to cause a short circuit when making the cable.
+
+### 1.3 Hardware connection – Computer Box
+
+[Figure: Hardware connection – Computer Box screen]
+
+Robot IP Address
+
+\- IP : 162.168.1.100 (Port 502)
+
+\- Subnet mask : 255.255.255.0
+
+\- Gate way : 192.168.1.1
+
+※ The IP and port of On-Robot are fixed.
+
+If you use the computer box, we also recommend updating the RB software to the latest version.
+
+### 1.4 Create the robot program
+
+[Figure: Robot program screen]
+
+- Gripper (Initialization): Grip initialization
+- Gripper (Movement): Grip movement
+- If OR_2FG7_STATE != 2: Checks the grip state
+
+[Figure: Robot program screen]
+
+Grip Initialization (left) and Grip Movement (right) screens.
+
+**On-Robot Grip-Status**
+
+| Code | Descrip. |
+|---|---|
+| 1 | Busy |
+| 2 | Grip Detected |
+| 8 | Err. Not Calib |
+| 16 | Err. Linear Sensor |
+
+**On-Robot Function (Type-Device)**
+
+| Command | Descrip. |
+|---|---|
+| OR_2FG7_POS_EXT | (External grip) Current Pos |
+| OR_2FG7_POS_INT | (Internal grip) Current Pos |
+| OR_2FG7_MIN_EXT | (External grip) Minimum Pos |
+| OR_2FG7_MAX_EXT | (External grip) Maximum Pos |
+| OR_2FG7_MIN_INT | (Internal grip) Minimum Pos |
+| OR_2FG7_MAX_INT | (Internal grip) Maximum Pos |
+| OR_2FG7_FORCE | Current Force |
+
+※ Grip direction : Select the grip direction
+
+[Figure: Robot program screen]
+
+### 1.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/onrobot_gripper).
+
+Example 5008
+
+## 2. Try it: Pick and place with a Robotiq gripper
+
+Connect the gripper, then create a program with the Gripper function in the order initialization, reset, movement.
+
+### 2.1 Concept
+
+- There are two ways to connect the robot and the gripper.
+1) Connect to the tool flange
+2) Connect to the RB controller
+- We recommend the tool flange connection because it makes the Robotiq gripper easy to control.
+- If you use the tool flange, you must make a connection cable.
+- If you connect to the RB controller, you must communicate with the robot through the USB port.
+
+[Figure: Concept screen]
+
+(Robotiq Hand-E)
+
+### 2.2 Hardware connection – Tool Flange
+
+[Figure: Hardware connection – Tool Flange screen]
+
+Connection between Robotiq's tool changer (left) and the RB 12Pin Connector (right). The connector picture on the right shows the connector mounted on the robot side.
+
+CAUTION
+
+Be careful not to cause a short circuit when making the cable.
+
+### 2.3 Hardware connection – Control box
+
+[Figure: Hardware connection – Control box screen]
+
+### 2.4 Create the robot program
+
+[Figure: Robot program screen]
+
+- Gripper (Initialization): Gripper initialization
+- Gripper (Reset): Gripper reset
+- Gripper (Movement): Gripper movement
+
+[Figure: Robot program screen]
+
+From left, the Grip initialization, Grip reset and Grip movement screens.
+
+[Note]
+If you use dual grippers, change the ID of the second gripper to 10 and set "Gripper Connection Point" to "Tool Flange (second, ID=10)".
+
+### 2.5 Run and check
+
+[Figure: Video]
+
+You can see the original slides of this example [here](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/5000/robotiq_gripper).

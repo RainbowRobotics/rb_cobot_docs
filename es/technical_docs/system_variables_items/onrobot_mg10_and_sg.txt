@@ -1,0 +1,52 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_variables_items/onrobot_mg10_and_sg
+
+# OnRobot MG10 y SG
+
+## 8.11.137 OR_MG10_STATUS
+
+Esta variable indica el estado actual de la pinza del modelo OnRobot MG10. Es una combinación de bits; los números siguientes son los offsets de los bits.
+
+- 0: pieza agarrada
+- 1: cerca de la pieza
+- 2: ocupada
+- 3: fuerza del imán no alcanzada
+- 4: Smart grip disponible
+- 5: fallo de Smart grip
+- 6: pieza caída
+- 7: advertencia de temperatura interna
+
+## 8.11.138 OR_MG10_ERROR
+
+Esta variable indica el estado de error actual de la pinza del modelo OnRobot MG10. Es una combinación de bits; los números siguientes son los offsets de los bits.
+
+- 0: sobrecalentamiento
+- 1: discrepancia con el objetivo del sensor
+- 2: motor sin calibrar
+- 3: imán sin calibrar
+- 4: sensor Hall sin calibrar
+- 5: sobrecorriente
+- 6: error de posición
+
+## 8.11.139 OR_MG10_STRENGTH
+
+Esta variable indica la fuerza del imán de la pinza del modelo OnRobot MG10, expresada en porcentaje.
+
+## 8.11.140 OR_SG_WIDTH
+
+Esta variable indica la anchura actual de la pinza del modelo OnRobot Soft-gripper.
+
+## 8.11.141 OR_SG_MAX_WIDTH
+
+Esta variable indica la anchura máxima de la pinza del modelo OnRobot Soft-gripper.
+
+## 8.11.142 OR_SG_MIN_WIDTH
+
+Esta variable indica la anchura mínima de la pinza del modelo OnRobot Soft-gripper.
+
+## 8.11.143 OR_SG_STATUS
+
+Esta variable indica el estado actual de la pinza del modelo OnRobot MG10. Es una variable de combinación de bits.
+
+- 0: ocupada
+- 1: inicializada
+- 4-6: error

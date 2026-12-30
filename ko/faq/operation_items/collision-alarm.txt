@@ -1,0 +1,179 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/collision-alarm
+
+# 충돌 감지 알람 반복 발생
+
+실제로 부딪히지 않았는데 충돌 감지 알람이 자주 뜨는 증상입니다. 아래 확인을 차례대로 진행합니다.
+
+## 확인 1. RB UI에 뜬 메시지
+
+로봇이 멈췄을 때 RB UI에 뜬 메시지에 맞는 조치를 진행합니다.
+
+### 외부 충돌 [Code : OUT]이 뜬 경우
+
+확인 2로 넘어갑니다.
+
+### 외부 충돌 [Code : ACC] 또는 [GYR]이 뜬 경우
+
+[그림: 외부 충돌 ACC 화면. GYR도 모양이 같습니다.]
+
+툴 플랜지의 진동을 충돌로 감지했을 수 있습니다.
+
+1. 공압 툴 체인저를 쓰거나 이동 로봇(AMR) 위에 설치했는지 확인합니다. 이런 경우에 발생할 수 있습니다.
+
+2. Setup > Cobot에서 툴 플랜지 진동 센서를 Off로 바꾸고 저장합니다.
+
+[그림: Setup > Cobot의 툴 플랜지 설정(5번). 출력 전압과 진동 센서가 있습니다.]
+
+3. 특정 구간에서만 끄려면 프로그램의 Set에서 진동 센서 감지를 Off로 설정합니다.
+
+[그림: 프로그램의 Set > 진동 센서 감지 On/Off]
+
+4. 프로그램을 다시 실행해 확인합니다.
+
+관련 매뉴얼: [Cobot 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/cobot), [진동 센서 감지 On/Off](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/vibration_sensor)
+
+### Self Collision(자가 충돌)이 뜬 경우
+
+[자가 충돌 알람 (Self Collision)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/self-collision) 항목을 확인합니다.
+
+### 작업 영역이나 특이점 관련 메시지가 뜬 경우
+
+[작업 영역 및 특이점 알람](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/operation_items/singularity) 항목을 확인합니다.
+
+### 관절 보호 에러 Input Error(M350~M355)가 뜬 경우
+
+[외부 제어 입력 에러 (M350~M355)](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/integration_items/input-error) 항목을 확인합니다.
+
+### 로봇 팔 전원이 꺼진 경우 (M0)
+
+[사용 중 전원 꺼짐](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/power_items/power-off) 항목을 확인합니다.
+
+### 메시지 없이 멈춘 경우
+
+[프로그램 실행 불가](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/program_items/program-start) 항목을 확인합니다.
+
+## 확인 2. 주변과의 접촉
+
+멈춘 순간 로봇, 툴, 케이블이 어딘가에 닿거나 당겨졌는지 확인합니다.
+
+충돌 감지는 각 관절의 전류와 진동을 기준으로 판단합니다. 설정이 실제 사용 조건과 다르면 부딪히지 않아도 알람이 뜰 수 있습니다.
+
+### 닿거나 당겨진 경우
+
+실제로 충돌했을 수 있습니다.
+
+1. 부딪힌 물체나 걸린 케이블을 치웁니다.
+
+2. 계속하려면 "계속", 끝내려면 "정지"를 누릅니다.
+
+[그림: 외부 충돌 OUT 화면]
+
+3. 같은 곳에서 다시 닿지 않도록 포인트나 케이블 위치를 바꿉니다.
+
+관련 매뉴얼: [외부 충돌](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/starting_the_robot/troubleshooting_while_operating_items/out_collision), [운용 중 특이사항 대처방법](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/starting_the_robot/troubleshooting_while_operating)
+
+### 닿거나 당겨진 곳이 없는 경우
+
+확인 3으로 넘어갑니다.
+
+## 확인 3. 툴 무게
+
+입력한 툴 무게가 실제와 같은지 확인합니다.
+
+집은 물체의 무게도 포함해 확인해 주세요.
+
+### 무게가 다르거나 잘 모르겠는 경우
+
+설정과 실제 무게의 차이를 충돌로 판단했을 수 있습니다.
+
+1. Setup > Tool/TCP를 열고 실제 툴의 질량과 무게중심을 입력한 뒤 저장합니다.
+
+[그림: Setup > Tool/TCP의 질량과 무게중심]
+
+2. 물체를 집을 때마다 무게가 달라지면 Tool List를 이용하거나 프로그램에 TCP 하중 설정을 추가해 무게를 바꿔 줍니다.
+
+[그림: 프로그램의 Set > TCP 하중 설정]
+
+3. 다시 활성화하거나 프로그램을 실행해 확인합니다.
+
+관련 매뉴얼: [툴 무게와 TCP 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/tool_tcp), [TCP 하중 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/tool_payload)
+
+### 무게가 같은 경우
+
+확인 4로 넘어갑니다.
+
+## 확인 4. 알람이 뜨는 때
+
+알람이 언제 뜨는지 확인합니다.
+
+### 빠르게 움직이는 구간에서만 뜨는 경우
+
+빠른 동작의 부하를 충돌로 감지했을 수 있습니다.
+
+주의
+
+충돌 감지를 완전히 끄고 사용하는 것은 권장하지 않습니다. 실제 충돌이 반복되면 로봇 내구성에 영향을 줄 수 있습니다.
+
+1. 그 구간의 속도와 가속도를 낮춥니다.
+
+2. 필요하면 그 구간에서만 충돌 감지 감도를 조절합니다.
+
+[그림: 프로그램의 Set > 충돌 감지 감도 조절]
+
+3. 프로그램을 다시 실행해 확인합니다.
+
+관련 매뉴얼: [충돌 감지 감도 조절](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/collision_threshold)
+
+### 속도와 상관없이 항상 같은 구간에서 뜨는 경우
+
+그 구간의 자세나 속도 때문에 부하가 커졌을 수 있습니다.
+
+주의
+
+충돌 감지를 완전히 끄고 사용하는 것은 권장하지 않습니다. 실제 충돌이 반복되면 로봇 내구성에 영향을 줄 수 있습니다.
+
+1. 팔을 길게 뻗은 자세를 줄입니다. 멀리 뻗을수록 들 수 있는 무게가 줄어듭니다.
+
+[그림: 모델별 가반 하중. 무게중심이 멀수록 들 수 있는 무게가 줄어듭니다.]
+
+2. 그 구간의 속도와 가속도를 낮춥니다.
+
+3. 필요하면 그 구간에서만 충돌 감지 감도를 조절합니다.
+
+관련 매뉴얼: [충돌 감지 감도 조절](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/command_guide/set_items/collision_threshold)
+
+### 가만히 있을 때도 뜨거나 일정하지 않은 경우
+
+확인 5로 넘어갑니다.
+
+## 확인 5. 충돌 감도
+
+충돌 감도 값이 낮게 설정되어 있는지 확인합니다.
+
+Setup > Cobot에서 확인할 수 있습니다. 값이 낮을수록 약한 힘에도 멈춥니다.
+
+### 값이 낮은 경우
+
+약한 힘에도 멈추는 설정입니다.
+
+주의
+
+충돌 감지를 완전히 끄고 사용하는 것은 권장하지 않습니다. 실제 충돌이 반복되면 로봇 내구성에 영향을 줄 수 있습니다.
+
+1. Setup > Cobot에서 충돌 감도를 조금 올리고 저장합니다. 값이 낮을수록 민감합니다.
+
+[그림: Setup > Cobot의 충돌 감도(1번)]
+
+2. 위험성 평가 범위 안에서 조금씩 올리며 확인합니다.
+
+관련 매뉴얼: [Cobot 설정](https://rainbowrobotics.github.io/rb_cobot_docs/ko/manual/setup/cobot)
+
+### 값이 낮지 않은 경우
+
+관절 점검이 필요할 수 있습니다.
+
+조그로 관절을 하나씩 움직여 보고, 알람이 나는 관절 번호를 알려 주세요. 컨트롤 박스 버전(System Version)도 함께 적어 주세요. 준비가 끝나면 구매하신 대리점에 AS를 접수해 주세요. ([문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact))
+
+답을 하나씩 골라 가며 확인하려면 [증상으로 찾기](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/troubleshooting#stops-running-q1)를 이용해 주세요.
+
+이 페이지로 해결되지 않으면 [문의 전 준비 사항](https://rainbowrobotics.github.io/rb_cobot_docs/ko/faq/support_items/before-contact)을 확인한 뒤 구매하신 대리점으로 문의해 주세요.

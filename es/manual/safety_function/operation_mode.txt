@@ -1,0 +1,51 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/manual/safety_function/operation_mode
+
+# Modos de funcionamiento
+
+Los modos de funcionamiento de los robots colaborativos RB Series son los siguientes.
+
+Para entrar en el modo automático se debe utilizar una contraseña.
+
+[Figura]
+
+[Figura]
+
+PRECAUCIÓN
+
+- El producto sale de fábrica sin contraseña para entrar en el modo automático. Configure una contraseña antes de utilizarlo para evitar el acceso de otras personas.
+
+- Antes de entrar en Auto Mode, el usuario debe eliminar las situaciones de peligro del entorno y comprobar el estado del interruptor de parada de emergencia y de los dispositivos de parada de protección.
+
+- En todos los casos, el usuario debe comprobar correctamente el estado de instalación del robot y completar la configuración antes de ponerlo en movimiento.
+
+- **Initialize Mode (Set-up)**
+
+Permite configurar los dispositivos periféricos y el estado del robot antes de ponerlo en movimiento.
+
+Pueden realizarse los ajustes generales del funcionamiento del robot, como el espacio de trabajo, el offset del TCP y la carga útil.
+
+En este modo los motores no reciben alimentación; para suministrársela, hay que realizar la activación.
+
+- **Auto Mode (Play)**
+
+El robot realiza únicamente los trabajos predefinidos, sin intervención del usuario. Los motores reciben alimentación.
+
+La función Simulation permite verificar mediante simulación los movimientos programados. Después se puede cambiar al estado Real para accionar el robot con el programa verificado.
+
+En este modo se ejecutan las funciones de seguridad preconfiguradas, y el usuario puede supervisar el estado del robot y de los equipos periféricos en la ventana Play.
+
+- **Manual Mode (Make)**
+
+El robot se mueve por la acción directa del usuario. Los motores reciben alimentación.
+
+Permite realizar el guiado manual, crear y modificar programas, accionar manualmente los equipos periféricos, etc. Con la barra deslizante de velocidad segura, el robot solo puede moverse mientras el usuario maneja la tablet PC.
+
+Al soltar el deslizador de seguridad, el robot se detiene de inmediato.
+
+PRECAUCIÓN
+
+- El guiado manual debe utilizarse con la función del deslizador de seguridad configurada.
+
+- La función del deslizador de seguridad viene desactivada de fábrica.
+
+- Además, si se utiliza un interruptor de habilitación de 3 posiciones, debe cumplirse el apartado 5.8.3 de la norma ISO 10218-1.

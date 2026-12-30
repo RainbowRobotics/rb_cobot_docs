@@ -1,0 +1,76 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-start
+
+# Program does not run
+
+A program does not run. Go through the checks below in order.
+
+## Check 1. Parsing Error message
+
+Look at whether a "Parsing Error" message appears in the RB UI.
+
+### If the message appears
+
+There may be a problem in the program file or its syntax.
+
+1. Check that no sub-program file called by the program is missing.
+2. In commands that read a file, check that the file name is in double quotation marks.
+3. Check that no variable name starts with a number.
+4. If the file was made on another tablet, check that the UI versions are the same.
+
+### If the message does not appear
+
+Go to Check 2.
+
+## Check 2. LEDs on the robot arm
+
+Look at whether all three LEDs on the robot arm are lit or blinking.
+
+### If only two are lit
+
+The robot may be in simulation mode, so the real robot does not move.
+
+1. Make sure no one is near the robot.
+
+2. Press Real Robot at the top of the RB UI screen and confirm.
+
+[Figure: Switch between Simulation and Real Robot at the top of the screen.]
+
+3. Check that all three LEDs are lit.
+
+[Figure: Three LEDs on the robot arm]
+
+Related manuals: [Robot Arm LED Status](https://rainbowrobotics.github.io/rb_cobot_docs/manual/product_introduction/robot_arm_items/robot_arm_led_status)
+
+### If only one is lit, or none
+
+See [Robot arm does not activate (A codes)](https://rainbowrobotics.github.io/rb_cobot_docs/faq/operation_items/no-activation).
+
+### If all three are lit or blinking
+
+Go to Check 3.
+
+## Check 3. Speed bar
+
+Look at whether the speed bar at the bottom of the RB UI screen is at 0.
+
+### If it is at 0
+
+The robot does not move because the speed is 0.
+
+1. Raise the speed bar slowly.
+
+[Figure: Make screen. The speed bar is at the bottom right.]
+
+2. If it goes back to 0 when you lift your finger, turn off "Activate Safety Slider" in Setup > Interface.
+
+[Figure: Safety slider in Setup > Interface (No. 2)]
+
+Related manuals: [Interface settings](https://rainbowrobotics.github.io/rb_cobot_docs/manual/setup/interface_items/general_setting)
+
+### If it is not at 0
+
+See [Program stops while running](https://rainbowrobotics.github.io/rb_cobot_docs/faq/program_items/program-stop).
+
+To check step by step by choosing answers, use [Find by Symptom](https://rainbowrobotics.github.io/rb_cobot_docs/faq/troubleshooting#program-not-running-q1).
+
+If this page does not solve the problem, check [what to prepare before contacting us](https://rainbowrobotics.github.io/rb_cobot_docs/faq/support_items/before-contact) and contact your distributor.

@@ -1,0 +1,53 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/manual/command_guide/script_items/example_2019_how_to_use_dword
+
+# Beispiel 2019. DWORD verwenden
+
+**Verwendete Funktionen:** words_to_float(), float_to_word1() / float_to_word2(), DWORD_ADDR() / DWORD_USER()
+
+## 1. Einzelheiten
+
+### 1.1 float_to_word / words_to_float (Beispiel LS-SPS XGT)
+
+[Abbildung: Bildschirm float_to_word / words_to_float (Beispiel LS-SPS XGT)]
+
+Diese Funktion dient hauptsächlich dem Austausch von Gleitkommawerten (float) mit externen Geräten (meist SPS).
+
+SPS verwenden im Allgemeinen die Bytereihenfolge Big Endian, RB dagegen Little Endian. Daher muss im obigen Read-Beispiel die Bytereihenfolge der Variablen a und b vertauscht werden.
+
+**Read**: Übernimmt die Werte von D0 und D1 in a und b und liest sie mit dem Skript words_to_float(b,a) als float.
+
+**Write**: Teilt die Variable c mit dem Wert -88888.88 mit den Skripten float_to_word1(c) und float_to_word2(c) in 2 Wörter auf und schreibt sie in D4 und D5.
+
+### 1.2 DWORD_ADDR / DWORD_USER (nur Modbus)
+
+[Abbildung: Bildschirm DWORD_ADDR / DWORD_USER (nur Modbus)]
+
+Diese Funktion dient hauptsächlich dem Austausch von Gleitkommawerten (float) mit externen Geräten (meist SPS) über Modbus. (Sie kann nur verwendet werden, wenn das RB-System der Modbus-Server ist.)
+
+**Skript**: DWORD_ADDR(128,-12345.43)
+
+Schreibt -12345.43 in die Adresse DWORD_ADDR_128. (Verwendet werden SD_MOD_ADDR_128~129.)
+
+**Skript**: a = DWORD_USER(2)
+
+Übernimmt DWORD_USER(2) in die Variable a. (USER_2 ist dieselbe Variable wie ADDR_130, verwendet werden SD_MOD_USER_2~3.)
+
+In den Skripten DWORD_ADDR / DWORD_USER belegen ADDR und USER jeweils 2 Wörter aus SD_MOD_ADDR_128~255 und SD_MOD_USER_0~127.
+
+Bsp.: DWORD_ADDR_128 verwendet automatisch SD_MOD_USER_128~129.
+
+Beispiel 2019
+
+## 2. Schritt für Schritt: Werte mit Dezimalstellen austauschen
+
+Führen Sie die beiden oben genannten Skriptarten aus und prüfen Sie, wie float-Werte mit einem externen Gerät ausgetauscht werden.
+
+### 2.1 float_to_word / words_to_float
+
+[Abbildung: Video]
+
+### 2.2 DWORD_ADDR / DWORD_USER
+
+[Abbildung: Video]
+
+Die Originalfolien zu diesem Beispiel finden Sie [hier](https://rainbowrobotics.github.io/rb_cobot_docs/example_manual/2000/how_to_use_dword).
