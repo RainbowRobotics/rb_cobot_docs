@@ -29,6 +29,16 @@ export function toHours(items) {
   return Object.fromEntries(Object.entries(at).map(([k, v]) => [k, toKind(v)]).filter(([, v]) => v));
 }
 
+async function hoursLeft() {
+  try {
+    const old = await (await fetch(`https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/weather/weather.json`)).json();
+    const last = Math.max(...Object.keys(old.hours).map((k) => Date.parse(`${k}:00:00+09:00`)));
+    return Math.floor((last - Date.now()) / 3600e3);
+  } catch {
+    return 0;
+  }
+}
+
 async function main(file) {
   const key = process.env.KMA_KEY.trim();
   // 이 저장소의 로그는 누구나 볼 수 있으므로, 키가 어떤 모양으로 나와도 가림
@@ -54,7 +64,12 @@ async function main(file) {
       return;
     } catch (e) {
       console.log(`${n}번째 시도 실패: ${hide(e.message)} ${e.cause?.code ?? ""}`); // 주소에 키가 있으므로 주소는 적지 않음
-      if (n === 6) process.exit(1);
+      if (n === 6) {
+        // GitHub 서버에 따라 기상청에 연결되지 않을 때가 있음. 앞서 받은 예보가 두 시간 넘게 남았으면 다음 차례에 다시 받음
+        const left = await hoursLeft();
+        console.log(`앞서 받은 예보가 ${left}시간 남음`);
+        process.exit(left >= 2 ? 0 : 1);
+      }
       await new Promise((r) => setTimeout(r, n * 8e3));
     }
   }
