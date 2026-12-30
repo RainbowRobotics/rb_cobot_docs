@@ -1,0 +1,44 @@
+# 웹 매뉴얼 홈의 날씨 효과에 쓰는 세종 본사 날씨를 두 시간마다 받아 이 저장소의 weather 브랜치에 올림
+# 사이트가 올라가는 gh-pages 는 건드리지 않음. 개인 토큰 없이 GitHub 이 실행할 때마다 주는 기본 권한만 씀
+# 한 번에 6시간 앞까지 받으므로 조금 늦게 돌아도 효과가 끊기지 않음. 기상청 인증키는 Actions secret KMA_KEY
+name: Update weather
+
+on:
+  schedule:
+    - cron: "52 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [weather/**, .github/workflows/weather.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather
+  cancel-in-progress: true
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get forecast
+        env:
+          KMA_KEY: ${{ secrets.KMA_KEY }}
+        run: |
+          if [ -z "$KMA_KEY" ]; then echo "::error::KMA_KEY secret이 없습니다."; exit 1; fi
+          node weather/fetch.mjs out/weather.json
+
+      - name: Publish to weather branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan weather-new
+          git rm -rfq --cached .
+          mv out/weather.json weather.json
+          git add -f weather.json
+          git commit -qm "Update weather"
+          git push -qf origin HEAD:refs/heads/weather
