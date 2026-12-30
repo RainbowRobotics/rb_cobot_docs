@@ -53,9 +53,9 @@ async function main(file) {
       console.log(hours);
       return;
     } catch (e) {
-      console.log(`${n}번째 시도 실패: ${hide(e.message)}`); // 주소에 키가 있으므로 주소는 적지 않음
-      if (n === 4) process.exit(1);
-      await new Promise((r) => setTimeout(r, n * 15e3));
+      console.log(`${n}번째 시도 실패: ${hide(e.message)} ${e.cause?.code ?? ""}`); // 주소에 키가 있으므로 주소는 적지 않음
+      if (n === 6) process.exit(1);
+      await new Promise((r) => setTimeout(r, n * 8e3));
     }
   }
 }
