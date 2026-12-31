@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Allgemeine Meldungen (M)
+
+| M0 | Ausschalten erkannt. Initialisieren Sie den Roboter erneut! |
+| M1 | Zu schnelle Bewegung für Conveyor Tracking! |
+| M2 | Bedingung für die automatische Ausrichtung der TCP-Orientierung nicht erfüllt. |
+| M3 | Das Programm wurde wegen Kollisionserkennung gestoppt. |
+| M4 | Berechnung der Pendelbahn fehlgeschlagen (Typ: AMP) |
+| M5 | Berechnung der Pendelbahn fehlgeschlagen (Typ: VEL) |
+| M6 | Berechnung der Pendelbahn fehlgeschlagen (Typ: TPA) |
+| M7 | Berechnung der Pendelbahn fehlgeschlagen (Typ: DRG) |
+| M8 | Berechnung der Pendelbahn fehlgeschlagen (Typ: OFF) |
+| M9 | Berechnung der Pendelbahn fehlgeschlagen (Typ: SCA) |
+| M10 | Berechnung der Pendelbahn fehlgeschlagen (Typ: UND) |
+| M11 | Einstellungsfehler beim Pendeln: Dieser Befehl kann nicht ausgeführt werden. |
+| M12 | Einstellungsfehler beim Pendeln: Außerhalb des Bereichs (Amplitude) |
+| M13 | Einstellungsfehler beim Pendeln: Außerhalb des Bereichs (Geschwindigkeit) |
+| M14 | Einstellungsfehler beim Pendeln: Außerhalb des Bereichs (Zeit) |
+| M15 | Einstellungsfehler beim Pendeln: Außerhalb des Bereichs (Verzerrungsrate) |
+| M16 | Einstellungsfehler beim Pendeln: Die Sollpunkte liegen zu nah beieinander. |
+| M17 | Die Bremse ist gelöst. Prüfen Sie, ob das ausgewählte Gelenk gelöst ist! |
+| M18 | Das ausgewählte Gelenk ist initialisiert. Starten Sie das gesamte System neu! |
+| M19 | Abrufen der Jog-Tasten-Informationen fehlgeschlagen (Index außerhalb des Bereichs) |
+| M20 | Einstellen der Jog-Tasten-Informationen fehlgeschlagen (außerhalb des Bereichs) |
+| M21 | Der interne Zähler von Pattern überschreitet seine Grenze. |
+| M22 | Die Dateien der Steuerbox werden kopiert nach (TabletStorage/Android/data/com.rainbow.cobot/files/CopyFrom_ControlBox) |
+| M23 | Softwareupdate fehlgeschlagen (Typ 1). Prüfen Sie, ob es sich um die Vollversion der UI-App handelt, und versuchen Sie es erneut. |
+| M24 | Softwareupdate fehlgeschlagen (Typ 2). Kopieren der internen Dateien fehlgeschlagen. Versuchen Sie es erneut. |
+| M25 | Softwareupdate fehlgeschlagen (Typ 3). Prüfung des Dateisystems fehlgeschlagen. Versuchen Sie es erneut. |
+| M26 | Softwareupdate erfolgreich!!! Das System wird automatisch neu gestartet. Bitte warten... |
+| M27 | Die aufgerufene gespeicherte Bewegung ist nicht vorhanden. |
+| M28 | Syntaxfehler: Recorded Path Run. |
+| M29 | Die ausgewählte Orientierungsoption wird nicht unterstützt. |
+| M30 | Move-JB-Fehler: Der Befehl kann nicht ausgeführt werden. |
+| M31 | Move-JB-Fehler: Zu wenige Punkte. |
+| M32 | Move-JB-Fehler: Gelenkgrenze überschritten. |
+| M33 | Move-JB-Fehler: Set-Offset kann nicht angepasst werden. |
+| M34 | Move-JB-Fehler: Zu niedrige Beschleunigung eingestellt. |
+| M35 | Move-JB-Fehler: N/D |
+| M36 | Move-JB-Fehler: N/D |
+| M37 | Move-JB-Fehler: N/D |
+| M38 | Der Joystick ist angeschlossen. |
+| M39 | Der Joystick ist nicht angeschlossen!! |
+| M40 | Falsches Passwort!!! |
+| M41 | Alle Einstellungen wurden initialisiert. Starten Sie alle Systeme neu. |
+| M42 | Speichern abgeschlossen! |
+| M43 | Führen Sie zuerst den vorherigen Schritt aus. |
+| M44 | Berechnungsfehler!!! |
+| M45 | Dieser Befehl kann nicht ausgeführt werden. Eine andere Bewegung oder ein anderes Programm läuft! |
+| M46 | Der Roboter ist aktiviert!! Deaktivieren Sie zuerst den Roboter. |
+| M47 | Falsche Eingabe der BNO (Platinennummer). |
+| M48 | Die Eingabeparameter liegen außerhalb des Bereichs. |
+| M49 | Zeitüberschreitung beim Lesen der CAN-Daten!!! |
+| M50 | Falsche Modellschlüsselnummer!!! |
+| M51 | Die Regelverstärkungen wurden geändert!!! Bitte prüfen Sie sie genau!!!! |
+| M52 | Die maximale Anzahl der unterstützten Threads wurde überschritten. |
+| M53 | Unterprogramme sind zu tief verschachtelt aufgerufen!!! |
+| M54 | Zu viele Unterprogramme aufgerufen!!! |
+| M55 | Die Bremse ist gelöst und die DQ-Ausrichtung wurde durchgeführt. Vergewissern Sie sich, dass die Bremse gelöst und DQ richtig ausgerichtet ist. |
+| M56 | Speichern von DQ abgeschlossen!! Vergewissern Sie sich, dass DQ richtig ausgerichtet ist. |
+| M57 | Nullabgleich des Stromsensors abgeschlossen :) |
+| M58 | SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M59 | Fehler des 48V-Schalters der Steuerbox. Prüfen Sie, ob die mitgelieferte Klemmleiste für den 48V-Schalter angeschlossen ist. |
+| M60 | Fehler des GP-Schalters der Steuerbox. Prüfen Sie den Schutzhalt-Anschluss (Din 16/17) |
+| M61 | Fehler der Leistungsschaltung der Steuerbox. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller. |
+| M62 | FET-Schaltfehler der Steuerbox. Besteht das Problem weiterhin, wenden Sie sich an den Hersteller. |
+| M63 | Prüfen Sie den Zustand des EMG-(EMO-)Schalters oder des Reset-Schalters. |
+| M64 | Prüfen Sie den Zustand der Kabelverbindung (zwischen Roboter und Steuerbox). |
+| M65 | Prüfung der Verbindung zur Motorsteuerung des Roboters fehlgeschlagen. |
+| M66 | Prüfung der Verbindung zur Werkzeugflansch-Platine (TFB) des Roboters fehlgeschlagen. |
+| M67 | DAQ-Zeitüberschreitung am Werkzeugflansch des Roboters. |
+| M68 | 48-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M69 | 24-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M70 | 12-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M71 | 5-SMPS-Fehler der Steuerbox. Prüfen Sie den Kabelanschluss. Die Sicherung ist möglicherweise unterbrochen. |
+| M72 | L2C-Fehler der Steuerbox. Prüfen Sie das LAN-Kabel zwischen Steuer-PC und Kommunikations-Schnittstellenplatine. |
+| M73 | Verbindungsfehler der SafetyMCU der Steuerbox. Wenden Sie sich an den Hersteller. |
+| M74 | Schutz der Motorsteuerung des Roboterarms: ID-Prüffehler Typ 101 |
+| M75 | Schutz der Motorsteuerung des Roboterarms: ID-Prüffehler Typ 102 |
+| M76 | Nicht unterstützte Funktion. |
+| M77 | Nicht unterstützte Funktion. Nach einem Firmware-Upgrade verfügbar. Wenden Sie sich an den Hersteller. |
+| M78 | Zeitüberschreitung der Daten des Laser-Entfernungsmessers. |
+| M79 | Der Port, für den Sie die Pulsfunktion verwenden möchten, ist bereits mit einer anderen Sonderfunktion belegt. |
+| M80 | Es sind falsche Einstellwerte gespeichert. Wenden Sie sich an den Hersteller. |
+| M81 | Bewegungseinstellung bei Kollisionserkennung: Allgemeiner Stopp |
+| M82 | Bewegungseinstellung bei Kollisionserkennung: Ausweichstopp |
+| M83 | Bewegungseinstellung bei Kollisionserkennung: N/A |
+| M84 | Bewegungseinstellung bei Kollisionserkennung: N/A |
+| M85 | Die Genauigkeitseinstellung von RB5 wurde geändert. Starten Sie das gesamte System neu. Erstellen Sie alle Bewegungen neu!!! |
+| M86 | AutoCOG: Der externe F/T-Sensor ist nicht angebracht. |
+| M87 | AutoCOG: Die aktuelle Pose wurde gespeichert. |
+| M88 | AutoCOG: Es müssen weitere Daten gespeichert werden. |
+| M89 | AutoCOG: Berechnung fehlgeschlagen – der Montagewinkel wurde während der DAQ geändert. |
+| M90 | AutoCOG: Berechnung fehlgeschlagen – der Sensortyp wurde während der DAQ geändert. |
+| M91 | AutoCOG: N/A |
+| M92 | AutoCOG: N/A |
+| M93 | Robotiq FT: Führen Sie den Nullabgleich für diese Achse erneut durch!!! |
+| M94 | Robotiq FT: Ok – Nullabgleich der ausgewählten Achse. |
+| M95 | Robotiq FT: FT300 ist als externer F/T-Sensor ausgewählt. Starten Sie alle Systeme neu. |
+| M96 | Robotiq FT: N/A |
+| M97 | Robotiq FT: N/A |
+| M98 | Robotiq FT: N/A |
+| M99 | Conveyor: Es werden keine Encoder-Daten erkannt. |

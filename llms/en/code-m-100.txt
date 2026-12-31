@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 General Message Code (M)
+
+| M100 | Conveyor: Direction (Axis) settings have problem. |
+| M101 | Conveyor: N/A |
+| M102 | Conveyor: N/A |
+| M103 | Conveyor: N/A |
+| M104 | Conveyor: N/A |
+| M105 | Conveyor: N/A |
+| M106 | EMS Status: Unsolvable posture / - Inverse kinematics calculation is not possible at this point. / - It may be too close to the singularity / dead zone. / - The set speed/acceleration may be excessively fast. / - Require to re-generate the motion to avoid this condition. |
+| M107 | EMS Status: Inverse kinematics numeric error / - Inverse kinematics calculation error during cartesian motion. / - It may be too close to the singularity / dead zone. / - The set speed/acceleration may be excessively fast. / - Require to re-generate the motion to avoid this condition. |
+| M108 | EMS Status: Arm-strech condition / - Cartesian motion reached out a limit of reachable workspace. / - It may be too close to the singularity / dead zone. / - Require to re-generate the motion to avoid this condition. |
+| M109 | EMS Status: Joint angle limit over / - Joint angle is over its limits. |
+| M110 | EMS Status: N/A |
+| M111 | EMS Status: N/A |
+| M112 | EMS Status: N/A |
+| M113 | EMS Status: N/A |
+| M114 | EMS Status: N/A |
+| M115 | Rainbow FT: HWSFT sensor is not connected. |
+| M116 | Rainbow FT: HWSFT sensor nulling is done. |
+| M117 | Rainbow FT: HWSFT is selected for the external F/T sensor. Re-boot all systems. |
+| M118 | Rainbow FT: N/A |
+| M119 | Rainbow FT: N/A |
+| M120 | Rainbow FT: N/A |
+| M121 | Motion Record: Recording done. Press Save button if you want to save this record. |
+| M122 | Motion Record: File save done :) |
+| M123 | Motion Record: Please enter file name. |
+| M124 | Motion Record: Maximum Record time (100 sec) over. |
+| M125 | Motion Record: Start Recording. |
+| M126 | Motion Record: N/A |
+| M127 | Motion Record: N/A |
+| M128 | Robot TCP has arrived at that location. |
+| M129 | Robot Joint angles have arrived at that location. |
+| M130 | Too Long String !! |
+| M131 | Too Long Monitoring String !! |
+| M132 | No Serial Communication Device !! |
+| M133 | Fail to get Begin Angles !! [NO FILE] |
+| M134 | Fail to get Begin Angles !! [WRONG SIZE] |
+| M135 | Fail to get Begin Angles !! [WRONG FORMAT] |
+| M136 | Fail to get Begin Angles !! [CRASHED] |
+| M137 | Fail to get Begin Angles !! [N/A] |
+| M138 | Fail to get Begin Angles !! [N/A] |
+| M139 | Fine Zero Point for selected joint is RESET !!!! Turn Off and On again the power to adjust new angle. |
+| M140 | Fine Zero Fail: Condition is not permitted. |
+| M141 | Number of function parameter is wrong. |
+| M142 | Force Control: Tracking value bound over. |
+| M143 | Force Control: Speed limit bound over. |
+| M144 | Force Control: Sensor is not detected. |
+| M145 | Force Control: Wrong sensor selection. |
+| M146 | Force Control: Wrong frame selection. |
+| M147 | Force Control: Cannot run this mode in Singular point. |
+| M148 | Force Control: N/A |
+| M149 | Force Control: N/A |
+| M150 | This command cannot be used when both analog and digital welding machines are set. |
+| M151 | Direct Teaching: Cannot run this function. |
+| M152 | Arc: Time-out about the input signal checking. |
+| M153 | Arc: Input value exceeds the setting boundary defined in Setup/Device. |
+| M154 | Arc: Analog welding machine setting is not set in Setup/Device. |
+| M155 | Arc: Wrong Time parameter. |
+| M156 | Arc: Initialization failure code appears in the control box voltage generator (DAC). |
+| M157 | You cannot put the same value for wire forward port and reverse port number. |
+| M158 | The signal port for the selected wire control command is not set. |
+| M159 | Robotous FT: RFT806A is selected for the external F/T sensor. Re-boot all systems. |
+| M160 | Check whether the selected F/T sensor is connected. |
+| M161 | AutoTCP: Calculation Done. Check the calculated values ! |
+| M162 | AutoTCP: Fail to calculate TCP! Check follows: You shouldn't have the same posture out of the 4 setup postures. Of the four setting postures, there should be no postures near the singularity/dead zone. |
+| M163 | TCP info change fail: TCP information changes are called at the same time. Check the program architecture. |
+| M164 | TCP info change fail: TCP information changes are called during the motion. Check the program architecture. |
+| M165 | TCP info change fail: No matching data in Tool-List. |
+| M166 | TCP info change fail: Over payload (mass) input. |
+| M167 | TCP info change fail: Input parameter(s) is over its bound. |
+| M168 | Bit Combination: Un-available port number is entered. |
+| M169 | Bit Combination: End-port number must not be less than the Start-port number. |
+| M170 | Bit Combination: Target value should be positive number (or zero). |
+| M171 | Bit Combination: A value exceeded the possible range for the port combination. |
+| M172 | Bit Combination: One or more ports in the port range are already set as special function(s) |
+| M173 | Signal Toggle: Wrong command input. |
+| M174 | Signal Toggle: One or more ports you selected are already set as special function(s) |
+| M175 | Unit Pulse: Un-available port number is entered. |
+| M176 | Unit Pulse: One or more ports you selected are already set as special function(s) |
+| M177 | Unit Pulse: Wrong command input. |
+| M178 | Unit Pulse: Time parameter should be in 0~2 second range. |
+| M179 | Name/String length exceeds the supported range. Or too short. |
+| M180 | Name/String contains special characters/spaces that are not allowed. |
+| M181 | This setting cannot be changed during program/robot operation. |
+| M182 | Communication Err: Robot internal communication or Motor controller can be damaged. |
+| M183 | Communication Err: Check the I/O-Extension Board Connection. |
+| M184 | Fail to get Loaded project file information. |
+| M185 | Program playback has been stopped. / - The length of the program currently loaded in the 'Control box' is too short. / - Check if the desired program is correctly loaded in the 'Control box'. |
+| M186 | Real/Simulation Mode conversion Fail ! / - Fail to convert operation mode. Check the system operating status. / - 'Real Mode' is only available when the robot arm is activated. |
+| M187 | Failed to load the program through digital input. The load is not possible now (robot is operating, executing program, etc.). |
+| M188 | The program is loaded into the Control box via digital input. It may not match the program loaded on the tablet UI. |
+| M189 | Failure to reach the motion time constraint! Desired motion cannot be performed within the set time duration. You need to increase the time or increase velocity/acceleration. |
+| M190 | This is a beta version feature. This feature is currently not available. |
+| M191 | MU-offset value of the selected joint is re-set !!!. Whole system reboot is required for the robot arm activation. |
+| M192 | Touch Sensing: Configured searching-speed is too fast. |
+| M193 | Touch Sensing: Configured searching-acceleration is too low. |
+| M194 | Touch Sensing: Configured searching-distance is too short or long. |
+| M195 | Touch Sensing: Some of configuration points are too close. |
+| M196 | Touch Sensing: Check the outer/perpendicular point setting. |
+| M197 | Touch Sensing: Other motion or program is executing. |
+| M198 | Touch Sensing: Searching should be start at the searching-start-position. |
+| M199 | Touch Sensing: Sensor signal is detected. 'Get' the current posture information. |

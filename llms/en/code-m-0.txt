@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 General Message Code (M)
+
+| M0 | Power Down Detected. Re-initialize the robot! |
+| M1 | Too Fast motion for Conveyor tracking! |
+| M2 | Condition fail for TCP orientation auto-alignment. |
+| M3 | Program is Stopped because of Collision-Detection. |
+| M4 | Weaving path calculation Fail (type: AMP) |
+| M5 | Weaving path calculation Fail (type: VEL) |
+| M6 | Weaving path calculation Fail (type: TPA) |
+| M7 | Weaving path calculation Fail (type: DRG) |
+| M8 | Weaving path calculation Fail (type: OFF) |
+| M9 | Weaving path calculation Fail (type: SCA) |
+| M10 | Weaving path calculation Fail (type: UND) |
+| M11 | Weaving Setting Error: Cannot run this Command. |
+| M12 | Weaving Setting Error: Out of bounds (amplitude) |
+| M13 | Weaving Setting Error: Out of bounds (velocity) |
+| M14 | Weaving Setting Error: Out of bounds (time) |
+| M15 | Weaving Setting Error: Out of bounds (distortion rate) |
+| M16 | Weaving Setting Error: Set-points are too close. |
+| M17 | Brake is opened. Check the selected joint is released ! |
+| M18 | Selected Joint is Initialized. Reboot All system ! |
+| M19 | Jog Button Get Info Fail (Out of index bound) |
+| M20 | Jog Button Set Info Fail (Out of bound) |
+| M21 | Pattern internal count is over its bound. |
+| M22 | Control Box Files are copied into (TabletStorage/Android/data/com.rainbow.cobot/files/CopyFrom_ControlBox) |
+| M23 | Software Update Fail (type 1) Check whether the UI App program is full version Please try again. |
+| M24 | Software Update Fail (type 2) Internal files copy failure Please try again. |
+| M25 | Software Update Fail (type 3) File system checking failure Please try again. |
+| M26 | Software Update Success !!! System will be re-boot automatically Please Wait... |
+| M27 | Saved motion called does not exist. |
+| M28 | Grammar Error: Recorded Path Run. |
+| M29 | Selected Orientation option is not supported. |
+| M30 | Move JB Error: Command cannot be executed. |
+| M31 | Move JB Error: Too Low Point number. |
+| M32 | Move JB Error: Joint Limit over. |
+| M33 | Move JB Error: Impossible to adjust Set-Offset. |
+| M34 | Move JB Error: Too Low Acceleration is set. |
+| M35 | Move JB Error: N/D |
+| M36 | Move JB Error: N/D |
+| M37 | Move JB Error: N/D |
+| M38 | Joy-Stick is connected. |
+| M39 | Joy-Stick is not connected !! |
+| M40 | Wrong Password !!! |
+| M41 | All Settings are initialized. Re-boot All systems. |
+| M42 | Save Done ! |
+| M43 | Do previous procedure first. |
+| M44 | Calculation Error !!! |
+| M45 | Cannot run this command. Other motion or program is running! |
+| M46 | Robot is Activated !! De-activate robot first. |
+| M47 | Wrong BNO (Board Number) input. |
+| M48 | Input Parameters are out of bound. |
+| M49 | CAN Data Read Time-out !!! |
+| M50 | Wrong Model-Key number !!! |
+| M51 | Control Gains are changed !!! Please double check !!!! |
+| M52 | Exceeds the maximum number of Threads that can be supported. |
+| M53 | Sub Program called too deeply !!! |
+| M54 | Sub Program called too much !!! |
+| M55 | Brake is opened & DQ alignment is performed. Make sure whether Brake is opened and DQ is well-aligned. |
+| M56 | DQ Save done !! Make sure whether DQ is well-aligned. |
+| M57 | Current Sensor Nulling done :) |
+| M58 | Control Box SMPS Error Check cable connection. Fuse may have been disconnected. |
+| M59 | Control Box 48V Switch Error Check whether the supplied 48V switch terminal block is connected. |
+| M60 | Control Box GP Switch Error Check Protective stop connector (Din 16/17) |
+| M61 | Control Box Power-switching Error If the problem persists, contact the manufacturer. |
+| M62 | Control Box FET switching Error If the problem persists, contact the manufacturer. |
+| M63 | Check EMG (EMO) Switch or Reset Switch status. |
+| M64 | Check Cable-connection (between Robot and ControlBox) status. |
+| M65 | Robot Motor Controller connection check Fail. |
+| M66 | Robot Tool Flange Board (TFB) connection check Fail. |
+| M67 | Robot Tool Flange DAQ time out. |
+| M68 | Control Box 48 SMPS Error Check cable connection. Fuse may have been disconnected. |
+| M69 | Control Box 24 SMPS Error Check cable connection. Fuse may have been disconnected. |
+| M70 | Control Box 12 SMPS Error Check cable connection. Fuse may have been disconnected. |
+| M71 | Control Box 5 SMPS Error Check cable connection. Fuse may have been disconnected. |
+| M72 | Control Box L2C Error Check the LAN cable between the Control-PC and the communication-interface-board. |
+| M73 | Control Box SafetyMCU connection error. Contact the manufacturer. |
+| M74 | Robot Arm motor Controller Protection: ID check error type 101 |
+| M75 | Robot Arm motor Controller Protection: ID check error type 102 |
+| M76 | Not supported Function. |
+| M77 | Not supported Function Available after Firmware upgrade. Contact the manufacturer. |
+| M78 | Laser Range Finder data time out. |
+| M79 | Another special function already exists on the port for which you want to use the pulse function. |
+| M80 | Wrong setting values are saved. Contact the manufacturer. |
+| M81 | Collision detection motion setting: General stop |
+| M82 | Collision detection motion setting: Evasion stop |
+| M83 | Collision detection motion setting: N/A |
+| M84 | Collision detection motion setting: N/A |
+| M85 | RB5 Accuracy setting is changed. Re-boot all system. Re-make all motions !!! |
+| M86 | AutoCOG: External F/T sensor is not attached. |
+| M87 | AutoCOG: Current posture is saved. |
+| M88 | AutoCOG: More data should be saved. |
+| M89 | AutoCOG: Fail to calculate-mounting angle is changed during DAQ. |
+| M90 | AutoCOG: Fail to calculate-sensor type is changed during DAQ. |
+| M91 | AutoCOG: N/A |
+| M92 | AutoCOG: N/A |
+| M93 | Robotiq FT: Try Nulling again about this axis !!! |
+| M94 | Robotiq FT: Ok- Nulling about selected axis. |
+| M95 | Robotiq FT: FT300 is selected for the external F/T sensor. Re-boot all systems. |
+| M96 | Robotiq FT: N/A |
+| M97 | Robotiq FT: N/A |
+| M98 | Robotiq FT: N/A |
+| M99 | Conveyor: Encoder data is not detected. |

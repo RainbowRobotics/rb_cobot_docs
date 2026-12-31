@@ -1,0 +1,102 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table_items/activation_message_code_a
+14.5.1 Activation Message Code (A)
+
+| A1 | Power Checking Fail / Please check the Control Box. |
+| A2 | Power Checking Fail / Please check the EMG switch. Or check the Reset button status. Or check the robot-control box cable connection. |
+| A3 | Power Checking Fail / Please check the Control Box. |
+| A4 | Power Checking Fail / Please check the Control Box. |
+| A5 | Device (MC) Checking Fail / Motor Controller check fail. Please check the Robot Connection. |
+| A6 | Initialization Fail / Please re-boot the system and try again. |
+| A7 | Robot arm Joint Load (torque) Checking failure / Failure in the process of checking the load applied to the robotic arm joint. Check if the load setting is set similar to the actual situation in the Tool menu of the Setup page. Or inspect the robot arm to see if there is a stuck situation with the external environment. When a stuck situation occurs, the situation must be resolved by manually releasing the joint brake. |
+| A8 | Device (TPB) Checking Fail / Tool Flange Check Fail! Please check the Robot Connection. |
+| A9 | Angle Sync Checking Fail / Please check the Robot mounting settings in the 'Cobot' setup menu. |
+| A10 | Error Code (MT_ERR) / Please execute the 'Joint Maintenance/Recovery' function in the 'Utility' setup menu. |
+| A11 | System Error (CODE: NONI_ERR) / Contact the manufacturer. |
+| A12 | System Error (CODE: GPSW_ERR) / Please check DIN 16/17 (Protective Stop Switch) connection. |
+| A13 | Fatal Error (CODE: 48SW_ERR) / Please check 48V Switch (Control box front side) Status. |
+| A14 | Initialization Stop (CODE: TCH_ERR) / Don't touch robot during initialization process Do not press direct-teaching button during initialization. |
+| A15 | Fail to read Robot Arm information / Perform the robot arm activation process again. The connected robot arm and the robot model information set in the control box do not match. If the problem persists, contact the manufacturer. |
+| A16 | Unable to activate (initiate) Robot ARM / Re-start the whole system. Re-boot the Control Box. |
+| A17 | Unable to activate (initiate) Robot ARM / Joint encoder angle is not in the boundary. Check the joint angle status. |
+| A18 | Unable to run Robot Activation / Activation process is under-going by other process !! |
+| A19 | Activation is not required / Robot Arm is already activated !! |
+| A20 | Unable to activate (initiate) Robot ARM / Joint 0 (Base) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log. |
+| A21 | Unable to activate (initiate) Robot ARM / Joint 1 (Shoulder) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log. |
+| A22 | Unable to activate (initiate) Robot ARM / Joint 2 (Elbow) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log. |
+| A23 | Unable to activate (initiate) Robot ARM / Joint 3 (Wrist 1) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log. |
+| A24 | Unable to activate (initiate) Robot ARM / Joint 4 (Wrist 2) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log. |
+| A25 | Unable to activate (initiate) Robot ARM / Joint 5 (Wrist 3) encoder angle is not in the boundary. Angle is over than positive (+) limit. Release the joint brake and turn it to negative (-) direction ! You can check the current angle value in Log. |
+| A26 | Unable to activate (initiate) Robot ARM / Joint 0 (Base) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log. |
+| A27 | Unable to activate (initiate) Robot ARM / Joint 1 (Shoulder) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log. |
+| A28 | Unable to activate (initiate) Robot ARM / Joint 2 (Elbow) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log. |
+| A29 | Unable to activate (initiate) Robot ARM / Joint 3 (Wrist 1) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log. |
+| A30 | Unable to activate (initiate) Robot ARM / Joint 4 (Wrist 2) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log. |
+| A31 | Unable to activate (initiate) Robot ARM / Joint 5 (Wrist 3) encoder angle is not in the boundary. Angle is over than negative (-) limit. Release the joint brake and turn it to positive (+) direction ! You can check the current angle value in Log. |
+| A32 | System Check Fail: Error Code (MT_ERR) / Joint 0 (Base) issue MT/PVL ERR. Please execute the 'Joint Maintenance/Recovery' function in the 'Utility' setup menu. |
+| A33 | System Check Fail: Error Code (MT_ERR) / Joint 1 (Shoulder) issue MT/PVL ERR. Please execute the 'Joint Maintenance/Recovery' function in the 'Utility' setup menu. |
+| A34 | System Check Fail: Error Code (MT_ERR) / Joint 2 (Elbow) issue MT/PVL ERR. Please execute the 'Joint Maintenance/Recovery' function in the 'Utility' setup menu. |
+| A35 | System Check Fail: Error Code (MT_ERR) / Joint 3 (Wrist 1) issue MT/PVL ERR. Please execute the 'Joint Maintenance/Recovery' function in the 'Utility' setup menu. |
+| A36 | System Check Fail: Error Code (MT_ERR) / Joint 4 (Wrist 2) issue MT/PVL ERR. Please execute the 'Joint Maintenance/Recovery' function in the 'Utility' setup menu. |
+| A37 | System Check Fail: Error Code (MT_ERR) / Joint 5 (Wrist 3) issue MT/PVL ERR. Please execute the 'Joint Maintenance/Recovery' function in the 'Utility' setup menu. |
+| A38 | Robot Arm Activation Fail: Device (MC) Checking Fail / Motor Controller check fail. Fail to check Joint 0 (Base) status. Please check the Robot Connection. |
+| A39 | Robot Arm Activation Fail: Device (MC) Checking Fail / Motor Controller check fail. Fail to check Joint 1 (Shoulder) status. Please check the Robot Connection. |
+| A40 | Robot Arm Activation Fail: Device (MC) Checking Fail / Motor Controller check fail. Fail to check Joint 2 (Elbow) status. Please check the Robot Connection. |
+| A41 | Robot Arm Activation Fail: Device (MC) Checking Fail / Motor Controller check fail. Fail to check Joint 3 (Wrist 1) status. Please check the Robot Connection. |
+| A42 | Robot Arm Activation Fail: Device (MC) Checking Fail / Motor Controller check fail. Fail to check Joint 4 (Wrist 2) status. Please check the Robot Connection. |
+| A43 | Robot Arm Activation Fail: Device (MC) Checking Fail / Motor Controller check fail. Fail to check Joint 5 (Wrist 3) status. Please check the Robot Connection. |
+| A44 | Robot Arm Activation Fail: Device Servo On fail / Motor Controller servo-on fail. Fail to run Joint 0 (Base). Re-start the robot initialization process. |
+| A45 | Robot Arm Activation Fail: Device Servo On fail / Motor Controller servo-on fail. Fail to run Joint 1 (Shoulder). Re-start the robot initialization process. |
+| A46 | Robot Arm Activation Fail: Device Servo On fail / Motor Controller servo-on fail. Fail to run Joint 2 (Elbow). Re-start the robot initialization process. |
+| A47 | Robot Arm Activation Fail: Device Servo On fail / Motor Controller servo-on fail. Fail to run Joint 3 (Wrist 1). Re-start the robot initialization process. |
+| A48 | Robot Arm Activation Fail: Device Servo On fail / Motor Controller servo-on fail. Fail to run Joint 4 (Wrist 2). Re-start the robot initialization process. |
+| A49 | Robot Arm Activation Fail: Device Servo On fail / Motor Controller servo-on fail. Fail to run Joint 5 (Wrist 3). Re-start the robot initialization process. |
+| A50 | Robot Arm Activation Fail: Internal Communication Error / Control Box L2C Error Check the LAN cable between the Control-PC and the communication-interface-board |
+| A51 | Robot Arm Activation Fail: Internal Communication Error / Control Box SafetyMCU connection error Contact the manufacturer. |
+| A52 | Robot Arm Activation Fail: SMPS Power checking Fail (48) / Control Box 48 SMPS Error. Check cable connection Fuse may have been disconnected. |
+| A53 | Robot Arm Activation Fail: SMPS Power checking Fail (24) / Control Box 24 SMPS Error. Check cable connection Fuse may have been disconnected. |
+| A54 | Robot Arm Activation Fail: SMPS Power checking Fail (12) / Control Box 12 SMPS Error. Check cable connection Fuse may have been disconnected. |
+| A55 | Robot Arm Activation Fail: SMPS Power checking Fail (5) / Control Box 5 SMPS Error. Check cable connection Fuse may have been disconnected. |
+| A56 | Robot Arm Activation Fail: Protection Lock ID 101 / Robot Arm motor Controller Protection: ID check error type 101 |
+| A57 | Robot Arm Activation Fail: Protection Lock ID 102 / Robot Arm motor Controller Protection: ID check error type 102 |
+| A58 | Robot Arm Activation Fail: Safety Board Configuration Err / Safety Board Configuration process was not finished...!!! Try to re-boot the control-box |
+| A59 | Safety TPL test error / Robot Arm's TCP or body is out of the Safety-boundary. [TPL] |
+| A60 | Robot joint controller status check error [UVW] / Error occurred during the UVW inspection of joint 0. |
+| A61 | Robot joint controller status check error [UVW] / Error occurred during the UVW inspection of joint 1. |
+| A62 | Robot joint controller status check error [UVW] / Error occurred during the UVW inspection of joint 2. |
+| A63 | Robot joint controller status check error [UVW] / Error occurred during the UVW inspection of joint 3. |
+| A64 | Robot joint controller status check error [UVW] / Error occurred during the UVW inspection of joint 4. |
+| A65 | Robot joint controller status check error [UVW] / Error occurred during the UVW inspection of joint 5. |
+| A66 | Robot joint controller status check error [CUR] / Error occurred during the CUR inspection of joint 0. |
+| A67 | Robot joint controller status check error [CUR] / Error occurred during the CUR inspection of joint 1. |
+| A68 | Robot joint controller status check error [CUR] / Error occurred during the CUR inspection of joint 2. |
+| A69 | Robot joint controller status check error [CUR] / Error occurred during the CUR inspection of joint 3. |
+| A70 | Robot joint controller status check error [CUR] / Error occurred during the CUR inspection of joint 4. |
+| A71 | Robot joint controller status check error [CUR] / Error occurred during the CUR inspection of joint 5. |
+| A72 | Robot joint controller status check error [MUL] / Error occurred during the MUL inspection of joint 0. |
+| A73 | Robot joint controller status check error [MUL] / Error occurred during the MUL inspection of joint 1. |
+| A74 | Robot joint controller status check error [MUL] / Error occurred during the MUL inspection of joint 2. |
+| A75 | Robot joint controller status check error [MUL] / Error occurred during the MUL inspection of joint 3. |
+| A76 | Robot joint controller status check error [MUL] / Error occurred during the MUL inspection of joint 4. |
+| A77 | Robot joint controller status check error [MUL] / Error occurred during the MUL inspection of joint 5. |
+| A78 | External Axis Device Check Fail / Fail to check External Axis #0 Device signal. |
+| A79 | External Axis Device Check Fail / Fail to check External Axis #1 Device signal. |
+| A80 | External Axis Device Check Fail / Fail to check External Axis #2 Device signal. |
+| A81 | External Axis Device Check Fail / Fail to check External Axis #3 Device signal. |
+| A82 | External Axis Device Check Fail / Fail to check External Axis #4 Device signal. |
+| A83 | External Axis Device Check Fail / Fail to check External Axis #5 Device signal. |
+| A84 | External Axis Motor Initialization Fail / Fail to initial External Axis #0 Device. |
+| A85 | External Axis Motor Initialization Fail / Fail to initial External Axis #1 Device. |
+| A86 | External Axis Motor Initialization Fail / Fail to initial External Axis #2 Device. |
+| A87 | External Axis Motor Initialization Fail / Fail to initial External Axis #3 Device. |
+| A88 | External Axis Motor Initialization Fail / Fail to initial External Axis #4 Device. |
+| A89 | External Axis Motor Initialization Fail / Fail to initial External Axis #5 Device. |
+| A90 | Safety switch (button) is not released. (EMS1) / Unable to activate robot-arm. EMS1 switch is not released yet. |
+| A91 | Safety switch (button) is not released. (EMS2) / Unable to activate robot-arm. EMS2 switch is not released yet. |
+| A92 | Safety switch (button) is not released. (PRS) / Unable to activate robot-arm. PRS switch is not released yet. |
+| A93 | Safety switch (button) is not released. (HSS) / Unable to activate robot-arm. HSS switch is not released yet. |
+| A94 | Safety switch (button) is not released. (SSS) / Unable to activate robot-arm. SSS switch is not released yet. |
+| A95 | SMPS switching signal checking fail type A / Error is detected during SMPS switching signal checking. [A] |
+| A96 | SMPS switching signal checking fail type B / Error is detected during SMPS switching signal checking. [B] |
+| A97 | SMPS abnormal operation history detected / The history of overcurrent or undervoltage remains in the control box SMPS power supply. A control box reboot is required. If the problem persists, contact the manufacturer. |
+| A98 | Brake Release fail in Joint 0 / The brake release operation test for joint 0 failed |
+| A99 | Brake Release fail in Joint 1 / The brake release operation test for joint 1 failed |

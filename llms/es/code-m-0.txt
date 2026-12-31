@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Códigos de mensajes generales (M)
+
+| M0 | Se ha detectado un corte de alimentación. ¡Vuelva a inicializar el robot! |
+| M1 | ¡Movimiento demasiado rápido para el seguimiento del transportador! |
+| M2 | No se cumplen las condiciones para la alineación automática de la orientación del TCP. |
+| M3 | El programa se ha detenido por la detección de una colisión. |
+| M4 | Fallo en el cálculo de la trayectoria de Weaving (tipo: AMP) |
+| M5 | Fallo en el cálculo de la trayectoria de Weaving (tipo: VEL) |
+| M6 | Fallo en el cálculo de la trayectoria de Weaving (tipo: TPA) |
+| M7 | Fallo en el cálculo de la trayectoria de Weaving (tipo: DRG) |
+| M8 | Fallo en el cálculo de la trayectoria de Weaving (tipo: OFF) |
+| M9 | Fallo en el cálculo de la trayectoria de Weaving (tipo: SCA) |
+| M10 | Fallo en el cálculo de la trayectoria de Weaving (tipo: UND) |
+| M11 | Error de configuración de Weaving: no se puede ejecutar este comando. |
+| M12 | Error de configuración de Weaving: fuera de rango (amplitud) |
+| M13 | Error de configuración de Weaving: fuera de rango (velocidad) |
+| M14 | Error de configuración de Weaving: fuera de rango (tiempo) |
+| M15 | Error de configuración de Weaving: fuera de rango (tasa de distorsión) |
+| M16 | Error de configuración de Weaving: los puntos configurados están demasiado próximos. |
+| M17 | El freno está abierto. ¡Compruebe que la articulación seleccionada esté liberada! |
+| M18 | La articulación seleccionada se ha inicializado. ¡Reinicie todo el sistema! |
+| M19 | Fallo al obtener la información del botón de jog (índice fuera de rango) |
+| M20 | Fallo al configurar la información del botón de jog (fuera de rango) |
+| M21 | El recuento interno de Pattern supera el límite. |
+| M22 | Los archivos de la caja de control se han copiado en (TabletStorage/Android/data/com.rainbow.cobot/files/CopyFrom_ControlBox) |
+| M23 | Fallo de la actualización del software (tipo 1). Compruebe que la aplicación de UI sea la versión completa. Inténtelo de nuevo. |
+| M24 | Fallo de la actualización del software (tipo 2). Fallo al copiar los archivos internos. Inténtelo de nuevo. |
+| M25 | Fallo de la actualización del software (tipo 3). Fallo en la comprobación del sistema de archivos. Inténtelo de nuevo. |
+| M26 | ¡¡¡Actualización del software correcta!!! El sistema se reiniciará automáticamente. Espere... |
+| M27 | El movimiento guardado que se ha llamado no existe. |
+| M28 | Error de sintaxis: Recorded Path Run. |
+| M29 | La opción de Orientation seleccionada no es compatible. |
+| M30 | Error de Move JB: no se puede ejecutar el comando. |
+| M31 | Error de Move JB: número de puntos insuficiente. |
+| M32 | Error de Move JB: límite de articulación superado. |
+| M33 | Error de Move JB: no se puede ajustar Set-Offset. |
+| M34 | Error de Move JB: la aceleración configurada es demasiado baja. |
+| M35 | Error de Move JB: N/D |
+| M36 | Error de Move JB: N/D |
+| M37 | Error de Move JB: N/D |
+| M38 | El joystick está conectado. |
+| M39 | ¡¡El joystick no está conectado!! |
+| M40 | ¡¡¡Contraseña incorrecta!!! |
+| M41 | Se han inicializado todos los ajustes. Reinicie todo el sistema. |
+| M42 | ¡Guardado finalizado! |
+| M43 | Realice primero el procedimiento anterior. |
+| M44 | ¡¡¡Error de cálculo!!! |
+| M45 | No se puede ejecutar este comando. ¡Hay otro movimiento o programa en ejecución! |
+| M46 | ¡¡El robot está activado!! Desactive primero el robot. |
+| M47 | Se ha introducido un BNO (número de placa) incorrecto. |
+| M48 | Los parámetros introducidos están fuera de rango. |
+| M49 | ¡¡¡Tiempo de espera agotado en la lectura de datos CAN!!! |
+| M50 | ¡¡¡Número de Model-Key incorrecto!!! |
+| M51 | ¡¡¡Se han cambiado las ganancias de control!!! ¡¡¡¡Compruébelo de nuevo!!!! |
+| M52 | Se supera el número máximo de Threads admitidos. |
+| M53 | ¡¡¡Demasiados niveles de llamadas a Sub Program!!! |
+| M54 | ¡¡¡Demasiadas llamadas a Sub Program!!! |
+| M55 | El freno está abierto y se ha realizado la alineación DQ. Compruebe que el freno esté abierto y que DQ esté bien alineado. |
+| M56 | ¡¡DQ guardado!! Compruebe que DQ esté bien alineado. |
+| M57 | Puesta a cero del sensor de corriente finalizada :) |
+| M58 | Error de SMPS de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M59 | Error del interruptor de 48V de la caja de control. Compruebe que esté conectado el bloque de terminales del interruptor de 48V suministrado. |
+| M60 | Error del interruptor GP de la caja de control. Compruebe el conector de parada de protección (Din 16/17). |
+| M61 | Error de conmutación de alimentación de la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| M62 | Error de conmutación FET de la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |
+| M63 | Compruebe el estado del interruptor EMG (EMO) o del interruptor Reset. |
+| M64 | Compruebe el estado de conexión del cable (entre el robot y la caja de control). |
+| M65 | Fallo en la comprobación de la conexión del controlador del motor del robot. |
+| M66 | Fallo en la comprobación de la conexión de la placa de la brida de herramienta (TFB). |
+| M67 | Tiempo de espera agotado de DAQ de la brida de herramienta. |
+| M68 | Error de SMPS 48 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M69 | Error de SMPS 24 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M70 | Error de SMPS 12 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M71 | Error de SMPS 5 de la caja de control. Compruebe la conexión de los cables. Es posible que el fusible esté desconectado. |
+| M72 | Error L2C de la caja de control. Compruebe el cable LAN entre el PC de control y la placa de interfaz de comunicación. |
+| M73 | Error de conexión de SafetyMCU en la caja de control. Póngase en contacto con el fabricante. |
+| M74 | Protección del controlador del motor del brazo robótico: error de comprobación de ID, tipo 101 |
+| M75 | Protección del controlador del motor del brazo robótico: error de comprobación de ID, tipo 102 |
+| M76 | Función no compatible. |
+| M77 | Función no compatible. Disponible después de actualizar el firmware. Póngase en contacto con el fabricante. |
+| M78 | Tiempo de espera agotado de los datos del telémetro láser. |
+| M79 | El puerto en el que desea utilizar la función de pulsos ya tiene asignada otra función especial. |
+| M80 | Se han guardado valores de configuración incorrectos. Póngase en contacto con el fabricante. |
+| M81 | Movimiento tras la detección de colisión: parada normal |
+| M82 | Movimiento tras la detección de colisión: parada con evasión |
+| M83 | Movimiento tras la detección de colisión: N/A |
+| M84 | Movimiento tras la detección de colisión: N/A |
+| M85 | Se ha cambiado la configuración de precisión de RB5. Reinicie todo el sistema. ¡¡¡Vuelva a crear todos los movimientos!!! |
+| M86 | AutoCOG: el sensor F/T externo no está montado. |
+| M87 | AutoCOG: se ha guardado la postura actual. |
+| M88 | AutoCOG: es necesario guardar más datos. |
+| M89 | AutoCOG: fallo de cálculo; el ángulo de montaje ha cambiado durante DAQ. |
+| M90 | AutoCOG: fallo de cálculo; el tipo de sensor ha cambiado durante DAQ. |
+| M91 | AutoCOG: N/A |
+| M92 | AutoCOG: N/A |
+| M93 | Robotiq FT: ¡¡¡vuelva a realizar la puesta a cero de este eje!!! |
+| M94 | Robotiq FT: OK; puesta a cero del eje seleccionado. |
+| M95 | Robotiq FT: se ha seleccionado FT300 como sensor F/T externo. Reinicie todo el sistema. |
+| M96 | Robotiq FT: N/A |
+| M97 | Robotiq FT: N/A |
+| M98 | Robotiq FT: N/A |
+| M99 | Conveyor: no se detectan datos del encoder. |

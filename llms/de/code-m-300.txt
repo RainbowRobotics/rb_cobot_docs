@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Allgemeine Meldungen (M)
+
+| M300 | ROS: Die Bewegung wurde aufgerufen, obwohl die Größe der empfangenen Bahn 0 ist. |
+| M301 | ROS: Die Größe der empfangenen Bahn und die im Bewegungsbefehl angegebene Größe stimmen nicht überein. |
+| M302 | ROS: Der Zeitparameter muss immer als positive Zahl empfangen werden. |
+| M303 | ROS: Der Zeitparameter muss aufsteigend sein. |
+| M304 | ROS: Der Startpunkt der Bahn muss mit der letzten Position des Roboters übereinstimmen. |
+| M305 | Program Convert: Derselbe Vorgang wird bereits ausgeführt. |
+| M306 | Program Convert: Es wurde eine falsche Optionsnummer eingegeben. |
+| M307 | Program Convert: Diese Funktion kann nicht aufgerufen werden, während sich der Roboter bewegt. |
+| M308 | Program Convert: Zeitüberschreitung bei der Bestätigung des Endes des vorhandenen Programms. |
+| M309 | Program Convert: Zeitüberschreitung beim Laden eines neuen Programms. |
+| M310 | Program Convert: Eine andere LOAD-Funktion wird bereits ausgeführt. |
+| M311 | Program Convert: Das aufgerufene Programm ist in der Steuerbox nicht vorhanden oder beschädigt. |
+| M312 | Program Convert: Das aufgerufene Programm ist in der Steuerbox vorhanden, aber beschädigt. |
+| M313 | CAN-Übertragung: ID, DLC oder Kanal liegt außerhalb des Bereichs. |
+| M314 | Externe Achse: Es wurde eine falsche Nummer der Zusatzachse empfangen. |
+| M315 | Externe Achse: Für die Achskalibrierung sind Informationen von mindestens 4 Punkten erforderlich. |
+| M316 | Externe Achse: Die Achse mit der ausgewählten Nummer ist nicht eingestellt. Prüfen Sie die Seite Setup. |
+| M317 | Externe Achse: Während der Achskalibrierung müssen die Informationen für dieselbe Achse gespeichert werden. |
+| M318 | Externe Achse: Unter den gespeicherten Daten der Achskalibrierung befinden sich doppelte oder zu nah beieinander liegende Daten. |
+| M319 | Externe Achse: Der Achskalibrierung wurden Informationen hinzugefügt. |
+| M320 | Externe Achse: Die Kalibrierung der ausgewählten Achse ist abgeschlossen. |
+| M321 | Externe Achse: Die Kalibrierung der ausgewählten Achse ist fehlgeschlagen. Der Fehler überschreitet den zulässigen Bereich. |
+| M322 | Externe Achse: Eine andere Bewegung/ein anderes Programm wird ausgeführt. |
+| M323 | Externe Achse: Kalibrierung starten ... !!! |
+| M324 | Geschwindigkeit oder Beschleunigung der Roboterbewegung liegt außerhalb des nutzbaren Bereichs. |
+| M325 | Geschwindigkeit oder Beschleunigung der externen Achse liegt außerhalb des nutzbaren Bereichs. |
+| M326 | Der Zielwert der externen Achse liegt außerhalb des nutzbaren Bereichs. |
+| M327 | An diesem Punkt ist die mathematische Berechnung der Offset- oder Shift-Funktion nicht möglich. |
+| M328 | Das über das Eingangssignal zu ladende Programm ist nicht eingestellt. |
+| M329 | Ein Projekt (.wsl) mit diesem Namen ist nicht in der Steuerbox gespeichert. |
+| M330 | Das eingestellte Projekt enthält einen Syntaxfehler. |
+| M331 | Die aufgerufenen Dateiinformationen sind in der Steuerbox nicht vorhanden. |
+| M332 | Das Zeilenformat der aufgerufenen CSV-Datei wird nicht unterstützt. |
+| M333 | Die Position der aufgerufenen Zeile liegt außerhalb der Dateilänge. |
+| M334 | Die Position der aufgerufenen Spalte liegt außerhalb der Dateilänge. |
+| M335 | Vom angegebenen Index konnten keine Informationen abgerufen werden. |
+| M336 | An der aufgerufenen Stelle sind nicht numerische Informationen gespeichert. |
+| M337 | Der zuvor ausgeführte Nutrunner-Befehl wurde nicht beendet. |
+| M338 | Zeitüberschreitung bei der Prüfung des Endes des Nutrunner-Befehls. |
+| M339 | Der aufgerufene Thread ist kein Event-Thread. |
+| M340 | Der aufgerufene Thread hat keinen Inhalt. |
+| M341 | Es wurde ein Event-Thread aufgerufen, dessen Befehle noch nicht vollständig ausgeführt sind. |
+| M342 | Diese Funktion ist nur während der Programmausführung verfügbar. |
+| M343 | Diese Funktion ist bei TCP/IP-Verbindung der UI nicht verfügbar. |
+| M344 | Gelenkschutzfehler: BIG-Fehler 0 |
+| M345 | Gelenkschutzfehler: BIG-Fehler 1 |
+| M346 | Gelenkschutzfehler: BIG-Fehler 2 |
+| M347 | Gelenkschutzfehler: BIG-Fehler 3 |
+| M348 | Gelenkschutzfehler: BIG-Fehler 4 |
+| M349 | Gelenkschutzfehler: BIG-Fehler 5 |
+| M350 | Gelenkschutzfehler: Kommunikationseingangsfehler 0 |
+| M351 | Gelenkschutzfehler: Kommunikationseingangsfehler 1 |
+| M352 | Gelenkschutzfehler: Kommunikationseingangsfehler 2 |
+| M353 | Gelenkschutzfehler: Kommunikationseingangsfehler 3 |
+| M354 | Gelenkschutzfehler: Kommunikationseingangsfehler 4 |
+| M355 | Gelenkschutzfehler: Kommunikationseingangsfehler 5 |
+| M356 | Gelenkschutzfehler: JAM-Fehler des Motorrotors 0 |
+| M357 | Gelenkschutzfehler: JAM-Fehler des Motorrotors 1 |
+| M358 | Gelenkschutzfehler: JAM-Fehler des Motorrotors 2 |
+| M359 | Gelenkschutzfehler: JAM-Fehler des Motorrotors 3 |
+| M360 | Gelenkschutzfehler: JAM-Fehler des Motorrotors 4 |
+| M361 | Gelenkschutzfehler: JAM-Fehler des Motorrotors 5 |
+| M362 | Gelenkschutzfehler: Motorüberstromfehler 0 |
+| M363 | Gelenkschutzfehler: Motorüberstromfehler 1 |
+| M364 | Gelenkschutzfehler: Motorüberstromfehler 2 |
+| M365 | Gelenkschutzfehler: Motorüberstromfehler 3 |
+| M366 | Gelenkschutzfehler: Motorüberstromfehler 4 |
+| M367 | Gelenkschutzfehler: Motorüberstromfehler 5 |
+| M368 | Gelenkschutzfehler: Fehler der Motorpositionsgrenze 0 |
+| M369 | Gelenkschutzfehler: Fehler der Motorpositionsgrenze 1 |
+| M370 | Gelenkschutzfehler: Fehler der Motorpositionsgrenze 2 |
+| M371 | Gelenkschutzfehler: Fehler der Motorpositionsgrenze 3 |
+| M372 | Gelenkschutzfehler: Fehler der Motorpositionsgrenze 4 |
+| M373 | Gelenkschutzfehler: Fehler der Motorpositionsgrenze 5 |
+| M374 | Gelenkschutzfehler: Platinenmodusfehler 0 |
+| M375 | Gelenkschutzfehler: Platinenmodusfehler 1 |
+| M376 | Gelenkschutzfehler: Platinenmodusfehler 2 |
+| M377 | Gelenkschutzfehler: Platinenmodusfehler 3 |
+| M378 | Gelenkschutzfehler: Platinenmodusfehler 4 |
+| M379 | Gelenkschutzfehler: Platinenmodusfehler 5 |
+| M380 | Gelenkschutzfehler: Platinentemperaturfehler 0 |
+| M381 | Gelenkschutzfehler: Platinentemperaturfehler 1 |
+| M382 | Gelenkschutzfehler: Platinentemperaturfehler 2 |
+| M383 | Gelenkschutzfehler: Platinentemperaturfehler 3 |
+| M384 | Gelenkschutzfehler: Platinentemperaturfehler 4 |
+| M385 | Gelenkschutzfehler: Platinentemperaturfehler 5 |
+| M386 | Gelenkschutzfehler: Tracking-Abweichungsfehler 0 |
+| M387 | Gelenkschutzfehler: Tracking-Abweichungsfehler 1 |
+| M388 | Gelenkschutzfehler: Tracking-Abweichungsfehler 2 |
+| M389 | Gelenkschutzfehler: Tracking-Abweichungsfehler 3 |
+| M390 | Gelenkschutzfehler: Tracking-Abweichungsfehler 4 |
+| M391 | Gelenkschutzfehler: Tracking-Abweichungsfehler 5 |
+| M392 | Diese Funktion ist nur während des Schweißens verfügbar. |
+| M393 | Der Index liegt außerhalb des im Array verwendbaren Bereichs. |
+| M394 | Modbus-Client: Verbindung zum Server fehlgeschlagen. |
+| M395 | Senden der E-Mail fehlgeschlagen. |
+| M396 | Stromversorgung des Roboters abgeschaltet: Die Roboterbasis ist zu stark geneigt. |
+| M397 | Pattern: Die Anzahl der im Programm verwendbaren Pattern wurde überschritten. |
+| M398 | Pattern: Bei der Konfiguration eines Pattern müssen für jede Seite mindestens 2 eingegeben werden. |
+| M399 | Pattern: Die eingegebene Pattern-ID konnte nicht abgerufen werden. |

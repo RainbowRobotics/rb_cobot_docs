@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Códigos de mensajes generales (M)
+
+| M100 | Conveyor: hay un problema en la configuración de la dirección (eje). |
+| M101 | Conveyor: N/A |
+| M102 | Conveyor: N/A |
+| M103 | Conveyor: N/A |
+| M104 | Conveyor: N/A |
+| M105 | Conveyor: N/A |
+| M106 | Estado EMS: postura sin solución / - En este punto no es posible calcular la cinemática inversa. / - Puede estar demasiado cerca de una singularidad o zona muerta. / - La velocidad/aceleración configurada puede ser excesiva. / - Es necesario volver a generar el movimiento para evitar esta situación. |
+| M107 | Estado EMS: error numérico de cinemática inversa / - Error de cálculo de la cinemática inversa durante un movimiento cartesiano. / - Puede estar demasiado cerca de una singularidad o zona muerta. / - La velocidad/aceleración configurada puede ser excesiva. / - Es necesario volver a generar el movimiento para evitar esta situación. |
+| M108 | Estado EMS: brazo estirado / - El movimiento cartesiano ha alcanzado el límite del espacio de trabajo accesible. / - Puede estar demasiado cerca de una singularidad o zona muerta. / - Es necesario volver a generar el movimiento para evitar esta situación. |
+| M109 | Estado EMS: límite de ángulo de articulación superado / - El ángulo de la articulación supera sus límites. |
+| M110 | Estado EMS: N/A |
+| M111 | Estado EMS: N/A |
+| M112 | Estado EMS: N/A |
+| M113 | Estado EMS: N/A |
+| M114 | Estado EMS: N/A |
+| M115 | Rainbow FT: el sensor HWSFT no está conectado. |
+| M116 | Rainbow FT: puesta a cero del sensor HWSFT finalizada. |
+| M117 | Rainbow FT: se ha seleccionado HWSFT como sensor F/T externo. Reinicie todo el sistema. |
+| M118 | Rainbow FT: N/A |
+| M119 | Rainbow FT: N/A |
+| M120 | Rainbow FT: N/A |
+| M121 | Motion Record: grabación finalizada. Pulse el botón Save si desea guardarla. |
+| M122 | Motion Record: archivo guardado :) |
+| M123 | Motion Record: introduzca el nombre del archivo. |
+| M124 | Motion Record: se ha superado el tiempo máximo de grabación (100 s). |
+| M125 | Motion Record: inicio de la grabación. |
+| M126 | Motion Record: N/A |
+| M127 | Motion Record: N/A |
+| M128 | El TCP del robot ha llegado a esa posición. |
+| M129 | Los ángulos de las articulaciones del robot han llegado a esa posición. |
+| M130 | ¡¡Cadena demasiado larga!! |
+| M131 | ¡¡Cadena de monitorización demasiado larga!! |
+| M132 | ¡¡No hay ningún dispositivo de comunicación serie!! |
+| M133 | ¡¡Fallo al obtener los ángulos de inicio!! [NO FILE] |
+| M134 | ¡¡Fallo al obtener los ángulos de inicio!! [WRONG SIZE] |
+| M135 | ¡¡Fallo al obtener los ángulos de inicio!! [WRONG FORMAT] |
+| M136 | ¡¡Fallo al obtener los ángulos de inicio!! [CRASHED] |
+| M137 | ¡¡Fallo al obtener los ángulos de inicio!! [N/A] |
+| M138 | ¡¡Fallo al obtener los ángulos de inicio!! [N/A] |
+| M139 | ¡¡¡¡Se ha restablecido el punto cero fino de la articulación seleccionada!!!! Apague y vuelva a encender la alimentación para aplicar el nuevo ángulo. |
+| M140 | Fallo del punto cero fino: no se cumplen las condiciones. |
+| M141 | El número de parámetros de la función es incorrecto. |
+| M142 | Force Control: se ha superado el límite del valor de seguimiento. |
+| M143 | Force Control: se ha superado el límite de velocidad. |
+| M144 | Force Control: no se detecta el sensor. |
+| M145 | Force Control: selección de sensor incorrecta. |
+| M146 | Force Control: selección de sistema de coordenadas incorrecta. |
+| M147 | Force Control: este modo no puede ejecutarse en un punto singular. |
+| M148 | Force Control: N/A |
+| M149 | Force Control: N/A |
+| M150 | Este comando no puede utilizarse si están configuradas tanto la soldadora analógica como la digital. |
+| M151 | Guiado manual: no se puede ejecutar esta función. |
+| M152 | Arc: tiempo de espera agotado al comprobar la señal de entrada. |
+| M153 | Arc: el valor introducido supera el límite definido en Setup/Device. |
+| M154 | Arc: la soldadora analógica no está configurada en Setup/Device. |
+| M155 | Arc: parámetro de tiempo incorrecto. |
+| M156 | Arc: aparece un código de fallo de inicialización en el generador de tensión (DAC) de la caja de control. |
+| M157 | No se puede asignar el mismo número de puerto al avance y al retroceso del hilo. |
+| M158 | No está configurado el puerto de señal del comando de control del hilo seleccionado. |
+| M159 | Robotous FT: se ha seleccionado RFT806A como sensor F/T externo. Reinicie todo el sistema. |
+| M160 | Compruebe que el sensor F/T seleccionado esté conectado. |
+| M161 | AutoTCP: cálculo finalizado. ¡Compruebe los valores calculados! |
+| M162 | AutoTCP: ¡fallo al calcular el TCP! Compruebe lo siguiente: ninguna de las 4 posturas configuradas debe repetirse y ninguna debe estar cerca de una singularidad o zona muerta. |
+| M163 | Fallo al cambiar la información del TCP: se han llamado varios cambios de TCP al mismo tiempo. Compruebe la estructura del programa. |
+| M164 | Fallo al cambiar la información del TCP: se ha llamado un cambio de TCP durante el movimiento. Compruebe la estructura del programa. |
+| M165 | Fallo al cambiar la información del TCP: no hay datos coincidentes en Tool-List. |
+| M166 | Fallo al cambiar la información del TCP: se ha introducido una carga útil (masa) excesiva. |
+| M167 | Fallo al cambiar la información del TCP: algún parámetro introducido está fuera de rango. |
+| M168 | Bit Combination: se ha introducido un número de puerto no disponible. |
+| M169 | Bit Combination: el número del puerto final no debe ser menor que el del puerto inicial. |
+| M170 | Bit Combination: el valor de destino debe ser un número positivo (o cero). |
+| M171 | Bit Combination: el valor supera el rango posible para la combinación de puertos. |
+| M172 | Bit Combination: uno o más puertos del rango ya están configurados con funciones especiales. |
+| M173 | Signal Toggle: se ha introducido un comando incorrecto. |
+| M174 | Signal Toggle: uno o más de los puertos seleccionados ya están configurados con funciones especiales. |
+| M175 | Unit Pulse: se ha introducido un número de puerto no disponible. |
+| M176 | Unit Pulse: uno o más de los puertos seleccionados ya están configurados con funciones especiales. |
+| M177 | Unit Pulse: se ha introducido un comando incorrecto. |
+| M178 | Unit Pulse: el parámetro de tiempo debe estar en el rango de 0~2 segundos. |
+| M179 | La longitud del nombre/cadena supera el rango admitido o es demasiado corta. |
+| M180 | El nombre/cadena contiene caracteres especiales o espacios no permitidos. |
+| M181 | Este ajuste no puede cambiarse mientras el programa/robot está en funcionamiento. |
+| M182 | Error de comunicación: la comunicación interna del robot o el controlador del motor pueden estar dañados. |
+| M183 | Error de comunicación: compruebe la conexión de la placa de ampliación de E/S. |
+| M184 | No se puede obtener la información del archivo de proyecto cargado. |
+| M185 | Se ha detenido la reproducción del programa. / - El programa cargado actualmente en la caja de control es demasiado corto. / - Compruebe que el programa deseado esté cargado correctamente en la caja de control. |
+| M186 | ¡Fallo al cambiar entre los modos Real y Simulation! / - No se puede cambiar el modo de funcionamiento. Compruebe el estado de funcionamiento del sistema. / - 'Real Mode' solo está disponible cuando el brazo robótico está activado. |
+| M187 | No se ha podido cargar el programa mediante la entrada digital. Ahora no es posible la carga (robot en movimiento, programa en ejecución, etc.). |
+| M188 | El programa se ha cargado en la caja de control mediante la entrada digital. Es posible que no coincida con el programa cargado en la UI de la tablet. |
+| M189 | ¡No se cumple la restricción de tiempo del movimiento! El movimiento deseado no puede realizarse en el tiempo configurado. Aumente el tiempo o la velocidad/aceleración. |
+| M190 | Esta función es una versión beta. Actualmente no está disponible. |
+| M191 | ¡¡¡Se ha restablecido el valor MU-offset de la articulación seleccionada!!! Es necesario reiniciar todo el sistema para activar el brazo robótico. |
+| M192 | Touch Sensing: la velocidad de búsqueda configurada es demasiado alta. |
+| M193 | Touch Sensing: la aceleración de búsqueda configurada es demasiado baja. |
+| M194 | Touch Sensing: la distancia de búsqueda configurada es demasiado corta o larga. |
+| M195 | Touch Sensing: algunos de los puntos configurados están demasiado próximos. |
+| M196 | Touch Sensing: compruebe la configuración del punto exterior/perpendicular. |
+| M197 | Touch Sensing: hay otro movimiento o programa en ejecución. |
+| M198 | Touch Sensing: la búsqueda debe comenzar en la posición de inicio de búsqueda. |
+| M199 | Touch Sensing: se ha detectado la señal del sensor. Obtenga la información de la postura actual con 'Get'. |

@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Códigos de mensajes generales (M)
+
+| M300 | ROS: se ha llamado al movimiento con un tamaño de trayectoria recibida igual a 0. |
+| M301 | ROS: el tamaño de la trayectoria recibida no coincide con el especificado en el comando de movimiento. |
+| M302 | ROS: el parámetro de tiempo debe recibirse siempre como un número positivo. |
+| M303 | ROS: el parámetro de tiempo debe aumentar en orden ascendente. |
+| M304 | ROS: el punto inicial de la trayectoria debe coincidir con la última posición del robot. |
+| M305 | Program Convert: ya se está realizando la misma operación. |
+| M306 | Program Convert: se ha introducido un número de opción incorrecto. |
+| M307 | Program Convert: esta función no puede llamarse mientras el robot está en movimiento. |
+| M308 | Program Convert: tiempo de espera agotado al confirmar la finalización del programa existente. |
+| M309 | Program Convert: tiempo de espera agotado al cargar un programa nuevo. |
+| M310 | Program Convert: ya se está ejecutando otra función LOAD. |
+| M311 | Program Convert: el programa llamado no existe en la caja de control o está dañado. |
+| M312 | Program Convert: el programa llamado existe en la caja de control, pero está dañado. |
+| M313 | Transmisión CAN: el ID, el DLC o el canal está fuera de rango. |
+| M314 | External Axis: se ha recibido un número de eje auxiliar incorrecto. |
+| M315 | External Axis: se necesita la información de al menos 4 puntos para calibrar el eje. |
+| M316 | External Axis: el eje del número seleccionado no está configurado. Compruebe la página Setup. |
+| M317 | External Axis: durante la calibración del eje, la información debe guardarse para el mismo eje. |
+| M318 | External Axis: entre los datos guardados para la calibración del eje hay datos duplicados o demasiado próximos. |
+| M319 | External Axis: se ha añadido información a la calibración del eje. |
+| M320 | External Axis: ha finalizado la calibración del eje seleccionado. |
+| M321 | External Axis: ha fallado la calibración del eje seleccionado. El error supera el rango permitido. |
+| M322 | External Axis: hay otro movimiento/programa en ejecución. |
+| M323 | External Axis: inicio de la calibración... |
+| M324 | La velocidad o aceleración del movimiento del robot está fuera del rango utilizable. |
+| M325 | La velocidad o aceleración del eje externo está fuera del rango utilizable. |
+| M326 | El valor de destino del eje externo está fuera del rango utilizable. |
+| M327 | En este punto no es posible realizar el cálculo matemático de la función offset o shift. |
+| M328 | No está configurado el programa que debe cargarse mediante la señal de entrada. |
+| M329 | El nombre de este proyecto (.wsl) no está guardado en la caja de control. |
+| M330 | El proyecto configurado contiene un error de sintaxis. |
+| M331 | La información del archivo llamado no existe en la caja de control. |
+| M332 | El formato de la fila del archivo CSV llamado no es compatible. |
+| M333 | La posición de la fila llamada está fuera de la longitud del archivo. |
+| M334 | La posición de la columna llamada está fuera de la longitud del archivo. |
+| M335 | No se ha podido obtener la información del índice de referencia. |
+| M336 | En la posición llamada hay información no numérica. |
+| M337 | El comando de atornillado (nutrunner) ejecutado anteriormente no ha finalizado. |
+| M338 | Tiempo de espera agotado al comprobar la finalización de la instrucción de atornillado (nutrunner). |
+| M339 | El Thread llamado no es un Event Thread. |
+| M340 | El Thread llamado está vacío. |
+| M341 | Se ha llamado a un Event Thread que todavía no ha terminado de ejecutar el comando. |
+| M342 | Esta función solo está disponible durante la reproducción del programa. |
+| M343 | Esta función no está disponible en el modo de conexión de la UI por TCP/IP. |
+| M344 | Error de protección de la articulación: error Big 0 |
+| M345 | Error de protección de la articulación: error Big 1 |
+| M346 | Error de protección de la articulación: error Big 2 |
+| M347 | Error de protección de la articulación: error Big 3 |
+| M348 | Error de protección de la articulación: error Big 4 |
+| M349 | Error de protección de la articulación: error Big 5 |
+| M350 | Error de protección de la articulación: error de entrada de comunicación 0 |
+| M351 | Error de protección de la articulación: error de entrada de comunicación 1 |
+| M352 | Error de protección de la articulación: error de entrada de comunicación 2 |
+| M353 | Error de protección de la articulación: error de entrada de comunicación 3 |
+| M354 | Error de protección de la articulación: error de entrada de comunicación 4 |
+| M355 | Error de protección de la articulación: error de entrada de comunicación 5 |
+| M356 | Error de protección de la articulación: error JAM del rotor del motor 0 |
+| M357 | Error de protección de la articulación: error JAM del rotor del motor 1 |
+| M358 | Error de protección de la articulación: error JAM del rotor del motor 2 |
+| M359 | Error de protección de la articulación: error JAM del rotor del motor 3 |
+| M360 | Error de protección de la articulación: error JAM del rotor del motor 4 |
+| M361 | Error de protección de la articulación: error JAM del rotor del motor 5 |
+| M362 | Error de protección de la articulación: error de sobrecorriente del motor 0 |
+| M363 | Error de protección de la articulación: error de sobrecorriente del motor 1 |
+| M364 | Error de protección de la articulación: error de sobrecorriente del motor 2 |
+| M365 | Error de protección de la articulación: error de sobrecorriente del motor 3 |
+| M366 | Error de protección de la articulación: error de sobrecorriente del motor 4 |
+| M367 | Error de protección de la articulación: error de sobrecorriente del motor 5 |
+| M368 | Error de protección de la articulación: error de límite de posición del motor 0 |
+| M369 | Error de protección de la articulación: error de límite de posición del motor 1 |
+| M370 | Error de protección de la articulación: error de límite de posición del motor 2 |
+| M371 | Error de protección de la articulación: error de límite de posición del motor 3 |
+| M372 | Error de protección de la articulación: error de límite de posición del motor 4 |
+| M373 | Error de protección de la articulación: error de límite de posición del motor 5 |
+| M374 | Error de protección de la articulación: error de modo de la placa 0 |
+| M375 | Error de protección de la articulación: error de modo de la placa 1 |
+| M376 | Error de protección de la articulación: error de modo de la placa 2 |
+| M377 | Error de protección de la articulación: error de modo de la placa 3 |
+| M378 | Error de protección de la articulación: error de modo de la placa 4 |
+| M379 | Error de protección de la articulación: error de modo de la placa 5 |
+| M380 | Error de protección de la articulación: error de temperatura de la placa 0 |
+| M381 | Error de protección de la articulación: error de temperatura de la placa 1 |
+| M382 | Error de protección de la articulación: error de temperatura de la placa 2 |
+| M383 | Error de protección de la articulación: error de temperatura de la placa 3 |
+| M384 | Error de protección de la articulación: error de temperatura de la placa 4 |
+| M385 | Error de protección de la articulación: error de temperatura de la placa 5 |
+| M386 | Error de protección de la articulación: error de seguimiento (Tracking match) 0 |
+| M387 | Error de protección de la articulación: error de seguimiento (Tracking match) 1 |
+| M388 | Error de protección de la articulación: error de seguimiento (Tracking match) 2 |
+| M389 | Error de protección de la articulación: error de seguimiento (Tracking match) 3 |
+| M390 | Error de protección de la articulación: error de seguimiento (Tracking match) 4 |
+| M391 | Error de protección de la articulación: error de seguimiento (Tracking match) 5 |
+| M392 | Esta función solo está disponible durante la soldadura. |
+| M393 | El índice de referencia de la matriz está fuera de rango. |
+| M394 | Modbus Client: no se ha podido conectar con el servidor. |
+| M395 | No se ha podido enviar el correo. |
+| M396 | Alimentación del robot desconectada: la base del robot está excesivamente inclinada. |
+| M397 | Pattern: se supera el número de patrones disponibles en el programa. |
+| M398 | Pattern: al configurar un patrón, debe introducirse al menos 2 en cada lado. |
+| M399 | Pattern: no se ha podido obtener el ID de patrón introducido. |

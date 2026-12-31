@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Allgemeine Meldungen (M)
+
+| M500 | Der eingestellte Geschwindigkeitswert ist zu klein. |
+| M501 | Der eingestellte Beschleunigungswert ist zu klein. |
+| M502 | Um das Programm ab der Mitte auszuführen, müssen Sie eine Zeile im Bereich des Hauptprogramms auswählen. |
+| M503 | Bei einer Rechenoperation ist eine Division durch null aufgetreten, das Programm wird gestoppt. |
+| M504 | Im System gespeicherte Informationen sind nicht vorhanden. |
+| M505 | Duplex-Pins können nur auf ungeraden Pin-Nummern konfiguriert werden. Die Funktion arbeitet zusammen mit dem Pin der vorhergehenden Nummer. |
+| M506 | Ein als IO-Sonderfunktion definierter Port kann nicht dem Software-PLC-Port zugewiesen werden. |
+| M507 | Für Software-PLC-Funktionen verwendete Ports können nicht als IO-Sonderfunktion festgelegt werden. |
+| M508 | Die IO-Sonderfunktion wurde gespeichert. Verwendet die Software PLC denselben E/A-Port, können unbeabsichtigte Situationen auftreten. |
+| M509 | Die Einstellungen der Software PLC wurden gespeichert. Wird derselbe E/A-Port in den IO-Sonderfunktionen verwendet, können unbeabsichtigte Situationen auftreten. |
+| M510 | MUL-Fehler. Der Winkel von Gelenk 0 hat sich im stromlosen Zustand um mehr als 90 Grad gegenüber dem zuletzt verwendeten Wert verändert. Lösen Sie die Bremse von Hand und bringen Sie das Gelenk in die ursprüngliche Position zurück. |
+| M511 | MUL-Fehler. Der Winkel von Gelenk 1 hat sich im stromlosen Zustand um mehr als 90 Grad gegenüber dem zuletzt verwendeten Wert verändert. Lösen Sie die Bremse von Hand und bringen Sie das Gelenk in die ursprüngliche Position zurück. |
+| M512 | MUL-Fehler. Der Winkel von Gelenk 2 hat sich im stromlosen Zustand um mehr als 90 Grad gegenüber dem zuletzt verwendeten Wert verändert. Lösen Sie die Bremse von Hand und bringen Sie das Gelenk in die ursprüngliche Position zurück. |
+| M513 | MUL-Fehler. Der Winkel von Gelenk 3 hat sich im stromlosen Zustand um mehr als 90 Grad gegenüber dem zuletzt verwendeten Wert verändert. Lösen Sie die Bremse von Hand und bringen Sie das Gelenk in die ursprüngliche Position zurück. |
+| M514 | MUL-Fehler. Der Winkel von Gelenk 4 hat sich im stromlosen Zustand um mehr als 90 Grad gegenüber dem zuletzt verwendeten Wert verändert. Lösen Sie die Bremse von Hand und bringen Sie das Gelenk in die ursprüngliche Position zurück. |
+| M515 | MUL-Fehler. Der Winkel von Gelenk 5 hat sich im stromlosen Zustand um mehr als 90 Grad gegenüber dem zuletzt verwendeten Wert verändert. Lösen Sie die Bremse von Hand und bringen Sie das Gelenk in die ursprüngliche Position zurück. |
+| M516 | Die Einstellungen wurden geändert. Starten Sie die Steuerbox neu. |
+| M517 | AIDIN FT: AIDIN AFT ist als externer F/T-Sensor ausgewählt. Starten Sie alle Systeme neu. |
+| M518 | Der Dateiübertragungstreiber für die Verbindung über TCP IP ist in der Steuerbox nicht installiert. |
+| M519 | Die maximale Anzahl der von der Funktion Modbus Client Polling unterstützten Variablen wurde überschritten. |
+| M520 | Der Bereich des Sicherheitspolygons wurde verletzt. Die Bewegungen des Roboterarms sind eingeschränkt. |
+| M521 | Das Sicherheitspolygon kann nicht eingestellt werden. Es sind mindestens 3 Punkte erforderlich. Die Seiten des Polygons dürfen sich nicht überschneiden. |
+| M522 | Es liegt ein Problem mit dem verbleibenden RAM des PCs in der Steuerbox vor. Prüfen Sie Ihr System. |
+| M523 | Die Temperatur der HDD in der Steuerbox ist hoch. Vergewissern Sie sich, dass die Hauptbelüftung einwandfrei arbeitet. |
+| M524 | An Gelenk 0 des Roboterarms besteht der Schutzfehler FLT weiterhin. Beim Betrieb des Roboterarms können Probleme auftreten. |
+| M525 | An Gelenk 1 des Roboterarms besteht der Schutzfehler FLT weiterhin. Beim Betrieb des Roboterarms können Probleme auftreten. |
+| M526 | An Gelenk 2 des Roboterarms besteht der Schutzfehler FLT weiterhin. Beim Betrieb des Roboterarms können Probleme auftreten. |
+| M527 | An Gelenk 3 des Roboterarms besteht der Schutzfehler FLT weiterhin. Beim Betrieb des Roboterarms können Probleme auftreten. |
+| M528 | An Gelenk 4 des Roboterarms besteht der Schutzfehler FLT weiterhin. Beim Betrieb des Roboterarms können Probleme auftreten. |
+| M529 | An Gelenk 5 des Roboterarms besteht der Schutzfehler FLT weiterhin. Beim Betrieb des Roboterarms können Probleme auftreten. |
+| M530 | Fitting: Es müssen mindestens 3 Punkte eingegeben werden. |
+| M531 | Fitting: Die Anzahl der Referenzpunkte und der Datenpunkte ist unterschiedlich. |
+| M532 | Fitting: Diese Funktion kann nicht ausgeführt werden. |
+| M533 | Fitting: Bei der numerischen Berechnung ist ein Problem aufgetreten. |
+| M534 | Fitting: Das Berechnungsergebnis überschreitet den zulässigen Fehlerbereich. |
+| M535 | Fitting: Einige Punkte liegen zu nah beieinander. |
+| M536 | Fitting: Die für die Berechnung verwendeten Punkte liegen auf einer Geraden. |
+| M537 | Fitting: Berechnung fehlgeschlagen. |
+| M538 | Fitting: Diese Funktion kann während des Betriebs nicht ausgeführt werden. |
+| M539 | Fitting: Der Abstandsunterschied zwischen Referenzpunkten und Datenpunkten überschreitet den Grenzwert. |
+| M540 | Kommunikationsfehler: Die Kommunikation von Gelenk 0 des Roboterarms ist instabil. Die L2C-Kommunikationsleitung ist instabil. |
+| M541 | Kommunikationsfehler: Die Kommunikation von Gelenk 1 des Roboterarms ist instabil. Die L2C-Kommunikationsleitung ist instabil. |
+| M542 | Kommunikationsfehler: Die Kommunikation von Gelenk 2 des Roboterarms ist instabil. Die L2C-Kommunikationsleitung ist instabil. |
+| M543 | Kommunikationsfehler: Die Kommunikation von Gelenk 3 des Roboterarms ist instabil. Die L2C-Kommunikationsleitung ist instabil. |
+| M544 | Kommunikationsfehler: Die Kommunikation von Gelenk 4 des Roboterarms ist instabil. Die L2C-Kommunikationsleitung ist instabil. |
+| M545 | Kommunikationsfehler: Die Kommunikation von Gelenk 5 des Roboterarms ist instabil. Die L2C-Kommunikationsleitung ist instabil. |
+| M546 | Kommunikationsfehler: Die Kommunikation des Werkzeugflansches des Roboterarms ist instabil. Die L2C-Kommunikationsleitung ist instabil. |
+| M547 | Die Statusdaten der E/A-Platine konnten wegen instabiler L2C-Kommunikationsleitung nicht empfangen werden. |
+| M548 | Zeitüberschreitung bei der Initialisierung des Greifers. Vom Greifer wurden keine normalen Daten empfangen. |
+| M549 | Gelenkschutzfehler: Temperaturfehler des Motorstators an Gelenk 0 |
+| M550 | Gelenkschutzfehler: Temperaturfehler des Motorstators an Gelenk 1 |
+| M551 | Gelenkschutzfehler: Temperaturfehler des Motorstators an Gelenk 2 |
+| M552 | Gelenkschutzfehler: Temperaturfehler des Motorstators an Gelenk 3 |
+| M553 | Gelenkschutzfehler: Temperaturfehler des Motorstators an Gelenk 4 |
+| M554 | Gelenkschutzfehler: Temperaturfehler des Motorstators an Gelenk 5 |
+| M555 | Gelenkschutzfehler: Bias-Fehler der Strommessung an Gelenk 0 |
+| M556 | Gelenkschutzfehler: Bias-Fehler der Strommessung an Gelenk 1 |
+| M557 | Gelenkschutzfehler: Bias-Fehler der Strommessung an Gelenk 2 |
+| M558 | Gelenkschutzfehler: Bias-Fehler der Strommessung an Gelenk 3 |
+| M559 | Gelenkschutzfehler: Bias-Fehler der Strommessung an Gelenk 4 |
+| M560 | Gelenkschutzfehler: Bias-Fehler der Strommessung an Gelenk 5 |
+| M561 | Ein neuer Bewegungsbefehl wurde empfangen, bevor die vorherige Bewegung abgeschlossen war. |
+| M562 | Ein Gelenkwinkel der Zielpose überschreitet den festgelegten Bereich. |
+| M563 | Die XYZ-Position des Zielpunkts liegt außerhalb des festgelegten Bereichs. |
+| M564 | Um diese Funktion zu verwenden, muss der hochauflösende ADC-Modus eingestellt sein. |
+| M565 | Nicht definierte Modellcodenummer. Prüfen Sie die Nummer oder aktualisieren Sie die Software der Steuerbox auf den neuesten Stand. |
+| M566 | Das Geschwindigkeitsprofil der Bewegung konnte nicht erstellt werden. Verringern Sie die Zielgeschwindigkeit oder erhöhen Sie die Zielbeschleunigung. |
+| M567 | Die prognostizierte Temperatur des Stromversorgungssystems der Steuerbox liegt außerhalb des Grenzwerts. |
+| M568 | Die eingegebenen Servo-J-Parameter liegen außerhalb des verfügbaren Bereichs. |
+| M569 | Die eingegebenen Servo-L-Parameter liegen außerhalb des verfügbaren Bereichs. |
+| M570 | Die eingegebenen Servo-T-Parameter liegen außerhalb des verfügbaren Bereichs. |
+| M571 | Bewegungseinstellung bei Kollisionserkennung: Modus zum Freigeben des Gelenkdrehmoments für 0.8 Sekunden |
+| M572 | Bewegungseinstellung bei Kollisionserkennung: Modus zum Freigeben des Gelenkdrehmoments für 1.6 Sekunden |
+| M573 | Die Einstellungen der Mittelachse der Kreisbewegung sind falsch. |
+| M574 | Die für die Kreisbewegung eingestellten Punkte liegen zu nah beieinander. Es kann keine Kreisbahn erstellt werden. |
+| M575 | Beim Erstellen der Bahn treten numerische Probleme auf. |
+| M576 | Da bestimmte Punkte auf einer Geraden liegen, kann die gewünschte Bahn nicht erstellt werden. |
+| M577 | Für die Ausführung der Bewegung müssen mindestens zwei Punkte eingestellt sein. |
+| M578 | Die eingestellte Modbus-ID liegt außerhalb des verfügbaren Bereichs. |
+| M579 | Die eingegebene Socket-Nummer liegt außerhalb des verfügbaren Handler-Bereichs. |
+| M580 | Die Datentabelle wurde gesendet. |
+| M581 | Die Datentabelle wurde gespeichert. |
+| M582 | Die Seriennummer wurde gespeichert. |
+| M583 | Speichern der Seriennummer fehlgeschlagen. |
+| M584 | Ein Befehl zur ID-Einstellung wurde gesendet. Starten Sie das gesamte System neu. |
+| M585 | Die ausgewählten Treiber wurden übertragen. Fahren Sie mit der Installation fort. |
+| M586 | Die Installation des ausgewählten Treibers ist abgeschlossen. Starten Sie das gesamte System neu. |
+| M587 | Externe Achse: Bei der Kalibrierberechnung ist ein mathematisches Problem aufgetreten. Prüfen Sie die eingegebenen Poseninformationen. |
+| M588 | Die eingegebene IP-Adresse liegt nicht im verfügbaren Bereich. |
+| M589 | Diese Funktion ist nur im Realmodus (Real Robot) verfügbar. |
+| M590 | Die Zeitzone der Steuerbox wurde eingestellt. |
+| M591 | Bei der Einstellung der Zeitzone der Steuerbox wurde ein ungeeigneter Wert eingegeben. |
+| M592 | Der Befehl wurde ausgeführt. Die Steuerbox wird innerhalb weniger Sekunden automatisch neu gestartet. |
+| M593 | Beim Schreiben über Modbus ASCII ist eine Zeitüberschreitung aufgetreten. |
+| M594 | Beim Schreiben über Modbus ASCII wurde kein normales ACK-Signal empfangen. |
+| M595 | Beim Schreiben über Modbus ASCII ist ein Busfehler aufgetreten. |
+| M596 | Beim Lesen über Modbus ASCII ist eine Zeitüberschreitung aufgetreten. |
+| M597 | Beim Lesen über Modbus ASCII wurde kein normales ACK-Signal empfangen. |
+| M598 | Beim Lesen über Modbus ASCII ist ein Busfehler aufgetreten. |
+| M599 | Beim Lesen über Modbus ASCII ist ein Formatfehler aufgetreten. |

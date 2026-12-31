@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 General Message Code (M)
+
+| M200 | Touch Sensing: Sensor signal is not detected during the searching process. |
+| M201 | Touch Sensing: To use this function, the 'Touch-sensing configuration' has to be prioritized. |
+| M202 | Touch Sensing: To use this function, the 'Touch-sensing configuration & Search' have to be prioritized. |
+| M203 | Touch Sensing: Object movement is detected larger than the specified range. |
+| M204 | Direct-Teaching Mode: This function is only available at Real-Robot mode. |
+| M205 | Direct-Teaching Mode: This function is for the program execution section. It is not available in the current state. |
+| M206 | Direct-Teaching Mode: Currently, Direct teaching mode is not available. (Robot arm is not activated or executing another command) |
+| M207 | Direct-Teaching Mode: This function (resume or halt) cannot be performed before exiting the Direct-Teaching mode. |
+| M208 | Functions that cannot be used in the Thread (Parallel-Program) section are called. |
+| M209 | G code: Selected user coordinate system number is out of range. |
+| M210 | G code: Entered speed value exceeds the maximum. |
+| M211 | G code: Selected initial plane type is out of range. |
+| M212 | G code: Selected file-format is not supporting. |
+| M213 | G code: Cannot run this function in non-program execution state. |
+| M214 | G code: Other motion or command is executing. |
+| M215 | G code: Entered code file does not exist. |
+| M216 | G code: Number of lines (blocks) is less than or equal to zero. |
+| M217 | G code: Entered offset values are out of ranges. |
+| M218 | G code: It contains a G code format that is not supported. |
+| M219 | G code: There is an instruction part (Chunk) that is not supported. |
+| M220 | G code: There is a problem performing the robot motion. It may contain unsupported grammar. |
+| M221 | G code: Dummy |
+| M222 | Safety Parameter: Save Done...!!! Please double check these parameters!! |
+| M223 | Safety Parameter: Save Fail ...!! Cross-checking process with SF board is fail ...!!! |
+| M224 | Safety Parameter: Save Fail ...!! Some input parameter is over its bound. |
+| M225 | Safety Parameter: Saved parameters are updated in UI. |
+| M226 | Digital Welding: Welding Machine is not selected. Select the welder in Setup menu. |
+| M227 | Digital Welding: Welder information in Setup and Command is not matching. |
+| M228 | Digital Welding: Sync between welder and robot control box is not done. |
+| M229 | Digital Welding: Arc generation signal time-out !!! |
+| M230 | Digital Welding: Power ready signal was not come. |
+| M231 | Digital Welding: Machine ready signal was not come. |
+| M232 | Digital Welding: Error signal is coming from the welder. |
+| M233 | Digital Welding: Cannot check the welder's touch sensing mode. |
+| M234 | Other motion or program command is still executing...!! Cannot run this function. |
+| M235 | No-arc option cannot be changed during program flow or during robot operation. It can be changed in stop or pause state. |
+| M236 | Safety Wall: Wall number is over its bound. |
+| M237 | Safety Wall: Option parameter is over its bound. |
+| M238 | Safety Wall: Set Normal vector size is too small.... cannot make plane. |
+| M239 | Safety Wall: Set Points are too close... cannot make plane. |
+| M240 | Safety Wall: Configuration is done! |
+| M241 | Extended Axis: Configuration information of the selected motor is not set. |
+| M242 | Extended Axis: Data of the selected motor is not receiving. |
+| M243 | Extended Axis: A new motion command is input to the motor that is still running. |
+| M244 | Extended Axis: Velocity or acceleration value is too small. |
+| M245 | Extended Axis: Velocity or acceleration value exceeds the maximum. |
+| M246 | Extended Axis: Target position value exceeds the maximum. |
+| M247 | Extended Axis: Configuration is saved. |
+| M248 | Music Interface: Input media-file is not loaded in the system. |
+| M249 | Music Interface: Wrong file format is selected. |
+| M250 | Music Interface: Wrong setting parameters. |
+| M251 | Music Interface: Wrong volume setting parameter. |
+| M252 | Today is a public holiday. Have a nice day. |
+| M253 | Check whether the Safety switches are open or closed. |
+| M254 | Check whether the Safety EMS 1 switch is open or closed. |
+| M255 | Check whether the Safety EMS 2 switch is open or closed. |
+| M256 | Check whether the Safety PRS switch is open or closed. |
+| M257 | Check whether the Safety HSS switch is open or closed. |
+| M258 | Check whether the Safety SSS switch is open or closed. |
+| M259 | Already using the emergency direct teach mode function. |
+| M260 | Robot arm activation process is being carried out by another process. |
+| M261 | There is a history of the joint angle initialization process. A full system reboot is required. |
+| M262 | Unidentified ID is detected during joint communication check process. Type 6 |
+| M263 | Unidentified ID is detected during joint communication check process. Type 7 |
+| M264 | During joint communication check process joint 0 is not recognized normally. |
+| M265 | During joint communication check process joint 1 is not recognized normally. |
+| M266 | During joint communication check process joint 2 is not recognized normally. |
+| M267 | During joint communication check process joint 3 is not recognized normally. |
+| M268 | During joint communication check process joint 4 is not recognized normally. |
+| M269 | During joint communication check process joint 5 is not recognized normally. |
+| M270 | Joint communication check process failed. |
+| M271 | Tool flange communication check process failed. |
+| M272 | Joint No.0 requests the user's angle confirmation and initialization. [PVL] |
+| M273 | Joint No.1 requests the user's angle confirmation and initialization. [PVL] |
+| M274 | Joint No.2 requests the user's angle confirmation and initialization. [PVL] |
+| M275 | Joint No.3 requests the user's angle confirmation and initialization. [PVL] |
+| M276 | Joint No.4 requests the user's angle confirmation and initialization. [PVL] |
+| M277 | Joint No.5 requests the user's angle confirmation and initialization. [PVL] |
+| M278 | Joint encoder requests the user's angle confirmation and initialization. [PVL] |
+| M279 | An unstable signal is received from the joint encoder. [NONI] |
+| M280 | The angle of joint 0 is out of the maximum + range. You must manually release the brake to turn the joint in the - direction. |
+| M281 | The angle of joint 1 is out of the maximum + range. You must manually release the brake to turn the joint in the - direction. |
+| M282 | The angle of joint 2 is out of the maximum + range. You must manually release the brake to turn the joint in the - direction. |
+| M283 | The angle of joint 3 is out of the maximum + range. You must manually release the brake to turn the joint in the - direction. |
+| M284 | The angle of joint 4 is out of the maximum + range. You must manually release the brake to turn the joint in the - direction. |
+| M285 | The angle of joint 5 is out of the maximum + range. You must manually release the brake to turn the joint in the - direction. |
+| M286 | The angle of joint 0 is out of the maximum - range. You must manually release the brake to turn the joint in the + direction. |
+| M287 | The angle of joint 1 is out of the maximum - range. You must manually release the brake to turn the joint in the + direction. |
+| M288 | The angle of joint 2 is out of the maximum - range. You must manually release the brake to turn the joint in the + direction. |
+| M289 | The angle of joint 3 is out of the maximum - range. You must manually release the brake to turn the joint in the + direction. |
+| M290 | The angle of joint 4 is out of the maximum - range. You must manually release the brake to turn the joint in the + direction. |
+| M291 | The angle of joint 5 is out of the maximum - range. You must manually release the brake to turn the joint in the + direction. |
+| M292 | Joint angle is outside the maximum range of use. You must manually release the brakes to turn the joint into range. |
+| M293 | There is a problem with the joint encoder angle or installation angle setting or sensor. Angle synchronization error. |
+| M294 | There is a problem in the process of receiving the calibration correction value of the robot arm. |
+| M295 | Do not press and hold the direct teach button during the robotic arm preparation process. |
+| M296 | Failed to change the mode of the joint motor controller. |
+| M297 | Ready for emergency direct teaching use. Emergency operation of the robot arm is possible by pressing the direct teaching button. Be sure to turn off the power after use. |
+| M298 | AutoTCP: Fail to calculate TCP! Check follows: You shouldn't have the same posture out of the 8 setup postures. Of the eight setting postures, there should be no postures near the singularity/dead zone. |
+| M299 | The history of overcurrent or undervoltage remains in the control box SMPS power supply. A control box reboot is required. If the problem persists, contact the manufacturer. |

@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 General Message Code (M)
+
+| M500 | The set speed value is too small. |
+| M501 | The set acceleration value is too small. |
+| M502 | To run the program from the middle, you must select a line within the main program area. |
+| M503 | A divide by zero exists during an arithmetic operation, stopping program operation. |
+| M504 | Information stored in the system does not exist. |
+| M505 | Duplex pins can only be configured on odd-numbered pins. This function works with the pin of the previous number. |
+| M506 | The port defined in the IO special function cannot be assigned to the software PLC port. |
+| M507 | Ports used for Software PLC functions cannot be designated as IO special functions. |
+| M508 | The IO special function has been saved. If the software PLC uses the same I/O port, be aware that unintended situations may occur. |
+| M509 | Software PLC settings have been saved. If the same I/O port is used in the IO special function settings, be careful as unintended situations may occur. |
+| M510 | MUL Error. The angle of joint 0 has moved more than 90 degrees from the last used value in the no-power state. Release the brake with your hand and return the joint to its original position. |
+| M511 | MUL Error. The angle of joint 1 has moved more than 90 degrees from the last used value in the no-power state. Release the brake with your hand and return the joint to its original position. |
+| M512 | MUL Error. The angle of joint 2 has moved more than 90 degrees from the last used value in the no-power state. Release the brake with your hand and return the joint to its original position. |
+| M513 | MUL Error. The angle of joint 3 has moved more than 90 degrees from the last used value in the no-power state. Release the brake with your hand and return the joint to its original position. |
+| M514 | MUL Error. The angle of joint 4 has moved more than 90 degrees from the last used value in the no-power state. Release the brake with your hand and return the joint to its original position. |
+| M515 | MUL Error. The angle of joint 5 has moved more than 90 degrees from the last used value in the no-power state. Release the brake with your hand and return the joint to its original position. |
+| M516 | Settings have been changed. Reboot the control box. |
+| M517 | AIDIN FT : AIDIN AFT is selected for the external F/T sensor. Re-boot all systems. |
+| M518 | The file transfer driver for the TCP IP connection method is not installed in the control box. |
+| M519 | The maximum number of variables supported by the Modbus client polling function has been exceeded. |
+| M520 | Safety polygon area has been violated. Robotic arm movements are limited. |
+| M521 | Unable to set safety polygon. A minimum of 3 points is required. Each side of a polygon must not overlap. |
+| M522 | There is a problem with the remaining RAM of the PC inside the control box. Check your system. |
+| M523 | The temperature of the HDD inside the control box is high. Make sure there are no problems with the main ventilation system. |
+| M524 | Protector FLT error persists at robot arm joint 0. Problems may arise when operating the robot arm. |
+| M525 | Protector FLT error persists at robot arm joint 1. Problems may arise when operating the robot arm. |
+| M526 | Protector FLT error persists at robot arm joint 2. Problems may arise when operating the robot arm. |
+| M527 | Protector FLT error persists at robot arm joint 3. Problems may arise when operating the robot arm. |
+| M528 | Protector FLT error persists at robot arm joint 4. Problems may arise when operating the robot arm. |
+| M529 | Protector FLT error persists at robot arm joint 5. Problems may arise when operating the robot arm. |
+| M530 | Fitting: The number of input points must be 3 or more. |
+| M531 | Fitting: The number of reference points and the number of data points are different. |
+| M532 | Fitting: This function cannot be performed. |
+| M533 | Fitting: A problem occurred during numerical calculation. |
+| M534 | Fitting: The calculated result exceeds the allowed error range. |
+| M535 | Fitting: There are points that are too close. |
+| M536 | Fitting: The points used in the calculation lie on a straight line. |
+| M537 | Fitting: Calculation failed. |
+| M538 | Fitting: This function cannot be performed during operation. |
+| M539 | Fitting: The point spacing difference between the reference point and the data point exceeds the standard. |
+| M540 | Communication error: The communication of joint 0 of the robot arm is unstable. L2C communication line is unstable. |
+| M541 | Communication error: The communication of joint 1 of the robot arm is unstable. L2C communication line is unstable. |
+| M542 | Communication error: The communication of joint 2 of the robot arm is unstable. L2C communication line is unstable. |
+| M543 | Communication error: The communication of joint 3 of the robot arm is unstable. L2C communication line is unstable. |
+| M544 | Communication error: The communication of joint 4 of the robot arm is unstable. L2C communication line is unstable. |
+| M545 | Communication error: The communication of joint 5 of the robot arm is unstable. L2C communication line is unstable. |
+| M546 | Communication error: The communication of tool flange of the robot arm is unstable. L2C communication line is unstable. |
+| M547 | Failure to receive IO board status data due to L2C communication line instability. |
+| M548 | The gripper initialization process timed out. No normal data was received from the gripper. |
+| M549 | Joint Protection Error : Motor Stator Temperature Error at Joint 0 |
+| M550 | Joint Protection Error : Motor Stator Temperature Error at Joint 1 |
+| M551 | Joint Protection Error : Motor Stator Temperature Error at Joint 2 |
+| M552 | Joint Protection Error : Motor Stator Temperature Error at Joint 3 |
+| M553 | Joint Protection Error : Motor Stator Temperature Error at Joint 4 |
+| M554 | Joint Protection Error : Motor Stator Temperature Error at Joint 5 |
+| M555 | Joint Protection Error : Current Sensing Biasing Error at Joint 0 |
+| M556 | Joint Protection Error : Current Sensing Biasing Error at Joint 1 |
+| M557 | Joint Protection Error : Current Sensing Biasing Error at Joint 2 |
+| M558 | Joint Protection Error : Current Sensing Biasing Error at Joint 3 |
+| M559 | Joint Protection Error : Current Sensing Biasing Error at Joint 4 |
+| M560 | Joint Protection Error : Current Sensing Biasing Error at Joint 5 |
+| M561 | A new operation command was received at a point where the previous operation had not yet concluded. |
+| M562 | Joint angle of the target posture exceeds the specified range. |
+| M563 | XYZ position of the target point is beyond the specified range. |
+| M564 | To utilize this feature, the high-resolution ADC mode must be configured. |
+| M565 | Undefined model code number. Check the number or update the control box software to the latest. |
+| M566 | Failed to create motion speed profile. Please reduce the target speed or increase the target acceleration. |
+| M567 | The predicted temperature of the power system of the control box is outside the threshold. |
+| M568 | The Servo J parameters entered are outside the available range. |
+| M569 | The Servo L parameters entered are outside the available range. |
+| M570 | The Servo T parameters entered are outside the available range. |
+| M571 | Collision detection motion setting: Mode to release joint torque for 0.8 seconds |
+| M572 | Collision detection motion setting: Mode to release joint torque for 1.6 seconds |
+| M573 | The central axis settings for circular motion are incorrect. |
+| M574 | The points set for circular motion are too close. A circular trajectory cannot be created. |
+| M575 | Numerical problems arise during the trajectory generation stage. |
+| M576 | Because certain points exist on a straight line, it is impossible to create the desired trajectory. |
+| M577 | At least two points must be set to perform the motion. |
+| M578 | The set Modbus ID is outside the available range. |
+| M579 | The socket number entered is outside the range of available handlers. |
+| M580 | The data table has been sent. |
+| M581 | The data table has been saved. |
+| M582 | The serial number has been saved. |
+| M583 | Failed to save serial number. |
+| M584 | An ID setting command has been sent. Reboot the entire system. |
+| M585 | The selected drivers have been transferred. Proceed with the installation process. |
+| M586 | Installation of the selected driver is complete. Reboot the entire system. |
+| M587 | External Axis: A mathematical problem arises during the calibration calculation process. Check the entered posture information. |
+| M588 | The IP address entered is not in an available range. |
+| M589 | This feature is only available in Real Robot mode. |
+| M590 | The control box time zone has been set. |
+| M591 | An inappropriate value was entered in the control box time zone setting. |
+| M592 | The command has been executed. The control box will automatically reboot within a few seconds. |
+| M593 | A timeout occurred during the Modbus ASCII writing process. |
+| M594 | A normal ACK signal was not received during the Modbus ASCII writing process. |
+| M595 | A bus error occurred during the Modbus ASCII writing process. |
+| M596 | A timeout occurred during the Modbus ASCII reading process. |
+| M597 | A normal ACK signal was not received during the Modbus ASCII reading process. |
+| M598 | A bus error occurred during the Modbus ASCII reading process. |
+| M599 | A format error occurred during the Modbus ASCII reading process. |

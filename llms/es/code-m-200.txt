@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/es/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Códigos de mensajes generales (M)
+
+| M200 | Touch Sensing: no se ha detectado la señal del sensor durante la búsqueda. |
+| M201 | Touch Sensing: para utilizar esta función, primero debe realizarse 'Touch-sensing configuration'. |
+| M202 | Touch Sensing: para utilizar esta función, primero debe realizarse 'Touch-sensing configuration & Search'. |
+| M203 | Touch Sensing: se ha detectado un desplazamiento del objeto mayor que el rango especificado. |
+| M204 | Modo de guiado manual: esta función solo está disponible en el modo Real Robot. |
+| M205 | Modo de guiado manual: esta función es para la ejecución de programas. No está disponible en el estado actual. |
+| M206 | Modo de guiado manual: actualmente no está disponible. (El brazo robótico no está activado o está ejecutando otro comando) |
+| M207 | Modo de guiado manual: esta función (reanudar o detener) no puede ejecutarse antes de salir del modo de guiado manual. |
+| M208 | Se han llamado funciones que no pueden utilizarse en la sección Thread (programa en paralelo). |
+| M209 | G code: el número de sistema de coordenadas del usuario seleccionado está fuera de rango. |
+| M210 | G code: el valor de velocidad introducido supera el máximo. |
+| M211 | G code: el tipo de plano inicial seleccionado está fuera de rango. |
+| M212 | G code: el formato de archivo seleccionado no es compatible. |
+| M213 | G code: esta función no puede ejecutarse si no hay un programa en ejecución. |
+| M214 | G code: hay otro movimiento o comando en ejecución. |
+| M215 | G code: el archivo de código introducido no existe. |
+| M216 | G code: el número de líneas (bloques) es menor o igual que cero. |
+| M217 | G code: los valores de offset introducidos están fuera de rango. |
+| M218 | G code: contiene un formato de G code no compatible. |
+| M219 | G code: hay una parte de instrucción (Chunk) no compatible. |
+| M220 | G code: hay un problema al ejecutar el movimiento del robot. Es posible que contenga sintaxis no compatible. |
+| M221 | G code: Dummy |
+| M222 | Safety Parameter: guardado finalizado. ¡¡Compruebe de nuevo estos parámetros!! |
+| M223 | Safety Parameter: ¡¡fallo al guardar!! ¡¡¡Ha fallado la comprobación cruzada con la placa SF!!! |
+| M224 | Safety Parameter: ¡¡fallo al guardar!! Algún parámetro introducido está fuera de rango. |
+| M225 | Safety Parameter: los parámetros guardados se han actualizado en la UI. |
+| M226 | Digital Welding: no se ha seleccionado la soldadora. Selecciónela en el menú Setup. |
+| M227 | Digital Welding: la información de la soldadora en Setup y en el comando no coincide. |
+| M228 | Digital Welding: no se ha realizado la sincronización entre la soldadora y la caja de control del robot. |
+| M229 | Digital Welding: ¡¡¡tiempo de espera agotado de la señal de generación de arco!!! |
+| M230 | Digital Welding: no se ha recibido la señal Power ready. |
+| M231 | Digital Welding: no se ha recibido la señal Machine ready. |
+| M232 | Digital Welding: se recibe una señal de error de la soldadora. |
+| M233 | Digital Welding: no se puede comprobar el modo touch sensing de la soldadora. |
+| M234 | ¡¡Hay otro movimiento o comando de programa en ejecución!! No se puede ejecutar esta función. |
+| M235 | La opción No-arc no puede cambiarse durante la ejecución del programa ni mientras el robot está en movimiento. Puede cambiarse en estado de parada o pausa. |
+| M236 | Safety Wall: el número de plano está fuera de rango. |
+| M237 | Safety Wall: el parámetro de opción está fuera de rango. |
+| M238 | Safety Wall: el vector normal configurado es demasiado pequeño; no se puede crear el plano. |
+| M239 | Safety Wall: los puntos configurados están demasiado próximos; no se puede crear el plano. |
+| M240 | Safety Wall: ¡configuración finalizada! |
+| M241 | Extended Axis: no está configurada la información del motor seleccionado. |
+| M242 | Extended Axis: no se reciben datos del motor seleccionado. |
+| M243 | Extended Axis: se ha enviado un nuevo comando de movimiento a un motor que todavía está en marcha. |
+| M244 | Extended Axis: el valor de velocidad o aceleración es demasiado bajo. |
+| M245 | Extended Axis: el valor de velocidad o aceleración supera el máximo. |
+| M246 | Extended Axis: el valor de la posición de destino supera el máximo. |
+| M247 | Extended Axis: configuración guardada. |
+| M248 | Music Interface: el archivo multimedia introducido no está cargado en el sistema. |
+| M249 | Music Interface: se ha seleccionado un formato de archivo incorrecto. |
+| M250 | Music Interface: parámetros de configuración incorrectos. |
+| M251 | Music Interface: parámetro de volumen incorrecto. |
+| M252 | Hoy es día festivo. Que tenga un buen día. |
+| M253 | Compruebe si los interruptores Safety están abiertos o cerrados. |
+| M254 | Compruebe si el interruptor Safety EMS 1 está abierto o cerrado. |
+| M255 | Compruebe si el interruptor Safety EMS 2 está abierto o cerrado. |
+| M256 | Compruebe si el interruptor Safety PRS está abierto o cerrado. |
+| M257 | Compruebe si el interruptor Safety HSS está abierto o cerrado. |
+| M258 | Compruebe si el interruptor Safety SSS está abierto o cerrado. |
+| M259 | Ya se está utilizando la función de guiado manual de emergencia. |
+| M260 | Otro proceso está realizando la activación del brazo robótico. |
+| M261 | Hay un historial de inicialización del ángulo de una articulación. Es necesario reiniciar todo el sistema. |
+| M262 | Se ha detectado un ID no identificado durante la comprobación de la comunicación de las articulaciones. Tipo 6 |
+| M263 | Se ha detectado un ID no identificado durante la comprobación de la comunicación de las articulaciones. Tipo 7 |
+| M264 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 0. |
+| M265 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 1. |
+| M266 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 2. |
+| M267 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 3. |
+| M268 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 4. |
+| M269 | Durante la comprobación de la comunicación de las articulaciones no se reconoce correctamente la articulación 5. |
+| M270 | Ha fallado la comprobación de la comunicación de las articulaciones. |
+| M271 | Ha fallado la comprobación de la comunicación de la brida de herramienta. |
+| M272 | La articulación n.º 0 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M273 | La articulación n.º 1 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M274 | La articulación n.º 2 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M275 | La articulación n.º 3 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M276 | La articulación n.º 4 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M277 | La articulación n.º 5 solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M278 | El encoder de la articulación solicita que el usuario confirme e inicialice el ángulo. [PVL] |
+| M279 | Se recibe una señal inestable del encoder de la articulación. [NONI] |
+| M280 | El ángulo de la articulación 0 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M281 | El ángulo de la articulación 1 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M282 | El ángulo de la articulación 2 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M283 | El ángulo de la articulación 3 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M284 | El ángulo de la articulación 4 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M285 | El ángulo de la articulación 5 está fuera del rango máximo en +. Debe liberar manualmente el freno y girar la articulación en la dirección -. |
+| M286 | El ángulo de la articulación 0 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M287 | El ángulo de la articulación 1 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M288 | El ángulo de la articulación 2 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M289 | El ángulo de la articulación 3 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M290 | El ángulo de la articulación 4 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M291 | El ángulo de la articulación 5 está fuera del rango máximo en -. Debe liberar manualmente el freno y girar la articulación en la dirección +. |
+| M292 | El ángulo de la articulación está fuera del rango máximo de uso. Debe liberar manualmente los frenos y girar la articulación hasta situarla dentro del rango. |
+| M293 | Hay un problema con el ángulo del encoder de la articulación, el ángulo de instalación configurado o el sensor. Error de sincronización de ángulos. |
+| M294 | Hay un problema al recibir los valores de corrección de la calibración del brazo robótico. |
+| M295 | No mantenga pulsado el botón de guiado manual durante la preparación del brazo robótico. |
+| M296 | No se ha podido cambiar el modo del controlador del motor de la articulación. |
+| M297 | Guiado manual de emergencia preparado. El brazo robótico puede moverse en caso de emergencia pulsando el botón de guiado manual. Desconecte la alimentación después de utilizarlo. |
+| M298 | AutoTCP: ¡fallo al calcular el TCP! Compruebe lo siguiente: ninguna de las 8 posturas configuradas debe repetirse y ninguna de las ocho debe estar cerca de una singularidad o zona muerta. |
+| M299 | En la fuente de alimentación SMPS de la caja de control queda registro de una sobrecorriente o una tensión insuficiente. Es necesario reiniciar la caja de control. Si el problema persiste, póngase en contacto con el fabricante. |

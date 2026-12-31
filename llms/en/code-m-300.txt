@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 General Message Code (M)
+
+| M300 | ROS: Motion is called when the size of the received trajectory is 0. |
+| M301 | ROS: Size of the received trajectory and the size specified in the motion command do not match. |
+| M302 | ROS: Time parameter value must always be received as a positive number. |
+| M303 | ROS: Time parameter must increase in ascending order. |
+| M304 | ROS: The starting point of the trajectory should coincide with the last position of the robot. |
+| M305 | Program Convert: Same operation is already being performed. |
+| M306 | Program Convert: Incorrect option number has been entered. |
+| M307 | Program Convert: This function cannot be called while the robot is in motion. |
+| M308 | Program Convert: Timeout occurred in the process of confirming the end of the existing program. |
+| M309 | Program Convert: Timeout occurred while loading a new program. |
+| M310 | Program Convert: Another LOAD function is already being performed. |
+| M311 | Program Convert: The called program does not exist or is damaged in the control box. |
+| M312 | Program Convert: The called program exists in the control box, but it is damaged. |
+| M313 | CAN transmission: ID or DLC or channel is out of range. |
+| M314 | External Axis: An incorrect auxiliary axis number has been received. |
+| M315 | External Axis: At least 4 points of information are required for axis calibration. |
+| M316 | External Axis: The axis of the selected number is an unset axis. Check the Setup page. |
+| M317 | External Axis: During the axis calibration process, the information must be saved for the same axis. |
+| M318 | External Axis: Among the saved data for axis calibration, there are duplicate data/too close data. |
+| M319 | External Axis: Information has been added to axis calibration. |
+| M320 | External Axis: Calibration of the selected axis is complete. |
+| M321 | External Axis: The calibration process for the selected axis has failed. The error is more than the allowable range. |
+| M322 | External Axis: During other operation/program operation. |
+| M323 | External Axis: Start Calibration ... !!! |
+| M324 | Robot motion speed or acceleration is outside the usable range. |
+| M325 | External axis speed or acceleration is outside the usable range. |
+| M326 | External axis target value is out of the usable range. |
+| M327 | It is the point where the mathematical operation of the offset or shift function is impossible. |
+| M328 | The program to be loaded through the input signal is not set. |
+| M329 | This is the name of the project (.wsl) that is not saved in the control box. |
+| M330 | A grammatical error exists in the set project. |
+| M331 | The called file information does not exist in the Control box. |
+| M332 | The format of the row of the called CSV file is not supported. |
+| M333 | The position of the called row is outside the length of the file. |
+| M334 | The position of the called column is outside the length of the file. |
+| M335 | Failed to get information from the referenced index. |
+| M336 | Non-numeric information is stored in the called location. |
+| M337 | The previously executed nutrunner command did not end. |
+| M338 | Nutrunner instruction exit check timeout. |
+| M339 | The called thread is not the event thread. |
+| M340 | The called thread has no content. |
+| M341 | The event thread that has not yet finished executing the command is called. |
+| M342 | This function is only available during program playback. |
+| M343 | This feature is not available in TCP/IP UI connection mode. |
+| M344 | Joint Protection Error: Big Error 0 |
+| M345 | Joint Protection Error: Big Error 1 |
+| M346 | Joint Protection Error: Big Error 2 |
+| M347 | Joint Protection Error: Big Error 3 |
+| M348 | Joint Protection Error: Big Error 4 |
+| M349 | Joint Protection Error: Big Error 5 |
+| M350 | Joint Protection Error: Communication Input Error 0 |
+| M351 | Joint Protection Error: Communication Input Error 1 |
+| M352 | Joint Protection Error: Communication Input Error 2 |
+| M353 | Joint Protection Error: Communication Input Error 3 |
+| M354 | Joint Protection Error: Communication Input Error 4 |
+| M355 | Joint Protection Error: Communication Input Error 5 |
+| M356 | Joint Protection Error: Motor Rotor JAM Error 0 |
+| M357 | Joint Protection Error: Motor Rotor JAM Error 1 |
+| M358 | Joint Protection Error: Motor Rotor JAM Error 2 |
+| M359 | Joint Protection Error: Motor Rotor JAM Error 3 |
+| M360 | Joint Protection Error: Motor Rotor JAM Error 4 |
+| M361 | Joint Protection Error: Motor Rotor JAM Error 5 |
+| M362 | Joint Protection Error: Motor Current Over Error 0 |
+| M363 | Joint Protection Error: Motor Current Over Error 1 |
+| M364 | Joint Protection Error: Motor Current Over Error 2 |
+| M365 | Joint Protection Error: Motor Current Over Error 3 |
+| M366 | Joint Protection Error: Motor Current Over Error 4 |
+| M367 | Joint Protection Error: Motor Current Over Error 5 |
+| M368 | Joint Protection Error: Motor Position Limit Error 0 |
+| M369 | Joint Protection Error: Motor Position Limit Error 1 |
+| M370 | Joint Protection Error: Motor Position Limit Error 2 |
+| M371 | Joint Protection Error: Motor Position Limit Error 3 |
+| M372 | Joint Protection Error: Motor Position Limit Error 4 |
+| M373 | Joint Protection Error: Motor Position Limit Error 5 |
+| M374 | Joint Protection Error: Board Mode Error 0 |
+| M375 | Joint Protection Error: Board Mode Error 1 |
+| M376 | Joint Protection Error: Board Mode Error 2 |
+| M377 | Joint Protection Error: Board Mode Error 3 |
+| M378 | Joint Protection Error: Board Mode Error 4 |
+| M379 | Joint Protection Error: Board Mode Error 5 |
+| M380 | Joint Protection Error: Board Temperature Error 0 |
+| M381 | Joint Protection Error: Board Temperature Error 1 |
+| M382 | Joint Protection Error: Board Temperature Error 2 |
+| M383 | Joint Protection Error: Board Temperature Error 3 |
+| M384 | Joint Protection Error: Board Temperature Error 4 |
+| M385 | Joint Protection Error: Board Temperature Error 5 |
+| M386 | Joint Protection Error: Tracking match Error 0 |
+| M387 | Joint Protection Error: Tracking match Error 1 |
+| M388 | Joint Protection Error: Tracking match Error 2 |
+| M389 | Joint Protection Error: Tracking match Error 3 |
+| M390 | Joint Protection Error: Tracking match Error 4 |
+| M391 | Joint Protection Error: Tracking match Error 5 |
+| M392 | This function is only available during welding. |
+| M393 | Referenceable index range in array information is out of range. |
+| M394 | Modbus Client: Failed to connect to the server. |
+| M395 | Failed to send mail. |
+| M396 | Shut off robot power supply: The robot base is tilted excessively. |
+| M397 | Pattern: The number of patterns available in the program is exceeded. |
+| M398 | Pattern: When configuring a pattern, at least 2 must be entered on each side. |
+| M399 | Pattern: Failed to retrieve the entered pattern ID. |

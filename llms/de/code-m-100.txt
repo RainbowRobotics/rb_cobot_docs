@@ -1,0 +1,103 @@
+SOURCE: https://rainbowrobotics.github.io/rb_cobot_docs/de/technical_docs/system_code_table_items/general_message_code_m
+14.5.2 Allgemeine Meldungen (M)
+
+| M100 | Conveyor: Problem mit der Einstellung der Richtung (Achse). |
+| M101 | Conveyor: N/A |
+| M102 | Conveyor: N/A |
+| M103 | Conveyor: N/A |
+| M104 | Conveyor: N/A |
+| M105 | Conveyor: N/A |
+| M106 | EMS-Status: Nicht lösbare Pose / - An diesem Punkt ist die Berechnung der inversen Kinematik nicht möglich. / - Der Punkt liegt möglicherweise zu nah an der Singularität/Totzone. / - Die eingestellte Geschwindigkeit/Beschleunigung ist möglicherweise zu hoch. / - Die Bewegung muss neu erstellt werden, um diesen Zustand zu vermeiden. |
+| M107 | EMS-Status: Numerischer Fehler der inversen Kinematik / - Berechnungsfehler der inversen Kinematik während einer kartesischen Bewegung. / - Der Punkt liegt möglicherweise zu nah an der Singularität/Totzone. / - Die eingestellte Geschwindigkeit/Beschleunigung ist möglicherweise zu hoch. / - Die Bewegung muss neu erstellt werden, um diesen Zustand zu vermeiden. |
+| M108 | EMS-Status: Arm gestreckt / - Die kartesische Bewegung hat die Grenze des erreichbaren Arbeitsraums erreicht. / - Der Punkt liegt möglicherweise zu nah an der Singularität/Totzone. / - Die Bewegung muss neu erstellt werden, um diesen Zustand zu vermeiden. |
+| M109 | EMS-Status: Gelenkwinkelgrenze überschritten / - Der Gelenkwinkel überschreitet seine Grenzen. |
+| M110 | EMS-Status: N/A |
+| M111 | EMS-Status: N/A |
+| M112 | EMS-Status: N/A |
+| M113 | EMS-Status: N/A |
+| M114 | EMS-Status: N/A |
+| M115 | Rainbow FT: Der HWSFT-Sensor ist nicht angeschlossen. |
+| M116 | Rainbow FT: Der Nullabgleich des HWSFT-Sensors ist abgeschlossen. |
+| M117 | Rainbow FT: HWSFT ist als externer F/T-Sensor ausgewählt. Starten Sie alle Systeme neu. |
+| M118 | Rainbow FT: N/A |
+| M119 | Rainbow FT: N/A |
+| M120 | Rainbow FT: N/A |
+| M121 | Motion Record: Aufzeichnung abgeschlossen. Drücken Sie die Schaltfläche Save, wenn Sie diese Aufzeichnung speichern möchten. |
+| M122 | Motion Record: Datei gespeichert :) |
+| M123 | Motion Record: Geben Sie einen Dateinamen ein. |
+| M124 | Motion Record: Maximale Aufzeichnungszeit (100 sec) überschritten. |
+| M125 | Motion Record: Aufzeichnung starten. |
+| M126 | Motion Record: N/A |
+| M127 | Motion Record: N/A |
+| M128 | Der TCP des Roboters ist an dieser Position angekommen. |
+| M129 | Die Gelenkwinkel des Roboters haben diese Position erreicht. |
+| M130 | Zeichenkette zu lang!! |
+| M131 | Zu überwachende Zeichenkette zu lang!! |
+| M132 | Kein serielles Kommunikationsgerät!! |
+| M133 | Abrufen der Begin-Winkel fehlgeschlagen!! [NO FILE] |
+| M134 | Abrufen der Begin-Winkel fehlgeschlagen!! [WRONG SIZE] |
+| M135 | Abrufen der Begin-Winkel fehlgeschlagen!! [WRONG FORMAT] |
+| M136 | Abrufen der Begin-Winkel fehlgeschlagen!! [CRASHED] |
+| M137 | Abrufen der Begin-Winkel fehlgeschlagen!! [N/A] |
+| M138 | Abrufen der Begin-Winkel fehlgeschlagen!! [N/A] |
+| M139 | Der Fine Zero Point des ausgewählten Gelenks wurde ZURÜCKGESETZT!!!! Schalten Sie die Stromversorgung aus und wieder ein, damit der neue Winkel übernommen wird. |
+| M140 | Fine Zero fehlgeschlagen: Die Bedingung ist nicht zulässig. |
+| M141 | Falsche Anzahl der Funktionsparameter. |
+| M142 | Kraftregelung: Grenze des Tracking-Werts überschritten. |
+| M143 | Kraftregelung: Geschwindigkeitsgrenze überschritten. |
+| M144 | Kraftregelung: Der Sensor wird nicht erkannt. |
+| M145 | Kraftregelung: Falsche Sensorauswahl. |
+| M146 | Kraftregelung: Falsche Auswahl des Koordinatensystems. |
+| M147 | Kraftregelung: Dieser Modus kann an einem singulären Punkt nicht ausgeführt werden. |
+| M148 | Kraftregelung: N/A |
+| M149 | Kraftregelung: N/A |
+| M150 | Dieser Befehl kann nicht verwendet werden, wenn sowohl ein analoges als auch ein digitales Schweißgerät eingestellt ist. |
+| M151 | Direct Teaching: Diese Funktion kann nicht ausgeführt werden. |
+| M152 | Arc: Zeitüberschreitung bei der Prüfung des Eingangssignals. |
+| M153 | Arc: Der Eingabewert überschreitet die unter Setup/Device festgelegte Grenze. |
+| M154 | Arc: Das analoge Schweißgerät ist unter Setup/Device nicht eingestellt. |
+| M155 | Arc: Falscher Zeitparameter. |
+| M156 | Arc: Initialisierungsfehler im Spannungsgenerator (DAC) der Steuerbox. |
+| M157 | Für Drahtvorlauf und Drahtrücklauf kann nicht dieselbe Portnummer angegeben werden. |
+| M158 | Der Signalport für den ausgewählten Drahtsteuerungsbefehl ist nicht eingestellt. |
+| M159 | Robotous FT: RFT806A ist als externer F/T-Sensor ausgewählt. Starten Sie alle Systeme neu. |
+| M160 | Prüfen Sie, ob der ausgewählte F/T-Sensor angeschlossen ist. |
+| M161 | AutoTCP: Berechnung abgeschlossen. Prüfen Sie die berechneten Werte! |
+| M162 | AutoTCP: TCP-Berechnung fehlgeschlagen! Prüfen Sie Folgendes: Unter den 4 eingestellten Posen dürfen keine gleichen sein. Keine der vier eingestellten Posen darf in der Nähe der Singularität/Totzone liegen. |
+| M163 | Änderung der TCP-Informationen fehlgeschlagen: Mehrere Änderungen der TCP-Informationen wurden gleichzeitig aufgerufen. Prüfen Sie den Programmaufbau. |
+| M164 | Änderung der TCP-Informationen fehlgeschlagen: Die Änderung der TCP-Informationen wurde während der Bewegung aufgerufen. Prüfen Sie den Programmaufbau. |
+| M165 | Änderung der TCP-Informationen fehlgeschlagen: Keine passenden Daten in der Tool-List. |
+| M166 | Änderung der TCP-Informationen fehlgeschlagen: Eingegebene Traglast (Masse) zu hoch. |
+| M167 | Änderung der TCP-Informationen fehlgeschlagen: Eingabeparameter außerhalb des Bereichs. |
+| M168 | Bit Combination: Es wurde eine nicht verfügbare Portnummer eingegeben. |
+| M169 | Bit Combination: Die Endportnummer darf nicht kleiner als die Startportnummer sein. |
+| M170 | Bit Combination: Der Zielwert muss eine positive Zahl (oder null) sein. |
+| M171 | Bit Combination: Ein Wert überschreitet den möglichen Bereich der Portkombination. |
+| M172 | Bit Combination: Mindestens ein Port im Portbereich ist bereits mit einer Sonderfunktion belegt |
+| M173 | Signal Toggle: Falsche Befehlseingabe. |
+| M174 | Signal Toggle: Mindestens ein ausgewählter Port ist bereits mit einer Sonderfunktion belegt |
+| M175 | Unit Pulse: Es wurde eine nicht verfügbare Portnummer eingegeben. |
+| M176 | Unit Pulse: Mindestens ein ausgewählter Port ist bereits mit einer Sonderfunktion belegt |
+| M177 | Unit Pulse: Falsche Befehlseingabe. |
+| M178 | Unit Pulse: Der Zeitparameter muss im Bereich von 0~2 Sekunden liegen. |
+| M179 | Die Länge des Namens/der Zeichenkette überschreitet den unterstützten Bereich oder ist zu kurz. |
+| M180 | Der Name/die Zeichenkette enthält nicht zulässige Sonder-/Leerzeichen. |
+| M181 | Diese Einstellung kann während des Programm-/Roboterbetriebs nicht geändert werden. |
+| M182 | Kommunikationsfehler: Die interne Kommunikation oder die Motorsteuerung des Roboters ist möglicherweise beschädigt. |
+| M183 | Kommunikationsfehler: Prüfen Sie den Anschluss der E/A-Erweiterungsplatine. |
+| M184 | Informationen der geladenen Projektdatei konnten nicht abgerufen werden. |
+| M185 | Die Programmausführung wurde gestoppt. / - Das aktuell in der Steuerbox geladene Programm ist zu kurz. / - Prüfen Sie, ob das gewünschte Programm richtig in der Steuerbox geladen ist. |
+| M186 | Umschalten zwischen Real- und Simulationsmodus fehlgeschlagen! / - Umschalten des Betriebsmodus fehlgeschlagen. Prüfen Sie den Betriebszustand des Systems. / - „Real Mode“ ist nur verfügbar, wenn der Roboterarm aktiviert ist. |
+| M187 | Laden des Programms über den Digitaleingang fehlgeschlagen. Das Laden ist derzeit nicht möglich (Roboter in Betrieb, Programm läuft usw.). |
+| M188 | Das Programm wurde über den Digitaleingang in die Steuerbox geladen. Es stimmt möglicherweise nicht mit dem auf der Tablet-UI geladenen Programm überein. |
+| M189 | Zeitvorgabe der Bewegung nicht erreicht! Die gewünschte Bewegung kann nicht innerhalb der eingestellten Zeit ausgeführt werden. Verlängern Sie die Zeit oder erhöhen Sie Geschwindigkeit/Beschleunigung. |
+| M190 | Dies ist eine Funktion der Betaversion. Sie ist derzeit nicht verfügbar. |
+| M191 | Der MU-Offset-Wert des ausgewählten Gelenks wurde zurückgesetzt!!!. Für die Aktivierung des Roboterarms ist ein Neustart des gesamten Systems erforderlich. |
+| M192 | Touch Sensing: Die eingestellte Suchgeschwindigkeit ist zu hoch. |
+| M193 | Touch Sensing: Die eingestellte Suchbeschleunigung ist zu niedrig. |
+| M194 | Touch Sensing: Die eingestellte Suchstrecke ist zu kurz oder zu lang. |
+| M195 | Touch Sensing: Einige eingestellte Punkte liegen zu nah beieinander. |
+| M196 | Touch Sensing: Prüfen Sie die Einstellung des äußeren/senkrechten Punkts. |
+| M197 | Touch Sensing: Eine andere Bewegung oder ein anderes Programm wird ausgeführt. |
+| M198 | Touch Sensing: Die Suche muss an der Suchstartposition beginnen. |
+| M199 | Touch Sensing: Das Sensorsignal wurde erkannt. Übernehmen Sie die aktuellen Poseninformationen mit „Get“. |
